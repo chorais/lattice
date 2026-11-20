@@ -1,0 +1,20 @@
+# ECOS-F:6:4 discovery corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: dis-neg-duplicate-key
+  kind: fail-closed
+  surface: B8-1
+  ia04: []
+  note: Duplicate request key (detected node-faithfully); ET-1, no record
+    persisted.
+request:
+  request: dis-neg-duplicate-key
+  request: dis-neg-duplicate-key-again
+  scope:
+    classes:
+      - FA-ASSERTION
+expect:
+  et: ET-1
+  rule: E-DUPLICATE-KEY
+  record_persisted: false

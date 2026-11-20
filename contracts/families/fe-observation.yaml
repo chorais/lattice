@@ -1,0 +1,489 @@
+# Family F-E — Observation & Health Artefacts
+#
+# Owner:            ADR-0140 Determination 2 (inventory).
+# Generation:       all classes deferred (Analytics, Health and Operations are
+#                   TA-01 exclusions beyond the first milestone).
+# Derivation:       all three classes promoted from class-level staged to
+#                   field-level derived by ECOS-F:3:5 (F-D Discovery &
+#                   Exchange + F-E Observation & Health Cohort Derivation)
+#                   under the accepted ECOS-F:3:1 derivation sequence, in
+#                   the recorded order CCR-STAGE-30 → 31 → 32 (ADR
+#                   dependency flow 0131 → 0131 → 0138). The commission
+#                   mandates no derivation order; the recorded order follows
+#                   the accepted dependency model.
+# Grading:          all three classes graded "derived-doctrine" — the owning
+#                   determinations ratify record responsibilities, doctrine
+#                   and closed value sets but transcribe no stored record
+#                   table. No field is inferred beyond ratified authority.
+#                   Register-side field naming over ratified semantics is
+#                   recorded in each class basis. Cross-family typed edges
+#                   (F-E → F-D source anchoring; F-E → F-B/F-C health
+#                   observation inputs) are crystallised at derivation
+#                   (ECOS-F:3:5) and disclosed per field.
+#
+# Observation corrections recorded at derivation (ECOS-F:3:5), disclosed and
+# routed through the work-unit report — no staged metadata is silently
+# altered:
+#   OBS-FE-1  The staged derivation_source "ADR-0131 responsibility table"
+#             names no ratified artefact; the accurate sources are ADR-0131
+#             D-2 (analytics surfaces) and D-3 (observation responsibilities).
+#   OBS-FE-2  ADR-0131 D-8 names the three ratified aggregate products but
+#             does not assert closure of the set; the enumeration is carried
+#             with the closure posture recorded, not asserted.
+#   OBS-FE-3  No composition-timestamp convention is ratified for aggregate
+#             records (ADR-0131 V-D evaluates at consumption time), so no
+#             Recorded At field is introduced for FE-AGGREGATE-OBSERVATION-
+#             RECORDS.
+
+family:
+  id: F-E
+  name: Observation & Health Artefacts
+  owning_adr: ADR-0140 D-2
+  class_count_declared: 3
+
+classes:
+
+  - id: FE-ANALYTICS-OBSERVATION-RECORDS
+    name: Analytics Observation Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0131 (Analytics)
+    owning_determination: >-
+      ADR-0131 observation responsibilities (D-3): Identity, Request Surface,
+      Execution Surface, Result Surface, Materialisation Outcome, Provenance,
+      Source Anchors, Recording Timestamp and Metadata; the closed
+      materialisation-outcome classes consumed from ADR-0126 (D-3); the
+      closed five-class provenance set; the fail-closed source-anchoring,
+      visibility-preserving, never-record floor, non-participation,
+      feedback-prohibition and governed-artefact disciplines
+    derivation_source: >-
+      ADR-0131 D-2 analytics request doctrine with D-3 observation
+      responsibilities; promoted from CCR-STAGE-30 to field-level derived by
+      ECOS-F:3:5. The staged derivation_source ("ADR-0131 responsibility
+      table") names no ratified artefact and has been corrected to the D-2/D-3
+      sources (OBS-FE-1, disclosed).
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        ADR-0131 ratifies the observation responsibility surface, the
+        closed materialisation-outcome set and the observation doctrine but
+        transcribes no stored record table. The field surface derives from
+        the ratified D-3 responsibilities with D-2 source doctrine; every
+        field is traceable to a cited determination and no field is
+        introduced beyond those surfaces. The D-2 source-anchor list is
+        open by amendment (ACA-09); typed binding is recorded against the
+        current register surface with the open posture disclosed.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Request Surface
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the analytics request surface the
+          observation consumed; the request surface never widens under
+          observation (ADR-0131 D-3 request-surface responsibility).
+      - name: Execution Surface
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the execution surface of the observed
+          analytics operation (ADR-0131 D-3 execution-surface
+          responsibility, telemetry content transcribed verbatim).
+      - name: Result Surface
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the result surface of the observed
+          analytics operation (ADR-0131 D-3 result-surface responsibility,
+          telemetry content transcribed verbatim).
+      - name: Materialisation Outcome
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Transient, Session, Persisted, Collection]
+        enum_authority: >-
+          ADR-0126 D-3 materialisation classes, consumed by ADR-0131;
+          transcribed verbatim.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Provenance
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping whose keys are drawn from the five ratified provenance
+          classes — Match Basis, Scope Basis, Traversal Path, Filter Trail,
+          Ranking Selection (ADR-0126 D-3 set; ADR-0131 D-3 provenance
+          responsibility). May be empty only where the observation records
+          a non-participation outcome.
+      - name: Source Anchors
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FD-DISCOVERY-RESULT-RECORDS, FD-DISCOVERY-CONTEXT-RECORDS, FD-RANKING-SELECTION-RECORDS]
+        value_rule: >-
+          list of RecordReference mappings {target_class, identifier};
+          anchors the observation to the discovery-surface records it
+          observed. The ADR-0131 D-2 source list is open by amendment
+          (ACA-09); the typed binding records the current register surface
+          and the open posture is disclosed — an amendment to the source
+          list is an owning-record change, never a register-side widening.
+          Typed edge crystallised at derivation (ECOS-F:3:5); cross-family
+          reference disclosed.
+        notes: >-
+          Source anchoring is fail-closed — an observation that cannot name
+          its sources is not recorded as a valid observation (ADR-0131
+          D-2/D-3).
+      - name: Recorded At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: >-
+          Recording timestamp of the observation itself (ADR-0131 D-3
+          recording-timestamp responsibility); the observation record is an
+          operational surface and carries a recording instant.
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty metadata mapping
+    invariants:
+      - id: INV-1
+        rule: >-
+          Fail-closed source anchoring — every observation anchors to its
+          observed discovery-surface sources; an unanchorable observation is
+          defective and is not recorded as valid (ADR-0131 D-2/D-3).
+      - id: INV-2
+        rule: >-
+          Recording never relaxes visibility — an observation record never
+          exposes content that visibility evaluation excluded from the
+          observed surface (ADR-0131 D-2/D-3).
+      - id: INV-3
+        rule: >-
+          Never-record floor — content classes under the ratified never-record
+          floor are never captured in any observation field, regardless of
+          request or estate posture (ADR-0131 D-3).
+      - id: INV-4
+        rule: >-
+          Non-participation is a first-class outcome — a subject that does
+          not participate is recorded as non-participating, never silently
+          omitted or inferred into participation (ADR-0131 D-3).
+      - id: INV-5
+        rule: >-
+          Feedback prohibition — observation records never feed back into
+          discovery surfaces and never constitute a tenth surface (ADR-0131
+          D-2/D-3; DA-FC1 discipline).
+      - id: INV-6
+        rule: >-
+          Governed-artefact posture — observation records are governed
+          artefacts under the ratified estate discipline; their retention
+          and visibility follow the owning governance surface, never the
+          analytics operation (ADR-0131 D-3).
+      - id: INV-7
+        rule: >-
+          Observation never mutates observed state — the analytics
+          observation surface is strictly read-only over the surfaces it
+          observes (ADR-0131 D-3).
+      - id: INV-8
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-30
+    deferral_note: Analytics is not part of the first milestone (TA-01 D-8).
+
+  - id: FE-AGGREGATE-OBSERVATION-RECORDS
+    name: Aggregate Observation Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0131 (Analytics)
+    owning_determination: >-
+      ADR-0131 D-8 aggregate responsibilities: Identity, Aggregate Product,
+      Source Observations, Composition Basis, Aggregate Content, Provenance
+      and Metadata; the three ratified aggregate products; the composite
+      re-identification and content-discipline doctrine (V-A..V-D); the
+      prohibited-products list; the never-a-collection and fail-closed
+      lossy-by-design disciplines
+    derivation_source: >-
+      ADR-0131 D-8 aggregate determinations; promoted from CCR-STAGE-31 to
+      field-level derived by ECOS-F:3:5 (second class in the recorded order
+      S30→S32).
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        ADR-0131 D-8 ratifies the aggregate responsibility surface, the
+        three aggregate products and the composite discipline but
+        transcribes no stored record table. The field surface derives from
+        the ratified D-8 responsibilities; every field is traceable to a
+        cited determination and no field is introduced beyond those
+        surfaces. No Recorded At field is introduced — no composition
+        timestamp convention is ratified and ADR-0131 V-D evaluates the
+        composite discipline at consumption time (OBS-FE-3, disclosed).
+        The aggregate-product enumeration is carried with its closure
+        posture recorded, not asserted (OBS-FE-2, disclosed).
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Aggregate Product
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Traversal Analytics, Knowledge Heatmaps, Activation Distributions]
+        enum_authority: >-
+          ADR-0131 D-8 ratified aggregate products, transcribed verbatim.
+          Closure of the set is not asserted by the owning record (OBS-FE-2,
+          disclosed); widening is an owning-record amendment, never a
+          register-side addition.
+        value_rule: >-
+          must be a member of the recorded set above (E-ENUM-MEMBERSHIP);
+          the set posture is recorded-not-asserted-closed.
+      - name: Source Observations
+        type: RecordReferenceSet
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FE-ANALYTICS-OBSERVATION-RECORDS]
+        value_rule: >-
+          non-empty list of RecordReference mappings {target_class,
+          identifier}; an aggregate is always composed from named source
+          observations and never from unanchored content (ADR-0131 D-8
+          source-observation responsibility). Typed edge crystallised at
+          derivation (ECOS-F:3:5).
+      - name: Composition Basis
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the composition inputs for the chosen
+          aggregate product as ratified per product (ADR-0131 D-8
+          composition responsibilities, transcribed verbatim per product).
+      - name: Aggregate Content
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping carrying only counts, distributions and other
+          ratified aggregate content — never record content, never
+          individual-level state (ADR-0131 D-8 aggregate-content
+          responsibility).
+      - name: Provenance
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the composite provenance of the
+          aggregate under the ratified composite discipline (ADR-0131 D-8
+          with ADR-0131 V-A..V-D and ADR-0128 V-1..V-4 consumed).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty metadata mapping
+    invariants:
+      - id: INV-1
+        rule: >-
+          Composite attribution (V-A) — every aggregate element is
+          attributable to its named source observations; nothing enters an
+          aggregate without a recorded source (ADR-0131 V-A).
+      - id: INV-2
+        rule: >-
+          Composite completeness (V-B) — an aggregate records its full
+          composition basis; partial or selective composition that would
+          misrepresent the aggregate is defective (ADR-0131 V-B).
+      - id: INV-3
+        rule: >-
+          Re-identification prohibited (V-C) — aggregate content never
+          permits re-identification of individual records, subjects or
+          content items; any composition that would enable re-identification
+          is prohibited (ADR-0131 V-C).
+      - id: INV-4
+        rule: >-
+          Composite discipline spans the ratified invariant sets — the
+          aggregate inherits ADR-0131 V-A..V-D and consumes the ADR-0128
+          V-1..V-4 input discipline for composed surfaces (ADR-0131 V-D
+          with ADR-0128).
+      - id: INV-5
+        rule: >-
+          Prohibited products — the products ratified as prohibited by the
+          owning record are never produced as aggregates, regardless of
+          request posture (ADR-0131 D-8 prohibited-products list).
+      - id: INV-6
+        rule: >-
+          Never a collection — an aggregate observation record never
+          constitutes a collection and never populates one (ADR-0131
+          D-8/ADR-0126 collection discipline).
+      - id: INV-7
+        rule: >-
+          Fail-closed, lossy by design — aggregation is deliberately
+          lossy; where composition cannot satisfy the composite discipline
+          the aggregate fails closed and is not emitted (ADR-0131 T-3).
+      - id: INV-8
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-31
+    deferral_note: Analytics surface deferred past first milestone.
+
+  - id: FE-HEALTH-RECORDS
+    name: Health Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0138 (Health and Operations)
+    owning_determination: >-
+      ADR-0138 health-record responsibilities: Identity, Observation Inputs,
+      Indicator Outcome, Drift Consumption Posture, Record Classification,
+      Estate Policy Basis and Metadata; the R-2 input/outcome binding; the
+      closed two-class record-classification set (D-1); the fail-closed
+      source-anchoring, no-inference-from-silence, reproducibility,
+      derived-never-authoritative, MUST-NEVER-influence and
+      drift-consumption-prohibition disciplines
+    derivation_source: >-
+      ADR-0138 D-1 health responsibilities with the R-2 indicator binding;
+      promoted from CCR-STAGE-32 to field-level derived by ECOS-F:3:5 (third
+      class in the recorded order S30→S32). The staged derivation_source
+      ("ADR-0138 responsibility table") names no ratified artefact and has
+      been corrected to the D-1/R-2 sources (same correction posture as
+      OBS-FE-1, disclosed).
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        ADR-0138 ratifies the health responsibility surface, the R-2
+        input/outcome binding and the closed record-classification set but
+        transcribes no stored record table. The field surface derives from
+        the ratified D-1 responsibilities; every field is traceable to a
+        cited determination and no field is introduced beyond those
+        surfaces. The D-1 observable-category list is mapped onto register
+        classes (typed binding crystallised at derivation, ECOS-F:3:5, and
+        disclosed — the owning ADR names categories, not register tokens).
+        No health-status enumeration exists or may be minted (ADR-0138);
+        indicator outcomes carry the ratified R-2 binding only, with
+        thresholds and weights remaining estate-policy values that were
+        never ratified.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: >-
+          IR-1 identity field. ADR-0138 O-2's proposal to introduce health
+          records as a new artefact class was rejected by ratification;
+          the identity surface here is the derivation-provenance identity
+          of the ratified record surface, not a new artefact-class grant.
+      - name: Observation Inputs
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FB-GOVERNANCE-RECORDS, FC-LIFECYCLE-STATE-RECORDS, FC-RECOVERY-OUTCOME-RECORDS, FC-REHYDRATION-RECORDS, FC-VERIFICATION-GATE-RECORDS, FC-DRIFT-OBSERVATION-RECORDS, FC-RETENTION-ENFORCEMENT-RECORDS, FD-DISCOVERY-RESULT-RECORDS, FD-EXCHANGE-RECORDS]
+        value_rule: >-
+          list of RecordReference mappings {target_class, identifier};
+          may be empty — with no estate policy there is no health record
+          and no obligation to produce one (ADR-0138 D-1 estate-policy
+          basis). Anchors the health record to the ratified CAN-observe
+          source categories (ADR-0138 D-10), mapped onto the current
+          register surface. The typed mapping is crystallised at
+          derivation (ECOS-F:3:5) and disclosed — the owning ADR names
+          observable categories, not register tokens; category amendment
+          is an owning-record change. Cross-family reference disclosed.
+      - name: Indicator Outcome
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping carrying the outcome of the ratified indicator
+          surfaces under the R-2 binding — every recorded outcome is
+          reproducibly derivable from the recorded inputs (ADR-0138 R-2;
+          indicator surfaces D-1 with D-3, D-4 and D-5). Thresholds and
+          weights are estate-policy values and were never ratified; no
+          health-status vocabulary exists and none may be minted
+          (ADR-0138).
+      - name: Drift Consumption Posture
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty where the health surface consumes no drift
+          records. Records the posture of drift-record consumption under
+          the ratified four prohibitions (ADR-0138 D-6).
+      - name: Record Classification
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Retained-Operational, Ephemeral-Derived]
+        enum_authority: >-
+          ADR-0138 D-1 record classifications, transcribed verbatim;
+          application is per estate policy.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Estate Policy Basis
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Records the estate policy under which the
+          health record was produced — classification, retention posture
+          and indicator thresholds/weights resolve to this basis. No
+          policy, no health record and no obligation (ADR-0138 D-1).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty metadata mapping
+    invariants:
+      - id: INV-1
+        rule: >-
+          Fail-closed source anchoring — every health record anchors to
+          its observation inputs; an unanchorable health record is
+          defective (ADR-0138 D-1 source-anchoring responsibility).
+      - id: INV-2
+        rule: >-
+          No inference from silence — absence of an input record is never
+          evidence of health, degradation or any indicator state; silence
+          produces no outcome (ADR-0138).
+      - id: INV-3
+        rule: >-
+          Reproducible binding (R-2) — every recorded indicator outcome is
+          reproducibly derivable from the recorded observation inputs;
+          outcomes that exceed their inputs are defective (ADR-0138 R-2).
+      - id: INV-4
+        rule: >-
+          Derived never authoritative — health records are derived
+          artefacts, regenerable from their inputs under their estate
+          policy, and never authoritative over the records they observe
+          (ADR-0138 D-1 with ADR-0120 derived-record discipline).
+      - id: INV-5
+        rule: >-
+          MUST-NEVER-influence floor — health records never influence the
+          surfaces they observe; no health outcome may feed back into
+          governance, lifecycle, discovery or exchange behaviour
+          (ADR-0138 MUST-NEVER discipline).
+      - id: INV-6
+        rule: >-
+          Drift-consumption prohibitions — drift-record consumption
+          follows the four ratified prohibitions and nothing beyond them
+          (ADR-0138 D-6).
+      - id: INV-7
+        rule: >-
+          No health-status vocabulary — no health-status enumeration
+          exists or may be minted at register level; indicator outcomes
+          carry only the ratified R-2 binding (ADR-0138).
+      - id: INV-8
+        rule: >-
+          Aggregate discipline consumed — where a health surface consumes
+          aggregate observation records, the composite re-identification
+          discipline is inherited (ADR-0131 V-A..V-D consumed by ADR-0138).
+      - id: INV-9
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-32
+    deferral_note: Operational foundations follow the persistence path in Tranche A sequencing.

@@ -1,0 +1,1145 @@
+# Family F-F — Evolution, Maturity & Dissonance Record Classes
+#
+# Owner:            ADR-0140 Determination 2 (inventory) as amended by the
+#                   ACA-09 D-6 enhancement annotation; record-class status
+#                   granted by ECOS-F ACA-09 D-3/D-4/D-5.
+# Derivation:       field-level contracts derived under ECOS-F:3:6 (F-F
+#                   clarification & derivation) from the ratified authority
+#                   chain: ACA-09 D-3/D-4/D-5 grants → ADR-0140 D-6
+#                   enhancement (D2-1/D2-2 application, IR-1..IR-8) →
+#                   owning records IA-07 (Evolution family, ownership per
+#                   Foundations C-R4) and IA-08 (Maturity & Dissonance, per
+#                   ACA-07 D-2 and Foundations C-R4) → IA-09 §2.4/§13
+#                   mesh-participation surfaces. No closed enumeration is
+#                   minted; every open surface in the owning records is
+#                   recorded-not-enumerated (ACA-10 discipline).
+# Generation:       all classes deferred (Evolution, Maturity and
+#                   Dissonance runtime surfaces are TA-01 exclusions;
+#                   structures are contracted, not implemented).
+
+family:
+  id: F-F
+  name: Evolution, Maturity & Dissonance Record Classes
+  owning_adr: ADR-0140 D-2 (inventory) as amended by the ACA-09 D-6 enhancement; ECOS-F ACA-09 D-3/D-4/D-5 (record-class grants)
+  class_count_declared: 7
+
+classes:
+
+  - id: FF-EVOLUTION-STATE
+    name: Evolution State Record
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0140 D-6 enhancement (ECOS-F ACA-09 D-3 grant)
+    owning_determination: >-
+      ECOS-F ACA-09 D-3 grants canonical record-class status to Evolution
+      State with participation in Persistence, Governance, Addressability,
+      Replication, Placement, Hydration and Discovery; ADR-0140 D-6 extends
+      the canonical schema inventory to the class and applies D2-1/D2-2
+      with IR-1..IR-8.
+    derivation_source: >-
+      ACA-09 D-3 record-status grant; ADR-0140 D-6 enhancement (D2-1/D2-2
+      application; IR-1..IR-8); ownership lineage IA-07 per Foundations
+      C-R4 — structure surfaces IA-07 §5 (purpose §5.1, characteristics
+      §5.2, example record structure §5.3, ownership §5.4) with the flow
+      posture per Foundations C-R3; IA-09 §2.4/§13, N3/N4 (mesh-participation
+      surfaces). Promoted from CCR-STAGE-33 to field-level derived by
+      ECOS-F:3:6. The ADR-0140 D-6 D2-1 structure-source parenthetical
+      names IA-09 §2.4/§13 for the Evolution family while Foundations
+      C-R4 assigns ownership of the Evolution classes to IA-07; IA-07 is
+      treated as the owning record (its example structures are the only
+      ratified Evolution record structures) and the drafting tension is
+      disclosed and routed to IC-2 review (OBS-FF-1), never resolved
+      register-side.
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        The ACA-09 D-3 grant carries no ADR-0136 D-3 responsibility table;
+        the contract records the structure grade the grant and owning
+        records provide (D2-2) — IA-07 §5.3 supplies the field surface at
+        example grade and §5.1/§5.2/§5.4 the posture. The residual
+        optionality and bound semantics remain owed to implementation
+        production and are never elaborated here. No field is introduced
+        beyond the example structure and the common operational-metadata
+        surface (disclosed: the IA schemas name no metadata field; the
+        surface follows the register-wide common-contract pattern per the
+        ADR-0140 D-2/D-3 Metadata rule).
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: >-
+          IR-1 identity field; the example structure carries
+          evolutionStateId (IA-07 §5.3).
+      - name: Subject
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FA-ASSERTION, FA-RELATIONSHIP, FA-COLLECTION, FA-ENGRAM]
+        value_rule: >-
+          non-empty RecordReference mapping carrying target_class (IR-4),
+          identifying the knowledge artefact whose characteristics the
+          state rolls up (IA-07 §5.3 subject; example subject is an
+          assertion). The evolvable-characteristic surface is open by
+          amendment (IA-07 §3.2); the typed binding records the current
+          knowledge-artefact register surface with the open posture
+          disclosed — widening the subject set is an owning-record change,
+          never a register-side widening. Typed edge crystallised at
+          derivation (ECOS-F:3:6); cross-family reference disclosed.
+      - name: Usage Count
+        type: Magnitude
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty scalar measure (IA-07 §5.3 usageCount; example grade).
+      - name: Unique Users
+        type: Magnitude
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty scalar measure (IA-07 §5.3 uniqueUsers; example grade).
+      - name: First Observed
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: IA-07 §5.3 firstObserved.
+      - name: Last Observed
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: IA-07 §5.3 lastObserved.
+      - name: Challenge Count
+        type: Magnitude
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty scalar measure (IA-07 §5.3 challengeCount; example
+          grade).
+      - name: Corroboration Count
+        type: Magnitude
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty scalar measure (IA-07 §5.3 corroborationCount; example
+          grade).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule). Disclosed: the IA
+          schemas name no metadata field; the surface follows the
+          register-wide common-contract pattern.
+    invariants:
+      - id: INV-1
+        rule: >-
+          Support-only posture — Evolution State exists solely to support
+          Evolution analysis and is not authoritative Knowledge (IA-07
+          §5.4); canonical record state always wins over the derived state
+          (IR-6).
+      - id: INV-2
+        rule: >-
+          Observation-derived — the state derives from observations through
+          aggregation; Evolution consumes observations produced by IA-06
+          and never activity directly (IA-07 §1.2, §6.1; Foundations C-R3).
+      - id: INV-3
+        rule: >-
+          Mutable, derived and reconstructable posture — the state is
+          mutable, derived and reconstructable (IA-07 §5.2) and its
+          reconstruction never alters the semantics of the subject
+          knowledge (IA-07 §5.4).
+      - id: INV-4
+        rule: >-
+          Non-evolvable boundary — state surfaces never carry mutation of
+          Assertion Statements, Subject, Verb, Object, Evidence Sources or
+          References except through separate Knowledge governance processes
+          (IA-07 §3.3).
+      - id: INV-5
+        rule: >-
+          Recognition is not decision — patterns recognised into state
+          identify candidate changes only; policy determines whether those
+          changes occur (IA-07 §1.4, §8.5).
+      - id: INV-6
+        rule: >-
+          Mesh-artefact posture — globally addressable within the Fabric
+          (IA-09 §13.3; N3/N4) and participating in replication, hydration
+          and stewardship in the same manner as other Mesh Artefacts (IA-09
+          §13.4, §2.5; Foundations C-R5).
+      - id: INV-7
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-33
+    deferral_note: Evolution runtime is excluded from the first milestone; staged not lapsed.
+
+  - id: FF-EVOLUTION-EVIDENCE
+    name: Evolution Evidence Record
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0140 D-6 enhancement (ECOS-F ACA-09 D-3 grant)
+    owning_determination: >-
+      ECOS-F ACA-09 D-3 grants canonical record-class status to Evolution
+      Evidence with participation in Persistence, Governance,
+      Addressability, Replication, Placement, Hydration and Discovery;
+      ADR-0140 D-6 extends the canonical schema inventory to the class and
+      applies D2-1/D2-2 with IR-1..IR-8.
+    derivation_source: >-
+      ACA-09 D-3 record-status grant; ADR-0140 D-6 enhancement (D2-1/D2-2
+      application; IR-1..IR-8); ownership lineage IA-07 per Foundations
+      C-R4 — structure surfaces IA-07 §7 (purpose §7.1, characteristics
+      §7.2, example record structure §7.3, audit principle §7.4); IA-09
+      §2.4/§13, N3/N4 (mesh-participation surfaces). Promoted from
+      CCR-STAGE-34 to field-level derived by ECOS-F:3:6. OBS-FF-1 applies
+      as recorded at FF-EVOLUTION-STATE.
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        The grant carries no responsibility table; the contract records the
+        structure grade the owning record provides (D2-2) — IA-07 §7.3
+        supplies the field surface at example grade, §7.1/§7.2 the purpose
+        and posture, §7.4 the audit principle. The residual optionality is
+        owed to implementation production. No field is introduced beyond
+        the example structure and the common operational-metadata surface
+        (disclosed as at FF-EVOLUTION-STATE).
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: >-
+          IR-1 identity field; the example structure carries evidenceId
+          (IA-07 §7.3).
+      - name: Subject
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FA-ASSERTION, FA-RELATIONSHIP, FA-COLLECTION, FA-ENGRAM]
+        value_rule: >-
+          non-empty RecordReference mapping carrying target_class (IR-4),
+          identifying the knowledge artefact the evidence explains (IA-07
+          §7.3 subject). The evolvable-characteristic surface is open by
+          amendment (IA-07 §3.2); the typed binding records the current
+          knowledge-artefact register surface with the open posture
+          disclosed. Typed edge crystallised at derivation (ECOS-F:3:6);
+          cross-family reference disclosed.
+      - name: Reason
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty scalar text naming the observed pattern the evidence
+          records (IA-07 §7.3 reason; example value FrequentUsage). No
+          closed enumeration is ratified — the aggregation-input and
+          pattern surfaces are open (IA-07 §6.4); the value is
+          recorded-not-enumerated and minting a closed set would exceed
+          enumeration authority (ADR-0140 D-6; ACA-10 discipline).
+      - name: Summary
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty scalar text summarising the observed pattern (IA-07
+          §7.3 summary).
+      - name: Supporting State
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FF-EVOLUTION-STATE]
+        value_rule: >-
+          non-empty RecordReference mapping carrying target_class (IR-4),
+          identifying the Evolution State the evidence was aggregated from
+          (IA-07 §7.3 supportingState). Typed edge crystallised at
+          derivation (ECOS-F:3:6); intra-family reference disclosed.
+      - name: Created At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: >-
+          Recording instant of the evidence itself (IA-07 §7.3 createdAt);
+          the evidence is a recorded surface, never ambient.
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule). Disclosed: the IA
+          schemas name no metadata field; the surface follows the
+          register-wide common-contract pattern.
+    invariants:
+      - id: INV-1
+        rule: >-
+          Explainability purpose — Evolution Evidence explains why an
+          Evolution Candidate exists, and every Evolution Candidate should
+          be explainable through Evolution Evidence (IA-07 §7.1, §7.4).
+      - id: INV-2
+        rule: >-
+          References never embeddings — the subject and supporting state
+          are carried by typed reference; content is never embedded in
+          place of a reference (ADR-0140 D-6 IR-3 confirmation; IA-07
+          §7.3).
+      - id: INV-3
+        rule: >-
+          Record posture — Evolution Evidence is durable, reviewable,
+          queryable and persistable (IA-07 §7.2).
+      - id: INV-4
+        rule: >-
+          Recorded, never ambient — the evidence carries its recording
+          instant; explainability is grounded in a recorded artefact (IA-07
+          §7.3, §17.1).
+      - id: INV-5
+        rule: >-
+          Mesh-artefact posture — globally addressable within the Fabric
+          (IA-09 §13.3; N3/N4) and participating in replication, hydration
+          and stewardship in the same manner as other Mesh Artefacts (IA-09
+          §13.4, §2.5; Foundations C-R5).
+      - id: INV-6
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-34
+    deferral_note: Evolution runtime excluded from first milestone.
+
+  - id: FF-EVOLUTION-CANDIDATE
+    name: Evolution Candidate Record
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0140 D-6 enhancement (ECOS-F ACA-09 D-3 grant)
+    owning_determination: >-
+      ECOS-F ACA-09 D-3 grants canonical record-class status to Evolution
+      Candidate with participation in Persistence, Governance,
+      Addressability, Replication, Placement, Hydration and Discovery;
+      ADR-0140 D-6 extends the canonical schema inventory to the class and
+      applies D2-1/D2-2 with IR-1..IR-8.
+    derivation_source: >-
+      ACA-09 D-3 record-status grant; ADR-0140 D-6 enhancement (D2-1/D2-2
+      application; IR-1..IR-8); ownership lineage IA-07 per Foundations
+      C-R4 — structure surfaces IA-07 §9 (purpose §9.1, characteristics
+      §9.2, example record structure §9.3, candidate independence §9.4)
+      with the candidate-driven and policy doctrines §1.3/§1.4/§10 and the
+      handler boundary §8.5; IA-09 §2.4/§13, N4 (mesh-participation and
+      Fabric-wide evolution workflow surfaces). Promoted from CCR-STAGE-35
+      to field-level derived by ECOS-F:3:6. The ADR-0140 D-6 flagged note
+      applies: IA-09 renders the candidate classes in the plural while the
+      grants are singular; the contract carries the singular form exactly
+      as granted and the plural divergence is routed to IC-2 review
+      (OBS-FF-2).
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        The grant carries no responsibility table; the contract records the
+        structure grade the owning record provides (D2-2) — IA-07 §9.3
+        supplies the field surface at example grade, §9.1/§9.2/§9.4 the
+        posture. The candidate change-type surface carries no ratified
+        closed set (the §9.3 value is an example; the policy-outcome and
+        evolvable-characteristic lists are explicitly open) and is recorded
+        -not-enumerated. The residual optionality is owed to implementation
+        production. No field is introduced beyond the example structure and
+        the common operational-metadata surface (disclosed as at
+        FF-EVOLUTION-STATE).
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: >-
+          IR-1 identity field; the example structure carries candidateId
+          (IA-07 §9.3).
+      - name: Subject
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FA-ASSERTION, FA-RELATIONSHIP, FA-COLLECTION, FA-ENGRAM]
+        value_rule: >-
+          non-empty RecordReference mapping carrying target_class (IR-4),
+          identifying the knowledge artefact the proposed change concerns
+          (IA-07 §9.3 subject). The evolvable-characteristic surface is
+          open by amendment (IA-07 §3.2); the typed binding records the
+          current knowledge-artefact register surface with the open posture
+          disclosed. Typed edge crystallised at derivation (ECOS-F:3:6);
+          cross-family reference disclosed.
+      - name: Change Type
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty scalar text naming the class of proposed change (IA-07
+          §9.3 type; example value PerspectiveConfidenceReduction). No
+          closed enumeration is ratified — the evolvable-characteristic and
+          policy-outcome lists are explicitly open (IA-07 §3.2, §10.2);
+          the value is recorded-not-enumerated and minting a closed set
+          would exceed enumeration authority (ADR-0140 D-6; ACA-10
+          discipline).
+      - name: Evidence
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FF-EVOLUTION-EVIDENCE]
+        value_rule: >-
+          non-empty RecordReference mapping carrying target_class (IR-4),
+          identifying the Evolution Evidence that explains the candidate
+          (IA-07 §9.3 evidence; §7.4 audit principle). Typed edge
+          crystallised at derivation (ECOS-F:3:6); intra-family reference
+          disclosed.
+      - name: Suggested Change
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the proposed change (IA-07 §9.3
+          suggestedChange; example carries a value element). The structure
+          grade of the change payload is example grade; the residual is
+          owed to implementation production and is never elaborated here.
+      - name: Generated At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: IA-07 §9.3 generatedAt.
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule). Disclosed: the IA
+          schemas name no metadata field; the surface follows the
+          register-wide common-contract pattern.
+    invariants:
+      - id: INV-1
+        rule: >-
+          Candidate-driven principle — observation alone and pattern
+          recognition alone shall not cause mutation; a candidate is
+          produced for subsequent evaluation (IA-07 §1.3).
+      - id: INV-2
+        rule: >-
+          Recommendation, not decision — a candidate records a proposal;
+          policies own the decision and handlers own the recommendation
+          (IA-07 §8.5, §10.3).
+      - id: INV-3
+        rule: >-
+          Governable posture — candidates are durable, reviewable,
+          persistable and governable (IA-07 §9.2).
+      - id: INV-4
+        rule: >-
+          Candidate independence — multiple candidates may exist
+          simultaneously for a single subject (IA-07 §9.4).
+      - id: INV-5
+        rule: >-
+          References never embeddings — the subject and evidence are
+          carried by typed reference; content is never embedded in place of
+          a reference (ADR-0140 D-6 IR-3 confirmation; IA-07 §9.3).
+      - id: INV-6
+        rule: >-
+          Non-evolvable boundary — a proposed change never targets
+          Assertion Statements, Subject, Verb, Object, Evidence Sources or
+          References except through separate Knowledge governance processes
+          (IA-07 §3.3).
+      - id: INV-7
+        rule: >-
+          Mesh-artefact posture — globally addressable within the Fabric
+          (IA-09 §13.3; N3) and participating in the Fabric-wide evolution
+          workflow (IA-09 N4), with replication, hydration and stewardship
+          in the same manner as other Mesh Artefacts (IA-09 §13.4, §2.5;
+          Foundations C-R5).
+      - id: INV-8
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-35
+    deferral_note: Evolution runtime excluded from first milestone.
+
+  - id: FF-MATURITY-EVIDENCE
+    name: Maturity Evidence Record
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0140 D-6 enhancement (ECOS-F ACA-09 D-4 grant)
+    owning_determination: >-
+      ECOS-F ACA-09 D-4 grants canonical record-class status to Maturity
+      Evidence with ownership remaining IA-08 (Engram Lifecycle & Maturity)
+      as determined by ACA-07 D-2; ADR-0140 D-6 extends the canonical
+      schema inventory to the class and applies D2-1/D2-2 with IR-1..IR-8.
+    derivation_source: >-
+      ACA-09 D-4 record-status grant; ADR-0140 D-6 enhancement (D2-1/D2-2
+      application; IR-1..IR-8); ownership IA-08 per ACA-07 D-2 and
+      Foundations C-R4 — structure surfaces IA-08 §13A Maturity Evidence
+      Contract (purpose §13A.1, characteristics §13A.2, schema §13A.3,
+      example §13A.4) with the evidence-derived doctrine (IA-08.14,
+      IA-08-AC6), the reviewability chain (IA-08 §15.2) and the explainable
+      -transition principle (IA-08 §13); IA-09 §2.4/§13, N3/N4
+      (mesh-participation surfaces). Promoted from CCR-STAGE-36 to
+      field-level derived by ECOS-F:3:6. Clarification note: IA-08 §13A
+      supplies a ratified contract schema (discovered at authoring; the
+      Phase-1 clarification record characterised IA-08 as
+      doctrine-without-structures — corrected and disclosed, OBS-FF-3).
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        The grant carries no responsibility table; the contract records the
+        structure grade the owning record provides (D2-2) — IA-08 §13A.3
+        supplies the field surface at schema grade and §13A.1/§13A.2/§13A.4
+        the posture. The evidence-type and stability-signal surfaces are
+        open (IA-08 §4.3; IA-08-AC20 "or equivalent") and are recorded-not
+        -enumerated; the observed-characteristics content is transcribed
+        verbatim where the example supplies it and is never closed. No
+        field is introduced beyond the §13A schema and the common
+        operational-metadata surface (disclosed as at FF-EVOLUTION-STATE).
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: >-
+          IR-1 identity field; the §13A schema carries maturityEvidenceId.
+      - name: Subject
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FA-ENGRAM]
+        value_rule: >-
+          non-empty RecordReference mapping carrying target_class (IR-4),
+          identifying the Understanding artefact whose maturity the
+          evidence supports (IA-08 §13A.3 subject; §13A.4 example subject
+          engram://...). Maturity is a characteristic of Understanding
+          rather than Knowledge (IA-08 §1.1/§1.2; IA-08-AC1 — Engrams are
+          first-class Maturity participants; Foundations C-R4). Typed edge
+          crystallised at derivation (ECOS-F:3:6); cross-family reference
+          disclosed.
+      - name: Evidence Type
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty scalar text naming the stability-signal class the
+          evidence records (IA-08 §13A.3 evidenceType; example value
+          Reinforcement). No closed enumeration is ratified — the maturity
+          input and evidence lists are open (IA-08 §4.2, §4.3) and
+          IA-08-AC20 accepts "or equivalent" stability signals; the value
+          is recorded-not-enumerated and minting a closed set would exceed
+          enumeration authority (ADR-0140 D-6; ACA-10 discipline).
+      - name: Reason
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty scalar text naming the rationale the evidence records
+          (IA-08 §13A.3 reason; §13A.4 example RepeatedCrossDepartmentUsage).
+      - name: Supporting Evolution Evidence
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FF-EVOLUTION-EVIDENCE]
+        value_rule: >-
+          list of RecordReference mappings {target_class, identifier}; may
+          be empty where the supporting surface is carried by Supporting
+          Aggregates — IA-08 §13A.3 supplies both surfaces and IA-08-AC7's
+          supporting-evidence minimum is satisfied by the record's evidence
+          surfaces in combination. Typed edge crystallised at derivation
+          (ECOS-F:3:6); intra-family reference disclosed.
+      - name: Supporting Aggregates
+        type: StructuredRecord
+        cardinality: zero-or-one
+        required: true
+        value_rule: >-
+          mapping; may be absent where the evaluation consumed no aggregate
+          surfaces. IA-08 §13A.3 lists the field without example content —
+          the structure grade is schema-presence grade and no aggregate
+          content is invented here.
+      - name: Evaluation Window
+        type: TemporalInterval
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty bounded time range
+        notes: >-
+          The evaluation window the evidence covers (IA-08 §13A.3
+          evaluationWindow; §13A.4 example start/end); IA-08-AC7 names the
+          Evaluation Window as a minimum reference surface.
+      - name: Observed Characteristics
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the observed stability characteristics
+          (IA-08 §13A.3 observedCharacteristics; §13A.4 example transcribes
+          reuse, corroboration, stability and longevity verbatim). The
+          characteristic keys follow the open §4.2 input surface and are
+          never closed register-side.
+      - name: Generated At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: IA-08 §13A.3 generatedAt.
+      - name: Generated By
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty scalar text naming the generating evaluation surface
+          (IA-08 §13A.3 generatedBy; §13A.4 example maturity-evaluator).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule). Disclosed: the IA
+          schemas name no metadata field; the surface follows the
+          register-wide common-contract pattern.
+    invariants:
+      - id: INV-1
+        rule: >-
+          Evidence-derived assessment — no maturity assessment shall exist
+          without supporting Maturity Evidence; assessments are derived
+          exclusively from supporting evidence (IA-08.14; IA-08-AC6).
+      - id: INV-2
+        rule: >-
+          Immutable record posture — Maturity Evidence is durable,
+          queryable, reviewable, immutable and persistable (IA-08 §13A.2);
+          the evidence record is never rewritten to match later
+          assessments.
+      - id: INV-3
+        rule: >-
+          Understanding subject posture — maturity is a characteristic of
+          Understanding rather than Knowledge, and Engrams are first-class
+          Maturity participants (IA-08 §1.1/§1.2; IA-08-AC1; Foundations
+          C-R4).
+      - id: INV-4
+        rule: >-
+          No direct governance mutation — maturity evidence and maturity
+          transitions never directly modify governance status without
+          separate governance processes (IA-08.13; IA-08-AC16).
+      - id: INV-5
+        rule: >-
+          Minimum surfaces — every record references its Subject,
+          Supporting Evidence, Reason and Evaluation Window at minimum
+          (IA-08-AC7), with the supporting surface carried by the evidence
+          surfaces in combination.
+      - id: INV-6
+        rule: >-
+          Reviewability chain — maturity changes trace through Transition →
+          Transition Candidate → Maturity/Dissonance Evidence → Evolution
+          Evidence → Evolution State (IA-08 §15.2; IA-08-AC10).
+      - id: INV-7
+        rule: >-
+          Mesh-artefact posture — globally addressable within the Fabric
+          (IA-09 §13.3; N3/N4) and participating in replication, hydration
+          and stewardship in the same manner as other Mesh Artefacts (IA-09
+          §13.4, §2.5; Foundations C-R5).
+      - id: INV-8
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-36
+    deferral_note: Maturity runtime excluded from first milestone (PSU-008 surface).
+
+  - id: FF-MATURITY-CANDIDATE
+    name: Maturity Candidate Record
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0140 D-6 enhancement (ECOS-F ACA-09 D-4 grant)
+    owning_determination: >-
+      ECOS-F ACA-09 D-4 grants canonical record-class status to Maturity
+      Candidate with ownership remaining IA-08 (Engram Lifecycle & Maturity)
+      as determined by ACA-07 D-2; ADR-0140 D-6 extends the canonical
+      schema inventory to the class and applies D2-1/D2-2 with IR-1..IR-8.
+    derivation_source: >-
+      ACA-09 D-4 record-status grant; ADR-0140 D-6 enhancement (D2-1/D2-2
+      application; IR-1..IR-8); ownership IA-08 per ACA-07 D-2 and
+      Foundations C-R4 — structure surfaces IA-08 §15A Maturity Candidate
+      (purpose §15A.1, schema §15A.2, example) with the evaluation-output
+      doctrine (IA-08 §7.3 — Maturity Transition Candidates; IA-08-AC9
+      candidates precede application), the evaluation principle (IA-08
+      §7.4) and the assessment posture (IA-08 §4.4/§4.5); IA-09 §2.4/§13,
+      N3/N4 (mesh-participation surfaces). Promoted from CCR-STAGE-37 to
+      field-level derived by ECOS-F:3:6. OBS-FF-2 (plural/singular naming)
+      and OBS-FF-3 (IA-08 schema discovery) apply as recorded.
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        The grant carries no responsibility table; the contract records the
+        structure grade the owning record provides (D2-2) — IA-08 §15A.2
+        supplies the field surface at schema grade. The assessment
+        vocabulary is explicitly open (IA-08 §4.4 continuous axis with
+        implementation-specific scoring undefined; §4.5 assessments are
+        evaluations rather than permanent ranks; IA-08-O6 prescribes no
+        canonical vocabulary) and is recorded-not-enumerated; minting a
+        closed assessment set would exceed enumeration authority (ADR-0140
+        D-6; ACA-10 discipline). No field is introduced beyond the §15A
+        schema and the common operational-metadata surface (disclosed as at
+        FF-EVOLUTION-STATE).
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: >-
+          IR-1 identity field; the §15A schema carries candidateId.
+      - name: Subject
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FA-ENGRAM]
+        value_rule: >-
+          non-empty RecordReference mapping carrying target_class (IR-4),
+          identifying the Understanding artefact whose maturity the
+          candidate proposes to move (IA-08 §15A.2 subject; example subject
+          engram://...). Maturity is a characteristic of Understanding
+          (IA-08 §1.1/§1.2; IA-08-AC1; Foundations C-R4). Typed edge
+          crystallised at derivation (ECOS-F:3:6); cross-family reference
+          disclosed.
+      - name: Current Assessment
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty scalar text carrying the assessment the subject
+          currently holds (IA-08 §15A.2 currentAssessment; example
+          Developing). No canonical assessment vocabulary is prescribed
+          (IA-08 §4.4, §4.5, IA-08-O6); the value is
+          recorded-not-enumerated.
+      - name: Proposed Assessment
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty scalar text carrying the assessment the candidate
+          proposes (IA-08 §15A.2 proposedAssessment; example Mature). No
+          canonical assessment vocabulary is prescribed (IA-08 §4.4, §4.5,
+          IA-08-O6); the value is recorded-not-enumerated.
+      - name: Supporting Evidence
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FF-MATURITY-EVIDENCE]
+        value_rule: >-
+          list of RecordReference mappings {target_class, identifier}, the
+          Maturity Evidence records supporting the proposed transition
+          (IA-08 §15A.2 supportingEvidence; §15A example [mat-001];
+          IA-08.14 — no assessment without traceable supporting evidence).
+          Typed edge crystallised at derivation (ECOS-F:3:6); intra-family
+          reference disclosed.
+      - name: Confidence
+        type: ConfidenceValue
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty confidence measure carried by the candidate (IA-08
+          §15A.2 confidence; example 0.92). The confidence semantics remain
+          implementation-defined (IA-08-O1); the field records presence,
+          type and bounded measure only (ADR-0140 D-3 — semantics owned by
+          the semantic ADRs).
+      - name: Generated At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: IA-08 §15A.2 generatedAt.
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule). Disclosed: the IA
+          schemas name no metadata field; the surface follows the
+          register-wide common-contract pattern.
+    invariants:
+      - id: INV-1
+        rule: >-
+          Candidate before application — Maturity Transition Candidates
+          exist prior to application of any assessment changes (IA-08-AC9;
+          IA-08 §7.3).
+      - id: INV-2
+        rule: >-
+          Candidate, not decision — a candidate proposes a transition;
+          observed behaviour informs maturity but does not automatically
+          change it (IA-08 §7.4).
+      - id: INV-3
+        rule: >-
+          Evaluation posture — assessments are evaluations rather than
+          permanent ranks; maturity may increase, decrease or stabilise
+          (IA-08 §4.5; IA-08-AC11; IA-08 §9.4).
+      - id: INV-4
+        rule: >-
+          No direct governance mutation — maturity candidates and
+          transitions never directly modify governance status without
+          separate governance processes (IA-08.13; IA-08-AC16).
+      - id: INV-5
+        rule: >-
+          Evidence-backed — every candidate carries its supporting Maturity
+          Evidence reference; no assessment may occur without traceable
+          supporting evidence (IA-08.14; IA-08-AC6).
+      - id: INV-6
+        rule: >-
+          Reviewability chain — transitions trace through Transition →
+          Transition Candidate → Maturity/Dissonance Evidence → Evolution
+          Evidence → Evolution State (IA-08 §15.2; IA-08-AC10).
+      - id: INV-7
+        rule: >-
+          Mesh-artefact posture — globally addressable within the Fabric
+          (IA-09 §13.3; N3/N4) and participating in replication, hydration
+          and stewardship in the same manner as other Mesh Artefacts (IA-09
+          §13.4, §2.5; Foundations C-R5).
+      - id: INV-8
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-37
+    deferral_note: Maturity runtime excluded from first milestone.
+
+  - id: FF-DISSONANCE-EVIDENCE
+    name: Dissonance Evidence Record
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0140 D-6 enhancement (ECOS-F ACA-09 D-5 grant)
+    owning_determination: >-
+      ECOS-F ACA-09 D-5 grants canonical record-class status to Dissonance
+      Evidence with ownership remaining IA-08 (Engram Lifecycle & Maturity)
+      as determined by ACA-07 D-2; ADR-0140 D-6 extends the canonical
+      schema inventory to the class and applies D2-1/D2-2 with IR-1..IR-8.
+    derivation_source: >-
+      ACA-09 D-5 record-status grant; ADR-0140 D-6 enhancement (D2-1/D2-2
+      application; IR-1..IR-8); ownership IA-08 per ACA-07 D-2 and
+      Foundations C-R4 — structure surfaces IA-08 §14A Dissonance Evidence
+      Contract (purpose §14A.1, characteristics §14A.2, schema §14A.3,
+      example §14A.4) with the conflict-derived doctrine (IA-08.14,
+      IA-08-AC6, IA-08-AC8) and the reviewability chain (IA-08 §15.2);
+      IA-09 §2.4/§13, N3/N4 (mesh-participation surfaces). Promoted from
+      CCR-STAGE-38 to field-level derived by ECOS-F:3:6. OBS-FF-3 applies
+      as recorded at FF-MATURITY-EVIDENCE.
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        The grant carries no responsibility table; the contract records the
+        structure grade the owning record provides (D2-2) — IA-08 §14A.3
+        supplies the field surface at schema grade and §14A.1/§14A.2/§14A.4
+        the posture. The evidence-type and conflict-signal surfaces are
+        open (IA-08 §5.2, §5.3; IA-08-AC19 "or equivalent") and are
+        recorded-not-enumerated; the observed-conflict content is
+        transcribed verbatim where the example supplies it and is never
+        closed. No field is introduced beyond the §14A schema and the
+        common operational-metadata surface (disclosed as at
+        FF-EVOLUTION-STATE).
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: >-
+          IR-1 identity field; the §14A schema carries
+          dissonanceEvidenceId.
+      - name: Subject
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FA-ENGRAM]
+        value_rule: >-
+          non-empty RecordReference mapping carrying target_class (IR-4),
+          identifying the Understanding artefact whose conflict the
+          evidence records (IA-08 §14A.3 subject; §14A.4 example subject
+          engram://...). Dissonance represents observed conflict surrounding
+          an Understanding (IA-08 §2.3, §5.1; IA-08-AC1). Typed edge
+          crystallised at derivation (ECOS-F:3:6); cross-family reference
+          disclosed.
+      - name: Evidence Type
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty scalar text naming the conflict-signal class the
+          evidence records (IA-08 §14A.3 evidenceType; example value
+          CompetingUnderstanding). No closed enumeration is ratified — the
+          dissonance input and evidence lists are open (IA-08 §5.2, §5.3)
+          and IA-08-AC19 accepts "or equivalent" conflict signals; the
+          value is recorded-not-enumerated and minting a closed set would
+          exceed enumeration authority (ADR-0140 D-6; ACA-10 discipline).
+      - name: Reason
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty scalar text naming the rationale the evidence records
+          (IA-08 §14A.3 reason; §14A.4 example
+          MultipleContradictoryInterpretations).
+      - name: Supporting Evolution Evidence
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FF-EVOLUTION-EVIDENCE]
+        value_rule: >-
+          list of RecordReference mappings {target_class, identifier}; may
+          be empty where the supporting surface is carried by Supporting
+          Engrams — IA-08 §14A.3 supplies both surfaces and IA-08-AC8's
+          supporting-evidence minimum is satisfied by the record's evidence
+          surfaces in combination. Typed edge crystallised at derivation
+          (ECOS-F:3:6); intra-family reference disclosed.
+      - name: Supporting Engrams
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-ENGRAM]
+        value_rule: >-
+          list of RecordReference mappings {target_class, identifier}; may
+          be empty where no competing Understanding is referenced (IA-08
+          §14A.3 supportingEngrams; §14A.4 example lists competing
+          engrams). Typed edge crystallised at derivation (ECOS-F:3:6);
+          cross-family reference disclosed.
+      - name: Evaluation Window
+        type: TemporalInterval
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty bounded time range
+        notes: >-
+          The evaluation window the evidence covers (IA-08 §14A.3
+          evaluationWindow; §14A.4 example start/end); IA-08-AC8 names the
+          Evaluation Window as a minimum reference surface.
+      - name: Observed Conflict
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the observed conflict (IA-08 §14A.3
+          observedConflict; §14A.4 example transcribes challengeCount,
+          conflictingEngrams and conflictingPerspectives verbatim). The
+          conflict keys follow the open §5.2 input surface and are never
+          closed register-side.
+      - name: Generated At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: IA-08 §14A.3 generatedAt.
+      - name: Generated By
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty scalar text naming the generating evaluation surface
+          (IA-08 §14A.3 generatedBy; §14A.4 example dissonance-evaluator).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule). Disclosed: the IA
+          schemas name no metadata field; the surface follows the
+          register-wide common-contract pattern.
+    invariants:
+      - id: INV-1
+        rule: >-
+          Conflict-derived assessment — no dissonance assessment shall
+          exist without supporting Dissonance Evidence; assessments are
+          derived exclusively from supporting evidence (IA-08.14;
+          IA-08-AC6, IA-08-AC8).
+      - id: INV-2
+        rule: >-
+          Immutable record posture — Dissonance Evidence is durable,
+          queryable, reviewable, immutable and persistable (IA-08 §14A.2);
+          the evidence record is never rewritten to match later
+          assessments.
+      - id: INV-3
+        rule: >-
+          Understanding subject posture — dissonance represents observed
+          conflict surrounding an Understanding, and Engrams are first-class
+          participants (IA-08 §2.3, §5.1; IA-08-AC1; Foundations C-R4).
+      - id: INV-4
+        rule: >-
+          No direct governance mutation — dissonance evidence and
+          dissonance transitions never directly modify governance status
+          without separate governance processes (IA-08.13; IA-08-AC16).
+      - id: INV-5
+        rule: >-
+          Minimum surfaces — every record references its Subject,
+          Supporting Evidence, Reason and Evaluation Window at minimum
+          (IA-08-AC8), with the supporting surface carried by the evidence
+          surfaces in combination.
+      - id: INV-6
+        rule: >-
+          Independence from maturity — dissonance is independent from
+          maturity; an Understanding may simultaneously be highly mature
+          and highly contested (IA-08.2, IA-08.9; IA-08 §5.5, §6; IA-08
+          -AC12).
+      - id: INV-7
+        rule: >-
+          Reviewability chain — dissonance changes trace through
+          Transition → Transition Candidate → Maturity/Dissonance Evidence
+          → Evolution Evidence → Evolution State (IA-08 §15.2;
+          IA-08-AC10).
+      - id: INV-8
+        rule: >-
+          Mesh-artefact posture — globally addressable within the Fabric
+          (IA-09 §13.3; N3/N4) and participating in replication, hydration
+          and stewardship in the same manner as other Mesh Artefacts (IA-09
+          §13.4, §2.5; Foundations C-R5).
+      - id: INV-9
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-38
+    deferral_note: Dissonance runtime excluded from first milestone.
+
+  - id: FF-DISSONANCE-CANDIDATE
+    name: Dissonance Candidate Record
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0140 D-6 enhancement (ECOS-F ACA-09 D-5 grant)
+    owning_determination: >-
+      ECOS-F ACA-09 D-5 grants canonical record-class status to Dissonance
+      Candidate with ownership remaining IA-08 (Engram Lifecycle & Maturity)
+      as determined by ACA-07 D-2; ADR-0140 D-6 extends the canonical
+      schema inventory to the class and applies D2-1/D2-2 with IR-1..IR-8.
+    derivation_source: >-
+      ACA-09 D-5 record-status grant; ADR-0140 D-6 enhancement (D2-1/D2-2
+      application; IR-1..IR-8); ownership IA-08 per ACA-07 D-2 and
+      Foundations C-R4 — structure surfaces IA-08 §15B Dissonance Candidate
+      (purpose and example; §15B supplies example grade only) with the
+      evaluation-output doctrine (IA-08 §8.2 — Dissonance Transition
+      Candidates; IA-08-AC9 candidates precede application) and the
+      assessment posture (IA-08 §5.4, §10.1/§10.2); IA-09 §2.4/§13, N3/N4
+      (mesh-participation surfaces). Promoted from CCR-STAGE-39 to
+      field-level derived by ECOS-F:3:6. Generated At is recorded by
+      symmetry with the ratified IA-08 §15A Maturity Candidate schema
+      (absent from the §15B example) — disclosed as a derived structural
+      choice under the ECOS-F:3:3/ECOS-F:3:4 precedent. OBS-FF-2 and
+      OBS-FF-3 apply as recorded.
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        The grant carries no responsibility table; the contract records the
+        structure grade the owning record provides (D2-2) — IA-08 §15B
+        supplies the field surface at example grade only. The assessment
+        vocabulary is explicitly open (IA-08 §5.4 axis; §10.1/§10.2
+        movement examples; IA-08-O6) and is recorded-not-enumerated; minting
+        a closed assessment set would exceed enumeration authority
+        (ADR-0140 D-6; ACA-10 discipline). No field is introduced beyond
+        the §15B example, the disclosed Generated-At symmetry and the
+        common operational-metadata surface (disclosed as at
+        FF-EVOLUTION-STATE).
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: >-
+          IR-1 identity field; the §15B example carries candidateId.
+      - name: Subject
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FA-ENGRAM]
+        value_rule: >-
+          non-empty RecordReference mapping carrying target_class (IR-4),
+          identifying the Understanding artefact whose dissonance the
+          candidate proposes to move (IA-08 §15B example subject
+          engram://...). Dissonance represents conflict surrounding an
+          Understanding (IA-08 §2.3, §5.1; IA-08-AC1). Typed edge
+          crystallised at derivation (ECOS-F:3:6); cross-family reference
+          disclosed.
+      - name: Current Assessment
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty scalar text carrying the assessment the subject
+          currently holds (IA-08 §15B example currentAssessment Low). No
+          canonical assessment vocabulary is prescribed (IA-08 §5.4,
+          IA-08-O6); the value is recorded-not-enumerated.
+      - name: Proposed Assessment
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty scalar text carrying the assessment the candidate
+          proposes (IA-08 §15B example proposedAssessment Medium). No
+          canonical assessment vocabulary is prescribed (IA-08 §5.4,
+          IA-08-O6); the value is recorded-not-enumerated.
+      - name: Supporting Evidence
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FF-DISSONANCE-EVIDENCE]
+        value_rule: >-
+          list of RecordReference mappings {target_class, identifier}, the
+          Dissonance Evidence records supporting the proposed transition
+          (IA-08 §15B example supportingEvidence [dis-001]; IA-08.14 — no
+          assessment without traceable supporting evidence). Typed edge
+          crystallised at derivation (ECOS-F:3:6); intra-family reference
+          disclosed.
+      - name: Confidence
+        type: ConfidenceValue
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty confidence measure carried by the candidate (IA-08
+          §15B example confidence 0.88). The confidence semantics remain
+          implementation-defined (IA-08-O2); the field records presence,
+          type and bounded measure only (ADR-0140 D-3 — semantics owned by
+          the semantic ADRs).
+      - name: Generated At
+        type: TemporalInstant
+        cardinality: zero-or-one
+        required: true
+        value_rule: >-
+          non-empty temporal instant where present; may be absent — the
+          §15B example omits the field. Recorded by symmetry with the
+          ratified IA-08 §15A Maturity Candidate schema (generatedAt);
+          disclosed as a derived structural choice under the
+          ECOS-F:3:3/ECOS-F:3:4 precedent.
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule). Disclosed: the IA
+          schemas name no metadata field; the surface follows the
+          register-wide common-contract pattern.
+    invariants:
+      - id: INV-1
+        rule: >-
+          Candidate before application — Dissonance Transition Candidates
+          exist prior to application of any assessment changes (IA-08-AC9;
+          IA-08 §8.2).
+      - id: INV-2
+        rule: >-
+          Candidate, not decision — a candidate proposes a transition;
+          application remains owned by the dissonance evaluation surface
+          (IA-08 §8.1/§8.2).
+      - id: INV-3
+        rule: >-
+          Independence from maturity — dissonance is independent from
+          maturity; a subject may simultaneously be highly mature and
+          highly contested (IA-08.2, IA-08.9; IA-08 §5.5, §6; IA-08-AC12).
+      - id: INV-4
+        rule: >-
+          No direct governance mutation — dissonance candidates and
+          transitions never directly modify governance status without
+          separate governance processes (IA-08.13; IA-08-AC16).
+      - id: INV-5
+        rule: >-
+          Evidence-backed — every candidate carries its supporting
+          Dissonance Evidence reference; no assessment may occur without
+          traceable supporting evidence (IA-08.14; IA-08-AC6).
+      - id: INV-6
+        rule: >-
+          Reviewability chain — transitions trace through Transition →
+          Transition Candidate → Maturity/Dissonance Evidence → Evolution
+          Evidence → Evolution State (IA-08 §15.2; IA-08-AC10).
+      - id: INV-7
+        rule: >-
+          Mesh-artefact posture — globally addressable within the Fabric
+          (IA-09 §13.3; N3/N4) and participating in replication, hydration
+          and stewardship in the same manner as other Mesh Artefacts (IA-09
+          §13.4, §2.5; Foundations C-R5).
+      - id: INV-8
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-39
+    deferral_note: Dissonance runtime excluded from first milestone.

@@ -1,0 +1,17 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-neg-pipeline
+  kind: fail-closed
+  surface: Q9-2
+  ia04: ["§1"]
+  note: Chaining keyword PIPELINE prohibited (§1.4) — no control flow.
+request:
+  from:
+    - FA-ASSERTION
+  pipeline:
+    - step
+expect:
+  et: ET-1
+  rule: E-UNKNOWN-FIELD

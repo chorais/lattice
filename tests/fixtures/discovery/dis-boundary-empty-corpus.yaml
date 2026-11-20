@@ -1,0 +1,26 @@
+# ECOS-F:6:4 discovery corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: dis-boundary-empty-corpus
+  kind: boundary
+  surface: B8-2
+  ia04: []
+  note: Empty enumeration is a legitimate deterministic outcome; the record
+    persists with an empty (never null) result set.
+seed: []
+request:
+  request: dis-boundary-empty-corpus
+  scope:
+    classes:
+      - FA-ASSERTION
+expect:
+  et: none
+  enumerated: 0
+  visibility_denied: 0
+  evaluated: 0
+  results: 0
+  result_refs: []
+  scope_classes:
+    - FA-ASSERTION
+  record_persisted: true

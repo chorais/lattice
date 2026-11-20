@@ -1,0 +1,28 @@
+# ECOS-F:6:4 discovery corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: dis-dark-gate-refusal-engram
+  kind: visibility-denial
+  surface: B8-4
+  ia04: []
+  note: Engram records are gate-refused (B-7 fail-closed evaluation);
+    enumerated, denied per-record, never evaluated or admitted.
+seed:
+  - fa-engram-positive-full.yaml
+request:
+  request: dis-dark-gate-refusal-engram
+  scope:
+    classes:
+      - FA-ENGRAM
+expect:
+  et: none
+  denial: false
+  enumerated: 1
+  visibility_denied: 1
+  evaluated: 0
+  results: 0
+  result_refs: []
+  scope_classes:
+    - FA-ENGRAM
+  record_persisted: true

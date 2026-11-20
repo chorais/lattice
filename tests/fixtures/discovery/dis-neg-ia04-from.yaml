@@ -1,0 +1,20 @@
+# ECOS-F:6:4 discovery corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: dis-neg-ia04-from
+  kind: fail-closed
+  surface: B8-1
+  ia04: []
+  note: IA-04 FROM clause submitted to the B-8 surface — the B-8/B-9
+    document-ownership boundary fails closed; ET-1, no record persisted.
+request:
+  request: dis-neg-ia04-from
+  from: FA-ASSERTION
+  scope:
+    classes:
+      - FA-ASSERTION
+expect:
+  et: ET-1
+  rule: E-UNKNOWN-FIELD
+  record_persisted: false

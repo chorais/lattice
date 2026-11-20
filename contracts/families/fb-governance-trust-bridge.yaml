@@ -1,0 +1,934 @@
+# Family F-B — Governance, Trust & Bridge Artefacts
+#
+# Owner:            ADR-0140 Determination 2 (inventory).
+# Generation:       all classes deferred (Governance Runtime, mesh/federation
+#                   and bridge operation are TA-01 D-7 exclusions and standing
+#                   pauses).
+# Derivation:       all seven classes promoted from class-level staged to
+#                   field-level derived by ECOS-F:3:4 (F-B Governance, Trust,
+#                   Bridge & FABRIC Cohort Derivation) under the accepted
+#                   ECOS-F:3:1 derivation sequence, in the mandated order
+#                   CCR-STAGE-8 → 9 → 10 → 11 → 12 → 13 → 14. Lifecycle
+#                   dependencies (S15/S16) were discharged beforehand by
+#                   ECOS-F:3:3. Owning determinations pinned at derivation
+#                   time (S8 → ADR-0124; S9..S11 → ADR-0134; S12..S14 →
+#                   ADR-0135) per the ECOS-F:3:1 derivation standard.
+# Grading:          "full" where the owning determination transcribes a
+#                   record structure verbatim (S9 ADR-0134 D-3; S10
+#                   ADR-0134 D-7). "derived-doctrine" where the owning
+#                   determination ratifies taxonomies and doctrine but no
+#                   stored record table — the field surface derives from
+#                   those ratified surfaces and every field remains
+#                   traceable to a cited determination (S8, S11, S12, S13,
+#                   S14). No field is inferred beyond ratified authority.
+
+family:
+  id: F-B
+  name: Governance, Trust & Bridge Artefacts
+  owning_adr: ADR-0140 D-2
+  class_count_declared: 7
+
+classes:
+
+  - id: FB-GOVERNANCE-RECORDS
+    name: Governance Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0124 (Governance)
+    owning_determination: >-
+      ADR-0124 governance doctrine — closed authority classes, closed
+      governing instruments, role model, provenance attribution and audit
+      tiers (F:7.9); persistence posture grounded by ADR-0136 D-3 and D-4
+      (governance and authority record persistence, R-2 pattern)
+    derivation_source: >-
+      ADR-0124 authority-class, instrument, role, attribution and audit-tier
+      surfaces with ADR-0136 D-4 persistence grounding; promoted from
+      CCR-STAGE-8 to field-level derived by ECOS-F:3:4 (first class in the
+      mandated order; lifecycle dependencies S15/S16 discharged by
+      ECOS-F:3:3).
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        ADR-0124 ratifies no stored record table. The field surface derives
+        from the ratified authority-class, instrument, role, attribution and
+        audit-tier taxonomies with the ADR-0136 D-3/D-4 persistence posture;
+        every field is traceable to a cited determination and no field is
+        introduced beyond those surfaces.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Governance Act
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping describing the act — its subject artefacts, the
+          decision taken and the act's own outcome. The record is a
+          governance record of the act itself (the R-2 pattern, ADR-0129;
+          ADR-0136 D-3).
+        notes: >-
+          Recorded content, never an executable instruction: the record never
+          re-runs the act and never mutates its subject (read-only record
+          discipline).
+      - name: Authority Class
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Acceptance, Review, Approval, Escalation, Replay, Evolution]
+        enum_authority: ADR-0124 closed authority-class set (F:7.9), transcribed verbatim.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+        notes: >-
+          The set is closed; no downstream consumer may introduce a new
+          authority class (bridge governance consumes ADR-0124 unchanged,
+          ADR-0135 AB-05).
+      - name: Governing Instrument
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Visibility, Promotion, Challenge, Delegation]
+        enum_authority: ADR-0124 closed governing-instrument set (F:7.9), transcribed verbatim.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Roles
+        type: Sequence
+        element_type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        enum: [Knowledge Curator, Reviewer, Approver, Collection Owner, Governance Officer, Administrator]
+        enum_authority: ADR-0124 role model (F:7 §5), transcribed verbatim.
+        value_rule: >-
+          sequence of role identifiers drawn from the closed set above; the
+          roles attached to the act as exercised. The sequence may be empty
+          only where the act class carries no role attribution.
+        notes: Roles are attributed context, never authority grants.
+      - name: Attribution
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping whose keys are drawn from the ratified provenance
+          attribution names — Approved By, Rejected By, Reviewed By, Escalated
+          By, Challenged By (F:7.9) — mapping actors to the acts they
+          attributed.
+        notes: Provenance attribution of actors; never an authority grant.
+      - name: Audit Tier
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [No Audit, Basic Audit, Governed Audit, Regulated Audit]
+        enum_authority: ADR-0124 audit-tier set, transcribed verbatim.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Act Recorded At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: >-
+          Grounds the recorded posture — the governance act is recorded, never
+          ambient (ADR-0136 D-11 recorded-posture doctrine).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only, never
+          semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          The record persists as a governance record of the act itself — never
+          ephemeral (the R-2 pattern, ADR-0129; ADR-0136 D-3, D-4).
+      - id: INV-2
+        rule: >-
+          Governance records are exempt from lifecycle observation — no
+          lifecycle record ever observes, ages, decays or archives a
+          governance record (ADR-0136 D-1 exemption; D-4).
+      - id: INV-3
+        rule: >-
+          All four taxonomies are closed — no new authority class, governing
+          instrument, role or audit tier may be introduced by any consumer
+          (ADR-0124; ADR-0135 AB-05 for bridge surfaces).
+      - id: INV-4
+        rule: >-
+          The record records, never exercises — no field re-runs the act,
+          mutates a subject artefact or applies a governance consequence;
+          outcomes are recorded facts, not executable instructions
+          (read-only record discipline; ADR-0124).
+      - id: INV-5
+        rule: >-
+          Attribution and roles are provenance, never authority — recording an
+          actor or role never grants the authority that attribution implies
+          (ADR-0124 provenance doctrine).
+      - id: INV-6
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-8
+
+  - id: FB-TRUST-POSTURE-RECORD
+    name: Trust Posture Record
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0134 (Trust Posture)
+    owning_determination: >-
+      ADR-0134 D-2 trust taxonomy and trust doctrine (non-transitivity,
+      fail-closed evaluation, no-direct-write); D-3 Trust Posture Record
+      structure (identity, holder, subject, level, confidence, basis,
+      lineage, status) transcribed verbatim; lineage discipline per
+      ADR-0122
+    derivation_source: >-
+      ADR-0134 D-2 (trust taxonomy), D-3 (record structure) and D-8 (event
+      doctrine informing the status surface); promoted from CCR-STAGE-9 to
+      field-level derived by ECOS-F:3:4.
+    classification:
+      grade: full
+      basis: >-
+        ADR-0134 D-3 transcribes the Trust Posture Record structure verbatim;
+        the field surface follows that table with the D-2 trust taxonomy.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Holder
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty FF-A fabric identity scalar (ADR-0142 identity
+          discipline). FF-A has no stored record class, so the field carries
+          the identity value rather than a typed reference.
+        notes: The fabric holding the posture.
+      - name: Subject
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty FF-A fabric identity scalar (ADR-0142 identity
+          discipline). FF-A has no stored record class, so the field carries
+          the identity value rather than a typed reference.
+        notes: The fabric the posture is held about.
+      - name: Trust Level
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [None, Limited, Moderate, Strong, Equivalent]
+        enum_authority: ADR-0134 D-2 trust taxonomy body, transcribed verbatim.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+        notes: >-
+          Divergence disclosure: an ADR-0134 disposition-summary paraphrase
+          renders the set as (None, Low, Moderate, High, Equivalent); the
+          ratified D-2 record body carries the set transcribed here and the
+          record follows the body.
+      - name: Trust Confidence
+        type: ConfidenceValue
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty ordinal confidence value under the ADR-0117 confidence
+          doctrine.
+      - name: Agreement Basis
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the posture's basis — the governing
+          agreement reference plus the governed trust events from which the
+          posture derives (ADR-0134 D-3).
+      - name: Lineage
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping carrying the lineage availability class — Full,
+          Partial or Unavailable (ADR-0134 D-3 under the ADR-0122 lineage
+          discipline).
+      - name: Posture Status
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Active, Suspended, Terminated]
+        enum_authority: >-
+          Derived reading of ADR-0134 D-8 event doctrine (suspension and
+          termination events exist; termination is terminal). Not enumerated
+          verbatim in D-3 — disclosed as a derived structural choice under
+          the ECOS-F:3:3 precedent.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only, never
+          semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          Trust is not transitive — a posture from A to B never implies a
+          posture from A to C through B, and never implies B's posture toward
+          A (ADR-0134 D-2; ADR-0135 D-5 non-transitivity).
+      - id: INV-2
+        rule: >-
+          Fail-closed evaluation — a posture that cannot be evaluated is
+          treated as trust level None, never as a positive (ADR-0134 D-2
+          fail-closed doctrine).
+      - id: INV-3
+        rule: >-
+          No direct write — a posture changes only through recorded trust
+          events (ADR-0134 D-8 no-direct-write discipline); the record is
+          otherwise read-only.
+      - id: INV-4
+        rule: >-
+          Governance metadata is never artefact content — trust posture is
+          governance surface and never contributes to an artefact's semantic
+          content (ADR-0134 D-2).
+      - id: INV-5
+        rule: >-
+          Read-only crossing — a posture never crosses a bridge as
+          transferable authority; trust is estate-scoped and evaluated per
+          estate (ADR-0134 D-2; ADR-0135 D-6 two-boundary crossing).
+      - id: INV-6
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-9
+
+  - id: FB-ALIGNMENT-RECORD
+    name: Alignment Record
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0134 (Trust Posture)
+    owning_determination: >-
+      ADR-0134 D-7 Alignment Record structure (identity, parties, level,
+      basis, mappings, agreement, lineage, status) transcribed verbatim;
+      D-2 alignment levels and alignment doctrine (alignment is not merger;
+      Level 0 denies entirely; per-fabric holding)
+    derivation_source: >-
+      ADR-0134 D-7 (record structure) and D-2 (alignment levels and
+      doctrine); promoted from CCR-STAGE-10 to field-level derived by
+      ECOS-F:3:4.
+    classification:
+      grade: full
+      basis: >-
+        ADR-0134 D-7 transcribes the Alignment Record structure verbatim; the
+        field surface follows that table with the D-2 level names.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Parties
+        type: Sequence
+        element_type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          sequence of exactly two non-empty FF-A fabric identity scalars
+          (ADR-0142 identity discipline) — the two fabrics between which
+          alignment is recorded (ADR-0134 D-7).
+        notes: Exactly two parties; never one, never more than two.
+      - name: Alignment Level
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Level 0 No Trust, Level 1 Governance Equivalence, Level 2 Governance Mapping, Level 3 Governance Negotiation]
+        enum_authority: ADR-0134 D-2 alignment level names, transcribed verbatim.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Basis
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [equivalence, mapping, negotiation]
+        enum_authority: ADR-0134 D-7 basis set, transcribed verbatim.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Mappings
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; empty unless the alignment is at Level 2, where each
+          mapping is typed, scoped and directed (ADR-0134 D-7 Level 2
+          mapping discipline).
+      - name: Agreement Anchor
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping anchoring the governing agreement — the
+          agreement's identity reference, parties and scope (ADR-0134 D-7
+          agreement reference). Typed reference surfaces crystallise when
+          consuming capability work is commissioned; the anchor is recorded
+          content, never authority transfer.
+      - name: Lineage
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping carrying the lineage availability class — Full,
+          Partial or Unavailable (ADR-0134 D-7 under the ADR-0122 lineage
+          discipline).
+      - name: Alignment Status
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Active, Suspended, Terminated]
+        enum_authority: >-
+          Derived reading of ADR-0134 doctrine (suspension and termination
+          surfaces exist; termination is terminal, D-8). The D-7 status
+          field is not enumerated verbatim — disclosed as a derived
+          structural choice under the ECOS-F:3:3 precedent.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only, never
+          semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          Alignment is not merger — alignment never fuses estates, never
+          merges identities and never creates a joint canonical surface
+          (ADR-0134 D-2).
+      - id: INV-2
+        rule: >-
+          Level 0 denies entirely — a Level 0 alignment grants no equivalence,
+          no mapping and no negotiation surface of any kind (ADR-0134 D-2).
+      - id: INV-3
+        rule: >-
+          Held per fabric — alignment is recorded per fabric pair with no
+          canonical joint record; no third-party canonical alignment surface
+          exists (ADR-0134 D-2 per-fabric discipline).
+      - id: INV-4
+        rule: >-
+          Mappings exist only at Level 2 and are typed, scoped and directed —
+          a mapping is never bidirectional by default and never exceeds its
+          recorded scope (ADR-0134 D-7).
+      - id: INV-5
+        rule: >-
+          The agreement anchor is evidence, never authority transfer —
+          alignment never delegates governance authority between estates
+          (ADR-0134 D-2; ADR-0135 D-4).
+      - id: INV-6
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-10
+
+  - id: FB-TRUST-EVENT-RECORDS
+    name: Trust Event Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0134 (Trust Posture)
+    owning_determination: >-
+      ADR-0134 D-8 trust event doctrine — closed five-class event taxonomy,
+      co-occurrence discipline (an Adjusted event never stands alone; a
+      Terminated event is terminal; every event records its own outcome and
+      provenance; at least one event exists), evidence classes, no-direct-write
+      and fail-closed evaluation
+    derivation_source: >-
+      ADR-0134 D-8 event taxonomy and co-occurrence discipline with D-2
+      doctrine; promoted from CCR-STAGE-11 to field-level derived by
+      ECOS-F:3:4.
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        ADR-0134 D-8 ratifies the event taxonomy and co-occurrence discipline
+        but transcribes no stored record table. The field surface derives
+        from the ratified event doctrine; every field is traceable to a cited
+        determination and no field is introduced beyond those surfaces.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Event Class
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Established, Reassessed, Adjusted, Suspended, Terminated]
+        enum_authority: ADR-0134 D-8 trust event taxonomy, transcribed verbatim.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Subject Posture
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FB-TRUST-POSTURE-RECORD]
+        value_rule: >-
+          non-empty RecordReference mapping carrying target_class (IR-4)
+          identifying the posture record the event acts upon.
+        notes: >-
+          Newly crystallised typed edge (ECOS-F:3:4): trust events reference
+          the posture they move; no event ever writes a posture directly
+          (ADR-0134 D-8 no-direct-write).
+      - name: Event Basis
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the event's basis from the ratified
+          evidence classes (ADR-0134 D-8). Analytics output is never evidence
+          (DA-FC1) and never grounds a trust event.
+      - name: Outcome
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the event's own outcome — every event
+          records its outcome and provenance itself (ADR-0134 D-8
+          co-occurrence discipline).
+      - name: Provenance
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. Recorded-not-enumerated vocabulary per the D-8
+          provenance discipline; record structure and serialisation are
+          successor concerns (CAND-pattern deferral discipline).
+      - name: Event Recorded At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: >-
+          Grounds the R-2 recorded-act posture — the event is a governance
+          record of the act itself, never ambient (ADR-0129; ADR-0136 D-3).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only, never
+          semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          Co-occurrence discipline — an Adjusted event never stands alone (it
+          co-occurs with the event that motivated it), a Terminated event is
+          terminal (no event may follow it on the same posture), and every
+          event records its own outcome and provenance; at least one event
+          exists for any posture change (ADR-0134 D-8).
+      - id: INV-2
+        rule: >-
+          No direct write — events are the only path by which a posture
+          changes; no consumer mutates a posture record except through a
+          recorded event (ADR-0134 D-8).
+      - id: INV-3
+        rule: >-
+          Analytics output is never evidence — no analytics surface, metric or
+          derived statistic may ground a trust event's basis (DA-FC1).
+      - id: INV-4
+        rule: >-
+          Symmetry is never presumed — recording an event never implies a
+          mirrored event, posture or outcome on the counterpart fabric
+          (ADR-0134 D-2 non-symmetry).
+      - id: INV-5
+        rule: >-
+          The event taxonomy is closed — no sixth event class may be
+          introduced by any consumer (ADR-0134 D-8; ADR-0135 D-11 AB for
+          bridge surfaces).
+      - id: INV-6
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-11
+
+  - id: FB-BRIDGE-LATTICE-AGREEMENT
+    name: Bridge Lattice Agreement
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0135 (Bridges)
+    owning_determination: >-
+      ADR-0135 D-3 ownership postures (four-state closed set; joint deadlock
+      fail-closed); D-4 bridge governance consumes ADR-0124 unchanged and is
+      estate-scoped (AB-05); D-10 failure, suspension, withdrawal and
+      replacement doctrine; D-11 four-stage lifecycle model
+    derivation_source: >-
+      ADR-0135 D-3, D-4, D-10 and D-11 doctrine surfaces; promoted from
+      CCR-STAGE-12 to field-level derived by ECOS-F:3:4.
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        ADR-0135 ratifies the ownership-posture set and governance doctrine
+        but transcribes no stored agreement table. The field surface derives
+        from the ratified doctrine; every field is traceable to a cited
+        determination and no field is introduced beyond those surfaces.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Ownership Posture
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Owned By Organisation A, Owned By Organisation B, Jointly Managed, Neutral Third Party]
+        enum_authority: ADR-0135 D-3 closed ownership-posture set, transcribed verbatim.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Governance Arrangements
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the agreement's governance arrangements
+          — the ADR-0124 authority classes, instruments and roles the bridge
+          consumes, unchanged and estate-scoped (ADR-0135 D-4, AB-05).
+      - name: Exchange Policies
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording what the bridge exchanges and under
+          which policies — capability, visibility and preservation
+          expectations of the relationship (ADR-0135 D-4).
+      - name: Party Estates
+        type: Sequence
+        element_type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          sequence of non-empty FF-A fabric identity scalars (ADR-0142
+          identity discipline) identifying the estates bound by the
+          agreement.
+      - name: Lineage
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping carrying the lineage availability class — Full,
+          Partial or Unavailable (ADR-0122 lineage discipline).
+      - name: Agreement Status
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Active, Terminated]
+        enum_authority: >-
+          Derived reading of ADR-0135 D-10 (failure, suspension, withdrawal
+          all fail closed and resolve to relationship termination) and D-11
+          (Retirement as terminal stage; no event class beyond retirement).
+          Not enumerated verbatim — disclosed as a derived structural choice
+          under the ECOS-F:3:3 precedent.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only, never
+          semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          No bridge without an agreement — no per-leg posture record or
+          bridge governance record may exist without a governing Bridge
+          Lattice Agreement (ADR-0135 D-3).
+      - id: INV-2
+        rule: >-
+          The ownership-posture set is closed — exactly the four ratified
+          postures exist and no fifth posture may be introduced (ADR-0135
+          D-3).
+      - id: INV-3
+        rule: >-
+          Joint deadlock fails closed — under Jointly Managed ownership, an
+          irresolvable disagreement between the parties halts the governed
+          operation rather than resolving by default (ADR-0135 D-3).
+      - id: INV-4
+        rule: >-
+          The agreement is evidence, never authority transfer — bridging
+          never delegates governance authority between estates and the
+          agreement never rewrites either estate's governance (ADR-0135
+          D-4).
+      - id: INV-5
+        rule: >-
+          Retirement is recorded, never silent — relationship termination is
+          a recorded act, and termination never invalidates knowledge already
+          imported through the bridge (ADR-0135 D-10).
+      - id: INV-6
+        rule: >-
+          Replacement is a new relationship — a replaced bridge is a new
+          agreement with no inheritance of posture, trust or alignment from
+          the terminated relationship (ADR-0135 D-10).
+      - id: INV-7
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-12
+
+  - id: FB-BRIDGE-PER-LEG-POSTURE-RECORDS
+    name: Bridge Per-Leg Posture Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0135 (Bridges)
+    owning_determination: >-
+      ADR-0135 D-5 per-leg posture graph (independent records and
+      independent evaluation per leg; no bridge-level aggregate posture;
+      non-transitivity); D-6 two-boundary crossing; D-10 failure,
+      suspension and withdrawal doctrine
+    derivation_source: >-
+      ADR-0135 D-5, D-6 and D-10 doctrine surfaces with ADR-0134 posture and
+      alignment record structures as the per-leg carried surfaces; promoted
+      from CCR-STAGE-13 to field-level derived by ECOS-F:3:4.
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        ADR-0135 ratifies the per-leg posture graph but transcribes no stored
+        record table. The field surface derives from the ratified leg
+        doctrine; every field is traceable to a cited determination and no
+        field is introduced beyond those surfaces.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Leg Holder
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty FF-A fabric identity scalar (ADR-0142 identity
+          discipline) — the estate holding this leg's posture.
+      - name: Leg Counterparty
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty FF-A fabric identity scalar (ADR-0142 identity
+          discipline) — the estate this leg's posture is held about.
+      - name: Leg Alignment Record
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FB-ALIGNMENT-RECORD]
+        value_rule: >-
+          non-empty RecordReference mapping carrying target_class (IR-4)
+          identifying the alignment record governing this leg.
+        notes: >-
+          Newly crystallised typed edge (ECOS-F:3:4): each leg carries its
+          own alignment surface.
+      - name: Leg Trust Posture Record
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FB-TRUST-POSTURE-RECORD]
+        value_rule: >-
+          non-empty RecordReference mapping carrying target_class (IR-4)
+          identifying the trust posture record governing this leg.
+        notes: >-
+          Newly crystallised typed edge (ECOS-F:3:4): each leg carries its
+          own trust posture surface.
+      - name: Leg Agreement Anchor
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FB-BRIDGE-LATTICE-AGREEMENT]
+        value_rule: >-
+          non-empty RecordReference mapping carrying target_class (IR-4)
+          identifying the Bridge Lattice Agreement this leg exists under.
+        notes: >-
+          Newly crystallised typed edge (ECOS-F:3:4); grounds INV no-bridge-
+          without-an-agreement (ADR-0135 D-3).
+      - name: Leg Status
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Active, Suspended, Terminated]
+        enum_authority: >-
+          Derived reading of ADR-0135 D-10 (failure, suspension and
+          withdrawal fail closed; termination is terminal under the
+          ADR-0134 D-8 discipline). Not enumerated verbatim — disclosed as a
+          derived structural choice under the ECOS-F:3:3 precedent.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Lineage
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping carrying the lineage availability class — Full,
+          Partial or Unavailable (ADR-0122 lineage discipline).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only, never
+          semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          No leg derives from another — each leg's records and evaluation are
+          independent; one leg's posture, alignment or status is never
+          computed from another leg (ADR-0135 D-5).
+      - id: INV-2
+        rule: >-
+          Non-transitivity across the graph — no chain of legs implies a
+          posture between estates that do not share a leg (ADR-0135 D-5;
+          ADR-0134 D-2).
+      - id: INV-3
+        rule: >-
+          No bridge-level aggregate posture exists — evaluation is always
+          per-leg; no aggregate posture record is formed across the leg graph
+          (ADR-0135 D-5).
+      - id: INV-4
+        rule: >-
+          Capability is per-leg — capability advertisement and evaluation
+          attach to individual legs and never to the bridge as a whole
+          (ADR-0135 D-5).
+      - id: INV-5
+        rule: >-
+          The posture graph holds a minimum of four legs (ADR-0135 D-5
+          minimum posture graph).
+      - id: INV-6
+        rule: >-
+          Crossing is a two-boundary act — a leg's evaluation spans both
+          estates' boundaries and records both (ADR-0135 D-6).
+      - id: INV-7
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-13
+
+  - id: FB-BRIDGE-GOVERNANCE-AND-LIFECYCLE-RECORDS
+    name: Bridge Governance And Lifecycle Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0135 (Bridges)
+    owning_determination: >-
+      ADR-0135 D-4 bridge governance consumes ADR-0124 unchanged with no new
+      authority class or instrument (AB-05); D-10 failure, suspension,
+      withdrawal, unavailability and replacement doctrine; D-11 four-stage
+      lifecycle model (Establishment, Activation, Maintenance, Retirement)
+      with no sixth event class
+    derivation_source: >-
+      ADR-0135 D-4, D-10 and D-11 doctrine surfaces with ADR-0134 D-8 as the
+      per-leg event surface; promoted from CCR-STAGE-14 to field-level
+      derived by ECOS-F:3:4.
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        ADR-0135 ratifies the lifecycle stage model and governance doctrine
+        but transcribes no stored record table. The field surface derives
+        from the ratified doctrine; every field is traceable to a cited
+        determination and no field is introduced beyond those surfaces.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Bridge Estate
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty FF-A fabric identity scalar (ADR-0142 identity
+          discipline) — the estate whose bridge lifecycle the record
+          observes.
+      - name: Lifecycle Stage
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Establishment, Activation, Maintenance, Retirement]
+        enum_authority: ADR-0135 D-11 four-stage lifecycle model, transcribed verbatim.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Governing Act
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the governance act governing the stage
+          — expressed through the ADR-0124 authority classes and instruments
+          unchanged, with no bridge-specific class or instrument (ADR-0135
+          D-4, AB-05).
+      - name: Act Outcome
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the act's own outcome — the record is a
+          governance record of the act itself (the R-2 pattern, ADR-0129;
+          ADR-0136 D-3).
+      - name: Per-Leg Event Reference
+        type: RecordReferenceSet
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FB-TRUST-EVENT-RECORDS]
+        value_rule: >-
+          sequence of RecordReference mappings carrying target_class (IR-4);
+          may be empty where the stage transition recorded no per-leg trust
+          events.
+        notes: >-
+          Newly crystallised typed edge (ECOS-F:3:4): bridge lifecycle
+          transitions reference per-leg trust events rather than introducing
+          a new event family (ADR-0135 D-11 no sixth event class).
+      - name: Stage Recorded At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: >-
+          Grounds the recorded posture — lifecycle stages are recorded acts,
+          never ambient (ADR-0135 D-11; ADR-0136 D-11 doctrine).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only, never
+          semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          No sixth event class — the trust event taxonomy is closed at five
+          classes; bridge lifecycle transitions record through governance acts
+          and the per-leg trust event surface, never through a new event
+          family (ADR-0135 D-11).
+      - id: INV-2
+        rule: >-
+          No new authority class or instrument — bridge governance consumes
+          the ADR-0124 taxonomies unchanged (AB-05, ADR-0135 D-4).
+      - id: INV-3
+        rule: >-
+          Unavailability is recorded distinctly from denial — a bridge leg
+          being unreachable is recorded as unavailability, never as a refusal
+          or trust denial (ADR-0135 D-10).
+      - id: INV-4
+        rule: >-
+          Termination never invalidates imported knowledge — knowledge
+          imported through the bridge survives the bridge's termination
+          (ADR-0135 D-10).
+      - id: INV-5
+        rule: >-
+          Replacement is a new relationship with no inheritance — a replaced
+          bridge gains no posture, trust, alignment or obligation from its
+          predecessor (ADR-0135 D-10).
+      - id: INV-6
+        rule: >-
+          Failure, suspension and withdrawal fail closed — governed bridge
+          operation halts rather than proceeding on an unresolved posture
+          (ADR-0135 D-10).
+      - id: INV-7
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-14

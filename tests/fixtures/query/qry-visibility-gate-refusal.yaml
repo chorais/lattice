@@ -1,0 +1,23 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-visibility-gate-refusal
+  kind: dark-path
+  surface: Q9-11
+  ia04: []
+  note: A class outside the chartered ACCESS surface denies uniformly (ADR-0133 D-9); nothing is evaluated or returned.
+seed:
+  - fa-relationship-positive-full.yaml
+request:
+  from:
+    - FA-RELATIONSHIP
+  as: ids
+expect:
+  et: none
+  as: ids
+  count: 0
+  enumerated: 1
+  visibility_evaluated: 0
+  visibility_denied: 1
+  results_omitted: false

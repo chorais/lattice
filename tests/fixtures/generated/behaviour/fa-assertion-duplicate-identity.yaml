@@ -1,0 +1,37 @@
+# Generated behavioural fixture (behaviourgen). DO NOT EDIT.
+# ECOS-F:5:1 behavioural corpus (INV-B-1; ECOS-F:5:0 D-5 strategy).
+# class: FA-ASSERTION · surface: INV-4 · l1_expected: accepted · expected: violation
+# source posture: layer-1 positive fixture assertion-positive-full.yaml (mechanical mutation)
+# view rule: none
+# runtime action: CHALLENGE · runtime expected: held-proposal
+# note: IR-1 identity negative: duplicate identity keys are invisible to map decoding (last wins) but detected at node level by the layer-2 engine
+revision: 11
+type: FA-ASSERTION
+object:
+  Id: asrt-positive-001
+  Id: asrt-duplicate-001
+  Statement: The Lattice filesystem provider persists assertions under the Canonical Contract Register envelope.
+  Fact Status: Evidenced
+  Canonical Confidence: 0.86
+  Perspective Confidence Profiles: {}
+  Evidence:
+    - target_class: FA-ASSERTION
+      identifier: asrt-evidence-000
+  Provenance: Declared
+  Authority:
+    regime: organisational
+    authority_ref: ECOS-F
+  Behaviour:
+    profile: default
+  Perspective Interpretations: []
+  Derived From:
+    - target_class: FA-ASSERTION
+      identifier: asrt-evidence-000
+  Supersedes:
+    - target_class: FA-ASSERTION
+      identifier: asrt-evidence-000
+  Contradictions:
+    - target_class: FA-ASSERTION
+      identifier: asrt-evidence-000
+  Metadata: {}
+  Visibility Classification: Standard

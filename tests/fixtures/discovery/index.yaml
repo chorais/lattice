@@ -1,0 +1,45 @@
+# ECOS-F:6:4 discovery corpus estate index — the authoritative fixture list
+# for the hand-authored B-8 discovery request corpus. The corpus runner
+# (internal/discovery/corpus_test.go) executes every listed fixture and the
+# estate-integrity gate proves the list and the tree are orphan-free.
+# Pinned to Register Revision 11: a register advance is a corpus
+# re-derivation event.
+estate:
+  tranche: ECOS-F:6
+  work_unit: ECOS-F:6:4
+  corpus: discovery
+  pinned_register: 11
+  note: >-
+    Hand-authored certification-grade discovery request corpus (S-1/S-3/S-4).
+    Deliberately outside tests/fixtures/generated/: that tree is
+    registergen/behaviourgen generated-contract territory (WP-04/GE-1).
+    Declared expectations are data, never executable logic (RE-3 posture).
+fixtures:
+  - dis-ambiguity-mixed-scope.yaml
+  - dis-boundary-empty-corpus.yaml
+  - dis-dark-gate-refusal-engram.yaml
+  - dis-dark-gate-refusal-relationship.yaml
+  - dis-dark-mesh-denial.yaml
+  - dis-denial-out-of-scope.yaml
+  - dis-denial-unsafe-class.yaml
+  - dis-neg-bad-materialisation.yaml
+  - dis-neg-duplicate-class.yaml
+  - dis-neg-duplicate-key.yaml
+  - dis-neg-empty-class-entry.yaml
+  - dis-neg-empty-scope-classes.yaml
+  - dis-neg-empty.yaml
+  - dis-neg-ia04-from.yaml
+  - dis-neg-ia04-using.yaml
+  - dis-neg-missing-identity.yaml
+  - dis-neg-missing-scope.yaml
+  - dis-neg-null-identity.yaml
+  - dis-neg-root-scalar.yaml
+  - dis-neg-scope-classes-not-sequence.yaml
+  - dis-neg-unknown-field.yaml
+  - dis-neg-unknown-scope-key.yaml
+  - dis-neg-unparseable.yaml
+  - dis-neg-unsafe-identity.yaml
+  - dis-positive-multi-class-canonical.yaml
+  - dis-positive-multi-result.yaml
+  - dis-positive-persisted-materialisation.yaml
+  - dis-positive-single-class.yaml

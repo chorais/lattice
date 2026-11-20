@@ -1,0 +1,26 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-positive-numeric-operator-ge
+  kind: positive
+  surface: Q9-6
+  ia04: ["§6"]
+  note: Numeric >= at the exact boundary value (§6.2); seeded Canonical Confidence is 0.86.
+seed:
+  - assertion-positive-full.yaml
+request:
+  from:
+    - FA-ASSERTION
+  where:
+    - canonical confidence>=0.86
+  as: ids
+expect:
+  et: none
+  as: ids
+  count: 1
+  enumerated: 1
+  visibility_evaluated: 1
+  result_ids:
+    - asrt-positive-001
+  results_omitted: false

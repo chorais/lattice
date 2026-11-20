@@ -1,0 +1,79 @@
+# ECOS-F:6:4 query corpus estate index — the authoritative fixture list
+# for the hand-authored B-9 IA-04 query corpus. The corpus runner
+# (internal/query/corpus_test.go) executes every listed fixture and the
+# estate-integrity gate proves the list and the tree are orphan-free.
+# Pinned to Register Revision 11: a register advance is a corpus
+# re-derivation event.
+estate:
+  tranche: ECOS-F:6
+  work_unit: ECOS-F:6:4
+  corpus: query
+  pinned_register: 11
+  note: >-
+    Hand-authored certification-grade IA-04 query corpus (S-2/S-3/S-4).
+    Deliberately outside tests/fixtures/generated/: that tree is
+    registergen/behaviourgen generated-contract territory (WP-04/GE-1).
+    Declared expectations are data, never executable logic (RE-3 posture).
+fixtures:
+  - qry-boundary-empty-corpus.yaml
+  - qry-boundary-from-scheme-star.yaml
+  - qry-boundary-limit-exact.yaml
+  - qry-boundary-limit-over.yaml
+  - qry-boundary-limit-zero.yaml
+  - qry-boundary-numeric-operator-lt.yaml
+  - qry-neg-as-enum.yaml
+  - qry-neg-bad-escape.yaml
+  - qry-neg-bad-from-path.yaml
+  - qry-neg-boolean-and.yaml
+  - qry-neg-boolean-or.yaml
+  - qry-neg-duplicate-key.yaml
+  - qry-neg-empty.yaml
+  - qry-neg-into.yaml
+  - qry-neg-let.yaml
+  - qry-neg-limit-float.yaml
+  - qry-neg-limit-negative.yaml
+  - qry-neg-membership-not-bracketed.yaml
+  - qry-neg-missing-from.yaml
+  - qry-neg-pipeline.yaml
+  - qry-neg-registry-chorais.yaml
+  - qry-neg-registry-plugins.yaml
+  - qry-neg-root-scalar.yaml
+  - qry-neg-sort-bad-direction.yaml
+  - qry-neg-sort-trust-without-using.yaml
+  - qry-neg-trailing-escape.yaml
+  - qry-neg-trust-without-using.yaml
+  - qry-neg-unadvertised-field.yaml
+  - qry-neg-unknown-from-class.yaml
+  - qry-neg-unknown-operator.yaml
+  - qry-neg-unknown-scheme.yaml
+  - qry-neg-unparseable.yaml
+  - qry-neg-using-unknown-scheme.yaml
+  - qry-positive-canonical-field-case-insensitive.yaml
+  - qry-positive-canonical-field-filter.yaml
+  - qry-positive-from-scheme-globstar.yaml
+  - qry-positive-full-sections.yaml
+  - qry-positive-intrinsic-id-filter.yaml
+  - qry-positive-intrinsic-type-filter.yaml
+  - qry-positive-membership.yaml
+  - qry-positive-minimal.yaml
+  - qry-positive-multi-from-canonical.yaml
+  - qry-positive-multi-sort-tiebreak.yaml
+  - qry-positive-numeric-operator-ge.yaml
+  - qry-positive-shape-count.yaml
+  - qry-positive-shape-headers.yaml
+  - qry-positive-shape-hydrated.yaml
+  - qry-positive-shape-ids.yaml
+  - qry-positive-shape-payloads.yaml
+  - qry-positive-shape-records.yaml
+  - qry-positive-shape-references-default.yaml
+  - qry-positive-string-contains.yaml
+  - qry-positive-string-prefix.yaml
+  - qry-positive-string-suffix.yaml
+  - qry-trust-ambiguous.yaml
+  - qry-trust-level-none.yaml
+  - qry-trust-partial-lineage.yaml
+  - qry-trust-positive-admitted.yaml
+  - qry-trust-positive-moderate.yaml
+  - qry-trust-suspended.yaml
+  - qry-visibility-gate-refusal.yaml
+  - qry-visibility-mesh-denial.yaml

@@ -1,0 +1,29 @@
+# ECOS-F:6:4 discovery corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: dis-positive-persisted-materialisation
+  kind: positive
+  surface: B8-3
+  ia04: []
+  note: Explicit Persisted materialisation policy; the record round-trips
+    with the declared policy.
+seed:
+  - assertion-positive-full.yaml
+request:
+  request: dis-positive-persisted-materialisation
+  materialisation: Persisted
+  scope:
+    classes:
+      - FA-ASSERTION
+expect:
+  et: none
+  enumerated: 1
+  visibility_denied: 0
+  evaluated: 1
+  results: 1
+  result_refs:
+    - FA-ASSERTION/asrt-positive-001
+  scope_classes:
+    - FA-ASSERTION
+  record_persisted: true

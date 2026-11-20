@@ -1,0 +1,26 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-positive-canonical-field-case-insensitive
+  kind: positive
+  surface: Q9-7
+  ia04: ["§6", "§10"]
+  note: Case-insensitive field authority — lowercase field spelling resolves to the register canonical name; no alias is invented.
+seed:
+  - assertion-positive-full.yaml
+request:
+  from:
+    - FA-ASSERTION
+  where:
+    - fact status=Evidenced
+  as: ids
+expect:
+  et: none
+  as: ids
+  count: 1
+  enumerated: 1
+  visibility_evaluated: 1
+  result_ids:
+    - asrt-positive-001
+  results_omitted: false

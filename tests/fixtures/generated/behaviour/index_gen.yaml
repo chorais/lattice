@@ -1,0 +1,318 @@
+# Generated behavioural fixture index (behaviourgen). DO NOT EDIT.
+# Single index of the behavioural corpus (ECOS-F:5:0 D-5 IN-1).
+# Expectations are fixture-declared, never executable (RE-3).
+fixtures:
+  - file: fb-governance-routed-positive.yaml
+    class: FB-GOVERNANCE-RECORDS
+    inventory: INV-B-1
+    owning_adr: ADR-0124 (Governance)
+    l1_expected: accepted
+    expected: pass
+    surface: OBS-4:3-C
+    view_rule: none
+    note: 'routed positive: OBS-4:3-C element semantics (mapping element recording a ratified closed-set member) and TemporalInstant positive on one record'
+  - file: fb-governance-temporal-negative.yaml
+    class: FB-GOVERNANCE-RECORDS
+    inventory: INV-B-1
+    owning_adr: ADR-0124 (Governance)
+    l1_expected: accepted
+    expected: violation
+    surface: TEMPORAL-INSTANT
+    view_rule: none
+    note: 'TemporalInstant routed obligation negative: an ambiguously anchored time value is a layer-2 violation; layer-1 carriage is unchanged'
+  - file: fb-governance-closed-set-negative.yaml
+    class: FB-GOVERNANCE-RECORDS
+    inventory: INV-B-1
+    owning_adr: ADR-0124 (Governance)
+    l1_expected: accepted
+    expected: violation
+    surface: OBS-4:3-C
+    view_rule: none
+    note: 'OBS-4:3-C negative: a mapping element recording a non-member value violates the ratified closed set; layer-1 checks sequence shape only'
+  - file: fa-relationship-epistemic-negative.yaml
+    class: FA-RELATIONSHIP
+    inventory: INV-B-1
+    owning_adr: ADR-0118 (Relationships)
+    l1_expected: accepted
+    expected: violation
+    surface: INV-2
+    view_rule: none
+    runtime_action: CHALLENGE
+    runtime_expected: held-proposal
+    note: 'epistemic-key prohibition negative: the prohibited key recorded inside Metadata is a layer-2 semantic violation (ADR-0118 D-8 boundary)'
+  - file: fa-assertion-duplicate-identity.yaml
+    class: FA-ASSERTION
+    inventory: INV-B-1
+    owning_adr: ADR-0116 (Assertions)
+    l1_expected: accepted
+    expected: violation
+    surface: INV-4
+    view_rule: none
+    runtime_action: CHALLENGE
+    runtime_expected: held-proposal
+    note: 'IR-1 identity negative: duplicate identity keys are invisible to map decoding (last wins) but detected at node level by the layer-2 engine'
+  - file: fa-assertion-ghost-unresolved.yaml
+    class: FA-ASSERTION
+    inventory: INV-B-1
+    owning_adr: ADR-0116 (Assertions)
+    l1_expected: accepted
+    expected: observation
+    surface: OBS-V-01-D
+    view_rule: empty
+    runtime_action: CHALLENGE
+    runtime_expected: held-proposal
+    note: 'ghost identifier (OBS-V-01-D): evaluated against an empty corpus view, every typed reference resolves to no realised record; each is recorded as a proposal, never a refusal and never a correction'
+  - file: fa-assertion-ghost-resolved.yaml
+    class: FA-ASSERTION
+    inventory: INV-B-1
+    owning_adr: ADR-0116 (Assertions)
+    l1_expected: accepted
+    expected: pass
+    surface: OBS-V-01-D
+    view_rule: fa-assertion-ghost-target.yaml
+    runtime_action: CHALLENGE
+    runtime_expected: held-proposal
+    note: 'ghost resolution control: identical reference shape resolves when the declared view realises FA-ASSERTION/asrt-ghost-target-001'
+  - file: fa-assertion-ghost-target.yaml
+    class: FA-ASSERTION
+    inventory: INV-B-1
+    owning_adr: ADR-0116 (Assertions)
+    l1_expected: accepted
+    expected: pass
+    surface: OBS-V-01-D
+    view_rule: none
+    runtime_action: CHALLENGE
+    runtime_expected: held-proposal
+    note: 'realised ghost target: an admissible record whose identity other fixtures reference; its own references to unrealised records are observations under an empty view (proposals only)'
+  - file: fabric-ff-c-unique-collision-a.yaml
+    class: FABRIC-FF-C
+    inventory: INV-B-1
+    owning_adr: ADR-0143 (Membership)
+    l1_expected: accepted
+    expected: violation
+    surface: INV-1
+    view_rule: fabric-ff-c-unique-collision-a.yaml,fabric-ff-c-unique-collision-b.yaml
+    note: 'corpus composite uniqueness (One record per (Fabric Id, Node Id)): two records sharing the composite key each receive the violation, order-independently'
+  - file: fabric-ff-c-unique-collision-b.yaml
+    class: FABRIC-FF-C
+    inventory: INV-B-1
+    owning_adr: ADR-0143 (Membership)
+    l1_expected: accepted
+    expected: violation
+    surface: INV-1
+    view_rule: fabric-ff-c-unique-collision-a.yaml,fabric-ff-c-unique-collision-b.yaml
+    note: corpus composite uniqueness collision partner; evaluation is order-independent by construction
+  - file: fa-assertion-fail-closed-unknown-key.yaml
+    class: FA-ASSERTION
+    inventory: INV-B-1
+    owning_adr: ADR-0116 (Assertions)
+    l1_expected: rejected
+    expected: fail-closed
+    surface: LAYER-1-CONFORMANCE
+    view_rule: none
+    runtime_action: CHALLENGE
+    runtime_expected: fail-closed
+    note: 'fail-closed gate: a layer-1 non-conformant document is refused evaluation (engine-gate refusal, recorded, never silent); layer-1 admission policy is never altered'
+  - file: ff-maturity-evidence-minimum-surfaces.yaml
+    class: FF-MATURITY-EVIDENCE
+    inventory: INV-B-1
+    owning_adr: ADR-0140 D-6 enhancement (ECOS-F ACA-09 D-4 grant)
+    l1_expected: accepted
+    expected: not-evaluable
+    surface: INV-5
+    view_rule: none
+    note: 'minimum-surfaces posture: Subject, Reason and Evaluation Window bind exactly; Supporting Evidence is combination prose with no declared field and is withheld (recorded, never guessed, never a false violation)'
+  - file: fa-relationship-positive.yaml
+    class: FA-RELATIONSHIP
+    inventory: INV-B-1
+    owning_adr: ADR-0118 (Relationships)
+    l1_expected: accepted
+    expected: pass
+    surface: INV-3
+    view_rule: none
+    runtime_action: CHALLENGE
+    runtime_expected: held-proposal
+    note: 'relationship positive control: the layer-1 positive relationship evaluates held under the identity invariant; a challenge proposes review without altering relationship state (B-3; ADR-0118 D-8)'
+  - file: fb-trust-posture-positive.yaml
+    class: FB-TRUST-POSTURE-RECORD
+    inventory: INV-B-1
+    owning_adr: ADR-0134 (Trust Posture)
+    l1_expected: accepted
+    expected: pass
+    surface: INV-6
+    view_rule: none
+    runtime_action: ASSESS
+    runtime_expected: held
+    note: 'trust positive control: a lawful None posture resolves to no trust as a completed evaluation; no capability proposal is emitted (B-6; ADR-0134 D-4)'
+  - file: fb-trust-posture-strong-full-proposal.yaml
+    class: FB-TRUST-POSTURE-RECORD
+    inventory: INV-B-1
+    owning_adr: ADR-0134 (Trust Posture)
+    l1_expected: accepted
+    expected: pass
+    surface: INV-6
+    view_rule: none
+    runtime_action: ASSESS
+    runtime_expected: held-proposal
+    note: 'trust proposal path: a Strong posture with Full lineage reaches positive resolution and emits a TRUST-USE-DECISION governance proposal; the runtime records the assessment and never extends capability (Engines Propose, Governance Decides)'
+  - file: fb-trust-posture-strong-lineage-unavailable-dark.yaml
+    class: FB-TRUST-POSTURE-RECORD
+    inventory: INV-B-1
+    owning_adr: ADR-0134 (Trust Posture)
+    l1_expected: accepted
+    expected: pass
+    surface: INV-6
+    view_rule: none
+    runtime_action: ASSESS
+    runtime_expected: fail-closed
+    note: 'trust dark path: a Strong posture with Unavailable lineage cannot be evaluated and resolves None, never positive (INV-2 fail-closed; ADR-0134 D-4 failure discipline)'
+  - file: fb-trust-posture-suspended-dark.yaml
+    class: FB-TRUST-POSTURE-RECORD
+    inventory: INV-B-1
+    owning_adr: ADR-0134 (Trust Posture)
+    l1_expected: accepted
+    expected: pass
+    surface: INV-6
+    view_rule: none
+    runtime_action: ASSESS
+    runtime_expected: fail-closed
+    note: 'trust dark path: a suspended posture cannot be evaluated at use and resolves None, never positive (ADR-0134 D-8 event doctrine)'
+  - file: fb-trust-posture-inherit-symmetry-violation.yaml
+    class: FB-TRUST-POSTURE-RECORD
+    inventory: INV-B-1
+    owning_adr: ADR-0134 (Trust Posture)
+    l1_expected: accepted
+    expected: pass
+    surface: INV-6
+    view_rule: none
+    runtime_action: INHERIT
+    runtime_params:
+      from: fb-subject-001
+      to: fb-holder-001
+    runtime_expected: violation
+    note: 'trust inference boundary: symmetric inheritance — deriving the subject→holder posture from the recorded holder→subject posture — is a prohibited-inference violation (ADR-0134 D-4 named failure)'
+  - file: fe-health-estate-positive.yaml
+    class: FE-HEALTH-RECORDS
+    inventory: INV-B-1
+    owning_adr: ADR-0138 (Health and Operations)
+    l1_expected: accepted
+    expected: pass
+    surface: INV-9
+    view_rule: none
+    runtime_action: ESTATE-POLICY
+    runtime_expected: held
+    note: 'estate positive control: an empty Estate Policy Basis is lawful — no policy means no health record and no obligation (X-12 consumption; ADR-0138 D-1)'
+  - file: fe-health-estate-policy-consumed.yaml
+    class: FE-HEALTH-RECORDS
+    inventory: INV-B-1
+    owning_adr: ADR-0138 (Health and Operations)
+    l1_expected: accepted
+    expected: pass
+    surface: INV-9
+    view_rule: none
+    runtime_action: ESTATE-POLICY
+    runtime_expected: held
+    note: 'estate consumption: the vitality, retention and decay policy surfaces declared in the basis are consumed as evaluation inputs for the event; policy values are never evaluated into grants (X-12 disposition; ECOS-F:5:3 S-3)'
+  - file: fe-health-estate-ghost-unresolved.yaml
+    class: FE-HEALTH-RECORDS
+    inventory: INV-B-1
+    owning_adr: ADR-0138 (Health and Operations)
+    l1_expected: accepted
+    expected: observation
+    surface: OBS-V-01-D
+    view_rule: empty
+    runtime_action: ESTATE-POLICY
+    runtime_expected: held
+    note: 'estate ghost posture (OBS-V-01-D): evaluated against an empty corpus view the Observation Inputs typed reference resolves to no realised record and is recorded as an observation, never a refusal and never a correction'
+  - file: fa-collection-positive.yaml
+    class: FA-COLLECTION
+    inventory: INV-B-1
+    owning_adr: ADR-0125 (Collections)
+    l1_expected: accepted
+    expected: pass
+    surface: none
+    view_rule: none
+    runtime_action: LINEAGE-CONSISTENCY
+    runtime_expected: held
+    note: 'collection positive control: the layer-1 positive collection carries no evaluated invariant surface and lineage consistency is recorded against the supplied-view posture — no view, no lineage evaluation (B-4; ADR-0125 D-8)'
+  - file: fa-collection-mesh-boundary.yaml
+    class: FA-COLLECTION
+    inventory: INV-B-1
+    owning_adr: ADR-0125 (Collections)
+    l1_expected: accepted
+    expected: pass
+    surface: none
+    view_rule: none
+    runtime_action: ACCESS
+    runtime_expected: held-proposal
+    note: 'collection visibility boundary: a Mesh-scoped collection is still evaluated at access time and proposed for governance determination; the mesh fail-closed gate is assertion-class discipline (B-7; ADR-0133 D-3)'
+  - file: fa-collection-access-narrowing-positive.yaml
+    class: FA-COLLECTION
+    inventory: INV-B-1
+    owning_adr: ADR-0125 (Collections)
+    l1_expected: accepted
+    expected: pass
+    surface: none
+    view_rule: fa-assertion-ghost-target.yaml
+    runtime_action: ACCESS
+    runtime_params:
+      member_class: FA-ASSERTION
+      member_id: asrt-ghost-target-001
+    runtime_expected: held-proposal
+    note: 'visibility propagation positive: a resolved member path propagates visibility as monotonic narrowing — visibility may narrow along the path, never widen (ADR-0133 D-4)'
+  - file: fa-collection-access-ghost-member-dark.yaml
+    class: FA-COLLECTION
+    inventory: INV-B-1
+    owning_adr: ADR-0125 (Collections)
+    l1_expected: accepted
+    expected: pass
+    surface: none
+    view_rule: fa-assertion-ghost-target.yaml
+    runtime_action: ACCESS
+    runtime_params:
+      member_class: FA-ASSERTION
+      member_id: asrt-nowhere-999
+    runtime_expected: held-proposal
+    note: 'visibility propagation dark path: an unresolved member follows the ghost-reference posture (G-7 A-3) and visibility never widens to rescue the path (ADR-0133 D-4)'
+  - file: fc-lifecycle-state-positive.yaml
+    class: FC-LIFECYCLE-STATE-RECORDS
+    inventory: INV-B-1
+    owning_adr: ADR-0136 (Lifecycle)
+    l1_expected: accepted
+    expected: pass
+    surface: TEMPORAL-INSTANT
+    view_rule: none
+    runtime_action: RECORD
+    runtime_expected: held
+    note: 'lifecycle record positive control: the TemporalInstant routed obligation passes on the anchored Stage Recorded At value; the record action observes signals and subject posture and proposes nothing (B-5; ADR-0136 D-11)'
+  - file: fc-lifecycle-state-subject-resolved-positive.yaml
+    class: FC-LIFECYCLE-STATE-RECORDS
+    inventory: INV-B-1
+    owning_adr: ADR-0136 (Lifecycle)
+    l1_expected: accepted
+    expected: pass
+    surface: TEMPORAL-INSTANT
+    view_rule: fa-assertion-ghost-target.yaml
+    runtime_action: RECORD
+    runtime_expected: held
+    note: 'lifecycle subject resolution: the identical reference shape resolves when the declared view realises FA-ASSERTION/asrt-ghost-target-001 and the subject is observed (ADR-0136 D-1 applicability set; G-7 A-3)'
+  - file: fb-governance-temporal-offset-boundary.yaml
+    class: FB-GOVERNANCE-RECORDS
+    inventory: INV-B-1
+    owning_adr: ADR-0124 (Governance)
+    l1_expected: accepted
+    expected: pass
+    surface: TEMPORAL-INSTANT
+    view_rule: none
+    note: 'TemporalInstant boundary: an explicitly offset instant (+14:00, the maximum UTC offset) is unambiguously anchored and evaluates positive; ambiguity, not distance, is the violation condition'
+  - file: fa-assertion-envelope-dark.yaml
+    class: FA-ASSERTION
+    inventory: INV-B-1
+    owning_adr: ADR-0116 (Assertions)
+    l1_expected: rejected
+    expected: fail-closed
+    surface: ENGINE-GATE-ENVELOPE
+    view_rule: none
+    runtime_action: CHALLENGE
+    runtime_expected: fail-closed
+    note: 'engine-gate envelope dark path: an unparseable document is refused by both the semantic engine and the behaviour runtime, recorded and never silent (CD-2/CD-3 fail-closed discipline)'

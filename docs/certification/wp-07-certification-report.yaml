@@ -1,0 +1,165 @@
+registerrevision: 1
+registerclasses:
+    - FA-ASSERTION
+    - FA-COLLECTION
+    - FA-ENGRAM
+    - FA-LENS
+    - FA-PERSPECTIVE
+    - FA-RELATIONSHIP
+    - FA-RELATIONSHIP-AGGREGATE
+    - FA-UNDERSTANDING-EVENT
+    - FABRIC-FF-A
+    - FABRIC-FF-B
+    - FABRIC-FF-C
+    - FB-ALIGNMENT-RECORD
+    - FB-BRIDGE-GOVERNANCE-AND-LIFECYCLE-RECORDS
+    - FB-BRIDGE-LATTICE-AGREEMENT
+    - FB-BRIDGE-PER-LEG-POSTURE-RECORDS
+    - FB-GOVERNANCE-RECORDS
+    - FB-TRUST-EVENT-RECORDS
+    - FB-TRUST-POSTURE-RECORD
+    - FC-DARK-TIER-DELETION-RECORDS
+    - FC-DRIFT-OBSERVATION-RECORDS
+    - FC-LIFECYCLE-STATE-RECORDS
+    - FC-RECOVERY-OUTCOME-RECORDS
+    - FC-REHYDRATION-RECORDS
+    - FC-RETENTION-ENFORCEMENT-RECORDS
+    - FC-SNAPSHOT-LAYER-RECORDS
+    - FC-SNAPSHOT-MANIFEST
+    - FC-VERIFICATION-GATE-RECORDS
+    - FD-DISCOVERY-CONTEXT-RECORDS
+    - FD-DISCOVERY-RESULT-RECORDS
+    - FD-DISTRIBUTED-DISCOVERY-RECORDS
+    - FD-EXCHANGE-RECORDS
+    - FD-RANKING-SELECTION-RECORDS
+    - FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS
+    - FE-AGGREGATE-OBSERVATION-RECORDS
+    - FE-ANALYTICS-OBSERVATION-RECORDS
+    - FE-HEALTH-RECORDS
+    - FF-DISSONANCE-CANDIDATE
+    - FF-DISSONANCE-EVIDENCE
+    - FF-EVOLUTION-CANDIDATE
+    - FF-EVOLUTION-EVIDENCE
+    - FF-EVOLUTION-STATE
+    - FF-MATURITY-CANDIDATE
+    - FF-MATURITY-EVIDENCE
+indexentries: 11
+indexcheck:
+    pass: true
+    detail: 11 entries complete, no orphans
+fixtures:
+    - file: assertion-positive-full.yaml
+      expected: accepted
+      expectedrule: ""
+      validatoroutcome: accepted
+      validatorrule: ""
+      provideroutcome: admitted
+      providerrule: ""
+      pass: true
+      detail: ""
+    - file: negative-unknown-field.yaml
+      expected: rejected
+      expectedrule: E-UNKNOWN-FIELD
+      validatoroutcome: rejected
+      validatorrule: E-UNKNOWN-FIELD
+      provideroutcome: rejected
+      providerrule: E-UNKNOWN-FIELD
+      pass: true
+      detail: ""
+    - file: negative-missing-required.yaml
+      expected: rejected
+      expectedrule: E-MISSING-REQUIRED
+      validatoroutcome: rejected
+      validatorrule: E-MISSING-REQUIRED
+      provideroutcome: rejected
+      providerrule: E-MISSING-REQUIRED
+      pass: true
+      detail: ""
+    - file: negative-cardinality.yaml
+      expected: rejected
+      expectedrule: E-CARDINALITY
+      validatoroutcome: rejected
+      validatorrule: E-CARDINALITY
+      provideroutcome: rejected
+      providerrule: E-CARDINALITY
+      pass: true
+      detail: ""
+    - file: negative-ref-untyped.yaml
+      expected: rejected
+      expectedrule: E-REF-TYPING
+      validatoroutcome: rejected
+      validatorrule: E-REF-TYPING
+      provideroutcome: rejected
+      providerrule: E-REF-TYPING
+      pass: true
+      detail: ""
+    - file: negative-ref-wrong-type.yaml
+      expected: rejected
+      expectedrule: E-REF-TYPING
+      validatoroutcome: rejected
+      validatorrule: E-REF-TYPING
+      provideroutcome: rejected
+      providerrule: E-REF-TYPING
+      pass: true
+      detail: ""
+    - file: negative-ref-embedding.yaml
+      expected: rejected
+      expectedrule: E-REF-TYPING
+      validatoroutcome: rejected
+      validatorrule: E-REF-TYPING
+      provideroutcome: rejected
+      providerrule: E-REF-TYPING
+      pass: true
+      detail: ""
+    - file: negative-enum-violation.yaml
+      expected: rejected
+      expectedrule: E-ENUM-MEMBERSHIP
+      validatoroutcome: rejected
+      validatorrule: E-ENUM-MEMBERSHIP
+      provideroutcome: rejected
+      providerrule: E-ENUM-MEMBERSHIP
+      pass: true
+      detail: ""
+    - file: negative-malformed-value.yaml
+      expected: rejected
+      expectedrule: E-MALFORMED-VALUE
+      validatoroutcome: rejected
+      validatorrule: E-MALFORMED-VALUE
+      provideroutcome: rejected
+      providerrule: E-MALFORMED-VALUE
+      pass: true
+      detail: ""
+    - file: negative-yaml-profile-alias.yaml
+      expected: rejected
+      expectedrule: E-YAML-PROFILE
+      validatoroutcome: rejected
+      validatorrule: E-YAML-PROFILE
+      provideroutcome: rejected
+      providerrule: E-YAML-PROFILE
+      pass: true
+      detail: ""
+    - file: negative-version-violation.yaml
+      expected: rejected
+      expectedrule: E-VERSION
+      validatoroutcome: rejected
+      validatorrule: E-VERSION
+      provideroutcome: rejected
+      providerrule: E-VERSION
+      pass: true
+      detail: ""
+pathcertification:
+    pass: true
+    detail: admission, retrieval, supersession and preservation certified
+registerlinkage:
+    pass: true
+    detail: revision 1, class FA-ASSERTION declared in Register
+regenerationcheck:
+    pass: true
+    detail: regenerated artefacts diff empty against the repository
+errortaxonomy:
+    pass: true
+    detail: ET-1 fail closed and ET-2 explicit degradation are type-distinguishable across absent, invalid, duplicate and corrupt probes
+driftcheck:
+    pass: true
+    detail: 'no information outside the Register: regeneration empty, provider verdicts match validator verdicts, index rules contracted'
+pass: true

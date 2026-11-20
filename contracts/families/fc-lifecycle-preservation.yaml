@@ -1,0 +1,958 @@
+# Family F-C — Lifecycle & Preservation Artefacts
+#
+# Owner:            ADR-0140 Determination 2 (inventory).
+# Generation:       all classes deferred (Lifecycle Automation, Recovery and
+#                   Background Processing are TA-01 D-7 exclusions).
+# Derivation:       all nine classes promoted from class-level staged to
+#                   field-level derived by ECOS-F:3:3 (F-C Lifecycle &
+#                   Preservation Cohort Derivation) under the accepted
+#                   ECOS-F:3:1 derivation sequence, in the mandated order
+#                   CCR-STAGE-15 → 16 → 17 → 18 → 19 → 20 → 21 → 22 → 23.
+#                   Owning determinations pinned at derivation time
+#                   (S19..S23 → ADR-0137 D-4, D-5, D-7, D-9, D-10) per the
+#                   ECOS-F:3:1 derivation standard.
+
+family:
+  id: F-C
+  name: Lifecycle & Preservation Artefacts
+  owning_adr: ADR-0140 D-2
+  class_count_declared: 9
+
+classes:
+
+  - id: FC-LIFECYCLE-STATE-RECORDS
+    name: Lifecycle State Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0136 (Lifecycle)
+    owning_determination: >-
+      ADR-0136 D-1 (six-state lifecycle model, nine-signal read-only set,
+      six structural negations, governance-record exemption); D-4 (governance
+      and authority record persistence); D-11 (governance-bound transitions
+      and recorded posture); ACA-09 D-8 crosswalk (IA-08 Engram lifecycle
+      plane separation)
+    derivation_source: >-
+      ADR-0136 D-1, D-4 and D-11 with the ACA-09 D-8 crosswalk; promoted
+      from CCR-STAGE-15 to field-level derived by ECOS-F:3:3 (critical-path
+      class).
+    classification:
+      grade: retained-operational
+      basis: >-
+        ADR-0136 D-3 lifecycle-records row: lifecycle act records persist as
+        governance records of the acts themselves (the R-2 pattern,
+        ADR-0129), under estate retention policy. D-11 grounds the recorded
+        posture — operational transitions (Ageing, Decaying, tier migration)
+        remain fully recorded where the estate's policy records them, and
+        governance-bound transitions (Archive, Delete) persist as governance
+        records of those acts. Never ephemeral (D-3 closing rule).
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Subject Artefact
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FA-ASSERTION, FA-RELATIONSHIP, FA-COLLECTION, FA-ENGRAM]
+        value_rule: >-
+          non-empty RecordReference mapping carrying target_class (IR-4).
+          Subject set is the ADR-0136 D-1 applicability set — the knowledge
+          artefacts the lifecycle governs. Governance records are exempt
+          from lifecycle observation and are never subjects (D-1 exemption;
+          D-4).
+        notes: >-
+          One lifecycle record observes one subject artefact. Provenance
+          attaches to its artefact and is not itself a lifecycle subject
+          class in the register; the typed target set is closed to the four
+          register classes D-1 names as lifecycle participants.
+      - name: Lifecycle Stage
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Active, Ageing, Decaying, Review, Archive, Rehydrate-or-Delete]
+        enum_authority: >-
+          ADR-0136 D-1 six-state lifecycle model (F:12.2 ratified),
+          transcribed verbatim.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+        notes: >-
+          Value-carrying observation only: the record observes and records
+          the subject's stage. It never transitions the subject and never
+          applies any lifecycle consequence (D-1 negations; D-11).
+      - name: Observed Signals
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping whose value may be empty where no signal is yet
+          observed. Signal families limited to the D-1 ratified read-only
+          set: usage signals (last used, last referenced, last traversed),
+          confidence signals (confidence decline under the ADR-0117
+          doctrine), relationship signals (relationship decline under the
+          ADR-0118 doctrine) and governance signals (supersession,
+          contradiction pressure per ADR-0132 read-only, governance status,
+          review age).
+        notes: >-
+          Signal formality is deliberately deferred — the D-1 signal set is
+          informal pending F12-FC2's future vitality standards (ADR-0136
+          F-5; monitoring item O-4). The four-family set itself is ratified
+          and is not extended here.
+      - name: Stage Recorded At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: >-
+          Grounds the D-1 review-age signal and the D-11 recorded posture —
+          lifecycle observation is recorded, never ambient.
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: Signals are read-only observations — the record never mutates its subject, never evaluates meaning and never triggers a transition (ADR-0136 D-1 signal doctrine; D-11).
+      - id: INV-2
+        rule: Governance records are exempt — no lifecycle record ever observes, ages, decays or archives a governance record (ADR-0136 D-1 exemption; D-4).
+      - id: INV-3
+        rule: The six lifecycle negations hold — the record is Not A Fact Status Change, Not A Governance Decision, Not An Acceptance Act, Not A Visibility Outcome, Not A Trust Signal and Not Discovery Behaviour (ADR-0136 D-1, structural).
+      - id: INV-4
+        rule: Engram lifecycle plane separation — IA-08 Engram lifecycle state (dormancy, hydration, materialisation) is a distinct plane from the ADR-0136 knowledge lifecycle; no state in one machine is a state in the other and neither redefines the other (ACA-09 D-8 crosswalk).
+      - id: INV-5
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-15
+    deferral_note: >-
+      Generation stays deferred — Lifecycle Automation is a TA-01 D-7
+      exclusion (F12-FC1 deferred); lifecycle runtime, transition machinery
+      and classification engine remain excluded.
+
+  - id: FC-DARK-TIER-DELETION-RECORDS
+    name: Dark Tier Deletion Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0136 (Lifecycle)
+    owning_determination: >-
+      ADR-0136 D-9 (retention, archival and disposal — deletion is
+      exceptional, governance-authorised, dark-recorded; the Dark Tier holds
+      deletion metadata, not deleted knowledge; dark records are governance
+      records); with D-2 (Dark tier row) and D-3 (deletion records
+      contract-grade)
+    derivation_source: >-
+      ADR-0136 D-9 with D-2 and D-3; promoted from CCR-STAGE-16 to
+      field-level derived by ECOS-F:3:3.
+    classification:
+      grade: full
+      basis: >-
+        ADR-0136 D-3 classifies deletion records as contract-grade (must
+        persist, lineage reconstructable) and D-9 ratifies the deletion
+        metadata triple — reason, authority, timestamp (F:12.10) —
+        verbatim. The record surface is fully determined by the owning
+        record; no residual derivation is owed.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Deleted Artefact Reference
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FA-ASSERTION, FA-RELATIONSHIP, FA-COLLECTION, FA-ENGRAM]
+        value_rule: >-
+          non-empty RecordReference mapping carrying target_class (IR-4),
+          identifying the deleted artefact by identity only.
+        notes: >-
+          Identity reference only — the Dark Tier holds deletion metadata
+          and not the deleted knowledge; no content, materialised form or
+          recoverable copy of the deleted artefact is carried (ADR-0136
+          D-2 Dark row; AR-3). The reference is terminal — its target has
+          no archive state to rehydrate from (ADR-0137 D-7).
+      - name: Deletion Reason
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: ADR-0136 D-9 / D-2 — deletion metadata triple, first element (F:12.10).
+      - name: Deletion Authority
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the governance authority under which
+          the deletion act was performed (ADR-0124 authority model, AB-01).
+        notes: >-
+          Deletion authority is a governance act (ADR-0124); deletion is
+          never lifecycle-automatic (ADR-0136 DD-4; D-9). The record's
+          structure follows the ADR-0124 authority model; formal RBAC and
+          policy mechanics remain deferred to the GOV programme (F7-OQ3).
+      - name: Deletion Timestamp
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: ADR-0136 D-9 / D-2 — deletion metadata triple, third element (F:12.10).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: Proof of deletion, not deleted knowledge — the record carries deletion metadata and never the deleted artefact's content or a recoverable copy (ADR-0136 D-2 Dark row; AR-3).
+      - id: INV-2
+        rule: Dark records are governance records — never aged, decayed or pruned by storage rules; their disposal is a governance act against recorded retention policy (ADR-0136 D-9; F12-OQ3 resolved policy-determined).
+      - id: INV-3
+        rule: Terminality — deletion without a dark-tier record is prohibited, and the dark record is the only deletion record; the deleted knowledge is never resurrected by recovery and has no archive state to rehydrate from (ADR-0136 D-2, D-9; ADR-0137 D-5 no-resurrection, D-7).
+      - id: INV-4
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-16
+    deferral_note: >-
+      Generation stays deferred — Lifecycle Automation and Recovery are
+      TA-01 D-7 exclusions; dark-tier storage mechanics and retention
+      enforcement runtime remain excluded.
+
+  - id: FC-SNAPSHOT-MANIFEST
+    name: Snapshot Manifest
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0137 (Preservation and Recovery)
+    owning_determination: >-
+      ADR-0137 D-3 (the snapshot model — snapshot metadata, artefact counts,
+      version information, dependency ordering, archive references; the
+      snapshot negations; lattice scope)
+    derivation_source: >-
+      ADR-0137 D-3 (Snapshot Manifest block, F:12.5 ratified); promoted
+      from CCR-STAGE-17 to field-level derived by ECOS-F:3:3.
+    classification:
+      grade: retained-operational
+      basis: >-
+        ADR-0136 D-3 closing rule applied: the manifest is preservation
+        machinery record material — governance character is operational,
+        the family is not contract-grade knowledge or a governance record
+        family, and the default for operational records is retained
+        operational, never ephemeral. The snapshot itself is never the
+        authoritative state (ADR-0137 D-3 Snapshot ≠ Authoritative State).
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field; the snapshot identity element of the D-3 manifest metadata.
+      - name: Snapshot Timestamp
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: ADR-0137 D-3 manifest metadata — timestamp (F:12.5).
+      - name: Scope
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. Snapshots are lattice-scoped preservation units
+          (F:12.5); where the estate is a bridge lattice (ADR-0135), records
+          are captured within the bridge estate's own governance boundary
+          and no snapshot construct produces a bridge-level aggregate
+          posture.
+        notes: ADR-0137 D-3 manifest metadata — scope; snapshot scope paragraph.
+      - name: Producer
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping identifying the producing actor and act
+          provenance. Snapshot creation, scheduling and retention are
+          operational acts under estate policy — no governance act is
+          required to snapshot (ADR-0137 D-3 Not A Governance Act).
+        notes: ADR-0137 D-3 manifest metadata — producer.
+      - name: Layer Counts
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping of per-layer artefact counts for the six
+          ratified snapshot layers, for completeness verification —
+          recovery follows the manifest's ordering and verifies layer
+          completeness against the counts (ADR-0137 D-3; D-5 recovery
+          inputs).
+        notes: ADR-0137 D-3 manifest metadata — artefact counts per layer.
+      - name: Captured Versions
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping of the recorded-state versions captured — a
+          completed layer is verified against the manifest's counts and
+          versions (ADR-0137 D-3; D-5).
+        notes: ADR-0137 D-3 manifest metadata — version information.
+      - name: Dependency Ordering
+        type: Sequence
+        element_type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty ordered sequence recording the layer order recovery
+          must follow — the ratified restoration sequence Assertions →
+          Relationships → Collections → Engrams → Governance → Exchange
+          State → Operational (ADR-0137 D-5, F:12.8 manifest-ordered).
+        notes: ADR-0137 D-3 manifest metadata — dependency ordering (Determination 5).
+      - name: Archive References
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-ASSERTION, FA-RELATIONSHIP, FA-COLLECTION, FA-ENGRAM]
+        value_rule: >-
+          list of RecordReference mappings; may be empty. Archived
+          artefacts are not inlined — the archive is referenced, preserved
+          in its archive state (ADR-0137 D-3). An archive reference is a
+          recovery input only against preserved archive state; a reference
+          whose target cannot be verified is reported, never silently
+          skipped (ADR-0137 D-5).
+        notes: ADR-0137 D-3 manifest metadata — archive references.
+    invariants:
+      - id: INV-1
+        rule: Snapshot ≠ authoritative state — the estate's authoritative state is its recorded state (ADR-0136 D-8); a snapshot is a point-in-time preservation copy and the active estate never defers to it as its state (ADR-0137 D-3).
+      - id: INV-2
+        rule: Snapshot acts are operational — snapshot creation, scheduling and retention are never governance acts and never state changes; capturing mutates nothing (ADR-0137 D-3 negations — Not A Governance Act, Not A State Change, Not A Visibility Mechanism, Not A Trust Evaluation).
+      - id: INV-3
+        rule: Archived content is referenced, never inlined (ADR-0137 D-3; D-5 archive-reference eligibility).
+      - id: INV-4
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-17
+    deferral_note: >-
+      Generation stays deferred — Recovery and Background Processing are
+      TA-01 D-7 exclusions; snapshot creation, scheduling and packaging
+      mechanics remain excluded.
+
+  - id: FC-SNAPSHOT-LAYER-RECORDS
+    name: Snapshot Layer Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0137 (Preservation and Recovery)
+    owning_determination: >-
+      ADR-0137 D-3 (the snapshot model — the six ratified layers and their
+      per-layer owning disciplines; snapshot negations)
+    derivation_source: >-
+      ADR-0137 D-3 (layers block, F:12.5 contents ratified at doctrine
+      level); promoted from CCR-STAGE-18 to field-level derived by
+      ECOS-F:3:3.
+    classification:
+      grade: retained-operational
+      basis: >-
+        ADR-0136 D-3 closing rule applied as for FC-SNAPSHOT-MANIFEST:
+        preservation machinery record material, retained operational,
+        never ephemeral. Layer contents are captured as recorded — never
+        re-derived (ADR-0137 D-3).
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Layer
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Assertion, Relationship, Collection, Engram, Governance, Exchange]
+        enum_authority: >-
+          ADR-0137 D-3 six ratified snapshot layers (F:12.5 contents,
+          ratified at doctrine level), transcribed verbatim.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+        notes: >-
+          The Operational restoration stage (ADR-0137 D-5) is Tier 3/4
+          operational state restored or regenerated as recorded state
+          permits — it is not one of the six ratified snapshot layers and
+          is not enumerated here.
+      - name: Manifest Reference
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FC-SNAPSHOT-MANIFEST]
+        value_rule: >-
+          non-empty RecordReference mapping carrying target_class (IR-4),
+          binding the layer record to its governing snapshot manifest.
+        notes: >-
+          Derivation-time structural judgment, disclosed per the work
+          unit's evidence discipline: the binding is not a separately
+          enumerated D-3 manifest element, but it is required by ratified
+          duties — recovery follows the manifest's ordering and verifies
+          layer completeness against the manifest's counts and versions
+          (ADR-0137 D-5), which is only satisfiable if each layer record
+          names its manifest.
+      - name: Captured Material
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping carrying the layer's captured material exactly
+          as recorded, under the per-layer owning disciplines ratified by
+          D-3 — Assertion layer per ADR-0116/ADR-0117 (confidence,
+          governance and provenance as recorded); Relationship layer per
+          ADR-0118/ADR-0119; Collection layer per ADR-0125; Engram layer
+          per ADR-0122/ADR-0123 (Tier 2 material, captured where present);
+          Governance layer per ADR-0136's classification (authority
+          outcomes, review records, audit trails, visibility classification
+          metadata, Trust Posture Records, Alignment Records, event
+          histories, the Bridge Lattice Agreement, bridge governance and
+          lifecycle records, and the Dark Tier deletion records); Exchange
+          layer with the ADR-0130 provenance floor intact.
+        notes: >-
+          Captured as recorded — the layer record is a preservation copy,
+          never a re-derivation of the captured material (ADR-0137 D-3
+          snapshot negations).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: Captured as recorded, never re-derived — layer material is a preservation copy of recorded state; capturing never mutates tier assignments, record grades, lifecycle states, governance state, classifications or trust records (ADR-0137 D-3 Not A State Change).
+      - id: INV-2
+        rule: Engram layer Tier 2 material is captured where present and is not guaranteed identical on regeneration — a regenerated Engram is not identical to the original and drift detection applies (ADR-0122; ADR-0137 D-8, D-9).
+      - id: INV-3
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-18
+    deferral_note: >-
+      Generation stays deferred — Recovery and Background Processing are
+      TA-01 D-7 exclusions; snapshot capture mechanics remain excluded.
+
+  - id: FC-VERIFICATION-GATE-RECORDS
+    name: Verification Gate Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0137 (Preservation and Recovery)
+    owning_determination: >-
+      ADR-0137 D-4 (backup doctrine — verification gates eligibility;
+      an unverified backup is not a recovery input; eligibility is
+      determined by verification, never by recency, convenience or
+      availability; backup contents include verification data and
+      signatures)
+    derivation_source: >-
+      ADR-0137 D-4; promoted from CCR-STAGE-19 to field-level derived by
+      ECOS-F:3:3. Owning determination pinned at derivation per the
+      ECOS-F:3:1 standard (register entry previously cited the ADR-0137
+      responsibility table without a determination pin).
+    classification:
+      grade: full
+      basis: >-
+        ADR-0137 D-4 determines the gate's semantics verbatim: verification
+        gates restoration eligibility (fail-closed), the checked material
+        is the backup's verification data and signatures, and eligibility
+        is never determined by recency, convenience or availability. The
+        act record follows the R-2 binding adopted for preservation act
+        records (ADR-0137 D-12; ADR-0129).
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Backup Reference
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string locating the verified backup package
+        notes: >-
+          A locator, not a RecordReference: backup packages are
+          preservation artefacts, not register record classes, so there is
+          no register class to type against (the ADR-0116 D-5
+          derived-artefact note precedent — preservation packages sit
+          outside the record register).
+      - name: Verification Outcome
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Pass, Fail]
+        enum_authority: >-
+          ADR-0137 D-4 — verification gates eligibility (fail-closed): a
+          backup whose verification or signature check fails is not a
+          recovery input. The binary outcome is the eligibility decision
+          itself; no third outcome is admitted.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+        notes: Fail-closed — an unverified backup is never a recovery input.
+      - name: Checked Material
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the integrity material checked — the
+          backup's verification data and signatures per the ratified backup
+          contents (integrity material for post-restore and pre-restore
+          verification; integrity and origin attestation) — and the checks
+          performed.
+        notes: ADR-0137 D-4 backup contents — verification data and signatures.
+      - name: Gate Recorded At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: >-
+          The act record's timestamp — the R-2 act/outcome binding adopted
+          for preservation act records (ADR-0137 D-12; ADR-0129).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: Fail-closed eligibility — a backup whose verification or signature check fails is not a recovery input; eligibility is determined by verification, never by recency, convenience or availability (ADR-0137 D-4).
+      - id: INV-2
+        rule: The gate never confers authority — verification is an operational act; it creates no governance act, no visibility outcome and no trust evaluation (ADR-0137 D-4 backup negations).
+      - id: INV-3
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-19
+    deferral_note: >-
+      Generation stays deferred — Recovery and Background Processing are
+      TA-01 D-7 exclusions; backup creation, signing and verification
+      mechanics remain excluded.
+
+  - id: FC-RECOVERY-OUTCOME-RECORDS
+    name: Recovery Outcome Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0137 (Preservation and Recovery)
+    owning_determination: >-
+      ADR-0137 D-5 (recovery mechanics — the restoration sequence,
+      fail-closed recovery inputs, the ADR-0136 never-recomputes constraints
+      executed verbatim, partial recovery posture, recovery ≠ rehydration);
+      with ADR-0136 D-8 (recovery-state doctrine — recovery restores
+      recorded state and never recomputes) as the governing doctrine
+    derivation_source: >-
+      ADR-0137 D-5 with ADR-0136 D-8; promoted from CCR-STAGE-20 to
+      field-level derived by ECOS-F:3:3. Owning determination pinned at
+      derivation per the ECOS-F:3:1 standard (register entry previously
+      cited the ADR-0137 responsibility table without a determination pin).
+    classification:
+      grade: full
+      basis: >-
+        ADR-0137 D-5 determines the recovery record's semantics verbatim —
+        ordered restoration, fail-closed inputs, the never-recomputes
+        constraints, the partial-recovery posture and the outcome recording.
+        The outcome record binds act and outcome per the R-2 pattern
+        (ADR-0137 D-12; ADR-0129).
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Recovery Inputs
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the fail-closed admissible inputs
+          consumed — verified backups (D-4 eligibility), snapshot manifests
+          (dependency ordering and completeness counts), archive references
+          valid against preserved archive state, and recorded state.
+          Recovery consumes recorded state and never synthesises state to
+          fill a gap.
+        notes: ADR-0137 D-5 recovery inputs (fail-closed eligibility).
+      - name: Restored Layers
+        type: Sequence
+        element_type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          ordered sequence; may be empty where nothing has yet been
+          restored. Each element records one restored layer in the ratified
+          restoration order (Assertions → Relationships → Collections →
+          Engrams → Governance → Exchange State → Operational), with its
+          restored state and verification result; a completed layer is
+          verified against the manifest's counts and versions. Engrams are
+          restored where recorded and regenerable where absent (regeneration
+          recorded per ADR-0137 D-8).
+        notes: >-
+          The restored record trail reproduces the record trail, never a
+          new one — the R-2 act/outcome binding (ADR-0136 D-8; ADR-0137
+          D-12; ADR-0129).
+      - name: Recovery Outcome State
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Complete, Partial]
+        enum_authority: >-
+          ADR-0137 D-5 partial-recovery posture — ordered layers permit
+          partial restoration; while recovery is incomplete the estate
+          operates fail-closed and absent layers are absent, never
+          presumed. The binary outcome state is that posture's recorded
+          form; no third state is admitted.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+        notes: Partial is recorded, never repaired silently — what does not pass verification is reported.
+      - name: Reported Anomalies
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping of reported anomalies; may be empty when recovery
+          completed with none. Failures, unverifiable archive references
+          and verification shortfalls are reported, never silently repaired
+          or skipped (ADR-0137 D-5).
+        notes: Anomalies are recorded evidence of what did not verify — never repaired in place.
+      - name: Recovery Recorded At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: The R-2 act/outcome binding timestamp (ADR-0137 D-12; ADR-0129).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: The ADR-0136 never-recomputes list binds the outcome verbatim — no re-evaluation of trust, no re-derivation of status, no re-classification of visibility, no re-acceptance, no resurrection, no silent regeneration (ADR-0137 D-5 executing ADR-0136 D-8; AB-01).
+      - id: INV-2
+        rule: Recovery is not rehydration — recovery restores recorded state including archive state; rehydration is a separate governance-authorised act (ADR-0137 D-5, D-7).
+      - id: INV-3
+        rule: No synthesis — recovery consumes recorded state only and never synthesises state to fill a gap; absent layers are absent, never presumed (ADR-0137 D-5).
+      - id: INV-4
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-20
+    deferral_note: >-
+      Generation stays deferred — Recovery and Background Processing are
+      TA-01 D-7 exclusions; restoration mechanics remain excluded.
+
+  - id: FC-REHYDRATION-RECORDS
+    name: Rehydration Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0137 (Preservation and Recovery)
+    owning_determination: >-
+      ADR-0137 D-7 (rehydration behaviour — governance-authorised return of
+      an archived artefact to the active fabric; the act record contents —
+      who authorised, when, what was rehydrated, act and outcome bound;
+      rehydration never-list)
+    derivation_source: >-
+      ADR-0137 D-7 (executing ADR-0136 Determinations 1 and 2); promoted
+      from CCR-STAGE-21 to field-level derived by ECOS-F:3:3. Owning
+      determination pinned at derivation per the ECOS-F:3:1 standard
+      (register entry previously cited the ADR-0137 responsibility table
+      without a determination pin).
+    classification:
+      grade: full
+      basis: >-
+        ADR-0137 D-7 determines the act record's contents verbatim — who
+        authorised, when, what was rehydrated, with the act and its outcome
+        bound (the R-2 pattern, ADR-0129); the record is a governance
+        record of the act. No residual derivation is owed.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Rehydrated Artefact
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FA-ASSERTION, FA-RELATIONSHIP, FA-COLLECTION, FA-ENGRAM]
+        value_rule: >-
+          non-empty RecordReference mapping carrying target_class (IR-4),
+          identifying the archived artefact returned to the active fabric.
+          Deleted knowledge is never rehydratable — a dark record is
+          terminal and deleted knowledge has no archive state to rehydrate
+          from (ADR-0137 D-7 never-list).
+        notes: The "what was rehydrated" element of the D-7 act record.
+      - name: Authorised By
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the governance authorisation under
+          the estate's recorded policy — rehydration remains
+          governance-authorised (rehydrate ≠ governance-free; ADR-0136
+          D-2; ADR-0137 D-7).
+        notes: The "who authorised" element of the D-7 act record.
+      - name: Rehydrated At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: The "when" element of the D-7 act record.
+      - name: Act Outcome
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the act's outcome with the act and
+          outcome bound (the R-2 pattern, ADR-0129) — participation
+          restored (the ADR-0137 D-6 excluded surfaces re-include the
+          artefact), storage tier moved Archive to the estate-policy
+          restored tier, lifecycle resumed as the artefact's records record
+          (ADR-0136 D-8), and everything doctrinal unchanged — identity,
+          canonical content, authority, acceptance and classification
+          remain exactly as recorded.
+        notes: >-
+          Doctrinal standing is a standing invariant of the act outcome,
+          not a recomputed field: the outcome records what changed
+          (participation, tier, resumed lifecycle state) and affirms what
+          did not.
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: Rehydration re-adjudicates nothing — no re-acceptance, no re-derivation of Fact Status, no re-classification of visibility, no re-evaluation of trust or alignment, no widening of visibility (ADR-0137 D-7 never-list; ADR-0136 D-2 rehydration clause).
+      - id: INV-2
+        rule: Rehydration ≠ recovery — recovery restores recorded state including archive state; rehydration moves an artefact from archive to active participation and nothing in recovery performs it implicitly (ADR-0137 D-5, D-7).
+      - id: INV-3
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-21
+    deferral_note: >-
+      Generation stays deferred — Recovery is a TA-01 D-7 exclusion;
+      rehydration operational mechanics remain excluded.
+
+  - id: FC-DRIFT-OBSERVATION-RECORDS
+    name: Drift Observation Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0137 (Preservation and Recovery)
+    owning_determination: >-
+      ADR-0137 D-9 (engram drift detection — F12-OQ5 resolved
+      discipline-determined; the drift-observation discipline: recorded
+      understanding material only as admissible evidence, the recorded
+      drift observation, review routing, the drift never-list, comparison
+      method deliberately estate policy)
+    derivation_source: >-
+      ADR-0137 D-9; promoted from CCR-STAGE-22 to field-level derived by
+      ECOS-F:3:3. Owning determination pinned at derivation per the
+      ECOS-F:3:1 standard (register entry previously cited the ADR-0137
+      responsibility table without a determination pin).
+    classification:
+      grade: retained-operational
+      basis: >-
+        ADR-0137 D-9 states the grade verbatim: a drift observation is a
+        recorded operational record of what was compared, what evidence was
+        consumed and what divergence was observed, retained per estate
+        policy (ADR-0136's retained-operational class).
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Compared Engram
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FA-ENGRAM]
+        value_rule: >-
+          non-empty RecordReference mapping carrying target_class (IR-4),
+          identifying the regenerated Engram under comparison.
+        notes: The "what was compared" element of the D-9 drift observation.
+      - name: Consumed Evidence
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the evidence consumed — recorded
+          understanding material only: derivation instructions,
+          understanding provenance and Understanding Event records
+          (ADR-0137 D-8's preserved material). No comparison against
+          unrecorded state; no inference from confidence or usage signals
+          as drift evidence (those are lifecycle signals under ADR-0136
+          D-1, consumed read-only and distinct).
+        notes: The "what evidence was consumed" element of the D-9 drift observation.
+      - name: Observed Divergence
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording what divergence was observed. The
+          comparison method — similarity models, metrics and thresholds —
+          is deliberately estate policy (ADR-0137 D-9); formal
+          drift-comparison standards remain deferred unowned as
+          CAND-0144-NQ1.
+        notes: >-
+          The "what divergence was observed" element of the D-9 drift
+          observation. The corpus fixes the admissible evidence, the
+          record, the routing and the prohibitions — deliberately not the
+          algorithm.
+      - name: Review Routing
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording where the observation was routed —
+          review candidacy under the ADR-0136 lifecycle, Synthesis refresh
+          consideration under the ADR-0115 seam, or mesh re-evaluation
+          only where its ratified triggers apply (ADR-0132; the trigger
+          set is closed and not extended by drift observations). Never
+          auto-mutation.
+        notes: The "what drift may cause" element of the D-9 discipline — routing, never correction.
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: Drift is detected and recorded, never auto-corrected — the observation routes to review and never mutates the Engram or any record (ADR-0137 D-9).
+      - id: INV-2
+        rule: Drift never changes the Engram's acceptance state, Fact Status, knowledge, visibility classifications or trust/alignment records (ADR-0137 D-9 drift never-list; AB-01, AB-02, AB-03).
+      - id: INV-3
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-22
+    deferral_note: >-
+      Generation stays deferred — Recovery and Background Processing are
+      TA-01 D-7 exclusions; drift-comparison mechanics remain excluded
+      (CAND-0144-NQ1 deferred unowned).
+
+  - id: FC-RETENTION-ENFORCEMENT-RECORDS
+    name: Retention Enforcement Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0137 (Preservation and Recovery)
+    owning_determination: >-
+      ADR-0137 D-10 (retention, disposal and dark-tier enforcement — the
+      enforcement pipeline from recorded policy through operational
+      schedules, evaluation and policy-authorised disposal; enforcement
+      never decides, never changes doctrine and fails closed toward
+      preservation; dark records never aged, pruned or expired by
+      enforcement)
+    derivation_source: >-
+      ADR-0137 D-10 (executing the ADR-0136 D-9 resolution of F12-OQ3);
+      promoted from CCR-STAGE-23 to field-level derived by ECOS-F:3:3.
+      Owning determination pinned at derivation per the ECOS-F:3:1
+      standard (register entry previously cited the ADR-0137
+      responsibility table without a determination pin).
+    classification:
+      grade: retained-operational
+      basis: >-
+        ADR-0136 D-3 closing rule applied: enforcement act records are
+        operational records of policy execution, retained under estate
+        retention policy, never ephemeral. Disposal acts against
+        governance records persist as governance records of those acts
+        (ADR-0136 D-4, D-9).
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Enforcement Act
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping binding the enforcement act with its inputs and
+          its outcome (the R-2 pattern, ADR-0129) — the scheduled
+          evaluation performed, against which record classes and recorded
+          policy.
+        notes: ADR-0137 D-10 enforcement pipeline — machinery stages, evaluates and executes.
+      - name: Policy Basis
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the recorded governance policy
+          executed — a faithful execution of policy, never an amendment of
+          it (ADR-0137 D-10). Absent policy, ambiguous policy or evaluation
+          failure means retention.
+        notes: >-
+          Retention durations are recorded estate policy (ADR-0136 D-9 —
+          policy-determined, no universal schedule); enforcement executes
+          recorded policy and manufactures none.
+      - name: Act Outcome
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Disposal Executed, Candidate Surfaced, Retained]
+        enum_authority: >-
+          ADR-0137 D-10 enforcement boundaries — disposal executed only
+          where policy authorises; enforcement may surface candidates for
+          governance disposal and never performs the disposal itself;
+          absent policy, ambiguous policy or evaluation failure means
+          retain (fail-closed toward preservation). The three-outcome set
+          is those ratified postures.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+        notes: Fail-closed — silence retains; enforcement never defaults to disposal.
+      - name: Evaluated Records
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping of the records evaluated in the act; may be empty where
+          the evaluation admitted none. Governance-record disposal appears
+          only as references to executed governance acts — enforcement may
+          surface candidates for governance disposal and never performs
+          the disposal itself (ADR-0137 D-10).
+        notes: >-
+          Evaluated-record detail is carried as record material under the
+          enforcement act, not as typed register references — the evaluated
+          population is estate data, not a register class surface.
+      - name: Evaluated At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: The R-2 act/outcome binding timestamp (ADR-0137 D-12; ADR-0129).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: Enforcement fails closed toward preservation — absent policy, ambiguous policy or evaluation failure means retain; silence retains; enforcement never defaults to disposal; enforcement errors are recorded, never silent (ADR-0137 D-10).
+      - id: INV-2
+        rule: Enforcement never decides — machinery stages, evaluates and executes; governance-record disposal decisions are governance acts (ADR-0124; ADR-0136 D-4, D-9) — enforcement may surface candidates and never performs the disposal itself.
+      - id: INV-3
+        rule: Enforcement never changes doctrine — no enforcement act changes a record's grade, storage tier, lifecycle state, visibility classification, trust record or governance state; retention enforcement is not a lifecycle actor (ADR-0137 D-10).
+      - id: INV-4
+        rule: Dark records are never aged, pruned or expired by enforcement-side rules, and no enforcement schedule may dispose a dark record without the governance act behind it (ADR-0137 D-10 dark-tier operational handling).
+      - id: INV-5
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-23
+    deferral_note: >-
+      Generation stays deferred — Lifecycle Automation is a TA-01 D-7
+      exclusion; retention-enforcement runtime remains excluded
+      (F12-OQ3's operational dimension).

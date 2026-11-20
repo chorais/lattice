@@ -1,0 +1,15 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-neg-unknown-from-class
+  kind: fail-closed
+  surface: Q9-3
+  ia04: ["§3"]
+  note: A FROM target resolving to no register class fails closed.
+request:
+  from:
+    - FA-NOSUCH
+expect:
+  et: ET-1
+  rule: E-UNKNOWN-FIELD

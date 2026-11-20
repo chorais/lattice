@@ -1,0 +1,22 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-positive-shape-headers
+  kind: positive
+  surface: Q9-10
+  ia04: ["§15"]
+  note: The headers scope emits revision/type/id (§15.5).
+seed:
+  - assertion-positive-full.yaml
+request:
+  from:
+    - FA-ASSERTION
+  as: headers
+expect:
+  et: none
+  as: headers
+  count: 1
+  enumerated: 1
+  visibility_evaluated: 1
+  results_omitted: false

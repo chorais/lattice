@@ -1,0 +1,21 @@
+# Generated behavioural fixture (behaviourgen). DO NOT EDIT.
+# ECOS-F:5:1 behavioural corpus (INV-B-1; ECOS-F:5:0 D-5 strategy).
+# class: FB-TRUST-POSTURE-RECORD · surface: INV-6 · l1_expected: accepted · expected: pass
+# source posture: layer-1 positive fixture fb-trust-posture-record-positive-full.yaml (mechanical mutation)
+# view rule: none
+# runtime action: INHERIT · runtime expected: violation
+# note: trust inference boundary: symmetric inheritance — deriving the subject→holder posture from the recorded holder→subject posture — is a prohibited-inference violation (ADR-0134 D-4 named failure)
+revision: 11
+type: FB-TRUST-POSTURE-RECORD
+object:
+  Id: fb-trust-posture-record-001
+  Holder: fb-holder-001
+  Subject: fb-subject-001
+  Trust Level: None
+  Trust Confidence: 0.86
+  Agreement Basis:
+    note: Agreement Basis
+  Lineage:
+    note: Lineage
+  Posture Status: Active
+  Metadata: {}

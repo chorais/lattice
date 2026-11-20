@@ -1,0 +1,17 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-neg-sort-bad-direction
+  kind: fail-closed
+  surface: Q9-8
+  ia04: ["§13"]
+  note: SORT direction outside the closed asc/desc enumeration fails closed.
+request:
+  from:
+    - FA-ASSERTION
+  sort:
+    - id sideways
+expect:
+  et: ET-1
+  rule: E-ENUM-MEMBERSHIP

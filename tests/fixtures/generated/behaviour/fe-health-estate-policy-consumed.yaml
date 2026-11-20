@@ -1,0 +1,23 @@
+# Generated behavioural fixture (behaviourgen). DO NOT EDIT.
+# ECOS-F:5:1 behavioural corpus (INV-B-1; ECOS-F:5:0 D-5 strategy).
+# class: FE-HEALTH-RECORDS · surface: INV-9 · l1_expected: accepted · expected: pass
+# source posture: layer-1 positive fixture fe-health-records-positive-full.yaml (mechanical mutation)
+# view rule: none
+# runtime action: ESTATE-POLICY · runtime expected: held
+# note: estate consumption: the vitality, retention and decay policy surfaces declared in the basis are consumed as evaluation inputs for the event; policy values are never evaluated into grants (X-12 disposition; ECOS-F:5:3 S-3)
+revision: 11
+type: FE-HEALTH-RECORDS
+object:
+  Id: fe-health-records-001
+  Observation Inputs:
+    - target_class: FB-GOVERNANCE-RECORDS
+      identifier: fb-governance-records-000
+  Indicator Outcome:
+    note: Indicator Outcome
+  Drift Consumption Posture: {}
+  Record Classification: Retained-Operational
+  Estate Policy Basis:
+    vitality: governed
+    retention: governed
+    decay: governed
+  Metadata: {}

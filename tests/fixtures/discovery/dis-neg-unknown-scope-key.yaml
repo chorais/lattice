@@ -1,0 +1,19 @@
+# ECOS-F:6:4 discovery corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: dis-neg-unknown-scope-key
+  kind: fail-closed
+  surface: B8-1
+  ia04: []
+  note: Unknown key inside the scope mapping; ET-1, no record persisted.
+request:
+  request: dis-neg-unknown-scope-key
+  scope:
+    classes:
+      - FA-ASSERTION
+    from: x
+expect:
+  et: ET-1
+  rule: E-UNKNOWN-FIELD
+  record_persisted: false

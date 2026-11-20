@@ -1,0 +1,20 @@
+# Generated behavioural fixture (behaviourgen). DO NOT EDIT.
+# ECOS-F:5:1 behavioural corpus (INV-B-1; ECOS-F:5:0 D-5 strategy).
+# class: FE-HEALTH-RECORDS · surface: OBS-V-01-D · l1_expected: accepted · expected: observation
+# source posture: layer-1 positive fixture fe-health-records-positive-full.yaml (mechanical mutation)
+# view rule: empty
+# runtime action: ESTATE-POLICY · runtime expected: held
+# note: estate ghost posture (OBS-V-01-D): evaluated against an empty corpus view the Observation Inputs typed reference resolves to no realised record and is recorded as an observation, never a refusal and never a correction
+revision: 11
+type: FE-HEALTH-RECORDS
+object:
+  Id: fe-health-records-001
+  Observation Inputs:
+    - target_class: FB-GOVERNANCE-RECORDS
+      identifier: fb-governance-records-000
+  Indicator Outcome:
+    note: Indicator Outcome
+  Drift Consumption Posture: {}
+  Record Classification: Retained-Operational
+  Estate Policy Basis: {}
+  Metadata: {}

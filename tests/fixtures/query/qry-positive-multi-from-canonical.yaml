@@ -1,0 +1,30 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-positive-multi-from-canonical
+  kind: positive
+  surface: Q9-3
+  ia04: ["§3", "§10"]
+  note: Multi-class FROM union deduplicates and canonically orders classes and results.
+seed:
+  - assertion-positive-full.yaml
+  - fa-collection-positive-full.yaml
+request:
+  from:
+    - FA-COLLECTION
+    - FA-ASSERTION
+  as: ids
+expect:
+  et: none
+  as: ids
+  classes:
+    - FA-ASSERTION
+    - FA-COLLECTION
+  count: 2
+  enumerated: 2
+  visibility_evaluated: 2
+  result_ids:
+    - asrt-positive-001
+    - fa-collection-001
+  results_omitted: false

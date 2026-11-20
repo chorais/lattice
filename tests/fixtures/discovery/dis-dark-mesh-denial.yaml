@@ -1,0 +1,30 @@
+# ECOS-F:6:4 discovery corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: dis-dark-mesh-denial
+  kind: visibility-denial
+  surface: B8-4
+  ia04: []
+  note: Mesh-classified seed is denied by the B-7 reservation gate at access;
+    denial counted content-free, never content-identified.
+seed:
+  - assertion-positive-full.yaml
+  - seeds/mesh-assertion.yaml
+request:
+  request: dis-dark-mesh-denial
+  scope:
+    classes:
+      - FA-ASSERTION
+expect:
+  et: none
+  denial: false
+  enumerated: 2
+  visibility_denied: 1
+  evaluated: 1
+  results: 1
+  result_refs:
+    - FA-ASSERTION/asrt-positive-001
+  scope_classes:
+    - FA-ASSERTION
+  record_persisted: true

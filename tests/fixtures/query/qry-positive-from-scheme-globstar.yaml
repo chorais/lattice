@@ -1,0 +1,26 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-positive-from-scheme-globstar
+  kind: positive
+  surface: Q9-3
+  ia04: ["§3"]
+  note: URI-shaped FROM target resolves through the Scoped Read-Path Enumeration.
+seed:
+  - assertion-positive-full.yaml
+request:
+  from:
+    - assertion://**
+  as: ids
+expect:
+  et: none
+  as: ids
+  classes:
+    - FA-ASSERTION
+  count: 1
+  enumerated: 1
+  visibility_evaluated: 1
+  result_ids:
+    - asrt-positive-001
+  results_omitted: false

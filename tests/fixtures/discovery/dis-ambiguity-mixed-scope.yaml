@@ -1,0 +1,33 @@
+# ECOS-F:6:4 discovery corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: dis-ambiguity-mixed-scope
+  kind: ambiguity
+  surface: B8-4
+  ia04: []
+  note: Mixed-scope ambiguity — one admitted record and one gate-refused
+    record in a single execution; admitted content is carried, denied content
+    is counted content-free.
+seed:
+  - assertion-positive-full.yaml
+  - fa-relationship-positive-full.yaml
+request:
+  request: dis-ambiguity-mixed-scope
+  scope:
+    classes:
+      - FA-RELATIONSHIP
+      - FA-ASSERTION
+expect:
+  et: none
+  denial: false
+  enumerated: 2
+  visibility_denied: 1
+  evaluated: 1
+  results: 1
+  result_refs:
+    - FA-ASSERTION/asrt-positive-001
+  scope_classes:
+    - FA-ASSERTION
+    - FA-RELATIONSHIP
+  record_persisted: true

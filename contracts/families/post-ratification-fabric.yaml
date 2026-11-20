@@ -1,0 +1,289 @@
+# Post-Ratification Fabric Classes — Register Entries
+#
+# IMPORTANT LABEL DISCIPLINE: the "FF-" identifiers below are FABRIC FAMILY
+# labels from ADR-0142/ADR-0143 (fabric family classes). They are NOT members
+# of ADR-0140 family F-F (Evolution, Maturity & Dissonance — see
+# ff-evolution-maturity-dissonance.yaml). The identical prefix is a known
+# label collision, recorded here and in the WP-04 execution record (OBS-2;
+# routed to IC-2 review by ECOS-F:3:4 — no label rename is authorised).
+#
+# Derivation: FF-A received an explicit No-Derivation-Owed determination by
+#             ECOS-F:3:4 (ADR-0142 D-8 grants identity semantics only — no
+#             stored record class exists and no future derivation obligation
+#             attaches). FF-B and FF-C were promoted from class-level staged
+#             to field-level derived by ECOS-F:3:4 under the accepted
+#             ECOS-F:3:1 derivation sequence, in the mandated order
+#             CCR-STAGE-8 → 41 → 42 → 9..11 → 12..14 → 40, with FF-B
+#             preceding FF-C (the membership record references the
+#             advertisement record).
+# Generation: all classes deferred — federation and mesh operation are
+#             standing pauses (TA-01 D-7).
+
+family:
+  id: FABRIC
+  name: Post-Ratification Fabric Classes (ADR-0142 / ADR-0143)
+  owning_adr: ADR-0142 (Fabric Identity and Capability Advertisement); ADR-0143 (Membership)
+  class_count_declared: 3
+
+classes:
+
+  - id: FABRIC-FF-A
+    name: Fabric Identity (Fabric Family FF-A)
+    status: determined-no-derivation
+    generation: deferred
+    owning_adr: ADR-0142 (Fabric Identity)
+    owning_determination: >-
+      ADR-0142 D-8 — FF-A carries fabric identity semantics only; it defines
+      identity constructs consumed by FF-B, FF-C and every estate-scoped
+      surface, and grants no stored record class
+    derivation_source: >-
+      ADR-0142 D-8 identity discipline; determination recorded by ECOS-F:3:4
+      under the mandated final position of the ECOS-F:3:4 derivation order.
+    classification:
+      grade: not-transcribed
+      basis: >-
+        Identity discipline class with no stored record class (ADR-0142
+        D-8); no field-level derivation is owed.
+    field_derivation: not-applicable
+    determination: >-
+      No-Derivation-Owed (ECOS-F:3:4). ADR-0142 D-8 grants FF-A identity
+      semantics only: fabric and node identity constructs consumed by other
+      surfaces. No stored record class is ratified, no field surface exists
+      to derive, and no future derivation obligation attaches. Destination:
+      CCR-STAGE-40 closed as determined; IC-1 coverage for this reference is
+      satisfied by determination, not by derivation.
+    staging_ref: CCR-STAGE-40
+
+  - id: FABRIC-FF-B
+    name: Capability Advertisement Record (Fabric Family FF-B)
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0142 (Capability Advertisement)
+    owning_determination: >-
+      ADR-0142 D-8 Capability Advertisement Record structure (Advertisement
+      Id, Fabric Id, Node Id, Advertised Capabilities, Advertisement State,
+      Provenance, Metadata) transcribed verbatim; D-2 closed five-capability
+      set; F9-FC9 whole-MCD granularity resolution
+    derivation_source: >-
+      ADR-0142 D-8 (record structure) and D-2 (capability set); promoted
+      from CCR-STAGE-41 to field-level derived by ECOS-F:3:4. Register
+      correction: the staged entry recorded ADR-0143 as owning ADR; the
+      record grant is ADR-0142 D-8 (disclosed in the ECOS-F:3:4 register
+      amendment record).
+    classification:
+      grade: full
+      basis: >-
+        ADR-0142 D-8 transcribes the Capability Advertisement Record
+        structure verbatim; the field surface follows that table with the
+        D-2 closed capability set.
+    fields:
+      - name: Advertisement Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field (ADR-0142 D-8).
+      - name: Fabric Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty FF-A fabric identity scalar (ADR-0142 D-8; ADR-0142
+          identity discipline). FF-A has no stored record class, so the
+          field carries the identity value rather than a typed reference.
+      - name: Node Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty FF-A node identity scalar (ADR-0142 D-8; ADR-0142
+          identity discipline). FF-A has no stored record class, so the
+          field carries the identity value rather than a typed reference.
+      - name: Advertised Capabilities
+        type: Sequence
+        element_type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        enum: [Knowledge Stewardship, Synaptic, Discovery, Understanding, Mesh Re-Evaluation]
+        enum_authority: >-
+          ADR-0142 D-2 closed five-capability set, transcribed verbatim
+          (whole-MCD granularity per the F9-FC9 resolution).
+        value_rule: >-
+          sequence of capability identifiers drawn from the closed set above;
+          a subset of the set. May be empty only where the emptiness is
+          itself a recorded withdrawal event (INV-2).
+        notes: >-
+          Whole-MCD granularity — advertisement is at the managed-content-
+          domain level, never per-artefact (ADR-0142 F9-FC9).
+      - name: Advertisement State
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Active, Withdrawn]
+        enum_authority: ADR-0142 D-8 advertisement state set, transcribed verbatim.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Provenance
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping under the ADR-0142 automation-provenance
+          discipline — recorded-not-enumerated vocabulary; record structure
+          and serialisation are successor concerns.
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational metadata only (ADR-0142 D-8
+          Metadata row) — never semantic and never carrying.
+    invariants:
+      - id: INV-1
+        rule: >-
+          Whole-MCD granularity — capabilities are advertised at the
+          managed-content-domain level, never per-artefact (ADR-0142
+          F9-FC9).
+      - id: INV-2
+        rule: >-
+          Never silently empty — an advertisement whose capability set is
+          empty exists only as a recorded withdrawal event, never as an
+          unadvertised standing state (ADR-0142 D-8).
+      - id: INV-3
+        rule: >-
+          State changes are recorded acts — a state transition from Active to
+          Withdrawn is a recorded act, never a silent replacement of the
+          record (ADR-0142 D-8 state discipline).
+      - id: INV-4
+        rule: >-
+          Fabric participation record, not a governance record — the
+          advertisement never exercises governance authority and is exempt
+          from nothing; it is an operational participation surface
+          (ADR-0142 D-8).
+      - id: INV-5
+        rule: >-
+          Lifecycle mechanics are FF-C's — advertisement lifecycle handling
+          (joining, sleeping, retiring) is discharged by the FF-C Membership
+          Record, not by this surface (ADR-0143 D-9).
+      - id: INV-6
+        rule: Single canonical identity — exactly one Advertisement Id field
+          value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-41
+
+  - id: FABRIC-FF-C
+    name: Membership Record (Fabric Family FF-C)
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0143 (Membership)
+    owning_determination: >-
+      ADR-0143 D-9 Membership Record structure (Membership Record Id, Fabric
+      Id, Node Id, Membership State, Advertisement Reference, Provenance,
+      Metadata) transcribed verbatim; D-2 closed seven-state membership set;
+      one record per (Fabric Id, Node Id); lease is not a contract class;
+      advertisement lifecycle discharged here
+    derivation_source: >-
+      ADR-0143 D-9 (record structure) and D-2 (membership state set);
+      promoted from CCR-STAGE-42 to field-level derived by ECOS-F:3:4.
+    classification:
+      grade: full
+      basis: >-
+        ADR-0143 D-9 transcribes the Membership Record structure verbatim;
+        the field surface follows that table with the D-2 closed state set.
+    fields:
+      - name: Membership Record Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field (ADR-0143 D-9).
+      - name: Fabric Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty FF-A fabric identity scalar (ADR-0143 D-9; ADR-0142
+          identity discipline). FF-A has no stored record class, so the
+          field carries the identity value rather than a typed reference.
+      - name: Node Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty FF-A node identity scalar (ADR-0143 D-9; ADR-0142
+          identity discipline). FF-A has no stored record class, so the
+          field carries the identity value rather than a typed reference.
+      - name: Membership State
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Joining, Operating, Sleeping, Dormant, Unreachable, Retiring, Retired]
+        enum_authority: ADR-0143 D-2 closed seven-state membership set, transcribed verbatim.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Advertisement Reference
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FABRIC-FF-B]
+        value_rule: >-
+          non-empty RecordReference mapping carrying target_class (IR-4)
+          identifying the node's Capability Advertisement Record (ADR-0143
+          D-9).
+        notes: >-
+          Newly crystallised typed edge (ECOS-F:3:4): the membership record
+          references the advertisement it carries forward; advertisement
+          lifecycle mechanics are discharged here (ADR-0143 D-9).
+      - name: Provenance
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. Recorded-not-enumerated vocabulary; record
+          structure and serialisation are successor concerns.
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only, never
+          semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          One record per (Fabric Id, Node Id) — membership is unique per
+          fabric-node pair; no duplicate membership records exist (ADR-0143
+          D-9).
+      - id: INV-2
+        rule: >-
+          Membership is not capability advertisement — the membership record
+          carries the advertisement reference; it never re-expresses or
+          redefines advertised capability (ADR-0143 D-9).
+      - id: INV-3
+        rule: >-
+          Silence is not retirement — lease expiry never terminates
+          membership; membership ends only through recorded state transition
+          to Retired (ADR-0143 D-2 silence discipline).
+      - id: INV-4
+        rule: >-
+          Standing persists across planned absence — planned withdrawal,
+          dormancy and unreachability leave membership standing; the record
+          persists through those states (ADR-0143 D-2).
+      - id: INV-5
+        rule: >-
+          State changes are recorded acts — membership state transitions are
+          recorded, never silent (ADR-0143 D-2/D-9).
+      - id: INV-6
+        rule: >-
+          Membership is not trust, visibility, placement or authority — the
+          membership record grants none of these; each remains its own
+          surface (ADR-0143 D-2).
+      - id: INV-7
+        rule: >-
+          The lease is not contract grade — membership lease mechanics are
+          operational, never a ratified contract surface (ADR-0143 D-9).
+      - id: INV-8
+        rule: Single canonical identity — exactly one Membership Record Id
+          field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-42

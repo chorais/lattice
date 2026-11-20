@@ -1,0 +1,39 @@
+# ECOS-F:6:4 discovery corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: dis-positive-multi-class-canonical
+  kind: boundary
+  surface: B8-2
+  ia04: []
+  note: Scope submitted out of canonical order; scope and results are
+    canonicalised; relationship/engram records are visibility-refused
+    per-record (content-free denial counts).
+seed:
+  - assertion-positive-full.yaml
+  - fa-collection-positive-full.yaml
+  - fa-relationship-positive-full.yaml
+  - fa-engram-positive-full.yaml
+request:
+  request: dis-positive-multi-class-canonical
+  scope:
+    classes:
+      - FA-COLLECTION
+      - FA-ASSERTION
+      - FA-ENGRAM
+      - FA-RELATIONSHIP
+expect:
+  et: none
+  enumerated: 4
+  visibility_denied: 2
+  evaluated: 2
+  results: 2
+  result_refs:
+    - FA-ASSERTION/asrt-positive-001
+    - FA-COLLECTION/fa-collection-001
+  scope_classes:
+    - FA-ASSERTION
+    - FA-COLLECTION
+    - FA-ENGRAM
+    - FA-RELATIONSHIP
+  record_persisted: true

@@ -1,0 +1,18 @@
+# ECOS-F:6:4 discovery corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: dis-neg-empty-class-entry
+  kind: fail-closed
+  surface: B8-1
+  ia04: []
+  note: Empty scope class entry; ET-1, no record persisted.
+request:
+  request: dis-neg-empty-class-entry
+  scope:
+    classes:
+      - ""
+expect:
+  et: ET-1
+  rule: E-MALFORMED-VALUE
+  record_persisted: false

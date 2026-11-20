@@ -1,0 +1,26 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-visibility-mesh-denial
+  kind: dark-path
+  surface: Q9-11
+  ia04: []
+  note: B-7 Mesh reservation gate denies one candidate fail-closed; denial is content-free and the denied identity never enters the outcome.
+seed:
+  - assertion-positive-full.yaml
+  - seeds/mesh-assertion.yaml
+request:
+  from:
+    - FA-ASSERTION
+  as: ids
+expect:
+  et: none
+  as: ids
+  count: 1
+  enumerated: 2
+  visibility_evaluated: 1
+  visibility_denied: 1
+  result_ids:
+    - asrt-positive-001
+  results_omitted: false

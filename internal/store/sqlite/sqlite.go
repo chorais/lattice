@@ -1,0 +1,278 @@
+// Package sqlite implements the ECOS-F:2:2 SQLite persistence provider: the
+// first portability test of the Lattice persistence architecture, proving
+// that a second storage backend satisfies the same contract-derived
+// behaviour as the certified filesystem baseline (ECOS-F:2:1) without
+// provider-specific contract interpretation (E2-R1; ECOS-F:2:2-AC12).
+//
+//	ADR-0140 → Canonical Contract Register → generated types →
+//	sqlite provider → persistence → retrieval → validation
+//
+// Validation authority is exclusively the generated contract layer
+// (internal/contract/gen). The provider adds no semantic rules of its own
+// (ADR-0140 D-5: Schema is not Governance; IA-01 §5.2: silent adaptation is
+// prohibited). Behaviour mirrors the WP-05 filesystem provider surface for
+// semantics: ET-1 fail closed on non-conformance and on duplicate identity
+// (IA-01 §9.3), ET-2 explicit degradation on absent records (WP-05-AC10
+// pattern), byte-identical retrieval, and retrieval revalidation (invalid
+// stored records are never returned).
+package sqlite
+
+import (
+	"database/sql"
+	"fmt"
+	"strings"
+
+	gen "github.com/chorais/lattice/internal/contract/gen"
+	"github.com/chorais/lattice/internal/store"
+
+	_ "modernc.org/sqlite" // pure-Go SQLite driver (no cgo), registers "sqlite"
+)
+
+// schemaVersion guards the storage schema; a change that breaks existing
+// stores must increment it.
+const schemaVersion = 1
+
+// schema is the ECOS-F:2:2 SQLite storage schema (deliverable D-2):
+//
+//	schema_meta   provider-owned, non-authoritative schema bookkeeping
+//	records       authoritative record documents, keyed by (class, id)
+//	              (IR-1 identity: contract class + record identity)
+//
+// records.document stores the exact persisted bytes; byte-identity of the
+// round trip is a conformance requirement (E2-R1 measured surface 2.4), so
+// no normalisation, re-encoding or annotation of documents takes place. The
+// schema deliberately carries no wall-clock columns: record content is
+// exactly what the contract layer admitted, nothing more (determinism
+// discipline from ECOS-F:1 D-2 of TA-04).
+const schema = `
+CREATE TABLE IF NOT EXISTS schema_meta (
+    key   TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS records (
+    class    TEXT NOT NULL,
+    id       TEXT NOT NULL,
+    document BLOB NOT NULL,
+    PRIMARY KEY (class, id)
+);
+`
+
+// Provider is the SQLite persistence provider (IA-01 inline storage class).
+// It is a single-node provider: no transactions across records, snapshots or
+// replication — declared honestly through Capabilities (IA-01 §14).
+type Provider struct {
+	db *sql.DB
+}
+
+// Open initialises (or adopts) a provider database at <root>/records.db.
+// The database file lives under the provider root; root itself is
+// certification scratch space or deployment storage as the caller decides —
+// the provider treats it as its storage location and nothing else.
+func Open(root string) (*Provider, error) {
+	if strings.TrimSpace(root) == "" {
+		return nil, store.ET1("open", "", "", "provider root must not be empty")
+	}
+	// One connection: the provider surface is single-record atomic; a single
+	// connection also avoids SQLITE_BUSY contention in concurrent tests.
+	db, err := sql.Open("sqlite", "file:"+root+"/records.db?_pragma=journal_mode(WAL)")
+	if err != nil {
+		return nil, store.ET1("open", "", "", "open sqlite database: "+err.Error())
+	}
+	db.SetMaxOpenConns(1)
+	p := &Provider{db: db}
+	if err := p.init(); err != nil {
+		db.Close()
+		return nil, err
+	}
+	return p, nil
+}
+
+// init creates the schema (idempotent) and records the schema version.
+func (p *Provider) init() error {
+	if _, err := p.db.Exec(schema); err != nil {
+		return store.ET1("open", "", "", "create schema: "+err.Error())
+	}
+	var version int
+	err := p.db.QueryRow(`SELECT value FROM schema_meta WHERE key = 'schema_version'`).Scan(&version)
+	switch {
+	case err == sql.ErrNoRows:
+		if _, err := p.db.Exec(`INSERT INTO schema_meta (key, value) VALUES ('schema_version', ?)`, fmt.Sprint(schemaVersion)); err != nil {
+			return store.ET1("open", "", "", "record schema version: "+err.Error())
+		}
+	case err != nil:
+		return store.ET1("open", "", "", "read schema version: "+err.Error())
+	case version != schemaVersion:
+		return store.ET1("open", "", "", fmt.Sprintf("storage schema version %d does not match provider schema version %d", version, schemaVersion))
+	}
+	return nil
+}
+
+// Close releases the database handle.
+func (p *Provider) Close() error {
+	return p.db.Close()
+}
+
+// SchemaVersion reports the storage schema version.
+func (p *Provider) SchemaVersion() int { return schemaVersion }
+
+// Capabilities declares the ECOS-F:2:2 SQLite provider's honest capability
+// surface (IA-01 §14). The engine supports transactions, but the provider
+// surface is single-record atomic only (IA-01 §10.1 satisfied; §10.2
+// multi-record discipline not exposed) — matching the filesystem baseline's
+// declared surface so equivalence comparison is not confused by capability
+// drift.
+func (p *Provider) Capabilities() store.Capabilities {
+	return store.Capabilities{
+		SupportsTransactions:          false, // single-record atomicity only (IA-01 §10.1 satisfied; §10.2 not)
+		SupportsSnapshots:             false, // ADR-0137 surface, standing pause
+		SupportsBackup:                false,
+		SupportsRestore:               false,
+		SupportsReplication:           false,
+		SupportsExternalisedStorage:   false, // inline storage class only (IA-01 §6.2)
+		SupportsSharding:              false, // placement is a standing pause (TA-01 D-7)
+		SupportsCompression:           false,
+		SupportsEncryption:            false,
+		SupportsOptimisticConcurrency: false, // version conflict discipline deferred with the IA-01 Record Envelope
+		SupportsEnumeration:           true,  // Scoped Read-Path Enumeration (ECOS-F:6:1): read-only, additive, per-class listing
+	}
+}
+
+// Persist validates the document against the generated contract layer and,
+// only if conformant, atomically persists it keyed by (class, id). Behaviour
+// mirrors the filesystem baseline exactly:
+//
+//   - validation failure (any violation) → ET-1 fail closed with the first
+//     violation's rule identity; nothing written
+//   - envelope/identity extraction failure → ET-1 fail closed
+//   - record already exists → ET-1 fail closed (no silent overwrite; IA-01
+//     §9.3 conflict discipline)
+//   - success → record persisted atomically (single INSERT, IA-01 §10.1)
+func (p *Provider) Persist(document []byte) (store.RecordRef, error) {
+	ok, violations := gen.ValidateLatticeDocument(document)
+	if !ok {
+		v := violations[0]
+		return store.RecordRef{}, store.ET1("persist", v.Rule, v.Field, v.Detail)
+	}
+	env, err := store.ParseEnvelope(document)
+	if err != nil {
+		return store.RecordRef{}, err
+	}
+	ref := store.RecordRef{Class: env.Type, ID: env.ObjectID}
+	if err := validateRef(ref); err != nil {
+		return store.RecordRef{}, err
+	}
+	// Existence check + insert: the surface is single-record atomic and the
+	// provider runs on one connection, so check-then-insert carries no
+	// race beyond what the baseline's stat-then-write carries.
+	exists, err := p.Exists(ref)
+	if err != nil {
+		return store.RecordRef{}, err
+	}
+	if exists {
+		return store.RecordRef{}, store.ET1("persist", "", "", "record already exists: "+ref.String())
+	}
+	if _, err := p.db.Exec(`INSERT INTO records (class, id, document) VALUES (?, ?, ?)`, ref.Class, ref.ID, document); err != nil {
+		return store.RecordRef{}, store.ET1("persist", "", "", "insert record: "+err.Error())
+	}
+	return ref, nil
+}
+
+// Retrieve returns the persisted document bytes for the reference. Behaviour
+// mirrors the filesystem baseline exactly:
+//
+//   - malformed reference → ET-1 fail closed
+//   - record absent → ET-2 explicit degradation (type-distinguishable; never
+//     a success-shaped empty result)
+//   - stored document fails validation → ET-1 fail closed: a stored record
+//     that no longer conforms is never returned
+//   - success → the exact persisted bytes (byte-identity, E2-R1 surface 2.4)
+func (p *Provider) Retrieve(ref store.RecordRef) ([]byte, error) {
+	if err := validateRef(ref); err != nil {
+		return nil, err
+	}
+	var document []byte
+	err := p.db.QueryRow(`SELECT document FROM records WHERE class = ? AND id = ?`, ref.Class, ref.ID).Scan(&document)
+	switch {
+	case err == sql.ErrNoRows:
+		return nil, store.ET2("retrieve", "record not found: "+ref.String())
+	case err != nil:
+		return nil, store.ET1("retrieve", "", "", "read record: "+err.Error())
+	}
+	if ok, violations := gen.ValidateLatticeDocument(document); !ok {
+		v := violations[0]
+		return nil, store.ET1("retrieve", v.Rule, v.Field, "stored record failed retrieval validation: "+v.Detail)
+	}
+	return document, nil
+}
+
+// Exists reports whether the record is present, without validation (presence
+// is a resolution concern, not a conformance concern) — mirroring the
+// filesystem baseline.
+func (p *Provider) Exists(ref store.RecordRef) (bool, error) {
+	if err := validateRef(ref); err != nil {
+		return false, err
+	}
+	var one int
+	err := p.db.QueryRow(`SELECT 1 FROM records WHERE class = ? AND id = ?`, ref.Class, ref.ID).Scan(&one)
+	switch {
+	case err == sql.ErrNoRows:
+		return false, nil
+	case err != nil:
+		return false, store.ET1("exists", "", "", "query record: "+err.Error())
+	}
+	return true, nil
+}
+
+// Enumerate lists the persisted record references of one contract class in
+// the canonical enumeration order (store.LessRecordRef). Read-only: the
+// operation writes nothing, creates no index and paginates nothing
+// (ECOS-F:6 Scoped Read-Path Enumeration). The SQL read carries no ORDER BY
+// sort authority: rows are re-ordered through the shared comparator so the
+// outcome is byte-wise identical to the other providers regardless of engine
+// collation. Behaviour mirrors the filesystem baseline exactly: undeclared
+// capability → ET-2; malformed class → ET-1; class with no persisted records
+// → empty set (legitimate, deterministic); success → references in
+// canonical order.
+func (p *Provider) Enumerate(class string) ([]store.RecordRef, error) {
+	if err := store.CheckEnumerationCapability(p.Capabilities()); err != nil {
+		return nil, err
+	}
+	if err := store.ValidateEnumerationClass(class); err != nil {
+		return nil, err
+	}
+	rows, err := p.db.Query(`SELECT id FROM records WHERE class = ?`, class)
+	if err != nil {
+		return nil, store.ET1("enumerate", "", "", "query class records: "+err.Error())
+	}
+	defer rows.Close()
+	refs := []store.RecordRef{}
+	for rows.Next() {
+		var id string
+		if err := rows.Scan(&id); err != nil {
+			return nil, store.ET1("enumerate", "", "", "scan record identity: "+err.Error())
+		}
+		refs = append(refs, store.RecordRef{Class: class, ID: id})
+	}
+	if err := rows.Err(); err != nil {
+		return nil, store.ET1("enumerate", "", "", "iterate class records: "+err.Error())
+	}
+	store.SortRecordRefs(refs)
+	return refs, nil
+}
+
+// validateRef guards the class/id mapping: empty components or identity
+// shapes that cannot be storage keys are structural failures (ET-1) — the
+// same admission rule the filesystem baseline applies to its path mapping,
+// applied here to the (class, id) primary key so behaviour is equivalent
+// across providers.
+func validateRef(ref store.RecordRef) error {
+	if ref.Class == "" || ref.ID == "" {
+		return store.ET1("ref", "", "", "record reference must carry class and identity")
+	}
+	for _, part := range []string{ref.Class, ref.ID} {
+		if strings.ContainsAny(part, "/\\") || part == ".." || strings.HasPrefix(part, ".") {
+			return store.ET1("ref", "", "", "record reference contains an unsafe identity component: "+part)
+		}
+	}
+	return nil
+}

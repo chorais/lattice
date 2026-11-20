@@ -1,0 +1,182 @@
+// Command lattice is the INV-1 entry point of the Scoped Runtime Invocation
+// Surface (ECOS-F:6, chartered in ECOS-F:6:0 D-4, substrate in ECOS-F:6:1).
+//
+// ECOS-F:6:2 realises the discovery (B-8) behaviour over the invocation and
+// enumeration foundations: the discovery subcommand hosts the B-8 executor
+// and executes discovery requests through real runtime pathways. ECOS-F:6:3
+// realises the query (B-9) behaviour the same way: the query subcommand
+// hosts the B-9 executor and executes IA-04 query documents through real
+// runtime pathways. The enumerate and capabilities subcommands exercise
+// realised, read-only provider surfaces:
+//
+//	lattice enumerate -provider filesystem -location /tmp/root -class FA-ASSERTION
+//	lattice capabilities -provider sqlite -location /tmp/root
+//	lattice discovery -provider filesystem -location /tmp/root -file request.yaml
+//	lattice query -provider filesystem -location /tmp/root -file query.yaml
+package main
+
+import (
+	"errors"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+
+	"github.com/chorais/lattice/internal/discovery"
+	"github.com/chorais/lattice/internal/invocation"
+	"github.com/chorais/lattice/internal/query"
+)
+
+func main() {
+	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr))
+}
+
+// run executes one lattice command and returns the process exit code.
+// Errors are fail-closed: realised surfaces print contracted degradations,
+// unrealised behaviours print NOT REALISED, and unknown usage exits 2.
+func run(args []string, stdout, stderr io.Writer) int {
+	if len(args) == 0 {
+		return usage(stderr)
+	}
+	switch args[0] {
+	case "discovery", "query":
+		return behaviourCommand(args[0], args[1:], stdout, stderr)
+	case "enumerate":
+		return enumerateCommand(args[1:], stdout, stderr)
+	case "capabilities":
+		return capabilitiesCommand(args[1:], stdout, stderr)
+	default:
+		fmt.Fprintf(stderr, "LATTICE: FAIL (usage) — unknown command %q\n", args[0])
+		return usage(stderr)
+	}
+}
+
+// behaviourCommand opens the invocation runtime and dispatches a behavioural
+// kind. The discovery kind hosts the B-8 executor (ECOS-F:6:2); the query
+// kind hosts the B-9 executor (ECOS-F:6:3). Any other behavioural kind
+// degrades explicitly through ErrNotRealised — the fail-closed posture the
+// substrate is contracted to preserve for unrealised behaviour.
+func behaviourCommand(kind string, args []string, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet(kind, flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	provider := fs.String("provider", "filesystem", "certified provider (filesystem, sqlite, postgres)")
+	location := fs.String("location", "", "storage root (filesystem, sqlite) or connection string (postgres)")
+	payload := fs.String("payload", "", "optional literal request payload")
+	file := fs.String("file", "", "optional path to a request payload document")
+	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+	rt, err := invocation.Open(invocation.ProviderSpec{Name: *provider, Location: *location})
+	if err != nil {
+		fmt.Fprintf(stderr, "LATTICE: FAIL (open %s): %v\n", kind, err)
+		return 1
+	}
+	defer rt.Close()
+	switch kind {
+	case "discovery":
+		ex, err := discovery.NewExecutor()
+		if err != nil {
+			fmt.Fprintf(stderr, "LATTICE: FAIL (discovery executor): %v\n", err)
+			return 1
+		}
+		rt.Register(ex)
+	case "query":
+		ex, err := query.NewExecutor()
+		if err != nil {
+			fmt.Fprintf(stderr, "LATTICE: FAIL (query executor): %v\n", err)
+			return 1
+		}
+		rt.Register(ex)
+	}
+	req := invocation.Request{Kind: invocation.Kind(kind)}
+	switch {
+	case *file != "" && *payload != "":
+		fmt.Fprintln(stderr, "LATTICE: FAIL (usage) — -payload and -file are mutually exclusive")
+		return 2
+	case *file != "":
+		data, err := os.ReadFile(*file)
+		if err != nil {
+			fmt.Fprintf(stderr, "LATTICE: FAIL (read %s): %v\n", *file, err)
+			return 1
+		}
+		req.Payload = data
+	case *payload != "":
+		req.Payload = []byte(*payload)
+	}
+	resp, err := rt.Dispatch(req)
+	if errors.Is(err, invocation.ErrNotRealised) {
+		fmt.Fprintf(stderr, "LATTICE: NOT REALISED — %s is chartered (ECOS-F:6) but not yet implemented; no behaviour is synthesised\n", kind)
+		return 1
+	}
+	if err != nil {
+		fmt.Fprintf(stderr, "LATTICE: FAIL (dispatch %s): %v\n", kind, err)
+		return 1
+	}
+	fmt.Fprintf(stdout, "LATTICE: %s\n%s\n", resp.Kind, resp.Payload)
+	return 0
+}
+
+// enumerateCommand exercises the realised read-only enumeration surface.
+func enumerateCommand(args []string, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("enumerate", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	provider := fs.String("provider", "filesystem", "certified provider (filesystem, sqlite, postgres)")
+	location := fs.String("location", "", "storage root (filesystem, sqlite) or connection string (postgres)")
+	class := fs.String("class", "", "contract class to enumerate (required)")
+	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+	if *class == "" {
+		fmt.Fprintln(stderr, "LATTICE: FAIL (usage) — enumerate requires -class")
+		return 2
+	}
+	rt, err := invocation.Open(invocation.ProviderSpec{Name: *provider, Location: *location})
+	if err != nil {
+		fmt.Fprintf(stderr, "LATTICE: FAIL (open enumerate): %v\n", err)
+		return 1
+	}
+	defer rt.Close()
+	refs, err := rt.Store().Enumerate(*class)
+	if err != nil {
+		fmt.Fprintf(stderr, "LATTICE: FAIL (enumerate %s): %v\n", *class, err)
+		return 1
+	}
+	for _, r := range refs {
+		fmt.Fprintln(stdout, r.String())
+	}
+	fmt.Fprintf(stdout, "ENUMERATION: %d records\n", len(refs))
+	return 0
+}
+
+// capabilitiesCommand prints the declared capability surface of one provider.
+func capabilitiesCommand(args []string, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("capabilities", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	provider := fs.String("provider", "filesystem", "certified provider (filesystem, sqlite, postgres)")
+	location := fs.String("location", "", "storage root (filesystem, sqlite) or connection string (postgres)")
+	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+	rt, err := invocation.Open(invocation.ProviderSpec{Name: *provider, Location: *location})
+	if err != nil {
+		fmt.Fprintf(stderr, "LATTICE: FAIL (open capabilities): %v\n", err)
+		return 1
+	}
+	defer rt.Close()
+	caps := rt.Store().Capabilities()
+	fmt.Fprintf(stdout, "PROVIDER: %s\n", *provider)
+	fmt.Fprintf(stdout, "  supports_enumeration: %t\n", caps.SupportsEnumeration)
+	fmt.Fprintf(stdout, "  supports_transactions: %t\n", caps.SupportsTransactions)
+	fmt.Fprintf(stdout, "  supports_optimistic_concurrency: %t\n", caps.SupportsOptimisticConcurrency)
+	return 0
+}
+
+func usage(stderr io.Writer) int {
+	fmt.Fprintln(stderr, `LATTICE: FAIL (usage)
+usage:
+  lattice discovery  -provider P -location L [-payload TEXT | -file PATH]   (B-8, ECOS-F:6:2)
+  lattice query      -provider P -location L [-payload TEXT | -file PATH]   (B-9, ECOS-F:6:3)
+  lattice enumerate  -provider P -location L -class CLASS
+  lattice capabilities -provider P -location L`)
+	return 2
+}

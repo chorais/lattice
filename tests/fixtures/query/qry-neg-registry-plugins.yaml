@@ -1,0 +1,16 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-neg-registry-plugins
+  kind: fail-closed
+  surface: Q9-14
+  ia04: ["§16"]
+  note: Plugins registry mode (§16) fails closed within ECOS-F:6 authority.
+request:
+  from:
+    - plugins://all
+  as: count
+expect:
+  et: ET-1
+  rule: E-REGISTRY-SURFACE

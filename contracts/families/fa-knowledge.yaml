@@ -1,0 +1,1274 @@
+# Family F-A — Knowledge Artefacts
+#
+# Owner:            ADR-0140 Determination 2 (inventory); family assignment.
+# Derivation basis: field-level contracts derive mechanically from the
+#                   ratified responsibility tables of the owning ADRs
+#                   (ADR-0140 D2-1). FA-ASSERTION is field-level implemented
+#                   (Tranche A foundation). CCR-STAGE-1..7 (the F-A knowledge
+#                   cohort) were promoted to field-level derived by ECOS-F:3:2
+#                   against the owning ADR responsibility tables. Remaining
+#                   classes are class-level staged (see per-class entries).
+# Generation:       only FA-ASSERTION is generated (TA-01 D-8 first milestone;
+#                   Relationships, Collections, Understanding are standing
+#                   pauses). All other entries: generation deferred, never
+#                   silently lapsed (CC-4 discipline).
+#
+# Field contract notes (ADR-0116 D-3, ratified Assertion responsibility table):
+#   - All fourteen D-3 fields plus Visibility Classification (D2-3) are
+#     present at admission; set-valued fields may be empty, single-valued
+#     fields must be non-empty (ADR-0116 "thinner producer records completed
+#     to full responsibility grade at admission").
+#   - Referenced-By-Engrams is NOT a stored field (ADR-0116 D-3 note):
+#     service-mediated, enforced by unknown-field rejection.
+#   - References never embed (ADR-0116 D-4; IR-3).
+
+family:
+  id: F-A
+  name: Knowledge Artefacts
+  owning_adr: ADR-0140 D-2
+  class_count_declared: 8
+
+classes:
+
+  - id: FA-ASSERTION
+    name: Assertion
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0116 (Assertions)
+    owning_determination: ADR-0116 D-3 (responsibility table); D-4 (references not embedding)
+    derivation_source: >-
+      ADR-0116 D-3 responsibility table (14 fields), plus Visibility
+      Classification added per ADR-0140 D2-3 (governance metadata on
+      knowledge-object contracts; owning ADR-0127).
+    classification:
+      grade: full
+      basis: >-
+        All D-3 responsibility-grade fields present at admission; structure
+        grades recorded per field below where the owning record states them.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Statement
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: >-
+          ADR-0140 D-1 atomicity: one Assertion states exactly one concern
+          (INV-3).
+      - name: Fact Status
+        type: LadderPosition
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Supposed, Accepted, Evidenced, Authorised, Incontrovertible]
+        enum_authority: ADR-0115 F1-D5 (Fact Status ladder); ladder semantics ADR-0117 D-2
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Canonical Confidence
+        type: ConfidenceValue
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string (bounded-scalar carriage; structure grade per ADR-0116 D-3)
+      - name: Perspective Confidence Profiles
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: mapping; may be empty; sub-structure deferred to CAND-0122
+      - name: Evidence
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          list of RecordReference mappings {target_class, identifier};
+          may be empty. Typed targets: [FA-ASSERTION]. Content and external
+          system anchors are provenance-grade locators, not contracted
+          classes (ADR-0116 D-5 note).
+        typed_targets: [FA-ASSERTION]
+      - name: Provenance
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Declared, Inferred, Correlated, Experiential, External]
+        enum_authority: ADR-0116 D-3 (Provenance Classes)
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Authority
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty mapping; regime refined by CAND-0126
+      - name: Behaviour
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. NOT a D-6 closed enumeration — Behaviour profiles
+          are not ratified as a closed set; membership deferred to
+          CAND-0118. Never value-carried.
+      - name: Perspective Interpretations
+        type: Sequence
+        element_type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: list of mappings; may be empty
+      - name: Derived From
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-ASSERTION]
+        value_rule: list of RecordReference mappings; may be empty
+      - name: Supersedes
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-ASSERTION]
+        value_rule: list of RecordReference mappings; may be empty
+      - name: Contradictions
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-ASSERTION]
+        value_rule: list of RecordReference mappings; may be empty
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule).
+      - name: Visibility Classification
+        type: ClassificationMarker
+        cardinality: exactly-one
+        required: true
+        carriage: reference-carrying
+        owning_adr: ADR-0127
+        value_rule: >-
+          non-empty scalar string. Reference-carrying: the owning
+          determination (ADR-0127) is named as the value source; membership is
+          not ratified as a D-6 closed set and is not enumerated here. Mesh
+          reserved inactive per ADR-0136 D-5.
+    invariants:
+      - id: INV-1
+        rule: References never embed — Evidence, Derived From, Supersedes and Contradictions carry RecordReference mappings only (ADR-0116 D-4; IR-3).
+      - id: INV-2
+        rule: No Referenced-By-Engrams stored field (ADR-0116 D-3 note) — service-mediated; enforced by unknown-field rejection.
+      - id: INV-3
+        rule: Atomic single concern — one Statement, one concern (ADR-0140 D-1).
+      - id: INV-4
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+
+  - id: FA-RELATIONSHIP
+    name: Relationship
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0118 (Relationships)
+    owning_determination: >-
+      ADR-0118 D-8 responsibility table; D-1 (two-or-more structures), D-2
+      (referenced-never-embedded), D-3 (lifecycle independence), D-4
+      (Confidence never alters Fact Status), D-5 (Strength separate), D-6
+      (contradiction as typed relationships), D-9 (Derived From), D-10
+      (Provenance vocabularies)
+    derivation_source: >-
+      ADR-0118 D-8 responsibility table (16 responsibilities); promoted from
+      CCR-STAGE-1 to field-level derived by ECOS-F:3:2.
+    classification:
+      grade: full
+      basis: >-
+        ADR-0118 D-8 ratifies the responsibility table at authored-semantics
+        grade (D-8 end: "No implementation representation is ratified. Field-level
+        storage and serialisation belong to CAND-0121."). All 16 responsibilities
+        transcribed as fields; generation deferred.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field (ADR-0118 D-8 Id).
+      - name: Type
+        type: VocabularyReference
+        cardinality: exactly-one
+        required: true
+        carriage: reference-carrying
+        owning_adr: CAND-0120
+        value_rule: non-empty scalar string; Registry Owns Meaning (ADR-0119)
+        notes: >-
+          Relationship type values resolve against the vocabulary registry;
+          membership owned by CAND-0120 (ADR-0118 D-8 Type).
+      - name: Participants
+        type: RecordReferenceSet
+        cardinality: two-or-more
+        required: true
+        typed_targets: [FA-ASSERTION, FA-ENGRAM]
+        value_rule: >-
+          list of RecordReference mappings; at least two entries. Typed targets
+          per ADR-0118 D-1: participants connect Assertion↔Assertion,
+          Assertion↔Engram, Engram↔Engram. Openness to further fabric
+          structures (F:5.8) is recorded, not enumerated.
+        notes: ADR-0118 D-8 Participants (Determination 2).
+      - name: Relationship Acceptance State
+        type: LadderPosition
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Proposed, Supposed, Accepted, Evidenced, Authorised, Incontrovertible]
+        enum_authority: >-
+          ADR-0118 D-8 acceptance ladder (authored-semantics grade;
+          refinable by CAND-0126)
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+        notes: >-
+          Distinct from Fact Status (owner Synaptic) — explicit boundary table
+          in ADR-0118 D-8; base rung Proposed has no Fact Status analogue.
+      - name: Confidence
+        type: ConfidenceValue
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string (bounded-scalar carriage)
+        notes: ADR-0118 D-4 — Confidence never alters Fact Status.
+      - name: Strength
+        type: Magnitude
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: >-
+          ADR-0118 D-5 — Strength is structural, separate from epistemic
+          Confidence (authored-semantics; refinement CAND-0126).
+      - name: Evidence
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-ASSERTION, FA-RELATIONSHIP, FA-ENGRAM]
+        value_rule: >-
+          list of RecordReference mappings; may be empty (ADR-0118 D-10:
+          supporting Assertions, Relationships or Engrams)
+      - name: Provenance
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. D-10 vocabularies recorded-not-enumerated:
+          Origin class (Content Derived · Understanding Derived · Synaptic
+          Derived · User Created); Classification actor (Human Classified ·
+          AI Classified). Record structure and serialisation are successor
+          concerns (CAND-0121).
+      - name: Authority
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. System / Governance / User / External Authority
+          (authored-semantics; Synaptic recorded, Governance accepted-by).
+          Regime refined by CAND-0126.
+      - name: Behaviour
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. NOT enumerated — Static / Governed / Adaptive /
+          Experiential is a working model distinct from ADR-0117 profiles;
+          alignment owned by CAND-0126 (ADR-0118 D-8 Follow-On). Never
+          value-carried.
+      - name: Lifecycle
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Proposed, Accepted, Evolving, Decay, Retirement]
+        enum_authority: ADR-0118 D-8 lifecycle stages
+        value_rule: >-
+          must be a member of the closed set above (E-ENUM-MEMBERSHIP). Full
+          stage model: Proposed (Candidate) → Accepted (Active) → Evolving
+          (Strengthen/Weaken/Re-Evaluation) → Decay → Retirement
+          (Superseded/Archived/Expired); Merge/Split/Supersede at any active
+          stage.
+      - name: Classification
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Automatic, Human Reviewed, Governed, Ratified]
+        enum_authority: ADR-0118 D-8 (ECOS-F:3 §10)
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Perspective Context
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-PERSPECTIVE]
+        value_rule: list of RecordReference mappings; may be empty
+        notes: >-
+          ADR-0118 D-8 / F3-D8 — contributed-never-owned; perspectives
+          contribute context, never own relationship state.
+      - name: Derived From
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-ASSERTION, FA-RELATIONSHIP, FA-ENGRAM]
+        value_rule: list of RecordReference mappings; may be empty
+        notes: ADR-0118 D-9 — Assertions, Relationships or Engrams.
+      - name: Contradictions
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-RELATIONSHIP]
+        value_rule: list of RecordReference mappings; may be empty
+        notes: ADR-0118 D-6 — contradiction recorded as typed relationships.
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          References never embed — Participants, Evidence, Perspective
+          Context, Derived From and Contradictions carry RecordReference
+          mappings only (ADR-0118 D-2; IR-3).
+      - id: INV-2
+        rule: >-
+          No Fact Status on relationships — Relationship Acceptance State is
+          distinct from Fact Status (ADR-0118 D-8 boundary table; D-4).
+      - id: INV-3
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+      - id: INV-4
+        rule: Lifecycle independence — relationship lifecycle is independent of its participants' lifecycles (ADR-0118 D-3).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-1
+    deferral_note: >-
+      Field-level derivation complete (ECOS-F:3:2). Code generation remains
+      deferred — Relationships are an explicit TA-01 D-7 exclusion and a
+      standing pause; deferral is recorded, never silently lapsed (CC-4).
+
+  - id: FA-RELATIONSHIP-AGGREGATE
+    name: Relationship Aggregate
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0139 (Derived Operational Records)
+    owning_determination: >-
+      ADR-0139 D-3 (six responsibilities ratified at architectural grade);
+      D-1 (derived material — discardable, reconstructable, never knowledge
+      or canonical); bound by ADR-0120 D-7/D-8 reference and derived-record
+      discipline
+    derivation_source: >-
+      ADR-0139 D-3 responsibility table (six responsibilities: Aggregate
+      Identity, Linked Artefact Reference, Outgoing Relationship References,
+      Incoming Relationship References, Aggregate Metadata, Last Rebuilt);
+      promoted from CCR-STAGE-2 to field-level derived by ECOS-F:3:2.
+    classification:
+      grade: retained-operational
+      basis: >-
+        Derived operational record; D2-4 derived-class discipline applies.
+        ADR-0139 D-3 ratifies the six responsibilities at architectural
+        grade — operational structure, never semantic authority.
+    fields:
+      - name: Aggregate Identity
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: >-
+          Operational identity, derived-from/bound-to linked artefact
+          identity; no semantic authority (ADR-0139 D-3 Aggregate Identity;
+          D-1 — ASSERT-01-REL naming is operational convention, not semantic
+          rule).
+      - name: Linked Artefact Reference
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          RecordReference mapping {target_class, identifier}. Untyped: linked
+          participant classes per ADR-0118 D-1 (Assertions and Engrams) are
+          recorded, not enumerated as a closed set. Reference form per
+          ADR-0120 D-8.2.
+      - name: Outgoing Relationship References
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-RELATIONSHIP]
+        value_rule: list of RecordReference mappings; may be empty
+        notes: >-
+          References never embedded; direction explicit and distinguished
+          (ADR-0139 D-3).
+      - name: Incoming Relationship References
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-RELATIONSHIP]
+        value_rule: list of RecordReference mappings; may be empty
+        notes: Direction explicit and distinguished from outgoing (ADR-0139 D-3).
+      - name: Aggregate Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Estate-local operational metadata only —
+          caching hints, rebuild bookkeeping, counters; never semantic
+          (ADR-0139 D-3; ADR-0119 D-7 via ADR-0120 D-8.5).
+      - name: Last Rebuilt
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: >-
+          Staleness marker; mandatory where the aggregate is persisted
+          (ADR-0139 D-3 / ADR-0120 D-7.3).
+    invariants:
+      - id: INV-1
+        rule: >-
+          References never embedded — Linked Artefact Reference, Outgoing
+          and Incoming Relationship References carry references only
+          (AR-5 prohibition; ADR-0139 D-3 / ADR-0120).
+      - id: INV-2
+        rule: >-
+          No completeness claim — the aggregate makes no claim to be a
+          complete index of relationship state (ADR-0139 D-3).
+      - id: INV-3
+        rule: >-
+          Metadata inert — Aggregate Metadata never carries semantic
+          consequence (ADR-0139 D-3; ADR-0120 D-7.5, D-9.5).
+      - id: INV-4
+        rule: >-
+          Derived material — the aggregate is discardable and
+          reconstructable, never knowledge, canonical or authoritative
+          (ADR-0139 D-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-2
+    deferral_note: >-
+      Field-level derivation complete (ECOS-F:3:2). Code generation remains
+      deferred — aggregates are derived rebuild artefacts, excluded from the
+      TA-01 D-8 first milestone; deferral is recorded, never silently lapsed
+      (CC-4).
+
+  - id: FA-COLLECTION
+    name: Collection
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0125 (Collections)
+    owning_determination: >-
+      ADR-0125 D-6 (structure responsibility table); D-7 (lifecycle, F8-D8);
+      D-8 (lineage); D-4 (stewardship); D-5 (governance profile); D-3
+      (visibility policy); F8-OQ1 (behaviour defaults precedence)
+    derivation_source: >-
+      ADR-0125 D-6 responsibility table (11 responsibilities); promoted from
+      CCR-STAGE-3 to field-level derived by ECOS-F:3:2.
+    classification:
+      grade: full
+      basis: >-
+        ADR-0125 D-6 ratifies the eleven-responsibility structure table at
+        responsibility grade; all responsibilities transcribed as fields with
+        Scope and Membership Rules enumerated from the inline ratified sets
+        (F:8 Addendum A). Generation deferred.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; immutable System Id, never re-pointed
+        notes: IR-1 identity field (ADR-0125 D-6 Identity).
+      - name: Name
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; queryable
+        notes: ADR-0125 D-6 Identity (queryable Name).
+      - name: Description
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; human-readable
+        notes: ADR-0125 D-6 Identity; non-empty per admission discipline (FA-ASSERTION precedent).
+      - name: Purpose
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: ADR-0125 D-6 Purpose — why the collection exists (mandatory); the only explicitly-mandatory item in the owning table.
+      - name: Scope
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Personal, Project, Organisation, Mesh]
+        enum_authority: ADR-0125 D-6 Scope (F:8 Addendum A)
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP); Mesh reserved inactive per ADR-0136 D-5.
+      - name: Stewardship
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. Collection Steward record plus Contributor and
+          Consumer participation classes (ADR-0125 D-4).
+      - name: Governance Profile
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. Policy class record: admissibility inputs,
+          review requirements, automation class (ADR-0125 D-5).
+      - name: Visibility Policy
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. Visibility expression consumed by the Visibility
+          instrument (ADR-0125 D-3); expression form not enumerated here.
+      - name: Behaviour Defaults
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Governance/visibility/audit/lifecycle
+          defaults applied at attribution time. Defaults never persist as
+          competing per-collection authorities; precedence: Artefact
+          Behaviour > Collection Defaults (F8-OQ1). Profiles owned by
+          ADR-0117.
+      - name: Membership Rules
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Manual, Rule Derived, Query Derived, Hybrid]
+        enum_authority: ADR-0125 D-6 (F:8 Addendum A)
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Lifecycle
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Draft, Active, Restricted, Archived, Retired]
+        enum_authority: ADR-0125 D-7 (F8-D8)
+        value_rule: >-
+          must be a member of the closed set above (E-ENUM-MEMBERSHIP).
+          State meanings per ADR-0125 D-7: Draft (being formed, not yet
+          admitting), Active (admitting and operating), Restricted
+          (operating under constrained access or admission), Archived
+          (retained read-only, no longer admitting), Retired (concluded,
+          retained as history).
+      - name: Lineage
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Parent Collection, Merged From, Split From,
+          Supersedes, Derived From (ADR-0125 D-8).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Reserved extension area; operational and
+          carrying metadata only, never semantic (ADR-0125 D-6 Metadata;
+          ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          Immutable identity — the System Id is never re-pointed; lineage
+          records successor relationships instead (ADR-0125 D-7/D-8).
+      - id: INV-2
+        rule: >-
+          Membership is a curation act, never an epistemic act — membership
+          changes never alter Fact Status, Engram Acceptance State or member
+          content (ADR-0125 D-7).
+      - id: INV-3
+        rule: >-
+          Independence — archiving or retiring a collection never archives
+          or invalidates referenced artefacts; collection lifecycle is
+          independent of member lifecycle (ADR-0125 D-7; F8-D8; F:8.10).
+      - id: INV-4
+        rule: >-
+          Default precedence — Artefact Behaviour > Collection Defaults;
+          defaults never persist as competing per-collection authorities
+          (F8-OQ1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-3
+    deferral_note: >-
+      Field-level derivation complete (ECOS-F:3:2). Code generation remains
+      deferred — Collections are a standing pause (TA-01 D-7 exclusion);
+      deferral is recorded, never silently lapsed (CC-4).
+
+  - id: FA-PERSPECTIVE
+    name: Perspective
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0121 (Perspectives and Lenses)
+    owning_determination: >-
+      ADR-0121 D-2 pos 5 (§4.17 perspective data model adopted at
+      responsibility grade — identity, purpose, configuration, governance,
+      scope, lifecycle, lineage and metadata ratified); D-1 (executable
+      representation, ordered Lens Chain, many-to-many participation);
+      D-2 (identity + version in identification); D-3 (preference state);
+      D-6 pos 2 (conflict-resolution modes); D-7 (six-state lifecycle,
+      governance acts)
+    derivation_source: >-
+      ADR-0121 ratified responsibility set (D-2 pos 5, eight responsibilities);
+      promoted from CCR-STAGE-4 to field-level derived by ECOS-F:3:2.
+    classification:
+      grade: full
+      basis: >-
+        ADR-0121 D-2 pos 5 ratifies identity, purpose, configuration,
+        governance, scope, lifecycle, lineage and metadata at responsibility
+        grade (D-6 Costs: "Data models are ratified at responsibility grade,
+        not field grade"). Exactly those responsibilities transcribed; no
+        fields invented beyond them. Generation deferred.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; globally unique, stable, independently addressable
+        notes: ADR-0121 D-2 pos 1.
+      - name: Version
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; part of the perspective's identification in use
+        notes: >-
+          ADR-0121 D-2 pos 1 — identity carries the version as part of its
+          identification in use; D-2 pos 2 — every change produces a new
+          version.
+      - name: Purpose
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: Why the perspective exists — its interpretive stance (ADR-0121 D-2 pos 5, purpose).
+      - name: Configuration
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. Ordered Lens Chain with versions; composition
+          order is part of the deterministic definition (F:4.4). May carry
+          ratified conflict-resolution mode configuration (Override, Merge,
+          Preserve, Abort, Escalate, Least Privilege — ADR-0121 D-6 pos 2,
+          configurable properties, not field enums).
+      - name: Governance Rules
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. Lifecycle transitions are governance acts
+          (ADR-0121 D-9); enforcement regime refined by CAND-0126.
+      - name: Scope
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. No closed set of scope values is ratified;
+          scope is never value-carried.
+      - name: Lifecycle
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Draft, Review, Approved, Active, Superseded, Archived]
+        enum_authority: ADR-0121 D-7 pos 1 (six-state lifecycle, F:4.20)
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP); transitions are governance acts (D-9)
+      - name: Lineage
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Versions immutable once superseded from
+          Active; retained for replay and audit (ADR-0121 D-2 pos 2).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          No epistemic properties — perspectives never carry Fact Status or
+          knowledge-state; they exercise lenses over knowledge (ADR-0121
+          D-1 pos 1).
+      - id: INV-2
+        rule: >-
+          Reuse without inheritance — many-to-many participation; reusing a
+          perspective never inherits its history or obligations (ADR-0121
+          D-1 pos 3).
+      - id: INV-3
+        rule: >-
+          Immutable versions — versions immutable once superseded from
+          Active; retained for replay/audit (ADR-0121 D-2 pos 2; D-7 pos 2).
+      - id: INV-4
+        rule: >-
+          Preference never on records — preference state lives in
+          lens/perspective configuration, never as a field on Assertions,
+          Relationships or Engrams (ADR-0121 D-3).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-4
+    deferral_note: >-
+      Field-level derivation complete (ECOS-F:3:2). Code generation remains
+      deferred — Perspectives are exercised through Understanding Events;
+      Understanding is a standing pause (TA-01 D-7 exclusion); deferral is
+      recorded, never silently lapsed (CC-4).
+
+  - id: FA-LENS
+    name: Lens
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0121 (Perspectives and Lenses)
+    owning_determination: >-
+      ADR-0121 D-2 pos 5 (§4.12 lens data model adopted at responsibility
+      grade — identity, purpose, configuration, governance, scope, lifecycle,
+      lineage and metadata ratified); D-3 (preference state in lens
+      configuration; thresholds select never modify); D-4 (Vocabulary field
+      stores references to registry entry identities); D-6 pos 2
+      (conflict-resolution modes); D-7 (six-state lifecycle)
+    derivation_source: >-
+      ADR-0121 ratified responsibility set (D-2 pos 5, eight responsibilities)
+      plus Vocabulary per D-4 pos 1; promoted from CCR-STAGE-5 to field-level
+      derived by ECOS-F:3:2.
+    classification:
+      grade: full
+      basis: >-
+        ADR-0121 D-2 pos 5 ratifies identity, purpose, configuration,
+        governance, scope, lifecycle, lineage and metadata at responsibility
+        grade, plus the D-4 Vocabulary responsibility. Exactly those
+        responsibilities transcribed; no fields invented beyond them.
+        Generation deferred.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; globally unique, stable, independently addressable
+        notes: ADR-0121 D-2 pos 1.
+      - name: Version
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; part of the lens's identification in use
+        notes: ADR-0121 D-2 pos 1; D-2 pos 2 — every change produces a new version.
+      - name: Purpose
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: How the lens works — its configured mechanism of understanding (ADR-0121 D-2 pos 5, purpose).
+      - name: Configuration
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. Carries ratified preference state (Relationship
+          Preference, Relationship Weighting, Interpretation Preference —
+          Fact Thresholds + Confidence Thresholds; thresholds select, never
+          modify — ADR-0121 D-3) and conflict-resolution modes (Override,
+          Merge, Preserve, Abort, Escalate, Least Privilege — D-6 pos 2,
+          configurable properties, not field enums).
+      - name: Governance Rules
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. Lifecycle transitions are governance acts
+          (ADR-0121 D-9); enforcement regime refined by CAND-0126.
+      - name: Scope
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. No closed set of scope values is ratified;
+          scope is never value-carried.
+      - name: Vocabulary
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          list of RecordReference mappings; may be empty. Untyped: registry
+          entries are not Lattice contract classes; targets are ADR-0119
+          vocabulary registry entry identities. Registry Owns Meaning.
+        notes: >-
+          ADR-0121 D-4 pos 1 — the Vocabulary field stores references to
+          registry entry identities, never definitions or embedded
+          semantics.
+      - name: Lifecycle
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Draft, Review, Approved, Active, Superseded, Archived]
+        enum_authority: ADR-0121 D-7 pos 1 (six-state lifecycle, F:4.15)
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP); transitions are governance acts (D-9)
+      - name: Lineage
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Versions immutable once superseded from
+          Active; retained for replay and audit (ADR-0121 D-2 pos 2).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          No epistemic properties — lenses never carry Fact Status or
+          knowledge-state (ADR-0121 D-1 pos 1).
+      - id: INV-2
+        rule: >-
+          Preference is not knowledge-state — lens preference selects and
+          weights interpretation; it never modifies, removes or demotes
+          knowledge (ADR-0121 D-3 pos 1, pos 3; D-6 pos 3 Knowledge
+          Preservation Principle).
+      - id: INV-3
+        rule: >-
+          Vocabulary is reference-only — lenses reference registry entry
+          identities and can never create, rename, redefine or approve
+          vocabulary entries (ADR-0121 D-4 pos 1, pos 3).
+      - id: INV-4
+        rule: >-
+          Immutable versions — versions immutable once superseded from
+          Active (ADR-0121 D-7 pos 2).
+      - id: INV-5
+        rule: >-
+          Lens Behaviour is Understanding Behaviour — the lens/perspective
+          version in effect is recorded in any Engram produced through it
+          (ADR-0121 D-7 pos 3).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-5
+    deferral_note: >-
+      Field-level derivation complete (ECOS-F:3:2). Code generation remains
+      deferred — Understanding surface is a standing pause (TA-01 D-7
+      exclusion); deferral is recorded, never silently lapsed (CC-4).
+
+  - id: FA-ENGRAM
+    name: Engram
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0122 (Engrams)
+    owning_determination: >-
+      ADR-0122 D-5 responsibility table (16 responsibilities; Trust Metadata
+      corrected in D-5 source review — Engram Confidence, Engram Acceptance
+      State, Authority, Approval State, provisionally elevated to
+      responsibility grade); D-6 (lifecycle, validity, preservation,
+      materialisation, reconstructability, lineage, challenge discipline);
+      D-4 (producing Understanding Event traceability via ADR-0123 D-2)
+    derivation_source: >-
+      ADR-0122 D-5 responsibility table (16 responsibilities) + D-6
+      classifications; promoted from CCR-STAGE-6 to field-level derived by
+      ECOS-F:3:2.
+    classification:
+      grade: full
+      basis: >-
+        ADR-0122 D-5/D-6 ratify the responsibility surface; the D-5 Trust
+        Metadata correction (Provisional elevated to responsibility grade)
+        is transcribed as four separate fields. Generation deferred.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: ADR-0122 D-5 Identity (unique identifier).
+      - name: Name
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; human-readable
+        notes: ADR-0122 D-5 Identity — identity comprises identifier AND human-readable name (two fields).
+      - name: Version
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: ADR-0122 D-5 — the Engram evolves independently of its source Knowledge.
+      - name: Perspective Identity
+        type: RecordReference
+        cardinality: zero-or-one
+        required: true
+        typed_targets: [FA-PERSPECTIVE]
+        value_rule: >-
+          RecordReference mapping or explicit None. The owning Perspective,
+          or None where the Engram was produced without one (F:4.18;
+          ADR-0121 D-1 pos 4).
+      - name: Perspective Contributors
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-PERSPECTIVE]
+        value_rule: list of RecordReference mappings; may be empty
+        notes: ADR-0121 D-10 — provenance only; contributors never acquire ownership.
+      - name: Source Knowledge
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-ASSERTION, FA-RELATIONSHIP, FA-ENGRAM]
+        value_rule: >-
+          list of RecordReference mappings; may be empty. References to
+          Assertions, Relationships and referenced Engrams used during the
+          Understanding Event (ADR-0122 D-5).
+      - name: Understanding Event
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FA-UNDERSTANDING-EVENT]
+        value_rule: RecordReference mapping; exactly one
+        notes: Every Engram records the Understanding Event that produced it (ADR-0123 D-2; ADR-0122 D-4).
+      - name: Provenance
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. Illustrative classes per ADR-0122 D-5 (for
+          example: AI Generated, Human Curated, Imported, Hybrid Generated,
+          Understanding Derived) — NOT a closed set; never enumerated as a
+          contract enum.
+      - name: Attribution
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. Created By, Updated By, Curated By, Approved
+          By, Authorised By (ADR-0122 D-5 — every Engram should be
+          attributable); regime refined by CAND-0126.
+      - name: Engram Confidence
+        type: ConfidenceValue
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string (bounded-scalar carriage)
+        notes: ADR-0122 D-5 corrected Trust Metadata sub-field (Provisional elevated).
+      - name: Engram Acceptance State
+        type: LadderPosition
+        cardinality: exactly-one
+        required: true
+        carriage: reference-carrying
+        owning_adr: CAND-0126
+        value_rule: >-
+          LadderPosition reference; no enum ratified here — rung ownership
+          is CAND-0126.
+        notes: >-
+          ADR-0122 D-5 — Engram Acceptance State is distinct from Fact
+          Status, Relationship Acceptance State and Confidence.
+      - name: Authority
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty mapping; corrected Trust Metadata sub-field (ADR-0122 D-5); regime refined by CAND-0126
+      - name: Approval State
+        type: LadderPosition
+        cardinality: exactly-one
+        required: true
+        carriage: reference-carrying
+        owning_adr: CAND-0126
+        value_rule: LadderPosition reference; no enum ratified here — rung ownership is CAND-0126 (ADR-0122 D-5).
+      - name: Preservation Mode
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Mutable, Immutable, Historical, Snapshot, Transient, Reconstructable]
+        enum_authority: ADR-0122 D-6 (Provisional elevated)
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+        notes: >-
+          History is retained even for Mutable Engrams (ADR-0122 D-6);
+          preservation mode governs evolution, never reference
+          traceability.
+      - name: Materialisation
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [transient, materialised, snapshot]
+        enum_authority: ADR-0122 D-6 (values verbatim, lowercase)
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+        notes: >-
+          Non-authoritative forms per ADR-0120. Name-collision note
+          (ADR-0122 D-6): the lifecycle state Materialised and the
+          Materialisation classification are distinct concerns.
+      - name: Reconstructability
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [rebuildable, partially rebuildable, non-rebuildable]
+        enum_authority: ADR-0122 D-6 (values verbatim, lowercase)
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Validity
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Valid, Stale, Review Required, Rebuild Eligible, Affected]
+        enum_authority: ADR-0122 D-6
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Lineage
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Derived From, Evolved From, Expanded From,
+          Reconstructed From (ADR-0122 D-6). Merged From was replaced by
+          Evolved From (D-6). Reconstitution policy: F5-OQ3 → CAND-0126.
+      - name: Generated At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: ADR-0122 D-5 — creation timestamp.
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Extension point; operational and carrying
+          metadata only, never semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          References never embed — Perspective Identity, Perspective
+          Contributors, Source Knowledge and Understanding Event carry
+          references only (IR-3; ADR-0122 D-5).
+      - id: INV-2
+        rule: >-
+          No Fact Status on Engrams — Engram Acceptance State is distinct
+          from Fact Status (ADR-0122 D-5 source correction).
+      - id: INV-3
+        rule: >-
+          Exactly one producing Understanding Event — every Engram records
+          its producing Event (ADR-0123 D-2; ADR-0122 D-4).
+      - id: INV-4
+        rule: >-
+          Perspective exclusivity — at most one owning Perspective
+          Perspective Identity; an Engram may exist without a Perspective
+          (None) (ADR-0121 D-1 pos 4).
+      - id: INV-5
+        rule: >-
+          Evolution through Understanding Events — Engram evolution occurs
+          through new Understanding Events recorded in lineage; Merged From
+          replaced by Evolved From (ADR-0122 D-6).
+      - id: INV-6
+        rule: >-
+          Challenge separation — a challenge to Knowledge is not a challenge
+          to the Engram; a challenge to an Engram never challenges its
+          source Assertions; staleness never mutates Assertions or
+          Relationships (ADR-0122 D-6).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-6
+    deferral_note: >-
+      Field-level derivation complete (ECOS-F:3:2). Code generation remains
+      deferred past the first milestone (TA-01 D-8 validates contract →
+      persistence → retrieval → validation on Assertions); deferral is
+      recorded, never silently lapsed (CC-4).
+
+  - id: FA-UNDERSTANDING-EVENT
+    name: Understanding Event
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0123 (Understanding Events), with ADR-0122
+    owning_determination: >-
+      ADR-0123 D-6 responsibility table (19 responsibilities; event
+      structure/provider distinction Settled; Reasoning Goal and
+      Understanding Strategy Provisional elevated, F6-OQ1/OQ2 Open);
+      D-2 (execution artefact, not Registry Artefact; candidate discipline);
+      D-7 (replay metadata); D-8 (lifecycle, Provisional elevated);
+      remediation F-3 co-citation note (CAND-0137)
+    derivation_source: >-
+      ADR-0123 D-6 responsibility table (19 responsibilities, with
+      ADR-0122); remediation F-3; promoted from CCR-STAGE-7 to field-level
+      derived by ECOS-F:3:2.
+    classification:
+      grade: full
+      basis: >-
+        ADR-0123 D-6 ratifies the 19-responsibility structure (event
+        structure/provider distinction at Settled grade; Reasoning Goal and
+        Understanding Strategy Provisional elevated with sub-structure
+        deferred, not elaborated). Generation deferred.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: ADR-0123 D-6 Identity.
+      - name: Driving Perspective
+        type: RecordReference
+        cardinality: zero-or-one
+        required: true
+        typed_targets: [FA-PERSPECTIVE]
+        value_rule: >-
+          RecordReference mapping or explicit None, with the perspective's
+          version recorded where present (ADR-0123 D-6 — owning Perspective
+          or None).
+      - name: Perspective Contributors
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-PERSPECTIVE]
+        value_rule: list of RecordReference mappings; may be empty
+        notes: Provenance only (ADR-0123 D-6; ADR-0121 D-10).
+      - name: Lens Chain
+        type: Sequence
+        element_type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          list of mappings; may be empty. Applied lenses with version and
+          declared position of each; compound composition mode where
+          applicable; composition order is deterministic (F:4.4).
+      - name: Reasoning Goal
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. Goal and its version. Provisional elevated
+          (ADR-0123 D-6); sub-structure deferred, not elaborated — F6-OQ1
+          Open.
+      - name: Understanding Strategy
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. Strategy and its version. Provisional elevated
+          (ADR-0123 D-6); sub-structure deferred, not elaborated — F6-OQ2
+          Open.
+      - name: Understanding Provider
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. Provider identity and relevant versions,
+          including underlying model versions (ADR-0123 D-6 — execution
+          capability, not a Registry Artefact).
+      - name: Input Knowledge
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-ASSERTION, FA-RELATIONSHIP, FA-ENGRAM]
+        value_rule: >-
+          list of RecordReference mappings; may be empty. Assertions,
+          Relationships and Engrams consumed (by reference; ADR-0122
+          discipline). Recursive understanding is valid — existing Engrams
+          are legitimate inputs (ADR-0123 D-2).
+      - name: External Context
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          list of RecordReference mappings; may be empty. Untyped:
+          contextual sources are provenance-grade locators, not contracted
+          classes (ADR-0116 D-5 note discipline). Recorded as context,
+          never as Knowledge (ADR-0123 D-2).
+      - name: Input State Reference
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; knowledge-state reference against which execution occurred
+      - name: Conflict Record
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Conflicts encountered, conflict classes
+          (Vocabulary, Significance, Threshold, Relationship Preference,
+          Governance — ADR-0121 D-6 pos 1), modes applied and outcomes.
+          Consumed by CAND-0137 (Mesh Re-Evaluation) per remediation F-3.
+      - name: Output Engram
+        type: RecordReference
+        cardinality: zero-or-one
+        required: true
+        typed_targets: [FA-ENGRAM]
+        value_rule: >-
+          RecordReference mapping; exactly one where the Event completed,
+          absent under Abort (ADR-0123 D-5/D-8).
+      - name: Candidate Outputs
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-ASSERTION, FA-RELATIONSHIP]
+        value_rule: >-
+          list of RecordReference mappings; may be empty. Candidate kinds
+          per ADR-0123 D-2 (Assertion, Relationship, Confidence Adjustment,
+          Metadata, Classification Candidates); non-class candidates are
+          provenance-grade records. Candidate discipline: Understanding may
+          propose; owning systems decide.
+      - name: Determinism Profile
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty mapping (ADR-0123 D-7).
+      - name: Provenance
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. Illustrative classes per ADR-0123 D-6 (for
+          example: System Initiated, Human Initiated, Persona Requested,
+          Replay) — NOT a closed set; never enumerated as a contract enum.
+      - name: Attribution
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping. Requested By, Executed By, Reviewed By,
+          Approved By (ADR-0123 D-6); regime refined by CAND-0126.
+      - name: Replay Metadata
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Replay is an Event with provenance class
+          Replay, not an edit (ADR-0123 D-7/D-8).
+      - name: Lifecycle
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Created, Executing, Completed, Failed, Superseded, Archived, Retired]
+        enum_authority: ADR-0123 D-8 (Provisional elevated)
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+        notes: >-
+          Completed event records are immutable as history (ADR-0123 D-8);
+          rebuild occurs through a new Event referencing the original in
+          lineage.
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          Execution artefact, not Registry Artefact — the Event records an
+          execution and never itself carries knowledge-state (ADR-0123 D-2).
+      - id: INV-2
+        rule: >-
+          References never embed — Input Knowledge, Driving Perspective,
+          Output Engram and Candidate Outputs carry references only
+          (IR-3).
+      - id: INV-3
+        rule: >-
+          Candidate discipline — execution never directly mutates Lattice
+          or Synaptic state; outputs are candidates pending owning-system
+          decision (ADR-0123 D-2).
+      - id: INV-4
+        rule: >-
+          Context never becomes Knowledge — External Context is recorded as
+          context and never automatically converted into Assertions
+          (ADR-0123 D-2).
+      - id: INV-5
+        rule: >-
+          Completed immutability — Completed event records are immutable as
+          history; supersession and replay never mutate Engram source
+          knowledge, Assertions or Relationships (ADR-0123 D-8).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-7
+    deferral_note: >-
+      Field-level derivation complete (ECOS-F:3:2). Code generation remains
+      deferred — Understanding is a standing pause (TA-01 D-7 exclusion);
+      deferral is recorded, never silently lapsed (CC-4).

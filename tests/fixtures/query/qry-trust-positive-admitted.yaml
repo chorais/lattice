@@ -1,0 +1,32 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-trust-positive-admitted
+  kind: positive
+  surface: Q9-4
+  ia04: ["§4", "§9"]
+  note: Positive trust resolution is admitted by the inequality filter — the resolved level is not None.
+seed:
+  - assertion-positive-full.yaml
+  - seeds/trust-positive-moderate.yaml
+request:
+  from:
+    - FA-ASSERTION
+  using:
+    - viewer://ecos-f
+  where:
+    - trust!=None
+  as: ids
+expect:
+  et: none
+  as: ids
+  count: 1
+  enumerated: 1
+  visibility_evaluated: 1
+  trust_consumed: true
+  trust_matched: 1
+  trust_evaluations: 1
+  result_ids:
+    - asrt-positive-001
+  results_omitted: false

@@ -1,0 +1,41 @@
+# Generated behavioural fixture (behaviourgen). DO NOT EDIT.
+# ECOS-F:5:1 behavioural corpus (INV-B-1; ECOS-F:5:0 D-5 strategy).
+# class: FA-RELATIONSHIP · surface: INV-3 · l1_expected: accepted · expected: pass
+# source posture: layer-1 positive fixture fa-relationship-positive-full.yaml (mechanical mutation)
+# view rule: none
+# runtime action: CHALLENGE · runtime expected: held-proposal
+# note: relationship positive control: the layer-1 positive relationship evaluates held under the identity invariant; a challenge proposes review without altering relationship state (B-3; ADR-0118 D-8)
+revision: 11
+type: FA-RELATIONSHIP
+object:
+  Id: fa-relationship-001
+  Type: type
+  Participants:
+    - target_class: FA-ASSERTION
+      identifier: fa-assertion-000
+    - target_class: FA-ASSERTION
+      identifier: fa-assertion-001
+  Relationship Acceptance State: Proposed
+  Confidence: 0.86
+  Strength: strength
+  Evidence:
+    - target_class: FA-ASSERTION
+      identifier: fa-assertion-000
+  Provenance:
+    note: Provenance
+  Authority:
+    note: Authority
+  Behaviour:
+    note: Behaviour
+  Lifecycle: Proposed
+  Classification: Automatic
+  Perspective Context:
+    - target_class: FA-PERSPECTIVE
+      identifier: fa-perspective-000
+  Derived From:
+    - target_class: FA-ASSERTION
+      identifier: fa-assertion-000
+  Contradictions:
+    - target_class: FA-RELATIONSHIP
+      identifier: fa-relationship-000
+  Metadata: {}

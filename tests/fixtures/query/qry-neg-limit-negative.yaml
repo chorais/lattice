@@ -1,0 +1,16 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-neg-limit-negative
+  kind: fail-closed
+  surface: Q9-9
+  ia04: ["§14"]
+  note: A negative LIMIT is not a valid §14 constraint; fail-closed.
+request:
+  from:
+    - FA-ASSERTION
+  limit: -1
+expect:
+  et: ET-1
+  rule: E-MALFORMED-VALUE

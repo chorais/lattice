@@ -1,0 +1,21 @@
+# Generated behavioural fixture (behaviourgen). DO NOT EDIT.
+# ECOS-F:5:1 behavioural corpus (INV-B-1; ECOS-F:5:0 D-5 strategy).
+# class: FB-TRUST-POSTURE-RECORD · surface: INV-6 · l1_expected: accepted · expected: pass
+# source posture: layer-1 positive fixture fb-trust-posture-record-positive-full.yaml (mechanical mutation)
+# view rule: none
+# runtime action: ASSESS · runtime expected: fail-closed
+# note: trust dark path: a suspended posture cannot be evaluated at use and resolves None, never positive (ADR-0134 D-8 event doctrine)
+revision: 11
+type: FB-TRUST-POSTURE-RECORD
+object:
+  Id: fb-trust-posture-record-001
+  Holder: fb-trust-posture-record-001
+  Subject: fb-trust-posture-record-001
+  Trust Level: None
+  Trust Confidence: 0.86
+  Agreement Basis:
+    note: Agreement Basis
+  Lineage:
+    note: Lineage
+  Posture Status: Suspended
+  Metadata: {}

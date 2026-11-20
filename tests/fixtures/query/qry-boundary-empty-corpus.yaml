@@ -1,0 +1,21 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-boundary-empty-corpus
+  kind: boundary
+  surface: Q9-10
+  ia04: ["§15"]
+  note: Empty corpus — enumeration, evaluation and results all tally zero; results render [].
+seed: []
+request:
+  from:
+    - FA-ASSERTION
+  as: ids
+expect:
+  et: none
+  as: ids
+  count: 0
+  enumerated: 0
+  visibility_evaluated: 0
+  results_omitted: false

@@ -1,0 +1,16 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-neg-into
+  kind: fail-closed
+  surface: Q9-2
+  ia04: ["§1"]
+  note: Chaining keyword INTO prohibited (§1.4) — no procedural continuation.
+request:
+  from:
+    - FA-ASSERTION
+  into: somewhere
+expect:
+  et: ET-1
+  rule: E-UNKNOWN-FIELD

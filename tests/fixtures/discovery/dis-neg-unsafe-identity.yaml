@@ -1,0 +1,19 @@
+# ECOS-F:6:4 discovery corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: dis-neg-unsafe-identity
+  kind: fail-closed
+  surface: B8-1
+  ia04: []
+  note: Request identity carries an unsafe path component; ET-1, no record
+    persisted.
+request:
+  request: "../escape"
+  scope:
+    classes:
+      - FA-ASSERTION
+expect:
+  et: ET-1
+  rule: E-MALFORMED-VALUE
+  record_persisted: false

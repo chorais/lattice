@@ -1,0 +1,33 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-trust-ambiguous
+  kind: dark-path
+  surface: Q9-4
+  ia04: ["§4", "§9"]
+  note: Divergent resolved levels across matching postures are ambiguous and fail closed to None — ambiguity never resolves positive.
+seed:
+  - assertion-positive-full.yaml
+  - seeds/trust-divergent-a.yaml
+  - seeds/trust-divergent-b.yaml
+request:
+  from:
+    - FA-ASSERTION
+  using:
+    - viewer://ecos-f
+  where:
+    - trust=None
+  as: ids
+expect:
+  et: none
+  as: ids
+  count: 1
+  enumerated: 1
+  visibility_evaluated: 1
+  trust_consumed: true
+  trust_matched: 2
+  trust_evaluations: 2
+  result_ids:
+    - asrt-positive-001
+  results_omitted: false

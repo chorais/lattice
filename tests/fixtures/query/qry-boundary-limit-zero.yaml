@@ -1,0 +1,23 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-boundary-limit-zero
+  kind: boundary
+  surface: Q9-9
+  ia04: ["§14"]
+  note: LIMIT 0 is a legitimate deterministic empty outcome, never an error; results render [].
+seed:
+  - assertion-positive-full.yaml
+request:
+  from:
+    - FA-ASSERTION
+  limit: 0
+  as: ids
+expect:
+  et: none
+  as: ids
+  count: 0
+  enumerated: 1
+  visibility_evaluated: 1
+  results_omitted: false

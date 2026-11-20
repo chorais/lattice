@@ -1,0 +1,22 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-positive-shape-hydrated
+  kind: positive
+  surface: Q9-10
+  ia04: ["§15"]
+  note: The hydrated scope shares the records realisation — the decoded stored envelope document (§15.8).
+seed:
+  - assertion-positive-full.yaml
+request:
+  from:
+    - FA-ASSERTION
+  as: hydrated
+expect:
+  et: none
+  as: hydrated
+  count: 1
+  enumerated: 1
+  visibility_evaluated: 1
+  results_omitted: false

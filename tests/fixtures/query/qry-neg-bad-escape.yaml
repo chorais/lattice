@@ -1,0 +1,17 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-neg-bad-escape
+  kind: fail-closed
+  surface: Q9-12
+  ia04: ["§12"]
+  note: An unknown §12 escape sequence fails closed — literal data uses the closed escape set only.
+request:
+  from:
+    - FA-ASSERTION
+  where:
+    - 'Statement=The Lattice \n provider'
+expect:
+  et: ET-1
+  rule: E-MALFORMED-VALUE

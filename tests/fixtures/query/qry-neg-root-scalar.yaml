@@ -1,0 +1,13 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-neg-root-scalar
+  kind: fail-closed
+  surface: Q9-1
+  ia04: ["§2"]
+  note: Root is a scalar, not the §2 mapping structure; ET-1 fail-closed.
+raw_request: just a scalar
+expect:
+  et: ET-1
+  rule: E-ENVELOPE

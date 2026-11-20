@@ -1,0 +1,26 @@
+# Generated behavioural fixture (behaviourgen). DO NOT EDIT.
+# ECOS-F:5:1 behavioural corpus (INV-B-1; ECOS-F:5:0 D-5 strategy).
+# class: FA-COLLECTION · surface: none · l1_expected: accepted · expected: pass
+# source posture: layer-1 positive fixture fa-collection-positive-full.yaml (mechanical mutation)
+# view rule: none
+# runtime action: ACCESS · runtime expected: held-proposal
+# note: collection visibility boundary: a Mesh-scoped collection is still evaluated at access time and proposed for governance determination; the mesh fail-closed gate is assertion-class discipline (B-7; ADR-0133 D-3)
+revision: 11
+type: FA-COLLECTION
+object:
+  Id: fa-collection-001
+  Name: name
+  Description: description
+  Purpose: purpose
+  Scope: Mesh
+  Stewardship:
+    note: Stewardship
+  Governance Profile:
+    note: Governance Profile
+  Visibility Policy:
+    note: Visibility Policy
+  Behaviour Defaults: {}
+  Membership Rules: Manual
+  Lifecycle: Draft
+  Lineage: {}
+  Metadata: {}

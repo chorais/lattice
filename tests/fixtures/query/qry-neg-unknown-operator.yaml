@@ -1,0 +1,17 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-neg-unknown-operator
+  kind: fail-closed
+  surface: Q9-6
+  ia04: ["§6"]
+  note: A filter with no §6 operator token fails closed; proximity is not an operator.
+request:
+  from:
+    - FA-ASSERTION
+  where:
+    - id asrt-positive-001
+expect:
+  et: ET-1
+  rule: E-UNKNOWN-OPERATOR

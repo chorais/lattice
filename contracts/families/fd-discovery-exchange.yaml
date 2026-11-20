@@ -1,0 +1,1396 @@
+# Family F-D — Discovery & Exchange Artefacts
+#
+# Owner:            ADR-0140 Determination 2 (inventory).
+# Generation:       all classes deferred (Discovery, Federation and
+#                   Background Re-Evaluation are TA-01 D-7 exclusions and
+#                   standing pauses).
+# Derivation:       all six classes promoted from class-level staged to
+#                   field-level derived by ECOS-F:3:5 (F-D Discovery &
+#                   Exchange + F-E Observation & Health Cohort Derivation)
+#                   under the accepted ECOS-F:3:1 derivation sequence, in
+#                   the recorded order CCR-STAGE-24 → 25 → 26 → 27 → 28 →
+#                   29 (ADR dependency flow 0126 → 0127 → 0128 → 0129 →
+#                   0130 → 0132). The commission mandates no derivation
+#                   order; the recorded order follows the accepted
+#                   dependency model.
+# Grading:          "full" where the owning determination transcribes record
+#                   structures verbatim (S25 ADR-0127 D-7; S26 ADR-0128 D-8 —
+#                   responsibility-grade, untyped transcriptions, so
+#                   structure attribution is recorded per field).
+#                   "derived-doctrine" where the owning determination
+#                   ratifies doctrine and closed value sets but no stored
+#                   record table (S24, S27, S28, S29). No field is inferred
+#                   beyond ratified authority; register-side field naming
+#                   over ratified semantics is recorded where it occurs
+#                   (S28 record-kind names; S29 field names).
+
+family:
+  id: F-D
+  name: Discovery & Exchange Artefacts
+  owning_adr: ADR-0140 D-2
+  class_count_declared: 6
+
+classes:
+
+  - id: FD-DISCOVERY-RESULT-RECORDS
+    name: Discovery Result Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0126 (Discovery)
+    owning_determination: >-
+      ADR-0126 result-record responsibilities (D-3): Identity, Request
+      Linkage, Result References, Ranking Strategy by reference, Visibility
+      Context, Materialisation Policy, Expiry, Provenance and Metadata; the
+      closed five-class provenance set (D-3); the closed materialisation
+      classes (D-3); the fail-closed denial, monotonic narrowing, canonical
+      ordering and read-only reference disciplines
+    derivation_source: >-
+      ADR-0126 D-3 result responsibilities with D-2 request doctrine;
+      promoted from CCR-STAGE-24 to field-level derived by ECOS-F:3:5
+      (first class in the recorded order S24→S32).
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        ADR-0126 ratifies the result-record responsibility surface and
+        closed value sets but transcribes no stored record table. The field
+        surface derives from the ratified D-3 responsibilities; every field
+        is traceable to a cited determination and no field is introduced
+        beyond those surfaces.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Request Linkage
+        type: RecordReference
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          RecordReference mapping; may be empty. Carries the reference to
+          the originating ratified discovery request (ADR-0126 D-2 sibling
+          surface). The discovery request surface has no separate register
+          class; its target-class binding is recorded-not-enumerated and
+          serialisation remains a successor concern.
+        notes: >-
+          Binds every result to its request; the result never widens the
+          request (monotonic narrowing, ADR-0126 D-3/D-4).
+      - name: Result References
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-ASSERTION, FA-RELATIONSHIP, FA-ENGRAM, FA-COLLECTION]
+        value_rule: >-
+          list of RecordReference mappings {target_class, identifier};
+          may be empty where the recorded outcome is a fail-closed denial
+          (content-free, ADR-0126 D-3). References to the knowledge-artefact
+          classes the request's ratified discovery scope admits. Typed edge
+          crystallised at derivation (ECOS-F:3:5) from the D-3
+          result-reference responsibility; cross-family reference disclosed.
+        notes: >-
+          References, never copies; discovery never mutates knowledge and
+          holds no epistemic authority over the referenced artefacts
+          (ADR-0126 D-3).
+      - name: Ranking Strategy
+        type: RecordReference
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FD-RANKING-SELECTION-RECORDS]
+        value_rule: >-
+          RecordReference mapping; may be empty where no ranking strategy
+          was applied. By-reference consumption of the registry-stewarded
+          strategy (ADR-0128). Typed edge crystallised at derivation
+          (ECOS-F:3:5); cross-family reference disclosed.
+      - name: Visibility Context
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the visibility context under which
+          the result was produced and evaluated; evaluated fail-closed
+          (ADR-0126 D-2/D-3).
+      - name: Materialisation Policy
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Transient, Session, Persisted, Collection]
+        enum_authority: ADR-0126 D-3 materialisation classes, transcribed verbatim.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Expiry
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty where the materialisation policy does not
+          expire. Records the expiry posture of the materialised result
+          (ADR-0126 D-3 expiry responsibility).
+      - name: Provenance
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping whose keys are drawn from the five ratified provenance
+          classes — Match Basis, Scope Basis, Traversal Path, Filter Trail,
+          Ranking Selection (ADR-0126 D-3, transcribed verbatim; the set is
+          closed and no sixth class exists, ADR-0130). May be empty only for
+          content-free fail-closed denial records.
+        notes: >-
+          Provenance completeness discipline — a result referencing
+          candidates without its provenance is defective (ADR-0126 D-3
+          lineage discipline).
+    invariants:
+      - id: INV-1
+        rule: >-
+          Fail-closed — a denied request never yields partial results and
+          denial records are content-free: they explain nothing about the
+          denied content (ADR-0126 D-3).
+      - id: INV-2
+        rule: >-
+          Monotonic narrowing — no filter stage of the producing pipeline
+          widens; the result never re-opens a closed filter and never
+          introduces candidates outside the ratified scope (ADR-0126
+          D-3/D-4).
+      - id: INV-3
+        rule: >-
+          Scope never widens visibility — the discovery scope classes bound
+          what the result may reference; visibility is evaluated fail-closed
+          (ADR-0126 D-2/D-3).
+      - id: INV-4
+        rule: >-
+          Read-only reference discipline — result references never mutate
+          the referenced artefacts; discovery never mutates knowledge and
+          never carries epistemic authority (ADR-0126 D-3).
+      - id: INV-5
+        rule: >-
+          Provenance completeness and closure — every candidate-bearing
+          result carries its provenance under the five ratified classes; the
+          class set is closed and no sixth class may be introduced
+          (ADR-0126 D-3; ADR-0130).
+      - id: INV-6
+        rule: >-
+          Canonical ordering — result references are emitted in the ratified
+          canonical order; position is never an artefact property
+          (ADR-0126 D-3).
+      - id: INV-7
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-24
+    deferral_note: Discovery excluded (TA-01 D-7); fail-closed doctrine ACA-10 D-1 applies at implementation.
+
+  - id: FD-DISCOVERY-CONTEXT-RECORDS
+    name: Discovery Context Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0127 (Context)
+    owning_determination: >-
+      ADR-0127 D-7 (six responsibility-grade context structures — Discovery
+      Session, Activation State, Activation Chain, Discovery Tree, Snapshot,
+      Activation Window — each carrying the eight ADR-0126 context
+      representation responsibilities); D-5/D-6 (immutability and snapshot
+      visibility); D-8 (no revision — evolution is creation)
+    derivation_source: >-
+      ADR-0127 D-7 structure transcription with D-4 composition, D-5
+      immutability, D-6 snapshot visibility and D-8 lifecycle doctrine;
+      promoted from CCR-STAGE-25 to field-level derived by ECOS-F:3:5
+      (second class in the recorded order).
+    classification:
+      grade: full
+      basis: >-
+        ADR-0127 D-7 transcribes the six context structures verbatim at
+        responsibility grade (typed component lists without storage types).
+        Field surfaces carry the ratified component names per structure;
+        the transcription is untyped, so structure attribution is recorded
+        per field and no field is introduced beyond the transcribed
+        components.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Structure Class
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Discovery Session, Activation State, Activation Chain, Discovery Tree, Snapshot, Activation Window]
+        enum_authority: ADR-0127 D-7 six ratified context structures, transcribed verbatim.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+        notes: >-
+          Identifies which ratified structure the record carries; every
+          structure also carries the eight ADR-0126 context representation
+          responsibilities (identity, scope, constraints, collection
+          context, visibility context, governance context, lineage,
+          metadata).
+      - name: Root Request
+        type: RecordReference
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          RecordReference mapping; may be empty. Present on the Discovery
+          Session structure. References the root discovery request
+          (ADR-0126 D-2 sibling surface; recorded-not-enumerated target
+          binding).
+      - name: Parent State
+        type: RecordReference
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FD-DISCOVERY-CONTEXT-RECORDS]
+        value_rule: >-
+          RecordReference mapping; may be empty. Present on the Activation
+          State structure. References the parent activation state;
+          crystallised intra-family typed edge (ECOS-F:3:5).
+      - name: Discovery Request Reference
+        type: RecordReference
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          RecordReference mapping; may be empty. Present on the Activation
+          State structure — the request whose execution produced the state
+          (recorded-not-enumerated target binding).
+      - name: Activated Assertions
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-ASSERTION]
+        value_rule: >-
+          list of RecordReference mappings; may be empty. Present on the
+          Activation State structure. References, never copies.
+      - name: Activated Relationships
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-RELATIONSHIP]
+        value_rule: list of RecordReference mappings; may be empty.
+      - name: Activated Engrams
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-ENGRAM]
+        value_rule: list of RecordReference mappings; may be empty.
+      - name: Activated Collections
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-COLLECTION]
+        value_rule: list of RecordReference mappings; may be empty.
+      - name: Candidate Set Reference
+        type: RecordReference
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FD-DISCOVERY-RESULT-RECORDS]
+        value_rule: >-
+          RecordReference mapping; may be empty. Present on the Activation
+          State structure. Crystallised cross-family typed edge
+          (ECOS-F:3:5) to the candidate/result surface.
+      - name: Context
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Activation State and
+          Snapshot structures.
+      - name: Ranking Strategy Reference
+        type: RecordReference
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FD-RANKING-SELECTION-RECORDS]
+        value_rule: >-
+          RecordReference mapping; may be empty. Present on the Activation
+          State structure. Crystallised cross-family typed edge
+          (ECOS-F:3:5).
+      - name: Weighting Configuration
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Activation State structure.
+          Weighting is a Context Property — never a governance, ranking or
+          acceptance input (ADR-0127 D-5).
+      - name: Ordered State Lineage
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FD-DISCOVERY-CONTEXT-RECORDS]
+        value_rule: >-
+          list of RecordReference mappings; may be empty. Present on the
+          Activation Chain structure.
+      - name: Window State
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Activation Chain structure.
+      - name: Decay Mode
+        type: ClosedEnumValue
+        cardinality: zero-or-more
+        required: true
+        carriage: value-carrying
+        enum: [No Decay, Weighted Decay, Windowed Context, Explicit Pruning]
+        enum_authority: ADR-0127 decay taxonomy, transcribed verbatim.
+        value_rule: >-
+          must be a member of the closed set above (E-ENUM-MEMBERSHIP);
+          may be empty where the record is not an Activation Chain structure.
+      - name: Merge Records
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Activation Chain structure —
+          records of the ratified merge rules' application; composition
+          never mutates existing states (ADR-0127 D-4).
+      - name: Branches
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FD-DISCOVERY-CONTEXT-RECORDS]
+        value_rule: >-
+          list of RecordReference mappings; may be empty. Present on the
+          Discovery Session and Discovery Tree structures.
+      - name: Snapshots
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FD-DISCOVERY-CONTEXT-RECORDS]
+        value_rule: >-
+          list of RecordReference mappings; may be empty. Present on the
+          Discovery Session and Discovery Tree structures.
+      - name: Materialisations
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          list of RecordReference mappings; may be empty. Present on the
+          Discovery Session and Discovery Tree structures — materialised
+          results per the ratified materialisation targets; binding
+          recorded-not-enumerated.
+      - name: Root State
+        type: RecordReference
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FD-DISCOVERY-CONTEXT-RECORDS]
+        value_rule: >-
+          RecordReference mapping; may be empty. Present on the Discovery
+          Tree structure.
+      - name: Source State
+        type: RecordReference
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FD-DISCOVERY-CONTEXT-RECORDS]
+        value_rule: >-
+          RecordReference mapping; may be empty. Present on the Snapshot
+          structure.
+      - name: Activation Window
+        type: RecordReference
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FD-DISCOVERY-CONTEXT-RECORDS]
+        value_rule: >-
+          RecordReference mapping; may be empty. Present on the Snapshot
+          structure.
+      - name: Discovery Path
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Snapshot structure.
+      - name: Visibility Class
+        type: ClosedEnumValue
+        cardinality: zero-or-more
+        required: true
+        carriage: value-carrying
+        enum: [Private, Shared, Collection, Mesh]
+        enum_authority: ADR-0127 D-6 snapshot visibility classes, transcribed verbatim.
+        value_rule: >-
+          must be a member of the closed set above (E-ENUM-MEMBERSHIP);
+          may be empty where the record is not a Snapshot structure.
+        notes: >-
+          Mesh is a reserved class with no ratified semantics — its
+          mechanics are deferred to the exchange foundations (F9-FC3); no
+          mesh snapshot behaviour is ratified and no consumer may activate
+          it by interpretation (ADR-0127 D-6; ADR-0130).
+      - name: Snapshot Timestamp
+        type: TemporalInstant
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          non-empty temporal instant; may be empty where the record is not
+          a Snapshot structure.
+      - name: Chain Reference
+        type: RecordReference
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FD-DISCOVERY-CONTEXT-RECORDS]
+        value_rule: >-
+          RecordReference mapping; may be empty. Present on the Activation
+          Window structure.
+      - name: Start State
+        type: RecordReference
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FD-DISCOVERY-CONTEXT-RECORDS]
+        value_rule: >-
+          RecordReference mapping; may be empty. Present on the Activation
+          Window structure.
+      - name: End State
+        type: RecordReference
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FD-DISCOVERY-CONTEXT-RECORDS]
+        value_rule: >-
+          RecordReference mapping; may be empty. Present on the Activation
+          Window structure.
+      - name: Movement History
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Activation Window structure
+          — window movement alters activation, never history (ADR-0127
+          D-8).
+      - name: Reconstructability
+        type: ClosedEnumValue
+        cardinality: zero-or-more
+        required: true
+        carriage: value-carrying
+        enum: [Full, Partial, Unavailable]
+        enum_authority: >-
+          ADR-0127 reconstructability classes, transcribed verbatim
+          (ADR-0122 pattern consumed).
+        value_rule: >-
+          must be a member of the closed set above (E-ENUM-MEMBERSHIP);
+          may be empty where the record carries no lineage-reconstructability
+          classification.
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          States and snapshots are immutable — composition creates new
+          states and never mutates existing ones; revision is none; evolution
+          is the creation of new states, window movement or new snapshots
+          (ADR-0127 D-5/D-8; Addendum A).
+      - id: INV-2
+        rule: >-
+          Weighting is a Context Property — decay weighting never becomes a
+          governance, ranking or acceptance input (ADR-0127 D-5).
+      - id: INV-3
+        rule: >-
+          Pruning is governance-gated — physical pruning records its
+          governance authorisation; reconstructability records the honest
+          outcome (Full / Partial / Unavailable) (ADR-0127 D-4/D-6).
+      - id: INV-4
+        rule: >-
+          Fail-closed resumption — resuming a shared or collection snapshot
+          runs discovery under the resumer's own visibility context,
+          evaluated fail-closed; context never leaks knowledge across a
+          visibility boundary and snapshot visibility never widens the
+          Visibility instrument's reach (ADR-0127 D-6).
+      - id: INV-5
+        rule: A snapshot shares the journey, not the knowledge (ADR-0127 D-6).
+      - id: INV-6
+        rule: >-
+          Activated-artefact references are references, never copies —
+          canonicality of FA-ASSERTION, FA-RELATIONSHIP, FA-ENGRAM and
+          FA-COLLECTION is preserved (ADR-0127 D-7;
+          ADR-0116/0118/0122/0125).
+      - id: INV-7
+        rule: >-
+          Additive-only composition — accumulation and merge are additive;
+          no compositional act removes or rewrites recorded state
+          (ADR-0127 D-4).
+      - id: INV-8
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-25
+    deferral_note: Discovery excluded (TA-01 D-7).
+
+  - id: FD-RANKING-SELECTION-RECORDS
+    name: Ranking Selection Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0128 (Ranking and Selection)
+    owning_determination: >-
+      ADR-0128 D-8 (four responsibility-grade structures — Ranking Strategy,
+      Ranking Context, Subscription, Notification Contract); D-3 (three
+      composition modes; nine ratified input surfaces); D-6 (four-state
+      subscription lifecycle); D-7 (delivery-time visibility V-1..V-4)
+    derivation_source: >-
+      ADR-0128 D-8 structure transcription with D-3, D-6 and D-7 doctrine;
+      promoted from CCR-STAGE-26 to field-level derived by ECOS-F:3:5
+      (third class in the recorded order).
+    classification:
+      grade: full
+      basis: >-
+        ADR-0128 D-8 transcribes the four ranking and subscription
+        structures verbatim at responsibility grade (typed component lists
+        without storage types). Field surfaces carry the ratified component
+        names per structure; the transcription is untyped, so structure
+        attribution is recorded per field and no field is introduced beyond
+        the transcribed components.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Structure Class
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Ranking Strategy, Ranking Context, Subscription, Notification Contract]
+        enum_authority: ADR-0128 D-8 four ratified structures, transcribed verbatim.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Definition
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Ranking Strategy structure —
+          name, description, version.
+      - name: Composition Model
+        type: ClosedEnumValue
+        cardinality: zero-or-more
+        required: true
+        carriage: value-carrying
+        enum: [Weighted, Hybrid, Composed]
+        enum_authority: ADR-0128 D-3 composition modes, transcribed verbatim.
+        value_rule: >-
+          must be a member of the closed set above (E-ENUM-MEMBERSHIP);
+          may be empty where the record is not a Ranking Strategy structure.
+      - name: Input Surfaces
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Ranking Strategy structure —
+          records which of the nine ratified ADR-0128 ranking input surfaces
+          the strategy reads. The nine-surface set is closed and no tenth
+          surface exists (ADR-0128; ADR-0130 XB-5); surface names are
+          recorded-not-enumerated here (the D-3 surface enumeration is a
+          strategy-registry concern) and serialisation is deferred.
+      - name: Weighting Rules
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Ranking Strategy structure —
+          declared weights (Weighted mode).
+      - name: Fusion Model
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Ranking Strategy structure —
+          declared fusion and precedence (Hybrid mode).
+      - name: Stage Pipeline
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FD-RANKING-SELECTION-RECORDS]
+        value_rule: >-
+          list of RecordReference mappings; may be empty. Present on the
+          Ranking Strategy structure — declared ordered stages, by reference
+          (Composed mode). Crystallised intra-family typed edge
+          (ECOS-F:3:5).
+      - name: Tie-Breaking Rules
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Ranking Strategy structure —
+          mandatory per the R-2 discipline.
+      - name: Overridable Parameters
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Ranking Strategy structure —
+          request-scoped parameters the strategy declares overridable.
+      - name: Constraints
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Ranking Strategy structure —
+          admissibility surface references, governance-bounded.
+      - name: Registry Governance
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Ranking Strategy structure —
+          RegistryHub stewards; Governance accepts (ADR-0119/0123 pattern).
+      - name: Request Linkage
+        type: RecordReference
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          RecordReference mapping; may be empty. Present on the Ranking
+          Context structure — the originating discovery request
+          (recorded-not-enumerated target binding).
+      - name: Strategy References
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FD-RANKING-SELECTION-RECORDS]
+        value_rule: >-
+          list of RecordReference mappings; may be empty. Present on the
+          Ranking Context structure — the strategy (and stage strategies)
+          applied, by reference.
+      - name: Effective Composition
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Ranking Context structure —
+          the composition actually applied, including overridable parameters
+          supplied at request time.
+      - name: Input Readings
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Ranking Context structure —
+          the surfaces read and their observed values.
+      - name: Tie-Break Outcomes
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Ranking Context structure —
+          ties encountered and resolutions.
+      - name: Provenance Record
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Ranking Context structure —
+          the Ranking Selection class content (ADR-0126 D-3).
+      - name: Subscriber
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Subscription structure — the
+          acting party within the requester classes (ADR-0126 D-2), under
+          governance-bounded admissibility.
+      - name: Template
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Subscription structure — the
+          Discovery Request template: intent, discovery scope, collection
+          scope, strategy reference, perspective inputs.
+      - name: Context Binding
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Subscription structure —
+          optional session or snapshot continuation (ADR-0127 contract).
+      - name: Subscription State
+        type: ClosedEnumValue
+        cardinality: zero-or-more
+        required: true
+        carriage: value-carrying
+        enum: [Registered, Active, Suspended, Retired]
+        enum_authority: ADR-0128 D-6 four-state subscription lifecycle, transcribed verbatim.
+        value_rule: >-
+          must be a member of the closed set above (E-ENUM-MEMBERSHIP);
+          may be empty where the record is not a Subscription structure.
+        notes: Subscription transitions follow the ratified D-6 discipline.
+      - name: Stewardship
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Subscription structure —
+          subscriber-owned, per-subscriber artefact; oversight bounded by
+          requester-class governance (ADR-0128 D-6).
+      - name: Visibility Context
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Subscription structure — the
+          subscriber's governance visibility context.
+      - name: Delivery Expectations
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Subscription structure —
+          trigger profile and audit expectations (ADR-0128 D-7). No
+          delivery technology is selected; channels, transports, guarantees,
+          batching and fan-out mechanics are implementation concerns
+          (CAND-0144).
+      - name: Subscription Linkage
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Notification Contract
+          structure — the subscription and its template state at trigger
+          time.
+      - name: Trigger Event
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Notification Contract
+          structure — the matched discovery event (result identity).
+      - name: Result References
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FD-DISCOVERY-RESULT-RECORDS]
+        value_rule: >-
+          list of RecordReference mappings; may be empty. Present on the
+          Notification Contract structure — references to the matched
+          Discovery Result, never content copies. Crystallised cross-family
+          typed edge (ECOS-F:3:5).
+      - name: Visibility Evaluation
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Notification Contract
+          structure — the delivery-time visibility outcome, including
+          denials (fail-closed, content-free) per V-1..V-4.
+      - name: Delivery Scope
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on the Notification Contract
+          structure — what the notification carries (references, provenance
+          pointers).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          Ranking is never policy or authority — ranking position is never
+          an artefact property and no ranking surface reads governance
+          decisions, acceptance state or trust as inputs (ADR-0128).
+      - id: INV-2
+        rule: >-
+          Provenance-complete by construction — ranking contexts carry the
+          full Ranking Selection provenance content (R-4) and are
+          recoverable with their results (ADR-0128 D-8; CAND-0143).
+      - id: INV-3
+        rule: >-
+          Delivery-time visibility is fail-closed — notification delivery
+          evaluates under the consumer's visibility at delivery time
+          (V-1..V-4); denials are recorded content-free; a notification
+          without its visibility lineage is defective (ADR-0128 D-7/D-8).
+      - id: INV-4
+        rule: >-
+          Stages never add, remove or re-filter candidates — composed
+          pipelines order and fuse; candidate-set membership is fixed
+          upstream (ADR-0128).
+      - id: INV-5
+        rule: >-
+          The composition modes and subscription states are closed —
+          Weighted/Hybrid/Composed and Registered/Active/Suspended/Retired
+          admit no additional values; subscription transitions follow the
+          ratified discipline (ADR-0128 D-3/D-6).
+      - id: INV-6
+        rule: >-
+          Notification mechanics never alter Fact Status, acceptance,
+          authority or visibility (ADR-0128 D-7).
+      - id: INV-7
+        rule: >-
+          No tenth surface — ranking input surfaces are closed at the
+          ratified nine; analytics output is never a ranking input
+          (DA-FC1; ADR-0128; ADR-0131; ADR-0130 XB-5).
+      - id: INV-8
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-26
+    deferral_note: Discovery excluded (TA-01 D-7).
+
+  - id: FD-DISTRIBUTED-DISCOVERY-RECORDS
+    name: Distributed Discovery Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0129 (Distributed Discovery)
+    owning_determination: >-
+      ADR-0129 partition doctrine — the ratified partition identity tuple
+      (Discovery Operation, Contributing Node Capability Participation); one
+      logical candidate set across partitions; per-node fail-closed
+      enforcement with content-free denial records; placement-independent
+      ordering; session-local context; subset completion and suspension
+      preferred over permanent failure; recovery obligations owed to
+      CAND-0143/CAND-0144
+    derivation_source: >-
+      ADR-0129 partition identity and execution doctrine; promoted from
+      CCR-STAGE-27 to field-level derived by ECOS-F:3:5 (fourth class in
+      the recorded order).
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        ADR-0129 ratifies the partition identity tuple and execution
+        doctrine but transcribes no stored record table. The field surface
+        derives from the ratified partition doctrine; every field is
+        traceable to a cited determination. Node identity, trust posture
+        and FF-A identity surfaces are not ratified for this class and are
+        not imported; participation-token classes are explicitly undefined
+        and no enumerated participation set is minted (OBS routing).
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Discovery Operation
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty scalar string identifying the discovery operation — the
+          first component of the ratified partition identity tuple
+          (ADR-0129).
+      - name: Contributing Node Capability Participation
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping describing the contributing node's capability
+          participation — the second component of the ratified partition
+          identity tuple. Participation is recorded as capability
+          participation only; node identity, trust posture and FF-A identity
+          surfaces are not ratified inputs to this class and must not be
+          imported (ADR-0129).
+        notes: >-
+          Participation tokens for traversal-only or materialisation-only
+          contribution are explicitly undefined (OBS routing); no
+          enumerated participation classes are ratified and none is minted.
+      - name: Candidate Set
+        type: RecordReferenceSet
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FA-ASSERTION, FA-RELATIONSHIP, FA-ENGRAM, FA-COLLECTION]
+        value_rule: >-
+          list of RecordReference mappings; may be empty where the
+          partition contributes no candidates. The partitions of one
+          discovery operation compose one logical candidate set. Typed edge
+          crystallised at derivation (ECOS-F:3:5) from the
+          one-logical-candidate-set doctrine; cross-family reference
+          disclosed.
+      - name: Denial Records
+        type: Sequence
+        element_type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          list of content-free denial-record mappings; may be empty where no
+          participating node denied. Per-node, content-free denial records
+          (ADR-0129).
+      - name: Ordering Record
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the placement-independent ordering
+          applied to the partition's contribution (ADR-0129).
+      - name: Context Linkage
+        type: RecordReference
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FD-DISCOVERY-CONTEXT-RECORDS]
+        value_rule: >-
+          RecordReference mapping; may be empty — context is session-local
+          (ADR-0129). Crystallised cross-family typed edge (ECOS-F:3:5).
+      - name: Completion Posture
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording subset-completion or suspension
+          posture per the ratified failure semantics — suspension is
+          preferred over permanent failure and interrupted partitions record
+          as incomplete (ADR-0129).
+      - name: Provenance
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping whose keys are drawn from the five ratified
+          ADR-0126 provenance classes; the provenance class set is closed at
+          five (ADR-0129).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          Partition identity is exactly the ratified tuple — (Discovery
+          Operation, Contributing Node Capability Participation); no
+          partition exists outside the tuple (ADR-0129).
+      - id: INV-2
+        rule: >-
+          One logical candidate set — the partitions of a discovery
+          operation compose a single logical candidate set; no partition
+          owns a separate candidate space (ADR-0129).
+      - id: INV-3
+        rule: >-
+          Per-node enforcement is fail-closed — denial at any participating
+          node fails closed and is recorded content-free at the denying
+          node (ADR-0129).
+      - id: INV-4
+        rule: >-
+          Ordering is placement-independent — candidate ordering never
+          encodes contributing placement; placement is not a ranking,
+          authority or visibility signal (ADR-0129).
+      - id: INV-5
+        rule: >-
+          Context is session-local — distributed context neither leaks
+          across sessions nor widens visibility (ADR-0129).
+      - id: INV-6
+        rule: >-
+          Subset completion and suspension are preferred over permanent
+          failure — interrupted executions record as incomplete and recover
+          per the ratified obligations (CAND-0143/CAND-0144) without
+          bypassing review (ADR-0129).
+      - id: INV-7
+        rule: >-
+          No identity or trust import — node identity, trust verdicts and
+          FF-A identity surfaces are not ratified inputs to this class;
+          participation never confers authority (ADR-0129; OBS routing).
+      - id: INV-8
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-27
+    deferral_note: Discovery and Federation standing pauses.
+
+  - id: FD-EXCHANGE-RECORDS
+    name: Exchange Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0130 (Exchange)
+    owning_determination: >-
+      ADR-0130 exchange doctrine — the exchange record family (requests,
+      directives, responses, boundary evaluations, unavailability and denial
+      records, D-7); the Exchange Request, Exchange Response, Exchange
+      Directive and Exchange Provenance constructs (D-1..D-5); boundary
+      composition rules XB-1..XB-6 and the three participation gates (D-2);
+      the provenance floor (D-5); persistence owed to CAND-0143 and
+      recovery to CAND-0144 (D-7)
+    derivation_source: >-
+      ADR-0130 D-1..D-7 with D-9 successor consumption contracts; promoted
+      from CCR-STAGE-28 to field-level derived by ECOS-F:3:5 (fifth class
+      in the recorded order).
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        ADR-0130 ratifies doctrine, closed prohibition lists and verbatim
+        construct disciplines but transcribes no stored record table.
+        Fields derive from the ratified constructs (D-1..D-5) and record
+        family (D-7); every field is traceable to a cited determination.
+        Record-kind names are register-side naming over the ratified family
+        list and are recorded as such.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Record Kind
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Exchange Request, Exchange Directive, Exchange Response, Boundary Evaluation, Unavailability Record, Denial Record]
+        enum_authority: >-
+          ADR-0130 D-7 exchange record family, transcribed with
+          register-side kind names over the ratified family list.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+        notes: >-
+          Divergences recorded, not resolved: the cost record (C-1) lists
+          the directive as a sibling construct rather than a family member,
+          and the family list carries no explicit closure rider (OBS
+          routing). The family is treated as ratified-as-listed pending
+          explicit amendment.
+      - name: Request Linkage
+        type: RecordReference
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          RecordReference mapping; may be empty. Exchange requests inherit
+          the ratified discovery request identity unchanged (ADR-0130 D-1);
+          recorded-not-enumerated target binding.
+      - name: Exchange Directive
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on request records. The ratified
+          directive inputs — Participation Set (exchange relationship
+          references to the agreement artefacts, never ad-hoc network
+          locations), Scope Constraints (ratified discovery and collection
+          scope classes applied identically to local and remote
+          consultation), Response Expectations (request-scoped
+          configuration, never authority) and Context Binding (optional
+          snapshot continuation under ADR-0127); the No Directive default
+          executes entirely locally (ADR-0130 D-2).
+      - name: Response Content
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on response records. The ratified
+          carries/never block — carries candidate references with the
+          source fabric's governed provenance subset and the boundary
+          evaluation outcomes; never knowledge content copies, knowledge
+          mutations, governance acts, interpretations, trust verdicts,
+          acceptance decisions or live context state (ADR-0130 D-3).
+      - name: Candidate References
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-ASSERTION, FA-RELATIONSHIP, FA-ENGRAM, FA-COLLECTION]
+        value_rule: >-
+          list of RecordReference mappings; may be empty. References to the
+          artefact classes the request's ratified discovery scope admits
+          (ADR-0130 D-3). Typed edge crystallised at derivation
+          (ECOS-F:3:5); cross-family reference disclosed.
+      - name: Source Lattice Identity
+        type: Identifier
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          non-empty scalar; may be empty. Present on exchanged references.
+          The source lattice identity travels with every exchanged reference
+          (ADR-0130 D-5); recorded as provenance identity — never a
+          credential and never authority (ADR-0130 D-6).
+      - name: Exchange Relationship Reference
+        type: Identifier
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          non-empty scalar; may be empty. The exchange relationship
+          reference travels with every exchanged reference (ADR-0130 D-5);
+          declared by reference to the agreement artefacts, never by network
+          location (ADR-0130 D-2).
+      - name: Boundary Evaluation Outcomes
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Present on admitted candidates and
+          boundary-evaluation records. Both boundary evaluations are
+          recorded per admitted candidate — source-side evaluation and
+          requester-side admission (ADR-0130 D-5; F:11.10 binding points).
+      - name: Provenance
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty only for content-free boundary denials.
+          Keys are drawn from the five ratified ADR-0126 provenance classes
+          consumed unchanged — the exchange discipline is a subclass within
+          them, never a sixth class (ADR-0130 D-5).
+      - name: Recorded Disposition
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the record's availability disposition
+          — unavailability is recorded distinctly from denial, both fail
+          closed, and neither yields partial content (ADR-0130 D-7).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          Boundary composition XB-1..XB-6 — remote execution runs under
+          source governance first; admission is the intersection of the two
+          admissibility decisions, evaluated per fabric and never unioned
+          across the boundary; denial at either boundary fails closed and is
+          recorded content-free; exchange never widens any filter stage,
+          never re-opens a closed local filter and never introduces
+          candidates by any other path; ranking over the merged set is
+          unchanged with no tenth surface; discovery cannot self-authorise,
+          locally or remotely (ADR-0130 D-2).
+      - id: INV-2
+        rule: >-
+          Three independent participation gates — relationship, alignment
+          and requester admissibility; no gate substitutes for another and
+          denial at any gate fails closed (ADR-0130 D-2).
+      - id: INV-3
+        rule: >-
+          The provenance floor — the travelling subset is sufficient for
+          trust establishment, audit, governance and re-evaluation; a
+          reference whose floor is unmet is a defective exchange response,
+          and the floor applies at rest: an exchanged reference without its
+          source-lattice identity, exchange relationship reference and
+          boundary evaluations is a defective record (ADR-0130 D-5/D-7).
+      - id: INV-4
+        rule: >-
+          Denial never retroactively mutates recorded results — a denial
+          after admission is a content-free record (ADR-0130 D-4).
+      - id: INV-5
+        rule: >-
+          Revocation ends future exchange without invalidating prior
+          records — previously recorded exchange results persist as
+          discovery-layer records of what occurred, never as claims about
+          current visibility (ADR-0130 D-7).
+      - id: INV-6
+        rule: >-
+          A response is complete per participant or absent — there is no
+          silently truncated exchange response; degradation is recorded in
+          provenance, never silent (ADR-0130 D-7).
+      - id: INV-7
+        rule: >-
+          Retry invariants — retries never relax visibility, never replay
+          stale denials as grants, never bypass re-evaluation, never
+          resurrect expired or revoked agreements and never deliver what
+          either boundary denies (ADR-0130 D-7).
+      - id: INV-8
+        rule: >-
+          Trust never crosses as authority — no fabric inherits another's
+          trust verdicts, acceptance state or authority; metadata crosses
+          read-only as provenance, never as credentials; no exchange
+          response carries local acceptance (ADR-0130 D-6).
+      - id: INV-9
+        rule: >-
+          Snapshot visibility crossing is bounded — only the Private,
+          Shared and Collection classes cross; the Mesh class is reserved
+          and not activated (ADR-0130 D-4; ADR-0127 D-6).
+      - id: INV-10
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-28
+    deferral_note: Federation standing pause.
+
+  - id: FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS
+    name: Re-Evaluation Trigger And Outcome Records
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0132 (Re-Evaluation)
+    owning_determination: >-
+      ADR-0132 re-evaluation doctrine — the closed positive trigger set
+      (five triggers, "and on no others", D-4); the closed negative trigger
+      set (D-4); the closed five-outcome taxonomy (D-4); the ratified
+      four-pass review set (D-4); the outcome-record lineage tuple (trigger,
+      units, passes, outcome, produced state — D-4, restated at D-12 and
+      C-1); outcome records in the ADR-0123 event-record family;
+      requester-relative fail-closed visibility (D-7); persistence owed to
+      CAND-0143 and recovery to CAND-0144 (D-8/D-12)
+    derivation_source: >-
+      ADR-0132 D-4, D-7, D-8 and D-12 with the ACA-09 D-9 clarifications;
+      promoted from CCR-STAGE-29 to field-level derived by ECOS-F:3:5
+      (sixth class in the recorded order).
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        ADR-0132 ratifies closed value sets and the outcome lineage tuple
+        verbatim (stated identically at three locators) but transcribes no
+        stored record table and no named schema fields; field names are
+        register-side naming over ratified semantics and are recorded as
+        such. The extraction-grade recommendation of "full" is not adopted:
+        the tranche grading standard reserves "full" for transcribed record
+        structures (ECOS-F:3:1), which ADR-0132 does not supply. The
+        divergence is disclosed, not silently resolved.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Record Class
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Trigger Event, Outcome]
+        enum_authority: >-
+          ADR-0132 two-family distinction — "re-evaluation owns its event
+          and outcome records. The two record families remain distinct"
+          (D-8/D-11); names are register-side over ratified semantics.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+      - name: Trigger Class
+        type: ClosedEnumValue
+        cardinality: zero-or-more
+        required: true
+        carriage: value-carrying
+        enum: [Import, Node Reconnection, Explicit Submission, Governance Initiation, Understanding Events]
+        enum_authority: >-
+          ADR-0132 D-4 closed positive trigger set ("and on no others"),
+          transcribed verbatim.
+        value_rule: >-
+          must be a member of the closed set above (E-ENUM-MEMBERSHIP);
+          may be empty where the record is an outcome record whose trigger
+          is recorded through lineage.
+        notes: >-
+          The trigger set is closed by explicit negation; the closed
+          negative trigger set (Discovery Observation, Analytics Observation,
+          Ranking Position, Elapsed Time Alone, Ordinary Ingestion) is
+          enforced by invariant, not by field value. Node Reconnection's
+          activation mechanics are deferred to the distributed fabric
+          cluster and are consumed, never defined, here (ADR-0132 D-4).
+      - name: Reassessed Units
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-ASSERTION]
+        value_rule: >-
+          list of RecordReference mappings; may be empty on trigger-event
+          records. The knowledge units the execution reassesses. Typed edge
+          crystallised at derivation (ECOS-F:3:5): contradiction is recorded
+          against assertions; relationship contradiction is a separate
+          surface (ADR-0132 D-3/D-9); cross-family reference disclosed.
+      - name: Review Passes Executed
+        type: Sequence
+        element_type: ClosedEnumValue
+        cardinality: zero-or-more
+        required: true
+        enum: [Confidence Review, Relationship Review, Governance Review, Understanding Review]
+        enum_authority: >-
+          ADR-0132 D-4 ratified pass set ("the pass set is ratified, the
+          pass mechanics are not"), transcribed verbatim.
+        value_rule: >-
+          sequence of pass identifiers drawn from the closed set above; may
+          be empty only on trigger-event records. Pass mechanics are policy
+          (MC-FC2) and are not recorded here.
+        notes: >-
+          "Governance Review" and "Understanding Review" name both a pass
+          and an outcome class; the label reuse is ratified but the roles
+          must be kept distinct (OBS routing) — this field records passes
+          only.
+      - name: Outcome Class
+        type: ClosedEnumValue
+        cardinality: zero-or-more
+        required: true
+        carriage: value-carrying
+        enum: [Accepted, Enriched, Contradictory, Governance Review, Understanding Review]
+        enum_authority: >-
+          ADR-0132 D-4 closed outcome taxonomy ("closed, minimal and
+          terminal-outcome exclusive"), transcribed verbatim.
+        value_rule: >-
+          must be a member of the closed set above (E-ENUM-MEMBERSHIP);
+          present on outcome records — every reassessed unit receives
+          exactly one terminal outcome; may be empty on trigger-event
+          records.
+      - name: Produced State
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. The relationships and state changes the
+          outcome produced or requested (ADR-0132 D-4 lineage tuple);
+          recorded lineage events, never deletion.
+      - name: Provenance
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping recording the record's lineage — the
+          originating event is recorded in the result's provenance
+          (ADR-0132 D-4); requester-relative, fail-closed, no exemption and
+          no new visibility class (ADR-0132 D-7).
+      - name: Recorded At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: >-
+          Grounds the recorded posture — re-evaluation records are recorded,
+          never ambient (ADR-0132 D-8 record-family persistence; ADR-0136
+          D-11).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only,
+          never semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          Exactly one terminal outcome per reassessed unit — no execution
+          reaches none; an interrupted execution records as incomplete,
+          never outcome-less (ADR-0132 D-4).
+      - id: INV-2
+        rule: >-
+          Epistemic and process outcomes are distinct — Accepted, Enriched
+          and Contradictory are epistemic outcomes; Governance Review and
+          Understanding Review are process outcomes that decide nothing
+          (ADR-0132 D-4).
+      - id: INV-3
+        rule: >-
+          Passes are never outcomes — review passes run as the execution
+          requires and their effects are side-effects accompanying the
+          terminal outcome; the shared Governance Review / Understanding
+          Review labels never conflate pass role with outcome class
+          (ADR-0132 D-4; OBS routing).
+      - id: INV-4
+        rule: >-
+          No deletion outcome exists — new knowledge never requires existing
+          knowledge to be discarded; replacement is expressed through the
+          ratified supersession lineage; nothing about a contradiction is
+          silently erased (ADR-0132 D-4).
+      - id: INV-5
+        rule: >-
+          Fail-closed requester-relative visibility with no exemption and no
+          new visibility class (ADR-0132 D-7).
+      - id: INV-6
+        rule: >-
+          Outcomes carry no authority — recording an outcome is not
+          accepting, demoting or deciding anything (ADR-0132 D-4).
+      - id: INV-7
+        rule: >-
+          Re-evaluation is triggered by events, never by observation alone —
+          the negative trigger set is closed: discovery observation,
+          analytics observation, ranking position, elapsed time alone and
+          ordinary ingestion never trigger (ADR-0132 D-4).
+      - id: INV-8
+        rule: >-
+          The closed sets are amendment-locked — the trigger set, negative
+          trigger set, outcome taxonomy, review-pass set and the
+          contradiction participation set (the seven ADR-0119 epistemic and
+          lineage types) change only by explicit amendment to the owning
+          record; contradiction resolution runs only through the four
+          ratified paths — supersession, refinement, governed review,
+          enrichment (ADR-0132 D-4; F-9 amendment discipline).
+      - id: INV-9
+        rule: >-
+          Recovery never bypasses review — a recovered outcome without its
+          trigger and pass lineage is a defective record; an interrupted
+          execution recovers as incomplete, never as concluded (ADR-0132
+          D-8/D-12).
+      - id: INV-10
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-29
+    deferral_note: Background Re-Evaluation excluded (TA-01 D-7).

@@ -1,0 +1,25 @@
+# ECOS-F:6:4 discovery corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: dis-denial-unsafe-class
+  kind: dark-path
+  surface: B8-2
+  ia04: []
+  note: Path-unsafe class component → content-free denial record (ADR-0126);
+    the unsafe identity never reaches the read path.
+seed:
+  - assertion-positive-full.yaml
+request:
+  request: dis-denial-unsafe-class
+  scope:
+    classes:
+      - "../escape"
+expect:
+  et: none
+  denial: true
+  enumerated: 0
+  visibility_denied: 0
+  evaluated: 0
+  results: 0
+  record_persisted: true
