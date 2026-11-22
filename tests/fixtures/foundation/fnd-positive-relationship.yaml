@@ -1,0 +1,40 @@
+# ECOS-F:7:4 foundation corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: fnd-positive-relationship
+  kind: positive
+  surface: S-1..S-7
+  ia04: []
+  note: >-
+    Relationship-candidate foundation (the second ratified status surface,
+    ADR-0118 D-8) with zero governance records (linkage 0); trigger Explicit
+    Submission; trust resolves None with zero matched postures; one FD
+    trigger-event record persists.
+seed:
+  - fa-relationship-positive-full.yaml
+  - seeds/relationship-evidence.yaml
+  - seeds/candidate-relationship.yaml
+request:
+  id: fnd-positive-relationship
+  foundation:
+    candidate:
+      target_class: FF-EVOLUTION-CANDIDATE
+      identifier: ff-evolution-candidate-fnd-rel-001
+    trigger: Explicit Submission
+    record:
+      id: fd-re-evaluation-fnd-rel-001
+      recorded_at: 2026-01-03T00:00:00Z
+expect:
+  et: none
+  denial: false
+  visibility_denied: false
+  trust_resolved: None
+  trust_matched: 0
+  transition_present: true
+  assessment_digest: true
+  linkage_determinations: 0
+  foundation_record: true
+  record_class: Trigger Event
+  round_trip_verified: true
+  fd_records: 1

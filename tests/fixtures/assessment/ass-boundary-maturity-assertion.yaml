@@ -1,0 +1,24 @@
+# ECOS-F:7:4 assessment corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: ass-boundary-maturity-assertion
+  kind: boundary
+  surface: B11-1
+  ia04: []
+  note: Maturity assessment on an FA-ASSERTION subject — the register-derived
+    per-kind subject-class gate fails closed (the Subject typed targets of
+    FF-MATURITY-EVIDENCE do not include FA-ASSERTION); ET-1 E-REF-TYPING.
+seed:
+  - assertion-positive-full.yaml
+request:
+  request:
+    id: ass-gate-001
+    assessment: maturity
+    subject:
+      target_class: FA-ASSERTION
+      identifier: asrt-positive-001
+expect:
+  et: ET-1
+  rule: E-REF-TYPING
+  record_persisted: false

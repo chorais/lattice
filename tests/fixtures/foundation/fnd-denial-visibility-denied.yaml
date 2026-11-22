@@ -1,0 +1,32 @@
+# ECOS-F:7:4 foundation corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: fnd-denial-visibility-denied
+  kind: denial
+  surface: S-9
+  ia04: []
+  note: >-
+    A Mesh-classified assertion subject refuses the B-7 access evaluation
+    (Mesh reservation gate); the foundation denies uniformly and content-free
+    and nothing persists.
+seed:
+  - seeds/mesh-assertion.yaml
+  - seeds/mesh-evidence.yaml
+  - seeds/mesh-candidate.yaml
+request:
+  id: fnd-denial-visibility-denied
+  foundation:
+    candidate:
+      target_class: FF-EVOLUTION-CANDIDATE
+      identifier: ff-evolution-candidate-fnd-mesh-001
+    trigger: Governance Initiation
+    record:
+      id: fd-re-evaluation-denial-002
+      recorded_at: 2026-01-03T00:00:00Z
+expect:
+  et: none
+  denial: true
+  visibility_denied: true
+  foundation_record: false
+  fd_records: 0

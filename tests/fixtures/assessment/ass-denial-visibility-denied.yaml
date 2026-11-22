@@ -1,0 +1,37 @@
+# ECOS-F:7:4 assessment corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: ass-denial-visibility-denied
+  kind: denial
+  surface: B11-1
+  ia04: []
+  note: Mesh-classified assertion subject; the B-7 Mesh reservation gate
+    refuses the subject at access and assessment denies content-free (nil
+    error, realised subject, gated and denied visibility, no proposals, trust
+    never consumed — ADR-0133 D-9).
+seed:
+  - seeds/mesh-assertion.yaml
+request:
+  request:
+    id: ass-vis-001
+    assessment: evolution
+    subject:
+      target_class: FA-ASSERTION
+      identifier: asrt-mesh-001
+expect:
+  et: none
+  outcome_kind: assessment
+  denial: true
+  denial_reason: visibility evaluation refused the subject at access; assessment
+    denies content-free (ADR-0133 D-9)
+  trust_consumed: false
+  trust_matched: 0
+  trust_resolved: None
+  trust_ambiguous: false
+  visibility_gated: true
+  visibility_denied: true
+  proposals: 0
+  proposal_types: []
+  governance_proposals: 0
+  record_persisted: false

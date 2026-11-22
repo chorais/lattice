@@ -1,0 +1,46 @@
+# ECOS-F:7:4 assessment corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: ass-positive-evolution
+  kind: positive
+  surface: B11-1
+  ia04: []
+  note: >-
+    Evolution assessment over one seeded assertion with one matched
+    evolution state and one positively resolving trust posture; full pipeline
+    tallies. FA-ASSERTION carries a ratified B-7 access surface, so visibility
+    is gated (evaluated at access, not denied) and the visibility evaluation
+    itself contributes one governance proposal alongside the trust-use
+    proposal.
+seed:
+  - assertion-positive-full.yaml
+  - seeds/evolution-state-asrt.yaml
+  - seeds/trust-posture-strong-asrt.yaml
+request:
+  request:
+    id: ass-evo-001
+    assessment: evolution
+    subject:
+      target_class: FA-ASSERTION
+      identifier: asrt-positive-001
+expect:
+  et: none
+  outcome_kind: assessment
+  denial: false
+  trust_consumed: true
+  trust_matched: 1
+  trust_resolved: Strong
+  trust_ambiguous: false
+  visibility_gated: true
+  visibility_denied: false
+  signals:
+    - class: FF-EVOLUTION-STATE
+      enumerated: 1
+      matched: 1
+  proposals: 1
+  proposal_types:
+    - EVOLUTION-ASSESSMENT-PROPOSAL
+  governance_proposals: 2
+  digest_present: true
+  record_persisted: false

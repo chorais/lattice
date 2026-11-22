@@ -1,0 +1,35 @@
+# ECOS-F:7:4 assessment corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: ass-denial-subject-not-realised
+  kind: denial
+  surface: B11-1
+  ia04: []
+  note: The requested subject is not a realised record; assessment denies
+    content-free (nil error, denial outcome, no proposals, trust never
+    consumed, visibility never gated — ADR-0126 posture).
+seed: []
+request:
+  request:
+    id: ass-abs-001
+    assessment: evolution
+    subject:
+      target_class: FA-ASSERTION
+      identifier: asrt-absent-999
+expect:
+  et: none
+  outcome_kind: assessment
+  denial: true
+  denial_reason: the requested subject is not a realised record; assessment
+    denies content-free (ADR-0126 posture)
+  trust_consumed: false
+  trust_matched: 0
+  trust_resolved: None
+  trust_ambiguous: false
+  visibility_gated: false
+  visibility_denied: false
+  proposals: 0
+  proposal_types: []
+  governance_proposals: 0
+  record_persisted: false

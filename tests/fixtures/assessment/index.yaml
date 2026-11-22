@@ -1,0 +1,33 @@
+# ECOS-F:7:4 assessment corpus estate index — the authoritative fixture list
+# for the hand-authored B-11 assessment request corpus. The corpus runner
+# (internal/assessment/corpus_test.go) executes every listed fixture and the
+# estate-integrity gate proves the list and the tree are orphan-free.
+# Pinned to Register Revision 11: a register advance is a corpus
+# re-derivation event.
+estate:
+  tranche: ECOS-F:7
+  work_unit: ECOS-F:7:4
+  corpus: assessment
+  pinned_register: 11
+  note: >-
+    Hand-authored certification-grade assessment request corpus (S-1/S-3/S-4).
+    Deliberately outside tests/fixtures/generated/: that tree is
+    registergen/behaviourgen generated-contract territory (WP-04/GE-1).
+    Declared expectations are data, never executable logic (RE-3 posture);
+    assessment is read-only, so every expectation set pins record_persisted
+    false (Assessment Never Grants).
+fixtures:
+  - ass-boundary-maturity-assertion.yaml
+  - ass-denial-subject-not-realised.yaml
+  - ass-denial-visibility-denied.yaml
+  - ass-neg-duplicate-key.yaml
+  - ass-neg-empty.yaml
+  - ass-neg-missing-id.yaml
+  - ass-neg-root-scalar.yaml
+  - ass-neg-unknown-assessment.yaml
+  - ass-neg-unknown-field.yaml
+  - ass-neg-unparseable.yaml
+  - ass-positive-dissonance.yaml
+  - ass-positive-evolution.yaml
+  - ass-positive-maturity.yaml
+  - ass-positive-quiet-evolution.yaml

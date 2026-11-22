@@ -1,0 +1,20 @@
+# ECOS-F:7:4 foundation corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: fnd-neg-duplicate-key
+  kind: fail-closed
+  surface: S-1
+  ia04: []
+  note: >-
+    The root carries the `request` key twice (detected node-faithfully; map
+    decoding would silently drop it); ET-1, no record persisted.
+raw_request: |-
+  request:
+    id: fnd-neg-duplicate-key
+  request:
+    id: fnd-neg-duplicate-key
+expect:
+  et: ET-1
+  rule: E-DUPLICATE-KEY
+  fd_records: 0

@@ -1,0 +1,22 @@
+# ECOS-F:7:4 assessment corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: ass-neg-duplicate-key
+  kind: fail-closed
+  surface: B11-1
+  ia04: []
+  note: Duplicate request key (detected node-faithfully; map decoding would
+    silently drop it); ET-1, nothing persisted.
+request:
+  request:
+    id: ass-dup-001
+    id: ass-dup-001-again
+    assessment: evolution
+    subject:
+      target_class: FA-ASSERTION
+      identifier: asrt-positive-001
+expect:
+  et: ET-1
+  rule: E-DUPLICATE-KEY
+  record_persisted: false

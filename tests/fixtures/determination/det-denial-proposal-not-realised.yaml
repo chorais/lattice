@@ -1,0 +1,40 @@
+# ECOS-F:7:4 determination corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: det-denial-proposal-not-realised
+  kind: dark-path
+  surface: B-11-determine
+  executor: determine
+  ia04: []
+  note: Determine over an unrealised FF-EVOLUTION-CANDIDATE → content-free
+    denial (ADR-0126); the subject surface was never observed, so no subject
+    context is reported and nothing persists.
+request:
+  request:
+    id: det-denial-proposal-not-realised
+    determination:
+      proposal:
+        target_class: FF-EVOLUTION-CANDIDATE
+        identifier: ff-evolution-candidate-det-corp-absent
+      outcome: accepted
+      authority_class: Acceptance
+      instrument: Promotion
+      roles:
+        - Approver
+      attribution:
+        Approved By: ECOS-F Governance Authority
+      audit_tier: Governed Audit
+      record:
+        id: fb-governance-records-det-corp-d001
+        act_recorded_at: 2026-01-02T00:00:00Z
+expect:
+  et: none
+  denial: true
+  denial_reason: >-
+    the referenced proposal is not a realised record; the execution denies
+    content-free (ADR-0126 posture)
+  proposal_realised: false
+  subject_present: false
+  candidate_delta: 0
+  governance_delta: 0

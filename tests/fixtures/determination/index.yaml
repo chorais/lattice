@@ -1,0 +1,35 @@
+# ECOS-F:7:4 determination corpus estate index — the authoritative fixture
+# list for the hand-authored B-11 determination request corpus (propose +
+# determine). The corpus runner (internal/determination/corpus_test.go)
+# executes every listed fixture and the estate-integrity gate proves the
+# list and the tree are orphan-free.
+# Pinned to Register Revision 11: a register advance is a corpus
+# re-derivation event.
+estate:
+  tranche: ECOS-F:7
+  work_unit: ECOS-F:7:4
+  corpus: determination
+  pinned_register: 11
+  note: >-
+    Hand-authored certification-grade determination request corpus
+    (propose S-3/S-4, determine S-1). Deliberately outside
+    tests/fixtures/generated/: that tree is registergen/behaviourgen
+    generated-contract territory (WP-04/GE-1). Declared expectations are
+    data, never executable logic (RE-3 posture). Seeds are estate-owned
+    documents under seeds/.
+fixtures:
+  - det-boundary-record-identity-collision.yaml
+  - det-denial-proposal-not-realised.yaml
+  - det-denial-subject-not-realised.yaml
+  - det-neg-duplicate-key.yaml
+  - det-neg-empty.yaml
+  - det-neg-evidence-subject-mismatch.yaml
+  - det-neg-ladder-violation.yaml
+  - det-neg-missing-id.yaml
+  - det-neg-root-scalar.yaml
+  - det-neg-unknown-field.yaml
+  - det-neg-unknown-outcome.yaml
+  - det-neg-unparseable.yaml
+  - det-positive-assertion-promotion.yaml
+  - det-positive-determination.yaml
+  - det-positive-relationship-promotion.yaml

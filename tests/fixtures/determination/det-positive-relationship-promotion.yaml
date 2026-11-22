@@ -1,0 +1,50 @@
+# ECOS-F:7:4 determination corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: det-positive-relationship-promotion
+  kind: positive
+  surface: B-11-propose
+  executor: propose
+  ia04: []
+  note: Relationship promotion (Proposed → Evidenced) over its realised
+    FF-EVOLUTION-EVIDENCE basis; FA-RELATIONSHIP carries no ratified B-7
+    access surface, so visibility is ungated.
+seed:
+  - seeds/relationship-corp.yaml
+  - seeds/evidence-relationship-corp.yaml
+request:
+  request:
+    id: det-positive-relationship-promotion
+    proposal:
+      subject:
+        target_class: FA-RELATIONSHIP
+        identifier: fa-relationship-det-corp-001
+      transition:
+        to: Evidenced
+      evidence:
+        target_class: FF-EVOLUTION-EVIDENCE
+        identifier: ff-evolution-evidence-det-corp-002
+      record:
+        id: ff-evolution-candidate-det-corp-p002
+        generated_at: 2026-01-01T00:00:00Z
+expect:
+  et: none
+  denial: false
+  subject_realised: true
+  evidence_realised: true
+  visibility_gated: false
+  visibility_denied: false
+  transition:
+    field: Relationship Acceptance State
+    from: Proposed
+    to: Evidenced
+    direction: promotion
+  record_ref: FF-EVOLUTION-CANDIDATE/ff-evolution-candidate-det-corp-p002
+  round_trip_verified: true
+  proposal_digest_nonempty: true
+  candidate_delta: 1
+  governance_delta: 0
+  governance_proposals: 0
+  semantic_violations: 0
+  semantic_observations: 6

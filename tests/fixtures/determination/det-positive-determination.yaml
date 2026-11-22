@@ -1,0 +1,55 @@
+# ECOS-F:7:4 determination corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: det-positive-determination
+  kind: positive
+  surface: B-11-determine
+  executor: determine
+  ia04: []
+  note: Governance act over the hand-crafted realised FF-EVOLUTION-CANDIDATE
+    seed; the decision arrives as recorded content and is transcribed
+    verbatim into one FB-GOVERNANCE-RECORDS artefact (Engines Propose,
+    Governance Decides).
+seed:
+  - seeds/assertion-corp.yaml
+  - seeds/evidence-assertion-corp.yaml
+  - seeds/candidate-assertion-corp.yaml
+request:
+  request:
+    id: det-positive-determination
+    determination:
+      proposal:
+        target_class: FF-EVOLUTION-CANDIDATE
+        identifier: ff-evolution-candidate-det-corp-001
+      outcome: accepted
+      authority_class: Acceptance
+      instrument: Promotion
+      roles:
+        - Approver
+      attribution:
+        Approved By: ECOS-F Governance Authority
+      audit_tier: Governed Audit
+      record:
+        id: fb-governance-records-det-corp-001
+        act_recorded_at: 2026-01-02T00:00:00Z
+expect:
+  et: none
+  denial: false
+  proposal_realised: true
+  subject_present: true
+  subject_realised: true
+  visibility_gated: true
+  visibility_denied: false
+  decision: accepted
+  authority_class: Acceptance
+  instrument: Promotion
+  roles:
+    - Approver
+  audit_tier: Governed Audit
+  record_id: fb-governance-records-det-corp-001
+  record_ref: FB-GOVERNANCE-RECORDS/fb-governance-records-det-corp-001
+  round_trip_verified: true
+  candidate_delta: 0
+  governance_delta: 1
+  governance_proposals: 1

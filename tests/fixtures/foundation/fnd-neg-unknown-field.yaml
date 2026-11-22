@@ -1,0 +1,26 @@
+# ECOS-F:7:4 foundation corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: fnd-neg-unknown-field
+  kind: fail-closed
+  surface: S-1
+  ia04: []
+  note: >-
+    The foundation mapping carries a key outside the closed key set
+    candidate/trigger/record; ET-1, no record persisted.
+request:
+  id: fnd-neg-unknown-field
+  foundation:
+    candidate:
+      target_class: FF-EVOLUTION-CANDIDATE
+      identifier: ff-evolution-candidate-fnd-001
+    trigger: Governance Initiation
+    stimulus: unexpected
+    record:
+      id: fd-re-evaluation-neg-001
+      recorded_at: 2026-01-03T00:00:00Z
+expect:
+  et: ET-1
+  rule: E-UNKNOWN-FIELD
+  fd_records: 0

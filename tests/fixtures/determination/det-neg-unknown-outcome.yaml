@@ -1,0 +1,35 @@
+# ECOS-F:7:4 determination corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: det-neg-unknown-outcome
+  kind: fail-closed
+  surface: B-11-determine
+  executor: determine
+  ia04: []
+  note: Governance outcome outside the closed determination-lifecycle stage-5
+    set (accepted/rejected/amended/deferred); ET-1 E-ENUM-MEMBERSHIP, no
+    record persisted.
+request:
+  request:
+    id: det-neg-unknown-outcome
+    determination:
+      proposal:
+        target_class: FF-EVOLUTION-CANDIDATE
+        identifier: ff-evolution-candidate-det-corp-001
+      outcome: ratified
+      authority_class: Acceptance
+      instrument: Promotion
+      roles:
+        - Approver
+      attribution:
+        Approved By: ECOS-F Governance Authority
+      audit_tier: Governed Audit
+      record:
+        id: fb-governance-records-det-corp-n002
+        act_recorded_at: 2026-01-02T00:00:00Z
+expect:
+  et: ET-1
+  rule: E-ENUM-MEMBERSHIP
+  candidate_delta: 0
+  governance_delta: 0

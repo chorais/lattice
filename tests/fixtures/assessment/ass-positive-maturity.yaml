@@ -1,0 +1,48 @@
+# ECOS-F:7:4 assessment corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: ass-positive-maturity
+  kind: positive
+  surface: B11-1
+  ia04: []
+  note: Maturity assessment over one seeded engram with evolution evidence and
+    maturity evidence and one positively resolving trust posture; both basis
+    classes enumerate and match. FA-ENGRAM has no ratified B-7 access surface,
+    so the visibility posture is governance-configured (gated false, denied
+    false, never resolved runtime-side).
+seed:
+  - fa-engram-positive-full.yaml
+  - seeds/evolution-evidence-engram.yaml
+  - seeds/maturity-evidence-engram.yaml
+  - seeds/trust-posture-strong-engram.yaml
+request:
+  request:
+    id: ass-mat-001
+    assessment: maturity
+    subject:
+      target_class: FA-ENGRAM
+      identifier: fa-engram-001
+expect:
+  et: none
+  outcome_kind: assessment
+  denial: false
+  trust_consumed: true
+  trust_matched: 1
+  trust_resolved: Strong
+  trust_ambiguous: false
+  visibility_gated: false
+  visibility_denied: false
+  signals:
+    - class: FF-EVOLUTION-EVIDENCE
+      enumerated: 1
+      matched: 1
+    - class: FF-MATURITY-EVIDENCE
+      enumerated: 1
+      matched: 1
+  proposals: 1
+  proposal_types:
+    - MATURITY-ASSESSMENT-PROPOSAL
+  governance_proposals: 1
+  digest_present: true
+  record_persisted: false

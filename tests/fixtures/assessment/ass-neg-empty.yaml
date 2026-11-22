@@ -1,0 +1,15 @@
+# ECOS-F:7:4 assessment corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: ass-neg-empty
+  kind: fail-closed
+  surface: B11-1
+  ia04: []
+  note: Request is an empty document; ET-1 envelope violation, nothing
+    persisted.
+raw_request: ""
+expect:
+  et: ET-1
+  rule: E-ENVELOPE
+  record_persisted: false

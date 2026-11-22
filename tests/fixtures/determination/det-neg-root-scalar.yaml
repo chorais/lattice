@@ -1,0 +1,16 @@
+# ECOS-F:7:4 determination corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: det-neg-root-scalar
+  kind: fail-closed
+  surface: B-11-propose
+  executor: propose
+  ia04: []
+  note: Root scalar payload; ET-1 E-ENVELOPE, no record persisted.
+raw_request: "det-neg-root-scalar"
+expect:
+  et: ET-1
+  rule: E-ENVELOPE
+  candidate_delta: 0
+  governance_delta: 0

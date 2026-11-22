@@ -1,0 +1,21 @@
+# ECOS-F:7:4 assessment corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: ass-neg-unknown-assessment
+  kind: fail-closed
+  surface: B11-1
+  ia04: []
+  note: Assessment value outside the closed enum evolution/maturity/dissonance;
+    ET-1 enum-membership, nothing persisted.
+request:
+  request:
+    id: ass-enum-001
+    assessment: growth
+    subject:
+      target_class: FA-ASSERTION
+      identifier: asrt-positive-001
+expect:
+  et: ET-1
+  rule: E-ENUM-MEMBERSHIP
+  record_persisted: false

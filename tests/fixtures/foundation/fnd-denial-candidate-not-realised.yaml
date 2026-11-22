@@ -1,0 +1,28 @@
+# ECOS-F:7:4 foundation corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: fnd-denial-candidate-not-realised
+  kind: denial
+  surface: S-1
+  ia04: []
+  note: >-
+    The requested candidate is outside the realised persisted population
+    (S-1 enumeration gate); the execution denies content-free and nothing
+    persists.
+seed: []
+request:
+  id: fnd-denial-candidate-not-realised
+  foundation:
+    candidate:
+      target_class: FF-EVOLUTION-CANDIDATE
+      identifier: ff-evolution-candidate-absent-001
+    trigger: Governance Initiation
+    record:
+      id: fd-re-evaluation-denial-001
+      recorded_at: 2026-01-03T00:00:00Z
+expect:
+  et: none
+  denial: true
+  foundation_record: false
+  fd_records: 0

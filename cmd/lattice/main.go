@@ -22,7 +22,10 @@ import (
 	"io"
 	"os"
 
+	"github.com/chorais/lattice/internal/assessment"
+	"github.com/chorais/lattice/internal/determination"
 	"github.com/chorais/lattice/internal/discovery"
+	"github.com/chorais/lattice/internal/evolution"
 	"github.com/chorais/lattice/internal/invocation"
 	"github.com/chorais/lattice/internal/query"
 )
@@ -39,7 +42,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return usage(stderr)
 	}
 	switch args[0] {
-	case "discovery", "query":
+	case "discovery", "query", "assess", "propose", "determine", "foundation":
 		return behaviourCommand(args[0], args[1:], stdout, stderr)
 	case "enumerate":
 		return enumerateCommand(args[1:], stdout, stderr)
@@ -53,7 +56,10 @@ func run(args []string, stdout, stderr io.Writer) int {
 
 // behaviourCommand opens the invocation runtime and dispatches a behavioural
 // kind. The discovery kind hosts the B-8 executor (ECOS-F:6:2); the query
-// kind hosts the B-9 executor (ECOS-F:6:3). Any other behavioural kind
+// kind hosts the B-9 executor (ECOS-F:6:3); the assess kind hosts the B-11
+// assessment executor (ECOS-F:7:1); the propose and determine kinds host
+// the B-11 determination executors (ECOS-F:7:2); the foundation kind hosts
+// the re-evaluation foundation executor (ECOS-F:7:3). Any other behavioural kind
 // degrades explicitly through ErrNotRealised — the fail-closed posture the
 // substrate is contracted to preserve for unrealised behaviour.
 func behaviourCommand(kind string, args []string, stdout, stderr io.Writer) int {
@@ -84,6 +90,34 @@ func behaviourCommand(kind string, args []string, stdout, stderr io.Writer) int 
 		ex, err := query.NewExecutor()
 		if err != nil {
 			fmt.Fprintf(stderr, "LATTICE: FAIL (query executor): %v\n", err)
+			return 1
+		}
+		rt.Register(ex)
+	case "assess":
+		ex, err := assessment.NewExecutor()
+		if err != nil {
+			fmt.Fprintf(stderr, "LATTICE: FAIL (assess executor): %v\n", err)
+			return 1
+		}
+		rt.Register(ex)
+	case "propose":
+		ex, err := determination.NewProposeExecutor()
+		if err != nil {
+			fmt.Fprintf(stderr, "LATTICE: FAIL (propose executor): %v\n", err)
+			return 1
+		}
+		rt.Register(ex)
+	case "determine":
+		ex, err := determination.NewDetermineExecutor()
+		if err != nil {
+			fmt.Fprintf(stderr, "LATTICE: FAIL (determine executor): %v\n", err)
+			return 1
+		}
+		rt.Register(ex)
+	case "foundation":
+		ex, err := evolution.NewFoundationExecutor()
+		if err != nil {
+			fmt.Fprintf(stderr, "LATTICE: FAIL (foundation executor): %v\n", err)
 			return 1
 		}
 		rt.Register(ex)
@@ -176,6 +210,10 @@ func usage(stderr io.Writer) int {
 usage:
   lattice discovery  -provider P -location L [-payload TEXT | -file PATH]   (B-8, ECOS-F:6:2)
   lattice query      -provider P -location L [-payload TEXT | -file PATH]   (B-9, ECOS-F:6:3)
+  lattice assess     -provider P -location L [-payload TEXT | -file PATH]   (B-11, ECOS-F:7:1)
+  lattice propose    -provider P -location L [-payload TEXT | -file PATH]   (B-11, ECOS-F:7:2)
+  lattice determine  -provider P -location L [-payload TEXT | -file PATH]   (B-11, ECOS-F:7:2)
+  lattice foundation -provider P -location L [-payload TEXT | -file PATH]   (re-evaluation foundation, ECOS-F:7:3)
   lattice enumerate  -provider P -location L -class CLASS
   lattice capabilities -provider P -location L`)
 	return 2

@@ -55,6 +55,50 @@
 // (enumerate-verify) → discovery-persist → discovery-verify →
 // query-persist → query-verify → verify.
 //
+// ECOS-F:7:2 adds the determination restart surface additively (same
+// Terminate Process discipline, separate processes):
+//
+//	go run ./cmd/restartcheck -provider P -phase persist -storage ROOT -manifest ROOT/manifest.yaml
+//	go run ./cmd/restartcheck -provider P -phase determination-persist -manifest ROOT/manifest.yaml -detmanifest ROOT/detmanifest.yaml
+//	go run ./cmd/restartcheck -provider P -phase determination-verify -manifest ROOT/manifest.yaml -detmanifest ROOT/detmanifest.yaml -report det-P.yaml
+//	go run ./cmd/restartcheck -phase determination-compare -reports det-fs.yaml,det-sqlite.yaml,det-postgres.yaml -report det-cross.yaml
+//	go run ./cmd/restartcheck -provider P -phase verify -manifest ROOT/manifest.yaml -report report.yaml   (disposes postgres)
+//
+// determination-persist seeds the determination population and executes the
+// canonical propose and determine requests; determination-verify persists
+// reproduction candidate and governance records, so it is population-
+// mutating, and never disposes postgres. Because it mutates the record
+// population it must precede the query phases (which record their manifest
+// expectations over the final population) and always precede verify. The
+// full chain order: persist → (enumerate-verify) → discovery-persist →
+// discovery-verify → determination-persist → determination-verify →
+// query-persist → query-verify → verify.
+//
+// ECOS-F:7:3 adds the foundation restart surface additively (same Terminate
+// Process discipline, separate processes):
+//
+//	go run ./cmd/restartcheck -provider P -phase persist -storage ROOT -manifest ROOT/manifest.yaml
+//	go run ./cmd/restartcheck -provider P -phase determination-persist -manifest ROOT/manifest.yaml -detmanifest ROOT/detmanifest.yaml
+//	go run ./cmd/restartcheck -provider P -phase determination-verify -manifest ROOT/manifest.yaml -detmanifest ROOT/detmanifest.yaml -report det-P.yaml
+//	go run ./cmd/restartcheck -provider P -phase foundation-persist -manifest ROOT/manifest.yaml -fmanifest ROOT/fmanifest.yaml
+//	go run ./cmd/restartcheck -provider P -phase foundation-verify -manifest ROOT/manifest.yaml -fmanifest ROOT/fmanifest.yaml -report fnd-P.yaml
+//	go run ./cmd/restartcheck -phase foundation-compare -reports fnd-fs.yaml,fnd-sqlite.yaml,fnd-postgres.yaml -report fnd-cross.yaml
+//	go run ./cmd/restartcheck -provider P -phase query-persist -manifest ROOT/manifest.yaml -qmanifest ROOT/qmanifest.yaml
+//	go run ./cmd/restartcheck -provider P -phase query-verify -manifest ROOT/manifest.yaml -qmanifest ROOT/qmanifest.yaml -report qry-P.yaml
+//	go run ./cmd/restartcheck -provider P -phase verify -manifest ROOT/manifest.yaml -report report.yaml   (disposes postgres)
+//
+// foundation-persist seeds nothing: it consumes the determination
+// population the determination phases left behind (re-seeding it would
+// collide fail-closed at the record identity), so it must follow
+// determination-verify. foundation-verify persists reproduction trigger-
+// event records, so it is population-mutating, and never disposes postgres:
+// it must precede the query phases (which record their manifest
+// expectations over the final population) and always precede verify. The
+// full chain order: persist → (enumerate-verify) → discovery-persist →
+// discovery-verify → determination-persist → determination-verify →
+// foundation-persist → foundation-verify → query-persist → query-verify →
+// verify.
+//
 // For postgres, the persist phase provisions a provider-owned certification
 // database on the maintenance server (postgres.BaseDSN, overridable with
 // -pg-dsn or LATTICE_PG_BASE_DSN); the verify phase reuses it via the
@@ -78,12 +122,14 @@ import (
 
 func main() {
 	provider := flag.String("provider", "filesystem", "certified provider to exercise (filesystem, sqlite, postgres)")
-	phase := flag.String("phase", "", "validation phase: persist, verify, compare, enumerate-verify or enumerate-compare")
+	phase := flag.String("phase", "", "validation phase: persist, verify, compare, enumerate-verify, enumerate-compare, discovery-persist, discovery-verify, discovery-compare, query-persist, query-verify, query-compare, determination-persist, determination-verify, determination-compare, foundation-persist, foundation-verify or foundation-compare")
 	storage := flag.String("storage", "", "persist phase: durable storage root reused by the verify phase")
 	manifestPath := flag.String("manifest", "", "persist phase: write the manifest to this path; verify phase: read it from here")
 	reportPath := flag.String("report", "", "verify phase: write the RestartReport to this path; compare phase: write the CrossReport to this path")
 	dmanifestPath := flag.String("dmanifest", "", "discovery-persist phase: write the discovery manifest to this path; discovery-verify phase: read it from here")
 	qmanifestPath := flag.String("qmanifest", "", "query-persist phase: write the query manifest to this path; query-verify phase: read it from here")
+	detmanifestPath := flag.String("detmanifest", "", "determination-persist phase: write the determination manifest to this path; determination-verify phase: read it from here")
+	fmanifestPath := flag.String("fmanifest", "", "foundation-persist phase: write the foundation manifest to this path; foundation-verify phase: read it from here")
 	reports := flag.String("reports", "", "compare phase: comma-separated per-provider report paths")
 	pgDSN := flag.String("pg-dsn", "", "postgres maintenance DSN override (default: LATTICE_PG_BASE_DSN or the provider default)")
 	flag.Parse()
@@ -133,8 +179,20 @@ func main() {
 		queryVerifyPhase(*manifestPath, *qmanifestPath, *reportPath, baseDSN)
 	case "query-compare":
 		queryComparePhase(*reports, *reportPath)
+	case "determination-persist":
+		determinationPersistPhase(*manifestPath, *detmanifestPath, baseDSN)
+	case "determination-verify":
+		determinationVerifyPhase(*manifestPath, *detmanifestPath, *reportPath, baseDSN)
+	case "determination-compare":
+		determinationComparePhase(*reports, *reportPath)
+	case "foundation-persist":
+		foundationPersistPhase(*manifestPath, *fmanifestPath, baseDSN)
+	case "foundation-verify":
+		foundationVerifyPhase(*manifestPath, *fmanifestPath, *reportPath, baseDSN)
+	case "foundation-compare":
+		foundationComparePhase(*reports, *reportPath)
 	default:
-		usageExit(fmt.Sprintf("unknown -phase %q (persist, verify, compare, enumerate-verify, enumerate-compare, discovery-persist, discovery-verify, discovery-compare, query-persist, query-verify or query-compare)", *phase))
+		usageExit(fmt.Sprintf("unknown -phase %q (persist, verify, compare, enumerate-verify, enumerate-compare, discovery-persist, discovery-verify, discovery-compare, query-persist, query-verify, query-compare, determination-persist, determination-verify, determination-compare, foundation-persist, foundation-verify or foundation-compare)", *phase))
 	}
 }
 
@@ -600,6 +658,305 @@ func printQueryReport(r restart.QueryReport) {
 		fmt.Println("QUERY RESTART VALIDATION: PASS")
 	} else {
 		fmt.Printf("QUERY RESTART VALIDATION: FAIL (failed=%d)\n", r.Failed)
+	}
+}
+
+// determinationPersistPhase is a further new process: it reopens the
+// durable storage the record persist phase left behind, seeds the
+// determination population, executes the canonical propose and determine
+// requests and records each outcome for the determination-verify process
+// (ECOS-F:7:2 S-5). It never disposes postgres.
+func determinationPersistPhase(manifestPath, detmanifestPath, baseDSN string) {
+	if manifestPath == "" {
+		usageExit("determination-persist phase requires -manifest (written by the persist phase process)")
+	}
+	if detmanifestPath == "" {
+		usageExit("determination-persist phase requires -detmanifest (handoff to the determination-verify process)")
+	}
+	var m restart.Manifest
+	data, err := os.ReadFile(manifestPath)
+	if err != nil {
+		fatal("RESTARTCHECK: FAIL (manifest read)", err.Error())
+	}
+	if err := yaml.Unmarshal(data, &m); err != nil {
+		fatal("RESTARTCHECK: FAIL (manifest decode)", err.Error())
+	}
+	dm, err := restart.DeterminationPersistPhase(m, baseDSN)
+	if err != nil {
+		fatal("RESTARTCHECK: FAIL (determination-persist phase execution)", err.Error())
+	}
+	writeYAML(detmanifestPath, dm, "RESTARTCHECK: FAIL (determination manifest write)")
+	fmt.Printf("PROVIDER: %s\n", dm.Provider)
+	for _, e := range dm.Executions {
+		fmt.Printf("  recorded %-16s %-9s %s sha256=%s denial=%t\n",
+			e.Request, e.Kind, e.RecordRef, e.RecordSHA256[:16], e.Denial)
+	}
+	fmt.Printf("DETERMINATION PERSIST: complete — terminate this process; verify in a new process with -detmanifest %s\n", detmanifestPath)
+}
+
+// determinationVerifyPhase is a further new process: it reopens the durable
+// storage and measures the determination estate across the restart —
+// record persistence, identity-collision posture, deterministic reproduction
+// and the candidate and governance-record enumerations. It persists
+// reproduction records, so it is population-mutating, and it never disposes
+// postgres: run verify after determination-verify in the postgres chain.
+func determinationVerifyPhase(manifestPath, detmanifestPath, reportPath, baseDSN string) {
+	if manifestPath == "" {
+		usageExit("determination-verify phase requires -manifest (written by the persist phase process)")
+	}
+	if detmanifestPath == "" {
+		usageExit("determination-verify phase requires -detmanifest (written by the determination-persist phase process)")
+	}
+	var m restart.Manifest
+	data, err := os.ReadFile(manifestPath)
+	if err != nil {
+		fatal("RESTARTCHECK: FAIL (manifest read)", err.Error())
+	}
+	if err := yaml.Unmarshal(data, &m); err != nil {
+		fatal("RESTARTCHECK: FAIL (manifest decode)", err.Error())
+	}
+	var dm restart.DeterminationManifest
+	dtdata, err := os.ReadFile(detmanifestPath)
+	if err != nil {
+		fatal("RESTARTCHECK: FAIL (determination manifest read)", err.Error())
+	}
+	if err := yaml.Unmarshal(dtdata, &dm); err != nil {
+		fatal("RESTARTCHECK: FAIL (determination manifest decode)", err.Error())
+	}
+	report, err := restart.DeterminationVerifyPhase(m, dm, baseDSN)
+	if err != nil {
+		fatal("RESTARTCHECK: FAIL (determination-verify phase execution)", err.Error())
+	}
+	printDeterminationReport(report)
+	if reportPath != "" {
+		writeYAML(reportPath, report, "RESTARTCHECK: FAIL (report write)")
+	}
+	if !report.Pass {
+		os.Exit(1)
+	}
+}
+
+// determinationComparePhase measures cross-provider determination restart
+// equivalence over the per-provider determination reports (ECOS-F:7:2 S-5).
+func determinationComparePhase(reports, reportPath string) {
+	if strings.TrimSpace(reports) == "" {
+		usageExit("determination-compare phase requires -reports (comma-separated per-provider determination report paths)")
+	}
+	var rs []restart.DeterminationReport
+	for _, path := range strings.Split(reports, ",") {
+		path = strings.TrimSpace(path)
+		if path == "" {
+			continue
+		}
+		data, err := os.ReadFile(path)
+		if err != nil {
+			fatal("RESTARTCHECK: FAIL (report read)", err.Error())
+		}
+		var r restart.DeterminationReport
+		if err := yaml.Unmarshal(data, &r); err != nil {
+			fatal("RESTARTCHECK: FAIL (report decode: "+path+")", err.Error())
+		}
+		rs = append(rs, r)
+	}
+	cross, err := restart.CompareDeterminationReports(rs)
+	if err != nil {
+		fatal("RESTARTCHECK: FAIL (determination-compare execution)", err.Error())
+	}
+	fmt.Println("PROVIDERS:")
+	for _, p := range cross.Providers {
+		fmt.Printf("  %s\n", p)
+	}
+	for _, c := range cross.Comparisons {
+		v := "DIVERGENT"
+		if c.Agree {
+			v = "AGREE"
+		}
+		fmt.Printf("  %-12s vs %-12s %s — %s\n", c.A, c.B, v, c.Detail)
+	}
+	if cross.Pass {
+		fmt.Println("DETERMINATION RESTART EQUIVALENCE: PASS")
+	} else {
+		fmt.Println("DETERMINATION RESTART EQUIVALENCE: FAIL")
+	}
+	if reportPath != "" {
+		writeYAML(reportPath, cross, "RESTARTCHECK: FAIL (cross report write)")
+	}
+	if !cross.Pass {
+		os.Exit(1)
+	}
+}
+
+// foundationPersistPhase is a further new process: it reopens the durable
+// storage the determination chain left behind, seeds nothing (the
+// foundation population is the determination population) and executes the
+// canonical foundation requests, recording each outcome for the
+// foundation-verify process (ECOS-F:7:3 S-5). It never disposes postgres.
+func foundationPersistPhase(manifestPath, fmanifestPath, baseDSN string) {
+	if manifestPath == "" {
+		usageExit("foundation-persist phase requires -manifest (written by the persist phase process)")
+	}
+	if fmanifestPath == "" {
+		usageExit("foundation-persist phase requires -fmanifest (handoff to the foundation-verify process)")
+	}
+	var m restart.Manifest
+	data, err := os.ReadFile(manifestPath)
+	if err != nil {
+		fatal("RESTARTCHECK: FAIL (manifest read)", err.Error())
+	}
+	if err := yaml.Unmarshal(data, &m); err != nil {
+		fatal("RESTARTCHECK: FAIL (manifest decode)", err.Error())
+	}
+	fm, err := restart.FoundationPersistPhase(m, baseDSN)
+	if err != nil {
+		fatal("RESTARTCHECK: FAIL (foundation-persist phase execution)", err.Error())
+	}
+	writeYAML(fmanifestPath, fm, "RESTARTCHECK: FAIL (foundation manifest write)")
+	fmt.Printf("PROVIDER: %s\n", fm.Provider)
+	for _, e := range fm.Executions {
+		fmt.Printf("  recorded %-16s %s trigger=%s linkage=%d sha256=%s\n",
+			e.Request, e.RecordRef, e.Trigger, linkageCount(e), e.RecordSHA[:16])
+	}
+	fmt.Printf("FOUNDATION PERSIST: complete — terminate this process; verify in a new process with -fmanifest %s\n", fmanifestPath)
+}
+
+// linkageCount reports the governance-linkage count of one recorded
+// foundation execution (0 when the execution carried no linkage evidence).
+func linkageCount(e restart.FoundationExecutionRecord) int {
+	if e.Linkage == nil {
+		return 0
+	}
+	return e.Linkage.Determinations
+}
+
+// foundationVerifyPhase is a further new process: it reopens the durable
+// storage and measures the foundation estate across the restart — record
+// persistence, identity-collision posture, deterministic reproduction and
+// the FD trigger-event enumeration. It persists reproduction trigger-event
+// records, so it is population-mutating, and it never disposes postgres:
+// run the query phases and verify after foundation-verify in the postgres
+// chain.
+func foundationVerifyPhase(manifestPath, fmanifestPath, reportPath, baseDSN string) {
+	if manifestPath == "" {
+		usageExit("foundation-verify phase requires -manifest (written by the persist phase process)")
+	}
+	if fmanifestPath == "" {
+		usageExit("foundation-verify phase requires -fmanifest (written by the foundation-persist phase process)")
+	}
+	var m restart.Manifest
+	data, err := os.ReadFile(manifestPath)
+	if err != nil {
+		fatal("RESTARTCHECK: FAIL (manifest read)", err.Error())
+	}
+	if err := yaml.Unmarshal(data, &m); err != nil {
+		fatal("RESTARTCHECK: FAIL (manifest decode)", err.Error())
+	}
+	var fm restart.FoundationManifest
+	fmdata, err := os.ReadFile(fmanifestPath)
+	if err != nil {
+		fatal("RESTARTCHECK: FAIL (foundation manifest read)", err.Error())
+	}
+	if err := yaml.Unmarshal(fmdata, &fm); err != nil {
+		fatal("RESTARTCHECK: FAIL (foundation manifest decode)", err.Error())
+	}
+	report, err := restart.FoundationVerifyPhase(m, fm, baseDSN)
+	if err != nil {
+		fatal("RESTARTCHECK: FAIL (foundation-verify phase execution)", err.Error())
+	}
+	printFoundationReport(report)
+	if reportPath != "" {
+		writeYAML(reportPath, report, "RESTARTCHECK: FAIL (report write)")
+	}
+	if !report.Pass {
+		os.Exit(1)
+	}
+}
+
+// foundationComparePhase measures cross-provider foundation restart
+// equivalence over the per-provider foundation reports (ECOS-F:7:3 S-5).
+func foundationComparePhase(reports, reportPath string) {
+	if strings.TrimSpace(reports) == "" {
+		usageExit("foundation-compare phase requires -reports (comma-separated per-provider foundation report paths)")
+	}
+	var rs []restart.FoundationReport
+	for _, path := range strings.Split(reports, ",") {
+		path = strings.TrimSpace(path)
+		if path == "" {
+			continue
+		}
+		data, err := os.ReadFile(path)
+		if err != nil {
+			fatal("RESTARTCHECK: FAIL (report read)", err.Error())
+		}
+		var r restart.FoundationReport
+		if err := yaml.Unmarshal(data, &r); err != nil {
+			fatal("RESTARTCHECK: FAIL (report decode: "+path+")", err.Error())
+		}
+		rs = append(rs, r)
+	}
+	cross, err := restart.CompareFoundationReports(rs)
+	if err != nil {
+		fatal("RESTARTCHECK: FAIL (foundation-compare execution)", err.Error())
+	}
+	fmt.Println("PROVIDERS:")
+	for _, p := range cross.Providers {
+		fmt.Printf("  %s\n", p)
+	}
+	for _, c := range cross.Comparisons {
+		v := "DIVERGENT"
+		if c.Agree {
+			v = "AGREE"
+		}
+		fmt.Printf("  %-12s vs %-12s %s — %s\n", c.A, c.B, v, c.Detail)
+	}
+	if cross.Pass {
+		fmt.Println("FOUNDATION RESTART EQUIVALENCE: PASS")
+	} else {
+		fmt.Println("FOUNDATION RESTART EQUIVALENCE: FAIL")
+	}
+	if reportPath != "" {
+		writeYAML(reportPath, cross, "RESTARTCHECK: FAIL (cross report write)")
+	}
+	if !cross.Pass {
+		os.Exit(1)
+	}
+}
+
+func printFoundationReport(r restart.FoundationReport) {
+	fmt.Printf("PROVIDER: %s\n", r.Provider)
+	fmt.Printf("PROCESS RESTART: %s\n", r.ProcessRestart)
+	fmt.Println("FOUNDATION EXECUTIONS:")
+	for _, v := range r.Executions {
+		fmt.Printf("  %-16s exists=%t retrieved=%t sha256_match=%t contract_valid=%t collision_fail_closed=%t reproduction_match=%t %s\n",
+			v.Request, v.ExistsAfterRestart, v.Retrieved, v.SHA256Match, v.ContractValid, v.CollisionFailClosed, v.ReproductionMatch, passFail(v.Pass))
+		if !v.Pass && v.Detail != "" {
+			fmt.Printf("    detail: %s\n", v.Detail)
+		}
+	}
+	fmt.Printf("FD TRIGGER-EVENT RECORDS: enumerated=%d expected=%d\n", r.FDEnumerated, r.FDExpected)
+	if r.Pass {
+		fmt.Println("FOUNDATION RESTART VALIDATION: PASS")
+	} else {
+		fmt.Printf("FOUNDATION RESTART VALIDATION: FAIL (failed=%d)\n", r.Failed)
+	}
+}
+
+func printDeterminationReport(r restart.DeterminationReport) {
+	fmt.Printf("PROVIDER: %s\n", r.Provider)
+	fmt.Printf("PROCESS RESTART: %s\n", r.ProcessRestart)
+	fmt.Println("DETERMINATION EXECUTIONS:")
+	for _, v := range r.Executions {
+		fmt.Printf("  %-16s %-9s exists=%t retrieved=%t sha256_match=%t contract_valid=%t collision_fail_closed=%t reproduction_match=%t %s\n",
+			v.Request, v.Kind, v.ExistsAfterRestart, v.Retrieved, v.SHA256Match, v.ContractValid, v.CollisionFailClosed, v.ReproductionMatch, passFail(v.Pass))
+		if !v.Pass && v.Detail != "" {
+			fmt.Printf("    detail: %s\n", v.Detail)
+		}
+	}
+	fmt.Printf("CANDIDATES: enumerated=%d expected=%d  GOVERNANCE RECORDS: enumerated=%d expected=%d\n",
+		r.CandidatesEnumerated, r.CandidatesExpected, r.GovernanceEnumerated, r.GovernanceExpected)
+	if r.Pass {
+		fmt.Println("DETERMINATION RESTART VALIDATION: PASS")
+	} else {
+		fmt.Printf("DETERMINATION RESTART VALIDATION: FAIL (failed=%d)\n", r.Failed)
 	}
 }
 

@@ -1,0 +1,35 @@
+# ECOS-F:7:4 determination corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: det-neg-evidence-subject-mismatch
+  kind: fail-closed
+  surface: B-11-propose
+  executor: propose
+  ia04: []
+  note: The realised evidence record is bound (its Subject surface) to the
+    relationship, not the requested assertion subject; ET-1
+    E-EVIDENCE-SUBJECT-MISMATCH, no record persisted.
+seed:
+  - seeds/assertion-corp.yaml
+  - seeds/evidence-relationship-corp.yaml
+request:
+  request:
+    id: det-neg-evidence-subject-mismatch
+    proposal:
+      subject:
+        target_class: FA-ASSERTION
+        identifier: asrt-det-corp-001
+      transition:
+        to: Authorised
+      evidence:
+        target_class: FF-EVOLUTION-EVIDENCE
+        identifier: ff-evolution-evidence-det-corp-002
+      record:
+        id: ff-evolution-candidate-det-corp-n004
+        generated_at: 2026-01-01T00:00:00Z
+expect:
+  et: ET-1
+  rule: E-EVIDENCE-SUBJECT-MISMATCH
+  candidate_delta: 0
+  governance_delta: 0

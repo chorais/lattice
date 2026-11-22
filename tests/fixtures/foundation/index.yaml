@@ -1,0 +1,30 @@
+# ECOS-F:7:4 foundation corpus estate index — the authoritative fixture list
+# for the hand-authored re-evaluation foundation request corpus. The corpus
+# runner (internal/evolution/corpus_test.go) executes every listed fixture and
+# the estate-integrity gate proves the list and the tree are orphan-free.
+# Pinned to Register Revision 11: a register advance is a corpus
+# re-derivation event.
+estate:
+  tranche: ECOS-F:7
+  work_unit: ECOS-F:7:4
+  corpus: foundation
+  pinned_register: 11
+  note: >-
+    Hand-authored certification-grade re-evaluation foundation request
+    corpus. Deliberately outside tests/fixtures/generated/: that tree is
+    registergen/behaviourgen generated-contract territory (WP-04/GE-1).
+    Declared expectations are data, never executable logic (RE-3 posture).
+fixtures:
+  - fnd-denial-candidate-not-realised.yaml
+  - fnd-denial-visibility-denied.yaml
+  - fnd-neg-duplicate-key.yaml
+  - fnd-neg-empty.yaml
+  - fnd-neg-missing-id.yaml
+  - fnd-neg-record-missing-key.yaml
+  - fnd-neg-root-scalar.yaml
+  - fnd-neg-unparseable.yaml
+  - fnd-neg-unknown-field.yaml
+  - fnd-neg-unknown-trigger.yaml
+  - fnd-neg-wrong-candidate-class.yaml
+  - fnd-positive-assertion.yaml
+  - fnd-positive-relationship.yaml

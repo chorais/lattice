@@ -1,0 +1,22 @@
+# ECOS-F:7:4 foundation corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: fnd-neg-missing-id
+  kind: fail-closed
+  surface: S-1
+  ia04: []
+  note: The request body carries no `id`; ET-1, no record persisted.
+request:
+  foundation:
+    candidate:
+      target_class: FF-EVOLUTION-CANDIDATE
+      identifier: ff-evolution-candidate-fnd-001
+    trigger: Governance Initiation
+    record:
+      id: fd-re-evaluation-neg-002
+      recorded_at: 2026-01-03T00:00:00Z
+expect:
+  et: ET-1
+  rule: E-MISSING-REQUIRED
+  fd_records: 0

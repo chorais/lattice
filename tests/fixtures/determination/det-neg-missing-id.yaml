@@ -1,0 +1,30 @@
+# ECOS-F:7:4 determination corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: det-neg-missing-id
+  kind: fail-closed
+  surface: B-11-propose
+  executor: propose
+  ia04: []
+  note: Propose request id absent; ET-1 E-MISSING-REQUIRED, no record
+    persisted.
+request:
+  request:
+    proposal:
+      subject:
+        target_class: FA-ASSERTION
+        identifier: asrt-det-corp-001
+      transition:
+        to: Authorised
+      evidence:
+        target_class: FF-EVOLUTION-EVIDENCE
+        identifier: ff-evolution-evidence-det-corp-001
+      record:
+        id: ff-evolution-candidate-det-corp-n002
+        generated_at: 2026-01-01T00:00:00Z
+expect:
+  et: ET-1
+  rule: E-MISSING-REQUIRED
+  candidate_delta: 0
+  governance_delta: 0

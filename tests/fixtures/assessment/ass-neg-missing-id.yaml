@@ -1,0 +1,19 @@
+# ECOS-F:7:4 assessment corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: ass-neg-missing-id
+  kind: fail-closed
+  surface: B11-1
+  ia04: []
+  note: Request id absent; ET-1 missing-required, nothing persisted.
+request:
+  request:
+    assessment: evolution
+    subject:
+      target_class: FA-ASSERTION
+      identifier: asrt-positive-001
+expect:
+  et: ET-1
+  rule: E-MISSING-REQUIRED
+  record_persisted: false

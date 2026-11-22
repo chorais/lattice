@@ -1,0 +1,31 @@
+# ECOS-F:7:4 determination corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 11: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: det-neg-ladder-violation
+  kind: fail-closed
+  surface: B-11-propose
+  executor: propose
+  ia04: []
+  note: Transition rung outside the register-derived Fact Status ladder of
+    FA-ASSERTION; ET-1 E-ENUM-MEMBERSHIP, no record persisted.
+request:
+  request:
+    id: det-neg-ladder-violation
+    proposal:
+      subject:
+        target_class: FA-ASSERTION
+        identifier: asrt-det-corp-001
+      transition:
+        to: Fabricated
+      evidence:
+        target_class: FF-EVOLUTION-EVIDENCE
+        identifier: ff-evolution-evidence-det-corp-001
+      record:
+        id: ff-evolution-candidate-det-corp-n003
+        generated_at: 2026-01-01T00:00:00Z
+expect:
+  et: ET-1
+  rule: E-ENUM-MEMBERSHIP
+  candidate_delta: 0
+  governance_delta: 0
