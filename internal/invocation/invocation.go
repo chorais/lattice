@@ -26,8 +26,12 @@ import (
 type Kind string
 
 const (
-	KindDiscovery Kind = "discovery"
-	KindQuery     Kind = "query"
+	KindDiscovery  Kind = "discovery"
+	KindQuery      Kind = "query"
+	KindAssess     Kind = "assess"
+	KindPropose    Kind = "propose"
+	KindDetermine  Kind = "determine"
+	KindFoundation Kind = "foundation"
 )
 
 // ErrNotRealised is the explicit degradation for a kind with no registered
