@@ -21,11 +21,13 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 
 	"github.com/chorais/lattice/internal/assessment"
 	"github.com/chorais/lattice/internal/determination"
 	"github.com/chorais/lattice/internal/discovery"
 	"github.com/chorais/lattice/internal/evolution"
+	"github.com/chorais/lattice/internal/fabric"
 	"github.com/chorais/lattice/internal/invocation"
 	"github.com/chorais/lattice/internal/query"
 )
@@ -46,6 +48,10 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return behaviourCommand(args[0], args[1:], stdout, stderr)
 	case "enumerate":
 		return enumerateCommand(args[1:], stdout, stderr)
+	case "persist":
+		return persistCommand(args[1:], stdout, stderr)
+	case "fabric":
+		return fabricCommand(args[1:], stdout, stderr)
 	case "capabilities":
 		return capabilitiesCommand(args[1:], stdout, stderr)
 	default:
@@ -182,6 +188,94 @@ func enumerateCommand(args []string, stdout, stderr io.Writer) int {
 	return 0
 }
 
+// persistCommand exercises the realised record-persistence surface (Store.
+// Persist, IA-01): the document — from -file or -payload — is validated
+// against the generated contract layer and, only if conformant, atomically
+// persisted. Validation failure, envelope/identity extraction failure and
+// duplicate identity are ET-1 fail closed (exit 1); nothing is synthesised
+// (ALPHA-DEMO:2 Priority 4: the proven persistence path becomes CLI-reachable).
+func persistCommand(args []string, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("persist", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	provider := fs.String("provider", "filesystem", "certified provider (filesystem, sqlite, postgres)")
+	location := fs.String("location", "", "storage root (filesystem, sqlite) or connection string (postgres)")
+	payload := fs.String("payload", "", "literal lattice document (YAML)")
+	file := fs.String("file", "", "path to a lattice document (YAML)")
+	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+	var document []byte
+	switch {
+	case *file != "" && *payload != "":
+		fmt.Fprintln(stderr, "LATTICE: FAIL (usage) — -payload and -file are mutually exclusive")
+		return 2
+	case *file != "":
+		data, err := os.ReadFile(*file)
+		if err != nil {
+			fmt.Fprintf(stderr, "LATTICE: FAIL (read %s): %v\n", *file, err)
+			return 1
+		}
+		document = data
+	case *payload != "":
+		document = []byte(*payload)
+	default:
+		fmt.Fprintln(stderr, "LATTICE: FAIL (usage) — persist requires -payload or -file")
+		return 2
+	}
+	rt, err := invocation.Open(invocation.ProviderSpec{Name: *provider, Location: *location})
+	if err != nil {
+		fmt.Fprintf(stderr, "LATTICE: FAIL (open persist): %v\n", err)
+		return 1
+	}
+	defer rt.Close()
+	ref, err := rt.Store().Persist(document)
+	if err != nil {
+		fmt.Fprintf(stderr, "LATTICE: FAIL (persist): %v\n", err)
+		return 1
+	}
+	fmt.Fprintf(stdout, "PERSISTED: %s\n", ref.String())
+	return 0
+}
+
+// fabricCommand renders the persisted knowledge fabric as a deterministic
+// DOT graph over real store surfaces (ALPHA-DEMO:2 AD2-WP4): enumeration,
+// revalidating retrieval and the canonical RecordReference encoding, with a
+// fail-closed governance overlay (denied retrievals, unresolved references,
+// admission-gate legend). Optional -class filters the rendered classes.
+func fabricCommand(args []string, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("fabric", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	provider := fs.String("provider", "filesystem", "certified provider (filesystem, sqlite, postgres)")
+	location := fs.String("location", "", "storage root (filesystem, sqlite) or connection string (postgres)")
+	classes := &repeatedFlag{}
+	fs.Var(classes, "class", "contract class to render (repeatable; default: all known classes)")
+	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+	rt, err := invocation.Open(invocation.ProviderSpec{Name: *provider, Location: *location})
+	if err != nil {
+		fmt.Fprintf(stderr, "LATTICE: FAIL (open fabric): %v\n", err)
+		return 1
+	}
+	defer rt.Close()
+	g, err := fabric.Build(rt.Store(), classes.values)
+	if err != nil {
+		fmt.Fprintf(stderr, "LATTICE: FAIL (fabric): %v\n", err)
+		return 1
+	}
+	fmt.Fprint(stdout, g.DOT())
+	return 0
+}
+
+// repeatedFlag collects repeated occurrences of one flag.
+type repeatedFlag struct{ values []string }
+
+func (r *repeatedFlag) String() string { return strings.Join(r.values, ",") }
+func (r *repeatedFlag) Set(v string) error {
+	r.values = append(r.values, v)
+	return nil
+}
+
 // capabilitiesCommand prints the declared capability surface of one provider.
 func capabilitiesCommand(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("capabilities", flag.ContinueOnError)
@@ -215,6 +309,8 @@ usage:
   lattice determine  -provider P -location L [-payload TEXT | -file PATH]   (B-11, ECOS-F:7:2)
   lattice foundation -provider P -location L [-payload TEXT | -file PATH]   (re-evaluation foundation, ECOS-F:7:3)
   lattice enumerate  -provider P -location L -class CLASS
+  lattice persist    -provider P -location L [-payload TEXT | -file PATH]
+  lattice fabric     -provider P -location L [-class CLASS]...            (DOT fabric visualisation, ALPHA-DEMO:2)
   lattice capabilities -provider P -location L`)
 	return 2
 }

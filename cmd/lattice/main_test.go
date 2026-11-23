@@ -169,6 +169,104 @@ func TestEnumerateUsage(t *testing.T) {
 	}
 }
 
+// The realised record-persistence surface (Store.Persist, IA-01) executes
+// through the CLI: a conformant fixture document persists on the filesystem
+// provider, the record reference is success-shaped on stdout, and the record
+// is visible to the enumeration surface afterwards.
+func TestPersistFilesystem(t *testing.T) {
+	root := t.TempDir()
+	doc := filepath.Join(t.TempDir(), "assertion.yaml")
+	fixture, err := os.ReadFile(filepath.Join("..", "..", "tests", "fixtures", "generated", "assertion-positive-full.yaml"))
+	if err != nil {
+		t.Fatalf("read fixture: %v", err)
+	}
+	if err := os.WriteFile(doc, fixture, 0o600); err != nil {
+		t.Fatalf("write document: %v", err)
+	}
+
+	code, stdout, stderr := runCapture(t, "persist", "-provider", "filesystem", "-location", root, "-file", doc)
+	if code != 0 {
+		t.Fatalf("persist exit code = %d, want 0: %s", code, stderr)
+	}
+	if !strings.Contains(stdout, "PERSISTED: FA-ASSERTION/asrt-positive-001") {
+		t.Fatalf("persist stdout missing success-shaped reference: %q", stdout)
+	}
+
+	code, stdout, _ = runCapture(t, "enumerate", "-provider", "filesystem", "-location", root, "-class", "FA-ASSERTION")
+	if code != 0 {
+		t.Fatalf("post-persist enumerate exit code = %d, want 0", code)
+	}
+	if !strings.Contains(stdout, "ENUMERATION: 1 records") || !strings.Contains(stdout, "FA-ASSERTION/asrt-positive-001") {
+		t.Fatalf("post-persist enumeration missing the persisted record: %q", stdout)
+	}
+}
+
+// Persist usage: no document (-payload and -file both absent) exits 2;
+// both together is a usage error (exit 2).
+func TestPersistUsage(t *testing.T) {
+	root := t.TempDir()
+	code, _, stderr := runCapture(t, "persist", "-provider", "filesystem", "-location", root)
+	if code != 2 {
+		t.Fatalf("persist no-document exit code = %d, want 2", code)
+	}
+	if !strings.Contains(stderr, "persist requires -payload or -file") {
+		t.Fatalf("persist usage message missing: %q", stderr)
+	}
+
+	code, _, stderr = runCapture(t, "persist", "-provider", "filesystem", "-location", root, "-payload", "x: 1", "-file", "a.yaml")
+	if code != 2 {
+		t.Fatalf("persist both-document exit code = %d, want 2", code)
+	}
+	if !strings.Contains(stderr, "mutually exclusive") {
+		t.Fatalf("persist mutually-exclusive message missing: %q", stderr)
+	}
+}
+
+// Duplicate identity is ET-1 fail closed: persisting the same conformant
+// document twice exits 1 with the conflict on stderr and nothing success-
+// shaped on stdout (IA-01 §9.3, no silent overwrite).
+func TestPersistDuplicateFailClosed(t *testing.T) {
+	root := t.TempDir()
+	doc := filepath.Join(t.TempDir(), "assertion.yaml")
+	fixture, err := os.ReadFile(filepath.Join("..", "..", "tests", "fixtures", "generated", "assertion-positive-full.yaml"))
+	if err != nil {
+		t.Fatalf("read fixture: %v", err)
+	}
+	if err := os.WriteFile(doc, fixture, 0o600); err != nil {
+		t.Fatalf("write document: %v", err)
+	}
+
+	if code, _, stderr := runCapture(t, "persist", "-provider", "filesystem", "-location", root, "-file", doc); code != 0 {
+		t.Fatalf("first persist exit code = %d, want 0: %s", code, stderr)
+	}
+	code, stdout, stderr := runCapture(t, "persist", "-provider", "filesystem", "-location", root, "-file", doc)
+	if code != 1 {
+		t.Fatalf("duplicate persist exit code = %d, want 1", code)
+	}
+	if !strings.Contains(stderr, "record already exists") {
+		t.Fatalf("duplicate persist stderr missing conflict: %q", stderr)
+	}
+	if stdout != "" {
+		t.Fatalf("duplicate persist produced success-shaped stdout: %q", stdout)
+	}
+}
+
+// Non-conformant documents are ET-1 fail closed: validation failure persists
+// nothing and exits 1.
+func TestPersistInvalidDocumentFailClosed(t *testing.T) {
+	root := t.TempDir()
+	code, stdout, stderr := runCapture(t, "persist", "-provider", "filesystem", "-location", root, "-payload", "not: a lattice document")
+	if code != 1 {
+		t.Fatalf("invalid document exit code = %d, want 1", code)
+	}
+	if !strings.Contains(stderr, "LATTICE: FAIL (persist)") {
+		t.Fatalf("invalid document stderr missing fail-closed banner: %q", stderr)
+	}
+	if stdout != "" {
+		t.Fatalf("invalid document produced success-shaped stdout: %q", stdout)
+	}
+}
+
 // Capabilities reports the declared enumeration capability for each
 // certified provider surface reachable without external services.
 func TestCapabilitiesReportsEnumeration(t *testing.T) {

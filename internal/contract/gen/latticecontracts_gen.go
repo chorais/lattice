@@ -30,6 +30,7 @@ package latticecontracts
 
 import (
 	"fmt"
+	"sort"
 	"strconv"
 	"strings"
 
@@ -1490,6 +1491,18 @@ func RecordIdentityField(classID string) string {
 		}
 	}
 	return name
+}
+
+// ContractClassIDs returns the canonical contract class identifiers known to
+// the generated registry, in ascending byte-wise lexicographic order (ALPHA-DEMO:2
+// AD2-WP4 fabric surface; read-only accessor over register data).
+func ContractClassIDs() []string {
+	ids := make([]string, 0, len(classRegistry))
+	for id := range classRegistry {
+		ids = append(ids, id)
+	}
+	sort.Strings(ids)
+	return ids
 }
 
 // ValidateLatticeDocument validates an interchange document against the
