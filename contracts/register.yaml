@@ -26,8 +26,8 @@ register:
   subordination: >-
     Derived artefact; no authority beyond the contracts; divergence resolves
     to the record (ADR-0140 Determination 11).
-  revision: 11
-  revised: "2026-11-19"
+  revision: 14
+  revised: "2026-11-26"
   obligation: ADR-0140 Follow-On F-4; ECOS-F Tranche A CC-2
   generator: lattice-registergen
   generator_version: "1.0.0"
@@ -40,6 +40,68 @@ register:
       Interchange documents declare the register revision and class they were
       produced under; unknown revisions are structural non-conformance, never
       silently interpreted (WP-02 §6.1 V-3; ADR-0140 D-7 Y-5).
+  # Revision 14: REGISTRY-ARCHITECTURE realisation (AUTHORITY-REAL-LAT-04,
+  # PL-5 registry-seam activation; ADR-0153). Machinery-level declaration
+  # only — no field or class contract change, no source record amended: the
+  # Registry Seam (M-L3) is declared below (registry_seam) as the
+  # architectural resolution point between identity, addressability,
+  # admission, trust and runtime resolution. The seam is LOCAL resolution
+  # machinery: it consults this pinned Register as the only locally realised
+  # registry authority (chorais://); no remote registry consultation, no
+  # federation runtime, no discovery runtime and no registry consultation
+  # subsystem is introduced. Resolution is authority consultation under the
+  # exact regime RG-1 (ADR-0153 D-3): a registry-mode designation resolves
+  # if and only if it exactly names a register-declared class identity;
+  # wildcards, paths and case folding never resolve (exactness, no selection
+  # freedom); plugins:// designates no locally realised registry authority.
+  # Failures are loud, typed and FF-classified (FF-4; ADR-0153 D-6/D-7):
+  # silent fallback is eliminated; authority scope never widens; resolution
+  # never grants authority, capability or trust; capability advertisement is
+  # unchanged (IA-04 §18.3 — a registry-mode outcome advertises exactly the
+  # resolved class's register-declared fields). Grammar-level structural
+  # failures keep their E-* classification; the seam classifies only
+  # consultation outcomes (earliest-applicable-layer precedence). The
+  # previously implicit knowledge-scheme and exact-class resolution paths
+  # become explicit seam outcomes with unchanged results (no behavioural
+  # delta); the previously blanket-refused registry-mode targets become
+  # governed resolution verdicts (typed FF-4 refusals preserved; exact
+  # designations resolve). Revisions 1-13 remain supported — persisted
+  # records stay conformant (certified restart behaviour preserved).
+  # Revision 13: REGISTRY-ARCHITECTURE realisation (AUTHORITY-REAL-LAT-03,
+  # PL-4 trust layer A and provenance chain; ADR-0157). Machinery-level
+  # declarations only — no field or class contract change, no source record
+  # amended (ADR-0157 D-4): (1) the canonical six-element provenance chain
+  # PR-1..PR-6 is declared below (provenance_chain) with its register-declared
+  # answering surfaces and generated into the contract layer as explicit
+  # implementation structures; (2) the Layer A authority-trust admission gate
+  # is declared below (authority_trust) — "may this authority claim be
+  # accepted?" — gating admission of authority-claim records (the classes
+  # carrying the declared Authority structured surface: FA-ASSERTION,
+  # FA-RELATIONSHIP, FA-ENGRAM) above the canonical ADR-0154 admission
+  # pipeline. Additive and tightening only (CR-2): the gate refuses,
+  # fail-closed (FF-3/FF-9), what was previously accepted unexamined; the
+  # Layer B use-posture layer (L-21) is unchanged. Provenance may travel;
+  # trust remains local — no trust verdict is propagated and no trust decision
+  # is a record type. (3) The LD-6 determination (PL-0 D-L1, CLOSED) is
+  # recorded below (declared_trust_context): FB-TRUST-POSTURE-RECORD persists
+  # Trust Level as Declared Trust Context — declared state only, never a
+  # trust verdict, never bypassing local evaluation, consumption subject to
+  # ADR-0157 local trust posture requirements. Revisions 1-12 remain
+  # supported — persisted records stay conformant (certified restart behaviour
+  # preserved).
+  # Revision 12: REGISTRY-ARCHITECTURE realisation (AUTHORITY-REAL-LAT-01,
+  # PL-1 identity schema and PL-2 addressability layers). Machinery-level
+  # derivation, no field or class contract change: the ADR-0151 canonical
+  # identity triple (namespace/name@version) is generated per class from the
+  # register (family prefix = namespace, L-27; class name = name; version =
+  # the record's declared document revision — the record's version contract);
+  # RecordReference gains optional additive locator and authority-designation
+  # layers (ADR-0152), the designation layer validated against the new
+  # register-declared closed set "authority-designation" below (V-L1
+  # substrate verdict; designation references authority and never confers
+  # it). Nothing existing narrows; records remain keyed by contract class +
+  # ULID. Revisions 1-11 remain supported — persisted records stay
+  # conformant (certified restart behaviour preserved).
   # Revision 11: ECOS-F:4:5 realisation of CCR-STAGE-33..39 (F-F evolution,
   # maturity & dissonance cohort) — status/generation advancement, no
   # derivation content change. CCR-STAGE-40 (FABRIC-FF-A) remains
@@ -86,7 +148,7 @@ register:
   # Revision 2: ECOS-F:3:2 field-level promotion of CCR-STAGE-1..7 (F-A
   # knowledge cohort). Revision 1 remains supported — persisted revision-1
   # records stay conformant (certified restart behaviour preserved).
-  supported_revisions: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  supported_revisions: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
 
 provenance_model:
   header_fields:
@@ -134,7 +196,285 @@ enumeration_authority:
     the owning record) or reference-carrying (owning determination named as
     value source); open vocabularies are registry references. The precedence
     rule is absolute: Registry Owns Meaning.
-  closed_sets: []   # declared per-field in class entries
+  # Register-level closed sets are machinery-level value vocabularies
+  # consumed by generated constructs that are not class fields. Declared
+  # here so every value they admit traces to the Register (RLQ-3); each is
+  # separately amendment-gated. Per-field closed sets remain declared in
+  # class entries.
+  closed_sets:
+    - set: authority-designation
+      values: [Acceptance, Review, Approval, Escalation, Replay, Evolution]
+      authority: >-
+        Initial authority-designation vocabulary (ADR-0152 addressability
+        model; REGISTRY-ARCHITECTURE PL-2). Substrate per the accepted V-L1
+        verdict: the ADR-0124 closed authority-class set (F:7.9) transcribed
+        verbatim as the initial designation vocabulary, consumed through the
+        same closed-set machinery and validation pattern (E-ENUM-MEMBERSHIP).
+        This is a distinct, separately amendment-gated declaration: the
+        FB-GOVERNANCE-RECORDS "Authority Class" field and its ratified set
+        are unchanged, and new designation values enter only via register
+        amendment of THIS vocabulary (C1/C2). Designation values reference
+        authority classification; they confer no authority and are never an
+        enforcement surface (C4/C5; ADR-0152: designation references
+        authority; it never confers it).
   open_sets: []     # declared per-field in class entries
+
+provenance_chain:
+  note: >-
+    Machinery-level declaration of the canonical six-element provenance chain
+    (ADR-0157 D-4; PL-4). Each element is the register-declared answer
+    surface for one chain question; the element questions are transcribed
+    verbatim from the owning determination. Provenance is evaluated
+    read-only and never becomes trust (ADR-0157 D-6); PR-6 is a
+    change-detectability requirement, never a mechanism — no integrity
+    mechanism, cryptographic or otherwise, is adopted (ADR-0157 D-11). No
+    source record is amended: the chain is declared over surfaces that
+    already exist in class contracts.
+  carriage_model:
+    must_answer: >-
+      At every domain receiving an authority-claim document, each chain
+      element's question must be answerable from the declared surfaces of
+      the document as received; an unanswerable required element is failure
+      class FF-9 (ADR-0157 D-5 carriage floor; FF-3 where the element is
+      Authority Origin and the origin is unestablishable or claims
+      contradict).
+    may_travel: >-
+      Provenance answers may travel with the document. Trust verdicts must
+      never travel as provenance (ADR-0157 D-5); remote trust evaluation
+      never satisfies local trust evaluation.
+    must_not: >-
+      Must not carry a trust verdict; must not create trust propagation;
+      must not adopt a serialization or transport format (ADR-0157 D-11);
+      must not amend a source record.
+  elements:
+    - id: PR-1
+      name: Authority Origin
+      question: Who asserts this?
+      carriage: must-answer
+      surfaces: [Authority]
+      surface_note: >-
+        The Authority structured surface carried by authority-claim classes
+        (FA-ASSERTION, FA-RELATIONSHIP, FA-ENGRAM); the asserting authority
+        is read from this surface as the document states it.
+    - id: PR-2
+      name: Authority Domain
+      question: Which Domain stands behind the claim?
+      carriage: must-answer
+      surfaces: [Authority]
+      surface_note: >-
+        Same single surface as PR-1 (disclosed substrate choice: the
+        structured Authority surface carries both who asserts and which
+        domain stands behind the assertion). Separately amendment-gated.
+    - id: PR-3
+      name: Lineage
+      question: How did the declaration reach its present state?
+      carriage: must-answer
+      surfaces: [Provenance, Lineage, Derived From, Evolved From]
+      surface_note: >-
+        Lineage surfaces exist across the authority-claim classes as
+        provenance/lineage structured surfaces and lineage reference
+        surfaces; any one determinate surface answers the element.
+    - id: PR-4
+      name: Evidence
+      question: What supports the claim?
+      carriage: must-answer
+      surfaces: [Evidence, Source Knowledge]
+      surface_note: >-
+        Evidence reference surfaces and source-knowledge surfaces; any one
+        determinate surface answers the element.
+    - id: PR-5
+      name: Delegation
+      question: Is authority direct or delegated?
+      carriage: must-answer
+      surfaces: [Authority, Governing Instrument]
+      surface_note: >-
+        The Authority structured surface (its instrument/delegation content)
+        and governing-instrument surfaces. Direct authority is a valid
+        answer: the element asks the question, it does not require a
+        delegation chain.
+    - id: PR-6
+      name: Integrity Context
+      question: Can participants determine whether the declaration has changed?
+      carriage: must-answer
+      surfaces: []
+      answered_by_envelope: true
+      surface_note: >-
+        Answered by the canonical document envelope itself (register
+        revision, class, identity, byte-stable canonical form): a receiving
+        domain can always determine whether a declaration changed by
+        comparing canonical envelopes and identities (PL-1 identity triple).
+        This is the change-detectability requirement answered structurally;
+        no integrity mechanism, cryptographic or otherwise, is adopted.
+
+authority_trust:
+  note: >-
+    Machinery-level declaration of the Layer A authority-trust admission
+    gate (ADR-0157 D-2; PL-4 M-L5). Layer A asks "may this authority claim
+    be accepted?" — an ADMISSION concern, layered above the canonical
+    ADR-0154 admission pipeline and distinct from the Layer B use-posture
+    layer (L-21, ADR-0157 D-3). Additive and tightening only (CR-2): the
+    gate refuses, fail-closed, authority claims that were previously
+    accepted unexamined. It is not authorisation, execution permission,
+    capability grant, or federation, and never grants or denies use.
+  purpose: >-
+    Gate the admission of authority-claim documents: refuse claims whose
+    declared provenance chain cannot be answered from the document as
+    received, or whose origin is unestablishable or self-contradictory.
+  inputs: canonical-provenance-chain
+  outputs: conditions-never-records
+  outputs_note: >-
+    The gate produces admission conditions (accept/refuse with a typed
+    failure class), never records. No trust decision, verdict, or state is
+    persisted or propagated (ADR-0157 D-2, D-6).
+  claim_surface:
+    field: Authority
+    field_type: StructuredRecord
+  claim_surface_note: >-
+    Authority-claim classes are identified mechanically as the contract
+    classes whose contracts carry a field named Authority of type
+    StructuredRecord (resolved against the class registry at generation
+    time). Classes carrying an "Authority Class" enum but no such surface
+    (e.g. FB-GOVERNANCE-RECORDS) record acts of authority and never
+    exercise authority; they are outside claim scope.
+  failure_classes: [FF-3, FF-9]
+  failure_classes_note: >-
+    FF-3 (origin unestablishable or claims contradict) for an unanswerable
+    PR-1; FF-9 (required provenance unanswerable) for an unanswerable
+    PR-2..PR-6. No new failure classes are created (ADR-0157 D-8).
+  bounds:
+    - >-
+      Admission concern only: not authorisation, execution permission,
+      capability grant, or federation.
+    - >-
+      Use-posture (Layer B, L-21) behaviour is unchanged: the gate never
+      evaluates use, never consults trust postures, never produces a use
+      outcome.
+    - >-
+      Provenance may travel; trust remains local: no trust verdict is
+      propagated and no trust decision is a record type (ADR-0157 D-5).
+    - >-
+      The gate is stateless: no caching, no records, no persistence; every
+      admission is evaluated against the document as received.
+
+declared_trust_context:
+  note: >-
+    Machinery-level declaration of the LD-6 determination (PL-0 D-L1,
+    CLOSED; PL-4 M-L6). FB-TRUST-POSTURE-RECORD persists a Trust Level as
+    Declared Trust Context — declared state, structurally distinct from a
+    Trust Decision.
+  subject_class: FB-TRUST-POSTURE-RECORD
+  disposition:
+    - >-
+      (a) The persisted Trust Level represents declared state only — what
+      some authority has declared — never evaluated state.
+    - >-
+      (b) It does not constitute a trust verdict: nothing in the record is
+      a determination that any party is or is not trusted.
+    - >-
+      (c) It does not bypass local evaluation: no consumer may treat the
+      declared level as a decision.
+    - >-
+      (d) Consumption remains subject to ADR-0157 local trust posture
+      requirements: local evaluation against declared context is the only
+      path to a trust decision.
+  discipline: >-
+    Declared Trust Context is distinct from Trust Decision. A trust decision
+    is always the outcome of local evaluation (ADR-0157 §16); declared
+    context is an input to that evaluation. No trust decision is a record
+    type and no trust verdict is propagated (ADR-0157 D-5).
+
+registry_seam:
+  note: >-
+    Machinery-level declaration of the Registry Seam (ADR-0153;
+    REGISTRY-ARCHITECTURE PL-5 M-L3, register revision 14). The seam is the
+    architectural resolution point between identity, addressability,
+    admission, trust and runtime resolution: FROM-target designations resolve
+    through the seam, which arbitrates the exact-class, knowledge-scheme and
+    registry-mode paths and emits explicit, typed resolution outcomes. The
+    seam is local resolution machinery: it consults this pinned Register as
+    the only locally realised registry authority. Remote registry
+    consultation, federation runtime, discovery runtime, cross-domain
+    resolution and any registry consultation subsystem are out of scope and
+    not introduced.
+  purpose: >-
+    Resolve FROM-target designations into register-class resolution outcomes
+    under the pinned register revision; arbitrate competing resolution paths
+    deterministically; refuse fail-closed, typed and FF-classified wherever
+    authority consultation cannot complete.
+  inputs: pinned-canonical-register
+  outputs: resolution-outcomes-conditions-never-records
+  outputs_note: >-
+    The seam produces resolution outcomes (conditions: resolved class
+    identity, governing regime, pinned revision), never records. An outcome
+    grants no authority, no capability and no trust (ADR-0152 designation
+    semantics; ADR-0153 D-5); trust and visibility remain at-use and
+    at-access concerns (ADR-0133 D-3, ADR-0134 D-4).
+  regime: RG-1
+  regime_note: >-
+    Exact (version-specific; ADR-0153 D-3): resolution to the identity's
+    declared version under the pinned register revision; no expansion; no
+    selection freedom. The pinned register revision IS the declared version
+    of the consulted authority. No other regime (RG-2..RG-5) is realised:
+    RG-5 federation is out of scope; no recorded latest-rule exists, so RG-2
+    would fail closed by doctrine and is not declared.
+  designation_rule: >-
+    A registry-mode designation resolves if and only if it exactly names a
+    register-declared class identity under the pinned revision. Wildcards,
+    nested paths and case folding never resolve (exactness; scope never
+    widens). A designation is a name: it references authority and never
+    confers it (ADR-0152; INV-5 generalised).
+  modes:
+    - mode: chorais
+      authority: canonical-contract-register
+      authority_note: >-
+        The Chorais registry authority is locally realised as this Canonical
+        Contract Register (id CCR): the seam consults its declared class
+        identities under the pinned revision. Consultation, never copy
+        (ADR-0153 P-1/P-9).
+    - mode: plugins
+      authority: none-realised-locally
+      authority_note: >-
+        No plugin registry authority exists anywhere in the estate (no plugin
+        machinery, no family constructs, no federation). Every plugins://
+        designation fails FF-4: the consultation cannot complete because no
+        authoritative state exists to consult.
+  failure_classes: [FF-4]
+  failure_classes_note: >-
+    FF-4 (authority consultation cannot complete — no authoritative state,
+    regime rule yields no candidate; ADR-0153 D-6) is the only resolution-
+    layer failure class reachable in the local seam: the only consulted
+    authority is the pinned Register itself, verified at construction, so
+    the FF-3 condition (authority cannot be verified) surfaces as a
+    construction-time fail-closed refusal, never as a resolution verdict.
+    Grammar-level structural failures of FROM targets keep their E-*
+    classification unchanged (earliest-applicable-layer precedence; ADR-0152
+    locator classification preserved untouched).
+  bounds:
+    - >-
+      Local resolution machinery only: no remote registry consultation, no
+      registry consultation subsystem, no federation runtime, no discovery
+      runtime, no cross-domain resolution.
+    - >-
+      Authority scope never widens: resolution consults the pinned register
+      authority and never grants authority, capability or trust (designation
+      ≠ grant, ADR-0152; ADR-0153 D-5/D-8).
+    - >-
+      Register pinning: every consultation occurs against the pinned
+      register revision; the seam refuses construction against a register
+      whose revision is not the pinned revision (fail-closed).
+    - >-
+      No silent fallback (ADR-0153 D-7): failure is loud, typed and
+      FF-classified; the seam never re-resolves to a different identity and
+      never synthesises an outcome (ADR-0104 §11.5).
+    - >-
+      Capability advertisement unchanged (IA-04 §18.3): a registry-mode
+      outcome advertises exactly the resolved class's register-declared
+      fields — no registry metadata capability is invented.
+    - >-
+      Arbitration is deterministic and construction-guaranteed: reserved
+      registry-mode schemes never alias knowledge schemes, duplicate class
+      schemes are refused at construction, and the consulted authority is a
+      uniquely keyed registry — ambiguity between candidates is
+      structurally eliminated rather than resolved silently (ADR-0153 D-4).
 
 families_dir: families

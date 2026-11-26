@@ -1,0 +1,30 @@
+# ECOS-F:6:4 query corpus fixture — declared expectations, never
+# executable logic. Pinned to Register Revision 14: a register advance is a
+# corpus re-derivation event.
+fixture:
+  id: qry-pos-registry-exact-designation
+  kind: positive
+  surface: Q9-14
+  ia04: ["§16"]
+  note: >
+    Registry-mode exact designation (PL-5 Registry Seam, regime RG-1):
+    chorais://FA-ASSERTION consults the pinned Canonical Contract Register
+    and resolves to the register class FA-ASSERTION. The outcome is the
+    class-mode outcome — same classes, same capability advertisement, same
+    results; designation references authority and never confers it
+    (ADR-0152; ADR-0153 D-1/D-5).
+seed:
+  - assertion-positive-full.yaml
+request:
+  from:
+    - chorais://FA-ASSERTION
+  as: ids
+expect:
+  et: none
+  as: ids
+  count: 1
+  enumerated: 1
+  visibility_evaluated: 1
+  result_ids:
+    - asrt-positive-001
+  results_omitted: false

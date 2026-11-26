@@ -22,8 +22,10 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/chorais/lattice/internal/authoritytrust"
 	gen "github.com/chorais/lattice/internal/contract/gen"
 	"github.com/chorais/lattice/internal/store"
+	"github.com/chorais/lattice/internal/store/admission"
 
 	_ "modernc.org/sqlite" // pure-Go SQLite driver (no cgo), registers "sqlite"
 )
@@ -138,8 +140,12 @@ func (p *Provider) Capabilities() store.Capabilities {
 }
 
 // Persist validates the document against the generated contract layer and,
-// only if conformant, atomically persists it keyed by (class, id). Behaviour
-// mirrors the filesystem baseline exactly:
+// only if conformant, atomically persists it keyed by (class, id). The
+// admission sequence is the canonical named pipeline
+// (internal/store/admission; ADR-0154 D-2): construct → ingest → validate →
+// arbitrate → coerce; the provider supplies its arbitrate-stage gate and
+// commits the admitted record. Behaviour mirrors the filesystem baseline
+// exactly:
 //
 //   - validation failure (any violation) → ET-1 fail closed with the first
 //     violation's rule identity; nothing written
@@ -148,33 +154,36 @@ func (p *Provider) Capabilities() store.Capabilities {
 //     §9.3 conflict discipline)
 //   - success → record persisted atomically (single INSERT, IA-01 §10.1)
 func (p *Provider) Persist(document []byte) (store.RecordRef, error) {
-	ok, violations := gen.ValidateLatticeDocument(document)
-	if !ok {
-		v := violations[0]
-		return store.RecordRef{}, store.ET1("persist", v.Rule, v.Field, v.Detail)
-	}
-	env, err := store.ParseEnvelope(document)
+	out, err := admission.Pipeline{Arbitration: p.arbitrate, AuthorityTrustGate: authoritytrust.AdmitGate}.Run(document)
 	if err != nil {
 		return store.RecordRef{}, err
 	}
-	ref := store.RecordRef{Class: env.Type, ID: env.ObjectID}
-	if err := validateRef(ref); err != nil {
-		return store.RecordRef{}, err
+	if _, err := p.db.Exec(`INSERT INTO records (class, id, document) VALUES (?, ?, ?)`, out.Ref.Class, out.Ref.ID, out.Document); err != nil {
+		return store.RecordRef{}, store.ET1("persist", "", "", "insert record: "+err.Error())
 	}
-	// Existence check + insert: the surface is single-record atomic and the
+	return out.Ref, nil
+}
+
+// arbitrate is the provider's arbitrate-stage gate for the named admission
+// pipeline: the (class, id) primary-key reference guard and the
+// duplicate-identity fail-closed discipline (IA-01 §9.3). The fail-closed
+// detail is provider-specific by design, which is why the gate body stays
+// provider-local.
+func (p *Provider) arbitrate(ref store.RecordRef) error {
+	if err := validateRef(ref); err != nil {
+		return err
+	}
+	// Existence check: the surface is single-record atomic and the
 	// provider runs on one connection, so check-then-insert carries no
 	// race beyond what the baseline's stat-then-write carries.
 	exists, err := p.Exists(ref)
 	if err != nil {
-		return store.RecordRef{}, err
+		return err
 	}
 	if exists {
-		return store.RecordRef{}, store.ET1("persist", "", "", "record already exists: "+ref.String())
+		return store.ET1("persist", "", "", "record already exists: "+ref.String())
 	}
-	if _, err := p.db.Exec(`INSERT INTO records (class, id, document) VALUES (?, ?, ?)`, ref.Class, ref.ID, document); err != nil {
-		return store.RecordRef{}, store.ET1("persist", "", "", "insert record: "+err.Error())
-	}
-	return ref, nil
+	return nil
 }
 
 // Retrieve returns the persisted document bytes for the reference. Behaviour

@@ -30,6 +30,19 @@ import (
 //
 // Trust is never granted: the runtime assesses and proposes only
 // (Engines Propose, Governance Decides; ECOS-F:5:3 C-7).
+//
+// Declared Trust Context is distinct from Trust Decision (LD-6;
+// REGISTRY-ARCHITECTURE PL-4 M-L6, PL-0 D-L1 CLOSED). The FB-TRUST-
+// POSTURE-RECORD persists a Trust Level as Declared Trust Context —
+// declared state only: what an authority has declared. It is not a trust
+// verdict, does not constitute a trust decision, and does not bypass local
+// evaluation; consumption remains subject to ADR-0157 local trust posture
+// requirements. In this runtime the distinction is structural: the declared
+// level is an input read from the record (B-6 ASSESS), and a Trust Decision
+// exists only as the outcome of the local evaluation performed here at use,
+// evidenced by the TRUST-USE-DECISION proposal — which is itself only a
+// proposal, never a grant. No trust decision is a record type and no trust
+// verdict is propagated (ADR-0157 D-5).
 
 // trustLevelEnum is the closed trust-level set transcribed from the
 // register (ADR-0134 D-2 trust taxonomy body; the disposition-summary

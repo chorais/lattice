@@ -19,8 +19,10 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/chorais/lattice/internal/authoritytrust"
 	gen "github.com/chorais/lattice/internal/contract/gen"
 	"github.com/chorais/lattice/internal/store"
+	"github.com/chorais/lattice/internal/store/admission"
 
 	"gopkg.in/yaml.v3"
 )
@@ -91,7 +93,10 @@ func (p *Provider) Capabilities() store.Capabilities {
 
 // Persist validates the document against the generated contract layer and,
 // only if conformant, atomically persists it at
-// records/<class>/<Id>.yaml. Behaviour:
+// records/<class>/<Id>.yaml. The admission sequence is the canonical named
+// pipeline (internal/store/admission; ADR-0154 D-2):
+// construct → ingest → validate → arbitrate → coerce; the provider supplies
+// its arbitrate-stage gate and commits the admitted record. Behaviour:
 //
 //   - validation failure (any violation) → ET-1 fail closed; nothing written
 //   - envelope/identity extraction failure → ET-1 fail closed
@@ -99,30 +104,33 @@ func (p *Provider) Capabilities() store.Capabilities {
 //     §9.3 conflict discipline)
 //   - success → record persisted atomically (temp file + rename, IA-01 §10.1)
 func (p *Provider) Persist(document []byte) (store.RecordRef, error) {
-	ok, violations := gen.ValidateLatticeDocument(document)
-	if !ok {
-		v := violations[0]
-		return store.RecordRef{}, store.ET1("persist", v.Rule, v.Field, v.Detail)
-	}
-	env, err := store.ParseEnvelope(document)
+	out, err := admission.Pipeline{Arbitration: p.arbitrate, AuthorityTrustGate: authoritytrust.AdmitGate}.Run(document)
 	if err != nil {
 		return store.RecordRef{}, err
 	}
-	ref := store.RecordRef{Class: env.Type, ID: env.ObjectID}
-	if err := validateRef(ref); err != nil {
-		return store.RecordRef{}, err
-	}
-	target := p.recordPath(ref)
-	if _, err := os.Stat(target); err == nil {
-		return store.RecordRef{}, store.ET1("persist", "", "", "record already exists: "+ref.String())
-	}
+	target := p.recordPath(out.Ref)
 	if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
 		return store.RecordRef{}, store.ET1("persist", "", "", "create class directory: "+err.Error())
 	}
-	if err := atomicWrite(target, document); err != nil {
+	if err := atomicWrite(target, out.Document); err != nil {
 		return store.RecordRef{}, store.ET1("persist", "", "", "atomic write failed: "+err.Error())
 	}
-	return ref, nil
+	return out.Ref, nil
+}
+
+// arbitrate is the provider's arbitrate-stage gate for the named admission
+// pipeline: the path-mapping reference guard and the duplicate-identity
+// fail-closed discipline (IA-01 §9.3). The fail-closed detail is
+// provider-specific by design (the guard guards this provider's path
+// mapping), which is why the gate body stays provider-local.
+func (p *Provider) arbitrate(ref store.RecordRef) error {
+	if err := validateRef(ref); err != nil {
+		return err
+	}
+	if _, err := os.Stat(p.recordPath(ref)); err == nil {
+		return store.ET1("persist", "", "", "record already exists: "+ref.String())
+	}
+	return nil
 }
 
 // PersistAssertion is the typed persistence path for FA-ASSERTION: it renders
@@ -133,10 +141,30 @@ func (p *Provider) Persist(document []byte) (store.RecordRef, error) {
 // The revision is the Canonical Contract Register revision in force; callers
 // source it from the Register (contracts/register.yaml), never invent it.
 //
-// Normalisation: nil maps and slices are rendered as empty containers
-// ("present at admission, may be empty" — ADR-0116 D-3); this produces a
-// conformant document and never injects content.
+// Coercion: nil maps and slices are rendered as empty containers (the
+// pipeline's coerce stage as identity-preserving normalisation — see
+// coerceCanonicalForm; "present at admission, may be empty" — ADR-0116
+// D-3); this produces a conformant document and never injects content.
 func (p *Provider) PersistAssertion(assertion gen.Assertion, revision int) (store.RecordRef, error) {
+	assertion = p.coerceCanonicalForm(assertion)
+	doc := envelopeDocument{
+		Revision: revision,
+		Type:     ClassAssertion,
+		Object:   assertion,
+	}
+	data, err := yaml.Marshal(doc)
+	if err != nil {
+		return store.RecordRef{}, store.ET1("persist", "", "", "render assertion envelope: "+err.Error())
+	}
+	return p.Persist(data)
+}
+
+// coerceCanonicalForm is the filesystem provider's coerce stage for the
+// typed admission path: identity-preserving rendering-posture normalisation
+// only, never content. It mirrors internal/assertion's coerceCanonicalForm
+// exactly; the cross-surface byte-equality test guards the two renderings
+// against drift.
+func (p *Provider) coerceCanonicalForm(assertion gen.Assertion) gen.Assertion {
 	if assertion.PerspectiveConfidenceProfiles == nil {
 		assertion.PerspectiveConfidenceProfiles = map[string]any{}
 	}
@@ -164,16 +192,7 @@ func (p *Provider) PersistAssertion(assertion gen.Assertion, revision int) (stor
 	if assertion.Contradictions == nil {
 		assertion.Contradictions = []gen.RecordReference{}
 	}
-	doc := envelopeDocument{
-		Revision: revision,
-		Type:     ClassAssertion,
-		Object:   assertion,
-	}
-	data, err := yaml.Marshal(doc)
-	if err != nil {
-		return store.RecordRef{}, store.ET1("persist", "", "", "render assertion envelope: "+err.Error())
-	}
-	return p.Persist(data)
+	return assertion
 }
 
 // envelopeDocument mirrors the WP-04 canonical envelope for rendering. Field

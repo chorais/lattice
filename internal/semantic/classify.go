@@ -48,7 +48,7 @@ type classificationMeta struct {
 // classifyInvariant classifies one invariant from register data alone.
 // Prefix matching is on the loaded rule text (folded `>-` rules load as a
 // single string), and every pattern below was verified against the full
-// Register Revision 11 population: 36 + 7 + 4 + 2 + 1 direct, 209
+// Register Revision 13 population: 36 + 7 + 4 + 2 + 1 direct, 209
 // doctrine-bound, 259 total.
 func classifyInvariant(class registergen.Class, inv registergen.Invariant) (InvKind, classificationMeta) {
 	rule := strings.TrimSpace(inv.Rule)

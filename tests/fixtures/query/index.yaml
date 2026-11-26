@@ -2,13 +2,13 @@
 # for the hand-authored B-9 IA-04 query corpus. The corpus runner
 # (internal/query/corpus_test.go) executes every listed fixture and the
 # estate-integrity gate proves the list and the tree are orphan-free.
-# Pinned to Register Revision 11: a register advance is a corpus
+# Pinned to Register Revision 14: a register advance is a corpus
 # re-derivation event.
 estate:
   tranche: ECOS-F:6
   work_unit: ECOS-F:6:4
   corpus: query
-  pinned_register: 11
+  pinned_register: 14
   note: >-
     Hand-authored certification-grade IA-04 query corpus (S-2/S-3/S-4).
     Deliberately outside tests/fixtures/generated/: that tree is
@@ -48,6 +48,7 @@ fixtures:
   - qry-neg-unknown-scheme.yaml
   - qry-neg-unparseable.yaml
   - qry-neg-using-unknown-scheme.yaml
+  - qry-pos-registry-exact-designation.yaml
   - qry-positive-canonical-field-case-insensitive.yaml
   - qry-positive-canonical-field-filter.yaml
   - qry-positive-from-scheme-globstar.yaml

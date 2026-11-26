@@ -1,4 +1,4 @@
-revision: 11
+revision: 14
 type: FD-DISCOVERY-CONTEXT-RECORDS
 object:
   Id: &shared "fd-discovery-context-records-001"
@@ -9,6 +9,23 @@ object:
   Activated Assertions:
     - target_class: FA-ASSERTION
       identifier: fa-assertion-000
+      locator:
+        scheme: lattice
+        address: local://fd-discovery-context-records
+      designation:
+        class: Acceptance
+        symbolic_identifier: fd-discovery-context-records-designation-000
+      locator:
+        scheme: lattice
+      designation:
+        class: Acceptance
+        symbolic_identifier: fd-discovery-context-records-designation-000
+      locator:
+        scheme: lattice
+        address: local://fd-discovery-context-records
+      designation:
+        class: __not-a-designation-member__
+        symbolic_identifier: fd-discovery-context-records-designation-000
   Activated Relationships:
     - target_class: FA-RELATIONSHIP
       identifier: fa-relationship-000

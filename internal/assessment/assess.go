@@ -94,9 +94,18 @@ type basisRecord struct {
 	env *envelope
 }
 
-// posture is one enumerated trust-posture record prepared for consumption
-// at use (query precedent, ECOS-F:6:3).
-type posture struct {
+// declaredTrustContext is one enumerated FB-TRUST-POSTURE-RECORD prepared
+// for consumption at use (query precedent, ECOS-F:6:3).
+//
+// LD-6 discipline (REGISTRY-ARCHITECTURE PL-4 M-L6; PL-0 D-L1 CLOSED): this
+// type is the Declared Trust Context — the declared state a trust-posture
+// record persists (its Subject and declared Trust Level). It is NOT a trust
+// verdict: nothing here determines that any party is or is not trusted. It
+// is an input to local evaluation, never its replacement — a Trust Decision
+// exists only as the outcome of the local evaluation performed at use
+// (ADR-0157 §16), evidenced by the TRUST-USE-DECISION proposal, and the
+// declared level never bypasses that evaluation.
+type declaredTrustContext struct {
 	subject string
 	level   string
 	doc     []byte

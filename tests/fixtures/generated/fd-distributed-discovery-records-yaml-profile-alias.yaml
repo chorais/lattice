@@ -1,4 +1,4 @@
-revision: 11
+revision: 14
 type: FD-DISTRIBUTED-DISCOVERY-RECORDS
 object:
   Id: &shared "fd-distributed-discovery-records-001"
@@ -8,6 +8,23 @@ object:
   Candidate Set:
     - target_class: FA-ASSERTION
       identifier: fa-assertion-000
+      locator:
+        scheme: lattice
+        address: local://fd-distributed-discovery-records
+      designation:
+        class: Acceptance
+        symbolic_identifier: fd-distributed-discovery-records-designation-000
+      locator:
+        scheme: lattice
+      designation:
+        class: Acceptance
+        symbolic_identifier: fd-distributed-discovery-records-designation-000
+      locator:
+        scheme: lattice
+        address: local://fd-distributed-discovery-records
+      designation:
+        class: __not-a-designation-member__
+        symbolic_identifier: fd-distributed-discovery-records-designation-000
   Denial Records: []
   Ordering Record:
     note: Ordering Record

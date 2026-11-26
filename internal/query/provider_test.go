@@ -176,7 +176,10 @@ func TestQueryProviderMalformedEquivalence(t *testing.T) {
 
 	requests := []string{
 		"from:\n  - FA-ASSERTION\nwhere:\n  - a AND b\nas: ids\n",
-		"from:\n  - chorais://FA-ASSERTION\nas: ids\n",
+		// PL-5 Registry Seam: a registry-mode designation that does not
+		// exactly name a register class fails typed under FF-4 (the former
+		// E-REGISTRY-SURFACE refusal); the negative set must stay negative.
+		"from:\n  - chorais://lattice\nas: ids\n",
 		"using:\n  - viewer://ecos-f\nas: ids\n",
 		"from:\n  - FA-ASSERTION\nwhere:\n  - unadvertised=x\nas: ids\n",
 	}

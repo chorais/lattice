@@ -38,7 +38,221 @@ type Register struct {
 		} `yaml:"document_envelope"`
 		SupportedRevisions []int `yaml:"supported_revisions"`
 	} `yaml:"register"`
-	FamiliesDir string `yaml:"families_dir"`
+	EnumerationAuthority EnumerationAuthority            `yaml:"enumeration_authority"`
+	ProvenanceChain      ProvenanceChainDeclaration      `yaml:"provenance_chain"`
+	AuthorityTrust       AuthorityTrustDeclaration       `yaml:"authority_trust"`
+	DeclaredTrustContext DeclaredTrustContextDeclaration `yaml:"declared_trust_context"`
+	RegistrySeam         RegistrySeamDeclaration         `yaml:"registry_seam"`
+	FamiliesDir          string                          `yaml:"families_dir"`
+}
+
+// ProvenanceChainElement is one declared element of the canonical six-element
+// provenance chain (ADR-0157 D-4; REGISTRY-ARCHITECTURE PL-4, register
+// revision 13). Question is transcribed verbatim from the owning
+// determination. Surfaces names the register-declared answering surfaces
+// (contract field names that already exist in class contracts — no source
+// record is amended); AnsweredByEnvelope marks PR-6, whose answer is the
+// canonical document envelope itself rather than a record field.
+type ProvenanceChainElement struct {
+	ID                 string   `yaml:"id"`
+	Name               string   `yaml:"name"`
+	Question           string   `yaml:"question"`
+	Carriage           string   `yaml:"carriage"`
+	Surfaces           []string `yaml:"surfaces"`
+	AnsweredByEnvelope bool     `yaml:"answered_by_envelope"`
+	SurfaceNote        string   `yaml:"surface_note"`
+}
+
+// ProvenanceChainDeclaration is the register's provenance_chain block: the
+// machinery-level declaration of the canonical chain and its carriage
+// model (ADR-0157 D-4/D-5; must-answer, may-travel, must-not).
+type ProvenanceChainDeclaration struct {
+	Note          string `yaml:"note"`
+	CarriageModel struct {
+		MustAnswer string `yaml:"must_answer"`
+		MayTravel  string `yaml:"may_travel"`
+		MustNot    string `yaml:"must_not"`
+	} `yaml:"carriage_model"`
+	Elements []ProvenanceChainElement `yaml:"elements"`
+}
+
+// AuthorityTrustDeclaration is the register's authority_trust block: the
+// machinery-level declaration of the Layer A authority-trust admission gate
+// (ADR-0157 D-2; PL-4 M-L5). ClaimSurface names the contract surface whose
+// presence marks a class as an authority-claim class; FailureClasses names
+// the existing failure classes the gate refuses under (FF-3/FF-9) — no new
+// class is created (ADR-0157 D-8).
+type AuthorityTrustDeclaration struct {
+	Note         string `yaml:"note"`
+	Purpose      string `yaml:"purpose"`
+	Inputs       string `yaml:"inputs"`
+	Outputs      string `yaml:"outputs"`
+	OutputsNote  string `yaml:"outputs_note"`
+	ClaimSurface struct {
+		Field     string `yaml:"field"`
+		FieldType string `yaml:"field_type"`
+	} `yaml:"claim_surface"`
+	ClaimSurfaceNote   string   `yaml:"claim_surface_note"`
+	FailureClasses     []string `yaml:"failure_classes"`
+	FailureClassesNote string   `yaml:"failure_classes_note"`
+	Bounds             []string `yaml:"bounds"`
+}
+
+// DeclaredTrustContextDeclaration is the register's declared_trust_context
+// block: the machinery-level declaration of the LD-6 determination (PL-0
+// D-L1, CLOSED; PL-4 M-L6). It records, as register data, that the subject
+// class persists Trust Level as Declared Trust Context — declared state
+// only, never a trust verdict, never bypassing local evaluation.
+type DeclaredTrustContextDeclaration struct {
+	Note         string   `yaml:"note"`
+	SubjectClass string   `yaml:"subject_class"`
+	Disposition  []string `yaml:"disposition"`
+	Discipline   string   `yaml:"discipline"`
+}
+
+// RegistrySeamModeDeclaration is one declared registry-mode scheme (IA-04
+// §16) with the registry authority it designates. Authority is the declared
+// name of the authority the scheme consults; the local resolution machinery
+// recognises exactly one consultable authority (the Canonical Contract
+// Register, see LocalRegistryAuthority) and treats any other declared value
+// as an authority with no local realisation.
+type RegistrySeamModeDeclaration struct {
+	Mode          string `yaml:"mode"`
+	Authority     string `yaml:"authority"`
+	AuthorityNote string `yaml:"authority_note"`
+}
+
+// RegistrySeamDeclaration is the register's registry_seam block: the
+// machinery-level declaration of the Registry Seam (ADR-0153;
+// REGISTRY-ARCHITECTURE PL-5 M-L3). It declares the resolution regime, the
+// exact-designation rule, the reserved registry-mode schemes with their
+// designated authorities, the reachable failure classes and the seam bounds.
+type RegistrySeamDeclaration struct {
+	Note               string                        `yaml:"note"`
+	Purpose            string                        `yaml:"purpose"`
+	Inputs             string                        `yaml:"inputs"`
+	Outputs            string                        `yaml:"outputs"`
+	OutputsNote        string                        `yaml:"outputs_note"`
+	Regime             string                        `yaml:"regime"`
+	RegimeNote         string                        `yaml:"regime_note"`
+	DesignationRule    string                        `yaml:"designation_rule"`
+	Modes              []RegistrySeamModeDeclaration `yaml:"modes"`
+	FailureClasses     []string                      `yaml:"failure_classes"`
+	FailureClassesNote string                        `yaml:"failure_classes_note"`
+	Bounds             []string                      `yaml:"bounds"`
+}
+
+// LocalRegistryAuthority is the authority value the local resolution
+// machinery recognises as consultable: the Canonical Contract Register
+// itself. A declared mode authority other than this value is an authority
+// with no local realisation (consultation cannot complete).
+const LocalRegistryAuthority = "canonical-contract-register"
+
+// ClosedSetDeclaration is a register-level closed-set declaration under
+// enumeration_authority.closed_sets (REGISTRY-ARCHITECTURE PL-2): a named,
+// separately amendment-gated value vocabulary consumed by machinery-level
+// generated constructs (constructs that are not class fields). Every value
+// such a construct admits traces to this declaration (RLQ-3 traceability).
+type ClosedSetDeclaration struct {
+	Name      string   `yaml:"set"`
+	Values    []string `yaml:"values"`
+	Authority string   `yaml:"authority"`
+}
+
+// EnumerationAuthority is the register's enumeration-authority block. Per-
+// field closed and open sets remain declared in class entries; the
+// closed_sets here are the register-level machinery vocabularies.
+type EnumerationAuthority struct {
+	Note       string                 `yaml:"note"`
+	ClosedSets []ClosedSetDeclaration `yaml:"closed_sets"`
+	OpenSets   []ClosedSetDeclaration `yaml:"open_sets"`
+}
+
+// DesignationSetName is the register-level closed set that carries the
+// authority-designation vocabulary (ADR-0152; REGISTRY-ARCHITECTURE PL-2).
+// The reference-validation machinery consumes exactly this declaration; it
+// is required so the designation layer can never admit a value that does
+// not trace to the Register.
+const DesignationSetName = "authority-designation"
+
+// DesignationSet returns the register-declared authority-designation
+// vocabulary, failing closed when the register does not declare it.
+func (r Register) DesignationSet() (ClosedSetDeclaration, error) {
+	for _, cs := range r.EnumerationAuthority.ClosedSets {
+		if cs.Name == DesignationSetName {
+			return cs, nil
+		}
+	}
+	return ClosedSetDeclaration{}, fmt.Errorf("register enumeration_authority: required closed set %q is not declared", DesignationSetName)
+}
+
+// ProvenanceChainElementIDs are the canonical chain element identifiers the
+// register must declare (ADR-0157 D-4). The declaration is required: a
+// register lacking it fails the generation gate, never silently generates a
+// chain-less contract surface.
+var ProvenanceChainElementIDs = []string{"PR-1", "PR-2", "PR-3", "PR-4", "PR-5", "PR-6"}
+
+// AuthorityTrustClaimField and AuthorityTrustClaimFieldType are the declared
+// authority-claim surface (the field name and abstract type whose presence
+// marks a contract class as an authority-claim class, ADR-0157 D-2).
+const (
+	AuthorityTrustClaimField     = "Authority"
+	AuthorityTrustClaimFieldType = "StructuredRecord"
+)
+
+// DeclaredTrustContextSubjectClass is the class the LD-6 disposition is
+// declared over.
+const DeclaredTrustContextSubjectClass = "FB-TRUST-POSTURE-RECORD"
+
+// ProvenanceChainDeclaration returns the register-declared provenance chain,
+// failing closed when the register does not declare it.
+func (r Register) ProvenanceChainDeclaration() (ProvenanceChainDeclaration, error) {
+	d := r.ProvenanceChain
+	if len(d.Elements) == 0 {
+		return ProvenanceChainDeclaration{}, fmt.Errorf("register provenance_chain: the canonical chain is not declared")
+	}
+	return d, nil
+}
+
+// AuthorityTrustDeclaration returns the register-declared Layer A
+// authority-trust gate declaration, failing closed when absent.
+func (r Register) AuthorityTrustDeclaration() (AuthorityTrustDeclaration, error) {
+	d := r.AuthorityTrust
+	if strings.TrimSpace(d.ClaimSurface.Field) == "" {
+		return AuthorityTrustDeclaration{}, fmt.Errorf("register authority_trust: the Layer A authority-trust gate is not declared")
+	}
+	return d, nil
+}
+
+// DeclaredTrustContextDeclaration returns the register-declared LD-6
+// disposition, failing closed when absent.
+func (r Register) DeclaredTrustContextDeclaration() (DeclaredTrustContextDeclaration, error) {
+	d := r.DeclaredTrustContext
+	if strings.TrimSpace(d.SubjectClass) == "" {
+		return DeclaredTrustContextDeclaration{}, fmt.Errorf("register declared_trust_context: the LD-6 disposition is not declared")
+	}
+	return d, nil
+}
+
+// RegistrySeamDeclaration returns the register-declared Registry Seam
+// declaration, failing closed when absent or malformed.
+func (r Register) RegistrySeamDeclaration() (RegistrySeamDeclaration, error) {
+	d := r.RegistrySeam
+	if strings.TrimSpace(d.Purpose) == "" {
+		return RegistrySeamDeclaration{}, fmt.Errorf("register registry_seam: the Registry Seam is not declared")
+	}
+	if strings.TrimSpace(d.Regime) == "" || len(d.Modes) == 0 {
+		return RegistrySeamDeclaration{}, fmt.Errorf("register registry_seam: regime and modes must be declared")
+	}
+	for _, m := range d.Modes {
+		if strings.TrimSpace(m.Mode) == "" || strings.TrimSpace(m.Authority) == "" {
+			return RegistrySeamDeclaration{}, fmt.Errorf("register registry_seam: every mode must declare its designated authority")
+		}
+	}
+	if len(d.FailureClasses) == 0 {
+		return RegistrySeamDeclaration{}, fmt.Errorf("register registry_seam: the reachable failure classes must be declared")
+	}
+	return d, nil
 }
 
 // Classification is the D2-1/D2-2 responsibility-grade record of a class entry.
@@ -270,6 +484,28 @@ func sanitiseIdentifierPart(p string) string {
 		}
 	}
 	return b.String()
+}
+
+// IdentityNamespaceOf derives the ADR-0151 namespace component of a
+// contract class (PL-1): the leading family qualifier (the segment before
+// the first hyphen) is namespace, not type name — the established L-27
+// rule, shared with GoTypeName. FA-ASSERTION derives FA; FABRIC-FF-B derives
+// FABRIC (the qualified fabric-label form keeps the FABRIC family prefix).
+func IdentityNamespaceOf(classID string) string {
+	if i := strings.Index(classID, "-"); i >= 0 {
+		return classID[:i]
+	}
+	return classID
+}
+
+// IdentityNameOf derives the ADR-0151 name component of a contract class
+// (PL-1): the class identifier remainder after the family qualifier.
+// FA-ASSERTION derives ASSERTION; FABRIC-FF-B derives FF-B.
+func IdentityNameOf(classID string) string {
+	if i := strings.Index(classID, "-"); i >= 0 {
+		return classID[i+1:]
+	}
+	return classID
 }
 
 // GoTypeName derives the generated Go struct type name for a contract class

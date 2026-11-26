@@ -9,7 +9,7 @@ import (
 
 // Corpus is the Layer-2 index of the registered invariant corpus, loaded
 // exclusively from the Canonical Contract Register via the registergen
-// loader (Register Revision 11 remains authoritative; the engine never
+// loader (Register Revision 13 remains authoritative; the engine never
 // reinterprets register content). Every invariant is classified
 // deterministically from register data alone — invariant rule text and
 // field contracts — with no sampling and no hand-maintained list.
@@ -96,7 +96,7 @@ func LoadCorpus() (*Corpus, error) {
 // resolveIdentity resolves the class identity field from register authority
 // alone (OBS-4:3-A discipline — never from structural inference alone),
 // by a tiered deterministic rule verified against the full Register
-// Revision 11 population (37 + 4 + 1 = 42 implemented classes):
+// Revision 12 population (37 + 4 + 1 = 42 implemented classes):
 //
 //	T1  a field whose notes open with the "IR-1 identity field" marker
 //	    (37 classes);

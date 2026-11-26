@@ -53,17 +53,25 @@ func New(s store.Store, registerRevision int) (*Path, error) {
 	return &Path{store: s, registerRevision: registerRevision}, nil
 }
 
-// Persist admits a new assertion. Admission applies, in order:
+// Persist admits a new assertion through the canonical named admission
+// pipeline concerns (ADR-0154 D-2; the typed pre-admission stages, with the
+// raw document pipeline inside the provider admission gate):
 //
-//  1. identity admission policy (TA-05 D-6 AQ-1): the assertion identity and
-//     every identity it references must be canonical ULIDs (IA-01 §2.2);
-//  2. contract conformance, enforced exclusively by the generated validator
-//     inside the provider admission gate;
-//  3. duplicate-identity fail-closed discipline (IA-01 §9.3, provider).
+//  1. coerce stage — identity-preserving rendering-posture normalisation
+//     (coerceCanonicalForm; "present at admission, may be empty" — ADR-0116
+//     D-3);
+//  2. arbitrate stage, path layer — identity admission policy (TA-05 D-6
+//     AQ-1): the assertion identity and every identity it references must be
+//     canonical ULIDs (IA-01 §2.2);
+//  3. construct stage (typed) — the coerced assertion is rendered into a
+//     canonical contract-envelope document (renderEnvelope);
+//  4. validate/arbitrate stages, raw layer — contract conformance and the
+//     duplicate-identity fail-closed discipline, enforced exclusively by the
+//     generated validator and the provider gate (IA-01 §9.3).
 //
 // Any failure is ET-1: nothing is admitted and nothing is partially written.
 func (p *Path) Persist(a gen.Assertion) (store.RecordRef, error) {
-	a = normalise(a)
+	a = coerceCanonicalForm(a)
 	if err := checkIdentity(a); err != nil {
 		return store.RecordRef{}, err
 	}
@@ -110,7 +118,7 @@ func (p *Path) Supersede(priorID string, successor gen.Assertion) (store.RecordR
 	if !present {
 		return store.RecordRef{}, store.ET2("supersede", "prior assertion not found: "+prior.String())
 	}
-	successor = normalise(successor)
+	successor = coerceCanonicalForm(successor)
 	if err := checkIdentity(successor); err != nil {
 		return store.RecordRef{}, err
 	}
@@ -129,9 +137,10 @@ func (p *Path) persist(a gen.Assertion) (store.RecordRef, error) {
 	return p.store.Persist(data)
 }
 
-// checkIdentity applies the AQ-1 ULID admission policy (TA-05 D-6): every
-// admitted assertion identity, and every record identity it references
-// (IR-1: references identify records), must be a canonical ULID (IA-01 §2.2).
+// checkIdentity is the typed path's arbitrate-stage admission policy
+// (ADR-0154 D-2), the AQ-1 ULID admission policy (TA-05 D-6): every admitted
+// assertion identity, and every record identity it references (IR-1:
+// references identify records), must be a canonical ULID (IA-01 §2.2).
 //
 // This is a path-layer admission policy, not a contract rule: the generated
 // contract layer constrains identifier structure only, and the WP-04 fixture
@@ -171,12 +180,14 @@ func referencesRecord(refs []gen.RecordReference, id string) bool {
 	return false
 }
 
-// normalise performs rendering-posture normalisation only, never content:
-// nil map and slice contract fields become empty containers ("present at
-// admission, may be empty" — ADR-0116 D-3). It mirrors the WP-05 provider
-// typed-path normalisation exactly; the cross-surface byte-equality test in
-// path_test.go guards the two renderings against drift.
-func normalise(a gen.Assertion) gen.Assertion {
+// coerceCanonicalForm is the typed path's coerce stage: identity-preserving
+// rendering-posture normalisation only, never content. Nil map and slice
+// contract fields become empty containers ("present at admission, may be
+// empty" — ADR-0116 D-3); nothing is coerced into validity — invalid input
+// degrades fail-closed at the downstream gates. It mirrors the WP-05
+// provider typed-path coercion exactly; the cross-surface byte-equality test
+// in path_test.go guards the two renderings against drift.
+func coerceCanonicalForm(a gen.Assertion) gen.Assertion {
 	if a.PerspectiveConfidenceProfiles == nil {
 		a.PerspectiveConfidenceProfiles = map[string]any{}
 	}

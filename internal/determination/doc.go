@@ -26,7 +26,7 @@
 // Authority discipline (binding throughout):
 //
 //	schema definitions, generated contracts, validator generation and
-//	register content are consumed, never modified (Register Revision 11
+//	register content are consumed, never modified (Register Revision 14
 //	is pinned; a register advance fails the executor closed);
 //	trust is consumed at use and never cached: postures are enumerated
 //	read-only, matched to the subject identity and evaluated through the

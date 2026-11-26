@@ -54,6 +54,14 @@
 - file: fa-relationship-min-count.yaml
   expected: rejected
   expected_rule: E-CARDINALITY
+- file: fa-relationship-positive-ref-layers.yaml
+  expected: accepted
+- file: fa-relationship-ref-locator-malformed.yaml
+  expected: rejected
+  expected_rule: E-REF-TYPING
+- file: fa-relationship-ref-designation-vocabulary.yaml
+  expected: rejected
+  expected_rule: E-ENUM-MEMBERSHIP
 - file: fa-relationship-enum-violation.yaml
   expected: rejected
   expected_rule: E-ENUM-MEMBERSHIP
@@ -89,6 +97,14 @@
 - file: fa-relationship-aggregate-ref-null.yaml
   expected: rejected
   expected_rule: E-REF-TYPING
+- file: fa-relationship-aggregate-positive-ref-layers.yaml
+  expected: accepted
+- file: fa-relationship-aggregate-ref-locator-malformed.yaml
+  expected: rejected
+  expected_rule: E-REF-TYPING
+- file: fa-relationship-aggregate-ref-designation-vocabulary.yaml
+  expected: rejected
+  expected_rule: E-ENUM-MEMBERSHIP
 - file: fa-relationship-aggregate-malformed-value.yaml
   expected: rejected
   expected_rule: E-MALFORMED-VALUE
@@ -190,6 +206,14 @@
 - file: fa-engram-ref-null.yaml
   expected: rejected
   expected_rule: E-REF-TYPING
+- file: fa-engram-positive-ref-layers.yaml
+  expected: accepted
+- file: fa-engram-ref-locator-malformed.yaml
+  expected: rejected
+  expected_rule: E-REF-TYPING
+- file: fa-engram-ref-designation-vocabulary.yaml
+  expected: rejected
+  expected_rule: E-ENUM-MEMBERSHIP
 - file: fa-engram-enum-violation.yaml
   expected: rejected
   expected_rule: E-ENUM-MEMBERSHIP
@@ -222,6 +246,14 @@
 - file: fa-understanding-event-ref-embedding.yaml
   expected: rejected
   expected_rule: E-REF-TYPING
+- file: fa-understanding-event-positive-ref-layers.yaml
+  expected: accepted
+- file: fa-understanding-event-ref-locator-malformed.yaml
+  expected: rejected
+  expected_rule: E-REF-TYPING
+- file: fa-understanding-event-ref-designation-vocabulary.yaml
+  expected: rejected
+  expected_rule: E-ENUM-MEMBERSHIP
 - file: fa-understanding-event-enum-violation.yaml
   expected: rejected
   expected_rule: E-ENUM-MEMBERSHIP
@@ -398,6 +430,14 @@
 - file: fb-bridge-governance-and-lifecycle-records-ref-embedding.yaml
   expected: rejected
   expected_rule: E-REF-TYPING
+- file: fb-bridge-governance-and-lifecycle-records-positive-ref-layers.yaml
+  expected: accepted
+- file: fb-bridge-governance-and-lifecycle-records-ref-locator-malformed.yaml
+  expected: rejected
+  expected_rule: E-REF-TYPING
+- file: fb-bridge-governance-and-lifecycle-records-ref-designation-vocabulary.yaml
+  expected: rejected
+  expected_rule: E-ENUM-MEMBERSHIP
 - file: fb-bridge-governance-and-lifecycle-records-enum-violation.yaml
   expected: rejected
   expected_rule: E-ENUM-MEMBERSHIP
@@ -479,6 +519,14 @@
 - file: fc-snapshot-manifest-ref-embedding.yaml
   expected: rejected
   expected_rule: E-REF-TYPING
+- file: fc-snapshot-manifest-positive-ref-layers.yaml
+  expected: accepted
+- file: fc-snapshot-manifest-ref-locator-malformed.yaml
+  expected: rejected
+  expected_rule: E-REF-TYPING
+- file: fc-snapshot-manifest-ref-designation-vocabulary.yaml
+  expected: rejected
+  expected_rule: E-ENUM-MEMBERSHIP
 - file: fc-snapshot-manifest-malformed-value.yaml
   expected: rejected
   expected_rule: E-MALFORMED-VALUE
@@ -649,6 +697,14 @@
 - file: fd-discovery-result-records-ref-embedding.yaml
   expected: rejected
   expected_rule: E-REF-TYPING
+- file: fd-discovery-result-records-positive-ref-layers.yaml
+  expected: accepted
+- file: fd-discovery-result-records-ref-locator-malformed.yaml
+  expected: rejected
+  expected_rule: E-REF-TYPING
+- file: fd-discovery-result-records-ref-designation-vocabulary.yaml
+  expected: rejected
+  expected_rule: E-ENUM-MEMBERSHIP
 - file: fd-discovery-result-records-enum-violation.yaml
   expected: rejected
   expected_rule: E-ENUM-MEMBERSHIP
@@ -681,6 +737,14 @@
 - file: fd-discovery-context-records-ref-embedding.yaml
   expected: rejected
   expected_rule: E-REF-TYPING
+- file: fd-discovery-context-records-positive-ref-layers.yaml
+  expected: accepted
+- file: fd-discovery-context-records-ref-locator-malformed.yaml
+  expected: rejected
+  expected_rule: E-REF-TYPING
+- file: fd-discovery-context-records-ref-designation-vocabulary.yaml
+  expected: rejected
+  expected_rule: E-ENUM-MEMBERSHIP
 - file: fd-discovery-context-records-enum-violation.yaml
   expected: rejected
   expected_rule: E-ENUM-MEMBERSHIP
@@ -713,6 +777,14 @@
 - file: fd-ranking-selection-records-ref-embedding.yaml
   expected: rejected
   expected_rule: E-REF-TYPING
+- file: fd-ranking-selection-records-positive-ref-layers.yaml
+  expected: accepted
+- file: fd-ranking-selection-records-ref-locator-malformed.yaml
+  expected: rejected
+  expected_rule: E-REF-TYPING
+- file: fd-ranking-selection-records-ref-designation-vocabulary.yaml
+  expected: rejected
+  expected_rule: E-ENUM-MEMBERSHIP
 - file: fd-ranking-selection-records-enum-violation.yaml
   expected: rejected
   expected_rule: E-ENUM-MEMBERSHIP
@@ -745,6 +817,14 @@
 - file: fd-distributed-discovery-records-ref-embedding.yaml
   expected: rejected
   expected_rule: E-REF-TYPING
+- file: fd-distributed-discovery-records-positive-ref-layers.yaml
+  expected: accepted
+- file: fd-distributed-discovery-records-ref-locator-malformed.yaml
+  expected: rejected
+  expected_rule: E-REF-TYPING
+- file: fd-distributed-discovery-records-ref-designation-vocabulary.yaml
+  expected: rejected
+  expected_rule: E-ENUM-MEMBERSHIP
 - file: fd-distributed-discovery-records-malformed-value.yaml
   expected: rejected
   expected_rule: E-MALFORMED-VALUE
@@ -774,6 +854,14 @@
 - file: fd-exchange-records-ref-embedding.yaml
   expected: rejected
   expected_rule: E-REF-TYPING
+- file: fd-exchange-records-positive-ref-layers.yaml
+  expected: accepted
+- file: fd-exchange-records-ref-locator-malformed.yaml
+  expected: rejected
+  expected_rule: E-REF-TYPING
+- file: fd-exchange-records-ref-designation-vocabulary.yaml
+  expected: rejected
+  expected_rule: E-ENUM-MEMBERSHIP
 - file: fd-exchange-records-enum-violation.yaml
   expected: rejected
   expected_rule: E-ENUM-MEMBERSHIP
@@ -806,6 +894,14 @@
 - file: fd-re-evaluation-trigger-and-outcome-records-ref-embedding.yaml
   expected: rejected
   expected_rule: E-REF-TYPING
+- file: fd-re-evaluation-trigger-and-outcome-records-positive-ref-layers.yaml
+  expected: accepted
+- file: fd-re-evaluation-trigger-and-outcome-records-ref-locator-malformed.yaml
+  expected: rejected
+  expected_rule: E-REF-TYPING
+- file: fd-re-evaluation-trigger-and-outcome-records-ref-designation-vocabulary.yaml
+  expected: rejected
+  expected_rule: E-ENUM-MEMBERSHIP
 - file: fd-re-evaluation-trigger-and-outcome-records-enum-violation.yaml
   expected: rejected
   expected_rule: E-ENUM-MEMBERSHIP
@@ -838,6 +934,14 @@
 - file: fe-analytics-observation-records-ref-embedding.yaml
   expected: rejected
   expected_rule: E-REF-TYPING
+- file: fe-analytics-observation-records-positive-ref-layers.yaml
+  expected: accepted
+- file: fe-analytics-observation-records-ref-locator-malformed.yaml
+  expected: rejected
+  expected_rule: E-REF-TYPING
+- file: fe-analytics-observation-records-ref-designation-vocabulary.yaml
+  expected: rejected
+  expected_rule: E-ENUM-MEMBERSHIP
 - file: fe-analytics-observation-records-enum-violation.yaml
   expected: rejected
   expected_rule: E-ENUM-MEMBERSHIP
@@ -870,6 +974,14 @@
 - file: fe-aggregate-observation-records-ref-embedding.yaml
   expected: rejected
   expected_rule: E-REF-TYPING
+- file: fe-aggregate-observation-records-positive-ref-layers.yaml
+  expected: accepted
+- file: fe-aggregate-observation-records-ref-locator-malformed.yaml
+  expected: rejected
+  expected_rule: E-REF-TYPING
+- file: fe-aggregate-observation-records-ref-designation-vocabulary.yaml
+  expected: rejected
+  expected_rule: E-ENUM-MEMBERSHIP
 - file: fe-aggregate-observation-records-enum-violation.yaml
   expected: rejected
   expected_rule: E-ENUM-MEMBERSHIP
@@ -902,6 +1014,14 @@
 - file: fe-health-records-ref-embedding.yaml
   expected: rejected
   expected_rule: E-REF-TYPING
+- file: fe-health-records-positive-ref-layers.yaml
+  expected: accepted
+- file: fe-health-records-ref-locator-malformed.yaml
+  expected: rejected
+  expected_rule: E-REF-TYPING
+- file: fe-health-records-ref-designation-vocabulary.yaml
+  expected: rejected
+  expected_rule: E-ENUM-MEMBERSHIP
 - file: fe-health-records-enum-violation.yaml
   expected: rejected
   expected_rule: E-ENUM-MEMBERSHIP
@@ -1006,6 +1126,14 @@
 - file: ff-maturity-evidence-ref-null.yaml
   expected: rejected
   expected_rule: E-REF-TYPING
+- file: ff-maturity-evidence-positive-ref-layers.yaml
+  expected: accepted
+- file: ff-maturity-evidence-ref-locator-malformed.yaml
+  expected: rejected
+  expected_rule: E-REF-TYPING
+- file: ff-maturity-evidence-ref-designation-vocabulary.yaml
+  expected: rejected
+  expected_rule: E-ENUM-MEMBERSHIP
 - file: ff-maturity-evidence-malformed-value.yaml
   expected: rejected
   expected_rule: E-MALFORMED-VALUE
@@ -1038,6 +1166,14 @@
 - file: ff-maturity-candidate-ref-null.yaml
   expected: rejected
   expected_rule: E-REF-TYPING
+- file: ff-maturity-candidate-positive-ref-layers.yaml
+  expected: accepted
+- file: ff-maturity-candidate-ref-locator-malformed.yaml
+  expected: rejected
+  expected_rule: E-REF-TYPING
+- file: ff-maturity-candidate-ref-designation-vocabulary.yaml
+  expected: rejected
+  expected_rule: E-ENUM-MEMBERSHIP
 - file: ff-maturity-candidate-malformed-value.yaml
   expected: rejected
   expected_rule: E-MALFORMED-VALUE
@@ -1070,6 +1206,14 @@
 - file: ff-dissonance-evidence-ref-null.yaml
   expected: rejected
   expected_rule: E-REF-TYPING
+- file: ff-dissonance-evidence-positive-ref-layers.yaml
+  expected: accepted
+- file: ff-dissonance-evidence-ref-locator-malformed.yaml
+  expected: rejected
+  expected_rule: E-REF-TYPING
+- file: ff-dissonance-evidence-ref-designation-vocabulary.yaml
+  expected: rejected
+  expected_rule: E-ENUM-MEMBERSHIP
 - file: ff-dissonance-evidence-malformed-value.yaml
   expected: rejected
   expected_rule: E-MALFORMED-VALUE
@@ -1102,6 +1246,14 @@
 - file: ff-dissonance-candidate-ref-null.yaml
   expected: rejected
   expected_rule: E-REF-TYPING
+- file: ff-dissonance-candidate-positive-ref-layers.yaml
+  expected: accepted
+- file: ff-dissonance-candidate-ref-locator-malformed.yaml
+  expected: rejected
+  expected_rule: E-REF-TYPING
+- file: ff-dissonance-candidate-ref-designation-vocabulary.yaml
+  expected: rejected
+  expected_rule: E-ENUM-MEMBERSHIP
 - file: ff-dissonance-candidate-malformed-value.yaml
   expected: rejected
   expected_rule: E-MALFORMED-VALUE

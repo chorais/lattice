@@ -40,7 +40,7 @@ import (
 // register source ever moves off this revision: discovery scope is derived
 // from register authority, and a revision change is a re-derivation event,
 // never a silent one.
-const RegisterRevision = 11
+const RegisterRevision = 14
 
 // Executor is the B-8 discovery behaviour executor.
 type Executor struct {

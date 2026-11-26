@@ -6,11 +6,11 @@ fixture:
   kind: fail-closed
   surface: Q9-14
   ia04: ["§16"]
-  note: Plugins registry mode (§16) fails closed within ECOS-F:6 authority.
+  note: Plugins registry mode (§16) designates an authority with no local realisation (PL-5 Registry Seam); consultation cannot complete — typed FF-4, never silent (ADR-0153 D-7).
 request:
   from:
     - plugins://all
   as: count
 expect:
   et: ET-1
-  rule: E-REGISTRY-SURFACE
+  rule: FF-4

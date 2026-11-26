@@ -1,4 +1,4 @@
-revision: 11
+revision: 14
 type: FA-RELATIONSHIP-AGGREGATE
 object:
   Aggregate Identity: &shared "fa-relationship-aggregate-001"
@@ -8,6 +8,23 @@ object:
   Outgoing Relationship References:
     - target_class: FA-RELATIONSHIP
       identifier: fa-relationship-000
+      locator:
+        scheme: lattice
+        address: local://fa-relationship-aggregate
+      designation:
+        class: Acceptance
+        symbolic_identifier: fa-relationship-aggregate-designation-000
+      locator:
+        scheme: lattice
+      designation:
+        class: Acceptance
+        symbolic_identifier: fa-relationship-aggregate-designation-000
+      locator:
+        scheme: lattice
+        address: local://fa-relationship-aggregate
+      designation:
+        class: __not-a-designation-member__
+        symbolic_identifier: fa-relationship-aggregate-designation-000
   Incoming Relationship References:
     - target_class: FA-RELATIONSHIP
       identifier: fa-relationship-000

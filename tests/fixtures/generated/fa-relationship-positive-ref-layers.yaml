@@ -1,0 +1,40 @@
+revision: 14
+type: FA-RELATIONSHIP
+object:
+  Id: fa-relationship-layered-001
+  Type: type
+  Participants:
+    - target_class: FA-ASSERTION
+      identifier: fa-assertion-000
+    - target_class: FA-ASSERTION
+      identifier: fa-assertion-001
+  Relationship Acceptance State: Proposed
+  Confidence: 0.86
+  Strength: strength
+  Evidence:
+    - target_class: FA-ASSERTION
+      identifier: fa-assertion-000
+      locator:
+        scheme: lattice
+        address: local://fa-relationship
+      designation:
+        class: Acceptance
+        symbolic_identifier: fa-relationship-designation-000
+  Provenance:
+    note: Provenance
+  Authority:
+    note: Authority
+  Behaviour:
+    note: Behaviour
+  Lifecycle: Proposed
+  Classification: Automatic
+  Perspective Context:
+    - target_class: FA-PERSPECTIVE
+      identifier: fa-perspective-000
+  Derived From:
+    - target_class: FA-ASSERTION
+      identifier: fa-assertion-000
+  Contradictions:
+    - target_class: FA-RELATIONSHIP
+      identifier: fa-relationship-000
+  Metadata: {}

@@ -45,21 +45,28 @@
 // INTO / LET / VAR / WITH / PIPELINE) fail closed as unknown-section
 // structural violations, never success-shaped.
 //
-// Registry-mode FROM targets (chorais://, plugins://) are recognised (§16)
-// and fail closed explicitly: no registry provider surface is realised in
-// ECOS-F:6 — the failure is an execution error, never success-shaped, and
-// no registry metadata capability is advertised (§18.3 posture preserved).
+// FROM-target resolution is delegated wholesale to the Registry Seam
+// (internal/registryseam; ADR-0153; REGISTRY-ARCHITECTURE PL-5 M-L3):
+// registry-mode designations (chorais://, plugins://) are resolved through
+// authority consultation against the pinned Canonical Contract Register —
+// an exact designation resolves to its register class under regime RG-1,
+// every other registry designation fails typed under FF-4 (resolution
+// failure), never success-shaped and never silently. A registry-mode
+// outcome advertises exactly the resolved class's register-declared fields:
+// no registry metadata capability is invented (§18.3 posture preserved).
+// Knowledge-scheme and exact-class designations resolve exactly as before;
+// their failure surfaces are unchanged.
 package query
 
 import (
 	"fmt"
 	"sort"
-	"strings"
 
 	"github.com/chorais/lattice/internal/behaviour"
 	gen "github.com/chorais/lattice/internal/contract/gen"
 	"github.com/chorais/lattice/internal/invocation"
 	"github.com/chorais/lattice/internal/registergen"
+	"github.com/chorais/lattice/internal/registryseam"
 	"github.com/chorais/lattice/internal/semantic"
 	"github.com/chorais/lattice/internal/store"
 )
@@ -67,7 +74,7 @@ import (
 // RegisterRevision is the authoritative Canonical Contract Register
 // revision the executor is built against. The executor fails closed if the
 // register source ever moves off this revision.
-const RegisterRevision = 11
+const RegisterRevision = 14
 
 // trustPostureClass is the register class whose realised records carry the
 // B-6 trust postures consumed by the computed trust field (S-8).
@@ -84,10 +91,13 @@ const trustUseProposal = "TRUST-USE-DECISION"
 
 // Executor is the B-9 query behaviour executor.
 type Executor struct {
-	// classScheme maps lowercased knowledge FROM schemes to register class
-	// IDs, derived from register authority at construction (assertion →
-	// FA-ASSERTION). Drift-proof: never hardcoded.
-	classScheme map[string]string
+	// seam is the Registry Seam (PL-5 M-L3): the resolution point between
+	// identity, addressability, admission and trust. It owns ALL FROM-target
+	// resolution — exact class designations, knowledge schemes and the
+	// reserved registry modes — and arbitrates the resolution path
+	// deterministically. Query consumes its outcomes and typed failures and
+	// never re-resolves a designation itself.
+	seam *registryseam.Seam
 	// classFields maps register class ID to its register-declared field
 	// names (the capability-advertisement base, IA-04 §18).
 	classFields map[string][]string
@@ -102,8 +112,9 @@ type Executor struct {
 
 // NewExecutor builds the query executor over register authority. The
 // executor fails closed if the register source cannot be loaded, the
-// revision moved, or any register class cannot be decomposed into a FROM
-// scheme and a field surface.
+// revision moved, the Registry Seam cannot be constructed (scheme
+// decomposition ambiguity, reserved-mode collision, declaration drift), or
+// any register class field surface cannot be read.
 func NewExecutor() (*Executor, error) {
 	src, err := registergen.LoadContractSource()
 	if err != nil {
@@ -114,20 +125,19 @@ func NewExecutor() (*Executor, error) {
 			src.Register.Register.Revision, RegisterRevision)
 	}
 
-	classScheme := map[string]string{}
+	// FROM-target resolution machinery (Registry Seam, PL-5 M-L3). The seam
+	// fails construction closed on scheme decomposition ambiguity and
+	// reserved-mode collisions — the checks query previously owned are
+	// construction-guaranteed there.
+	seam, err := registryseam.New(src)
+	if err != nil {
+		return nil, fmt.Errorf("query: registry seam: %w", err)
+	}
+
 	classFields := map[string][]string{}
 	for i := range src.Families {
 		for j := range src.Families[i].Classes {
 			class := &src.Families[i].Classes[j]
-			prefix := familyPrefix(class.ID)
-			if prefix == "" {
-				return nil, fmt.Errorf("query: class %s carries no recognised family prefix; fail closed", class.ID)
-			}
-			scheme := strings.ToLower(strings.TrimPrefix(class.ID, prefix))
-			if _, clash := classScheme[scheme]; clash {
-				return nil, fmt.Errorf("query: FROM scheme %q resolves to more than one register class; fail closed", scheme)
-			}
-			classScheme[scheme] = class.ID
 			fields := make([]string, 0, len(class.Fields))
 			for _, f := range class.Fields {
 				fields = append(fields, f.Name)
@@ -145,21 +155,11 @@ func NewExecutor() (*Executor, error) {
 		return nil, fmt.Errorf("query: behaviour runtime: %w", err)
 	}
 	return &Executor{
-		classScheme: classScheme,
+		seam:        seam,
 		classFields: classFields,
 		runtime:     runtime,
 		engine:      engine,
 	}, nil
-}
-
-// familyPrefix returns the family prefix carried by a register class ID.
-func familyPrefix(classID string) string {
-	for _, p := range []string{"FABRIC-", "FA-", "FB-", "FC-", "FD-", "FE-", "FF-"} {
-		if strings.HasPrefix(classID, p) {
-			return p
-		}
-	}
-	return ""
 }
 
 // Kind identifies the hosted behavioural kind.

@@ -6,7 +6,7 @@
 // Authority discipline (binding throughout):
 //
 //	schema definitions, generated contracts, validator generation and
-//	register content are consumed, never modified (Register Revision 11
+//	register content are consumed, never modified (Register Revision 14
 //	is pinned; a register advance fails the executor closed);
 //	assessment consumes B-6 trust evaluation at use and B-7 visibility
 //	evaluation at access through the behaviour runtime — it never
@@ -66,7 +66,7 @@ import (
 // RegisterRevision is the authoritative Canonical Contract Register
 // revision the executor is built against. The executor fails closed if the
 // register source ever moves off this revision.
-const RegisterRevision = 11
+const RegisterRevision = 14
 
 // Register classes consumed by the assessment pipeline (ratified register
 // class IDs; consumed, never modified).
@@ -99,15 +99,16 @@ var visibilityGatedClasses = map[string]bool{
 }
 
 // trustUseProposal is the proposal type the behaviour runtime emits exactly
-// when a posture reaches positive resolution at use (Active status, a
+// when a declared trust context resolves positive at use (Active status, a
 // taxonomy trust level, and lineage availability Full). Positive resolution
 // is detected through this proposal — never through the absence of
-// fail-closed outcomes, because a posture whose evaluation discipline is
+// fail-closed outcomes, because a declared context whose evaluation discipline is
 // governance-configured (partial lineage) completes without failing closed
 // and without resolving positive (query precedent, ECOS-F:6:3).
 const trustUseProposal = "TRUST-USE-DECISION"
 
-// trustNoneLevel is the resolved level when no matched posture resolves
+// trustNoneLevel is the resolved level when no matched declared trust
+// context resolves
 // positive: None is a lawful completed evaluation, never a failure
 // (ADR-0134; INV-2 — fail-closed resolves as None, never as a positive).
 const trustNoneLevel = "None"
@@ -220,7 +221,8 @@ func (e *Executor) Kind() invocation.Kind { return invocation.KindAssess }
 //	(denial is content-free; unratified surfaces are recorded as
 //	governance-configured, never resolved) → Layer-2 semantic evaluation
 //	of the subject (observational evidence only) → trust consumption at
-//	use (B-6 ASSESS per matched posture, divergence resolves None) →
+//	use (B-6 ASSESS per matched declared trust context, divergence
+//	resolves None) →
 //	assessment surface execution (evolution / maturity / dissonance) →
 //	deterministic outcome emission.
 //
@@ -258,7 +260,7 @@ func (e *Executor) Execute(st store.Store, payload []byte) ([]byte, error) {
 	// view holds only realised records (layer-1-admitted documents); a
 	// retrieved basis record that fails revalidation fails the execution
 	// closed. Basis classes are the evidence/state classes of the
-	// requested assessment kind plus the trust-posture estate consumed at
+	// requested assessment kind plus the declared trust context estate consumed at
 	// use.
 	view := semantic.NewCorpusView(e.engine.Corpus())
 	if err := view.AddDocument(subjectDoc); err != nil {
@@ -329,24 +331,27 @@ func (e *Executor) Execute(st store.Store, payload []byte) ([]byte, error) {
 		return nil, fmt.Errorf("assessment: semantic evaluation for %s: %w", subjectRef.String(), err)
 	}
 
-	// Stage 6 — trust consumption at use (S-5, D-3 doctrine). Postures are
-	// enumerated read-only, matched to the subject identity, and evaluated
-	// through the behaviour runtime per execution; nothing is cached
-	// (ADR-0134 D-4). Resolution mirrors the certified query posture:
-	// positive resolution is evidenced by the TRUST-USE-DECISION proposal;
-	// divergence between matching postures resolves None — ambiguity
-	// never resolves to a positive.
-	postures, err := e.enumeratePostures(st, view)
+	// Stage 6 — trust consumption at use (S-5, D-3 doctrine). Declared trust
+	// contexts are enumerated read-only, matched to the subject identity, and
+	// evaluated through the behaviour runtime per execution; nothing is
+	// cached (ADR-0134 D-4). LD-6 discipline (PL-4 M-L6): what is enumerated
+	// is Declared Trust Context — declared state only, never a verdict —
+	// and consumption remains subject to ADR-0157 local trust posture
+	// requirements. The Trust Decision exists only as this local
+	// evaluation's outcome: positive resolution is evidenced by the
+	// TRUST-USE-DECISION proposal; divergence between matching declared
+	// contexts resolves None — ambiguity never resolves to a positive.
+	declaredContexts, err := e.enumerateDeclaredTrustContexts(st, view)
 	if err != nil {
 		return nil, err
 	}
-	matchedPostures := make([]posture, 0, 1)
-	for _, p := range postures {
+	matchedContexts := make([]declaredTrustContext, 0, 1)
+	for _, p := range declaredContexts {
 		if p.subject == req.Subject.ID {
-			matchedPostures = append(matchedPostures, p)
+			matchedContexts = append(matchedContexts, p)
 		}
 	}
-	resolved, ambiguous, trustProposals, err := e.resolveTrust(matchedPostures, view)
+	resolved, ambiguous, trustProposals, err := e.resolveTrust(matchedContexts, view)
 	if err != nil {
 		return nil, err
 	}
@@ -357,26 +362,34 @@ func (e *Executor) Execute(st store.Store, payload []byte) ([]byte, error) {
 	// applies (IA-07 §8.3).
 	assessmentProposals := e.assess(req, basis, resolved)
 
-	out := buildOutcome(req, basis, visibilityGated, visibilityDenied, resolved, ambiguous, len(matchedPostures), proposals, semEval.Summary.Violation, semEval.Summary.Observation, assessmentProposals)
+	out := buildOutcome(req, basis, visibilityGated, visibilityDenied, resolved, ambiguous, len(matchedContexts), proposals, semEval.Summary.Violation, semEval.Summary.Observation, assessmentProposals)
 	return marshalOutcome(out)
 }
 
-// enumeratePostures enumerates and revalidates the trust-posture estate
-// (read-only) in canonical order, extracting each posture's Subject and
-// Trust Level for consumption at use (query precedent, ECOS-F:6:3).
-func (e *Executor) enumeratePostures(st store.Store, view *semantic.CorpusView) ([]posture, error) {
+// enumerateDeclaredTrustContexts enumerates and revalidates the trust-
+// posture estate (read-only) in canonical order, extracting each record's
+// Subject and declared Trust Level for consumption at use (query precedent,
+// ECOS-F:6:3).
+//
+// LD-6 discipline (REGISTRY-ARCHITECTURE PL-4 M-L6; PL-0 D-L1 CLOSED):
+// this method enumerates Declared Trust Context — declared state only. It
+// does not constitute a trust verdict, does not bypass local evaluation,
+// and its consumption remains subject to ADR-0157 local trust posture
+// requirements (resolveTrust, below, is the only path from declared
+// context to a Trust Decision, and that path is always local evaluation).
+func (e *Executor) enumerateDeclaredTrustContexts(st store.Store, view *semantic.CorpusView) ([]declaredTrustContext, error) {
 	refs, err := st.Enumerate(trustPostureClass)
 	if err != nil {
 		return nil, fmt.Errorf("assessment: enumerate %s: %w", trustPostureClass, err)
 	}
-	postures := make([]posture, 0, len(refs))
+	contexts := make([]declaredTrustContext, 0, len(refs))
 	for _, ref := range refs {
 		doc, err := st.Retrieve(ref)
 		if err != nil {
 			return nil, fmt.Errorf("assessment: retrieve %s: %w", ref.String(), err)
 		}
 		if ok, violations := gen.ValidateLatticeDocument(doc); !ok {
-			return nil, fmt.Errorf("assessment: posture %s failed layer-1 revalidation: %v",
+			return nil, fmt.Errorf("assessment: declared trust context %s failed layer-1 revalidation: %v",
 				ref.String(), firstViolation(violations))
 		}
 		env, err := parseEnvelope(doc)
@@ -386,34 +399,39 @@ func (e *Executor) enumeratePostures(st store.Store, view *semantic.CorpusView) 
 		if err := view.AddDocument(doc); err != nil {
 			return nil, fmt.Errorf("assessment: view build for %s: %w", ref.String(), err)
 		}
-		postures = append(postures, posture{
+		contexts = append(contexts, declaredTrustContext{
 			subject: env.objectField("Subject"),
 			level:   env.objectField("Trust Level"),
 			doc:     doc,
 		})
 	}
-	return postures, nil
+	return contexts, nil
 }
 
-// resolveTrust evaluates the matched postures for the assessment subject at
-// use and resolves the trust level recorded in the assessment provenance
-// (ADR-0134 D-4). A posture resolves its level only when its evaluation
-// reached positive resolution — evidenced by the TRUST-USE-DECISION
-// proposal (Active status, taxonomy level, lineage Full); suspended,
-// terminated, partial-lineage, unrecorded-lineage and None-level postures
+// resolveTrust evaluates the matched declared trust contexts for the
+// assessment subject at use and resolves the trust level recorded in the
+// assessment provenance (ADR-0134 D-4).
+//
+// This method is where Declared Trust Context becomes a Trust Decision —
+// and it does so only through local evaluation, never by reading the
+// declared level as a decision (LD-6 (b)/(c); ADR-0157 §16). A declared
+// context resolves its level only when the local evaluation reaches
+// positive resolution — evidenced by the TRUST-USE-DECISION proposal
+// (Active status, taxonomy level, lineage Full); suspended, terminated,
+// partial-lineage, unrecorded-lineage and None-level declared contexts
 // complete their evaluation without resolving positive and resolve None. A
-// posture that cannot be evaluated resolves None; divergent resolved levels
-// across matching postures are ambiguous and resolve None — ambiguity never
-// resolves to a positive (fail-closed ambiguity doctrine). The count of
-// governance proposals emitted by the trust evaluations is returned for the
-// outcome's proposal tally.
-func (e *Executor) resolveTrust(matched []posture, view *semantic.CorpusView) (level string, ambiguous bool, proposals int, err error) {
+// declared context that cannot be evaluated resolves None; divergent
+// resolved levels across matching declared contexts are ambiguous and
+// resolve None — ambiguity never resolves to a positive (fail-closed
+// ambiguity doctrine). The count of governance proposals emitted by the
+// trust evaluations is returned for the outcome's proposal tally.
+func (e *Executor) resolveTrust(matched []declaredTrustContext, view *semantic.CorpusView) (level string, ambiguous bool, proposals int, err error) {
 	level = trustNoneLevel
 	seen := map[string]bool{}
 	for _, p := range matched {
 		eval, err := e.runtime.Evaluate(p.doc, view, behaviour.Action{Kind: "ASSESS"})
 		if err != nil {
-			return "", false, 0, fmt.Errorf("assessment: trust evaluation for posture subject %s: %w", p.subject, err)
+			return "", false, 0, fmt.Errorf("assessment: trust evaluation for declared trust context subject %s: %w", p.subject, err)
 		}
 		proposals += len(eval.Proposals)
 		resolved := trustNoneLevel
@@ -426,7 +444,7 @@ func (e *Executor) resolveTrust(matched []posture, view *semantic.CorpusView) (l
 		level = resolved
 	}
 	if len(seen) > 1 {
-		// Divergent matching postures: fail-closed ambiguity.
+		// Divergent matching declared trust contexts: fail-closed ambiguity.
 		level = trustNoneLevel
 		ambiguous = true
 	}

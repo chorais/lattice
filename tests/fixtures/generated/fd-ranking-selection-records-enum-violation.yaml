@@ -1,4 +1,4 @@
-revision: 11
+revision: 14
 type: FD-RANKING-SELECTION-RECORDS
 object:
   Id: fd-ranking-selection-records-001
@@ -11,6 +11,23 @@ object:
   Stage Pipeline:
     - target_class: FD-RANKING-SELECTION-RECORDS
       identifier: fd-ranking-selection-records-000
+      locator:
+        scheme: lattice
+        address: local://fd-ranking-selection-records
+      designation:
+        class: Acceptance
+        symbolic_identifier: fd-ranking-selection-records-designation-000
+      locator:
+        scheme: lattice
+      designation:
+        class: Acceptance
+        symbolic_identifier: fd-ranking-selection-records-designation-000
+      locator:
+        scheme: lattice
+        address: local://fd-ranking-selection-records
+      designation:
+        class: __not-a-designation-member__
+        symbolic_identifier: fd-ranking-selection-records-designation-000
   Tie-Breaking Rules: {}
   Overridable Parameters: {}
   Constraints: {}

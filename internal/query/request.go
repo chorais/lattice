@@ -20,11 +20,13 @@
 package query
 
 import (
+	"errors"
 	"fmt"
 	"sort"
 	"strconv"
 	"strings"
 
+	"github.com/chorais/lattice/internal/registryseam"
 	"github.com/chorais/lattice/internal/store"
 
 	"gopkg.in/yaml.v3"
@@ -48,14 +50,6 @@ var usingSchemes = map[string]bool{
 	"lens":        true,
 	"time":        true,
 	"viewer":      true,
-}
-
-// registrySchemes are the registry-mode FROM schemes (§16). They are
-// recognised and fail closed explicitly: no registry provider surface is
-// realised in ECOS-F:6.
-var registrySchemes = map[string]bool{
-	"chorais": true,
-	"plugins": true,
 }
 
 // outputScopes is the closed AS materialisation set (§15.2..§15.8).
@@ -316,9 +310,10 @@ func (q Query) advertise(field string) (string, error) {
 	return name, nil
 }
 
-// parseFrom resolves the FROM section (§3): register class IDs verbatim or
-// knowledge schemes (<class scheme>://**|*), with registry schemes
-// recognised and fail-closed (§16). Multiple targets form a union.
+// parseFrom resolves the FROM section (§3): register class IDs verbatim,
+// knowledge schemes (<class scheme>://**|*) and registry-mode designations
+// (§16). Every target is resolved through the Registry Seam; multiple
+// targets form a union.
 func (e *Executor) parseFrom(value *yaml.Node) ([]string, error) {
 	if value.Kind != yaml.SequenceNode {
 		return nil, store.ET1("query", "E-MALFORMED-VALUE", "from",
@@ -347,33 +342,22 @@ func (e *Executor) parseFrom(value *yaml.Node) ([]string, error) {
 	return classes, nil
 }
 
-// resolveFromTarget resolves one FROM entry to a register class ID.
+// resolveFromTarget resolves one FROM entry to a register class ID through
+// the Registry Seam. A typed seam failure surfaces as the query's ET-1
+// refusal: grammar failures carry their E-rule verbatim; resolution
+// failures carry the FF class (FF-4) as the failure rule. The seam never
+// returns an untyped error, and the query never re-resolves a designation
+// itself (no silent fallback; ADR-0153 D-7).
 func (e *Executor) resolveFromTarget(target string) (string, error) {
-	scheme, path, hasScheme := strings.Cut(target, "://")
-	if hasScheme {
-		lower := strings.ToLower(scheme)
-		if registrySchemes[lower] {
-			return "", store.ET1("query", "E-REGISTRY-SURFACE", target,
-				"registry-mode FROM target "+target+" is recognised (IA-04 §16) but the registry "+
-					"provider surface is not realised in ECOS-F:6; the query fails closed and "+
-					"no registry metadata capability is advertised (§18.3)")
+	outcome, err := e.seam.Resolve(target)
+	if err != nil {
+		var f *registryseam.Failure
+		if errors.As(err, &f) {
+			return "", store.ET1("query", f.Rule, f.Target, f.Detail)
 		}
-		class, ok := e.classScheme[lower]
-		if !ok {
-			return "", store.ET1("query", "E-UNKNOWN-FIELD", target,
-				"knowledge FROM scheme "+scheme+" resolves to no register class")
-		}
-		if path != "**" && path != "*" {
-			return "", store.ET1("query", "E-MALFORMED-VALUE", target,
-				"knowledge FROM path must be ** or * (the provider estate is flat); got "+path)
-		}
-		return class, nil
+		return "", err
 	}
-	if _, ok := e.classFields[target]; !ok {
-		return "", store.ET1("query", "E-UNKNOWN-FIELD", target,
-			"FROM target "+target+" is not a register class")
-	}
-	return target, nil
+	return outcome.Class, nil
 }
 
 // parseUsing validates the USING evaluation context (§4): a sequence whose

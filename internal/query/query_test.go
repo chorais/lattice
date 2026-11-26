@@ -11,6 +11,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/chorais/lattice/internal/registryseam"
 	"github.com/chorais/lattice/internal/store"
 	"github.com/chorais/lattice/internal/store/fs"
 
@@ -533,7 +534,7 @@ func TestQueryResultShapes(t *testing.T) {
 	o = executeOK(t, e, st, []byte("from:\n  - FA-ASSERTION\nas: headers\n"))
 	h := o.Results[0]
 	if h.Kind != yaml.MappingNode || len(h.Content) != 6 ||
-		h.Content[0].Value != "revision" || h.Content[1].Value != "11" ||
+		h.Content[0].Value != "revision" || h.Content[1].Value != "14" ||
 		h.Content[2].Value != "type" || h.Content[3].Value != "FA-ASSERTION" ||
 		h.Content[4].Value != "id" || h.Content[5].Value != "asrt-positive-001" {
 		t.Fatalf("headers shape mismatch: %v", h)
@@ -727,13 +728,102 @@ func TestQueryTrustFailClosedBoundaries(t *testing.T) {
 	}
 }
 
-// --- T-16/T-17 posture: registry fail-closed ----------------------------------
+// --- T-16/T-17 posture: registry-mode resolution (PL-5 Registry Seam) ---------
 
+// TestQueryRegistrySurfaceFailClosed: registry-mode designations that cannot
+// resolve still fail closed — now with a TYPED FF-4 resolution-failure
+// surface (PL-5; formerly the E-REGISTRY-SURFACE refusal; behavioural delta
+// D-2/D-3 in D-REAL-LAT-15).
 func TestQueryRegistrySurfaceFailClosed(t *testing.T) {
 	st := newTestStore(t)
 	e := newExecutor(t)
 	for _, target := range []string{"chorais://lattice", "plugins://all"} {
-		mustFailET1(t, e, st, []byte("from:\n  - "+target+"\nas: count\n"))
+		out, err := e.Execute(st, []byte("from:\n  - "+target+"\nas: count\n"))
+		if err == nil {
+			t.Fatalf("registry-mode designation %s accepted:\n%s", target, out)
+		}
+		if !store.IsET1(err) {
+			t.Fatalf("registry-mode designation %s error is not ET-1: %v", target, err)
+		}
+		if rule := store.ViolationRule(err); rule != registryseam.FF4 {
+			t.Fatalf("registry-mode designation %s failed with rule %q, want the typed FF-4 surface", target, rule)
+		}
+	}
+}
+
+// normaliseRequestDigest replaces the served-request digest so two payloads
+// that differ only verbatim can be compared on every other outcome surface.
+func normaliseRequestDigest(out string) string {
+	lines := strings.Split(out, "\n")
+	for i, line := range lines {
+		if strings.HasPrefix(line, "query_sha256:") {
+			lines[i] = "query_sha256: <request-bound>"
+		}
+	}
+	return strings.Join(lines, "\n")
+}
+
+// TestQueryRegistryModeResolutionEquivalence (PL-5 operational evidence): a
+// registry-mode exact designation resolves under RG-1 and executes
+// identically to the equivalent exact-class designation on every outcome
+// surface except the served-request digest (which is payload-bound by
+// design) — the seam consults the pinned register, never copies or widens
+// it: same class set, same capability advertisement, same results, same
+// governance/visibility/trust surfaces (delta D-1 in D-REAL-LAT-15).
+func TestQueryRegistryModeResolutionEquivalence(t *testing.T) {
+	st := newTestStore(t)
+	e := newExecutor(t)
+	seedFixture(t, st, "assertion-positive-full.yaml")
+
+	for _, as := range []string{"ids", "references", "headers", "records", "count"} {
+		registryPayload := []byte("from:\n  - chorais://FA-ASSERTION\nas: " + as + "\n")
+		classPayload := []byte("from:\n  - FA-ASSERTION\nas: " + as + "\n")
+		registryOut, err := e.Execute(st, registryPayload)
+		if err != nil {
+			t.Fatalf("registry-mode execution (%s): %v", as, err)
+		}
+		classOut, err := e.Execute(st, classPayload)
+		if err != nil {
+			t.Fatalf("class-mode execution (%s): %v", as, err)
+		}
+		if normaliseRequestDigest(string(registryOut)) != normaliseRequestDigest(string(classOut)) {
+			t.Fatalf("registry-mode outcome (%s) differs from the exact-class outcome:\nregistry:\n%s\nclass:\n%s", as, registryOut, classOut)
+		}
+	}
+
+	// The capability advertisement of a registry-mode FROM is exactly the
+	// resolved class's advertisement — no registry metadata capability is
+	// invented (§18.3 posture preserved).
+	registryQ, err := e.parse([]byte("from:\n  - chorais://FA-ASSERTION\nas: ids\n"))
+	if err != nil {
+		t.Fatalf("registry-mode parse: %v", err)
+	}
+	classQ, err := e.parse([]byte("from:\n  - FA-ASSERTION\nas: ids\n"))
+	if err != nil {
+		t.Fatalf("class-mode parse: %v", err)
+	}
+	if len(registryQ.advertisement) != len(classQ.advertisement) {
+		t.Fatalf("registry-mode advertisement size %d differs from the class-mode advertisement size %d",
+			len(registryQ.advertisement), len(classQ.advertisement))
+	}
+	for field, name := range classQ.advertisement {
+		if got, ok := registryQ.advertisement[field]; !ok || got != name {
+			t.Fatalf("registry-mode advertisement diverges on field %q: %q vs %q", field, got, name)
+		}
+	}
+
+	// Knowledge-scheme resolution is unchanged: the scheme path and the
+	// exact-class path remain byte-identical too (preservation evidence).
+	schemeOut, err := e.Execute(st, []byte("from:\n  - assertion://**\nas: ids\n"))
+	if err != nil {
+		t.Fatalf("scheme execution: %v", err)
+	}
+	classOut, err := e.Execute(st, []byte("from:\n  - FA-ASSERTION\nas: ids\n"))
+	if err != nil {
+		t.Fatalf("class execution: %v", err)
+	}
+	if normaliseRequestDigest(string(schemeOut)) != normaliseRequestDigest(string(classOut)) {
+		t.Fatalf("knowledge-scheme outcome differs from the exact-class outcome:\nscheme:\n%s\nclass:\n%s", schemeOut, classOut)
 	}
 }
 
@@ -753,7 +843,7 @@ func TestQueryNonMutation(t *testing.T) {
 	e := newExecutor(t)
 
 	before := map[string]int{}
-	for class := range e.classScheme {
+	for class := range e.classFields {
 		refs, err := st.Enumerate(class)
 		if err != nil {
 			t.Fatalf("enumerate %s: %v", class, err)

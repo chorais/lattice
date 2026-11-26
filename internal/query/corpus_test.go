@@ -15,7 +15,7 @@
 // Estate discipline: the corpus is a hand-authored estate, deliberately
 // outside tests/fixtures/generated/ (that tree is registergen/behaviourgen
 // generated contract artefact territory, WP-04/GE-1). Seeds are pinned to
-// Register Revision 11: a register advance is a corpus re-derivation event.
+// Register Revision 13: a register advance is a corpus re-derivation event.
 package query
 
 import (
@@ -105,8 +105,8 @@ func loadQueryCorpusIndex(t *testing.T) queryCorpusIndex {
 	if idx.Estate.Tranche != "ECOS-F:6" || idx.Estate.WorkUnit != "ECOS-F:6:4" {
 		t.Fatalf("corpus index provenance mismatch: %+v", idx.Estate)
 	}
-	if idx.Estate.PinnedRegister != 11 {
-		t.Fatalf("corpus index is not pinned to Register Revision 11: %+v", idx.Estate)
+	if idx.Estate.PinnedRegister != 14 {
+		t.Fatalf("corpus index is not pinned to Register Revision 14: %+v", idx.Estate)
 	}
 	if len(idx.Fixtures) == 0 {
 		t.Fatalf("corpus index lists no fixtures")
@@ -477,13 +477,13 @@ func checkQueryCorpusStrings(t *testing.T, cf queryCorpusFixture, name string, g
 	}
 }
 
-// queryCorpusClasses returns the deduplicated, canonically sorted FROM
-// class IDs (classScheme values — real register class IDs, never scheme
-// keys). The corpus population invariant enumerates exactly these.
+// queryCorpusClasses returns the deduplicated, canonically sorted register
+// class IDs (the classFields keys — real register class IDs). The corpus
+// population invariant enumerates exactly these.
 func queryCorpusClasses(e *Executor) []string {
 	seen := map[string]bool{}
 	var out []string
-	for _, id := range e.classScheme {
+	for id := range e.classFields {
 		if !seen[id] {
 			seen[id] = true
 			out = append(out, id)

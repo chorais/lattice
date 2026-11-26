@@ -6,11 +6,11 @@ fixture:
   kind: fail-closed
   surface: Q9-14
   ia04: ["§16"]
-  note: Registry mode (§16) fails closed within ECOS-F:6 authority — intentionally unrealised (OBS-6:3-A).
+  note: Registry-mode designation that does not exactly name a register class (§16, PL-5 Registry Seam) fails typed under FF-4 — exactness; scope never widens (ADR-0153 D-5).
 request:
   from:
     - chorais://lattice
   as: count
 expect:
   et: ET-1
-  rule: E-REGISTRY-SURFACE
+  rule: FF-4

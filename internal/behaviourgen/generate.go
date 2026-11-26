@@ -426,7 +426,7 @@ var fixtures = []fixtureSpec{
 	{
 		file:            "fa-assertion-envelope-dark.yaml",
 		class:           "FA-ASSERTION",
-		edits:           []edit{{old: "revision: 11", new: "revision: 11\n  malformed: [unclosed-flow"}},
+		edits:           []edit{{old: "revision: 14", new: "revision: 14\n  malformed: [unclosed-flow"}}, // corpus re-derivation: register revision 14
 		l1:              "rejected",
 		expected:        "fail-closed",
 		surface:         "ENGINE-GATE-ENVELOPE",
