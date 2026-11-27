@@ -6,6 +6,7 @@ This crosswalk is a CC-3 input (G-3 Crosswalk Acceptance, tracked Tranche A work
 
 | Class | Name | Family | Owning ADR | Owning determination | Generation | Staging ref |
 |-------|------|--------|------------|----------------------|------------|-------------|
+| ECOS-UNDERSTANDING | Understanding Artefact | F-ECOS | ECOS-F:8:1 D-1 (Understanding Artefact Record-Class Specification) | AUTHORITY-ECOS-F-8-ARTEFACT-APPROVAL-01 (Understanding Artefact model approved; discovery/admission/provenance/trust posture settled); ECOS-F:8:1 D-1 five-block record structure, D-2 typed references, D-3 provenance carriage, D-4 admission contract, D-5 Registry Seam resolution, D-6 invariant catalogue; ECOS-F:8:3 D-3 CR-9 delta set Δ1..Δ8 (incl. Δ8: no Authority StructuredRecord surface); ECOS-F:8:4 provenance carriage model (PR-1..PR-6, CR-5, FF-9); ECOS-F:8:5 replay baselines (RP-1..RP-6, FM-1..FM-5); ECOS-F:8:6 boundary baselines (B-1..B-5 canonical labels per AUTHORITY-RC-8-6-1-DISPOSITION-01); ECOS-F:8:7 trust-consumption lifecycle (SP-6; FF-10). SP-1..SP-7 consumed verbatim; SP-6 is the settled consumption model (admission Construct→Ingest→Validate→Arbitrate→Coerce; discovery candidate sets only; trust Layer-B only, evaluated at use, never cached, never propagated — no stored trust metadata). | active |  |
 | FA-ASSERTION | Assertion | F-A | ADR-0116 (Assertions) | ADR-0116 D-3 (responsibility table); D-4 (references not embedding) | active |  |
 | FA-RELATIONSHIP | Relationship | F-A | ADR-0118 (Relationships) | ADR-0118 D-8 responsibility table; D-1 (two-or-more structures), D-2 (referenced-never-embedded), D-3 (lifecycle independence), D-4 (Confidence never alters Fact Status), D-5 (Strength separate), D-6 (contradiction as typed relationships), D-9 (Derived From), D-10 (Provenance vocabularies) | active | CCR-STAGE-1 |
 | FA-RELATIONSHIP-AGGREGATE | Relationship Aggregate | F-A | ADR-0139 (Derived Operational Records) | ADR-0139 D-3 (six responsibilities ratified at architectural grade); D-1 (derived material — discardable, reconstructable, never knowledge or canonical); bound by ADR-0120 D-7/D-8 reference and derived-record discipline | active | CCR-STAGE-2 |
@@ -56,7 +57,7 @@ This crosswalk is a CC-3 input (G-3 Crosswalk Acceptance, tracked Tranche A work
 
 ## Staged derivation register (CC-4 discipline)
 
-Field-level derivation for the classes below is **staged, not silently lapsed**. Residual derivation is owed to register production (ADR-0140 D2-2) and is owned by the register-maintenance obligation. Register derivation status: 42 field-level implemented, 0 field-level derived, 0 class-level staged, 1 determined as owing no field-level derivation.
+Field-level derivation for the classes below is **staged, not silently lapsed**. Residual derivation is owed to register production (ADR-0140 D2-2) and is owned by the register-maintenance obligation. Register derivation status: 43 field-level implemented, 0 field-level derived, 0 class-level staged, 1 determined as owing no field-level derivation.
 
 
 Total staged classes: 0.

@@ -1,0 +1,281 @@
+# Family F-ECOS — ECOS Understanding Services
+#
+# Owner:            AUTHORITY-ECOS-F-8-ARTEFACT-APPROVAL-01 (Understanding
+#                   Artefact approval); ECOS-F:8:1 D-1 (record-class
+#                   specification), D-2 (typed references R-C1..R-C6),
+#                   D-3 (provenance carriage PR-1..PR-6), D-4 (admission
+#                   contract V-1..V-9), D-5 (Registry Seam resolution),
+#                   D-6 (invariant catalogue INV-8-1..INV-8-29).
+# Derivation basis: field-level derivation from the accepted ECOS-F:8
+#                   specification estate. The specification corpus was
+#                   determined COMPLETE at specification grade by
+#                   ECOS-F:8:8 RF-2; realisation is authorised by
+#                   AUTHORITY-ECOS-F-8-9-COMMISSION-01 (UUC-1/REAL-1).
+#                   No ADR is amended; the Registry Architecture estate is
+#                   consumed unchanged (ECOS-F:8 reviews RF-6/RF-8 posture).
+# Generation:       ECOS-UNDERSTANDING is field-level implemented and active
+#                   as of ECOS-F:8:9. Family prefix ECOS- added to the
+#                   seam/register machinery prefix sets as an additive
+#                   in-Revision-14 amendment (Revision 14 remains the
+#                   governing baseline; never re-baselined).
+#
+# Class-contract notes (ECOS-F:8:1 D-1 five-block structure, consumed):
+#   - Identity block: declared tuple {Namespace, Name, Version}; namespace
+#     fixed to `ecos/understanding` (SP-2); category never enters identity
+#     (INV-8-3). RC-2 (category value `understanding` adoption) is NOT
+#     proceeded against — no category field is declared (ECOS-F:8:3 D-3 §5
+#     posture preserved).
+#   - Descriptive content block: Understanding Results / Candidates /
+#     Signals (ACA-09 D-1) — descriptive content only, never governance.
+#   - Provenance block: PR-1..PR-6 carriage, complete and answerable;
+#     append-only (CR-5); read-only consumption; no trust content of any
+#     kind (INV-8-8/8-26).
+#   - Reference block: typed L2 references R-C1..R-C6 only; no embedded
+#     copies (INV-8-18); no discovery expressions (INV-8-19); no persisted
+#     locators (INV-8-20).
+#   - Replay-evidence block: pinned-input carriage and canonical digests
+#     (R-C5; PR-6); full pinning (INV-8-21); replay re-derives, never
+#     rewrites.
+#   - Absence guarantees (INV-8-15..8-17, 8-26): no trust fields, no Engram
+#     machinery, no governance fields, no self-owned lifecycle machinery.
+#   - `Authority` is deliberately typed Text (NOT StructuredRecord): the
+#     class carries no `Authority` StructuredRecord surface (ECOS-F:8:3 D-3
+#     Δ8), so no Layer-A authority-claim surface is created (INV-8-29).
+#     The field answers PR-1 (producing-authority origin), PR-2 (ECOS-
+#     governed domain designation) and PR-5 (direct authority, no
+#     delegation — RC-5 posture) as one declaration carried in the record.
+
+family:
+  id: F-ECOS
+  name: ECOS Understanding Services
+  owning_adr: AUTHORITY-ECOS-F-8-ARTEFACT-APPROVAL-01; ECOS-F:8:1 D-1 (no owning ADR — ECOS authority determinations govern; ADR-0151/ADR-0154/ADR-0157 consumed unchanged)
+  class_count_declared: 1
+
+classes:
+
+  - id: ECOS-UNDERSTANDING
+    name: Understanding Artefact
+    status: field-level-implemented
+    generation: active
+    owning_adr: ECOS-F:8:1 D-1 (Understanding Artefact Record-Class Specification)
+    owning_determination: >-
+      AUTHORITY-ECOS-F-8-ARTEFACT-APPROVAL-01 (Understanding Artefact model
+      approved; discovery/admission/provenance/trust posture settled);
+      ECOS-F:8:1 D-1 five-block record structure, D-2 typed references,
+      D-3 provenance carriage, D-4 admission contract, D-5 Registry Seam
+      resolution, D-6 invariant catalogue; ECOS-F:8:3 D-3 CR-9 delta set
+      Δ1..Δ8 (incl. Δ8: no Authority StructuredRecord surface); ECOS-F:8:4
+      provenance carriage model (PR-1..PR-6, CR-5, FF-9); ECOS-F:8:5 replay
+      baselines (RP-1..RP-6, FM-1..FM-5); ECOS-F:8:6 boundary baselines
+      (B-1..B-5 canonical labels per AUTHORITY-RC-8-6-1-DISPOSITION-01);
+      ECOS-F:8:7 trust-consumption lifecycle (SP-6; FF-10). SP-1..SP-7
+      consumed verbatim; SP-6 is the settled consumption model (admission
+      Construct→Ingest→Validate→Arbitrate→Coerce; discovery candidate sets
+      only; trust Layer-B only, evaluated at use, never cached, never
+      propagated — no stored trust metadata).
+    derivation_source: >-
+      ECOS-F:8:1 D-1 §3 (five blocks; absence guarantees; classification
+      dimension RC-2 held), §4 (identity binding per ADR-0151 D-1..D-8);
+      ECOS-F:8:1 D-2 §2 (R-C1..R-C6 categories and compliance matrix);
+      ECOS-F:8:1 D-3 §1 (PR-1..PR-6 carriage floor) and §4 (must-not-travel);
+      ECOS-F:8:1 D-4 §3 (V-1..V-9) and §2 (stage obligations);
+      ECOS-F:8:1 D-6 (INV-8-1..INV-8-29 verbatim). Realised by ECOS-F:8:9
+      (AUTHORITY-ECOS-F-8-9-COMMISSION-01, UUC-1 → REAL-1).
+    classification:
+      grade: full
+      basis: >-
+        Field-level derivation from the accepted ECOS-F:8 specification
+        estate; specification complete at specification grade
+        (ECOS-F:8:8 RF-2), realised under ECOS-F:8:9. Consumes the
+        certified Registry Architecture unchanged; amends no ADR, no D-CON
+        determination and no accepted ECOS-F:8 baseline (AC-8-9-12).
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Namespace
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; fixed to `ecos/understanding` (SP-2; INV-8-2); category never appears in the identity tuple (INV-8-3)
+        notes: Identity block (ECOS-F:8:1 D-1 §3). Declared tuple {Namespace, Name, Version}; V-1 exactness.
+      - name: Name
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; names the artefact within the namespace
+        notes: Identity block; a new version is a new identity (ADR-0151 D-1).
+      - name: Version
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; part of identity; identity-constituting change produces a new identity (ADR-0151 D-3)
+        notes: Identity block; identity events carry lineage (INV-8-4; V-6).
+      - name: Understanding Results
+        type: Sequence
+        element_type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: list of mappings; may be empty; descriptive content only (ACA-09 D-1) — describes, characterises, organises, synthesises; never grants, governs, decides, authorises or determines trust, identity, admission or resolution (INV-8-16)
+        notes: Descriptive content block (ECOS-F:8:1 D-1 §3; BP-1).
+      - name: Understanding Candidates
+        type: Sequence
+        element_type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: list of mappings; may be empty; descriptive candidate content only (ACA-09 D-1); never Engram Candidate staging machinery (INV-8-15; B-1)
+        notes: Descriptive content block; candidates here are descriptive understanding candidates, never pre-staged Engram Candidates (IX-1).
+      - name: Understanding Signals
+        type: Sequence
+        element_type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: list of mappings; may be empty; descriptive signal content only (ACA-09 D-1)
+        notes: Descriptive content block.
+      - name: Authority
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; PR-1 producing-authority origin declaration (the producing Understanding Event's authority — the artefact never asserts knowledge itself), PR-2 ECOS-governed domain designation carried in the record (never encoded into the namespace string), PR-5 direct-authority declaration (no delegation exists; RC-5 posture)
+        notes: >-
+          Provenance block, PR-1/PR-2/PR-5 answer surface. Type is
+          deliberately Text, NOT StructuredRecord: the class carries no
+          `Authority` StructuredRecord surface (ECOS-F:8:3 D-3 Δ8), so no
+          Layer-A authority-claim surface is created (INV-8-29); the field
+          is outside Layer-A claim scope and records carriage only — trust
+          is never carried (INV-8-8/8-26; ADR-0157 D-5 MUST-NOT-travel).
+      - name: Provenance
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty mapping; carries the PR-2..PR-6 provenance-chain carriage elements (PR-1 is answered by the Authority field); complete and answerable at admission (V-2; FF-9 on any unanswerable floor element); append-only per CR-5 (INV-8-7); consumed read-only (INV-8-10); never carries a trust verdict, grant, interpretation or acceptance decision (INV-8-8)
+        notes: Provenance block (ECOS-F:8:1 D-3; ECOS-F:8:4 D-2 carriage model).
+      - name: Supersedes
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [ECOS-UNDERSTANDING]
+        value_rule: list of RecordReference mappings; may be empty; R-C2 lineage sub-kind; mandatory on identity-constituting events (V-6; INV-8-4); never self-referential; a new version is a new identity, never a rewrite
+        notes: Reference block (ECOS-F:8:1 D-2 §2 R-C2).
+      - name: Derived From
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [ECOS-UNDERSTANDING]
+        value_rule: list of RecordReference mappings; may be empty; R-C2 lineage sub-kind; mandatory on identity-constituting events (V-6; INV-8-4); never self-referential
+        notes: Reference block (ECOS-F:8:1 D-2 §2 R-C2).
+      - name: Source Knowledge
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-ASSERTION, FA-RELATIONSHIP, FA-RELATIONSHIP-AGGREGATE, FA-COLLECTION, FA-PERSPECTIVE, FA-LENS, FA-ENGRAM, FA-UNDERSTANDING-EVENT]
+        value_rule: list of RecordReference mappings; may be empty as carriage, but admission requires at least one entry (V-7; a record with zero source references is inadmissible — nothing describes nothing; FF-9 on violation); carries the target L1 identity unchanged; never an embedded copy (INV-8-18); never a discovery expression (INV-8-19); never a locator (INV-8-20); stale/dangling sources fail typed at use (FF-4), never repaired proactively
+        notes: Reference block, R-C1 source-knowledge references (ECOS-F:8:1 D-2 §2 R-C1). Closed target set = the F-A knowledge-family surfaces.
+      - name: Evidence
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-ASSERTION, FA-RELATIONSHIP, FA-RELATIONSHIP-AGGREGATE, FA-COLLECTION, FA-PERSPECTIVE, FA-LENS, FA-ENGRAM, FA-UNDERSTANDING-EVENT]
+        value_rule: list of RecordReference mappings; may be empty as carriage; R-C3 evidence references — what supports the claims the artefact makes; with Source Knowledge constitutes the PR-4 answer surface (FF-9 if PR-4 is unanswerable; V-7)
+        notes: Reference block (ECOS-F:8:1 D-2 §2 R-C3).
+      - name: Understanding References
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [ECOS-UNDERSTANDING]
+        value_rule: list of RecordReference mappings; may be empty; R-C2 synthesis sub-kind — an artefact that synthesises prior understanding records its inputs here; never self-referential; never a rewrite of a predecessor
+        notes: Reference block (ECOS-F:8:1 D-2 §2 R-C2 synthesis).
+      - name: Boundary References
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [FA-ENGRAM]
+        value_rule: list of RecordReference mappings; may be empty; R-C6 boundary references — outbound declarative linkage only, zero authority conferred in either direction (B-2/B-3); typed L2 references only, never an embedded copy, never a discovery expression, never a locator (B-4; INV-8-18/8-19/8-20); never construction, staging or lifecycle linkage (INV-8-15/8-17; IX-1/IX-8)
+        notes: Reference block (ECOS-F:8:1 D-2 §2 R-C6; ECOS-F:8:6 D-2 IP-2 posture).
+      - name: Replay Pins
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty mapping; R-C5 pinned replay-input carriage — every replay-required input (knowledge state, perspective, lens chain, reasoning goal, strategy, provider, provider version, model version, context — :8:0 D-7 R-2) carried as provenance or canonical digest; no unpinned ambient input exists (INV-8-21); an unpinable required input fails closed typed (INV-8-23; FF-9; FM-1) and is never approximated or substituted
+        notes: Replay-evidence block (ECOS-F:8:1 D-2 §2 R-C5; ECOS-F:8:5 D-1 §5 pinned set).
+      - name: Canonical Production Digest
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; PR-6 canonical production digest — present and verifiable at admission (V-9) and verifiable against the coerced record at Coerce; the change-detectability requirement, never a mechanism choice (ADR-0157 D-4)
+        notes: Replay-evidence block (PR-6; R-C5 digests feed PR-6; INV-8-22 comparison anchor).
+      - name: Canonical Input Digests
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty mapping; canonical digests of the pinned replay inputs, keyed by input (R-C5); integrity context feeding PR-6; consumed by replay comparison (INV-8-22) as digest anchors, never rewritten (CR-5)
+        notes: Replay-evidence block.
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: mapping; may be empty; operational metadata only, never semantic; never carries trust or governance content (INV-8-8/8-26)
+        notes: Estate-wide operational metadata surface (ADR-0140 D-2 posture).
+    invariants:
+      - id: INV-8-1
+        rule: Identity tuple exactness — `identity == {ecos/understanding, name, version}`; `name` non-empty; `version` non-empty (mechanism S; failure typed FR-CAN-1; trace ADR-0151 D-1; SP-2; ECOS-F:8:1 D-1 §4).
+      - id: INV-8-2
+        rule: '`namespace(record) == "ecos/understanding"` for every record of the class (mechanism S; failure typed; trace SP-2 AD-7).'
+      - id: INV-8-3
+        rule: Category never appears in the identity tuple; identity rendering is `ecos/understanding/<name>@<version>` (mechanism S; failure typed; trace ADR-0151 D-1; ADR-0152 D-B).
+      - id: INV-8-4
+        rule: Every identity-constituting event (namespace/name/version change) carries lineage (`supersedes` and/or `derived_from`) to the predecessor identity (mechanism S; failure typed; trace ADR-0151 D-3/D-4; V-6).
+      - id: INV-8-5
+        rule: Retirement/availability transitions never alter identity or provenance (mechanism B; failure typed; trace ADR-0151 D-6; L-5).
+      - id: INV-8-6
+        rule: The identity of an admitted record is never rewritten (declared tuple immutable) (mechanism C; failure typed; trace ADR-0151 D-3; IP-2; L-3).
+      - id: INV-8-7
+        rule: Provenance chains are append-only — for every admitted identity, no element is rewritten, reordered or deleted after admission (mechanism C; failure typed CR-5 violation; trace ADR-0157 D-6; CR-5; M6-4).
+      - id: INV-8-8
+        rule: No trust verdict, grant, interpretation or acceptance decision appears in any provenance element or any record field (mechanism C; failure typed; trace ADR-0157 D-5 MUST-NOT-travel).
+      - id: INV-8-9
+        rule: A required provenance element that is unanswerable at admission or replay fails closed (FF-9); partial lineage never lowers the carriage floor (mechanism C; failure FF-9; trace ADR-0157 D-5; :8:0 D-2 #17).
+      - id: INV-8-10
+        rule: Carried provenance is consumed read-only; no consumer mutates the chain (mechanism B; failure typed; trace ADR-0157 D-5/D-6).
+      - id: INV-8-11
+        rule: Every durable record entered the system exclusively via Construct → Ingest → Validate → Arbitrate → Coerce; no record persists outside the pipeline (mechanism B; failure typed; trace ADR-0154 D-2; ECOS-CON-ADM-01; M6-5).
+      - id: INV-8-12
+        rule: Validation failures surface typed at the earliest failing stage (mechanism B; failure typed FR-CAN-1; trace ADR-0154 D-6; ECOS-F:8:1 D-4 §3).
+      - id: INV-8-13
+        rule: Denied candidates persist nothing (mechanism B; failure typed; trace ECOS-CON-ADM-01; ECOS-F:8:1 D-4 §5).
+      - id: INV-8-14
+        rule: Every admission delta introduced by the class carries a CR-9 classification record (mechanism S; failure typed; trace D-CON-1 CR-9; M6-5, produced at ECOS-F:8:3).
+      - id: INV-8-15
+        rule: The record structure contains no Engram Construction, Engram Candidate, Engram, or construction-staging field or machinery (mechanism S; failure typed; trace B-1; AD-3; ACA-09 D-1).
+      - id: INV-8-16
+        rule: No field, output or method of the record satisfies, replaces or alters a governance decision; the record exercises no authority (mechanism S+B; failure typed; trace Understanding Boundary Clause SP-7; AD-2; M6-3).
+      - id: INV-8-17
+        rule: The record carries no evolution, maturity, dissonance, dormancy or decay machinery of its own (mechanism S; failure typed; trace L-4; ACA-09 D-4/D-5 IA-08 ownership).
+      - id: INV-8-18
+        rule: All external linkage is by typed L2 references; no embedded copy of any referenced record (mechanism S; failure typed; trace B-4; reference-not-copy; ADR-0151 D-2).
+      - id: INV-8-19
+        rule: No discovery expression is persisted in any field or reference (no wildcard/filter/expansion form stored) (mechanism S; failure typed; trace ADR-0152 D-I; M6-6).
+      - id: INV-8-20
+        rule: No persisted reference is a locator (L3); all persisted references are deterministic in intent (0..1) (mechanism S; failure typed; trace ADR-0152 D-C/D-I).
+      - id: INV-8-21
+        rule: Replay inputs are fully pinned — every replay-required input is carried as provenance (PR-3/PR-4) or canonical digest; no unpinned ambient input exists (mechanism C; failure typed FF-9 class on unpinable; trace R-2; :8:0 D-7).
+      - id: INV-8-22
+        rule: Re-execution of an Understanding Event with pinned inputs produces a byte-identical artefact (same content, same provenance chain structure, same identity semantics) (mechanism D; failure typed; trace R-1/R-5; M6-2; M6-10).
+      - id: INV-8-23
+        rule: A replay that cannot pin a required input fails closed, typed; it never approximates or substitutes inputs (mechanism B; failure typed FF-9; trace R-6).
+      - id: INV-8-24
+        rule: Replay is provider-independent — replay outcomes do not depend on which provider persistence rides on (mechanism B; failure typed; trace R-3; M6-9).
+      - id: INV-8-25
+        rule: Replay produces no governance effect and never converts a replayed artefact into an Engram; replay is an Understanding concern only (mechanism B; failure typed; trace R-4; B-1..B-3; :8:0 D-7 §4).
+      - id: INV-8-26
+        rule: Zero trust storage — no trust field, trust metadata, trust verdict or trust posture of any kind exists on the record or any cache of it (mechanism S+B; failure typed; trace AD-6; AN-1; ADR-0157).
+      - id: INV-8-27
+        rule: Trust relevant to the class is evaluated only at use (Layer B, INV-2-owned); never before, never at production, never cached (mechanism B; failure typed; trace M6-8; ECOS-CON-TRUST-01 §5; CP4-C3 lineage).
+      - id: INV-8-28
+        rule: Zero trust-propagation paths — Layer-B outcomes never travel with the artefact, in provenance, or across boundaries (mechanism B; failure typed; trace ADR-0157 D-7; GC-8; BC-4).
+      - id: INV-8-29
+        rule: No Layer-A surface is created by the class; Layer A remains admission-side and absent from the record (mechanism S; failure typed; trace ECOS-CON-TRUST-01 §3 conformant-by-absence).
+    field_derivation: complete

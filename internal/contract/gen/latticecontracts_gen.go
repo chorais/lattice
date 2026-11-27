@@ -3,6 +3,7 @@
 //
 // Provenance (WP-04 A-9):
 //   Source register:  contracts/register.yaml
+//                    contracts/families/f-ecos-understanding.yaml
 //                    contracts/families/fa-knowledge.yaml
 //                    contracts/families/fb-governance-trust-bridge.yaml
 //                    contracts/families/fc-lifecycle-preservation.yaml
@@ -20,7 +21,7 @@
 //                     provenance chain PR-1..PR-6, declared trust context;
 //                     REGISTRY-ARCHITECTURE PL-4); ADR-0153 (Registry Seam
 //                     declaration data; REGISTRY-ARCHITECTURE PL-5)
-//   Derivation:       42 class(es) field-level implemented (generated Go types, validator, fixtures); 1 class(es) determined as owing no field-level derivation (explicit recorded determination, tracked via CCR-STAGE-*)
+//   Derivation:       43 class(es) field-level implemented (generated Go types, validator, fixtures); 1 class(es) determined as owing no field-level derivation (explicit recorded determination, tracked via CCR-STAGE-*)
 //   Determinism:      no wall-clock timestamp is emitted; generation is
 //                     byte-stable so the regeneration gate diffs empty on an
 //                     unchanged Register (WP-02 §4 determinism decision,
@@ -85,6 +86,31 @@ type RecordLocator struct {
 type RecordDesignation struct {
 	Class              string `yaml:"class"`
 	SymbolicIdentifier string `yaml:"symbolic_identifier"`
+}
+
+// Understanding is the generated contract type for class ECOS-UNDERSTANDING, derived from the
+// owning determination's ratified responsibility surface. Field names are
+// the canonical contract names.
+type Understanding struct {
+	Id                         string              `yaml:"Id"`
+	Namespace                  string              `yaml:"Namespace"`
+	Name                       string              `yaml:"Name"`
+	Version                    string              `yaml:"Version"`
+	UnderstandingResults       []map[string]any    `yaml:"Understanding Results"`
+	UnderstandingCandidates    []map[string]any    `yaml:"Understanding Candidates"`
+	UnderstandingSignals       []map[string]any    `yaml:"Understanding Signals"`
+	Authority                  string              `yaml:"Authority"`
+	Provenance                 map[string]any      `yaml:"Provenance"`
+	Supersedes                 []RecordReference   `yaml:"Supersedes"`
+	DerivedFrom                []RecordReference   `yaml:"Derived From"`
+	SourceKnowledge            []RecordReference   `yaml:"Source Knowledge"`
+	Evidence                   []RecordReference   `yaml:"Evidence"`
+	UnderstandingReferences    []RecordReference   `yaml:"Understanding References"`
+	BoundaryReferences         []RecordReference   `yaml:"Boundary References"`
+	ReplayPins                 map[string]any      `yaml:"Replay Pins"`
+	CanonicalProductionDigest  string              `yaml:"Canonical Production Digest"`
+	CanonicalInputDigests      map[string]any      `yaml:"Canonical Input Digests"`
+	Metadata                   map[string]any      `yaml:"Metadata"`
 }
 
 // Assertion is the generated contract type for class FA-ASSERTION, derived
@@ -830,6 +856,33 @@ type classContract struct {
 
 // classRegistry is generated contract data — the Register as data.
 var classRegistry = map[string]classContract{
+	"ECOS-UNDERSTANDING": {
+		ClassID: "ECOS-UNDERSTANDING",
+		Namespace: "ECOS",
+		Name: "UNDERSTANDING",
+		IdentityField: "Id",
+		Fields: []fieldContract{
+			{Name: "Id", Type: "Identifier", ExactlyOne: true},
+			{Name: "Namespace", Type: "Text", ExactlyOne: true},
+			{Name: "Name", Type: "Text", ExactlyOne: true},
+			{Name: "Version", Type: "Text", ExactlyOne: true},
+			{Name: "Understanding Results", Type: "Sequence", ElementType: "StructuredRecord"},
+			{Name: "Understanding Candidates", Type: "Sequence", ElementType: "StructuredRecord"},
+			{Name: "Understanding Signals", Type: "Sequence", ElementType: "StructuredRecord"},
+			{Name: "Authority", Type: "Text", ExactlyOne: true},
+			{Name: "Provenance", Type: "StructuredRecord", ExactlyOne: true},
+			{Name: "Supersedes", Type: "RecordReferenceSet", TypedTargets: []string{"ECOS-UNDERSTANDING"}},
+			{Name: "Derived From", Type: "RecordReferenceSet", TypedTargets: []string{"ECOS-UNDERSTANDING"}},
+			{Name: "Source Knowledge", Type: "RecordReferenceSet", TypedTargets: []string{"FA-ASSERTION", "FA-RELATIONSHIP", "FA-RELATIONSHIP-AGGREGATE", "FA-COLLECTION", "FA-PERSPECTIVE", "FA-LENS", "FA-ENGRAM", "FA-UNDERSTANDING-EVENT"}},
+			{Name: "Evidence", Type: "RecordReferenceSet", TypedTargets: []string{"FA-ASSERTION", "FA-RELATIONSHIP", "FA-RELATIONSHIP-AGGREGATE", "FA-COLLECTION", "FA-PERSPECTIVE", "FA-LENS", "FA-ENGRAM", "FA-UNDERSTANDING-EVENT"}},
+			{Name: "Understanding References", Type: "RecordReferenceSet", TypedTargets: []string{"ECOS-UNDERSTANDING"}},
+			{Name: "Boundary References", Type: "RecordReferenceSet", TypedTargets: []string{"FA-ENGRAM"}},
+			{Name: "Replay Pins", Type: "StructuredRecord", ExactlyOne: true},
+			{Name: "Canonical Production Digest", Type: "Text", ExactlyOne: true},
+			{Name: "Canonical Input Digests", Type: "StructuredRecord", ExactlyOne: true},
+			{Name: "Metadata", Type: "Metadata", ExactlyOne: true},
+		},
+	},
 	"FA-ASSERTION": {
 		ClassID: "FA-ASSERTION",
 		Namespace: "FA",

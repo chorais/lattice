@@ -1978,7 +1978,7 @@ func validateRegister(src *ContractSource) error {
 // familyPrefix returns the family prefix carried by a register class ID,
 // or the empty string when the ID carries none.
 func familyPrefix(classID string) string {
-	for _, p := range []string{"FABRIC-", "FA-", "FB-", "FC-", "FD-", "FE-", "FF-"} {
+	for _, p := range []string{"FABRIC-", "FA-", "FB-", "FC-", "FD-", "FE-", "FF-", "ECOS-"} {
 		if strings.HasPrefix(classID, p) {
 			return p
 		}

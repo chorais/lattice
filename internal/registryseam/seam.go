@@ -252,7 +252,7 @@ func New(src *registergen.ContractSource) (*Seam, error) {
 
 // familyPrefix returns the family prefix carried by a register class ID.
 func familyPrefix(classID string) string {
-	for _, p := range []string{"FABRIC-", "FA-", "FB-", "FC-", "FD-", "FE-", "FF-"} {
+	for _, p := range []string{"FABRIC-", "FA-", "FB-", "FC-", "FD-", "FE-", "FF-", "ECOS-"} {
 		if strings.HasPrefix(classID, p) {
 			return p
 		}
