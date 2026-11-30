@@ -66,12 +66,12 @@ func TestCorpusClassificationIntegrity(t *testing.T) {
 	e := newTestEngine(t)
 	c := e.Corpus()
 	s := c.Stats()
-	if s.Classes != 44 || s.Implemented != 43 || s.Determined != 1 {
-		t.Fatalf("class totals: classes=%d implemented=%d determined=%d, want 44/43/1",
+	if s.Classes != 46 || s.Implemented != 45 || s.Determined != 1 {
+		t.Fatalf("class totals: classes=%d implemented=%d determined=%d, want 46/45/1",
 			s.Classes, s.Implemented, s.Determined)
 	}
-	if s.Invariants != 288 {
-		t.Fatalf("invariants=%d, want 288", s.Invariants)
+	if s.Invariants != 319 {
+		t.Fatalf("invariants=%d, want 319", s.Invariants)
 	}
 	want := map[InvKind]int{
 		KindIdentity:      36,
@@ -79,7 +79,7 @@ func TestCorpusClassificationIntegrity(t *testing.T) {
 		KindEpistemicKey:  4,
 		KindMinimumRefs:   2,
 		KindCorpusUnique:  1,
-		KindDoctrineBound: 238,
+		KindDoctrineBound: 269,
 	}
 	got := map[InvKind]int{
 		KindIdentity: s.Identity, KindRefNoEmbed: s.RefNoEmbed,
@@ -105,8 +105,8 @@ func TestCorpusClassificationIntegrity(t *testing.T) {
 			rows++
 		}
 	}
-	if rows != 288 {
-		t.Fatalf("matrix rows=%d, want 288", rows)
+	if rows != 319 {
+		t.Fatalf("matrix rows=%d, want 319", rows)
 	}
 }
 

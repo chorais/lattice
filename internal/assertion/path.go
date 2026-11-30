@@ -99,6 +99,28 @@ func (p *Path) Exists(id string) (bool, error) {
 	return p.store.Exists(store.RecordRef{Class: ClassAssertion, ID: id})
 }
 
+// Enumerate lists the persisted assertions in the canonical enumeration
+// order (the certified Scoped Read-Path Enumeration posture, ECOS-F:6).
+// Read-only; a class with no persisted records yields an empty set. Additive
+// accessor (CR-9 delta register, ECOS-F:9:4): consumes the provider's
+// declared enumeration surface, never widens it; no semantics of the
+// certified assertion estate change.
+func (p *Path) Enumerate() ([]gen.Assertion, error) {
+	refs, err := p.store.Enumerate(ClassAssertion)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]gen.Assertion, 0, len(refs))
+	for _, r := range refs {
+		rec, err := p.Retrieve(r.ID)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, rec)
+	}
+	return out, nil
+}
+
 // Supersede expresses an assertion update (TA-05 D-6 AQ-3 disposition):
 // admitted assertions are immutable. An update is a NEW assertion record
 // whose Supersedes reference includes the prior record. The prior record is

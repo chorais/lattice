@@ -1,0 +1,431 @@
+# Family F-ECOS-R — ECOS Re-Evaluation and Lifecycle Services
+#
+# Owner:            AUTHORITY-ECOS-F-9-4-COMMISSION-01 (RE-EVALUATE Engine
+#                   Realisation); governing specification estate accepted by
+#                   AUTHORITY-ECOS-F-9-2-REVIEW-01 (REQ-9-01..REQ-9-10;
+#                   RI-1..RI-6; A-1..A-7; RO-1..RO-5; PO-1..PO-10; LC-1..LC-6;
+#                   NSR-1..NSR-7) and AUTHORITY-ECOS-F-9-3-REVIEW-01
+#                   (lifecycle machinery, Understanding integration contracts,
+#                   certification mapping CEM-9-1..CEM-9-5 / CD-9-1..CD-9-10,
+#                   evidence architecture EV-9-B/X/C/V).
+# Derivation basis: field-level derivation from the completed ECOS-F:9
+#                   specification estate (AUTHORITY-ECOS-F-9-3-REVIEW-01 AD-9:
+#                   SPECIFICATION COMPLETE). Realisation is authorised by
+#                   AUTHORITY-ECOS-F-9-4-COMMISSION-01 (S-1 engine side only)
+#                   and AUTHORITY-ECOS-F-9-5-COMMISSION-01 (S-2 lifecycle
+#                   machinery and S-3 Understanding integration; class
+#                   ECOS-LIFECYCLE added at ECOS-F:9:5, additive in-14).
+#                   No ADR is amended; the Registry Architecture estate is
+#                   consumed unchanged; SI-1 remains binding
+#                   (AUTHORITY-RC-9-0-1-DISPOSITION-01).
+# Generation:       ECOS-REEVAL is field-level implemented and active as of
+#                   ECOS-F:9:4; ECOS-LIFECYCLE is field-level implemented and
+#                   active as of ECOS-F:9:5. Family id F-ECOS-R is a new
+#                   family file; the family prefix ECOS- is already carried
+#                   by the seam/register machinery prefix sets (additive
+#                   in-Revision-14 amendment, Revision 14 remains the
+#                   governing baseline; never re-baselined).
+#
+# Class-contract notes (ECOS-F:9:2 D-1/D-2/D-3 structure, consumed):
+#   - Identity block: declared tuple {Namespace, Name, Version}; namespace
+#     fixed to `ecos/reeval` (PROPOSED registration posture — the value
+#     carries the namespace string; actual namespace registration is an
+#     Authority act and is NOT self-authorised by ECOS-F:9:4;
+#     AUTHORITY-ECOS-F-9-2-REVIEW-01 AD-9).
+#   - Request block: Trigger Origin and Pinned Inputs (RI-1..RI-6 inputs,
+#     A-1..A-7 admissibility; typed references, never inline values —
+#     REQ-9-02; INV-9-3/9-15).
+#   - Outcome block: closed outcome space RO-1..RO-5 (REQ-9-10; NSR-7);
+#     zero grant paths (REQ-9-05; SR-1) — the record never grants, decides
+#     or enacts reconsideration (INV-9-6; reconsideration remains
+#     exclusively a governance act, AUTHORITY-ECOS-F-9-2-REVIEW-01 AD-8).
+#   - Governance-routing block: routing data only, never execution
+#     (REQ-9-04; lifecycle-internal orchestration IN, general-purpose
+#     orchestration OUT — AUTHORITY-ECOS-F-9-1-REVIEW-01 AD-7/AD-8).
+#   - Replay block: fully pinned replay context including explicit
+#     nil-resolver support (VL-9 disposition posture), canonical evaluation
+#     digest as the INV-9-9 comparison anchor; replay re-derives, never
+#     rewrites.
+#   - Provenance block: PR-1..PR-6 carriage, append-only (CR-5), consumed
+#     read-only; no trust content of any kind (INV-9-8/9-13).
+#   - Absence guarantees: no trust fields, no machinery of its own, no
+#     Layer-A surface, no distributed-execution machinery (BX-9-1..BX-9-9;
+#     SR-1..SR-7; INV-9-10/9-14).
+
+family:
+  id: F-ECOS-R
+  name: ECOS Re-Evaluation and Lifecycle Services
+  owning_adr: AUTHORITY-ECOS-F-9-4-COMMISSION-01 (RE-EVALUATE Engine Realisation) and AUTHORITY-ECOS-F-9-5-COMMISSION-01 (Lifecycle Machinery and Integration Realisation; no owning ADR — ECOS authority determinations govern; SI-1 remains binding per AUTHORITY-RC-9-0-1-DISPOSITION-01)
+  class_count_declared: 2
+
+classes:
+
+  - id: ECOS-REEVAL
+    name: Re-Evaluation Record
+    status: field-level-implemented
+    generation: active
+    owning_adr: ECOS-F:9:2 D-1..D-8 (RE-EVALUATE specification estate); ECOS-F:9:3 D-1..D-8 (lifecycle machinery, integration contracts, certification mapping, evidence architecture)
+    owning_determination: >-
+      AUTHORITY-M-7-DEFINITION-01 (governing definition of M-7 Governed
+      Re-Evaluation Operational; M7-1..M7-10 achievement conditions);
+      AUTHORITY-ECOS-F-9-1-REVIEW-01 (ratified perimeter S-1..S-4, exclusions
+      BX-9-1..BX-9-9, separation requirements SR-1..SR-7, aggregation-risk
+      register R-AGG-1..R-AGG-5; lifecycle-internal orchestration IN,
+      general-purpose orchestration OUT); AUTHORITY-ECOS-F-9-2-REVIEW-01
+      (REQ-9-01..REQ-9-10 adopted as governing RE-EVALUATE requirements;
+      RI-1..RI-6 / A-1..A-7 input model; RO-1..RO-5 / PO-1..PO-10 closed
+      outcome model; LC-1..LC-6 lifecycle model; NSR-1..NSR-7 normative
+      constraints; REQ-9-05 Zero Grant Paths as the authoritative realisation
+      of SR-1; reconsideration exclusively a governance act); 
+      AUTHORITY-ECOS-F-9-3-REVIEW-01 (lifecycle machinery ST-9/SA-9/SIF-9/
+      SCR-9, SCH-9/TRG-9/TC-9/RIC-9, review/projection/progression RVW-9/
+      RST-9/PRJ-9/SPR-9; Understanding integration contracts UCC-9/LIC-9/
+      BPC-9/UIO-9; certification mapping CEM-9-1..CEM-9-5, CD-9-1..CD-9-10,
+      AE-9; evidence architecture EV-9-B/X/C/V); AUTHORITY-RC-9-0-1-
+      DISPOSITION-01 (SI-1 remains binding; M-7 shall not require distributed
+      execution; governed consumption of distributedly-originating artefacts
+      permitted).
+    derivation_source: >-
+      ECOS-F:9:2 D-1 (RE-EVALUATE concept model), D-2 (input model RI-1..RI-6,
+      A-1..A-7), D-3 (outcome model RO-1..RO-5, PO-1..PO-10, closed outcome
+      space; silence never an outcome), D-4 (lifecycle model LC-1..LC-6), D-5
+      (constraint model NSR-1..NSR-7 mapping SR-1..SR-7 and BX-9-1..BX-9-9),
+      D-6 (M7-1..M7-10 mapping); ECOS-F:9:3 D-1..D-3 (lifecycle machinery
+      specifications consumed by the engine as data contracts only), D-4
+      (Understanding integration contracts UCC-9-1..UCC-9-7, LIC-9-1..LIC-9-6,
+      BPC-9-1..BPC-9-6, UIO-9-1..UIO-9-4), D-5 (certification mapping CEM-9-1..
+      CEM-9-5), D-7 (evidence architecture EV-9-B/X/C/V; FCQR-8-04/8-06/8-08 as
+      design guidance only). Realised by ECOS-F:9:4
+      (AUTHORITY-ECOS-F-9-4-COMMISSION-01, engine side only; S-2/S-3
+      lifecycle machinery realisation deferred to ECOS-F:9:5).
+    classification:
+      grade: full
+      basis: >-
+        Field-level derivation from the completed ECOS-F:9 specification
+        estate (AUTHORITY-ECOS-F-9-3-REVIEW-01 AD-9: specification complete),
+        realised under ECOS-F:9:4. Consumes the certified Registry
+        Architecture and the accepted ECOS-F:8 estate unchanged; amends no
+        ADR, no D-CON determination, no BX-9 exclusion, no SR requirement,
+        no M-7 definition and no accepted ECOS-F:8/F:9 baseline
+        (AC-9-4-18).
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Namespace
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; fixed to `ecos/reeval` (REQ-9-01; INV-9-2); PROPOSED registration posture — actual namespace registration is an Authority act, never self-authorised (AUTHORITY-ECOS-F-9-2-REVIEW-01 AD-9); category never appears in the identity tuple (INV-9-1)
+        notes: Identity block. Declared tuple {Namespace, Name, Version}; V-1 exactness (INV-9-1).
+      - name: Name
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; names the re-evaluation record within the namespace
+        notes: Identity block; a new version is a new identity, never a rewrite.
+      - name: Version
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; part of identity; identity-constituting change produces a new identity
+        notes: Identity block; identity events carry lineage (INV-9-7).
+      - name: Trigger Origin
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [ECOS-UNDERSTANDING, FA-ASSERTION, FB-GOVERNANCE-RECORDS, FF-EVOLUTION-CANDIDATE, ECOS-LIFECYCLE]
+        value_rule: RecordReference mapping {target_class, identifier}; exactly one; the certified record that triggered this re-evaluation (RI-1..RI-6 input model; REQ-9-02); typed reference only — never an embedded copy, never a discovery expression, never a locator (INV-9-15); dangling/stale triggers fail closed typed at admission and use (A-1; REQ-9-10)
+        notes: Request block (ECOS-F:9:2 D-2 §RI). Closed target set = the currently registered input-class surfaces; RI-4 (lifecycle events) is carried by ECOS-LIFECYCLE (registered at ECOS-F:9:5, additive in-Revision-14); RI-5 (stimulus events) has no register class and fails closed typed if referenced (documented honest fail-closed realisation; stimuli materialise as ECOS-LIFECYCLE records per SCR-9-2). Note corrected at ECOS-F:9:5 under CR-9-1 (AUTHORITY-ECOS-F-9-4-REVIEW-01) — the prior note mislabelled RI-4 as execution outcomes and RI-5 as determinations; the governing specification estate (RI-2 execution outcomes, RI-3 determinations, RI-4 lifecycle events, RI-5 stimulus events) is authoritative. Administrative correction only; no doctrinal interpretation is altered.
+      - name: Pinned Inputs
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [ECOS-UNDERSTANDING, FA-ASSERTION, FB-GOVERNANCE-RECORDS, FF-EVOLUTION-CANDIDATE, ECOS-LIFECYCLE]
+        value_rule: list of RecordReference mappings; may be empty as carriage, but admission requires at least one entry (A-5 inputs-bound provenance element; a re-evaluation with zero pinned inputs is inadmissible — FF-9 on violation); ordered list = the pinned ordered input set (REQ-9-03 determinism basis); typed references only, never inline values (REQ-9-02; INV-9-3); never an embedded copy, never a discovery expression, never a locator (INV-9-15)
+        notes: Request block (ECOS-F:9:2 D-2 §A). The deterministic evaluation basis is the ordered pinned set, never ambient state (INV-9-4; A-4 read-only consumption).
+      - name: Requested Scope
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty mapping; declares the evaluated surface scope of the request (determinations, assessments, execution outcomes or lifecycle states to be examined for reconsideration-worthiness); descriptive declaration only — the scope never itself decides anything (REQ-9-05; INV-9-6); may carry a `review` element naming a review-due surface (E2 evaluation rule)
+        notes: Request block (ECOS-F:9:2 D-1 §responsibility).
+      - name: Outcome Class
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; closed vocabulary exactly one of {RO-1 re-evaluation proposal, RO-2 re-evaluation record outcome, RO-3 no-reconsideration outcome, RO-4 lifecycle routing recommendation, RO-5 typed evaluation failure} (REQ-9-10; NSR-7); any value outside the closed set is inadmissible (INV-9-12); exactly one RO-2 record outcome exists per evaluated request (INV-9-12)
+        notes: Outcome block (ECOS-F:9:2 D-3). Closed outcome space; silence is never an outcome; uncovered conditions resolve through typed failure (RO-5), never implicit grant behaviour (AUTHORITY-ECOS-F-9-2-REVIEW-01 RF-5).
+      - name: Evaluation Basis
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty mapping; records the deterministic estate-grounded rules applied to the pinned inputs and the derivation of the outcome (E1 successor rule, E2 review-due rule, E3 default outcome at ECOS-F:9:4); fully deterministic for equivalent pinned inputs (REQ-9-03; INV-9-4); records no trust verdict and no grant (INV-9-13)
+        notes: Outcome block (ECOS-F:9:2 D-3 §derivation). Engine rules are estate-grounded and deterministic; no scheduler, clock or ambient input participates (A-4).
+      - name: Governance Routing Record
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty mapping; data-only routing payload — names the certified governance path destination and the proposal/routing/review payloads generated for governance consumption (REQ-9-04); never executes governance, never mutates governance state, never enacts reconsideration (REQ-9-05; INV-9-6; reconsideration remains exclusively a governance act — AUTHORITY-ECOS-F-9-2-REVIEW-01 AD-8)
+        notes: Governance-routing block (REQ-9-04 Governance Routing; REQ-9-05 Zero Grant Paths). Generation without execution; zero authority mutation paths (T-GOLD-3).
+      - name: Replay Context
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty mapping; pinned replay-input carriage for the evaluation — every replay-required input (trigger state, pinned ordered input set digests, scope content, evaluation-rule set, resolver state) carried as provenance or canonical digest; resolver-state pinning explicitly supports a nil-resolver posture (nil is a pinned, replayable value — VL-9 disposition, AUTHORITY-VL-9-DISPOSITION-01); no unpinned ambient input exists (INV-9-16); an unpinable required input fails closed typed and is never approximated or substituted (REQ-9-10)
+        notes: Replay block (REQ-9-08 Pinned Replay; :9:3 D-7 EV-9-V posture). Re-evaluation consumes the certified replay estate; it never recreates replay machinery (AUTHORITY-ECOS-F-9-4-COMMISSION-01 D-6).
+      - name: Canonical Evaluation Digest
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; canonical evaluation digest — present and verifiable at admission and verifiable against the coerced record at Coerce; the comparison anchor for replay re-execution (INV-9-9); excluded from the digest input surface itself
+        notes: Replay block (PR-6 analogue; INV-9-9). Digest presence is demonstrated at ECOS-F:9:4; digest-correctness depth follows the narrowed posture carried forward from AUTHORITY-VL-10-DISPOSITION-01.
+      - name: Authority
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; PR-1 producing-authority origin declaration (the producing re-evaluation execution's authority — the record never asserts knowledge or exercises authority itself), PR-2 ECOS-governed domain designation carried in the record (never encoded into the namespace string), PR-5 direct-authority declaration (no delegation exists; RC-5 posture)
+        notes: Provenance block (PR-1/PR-2/PR-5 carriage). Deliberately typed Text (NOT StructuredRecord) — the class carries no Authority StructuredRecord surface, so no Layer-A authority-claim surface is created (INV-9-14; :8:3 D-3 Δ8 posture carried forward).
+      - name: Provenance
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty mapping; carries the PR-2..PR-6 provenance-chain carriage elements (PR-1 is answered by the Authority field) including the A-5 inputs-bound element binding the pinned ordered input set; complete and answerable at admission (V-2; FF-9 on any unanswerable floor element); append-only per CR-5 (INV-9-7); consumed read-only (A-4); never carries a trust verdict, grant, interpretation or acceptance decision (INV-9-13)
+        notes: Provenance block (ECOS-F:9:2 D-5; :8:4 carriage model consumed unchanged).
+      - name: Supersedes
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [ECOS-REEVAL]
+        value_rule: list of RecordReference mappings; may be empty; lineage sub-kind; mandatory on identity-constituting events (INV-9-7); never self-referential; a new version is a new identity, never a rewrite
+        notes: Reference block, lineage. ECOS-REEVAL-only targets.
+      - name: Derived From
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [ECOS-REEVAL]
+        value_rule: list of RecordReference mappings; may be empty; lineage sub-kind; never self-referential
+        notes: Reference block, lineage. ECOS-REEVAL-only targets.
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: mapping; may be empty; operational metadata only, never semantic; never carries trust or governance content (INV-9-13)
+        notes: Estate-wide operational metadata surface (ADR-0140 D-2 posture).
+    invariants:
+      - id: INV-9-1
+        rule: Re-evaluation identity tuple exactness — `identity == {ecos/reeval, name, version}`; `name` non-empty; `version` non-empty (mechanism S; failure typed; trace ECOS-F:9:2 D-1; V-1; :8:1 D-4 posture).
+      - id: INV-9-2
+        rule: The re-evaluation capability is exercised only against certified-path records — every Trigger Origin and Pinned Inputs target is a certified register class consumed through the certified Registry Seam; no uncertified input path exists (mechanism S; failure typed; trace REQ-9-01; A-1; ECOS-F:9:2 D-2).
+      - id: INV-9-3
+        rule: Re-evaluation inputs are provenance-carrying typed references — trigger and pinned inputs are carried as RecordReference mappings bound in provenance (A-5), never as inline values or embedded payloads (mechanism S; failure typed; trace REQ-9-02; A-2; A-5).
+      - id: INV-9-4
+        rule: Determinism — equivalent requests with identical pinned inputs produce identical outcomes and byte-identical records; no ambient, scheduler, clock or provider-dependent input participates in evaluation (mechanism D; failure typed; trace REQ-9-03; M7-3; T-GOLD-2).
+      - id: INV-9-5
+        rule: Every re-evaluation outcome records a governance routing entry naming the certified governance path destination; no outcome is emitted without routing data (mechanism S; failure typed; trace REQ-9-04; M7-8; T-INT-3).
+      - id: INV-9-6
+        rule: Zero grant paths — no field, outcome, output or method of the class grants, determines, authorises, enacts reconsideration or mutates governance, determination, lifecycle or authority state; the class generates routing data only (mechanism S+B; failure typed; trace REQ-9-05; SR-1; M7-2 lineage Assessment-Never-Grants → Re-Evaluation-Never-Grants → Governance-Determines).
+      - id: INV-9-7
+        rule: Provenance chains and lineage are append-only — for every admitted re-evaluation identity, no provenance element is rewritten, reordered or deleted after admission; identity-constituting events carry lineage to the predecessor identity (mechanism C; failure typed CR-5 violation; trace CR-5; REQ-9-06; M7-4).
+      - id: INV-9-8
+        rule: Trust relevant to re-evaluation is evaluated only at use (Layer B, consumed from the certified understanding estate); never before evaluation, never cached, never persisted (mechanism B; failure typed; trace REQ-9-07; M7-5; ECOS-CON-TRUST-01 §5 lineage).
+      - id: INV-9-9
+        rule: Replay doctrine — re-execution of an evaluated request with pinned replay inputs reproduces the outcome and re-produced record, compared against the Canonical Evaluation Digest; replay divergence fails closed typed and is never retried, degraded or repaired (mechanism D; failure typed; trace REQ-9-08; M7-6; FM-1..FM-5 lineage; VL-10 narrowed digest posture).
+      - id: INV-9-10
+        rule: Governed consumption only — inputs of distributed origin are consumed through the certified seam as governed artefacts; the class creates no distributed execution, distributed runtime, federation or mesh-propagation machinery of any kind (mechanism S; failure typed; trace REQ-9-09; BX-9-1 as clarified by AUTHORITY-ECOS-F-9-1-REVIEW-01 AD-4; SI-1; M7-9).
+      - id: INV-9-11
+        rule: Fail-closed completeness — every evaluated request resolves to exactly one outcome in the closed outcome space; uncovered conditions resolve through typed failure (RO-5), never silence, never implicit grant behaviour (mechanism B; failure typed; trace REQ-9-10; NSR-7; M7-3).
+      - id: INV-9-12
+        rule: Closed outcome space — Outcome Class carries exactly one value from {RO-1, RO-2, RO-3, RO-4, RO-5}; any other value is inadmissible; exactly one RO-2 record outcome exists per evaluated request (mechanism S; failure typed; trace ECOS-F:9:2 D-3; PO-1..PO-10).
+      - id: INV-9-13
+        rule: No trust verdict, grant, acceptance decision or governance determination appears in any field, provenance element or routing payload of the record (mechanism S+B; failure typed; trace ADR-0157 D-5 MUST-NOT-travel lineage; :8:6 INV-8-8 analogue; SR-3).
+      - id: INV-9-14
+        rule: The record structure contains no machinery of its own — no scheduling engine, no stimulus engine, no projection engine, no lifecycle-state mutation machinery, no Engram construction or staging machinery, and no Layer-A authority-claim surface; lifecycle machinery is owned by S-2 (ECOS-F:9:5), never by the record (mechanism S; failure typed; trace BX-9-2..BX-9-9; SR-4; :8:1 INV-8-15/8-26/8-29 analogues).
+      - id: INV-9-15
+        rule: All external linkage is by typed references — Trigger Origin and Pinned Inputs and lineage references carry RecordReference mappings only; no embedded copy of any referenced record, no persisted discovery expression, no persisted locator (mechanism S; failure typed; trace REQ-9-02; A-2; B-4 lineage; :8:1 INV-8-18/8-19/8-20 analogues).
+      - id: INV-9-16
+        rule: Replay inputs are fully pinned — every replay-required input is carried in the Replay Context as provenance or canonical digest, including an explicitly pinned resolver state in which nil-resolver is a valid pinned value; no unpinned ambient input exists; an unpinable required input fails closed typed and is never approximated or substituted (mechanism C; failure typed FF-9 class; trace REQ-9-08; :8:1 INV-8-21/8-23 analogues; AUTHORITY-VL-9-DISPOSITION-01).
+      - id: INV-9-17
+        rule: Every durable re-evaluation record entered the system exclusively via Construct → Ingest → Validate → Arbitrate → Coerce through the certified admission pipeline; no record persists outside the pipeline (mechanism B; failure typed; trace ADR-0154 D-2 lineage; :8:1 INV-8-11 analogue; M6-5).
+    field_derivation: complete
+
+  - id: ECOS-LIFECYCLE
+    name: Lifecycle Machinery Record
+    status: field-level-implemented
+    generation: active
+    owning_adr: ECOS-F:9:3 D-1..D-4 (lifecycle machinery, integration contracts and evidence architecture specification estate); realised under ECOS-F:9:5 (AUTHORITY-ECOS-F-9-5-COMMISSION-01 — S-2 Lifecycle Machinery and S-3 Understanding integration)
+    owning_determination: >-
+      AUTHORITY-M-7-DEFINITION-01 (M7-8 governed and auditable lifecycle
+      progression is the principal ECOS-F:9:5 realisation target);
+      AUTHORITY-ECOS-F-9-1-REVIEW-01 (ratified perimeter S-1..S-4; boundary
+      exclusions BX-9-1..BX-9-9; separation requirements SR-1..SR-7;
+      aggregation-risk register R-AGG-1..R-AGG-5; lifecycle-internal
+      orchestration IN, general-purpose orchestration OUT); 
+      AUTHORITY-ECOS-F-9-3-REVIEW-01 (stimulus specification ST-9-1..ST-9-7,
+      SA-9-1..SA-9-7, SIF-9-1..SIF-9-6, SCR-9-1..SCR-9-7; scheduling
+      specification SCH-9-1..SCH-9-5, TRG-9-1..TRG-9-5, TC-9-1..TC-9-6,
+      RIC-9-1..RIC-9-6; review/projection/progression specification RVW-9-1..
+      RVW-9-6, RST-9-1..RST-9-5, PRJ-9-1..PRJ-9-6, SPR-9-1..SPR-9-6;
+      Understanding integration contracts UCC-9-1..UCC-9-7, LIC-9-1..LIC-9-6,
+      BPC-9-1..BPC-9-6, UIO-9-1..UIO-9-4; evidence architecture EV-9-B/X/C);
+      AUTHORITY-RC-9-0-1-DISPOSITION-01 (SI-1 remains binding; M-7 shall not
+      require distributed execution).
+    derivation_source: >-
+      ECOS-F:9:3 D-1 (stimulus specification — closed seven-class stimulus
+      space, admissibility, identity and consumption rules), D-2 (scheduling
+      and trigger specification — declarative predicates, declared-not-coded
+      triggers, timing when-never-whether/what, invocation conditions), D-3
+      (review, projection and state-progression specification — review
+      instances as provenance-carrying records, transitions as appended
+      records, read-only projections, two-tier progression), D-4
+      (Understanding integration contracts UCC-9/LIC-9/BPC-9/UIO-9), D-7
+      (evidence model outline — EV-9-B-4/EV-9-B-5/EV-9-X-1/EV-9-X-2/
+      EV-9-X-3 and EV-9-C-2/EV-9-C-3 completion). Realised by ECOS-F:9:5
+      (AUTHORITY-ECOS-F-9-5-COMMISSION-01) upon the accepted ECOS-REEVAL
+      engine (ECOS-F:9:4). Namespace ecos/lifecycle carries a PROPOSED
+      registration posture only — actual namespace registration is an
+      Authority act, never self-authorised (AUTHORITY-ECOS-F-9-2-REVIEW-01
+      AD-9 posture; AUTHORITY-ECOS-F-9-4-REVIEW-01 namespace precedent).
+    classification:
+      grade: full
+      basis: >-
+        Field-level derivation from the completed ECOS-F:9 specification
+        estate (AUTHORITY-ECOS-F-9-3-REVIEW-01 AD-9: specification complete),
+        realised under ECOS-F:9:5 as the second class of family F-ECOS-R,
+        additive in-Revision-14. Consumes the certified Registry Architecture,
+        the accepted ECOS-REEVAL engine and the accepted ECOS-F:8 estate
+        unchanged; amends no ADR, no D-CON determination, no BX-9 exclusion,
+        no SR requirement, no M-7 definition and no accepted ECOS-F:8/F:9
+        baseline (AC-9-5-18).
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: IR-1 identity field.
+      - name: Namespace
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; fixed to `ecos/lifecycle` (INV-9-L1); PROPOSED registration posture — actual namespace registration is an Authority act, never self-authorised (AUTHORITY-ECOS-F-9-2-REVIEW-01 AD-9 posture); category never appears in the identity tuple (INV-9-L1)
+        notes: Identity block. Declared tuple {Namespace, Name, Version}; V-1 exactness (INV-9-L1).
+      - name: Name
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; names the lifecycle machinery record within the namespace
+        notes: Identity block; a new version is a new identity, never a rewrite.
+      - name: Version
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; part of identity; identity-constituting change produces a new identity
+        notes: Identity block.
+      - name: Record Kind
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; closed vocabulary exactly one of {STIMULUS-RECORD, REVIEW-INSTANCE, REVIEW-TRANSITION, ROUTING-RESULT, SCHEDULE-HISTORY-RECORD, PROJECTION-MAINTENANCE-RECORD}; any value outside the closed set is inadmissible (INV-9-L2)
+        notes: Machinery-kind block (ECOS-F:9:3 D-1..D-3). Closed vocabulary enforced at the path layer (ECOS-REEVAL Outcome Class pattern).
+      - name: Lifecycle State
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; closed vocabulary exactly one of {RST-9-1-OPENED, RST-9-2-INPUTS-ASSEMBLED, RST-9-3-EVALUATED, RST-9-4-ROUTED, RST-9-5-CLOSED, NOT-APPLICABLE}; kind-consistency enforced — REVIEW-INSTANCE opens at RST-9-1-OPENED, REVIEW-TRANSITION carries the post-transition state, ROUTING-RESULT carries RST-9-4-ROUTED, remaining kinds carry NOT-APPLICABLE (INV-9-L3)
+        notes: Lifecycle-state block (ECOS-F:9:3 D-3 §RST). Closed progression space RST-9-1..RST-9-5; monotonic, no reversal (SPR-9-4; INV-9-L12); transitions are appended records, never authority effects (RST-9-A; INV-9-L4).
+      - name: Subject Reference
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [ECOS-UNDERSTANDING, FA-ASSERTION, FB-GOVERNANCE-RECORDS, FF-EVOLUTION-CANDIDATE, ECOS-REEVAL, ECOS-LIFECYCLE]
+        value_rule: RecordReference mapping {target_class, identifier}; exactly one; the certified record that is the subject of this machinery record (UCC-9 typed-reference consumption; LIC-9-1 — lifecycle records enter re-evaluation exclusively as RI-4 inputs); typed reference only — never an embedded copy, never a discovery expression, never a locator (INV-9-L6); dangling/stale subjects fail closed typed at admission and use (A-1 posture)
+        notes: Subject block (ECOS-F:9:3 D-4). Closed target set = the certified input-class surfaces plus the two F-ECOS-R machinery surfaces.
+      - name: Requested Scope
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty mapping; declares the evaluation scope pinned at review opening (RVW-9-5 — scope pinned at opening, never widened); descriptive declaration only — the scope never itself decides anything (INV-9-L4)
+        notes: Scope block (ECOS-F:9:3 D-3 §RVW).
+      - name: Lifecycle Payload
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty mapping; kind-specific machinery content — stimulus identity and consumption result (SIF-9/SCR-9), schedule and trigger binding declaration (SCH-9/TRG-9), review transition or evaluation-outcome reference (RVW-9), projection maintenance action (PRJ-9), progression chain position (SPR-9); never carries a trust verdict, grant, acceptance decision or governance determination (INV-9-L8)
+        notes: Machinery-content block (ECOS-F:9:3 D-1..D-3).
+      - name: Issuance Sequence
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; monotonic issuance ordinal within the machinery surface — consumed in strict order, never reordered (SCR-9-6; INV-9-L12); participates in the stimulus idempotency identity (SIF-9-4)
+        notes: Consumption block (ECOS-F:9:3 D-1 §SCR). Monotonic consumption order is pinned content; wall-clock never participates.
+      - name: Recorded At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: pinned provenance timestamp only — recorded at admission and never consulted as an evaluation, scheduling or progression input (TC-9-2; INV-9-L5)
+        notes: Provenance block. Wall-clock is pinned, never consulted; timing governs when-never-whether/what (TC-9).
+      - name: Governance Routing Record
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty mapping; data-only routing payload naming the certified governance path destination and the payloads generated for governance consumption (REQ-9-04); never executes governance, never mutates governance state, never enacts reconsideration (REQ-9-05; INV-9-L4; reconsideration remains exclusively a governance act)
+        notes: Governance-routing block. Generation without execution; zero authority mutation paths; machinery records are never authority acts (RST-9-A).
+      - name: Authority
+        type: Text
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string; PR-1 producing-authority origin declaration (the producing lifecycle execution's authority — the record never asserts knowledge or exercises authority itself), PR-2 ECOS-governed domain designation carried in the record (never encoded into the namespace string), PR-5 direct-authority declaration (no delegation exists; RC-5 posture)
+        notes: Provenance block (PR-1/PR-2/PR-5 carriage). Deliberately typed Text (NOT StructuredRecord) — the class carries no Authority StructuredRecord surface, so no Layer-A authority-claim surface is created (INV-9-L9; :8:3 D-3 Δ8 posture carried forward).
+      - name: Provenance
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty mapping; carries the PR-2..PR-6 provenance-chain carriage elements (PR-1 is answered by the Authority field) including the A-5 inputs-bound element binding the pinned ordered input set where machinery issues a re-evaluation request; complete and answerable at admission (V-2; FF-9 on any unanswerable floor element); append-only per CR-5 (INV-9-L7); consumed read-only (A-4); never carries a trust verdict, grant, interpretation or acceptance decision (INV-9-L8)
+        notes: Provenance block (ECOS-F:9:3 D-5; :8:4 carriage model consumed unchanged).
+      - name: Derived From
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        typed_targets: [ECOS-LIFECYCLE]
+        value_rule: list of RecordReference mappings; may be empty; lineage sub-kind; the machinery chain linkage (SPR-9-5 — auditable, reconstructable chain trigger → stimulus → instance → outcome → routing → closure); never self-referential
+        notes: Reference block, lineage. ECOS-LIFECYCLE-only targets; chain reconstruction is the EV-9-C-3 audit-truth basis.
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: mapping; may be empty; operational metadata only, never semantic; never carries trust or governance content (INV-9-L8)
+        notes: Estate-wide operational metadata surface (ADR-0140 D-2 posture).
+    invariants:
+      - id: INV-9-L1
+        rule: Lifecycle identity tuple exactness — `identity == {ecos/lifecycle, name, version}`; `name` non-empty; `version` non-empty (mechanism S; failure typed; trace ECOS-F:9:3 D-1; V-1; INV-9-1 analogue).
+      - id: INV-9-L2
+        rule: Closed machinery-kind space — Record Kind carries exactly one value from the closed six-kind vocabulary {STIMULUS-RECORD, REVIEW-INSTANCE, REVIEW-TRANSITION, ROUTING-RESULT, SCHEDULE-HISTORY-RECORD, PROJECTION-MAINTENANCE-RECORD}; any other value is inadmissible (mechanism S; failure typed; trace ECOS-F:9:3 D-1..D-3; SCR-9-1).
+      - id: INV-9-L3
+        rule: Closed lifecycle-state space with kind consistency — Lifecycle State carries exactly one value from the closed six-state vocabulary {RST-9-1-OPENED, RST-9-2-INPUTS-ASSEMBLED, RST-9-3-EVALUATED, RST-9-4-ROUTED, RST-9-5-CLOSED, NOT-APPLICABLE} and is consistent with Record Kind per the closed kind-consistency mapping; any other value or inconsistent pairing is inadmissible (mechanism S; failure typed; trace ECOS-F:9:3 D-3 §RST).
+      - id: INV-9-L4
+        rule: Zero grant paths — records never authority acts — no field, output or method of the class grants, determines, authorises, enacts reconsideration, elevates, approves or mutates governance, determination, lifecycle or authority state; every review transition is an appended machinery record, never an authority effect (mechanism S+B; failure typed; trace SR-1; RST-9-A; REQ-9-05; T-DARK-3).
+      - id: INV-9-L5
+        rule: Determinism with wall-clock pinned, never consulted — equivalent lifecycle inputs produce byte-identical records and equivalent progression outcomes; Recorded At is pinned provenance and never participates in evaluation, scheduling or progression decisions (mechanism D; failure typed; trace TC-9-2; M7-3; T-PROG-2).
+      - id: INV-9-L6
+        rule: Typed-reference linkage — Subject Reference and Derived From carry RecordReference mappings only; no embedded copy of any referenced record, no persisted discovery expression, no persisted locator; discovery-expression and locator references fail closed typed (mechanism S; failure typed; trace UCC-9-1; A-2; B-4 lineage; INV-9-15 analogue).
+      - id: INV-9-L7
+        rule: Append-only provenance and lineage — for every admitted machinery identity, no provenance element is rewritten, reordered or deleted after admission; the Derived From chain is append-only and reconstructable (mechanism C; failure typed CR-5 violation; trace CR-5; SPR-9-5; M7-4).
+      - id: INV-9-L8
+        rule: No trust verdict, grant, acceptance decision or governance determination appears in any field, payload, provenance element or routing record of the class (mechanism S+B; failure typed; trace SR-3; INV-9-13 analogue; ADR-0157 D-5 lineage).
+      - id: INV-9-L9
+        rule: No machinery of its own, no distributed execution, no Layer-A surface — the class constructs no scheduling engine, stimulus engine, projection engine, distributed execution, federation or mesh-propagation machinery and carries no Layer-A authority-claim surface; machinery is exercised only by the ECOS-F:9:5 realisation layer (mechanism S; failure typed; trace BX-9-1..BX-9-9 as clarified by AUTHORITY-ECOS-F-9-1-REVIEW-01 AD-4; SR-4; SI-1; AUTHORITY-RC-9-0-1-DISPOSITION-01).
+      - id: INV-9-L10
+        rule: Fail-closed completeness — every consumed stimulus resolves to exactly one closed output per SCR-9 (a re-evaluation request, a lifecycle record, both, or a typed failure); duplicate idempotency keys at unchanged state resolve to duplicate-handling records, never second requests; uncovered conditions resolve through typed failure, never silence, never implicit grant behaviour (mechanism B; failure typed; trace SCR-9-1..SCR-9-7; SIF-9-6; T-DARK-1).
+      - id: INV-9-L11
+        rule: Pinned inputs and replay posture — machinery-issued re-evaluation invocations carry pinned ordered input sets and pinned replay context only; the machinery never reconstructs, caches or persists replay state outside the certified replay estate (mechanism C; failure typed; trace REQ-9-08; TRG-9-2; T-DARK-4).
+      - id: INV-9-L12
+        rule: Monotonic progression — lifecycle state moves only forward through the closed progression space RST-9-1..RST-9-5; no reversal exists; the Issuance Sequence is consumed in strict monotonic order (mechanism D; failure typed; trace SPR-9-4; SCR-9-6; M7-8; T-PROG-1).
+      - id: INV-9-L13
+        rule: Governed consumption only — machinery records enter re-evaluation exclusively as RI-4 inputs through the certified seam; the class performs no self-grant, no automatic reconsideration, no lifecycle-to-Understanding authoring path, and no distributed consumption outside the certified seam; governed consumption of distributedly-originating artefacts remains permitted while distributed execution machinery remains excluded (mechanism S; failure typed; trace LIC-9-1..LIC-9-6; SI-1; M7-9; AUTHORITY-RC-9-0-1-DISPOSITION-01).
+      - id: INV-9-L14
+        rule: Every durable lifecycle machinery record entered the system exclusively via Construct → Ingest → Validate → Arbitrate → Coerce through the certified admission pipeline; no record persists outside the pipeline (mechanism B; failure typed; trace ADR-0154 D-2 lineage; INV-9-17 analogue; M6-5).
+    field_derivation: complete

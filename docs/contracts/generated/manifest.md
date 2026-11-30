@@ -8,6 +8,8 @@ Determinism: no wall-clock timestamp appears in any generated artefact; generati
 
 ## Implemented contract surface
 
+- Class: ECOS-REEVAL (Re-Evaluation Record) — field-level implemented; generated Go types, validator, fixtures and documentation.
+- Class: ECOS-LIFECYCLE (Lifecycle Machinery Record) — field-level implemented; generated Go types, validator, fixtures and documentation.
 - Class: ECOS-UNDERSTANDING (Understanding Artefact) — field-level implemented; generated Go types, validator, fixtures and documentation.
 - Class: FA-ASSERTION (Assertion) — field-level implemented; generated Go types, validator, fixtures and documentation.
 - Class: FA-RELATIONSHIP (Relationship) — field-level implemented; generated Go types, validator, fixtures and documentation.
@@ -52,13 +54,15 @@ Determinism: no wall-clock timestamp appears in any generated artefact; generati
 - Class: FABRIC-FF-B (Capability Advertisement Record (Fabric Family FF-B)) — field-level implemented; generated Go types, validator, fixtures and documentation.
 - Class: FABRIC-FF-C (Membership Record (Fabric Family FF-C)) — field-level implemented; generated Go types, validator, fixtures and documentation.
 - 1 class(es) determined as owing no field-level derivation: explicit recorded determination, tracked via CCR-STAGE-* refs (see `crosswalk.md`).
-- Register derivation status: 43 field-level implemented, 0 field-level derived, 0 class-level staged, 1 determined as owing no field-level derivation.
+- Register derivation status: 45 field-level implemented, 0 field-level derived, 0 class-level staged, 1 determined as owing no field-level derivation.
 
 ## Artefacts
 
 | Artefact | Path |
 |----------|------|
 | Generated Go contract package | `internal/contract/gen/latticecontracts_gen.go` |
+| Positive fixture | `tests/fixtures/generated/ecos-reeval-positive-full.yaml` |
+| Positive fixture | `tests/fixtures/generated/ecos-lifecycle-positive-full.yaml` |
 | Positive fixture | `tests/fixtures/generated/ecos-understanding-positive-full.yaml` |
 | Positive fixture | `tests/fixtures/generated/assertion-positive-full.yaml` |
 | Positive fixture | `tests/fixtures/generated/fa-relationship-positive-full.yaml` |
@@ -102,6 +106,30 @@ Determinism: no wall-clock timestamp appears in any generated artefact; generati
 | Positive fixture | `tests/fixtures/generated/ff-dissonance-candidate-positive-full.yaml` |
 | Positive fixture | `tests/fixtures/generated/fabric-ff-b-positive-full.yaml` |
 | Positive fixture | `tests/fixtures/generated/fabric-ff-c-positive-full.yaml` |
+| Negative fixture (E-UNKNOWN-FIELD) | `tests/fixtures/generated/ecos-reeval-unknown-field.yaml` |
+| Negative fixture (E-MISSING-REQUIRED) | `tests/fixtures/generated/ecos-reeval-missing-required.yaml` |
+| Negative fixture (E-CARDINALITY) | `tests/fixtures/generated/ecos-reeval-cardinality.yaml` |
+| Negative fixture (E-REF-TYPING) | `tests/fixtures/generated/ecos-reeval-ref-untyped.yaml` |
+| Negative fixture (E-REF-TYPING) | `tests/fixtures/generated/ecos-reeval-ref-wrong-type.yaml` |
+| Negative fixture (E-REF-TYPING) | `tests/fixtures/generated/ecos-reeval-ref-embedding.yaml` |
+| Negative fixture (E-REF-TYPING) | `tests/fixtures/generated/ecos-reeval-ref-null.yaml` |
+| Negative fixture (E-REF-TYPING) | `tests/fixtures/generated/ecos-reeval-ref-locator-malformed.yaml` |
+| Negative fixture (E-ENUM-MEMBERSHIP) | `tests/fixtures/generated/ecos-reeval-ref-designation-vocabulary.yaml` |
+| Negative fixture (E-MALFORMED-VALUE) | `tests/fixtures/generated/ecos-reeval-malformed-value.yaml` |
+| Negative fixture (E-YAML-PROFILE) | `tests/fixtures/generated/ecos-reeval-yaml-profile-alias.yaml` |
+| Negative fixture (E-VERSION) | `tests/fixtures/generated/ecos-reeval-version-violation.yaml` |
+| Negative fixture (E-UNKNOWN-FIELD) | `tests/fixtures/generated/ecos-lifecycle-unknown-field.yaml` |
+| Negative fixture (E-MISSING-REQUIRED) | `tests/fixtures/generated/ecos-lifecycle-missing-required.yaml` |
+| Negative fixture (E-CARDINALITY) | `tests/fixtures/generated/ecos-lifecycle-cardinality.yaml` |
+| Negative fixture (E-REF-TYPING) | `tests/fixtures/generated/ecos-lifecycle-ref-untyped.yaml` |
+| Negative fixture (E-REF-TYPING) | `tests/fixtures/generated/ecos-lifecycle-ref-wrong-type.yaml` |
+| Negative fixture (E-REF-TYPING) | `tests/fixtures/generated/ecos-lifecycle-ref-embedding.yaml` |
+| Negative fixture (E-REF-TYPING) | `tests/fixtures/generated/ecos-lifecycle-ref-null.yaml` |
+| Negative fixture (E-REF-TYPING) | `tests/fixtures/generated/ecos-lifecycle-ref-locator-malformed.yaml` |
+| Negative fixture (E-ENUM-MEMBERSHIP) | `tests/fixtures/generated/ecos-lifecycle-ref-designation-vocabulary.yaml` |
+| Negative fixture (E-MALFORMED-VALUE) | `tests/fixtures/generated/ecos-lifecycle-malformed-value.yaml` |
+| Negative fixture (E-YAML-PROFILE) | `tests/fixtures/generated/ecos-lifecycle-yaml-profile-alias.yaml` |
+| Negative fixture (E-VERSION) | `tests/fixtures/generated/ecos-lifecycle-version-violation.yaml` |
 | Negative fixture (E-UNKNOWN-FIELD) | `tests/fixtures/generated/ecos-understanding-unknown-field.yaml` |
 | Negative fixture (E-MISSING-REQUIRED) | `tests/fixtures/generated/ecos-understanding-missing-required.yaml` |
 | Negative fixture (E-CARDINALITY) | `tests/fixtures/generated/ecos-understanding-cardinality.yaml` |
@@ -511,6 +539,8 @@ Determinism: no wall-clock timestamp appears in any generated artefact; generati
 | Negative fixture (E-YAML-PROFILE) | `tests/fixtures/generated/fabric-ff-c-yaml-profile-alias.yaml` |
 | Negative fixture (E-VERSION) | `tests/fixtures/generated/fabric-ff-c-version-violation.yaml` |
 | Fixture index | `tests/fixtures/generated/index_gen.yaml` |
+| Class documentation | `docs/contracts/generated/ECOS-REEVAL.md` |
+| Class documentation | `docs/contracts/generated/ECOS-LIFECYCLE.md` |
 | Class documentation | `docs/contracts/generated/ECOS-UNDERSTANDING.md` |
 | Class documentation | `docs/contracts/generated/FA-ASSERTION.md` |
 | Class documentation | `docs/contracts/generated/FA-RELATIONSHIP.md` |

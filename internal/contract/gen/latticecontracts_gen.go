@@ -3,6 +3,7 @@
 //
 // Provenance (WP-04 A-9):
 //   Source register:  contracts/register.yaml
+//                    contracts/families/f-ecos-reeval.yaml
 //                    contracts/families/f-ecos-understanding.yaml
 //                    contracts/families/fa-knowledge.yaml
 //                    contracts/families/fb-governance-trust-bridge.yaml
@@ -21,7 +22,7 @@
 //                     provenance chain PR-1..PR-6, declared trust context;
 //                     REGISTRY-ARCHITECTURE PL-4); ADR-0153 (Registry Seam
 //                     declaration data; REGISTRY-ARCHITECTURE PL-5)
-//   Derivation:       43 class(es) field-level implemented (generated Go types, validator, fixtures); 1 class(es) determined as owing no field-level derivation (explicit recorded determination, tracked via CCR-STAGE-*)
+//   Derivation:       45 class(es) field-level implemented (generated Go types, validator, fixtures); 1 class(es) determined as owing no field-level derivation (explicit recorded determination, tracked via CCR-STAGE-*)
 //   Determinism:      no wall-clock timestamp is emitted; generation is
 //                     byte-stable so the regeneration gate diffs empty on an
 //                     unchanged Register (WP-02 §4 determinism decision,
@@ -86,6 +87,51 @@ type RecordLocator struct {
 type RecordDesignation struct {
 	Class              string `yaml:"class"`
 	SymbolicIdentifier string `yaml:"symbolic_identifier"`
+}
+
+// Reeval is the generated contract type for class ECOS-REEVAL, derived from the
+// owning determination's ratified responsibility surface. Field names are
+// the canonical contract names.
+type Reeval struct {
+	Id                         string              `yaml:"Id"`
+	Namespace                  string              `yaml:"Namespace"`
+	Name                       string              `yaml:"Name"`
+	Version                    string              `yaml:"Version"`
+	TriggerOrigin              string              `yaml:"Trigger Origin"`
+	PinnedInputs               []RecordReference   `yaml:"Pinned Inputs"`
+	RequestedScope             map[string]any      `yaml:"Requested Scope"`
+	OutcomeClass               string              `yaml:"Outcome Class"`
+	EvaluationBasis            map[string]any      `yaml:"Evaluation Basis"`
+	GovernanceRoutingRecord    map[string]any      `yaml:"Governance Routing Record"`
+	ReplayContext              map[string]any      `yaml:"Replay Context"`
+	CanonicalEvaluationDigest  string              `yaml:"Canonical Evaluation Digest"`
+	Authority                  string              `yaml:"Authority"`
+	Provenance                 map[string]any      `yaml:"Provenance"`
+	Supersedes                 []RecordReference   `yaml:"Supersedes"`
+	DerivedFrom                []RecordReference   `yaml:"Derived From"`
+	Metadata                   map[string]any      `yaml:"Metadata"`
+}
+
+// Lifecycle is the generated contract type for class ECOS-LIFECYCLE, derived from the
+// owning determination's ratified responsibility surface. Field names are
+// the canonical contract names.
+type Lifecycle struct {
+	Id                       string              `yaml:"Id"`
+	Namespace                string              `yaml:"Namespace"`
+	Name                     string              `yaml:"Name"`
+	Version                  string              `yaml:"Version"`
+	RecordKind               string              `yaml:"Record Kind"`
+	LifecycleState           string              `yaml:"Lifecycle State"`
+	SubjectReference         string              `yaml:"Subject Reference"`
+	RequestedScope           map[string]any      `yaml:"Requested Scope"`
+	LifecyclePayload         map[string]any      `yaml:"Lifecycle Payload"`
+	IssuanceSequence         string              `yaml:"Issuance Sequence"`
+	RecordedAt               string              `yaml:"Recorded At"`
+	GovernanceRoutingRecord  map[string]any      `yaml:"Governance Routing Record"`
+	Authority                string              `yaml:"Authority"`
+	Provenance               map[string]any      `yaml:"Provenance"`
+	DerivedFrom              []RecordReference   `yaml:"Derived From"`
+	Metadata                 map[string]any      `yaml:"Metadata"`
 }
 
 // Understanding is the generated contract type for class ECOS-UNDERSTANDING, derived from the
@@ -856,6 +902,55 @@ type classContract struct {
 
 // classRegistry is generated contract data — the Register as data.
 var classRegistry = map[string]classContract{
+	"ECOS-REEVAL": {
+		ClassID: "ECOS-REEVAL",
+		Namespace: "ECOS",
+		Name: "REEVAL",
+		IdentityField: "Id",
+		Fields: []fieldContract{
+			{Name: "Id", Type: "Identifier", ExactlyOne: true},
+			{Name: "Namespace", Type: "Text", ExactlyOne: true},
+			{Name: "Name", Type: "Text", ExactlyOne: true},
+			{Name: "Version", Type: "Text", ExactlyOne: true},
+			{Name: "Trigger Origin", Type: "RecordReference", ExactlyOne: true, TypedTargets: []string{"ECOS-UNDERSTANDING", "FA-ASSERTION", "FB-GOVERNANCE-RECORDS", "FF-EVOLUTION-CANDIDATE", "ECOS-LIFECYCLE"}},
+			{Name: "Pinned Inputs", Type: "RecordReferenceSet", TypedTargets: []string{"ECOS-UNDERSTANDING", "FA-ASSERTION", "FB-GOVERNANCE-RECORDS", "FF-EVOLUTION-CANDIDATE", "ECOS-LIFECYCLE"}},
+			{Name: "Requested Scope", Type: "StructuredRecord", ExactlyOne: true},
+			{Name: "Outcome Class", Type: "Text", ExactlyOne: true},
+			{Name: "Evaluation Basis", Type: "StructuredRecord", ExactlyOne: true},
+			{Name: "Governance Routing Record", Type: "StructuredRecord", ExactlyOne: true},
+			{Name: "Replay Context", Type: "StructuredRecord", ExactlyOne: true},
+			{Name: "Canonical Evaluation Digest", Type: "Text", ExactlyOne: true},
+			{Name: "Authority", Type: "Text", ExactlyOne: true},
+			{Name: "Provenance", Type: "StructuredRecord", ExactlyOne: true},
+			{Name: "Supersedes", Type: "RecordReferenceSet", TypedTargets: []string{"ECOS-REEVAL"}},
+			{Name: "Derived From", Type: "RecordReferenceSet", TypedTargets: []string{"ECOS-REEVAL"}},
+			{Name: "Metadata", Type: "Metadata", ExactlyOne: true},
+		},
+	},
+	"ECOS-LIFECYCLE": {
+		ClassID: "ECOS-LIFECYCLE",
+		Namespace: "ECOS",
+		Name: "LIFECYCLE",
+		IdentityField: "Id",
+		Fields: []fieldContract{
+			{Name: "Id", Type: "Identifier", ExactlyOne: true},
+			{Name: "Namespace", Type: "Text", ExactlyOne: true},
+			{Name: "Name", Type: "Text", ExactlyOne: true},
+			{Name: "Version", Type: "Text", ExactlyOne: true},
+			{Name: "Record Kind", Type: "Text", ExactlyOne: true},
+			{Name: "Lifecycle State", Type: "Text", ExactlyOne: true},
+			{Name: "Subject Reference", Type: "RecordReference", ExactlyOne: true, TypedTargets: []string{"ECOS-UNDERSTANDING", "FA-ASSERTION", "FB-GOVERNANCE-RECORDS", "FF-EVOLUTION-CANDIDATE", "ECOS-REEVAL", "ECOS-LIFECYCLE"}},
+			{Name: "Requested Scope", Type: "StructuredRecord", ExactlyOne: true},
+			{Name: "Lifecycle Payload", Type: "StructuredRecord", ExactlyOne: true},
+			{Name: "Issuance Sequence", Type: "Text", ExactlyOne: true},
+			{Name: "Recorded At", Type: "TemporalInstant", ExactlyOne: true},
+			{Name: "Governance Routing Record", Type: "StructuredRecord", ExactlyOne: true},
+			{Name: "Authority", Type: "Text", ExactlyOne: true},
+			{Name: "Provenance", Type: "StructuredRecord", ExactlyOne: true},
+			{Name: "Derived From", Type: "RecordReferenceSet", TypedTargets: []string{"ECOS-LIFECYCLE"}},
+			{Name: "Metadata", Type: "Metadata", ExactlyOne: true},
+		},
+	},
 	"ECOS-UNDERSTANDING": {
 		ClassID: "ECOS-UNDERSTANDING",
 		Namespace: "ECOS",

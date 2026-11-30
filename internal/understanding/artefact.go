@@ -152,6 +152,28 @@ func (p *Path) Exists(id string) (bool, error) {
 	return p.store.Exists(store.RecordRef{Class: ClassUnderstanding, ID: id})
 }
 
+// Enumerate lists the persisted Understanding Artefacts in the canonical
+// enumeration order (the certified Scoped Read-Path Enumeration posture,
+// ECOS-F:6). Read-only; a class with no persisted records yields an empty
+// set. Additive accessor (CR-9 delta register, ECOS-F:9:4): consumes the
+// provider's declared enumeration surface, never widens it; no semantics of
+// the certified understanding estate change.
+func (p *Path) Enumerate() ([]gen.Understanding, error) {
+	refs, err := p.store.Enumerate(ClassUnderstanding)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]gen.Understanding, 0, len(refs))
+	for _, r := range refs {
+		rec, err := p.Retrieve(r.ID)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, rec)
+	}
+	return out, nil
+}
+
 func (p *Path) persist(a gen.Understanding) ([]byte, error) {
 	data, err := renderEnvelope(a, p.registerRevision)
 	if err != nil {
