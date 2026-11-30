@@ -1,0 +1,888 @@
+{
+  "commission": "SIG-COMPARE-01",
+  "maturity": "Draft",
+  "date": "2026-11-30",
+  "classification_rule": "Confirmed means recorded scoped evidence, not confirmed semantic identity or approval",
+  "evidence": [
+    {
+      "id": "SC-01",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/chorais/execution/signal_manager.py",
+      "sha256": "41dd5603eb505dfd519f99d3cc9fc22b6bfeb4cdc34de242afe787233f3cee89",
+      "source_status": "Implementation; inspected, not executed",
+      "context_and_purpose": "Declared lifecycle/custom signals become Event records",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 1,
+          "end_line": 11,
+          "excerpt": "\"\"\"\nSignal handling for execution lifecycle and custom runtime triggers.\n\nSignals are declared on nodes and assemblies via their ``signals`` blocks.\nThe runtime treats ``on_start``, ``on_complete``, and ``on_error`` as built-in\nlifecycle signals and also supports custom signal emission from backend results.\n\nEach emitted signal is integrated with the event system by recording an\n``Event`` whose ``type`` is the signal name. This allows the existing\n``EventRouter`` to react to signals without a separate routing system.\n\"\"\""
+        },
+        {
+          "start_line": 153,
+          "end_line": 200,
+          "excerpt": "        payload = {\n            \"kind\": \"signal\",\n            \"scope\": scope,\n            \"owner\": owner,\n            \"signal\": signal_name,\n            \"description\": signal_ir.description,\n        }\n        if data:\n            payload.update(data)\n\n        context.set_signal(self._signal_key(scope, owner, signal_name), payload)\n        history = context.metadata.setdefault(\"signals_emitted\", [])\n        history.append({\"scope\": scope, \"owner\": owner, \"signal\": signal_name})\n\n        context.record_event(\n            Event(\n                type=signal_name,\n                timestamp=datetime.now(),\n                node=owner,\n                data=payload,\n            )\n        )\n        context.log(\n            level=\"INFO\",\n            message=f\"Signal emitted: {scope} {owner} -> {signal_name}\",\n            source=\"SignalManager\",\n            category=\"signal\",\n            action=\"emit\",\n            metadata=payload,\n        )\n\n        self.signals_emitted += 1\n        if signal_name in _BUILTIN_SIGNALS:\n            self.builtin_signals_emitted += 1\n        else:\n            self.custom_signals_emitted += 1\n\n    def _signal_key(self, scope: str, owner: str, signal_name: str) -> str:\n        return f\"{scope}:{owner}:{signal_name}\"\n\n    def _extract_custom_signal_specs(self, result: Any) -> list[tuple[str, dict[str, Any]]]:\n        if not isinstance(result, dict) or \"signals\" not in result:\n            return []\n\n        raw = result[\"signals\"]\n        if raw is None:\n            return []\n"
+        }
+      ]
+    },
+    {
+      "id": "SC-02",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/chorais/execution/event_router.py",
+      "sha256": "fe9041d8a08daf1218aabaa110078a7840ea609aee347d908bccc5976e2084ae",
+      "source_status": "Implementation; inspected, not executed",
+      "context_and_purpose": "Route matching is separate from emission",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 57,
+          "end_line": 91,
+          "excerpt": "    def process_events(\n        self,\n        context: ExecutionContext,\n        effective_ir: AssemblyEffectiveIR,\n    ) -> list[str]:\n        \"\"\"\n        Process all pending events and return list of triggered nodes.\n\n        Processes events in the order they were recorded, matches them against\n        event routes in the NormalizedGraph, and returns the list of nodes\n        that should be executed next due to event routing.\n\n        Args:\n            context: Execution context containing events\n            effective_ir: The effective assembly IR with graph and event routes\n\n        Returns:\n            List of node IDs that should be triggered by events\n        \"\"\"\n        triggered_nodes = []\n\n        # Get event routes from normalized graph\n        if not hasattr(effective_ir.graph, \"event_routes\"):\n            return triggered_nodes\n\n        event_routes = effective_ir.graph.event_routes or []\n\n        cursor = self._apply_queue_bounds(context)\n        end = min(cursor + self.max_events_per_cycle, len(context.events))\n        pending_events = context.events[cursor:end]\n        context.metadata[self._cursor_key] = end\n\n        # Process only events that were pending at entry time.\n        for event in pending_events:\n            # Skip events that don't have event routing metadata"
+        },
+        {
+          "start_line": 177,
+          "end_line": 213,
+          "excerpt": "\n    def _is_routable_event(self, event: Event) -> bool:\n        \"\"\"Return True for external events that should participate in routing.\"\"\"\n        if event.type.startswith(\"event_route_\"):\n            return False\n        return True\n\n    def _route_matches_event(self, route: Any, event: Event) -> bool:\n        \"\"\"\n        Check if an event route matches a given event.\n\n        Event routes match based on event type and source node:\n        - Route source \"any\" matches any source node\n        - Route source \"node_id\" matches that specific source node\n        - Route event field must match event type (or be \"any\")\n\n        Args:\n            route: EventRouteIR from the graph\n            event: Event to check\n\n        Returns:\n            True if the route matches the event\n        \"\"\"\n        # Check event type match (if route specifies one)\n        route_event_type = getattr(route, \"event\", None)\n        if route_event_type and route_event_type != event.type and route_event_type != \"any\":\n            return False\n\n        # Check source match\n        route_source = getattr(route, \"source\", None)\n        if route_source == \"any\":\n            return True\n        if route_source == event.node:\n            return True\n\n        return False\n"
+        }
+      ]
+    },
+    {
+      "id": "SC-03",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/chorais/execution/sync_engine.py",
+      "sha256": "83a74c98625094d95c97d8b448bc35e81e7a117540460ff62735e10edb85dbe6",
+      "source_status": "Implementation; inspected, not executed",
+      "context_and_purpose": "Synchronous engine connects signal emission to event routing",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 227,
+          "end_line": 258,
+          "excerpt": "                    self.signal_manager.emit_node_signal(\n                        node_ir,\n                        \"on_complete\",\n                        context,\n                        data={\"node_id\": node_id, \"status\": \"success\"},\n                    )\n                    self.hook_manager.execute_node_hook(\n                        node_ir,\n                        \"on_complete\",\n                        context,\n                        payload={\"node_id\": node_id, \"status\": \"success\"},\n                    )\n                    emitted_signals = self.signal_manager.emit_custom_node_signals(\n                        node_ir, result, context\n                    )\n                    for signal_name in emitted_signals:\n                        self.hook_manager.execute_node_hook(\n                            node_ir,\n                            signal_name,\n                            context,\n                            payload={\"node_id\": node_id, \"signal\": signal_name},\n                        )\n\n                    context.metadata[\"executed_nodes\"] = context.metadata.get(\n                        \"executed_nodes\", 0\n                    ) + 1\n\n                    # Process any events emitted by this node\n                    triggered_nodes = self.event_router.process_events(context, effective_ir)\n                    for triggered_node in triggered_nodes:\n                        if triggered_node not in executed_nodes:\n                            nodes_to_execute.add(triggered_node)"
+        }
+      ]
+    },
+    {
+      "id": "SC-04",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/chorais/execution/types.py",
+      "sha256": "a58ad108bc068cd30bd80a3c51447862f9fb53d5b39589b33a70adda34fcb3c4",
+      "source_status": "Implementation data model",
+      "context_and_purpose": "Signal state and Event history are distinct fields",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 17,
+          "end_line": 35,
+          "excerpt": "@dataclass(slots=True)\nclass Event:\n    \"\"\"\n    Represents an event that occurred during execution.\n\n    Attributes:\n        type: Event type (e.g., 'node_executed', 'route_selected', 'error_occurred').\n        timestamp: When the event occurred.\n        node: Node involved in the event (optional).\n        data: Event-specific data.\n    \"\"\"\n\n    type: str\n    timestamp: datetime\n    node: str | None = None\n    data: dict[str, Any] = field(default_factory=dict)\n\n\n@dataclass(slots=True)"
+        },
+        {
+          "start_line": 72,
+          "end_line": 99,
+          "excerpt": "    Runtime state container for assembly execution.\n\n    ExecutionContext tracks all mutable state that changes during execution,\n    including node outputs, errors, memory, signals, events, and logs.\n\n    Attributes:\n        execution_id: Unique identifier for this execution (UUID4).\n        trace_id: Trace ID for distributed tracing (cloud logging correlation).\n        node_outputs: Outputs from executed nodes (node_name -> output).\n        node_errors: Errors from executed nodes (node_name -> exception).\n        memory: Global execution memory (accessible to all nodes).\n        signals: Signal state (signal_name -> signal_value).\n        events: List of events that occurred during execution.\n        logs: List of execution log entries.\n        metadata: Execution metadata (timing, counts, etc.).\n        start_time: When execution started.\n        end_time: When execution ended (None if still executing).\n    \"\"\"\n\n    execution_id: str = field(default_factory=lambda: str(uuid4()))\n    trace_id: str = field(default_factory=lambda: str(uuid4()))\n    node_outputs: dict[str, Any] = field(default_factory=dict)\n    node_errors: dict[str, Exception] = field(default_factory=dict)\n    memory: dict[str, Any] = field(default_factory=dict)\n    signals: dict[str, Any] = field(default_factory=dict)\n    events: list[Event] = field(default_factory=list)\n    logs: list[ExecutionLogEntry] = field(default_factory=list)\n    metadata: dict[str, Any] = field(default_factory=dict)"
+        },
+        {
+          "start_line": 135,
+          "end_line": 145,
+          "excerpt": "    def set_signal(self, signal_name: str, value: Any) -> None:\n        \"\"\"Set a signal value.\"\"\"\n        self.signals[signal_name] = value\n\n    def get_signal(self, signal_name: str, default: Any = None) -> Any:\n        \"\"\"Get a signal value.\"\"\"\n        return self.signals.get(signal_name, default)\n\n    def record_event(self, event: Event) -> None:\n        \"\"\"Record an execution event.\"\"\"\n        self.events.append(event)"
+        },
+        {
+          "start_line": 200,
+          "end_line": 217,
+          "excerpt": "\n    Defines the output contract for execution engines. Contains all the data\n    produced by a single execution run: outputs, memory state, structured logs,\n    execution metadata, and final signal state.\n\n    Attributes:\n        outputs: Final assembly outputs (dict[str, Any] - resolved ValueIR objects).\n        memory: Final execution memory state (global memory accessible to all nodes).\n        logs: Structured execution log entries (list of ExecutionLogEntry objects).\n        metadata: Execution metadata (execution_id, trace_id, duration, node counts, status, etc.).\n        signals: Final signal state (signal_name -> signal_value).\n    \"\"\"\n\n    outputs: dict[str, Any]\n    memory: dict[str, Any] = field(default_factory=dict)\n    logs: list[ExecutionLogEntry] = field(default_factory=list)\n    metadata: dict[str, Any] = field(default_factory=dict)\n    signals: dict[str, Any] = field(default_factory=dict)"
+        }
+      ]
+    },
+    {
+      "id": "SC-05",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/chord/ir/types.py",
+      "sha256": "e6180c0795c114514aac71e015e77dd352bc76c0352dba35f7bb1479094bb107",
+      "source_status": "Implementation IR model",
+      "context_and_purpose": "SignalIR carries name and description",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 303,
+          "end_line": 307,
+          "excerpt": "@dataclass(slots=True)\nclass SignalIR:\n    name: str\n    description: str\n"
+        }
+      ]
+    },
+    {
+      "id": "SC-06",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/tests/unit/test_signal_manager.py",
+      "sha256": "1d66e0636d8444f087c15b1153571aa23a3e33540f7639fb9f4233d62daba758",
+      "source_status": "Authored synthetic test; not run by this review",
+      "context_and_purpose": "Explicit source/target route for a custom ready signal",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 285,
+          "end_line": 304,
+          "excerpt": "    def test_custom_signal_routes_through_event_router(self):\n        backend = MockBackend(response={\"result\": \"ok\", \"signals\": [\"ready\"]})\n        engine = SyncExecutionEngine(MockRegistry(backend))\n        ir = _make_ir(\n            [\"n1\", \"n2\"],\n            node_signals={\n                \"n1\": {\"ready\": SignalIR(name=\"ready\", description=\"node is ready\")}\n            },\n            event_routes=[MockEventRoute(source=\"n1\", target=\"n2\", event=\"ready\")],\n        )\n\n        result = engine.run(ir)\n\n        # Custom signals trigger events that route through the event router\n        routed_events = [\n            log for log in result.logs if log.category == \"event\" and log.action == \"event_route_triggered\"\n        ]\n        self.assertEqual(result.status, \"success\")\n        self.assertEqual(len(routed_events), 1)\n        self.assertEqual(routed_events[0].metadata.get(\"event_data\", {}).get(\"event_type\"), \"ready\")"
+        }
+      ]
+    },
+    {
+      "id": "SC-07",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/docs/design/chorais/persona-cognition-engine.md",
+      "sha256": "d14fa045d33a8a02ce7199812bd4aa3b50988193d4be29bde18962386e3415f9",
+      "source_status": "Design blueprint; not proof of delivery",
+      "context_and_purpose": "Observability, optional listeners, emit-only MVP, future subscriptions",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 294,
+          "end_line": 312,
+          "excerpt": "### 11) Signal Bus\n- Purpose:\n  - Route cognition lifecycle signals and publish to observability sinks.\n- Inputs:\n  - declared `signals.emits`, optional listeners, execution state events.\n- Outputs:\n  - `SignalEvent[]`, sink dispatch results.\n- Data structures:\n  - `SignalEvent`, `SignalSubscription`, `SignalDispatchResult`\n- Determinism rules:\n  - Emit in stage-local deterministic order.\n  - Canonical payload key ordering for hash stability.\n- Error conditions:\n  - `SignalDispatchError`, `SignalContractViolation`\n- Integration points:\n  - Trace engine, Sutarti telemetry adapters.\n- MVP vs future:\n  - MVP: emit-only support (`listens_to` may be empty).\n  - Future: active subscriptions and feedback-driven control loops."
+        },
+        {
+          "start_line": 517,
+          "end_line": 522,
+          "excerpt": "- `transformation_rules`: allowed transforms and preservation constraints.\n- `authority_model`: adjudication and pass-through authority semantics.\n- `behaviour_modes`: trigger-driven execution profile adaptations.\n- `signals`: emitted cognition lifecycle events.\n- `hooks`: before/after lifecycle callbacks.\n- `memory`: scope/retention/allocation policy."
+        }
+      ]
+    },
+    {
+      "id": "SC-08",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/docs/personas/cognition-requirements-specification.md",
+      "sha256": "3af27b94acef811e8ea64160ae50dfecc85fa5032356df2515a52f736fc0814b",
+      "source_status": "Requirements document",
+      "context_and_purpose": "Empty listens_to sets must be accepted",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 76,
+          "end_line": 81,
+          "excerpt": "### R11. Signal Contract\nRuntime must:\n- Emit all declared signals.\n- Preserve deterministic signal payload ordering.\n- Accept empty listens_to sets without failure.\n"
+        }
+      ]
+    },
+    {
+      "id": "SC-09",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/standard_library/personas/core/analyst/1.0.0/analyst.chord",
+      "sha256": "23216d4f345eeceeb313f212eb64c6de33fcb43a4962c6c4c8a38a6cac64392e",
+      "source_status": "Authored asset declaration; not an observed emission",
+      "context_and_purpose": "inconsistency_detected; empty listener set",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 183,
+          "end_line": 187,
+          "excerpt": "  signals {\n    emits: [\"inconsistency_detected\"]\n    listens_to: []\n  }\n"
+        }
+      ]
+    },
+    {
+      "id": "SC-10",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/cognition/signals/__init__.py",
+      "sha256": "fdaabff061cd231c377d07b895d7a1fc99761c25adfb2233f376958a1cfe0268",
+      "source_status": "Implementation; comments and bodies disagree about no-op status",
+      "context_and_purpose": "Typed Signal; validation and last-value storage, no fan-out in this method",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 14,
+          "end_line": 47,
+          "excerpt": "@dataclass(frozen=True)\nclass Signal:\n    \"\"\"\n    A signal emitted during cognition execution.\n    \"\"\"\n\n    signal_type: str\n    payload: Mapping[str, Any]\n\n\nclass SignalDispatcher:\n    \"\"\"\n    Base dispatcher for emitting signals during cognition execution.\n\n    MVP rules:\n        - No logic is implemented.\n        - All method bodies must raise NotImplementedError().\n    \"\"\"\n\n    def dispatch(self, signal: Signal) -> None:\n        \"\"\"\n        Emit a signal.\n\n        Raises:\n            SignalDispatchError (from engine.exceptions)\n        \"\"\"\n        if not isinstance(signal, Signal):\n            raise SignalDispatchError(\"signal must be a Signal instance\")\n        if not signal.signal_type:\n            raise SignalDispatchError(\"signal_type is required\")\n        if not isinstance(signal.payload, Mapping):\n            raise SignalDispatchError(\"signal payload must be a mapping\")\n        self._last_signal = signal\n"
+        }
+      ]
+    },
+    {
+      "id": "SC-11",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/cognition/engine/__init__.py",
+      "sha256": "cc1f269a451d173ffad4c7bd122d64702f5ad954727c6aa44a1723122648df39",
+      "source_status": "Unimplemented interface bodies",
+      "context_and_purpose": "SignalBus emit and emit_many raise NotImplementedError",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 411,
+          "end_line": 420,
+          "excerpt": "class SignalBus:\n    def emit(self, signal_name: str, payload: Mapping[str, Any], context: ExecutionContext) -> None:\n        raise NotImplementedError\n\n    def emit_many(\n        self, events: Sequence[tuple[str, Mapping[str, Any]]], context: ExecutionContext\n    ) -> None:\n        raise NotImplementedError\n\n"
+        }
+      ]
+    },
+    {
+      "id": "SC-12",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/docs/design/cognition/m5s4d5-validation-report.md",
+      "sha256": "5caf20423ea229044f0e8c5bdaf22bf7e698eb3758ff415194d9d823fefbebf6",
+      "source_status": "Historical validation/lineage report; secondary evidence",
+      "context_and_purpose": "Observability-first interpretation and runtime event precedent",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 409,
+          "end_line": 422,
+          "excerpt": "- **\u00a711 Signal Bus** (`:294+`): \"route cognition lifecycle signals and\n  publish to observability sinks\"; inputs are declared `signals.emits` +\n  *optional* listeners; outputs `SignalEvent[]` + sink dispatch. The design\n  intent was observability-first: signals were **emit-only** with listeners\n  optional \u2014 never a control-flow mechanism.\n\n### 12.2 Requirements contract \u2014 `docs/personas/cognition-requirements-specification.md`\n\n- **R10 Hook Lifecycle Contract** (`:71-74`): runtime must execute hooks in\n  order \u2014 personas `before_reasoning` \u2192 `after_reasoning`; clusters\n  `before_cluster` \u2192 `after_cluster`.\n- **R11 Signal Contract** (`:76-79`): emit all declared signals; preserve\n  deterministic payload ordering; **accept empty `listens_to` sets without\n  failure**."
+        },
+        {
+          "start_line": 483,
+          "end_line": 519,
+          "excerpt": "- **Task 6.10 \u2014 Signal Semantics** (completed 2026-03-27;\n  `.fugue/history/BRANCH-0_core-runtime/X0-initial-tasks/X.1-x2-ebnf-ir/2026-03-27-task-6-execution-engine.md:802`):\n  `SignalManager` emits declared node/assembly signals; treats\n  `on_start`/`on_complete`/`on_error` as built-in lifecycle signals; **every\n  emitted signal is recorded as an `Event` whose type is the signal name**\n  (`chorais/execution/signal_manager.py:10, :21, :168`) so the `EventRouter`\n  can react without a separate routing system; signal state persists in\n  `ExecutionContext.signals` under qualified keys\n  (`node:<node_id>:<signal>`); **undeclared custom signals are ignored with\n  a warning rather than raising** \u2014 the runtime substrate's soft posture,\n  contrasted with cognition's ratified fail-closed posture.\n- `chorais/execution/hook_manager.py:12, :93` \u2014 runtime `HookManager`\n  executes `HookIR` bodies (the capability the cognition-local hook runtime\n  lacks).\n- `chorais/execution/types.py:18-29` \u2014 `Event` type (\"event type (e.g.\n  'node_executed', 'route_selected', 'error_occurred')\"). In the runtime\n  substrate, **events are recorded signals** \u2014 the coupling the cognition\n  field taxonomy assumed.\n- `docs/design/chorais/cognition-engine-api.md:284-288` \u2014 `SignalBus`\n  contract (`emit`, `emit_many`); `:404` \"SignalBus emit-only path\"; `:413`\n  \"signal subscription and filter APIs\" explicitly **deferred** \u2014 the API\n  layer never promised consumer-side reactivity.\n\n### 12.8 Implications for D-5 (recorded, not proposed)\n\n1. The 13 `impossible-event` triggers are **not activation gaps** \u2014 they are\n   surface-coupled to the signal/event substrate by design (\u00a712.4). Their\n   reachability depends on the unresolved M.3 parallel-substrate disposition\n   (ADR-M3, still open), not on context lexicons. Any future activation\n   tranche must scope event-class triggers separately from\n   context-derived triggers.\n2. The historical signals-based `risk_level` derivation (\u00a712.3 `:20`) was\n   the conceptual ancestor of D-4; D-4's deterministic engine-side realisation\n   diverged deliberately (no signals, no LLM) and is consistent with R-D3-5.\n3. The runtime's signal\u2192Event\u2192EventRouter chain is the existing house\n   pattern for event-driven reaction, but its **warn-and-continue** posture\n   (\u00a712.7) differs from cognition's fail-closed posture \u2014 any future"
+        }
+      ]
+    },
+    {
+      "id": "SC-13",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/docs/design/cognition/m5s4d6-validation-report.md",
+      "sha256": "2301778064159f0aa8e9cd984a702399ea911d6dae2c66026ff98a27149880af",
+      "source_status": "Bounded D-6 validation report; secondary evidence",
+      "context_and_purpose": "Event-driven cognition machinery not exercised; no delivery path in that scope",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 578,
+          "end_line": 611,
+          "excerpt": "## \u00a716 Historical Record \u2014 Hooks, Signals and Events (lineage cross-reference)\n\nThe standing D-5 instruction to record the historical purposes and\ncapabilities of hooks, signals and events remains honoured. The full design\nlineage is recorded in the D-5 report (\u00a712 of\n`docs/design/cognition/m5s4d5-validation-report.md`), covering:\n\n1. `docs/design/chorais/persona-cognition-engine.md` \u2014 original design intent\n   for reactive cognition surfaces (hooks as lifecycle attach points, signals\n   as internal condition broadcasts, events as cross-actor occurrences).\n2. `docs/personas/cognition-requirements-specification.md` \u2014 requirements\n   contract language for trigger/action declarations.\n3. `docs/personas/missing-runtime-subsystems.md` \u2014 the explicit enumeration\n   of event/signal producers as *missing* runtime subsystems.\n4. `docs/personas/persona-field-taxonomy.md` \u2014 field-level taxonomy placing\n   `actions.on_trigger` and related declarations.\n5. `docs/design/cognition/state-of-the-union.md` \u2014 M.2 audit status of the\n   reactive substrate.\n6. `docs/design/cognition/m3-experimental-substrate-classification.md` \u2014 M.3\n   classification of event/signal/hook surfaces as declared-but-unexecuted.\n7. BRANCH-0 Task 6.10 \u2014 runtime precedent for execution-substrate seams.\n\n**D-6 addition to the record (evidence, not architecture):** D-6 exercised\nnone of the event/signal substrate \u2014 by design (R-D5-2/R-D5-3/R-D5-4). The\nonly reactive surface executed was the context-derived trigger family, whose\nactivation manifests as engine-generated realised-state echo metadata, not\nas event dispatch, signal routing or hook invocation. This confirms\nempirically what the historical record declared architecturally: the declared\nevent-driven trigger family (`contradiction_detected`, `argument_received`,\n`resource_constraint`, `ethical_violation_detected`, \u2026) has no producer,\nno dispatcher and no delivery path in the current runtime, and D-6's\nmachinery deliberately does not pretend otherwise. Any future hooks/signals/\nevents architecture work proceeds through the separate ADR stream and shall\nnot cite D-6 as evidence about event-driven behaviour."
+        }
+      ]
+    },
+    {
+      "id": "SC-14",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/chorais/ingress/models.py",
+      "sha256": "bb3299fc5308be0865f395b3b94fdf91c7698096a7dc5f97e2dee3cadafb1c24",
+      "source_status": "Implementation typed model",
+      "context_and_purpose": "IngressSignal is raw routing input",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 77,
+          "end_line": 100,
+          "excerpt": "@dataclass(frozen=True)\nclass IngressSignal:\n    \"\"\"Raw input sent to ingress routing for route evaluation.\"\"\"\n\n    text: str\n    metadata: Mapping[str, Any] = field(default_factory=dict)\n    source: IngressSource = \"user\"\n    timestamp: datetime = field(default_factory=datetime.utcnow)\n\n    def __post_init__(self) -> None:\n        if not isinstance(self.text, str) or not self.text:\n            raise IngressSignalError(\"IngressSignal.text must be a non-empty string\")\n        if self.source not in _ALLOWED_SOURCES:\n            raise IngressSignalError(\n                f\"IngressSignal.source must be one of {sorted(_ALLOWED_SOURCES)!r}, \"\n                f\"got {self.source!r}\"\n            )\n        if not isinstance(self.timestamp, datetime):\n            raise IngressSignalError(\n                \"IngressSignal.timestamp must be a datetime instance\"\n            )\n        if isinstance(self.metadata, dict):\n            object.__setattr__(self, \"metadata\", MappingProxyType(self.metadata))\n"
+        }
+      ]
+    },
+    {
+      "id": "SC-15",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/chorais/ingress/backend/interface.py",
+      "sha256": "a132af5220e3eccc5cb09a27b495c5b5b102eda774cb084518d21f69511d6d09",
+      "source_status": "Implementation protocol and documented boundaries",
+      "context_and_purpose": "Backends produce candidate routes, not policy or final selection",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 1,
+          "end_line": 19,
+          "excerpt": "\"\"\"\nIngressBackend protocol for runtime ingress routing (X.4.5.1).\n\nDefines the canonical typed contract for all ingress backends. Ingress routing\npipelines and scena policy layers must depend on this interface rather than\nbackend-specific methods.\n\nDeterminism requirements:\n- Identical IngressSignal inputs must produce identical IngressRoute lists.\n- Route ordering must be deterministic (confidence descending, then\n  lexicographic tie-break on target fields).\n- Signal must not be mutated by the backend.\n\nScope boundary:\n- Backends ONLY produce candidate routes and assign confidence scores.\n- Backends MUST NOT apply scena allow/deny filters.\n- Backends MUST NOT select the final route.\n- Backends MUST NOT apply escalation policies.\n  Those responsibilities belong to the routing pipeline and scena layers."
+        },
+        {
+          "start_line": 54,
+          "end_line": 68,
+          "excerpt": "    - backends must not select a final route\n    - backends must not write to disk, modify global state, or mutate context\n    \"\"\"\n\n    def route(self, signal: IngressSignal) -> list[IngressRoute]:\n        \"\"\"\n        Produce candidate routing options for the provided signal.\n\n        Must return one or more IngressRoute objects.\n        Must be deterministic for identical inputs.\n        Must not mutate the signal.\n        Must not apply scena allow/deny filters or escalation policies.\n        \"\"\"\n        ...\n"
+        }
+      ]
+    },
+    {
+      "id": "SC-16",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/chorais/execution/ingress/routing_runtime.py",
+      "sha256": "d1351bd8a86b51a59e1d58cb668b9ad1c297563d73f71b6f6e7a2c5589746bf6",
+      "source_status": "Implementation; inspected, not executed",
+      "context_and_purpose": "Direct backend.route(signal) call",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 68,
+          "end_line": 96,
+          "excerpt": "        \"\"\"\n        Execute the full ingress routing pipeline for the given text.\n\n        Pipeline:\n        1. Resolve IngressPipelineConfig from scena context\n        2. Resolve backend via context.registry.ingress.get(backend_name)\n        3. Construct IngressSignal with runtime metadata\n        4. Delegate to backend.route(signal) for candidate routes\n        5. Delegate to IngressPolicyRuntime.apply_policies() (X.4.5.3)\n        6. Determine gating + escalation events via IngressPolicyRuntime\n        7. Select highest-confidence route deterministically\n        8. Construct IngressDecision\n        9. Attach metadata to context.metadata[\"ingress\"]\n        \"\"\"\n        config = self._resolve_ingress_config()\n        backend = self._resolve_backend(config.backend_name)\n\n        signal = self._construct_signal(text, config)\n\n        # Delegate route production to backend\n        raw_routes: list[IngressRoute] = list(backend.route(signal))\n\n        policy = config.policy\n        is_allowed = True\n        requires_escalation = False\n        escalation_events: list[IngressEscalation] = []\n\n        if policy is not None:\n            routes, is_allowed, used_fallback = self._policy_runtime.apply_policies("
+        }
+      ]
+    },
+    {
+      "id": "SC-17",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/chorais/providers/models.py",
+      "sha256": "b98a6e377db51bcac1e646d026c3dc668af5de7caaa6b86e4e873c8b04cd7710",
+      "source_status": "Implementation typed model",
+      "context_and_purpose": "ProviderSignal is carried in ProviderRequest",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 85,
+          "end_line": 94,
+          "excerpt": "@dataclass(frozen=True)\nclass ProviderSignal:\n    \"\"\"Raw input signal sent to a provider backend.\"\"\"\n\n    text: str\n    metadata: Mapping[str, Any] = field(default_factory=dict)\n    source: ProviderSource = \"user\"\n    timestamp: datetime = field(default_factory=lambda: datetime.now(timezone.utc))\n\n    def __post_init__(self) -> None:"
+        },
+        {
+          "start_line": 116,
+          "end_line": 126,
+          "excerpt": "class ProviderRequest:\n    \"\"\"Canonical runtime provider request payload.\"\"\"\n\n    provider_name: str\n    model_name: str | None\n    signal: ProviderSignal\n    parameters: Mapping[str, Any] = field(default_factory=dict)\n    metadata: Mapping[str, Any] = field(default_factory=dict)\n\n    def __post_init__(self) -> None:\n        if not isinstance(self.provider_name, str) or not self.provider_name:"
+        }
+      ]
+    },
+    {
+      "id": "SC-18",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/chorais/safety/models.py",
+      "sha256": "6b1eb2cfadefb3dac64b4990333c5d17b5cb3d5cdd05feb74e308892e497b62f",
+      "source_status": "Implementation typed model",
+      "context_and_purpose": "SafetySignal is raw safety evaluation input",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 113,
+          "end_line": 120,
+          "excerpt": "@dataclass(frozen=True)\nclass SafetySignal:\n    \"\"\"Raw input sent to a safety backend for evaluation.\"\"\"\n\n    text: str\n    metadata: Mapping[str, Any] = field(default_factory=dict)\n    source: SafetySource = \"provider_output\"\n"
+        }
+      ]
+    },
+    {
+      "id": "SC-19",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/chorais/orchestrator/models.py",
+      "sha256": "17d51efea13a0621b26ffaef7d6fdd154beaa17271b86e185ce5d481930c8bab",
+      "source_status": "Implementation typed model",
+      "context_and_purpose": "OrchestratorSignal is raw orchestration input",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 128,
+          "end_line": 136,
+          "excerpt": "@dataclass(frozen=True)\nclass OrchestratorSignal:\n    \"\"\"Raw orchestrator input signal.\"\"\"\n\n    text: str\n    source: OrchestratorSource\n    metadata: Mapping[str, Any] = field(default_factory=dict)\n    timestamp: datetime = field(default_factory=lambda: datetime.now(timezone.utc))\n"
+        }
+      ]
+    },
+    {
+      "id": "SC-20",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/chorais/execution/precedence_engine.py",
+      "sha256": "de7b4f05d7a7f5d0bffa6042a85c030ab28dc64327988b3c7d316faea3a3b7b4",
+      "source_status": "Implementation model and arbitration method",
+      "context_and_purpose": "Normalized evaluator output is consumed by arbitration",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 35,
+          "end_line": 44,
+          "excerpt": "@dataclass(frozen=True, slots=True)\nclass EvaluatorSignal:\n    \"\"\"Normalized evaluator output signal consumed by arbitration.\"\"\"\n\n    evaluator_name: str\n    diagnostics: tuple[EvaluatorDiagnostic, ...] = ()\n    provider_id: str | None = None\n    persona_id: str | None = None\n    node_id: str | None = None\n    transformed_subject: Any = None"
+        },
+        {
+          "start_line": 213,
+          "end_line": 221,
+          "excerpt": "    def arbitrate(\n        self,\n        *,\n        signals: Sequence[EvaluatorSignal],\n        metadata: EvaluatorMetadata,\n        context: EvaluatorContext,\n    ) -> PrecedenceArbitrationResult:\n        normalized_signals, signal_normalization = self._normalize_provider_persona_node_signals(signals)\n        normalized_metadata = self._normalize_metadata(metadata)"
+        }
+      ]
+    },
+    {
+      "id": "SC-21",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/docs/adr/ADR-0154-resolution-overlay-reconciliation.md",
+      "sha256": "63952b89cb7323c1823bd9812ca710fac26bc6056c8b62ebf67c28432403e17e",
+      "source_status": "Accepted ADR; source-recorded status",
+      "context_and_purpose": "Arbitration of evaluator signals is not identity resolution",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 1,
+          "end_line": 3,
+          "excerpt": "# ADR-0154: Resolution Overlay Reconciliation \u2014 Declaration Admission Governance for the Registry Precedence-Overlay Estate\n\n**Status:** Accepted \u2014 AD-ADR-RES-02-SUBMISSION-01 (2026-11-25; AC-RES2-1..10 all SATISFIED; O-RES2-A Reconciliation By Reclassification ADOPTED; Declaration Admission Governance ESTABLISHED; ED-33 DISCHARGED; OB-1..OB-10 DISPOSITIONED; DAG Clarification ADOPTED; Ordering Clarification ADOPTED; Wave 1 COMPLETE)"
+        },
+        {
+          "start_line": 522,
+          "end_line": 527,
+          "excerpt": "independent grounds. Doctrinally, it would reopen ADR-0153 D-3's closed\nregime set and contradict D-1 \u2014 both prohibited by the commission.\nEvidentially, the overlay performs no authority consultation and\nproduces no committed resolution result: the accessor gate validates\ndeclared policy only, and the arbitration engine arbitrates evaluator\nsignals, not identities (Analysis Package \u00a72.1, E-1 Observed)."
+        }
+      ]
+    },
+    {
+      "id": "SC-22",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/docs/spec/runtime/canon-confidence.md",
+      "sha256": "35a5fcd2d976dc8f575ae7fc287ad845e29c1b8c5a002bdc270c42783dcffbcb",
+      "source_status": "Durable extraction; source labels Implemented, not re-certified here",
+      "context_and_purpose": "Canon Confidence called a governance signal derived from replay evidence",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 9,
+          "end_line": 36,
+          "excerpt": "Version: X.5.9.1\nStatus: Implemented\n\n## Purpose\nDefine Canon Confidence as a first-class governance signal derived from replay evidence.\n\nCanon Confidence quantifies how reproducible and trustworthy a scena execution is using:\n- replay result semantics\n- provenance completeness\n- replay equivalence consistency\n- determinism guarantees\n- identity continuity\n- governance adherence\n\n## Range and Interpretation\n- Score range: [0.0, 1.0]\n- Higher score means stronger deterministic replay confidence.\n- Score is deterministic for identical input contracts.\n\n## Input Contracts\nScoring inputs:\n- `ReplayResult`\n- `ProvenanceBundle`\n- `ReplayEquivalenceReport`\n\nScoring output:\n- `CanonConfidenceScore`\n"
+        }
+      ]
+    },
+    {
+      "id": "SC-23",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/docs/design/capabilities/providers/provider-health-metadata.md",
+      "sha256": "8c533c81474ac3230a7adeb0637bcc073edd3bbdf654b5bb536b79c74f0ff003",
+      "source_status": "Design Only, version 2.0-beta",
+      "context_and_purpose": "Health signal represents provider readiness states",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 1,
+          "end_line": 36,
+          "excerpt": "# Provider Health Metadata \u2014 Provider Registry v2\nversion: 2.0-beta\nstatus: Design Only\ntranche: X.13.x\n\n## 1. Purpose\nProvider Health Metadata defines a normalized health signal contract for governed provider selection in Provider Registry v2.\n\nThis metadata exists to:\n- represent provider readiness using stable health states\n- support policy-governed routing constraints\n- preserve auditable health context in routing envelopes\n- prevent ambiguous health interpretation across providers\n\n## 2. Scope\nThis document applies to provider-backed routing metadata under Provider Registry v2.\n\nScope boundaries:\n- Design-only health metadata contract\n- No runtime health probing behavior definition\n- No changes to scena or replay semantics\n- No redefinition of provider binding contract\n\n## 3. Health State Model\nCanonical health states:\n- healthy\n- degraded\n- unavailable\n\nState model interpretation:\n- healthy indicates admissible provider state for normal routing.\n- degraded indicates constrained admissibility subject to policy.\n- unavailable indicates provider is not selectable.\n\nState transition boundary:\n- Transition logic is policy-governed and out of runtime scope in this design tranche."
+        }
+      ]
+    },
+    {
+      "id": "SC-24",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/docs/design/capabilities/core/protected-core-model.md",
+      "sha256": "06ea3bad20e2d78609c4c4c6bf18a5f4b960e9b975b93989117e3cf5e79fc9d4",
+      "source_status": "Design model; no generic Signal authority",
+      "context_and_purpose": "protection_contract described as protection policy signal",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 30,
+          "end_line": 41,
+          "excerpt": "## 3. Canonical Artefact Identity Model\n- Canonical ID: category:name@version\n- Namespace rules (stdlib/plugins/workspace/scena).\n- Why no \u201ccore\u201d namespace is introduced:\n  - Namespace already encodes source-domain and layering semantics.\n  - Introducing a new core namespace would overload source semantics with protection semantics.\n  - Protection is orthogonal and should be explicit in protection_contract.\n- How protection_contract replaces namespace-based protection:\n  - Namespace remains location/source classification.\n  - protection_contract becomes the authoritative protection policy signal.\n\n## 4. Immutable Artefact Identity (Design Only)"
+        }
+      ]
+    },
+    {
+      "id": "SC-25",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/sutarti/web/api.py",
+      "sha256": "10a0acd8df1df737f443b9cf4f673926cc518b6eea7627f6b66a71bb89566aea",
+      "source_status": "Implementation; inspected, endpoint not invoked",
+      "context_and_purpose": "Structured HTTP 501 called an unimplemented signal",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 624,
+          "end_line": 651,
+          "excerpt": "    @app.get(\n        \"/api/registry/local\",\n        dependencies=[Depends(require_permission(Permission.READ))],\n    )\n    async def get_local_registry() -> dict[str, Any]:\n        \"\"\"Explicit unimplemented signal (AD-P7-REVIEW-01 ruling D-D).\n\n        No truthful runtime source exists for local registry family\n        enumeration on the operator origin in DEMO-AL:1. Truthful absence\n        is preferred to placeholder behaviour: this surface reports 501\n        with a structured signal rather than a fabricated empty payload.\n        \"\"\"\n        raise HTTPException(\n            status_code=501,\n            detail={\n                \"error\": \"not_implemented\",\n                \"endpoint\": \"/api/registry/local\",\n                \"implemented\": False,\n                \"node_id\": runtime.node_id,\n                \"registry_type\": \"local\",\n                \"reason\": (\n                    \"Local registry family enumeration is not implemented on \"\n                    \"the operator origin. No truthful runtime source exists \"\n                    \"for this surface in DEMO-AL:1; truthful absence is \"\n                    \"preferred to placeholder behaviour.\"\n                ),\n                \"authority\": \"AD-P7-REVIEW-01 ruling D-D (2026-11-24)\",\n            },"
+        }
+      ]
+    },
+    {
+      "id": "SC-26",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/docs/adr/0013-provenance-governance-semantics.md",
+      "sha256": "3a5f44892a1b86fdf5332b611f42ea25f954bb32df7e5002c5b1ab5c2ac02c73",
+      "source_status": "Proposed ADR",
+      "context_and_purpose": "Replay mismatch signaling",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 6,
+          "end_line": 9,
+          "excerpt": "Date: 2026-04-13\nStatus: Proposed\nContext: X.6.1 Governance-First Provenance Integration\nRelated: ADR-0010, ADR-0003"
+        },
+        {
+          "start_line": 24,
+          "end_line": 26,
+          "excerpt": "Positive:\n- explicit governance consumption contract\n- auditable replay mismatch signaling"
+        }
+      ]
+    },
+    {
+      "id": "SC-27",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/docs/adr/0080-debugger-cli-integration.md",
+      "sha256": "644212cbae27e645966ede4f91999581ffbe7540c5fbb558e4b36f557068989c",
+      "source_status": "Accepted Design; later implementation annotations in same source",
+      "context_and_purpose": "Mismatch and drift signaling as UX wording",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 1,
+          "end_line": 5,
+          "excerpt": "# ADR-0080: Debugger CLI Integration\n\nCategory: ADRs\nRelated: docs/adr/0079-runtime-debugger-v1.md | docs/design/tranches/release-v1.0-path-b-b3.3-debugger-cli-integration-design.md | docs/design/tranches/release-v1.0-path-b-b3.2-runtime-debugger-v1-implementation.md | docs/user/runtime-debugger-v1-guide.md | docs/audit/release-v1.0-path-b-sidas.md\nStatus: Accepted (Design)"
+        },
+        {
+          "start_line": 42,
+          "end_line": 48,
+          "excerpt": "## UX Principles\n\n- deterministic by default\n- concise human view, complete machine view\n- explicit mismatch and drift signaling\n- no hidden state transitions\n- stable help and error contracts"
+        }
+      ]
+    },
+    {
+      "id": "SC-28",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/.fugue/history/CIET-2.10/ciet-2.10.clean-manifest.md",
+      "sha256": "b4ec335b77419c5449d0cf1235773b365a83a9c39f0aca3f098d0cb2ac1e5bc4",
+      "source_status": "Historical process-cleanup manifest, not present runtime proof",
+      "context_and_purpose": "SIGTERM/SIGKILL operating-system nomenclature",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 476,
+          "end_line": 486,
+          "excerpt": "### Reverse-Order Node Cleanup\n\n```\nPrerequisite: All processes running\n\nStep 1: Terminate Node C (PID from tracking)\n  Signal: SIGTERM\n  Wait: 5 seconds\n  Fallback: SIGKILL if not exited\n  Verify: Process gone from /proc/<pid>\n"
+        }
+      ]
+    },
+    {
+      "id": "SC-29",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/.fugue/history/BRANCH-0_core-runtime/X0-initial-tasks/X.1-x2-ebnf-ir/2026-03-27-task-6-execution-engine.md",
+      "sha256": "6faf638941afad81cca4b325cae54d8ab8b6fa453ba0ae94a3b9e45cd72536a5",
+      "source_status": "Historical implementation log; old chord/execution path",
+      "context_and_purpose": "Signal semantics task and qualified-key state history",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 802,
+          "end_line": 817,
+          "excerpt": "### Task 6.10 \u2014 Signal Semantics (Completed March 27, 2026)\n\n**Implementation Summary:**\n- Created `chord/execution/signal_manager.py` with `SignalManager`.\n- `SignalManager` responsibilities:\n  - Emit declared node-level signals (`NodeIR.signals`) and assembly-level signals (`EffectiveAssemblyIR.signals`)\n  - Treat `on_start`, `on_complete`, and `on_error` as built-in lifecycle signals\n  - Support custom node signals extracted from backend results under a `signals` field\n  - Integrate every signal with the event system by recording an `Event` whose `type` is the signal name\n  - Persist signal state in `ExecutionContext.signals` using qualified keys like `node:<node_id>:<signal>` and `assembly:<assembly_name>:<signal>`\n  - Track signal history in `context.metadata[\"signals_emitted\"]`\n- **Custom signal payload formats supported:**\n  - `{\"signals\": \"ready\"}`\n  - `{\"signals\": [\"ready\", \"cache_warmed\"]}`\n  - `{\"signals\": {\"ready\": {\"phase\": \"warm\"}}}`\n  - `{\"signals\": [{\"name\": \"ready\", \"data\": {...}}]}`"
+        }
+      ]
+    },
+    {
+      "id": "SC-30",
+      "repository": "chorais",
+      "domain": "Lattice",
+      "source": "/home/calum/dev/chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/implementation-architecture/IA-05-understanding-and-evaluation-contract.md",
+      "sha256": "9c41290c2378f1e68d948286e1b9a8b336fa4b0ff7fa69e4865343d8cf3a8273",
+      "source_status": "Lattice scoped implementation architecture, inherited SIG-E02",
+      "context_and_purpose": "Understanding emits observational signals; external interpretation",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 602,
+          "end_line": 620,
+          "excerpt": "# 11. Understanding Signals\n\n## 11.1 Purpose\n\nSignals describe observations about understanding execution.\n\n---\n\n## 11.2 Signal Principle\n\nSignals describe utilisation.\n\nSignals do not directly modify Knowledge.\n\n---\n\n## 11.3 Example Signals\n\nExamples include:"
+        },
+        {
+          "start_line": 678,
+          "end_line": 697,
+          "excerpt": "\n## 12.2 Signal Boundary\n\nUnderstanding emits Signals.\n\nSignals may subsequently be evaluated by external policy systems.\n\n---\n\n## 12.3 Stimulus Boundary\n\nInterpretation of Signals belongs to:\n\n```text\nStimulus surfaces\nPolicy engines\nGovernance processes\n```\n\nnot Understanding."
+        }
+      ]
+    },
+    {
+      "id": "SC-31",
+      "repository": "chorais",
+      "domain": "Lattice",
+      "source": "/home/calum/dev/chorais/docs/adr/ADR-0123-understanding-model.md",
+      "sha256": "29cc9aa93f0ae3a83e547054d4db0ff5bc518eae6df509d90d6b15ed79ede440",
+      "source_status": "Controlling ACA-09 D-2 annotation, inherited SIG-E03",
+      "context_and_purpose": "Understanding Event and its outputs remain distinguishable",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 1610,
+          "end_line": 1665,
+          "excerpt": "\n### ACA-09 D-2 \u2014 Supersedence Annotation: Event-To-Engram Output Model (ADR-C02, Critical)\n\n**Superseded clauses.** The output-model guarantee of Determination 2 \u2014\nUnderstanding Event Model, specifically:\n\n```text\nbody lines 377\u2013378:  \"producing exactly one primary Engram\"\nbody lines 412\u2013418:  Outputs \u2014 \"exactly one primary Engram\"\n```\n\nand the output-semantics of the Determination 6 \"Output Engram\" field\n(body lines 806\u2013810: \"reference to the primary resulting Engram\"), in\nsofar as it encodes a guaranteed single primary Engram output of the\nEvent.\n\n**Superseding authority.** ACA-09 D-2; ACA-07 D-5 (via ontology\nAddendum C C-R1); IA-05 \u00a72.2 (Understanding Event), \u00a713 (Engram\nConstruction), \u00a714 (Understanding Result Is Not Engram), \u00a715 (Multi-\nResult Understanding).\n\n**Authoritative position.** An Understanding Event does not guarantee\nproduction of an Engram. An Understanding Event produces:\n\n```text\nUnderstanding Results\nUnderstanding Candidates\nUnderstanding Signals\n```\n\nEngram Construction is a separate, subsequent stage consuming\nUnderstanding Results (together with the Understanding Event, source\nknowledge, Perspective and Lens information) and producing Engram\nCandidates subject to governance:\n\n```text\nUnderstanding Event\n    \u2193\nResults / Candidates / Signals\n    \u2193\nEngram Construction\n    \u2193\nZero To Many Engrams\n```\n\nAn Understanding Event may therefore produce **No Engram, One Engram,\nor Many Engrams** through subsequent Engram Construction. A single\nEngram may also be constructed from multiple Understanding Results\n(IA-05 \u00a715).\n\n**Re-basing of the Determination 6 \"Output Engram\" field.** The field\nretains its role as an Event-record representation responsibility, but\nits semantics are re-based: it records an optional reference into Engram\nConstruction lineage for the Engram(s) derived from this Event's\nUnderstanding Results (zero..many), and is not a guaranteed primary\noutput of the Event itself."
+        }
+      ]
+    },
+    {
+      "id": "SC-32",
+      "repository": "chorais",
+      "domain": "Lattice",
+      "source": "/home/calum/dev/chorais/docs/adr/ADR-0136-knowledge-lifecycle-and-storage-tiering.md",
+      "sha256": "6dc5a8ce6e206032a1710a90ce26a20d14b7a49ed973e310f139044325a18c7a",
+      "source_status": "Ratified scoped lifecycle passage, inherited SIG-E04",
+      "context_and_purpose": "Read-only inputs drive review candidacy, not direct status changes",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 366,
+          "end_line": 390,
+          "excerpt": "```text\nThe signal set (F:12.2 ratified, read-only inputs)\n\nusage signals          last used, last referenced, last traversed\nconfidence signals     confidence decline under the ADR-0117\n                       confidence doctrine\nrelationship signals   relationship decline under the ADR-0118\n                       doctrine\ngovernance signals     supersession, contradiction pressure\n                       (ADR-0132 read-only), governance status,\n                       review age\n\nsignals are inputs     signals drive review candidacy; they never\n                       directly change Fact Status, visibility\n                       outcomes, trust, acceptance or authority \u2014\n                       the only lifecycle consequence of decay is\n                       review candidacy\n```\n\nThe lifecycle negations are structural:\n\n```text\nNot A Fact Status Change    Fact Status belongs to knowledge\n                            (ADR-0117); lifecycle stages are\n                            operational vitality states and never"
+        }
+      ]
+    },
+    {
+      "id": "SC-33",
+      "repository": "lattice",
+      "domain": "Lattice",
+      "source": "/home/calum/dev/lattice/docs/contracts/generated/ECOS-UNDERSTANDING.md",
+      "sha256": "b797d20eb697cfad596527e298ade79cad729d16832dec346ef274b33bae45e9",
+      "source_status": "Generated contract projection, subordinate to owning records",
+      "context_and_purpose": "Zero-or-more descriptive mappings",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 30,
+          "end_line": 30,
+          "excerpt": "| Understanding Signals | Sequence | zero-or-more |  |  | list of mappings; may be empty; descriptive signal content only (ACA-09 D-1) |"
+        }
+      ]
+    },
+    {
+      "id": "SC-34",
+      "repository": "lattice",
+      "domain": "Lattice",
+      "source": "/home/calum/dev/lattice/docs/contracts/generated/FC-LIFECYCLE-STATE-RECORDS.md",
+      "sha256": "4d2fb62d9272aceec6d14f7c960ac8885dea2111f7c252c1872c5cb54be92abe",
+      "source_status": "Generated contract projection, subordinate to ADR-0136",
+      "context_and_purpose": "Read-only observations; no transition triggered by this record",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 27,
+          "end_line": 35,
+          "excerpt": "| Observed Signals | StructuredRecord | exactly-one |  |  | non-empty mapping whose value may be empty where no signal is yet observed. Signal families limited to the D-1 ratified read-only set: usage signals (last used, last referenced, last traversed), confidence signals (confidence decline under the ADR-0117 doctrine), relationship signals (relationship decline under the ADR-0118 doctrine) and governance signals (supersession, contradiction pressure per ADR-0132 read-only, governance status, review age). |\n| Stage Recorded At | TemporalInstant | exactly-one |  |  | non-empty temporal instant |\n| Metadata | Metadata | exactly-one |  |  | mapping; may be empty. Operational and carrying metadata only, never semantic (ADR-0140 D-2 Metadata rule). |\n\n## Invariants\n\n- **INV-1** \u2014 Signals are read-only observations \u2014 the record never mutates its subject, never evaluates meaning and never triggers a transition (ADR-0136 D-1 signal doctrine; D-11).\n- **INV-2** \u2014 Governance records are exempt \u2014 no lifecycle record ever observes, ages, decays or archives a governance record (ADR-0136 D-1 exemption; D-4).\n- **INV-3** \u2014 The six lifecycle negations hold \u2014 the record is Not A Fact Status Change, Not A Governance Decision, Not An Acceptance Act, Not A Visibility Outcome, Not A Trust Signal and Not Discovery Behaviour (ADR-0136 D-1, structural)."
+        }
+      ]
+    },
+    {
+      "id": "SC-35",
+      "repository": "lattice",
+      "domain": "Lattice",
+      "source": "/home/calum/dev/lattice/internal/assessment/outcome.go",
+      "sha256": "ba6d126e29d49e154cfcfe6029cb78d351f1edba18f87ca296998d2b9f27c0cb",
+      "source_status": "Implementation model, not semantic authority",
+      "context_and_purpose": "Per-class enumeration tallies, counts never content",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 112,
+          "end_line": 119,
+          "excerpt": "// Signal is the per-class enumeration tally of one execution: records\n// enumerated before subject matching, and records matched to the subject.\n// Tallies are counts, never content.\ntype Signal struct {\n\tClass      string `yaml:\"class\"`\n\tEnumerated int    `yaml:\"enumerated\"`\n\tMatched    int    `yaml:\"matched\"`\n}"
+        }
+      ]
+    },
+    {
+      "id": "SC-36",
+      "repository": "lattice",
+      "domain": "Lattice",
+      "source": "/home/calum/dev/lattice/internal/evolution/outcome.go",
+      "sha256": "70aa0ebd9d0a780671f4afaab6f6494aa4b1ce337d23e9766e6c66c9af020a50",
+      "source_status": "Implementation model, not semantic authority",
+      "context_and_purpose": "Pipeline enumeration counts called signal",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 71,
+          "end_line": 78,
+          "excerpt": "// signal is one enumeration signal of the pipeline: the class enumerated,\n// how many records the canonical enumeration holds, and how many matched\n// the execution's gates. Counts, never content.\ntype signal struct {\n\tClass      string\n\tEnumerated int\n\tMatched    int\n}"
+        }
+      ]
+    },
+    {
+      "id": "SC-37",
+      "repository": "lattice",
+      "domain": "Lattice",
+      "source": "/home/calum/dev/lattice/docs/contracts/generated/FF-MATURITY-EVIDENCE.md",
+      "sha256": "fb511bf326958df250f2bf939bcc18bfadd2da30c64a420ca8da151b3c81b8d7",
+      "source_status": "Generated projection; open IA-08 stability-signal vocabulary",
+      "context_and_purpose": "Evidence Type names a stability-signal class",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "excerpt": "| Evidence Type | Text | exactly-one |  |  | non-empty scalar text naming the stability-signal class the evidence records (IA-08 \u00a713A.3 evidenceType; example value Reinforcement). No closed enumeration is ratified \u2014 the maturity input and evidence lists are open (IA-08 \u00a74.2, \u00a74.3) and IA-08-AC20 accepts \"or equivalent\" stability signals; the value is recorded-not-enumerated and minting a closed set would exceed enumeration authority (ADR-0140 D-6; ACA-10 discipline). |"
+        }
+      ]
+    },
+    {
+      "id": "SC-38",
+      "repository": "lattice",
+      "domain": "Lattice",
+      "source": "/home/calum/dev/lattice/docs/contracts/generated/FF-DISSONANCE-EVIDENCE.md",
+      "sha256": "18b5043357f820faf34727597e93ccc67813711cb1ca891f5783b9e012d54845",
+      "source_status": "Generated projection; open IA-08 conflict-signal vocabulary",
+      "context_and_purpose": "Evidence Type names a conflict-signal class",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 26,
+          "end_line": 26,
+          "excerpt": "| Evidence Type | Text | exactly-one |  |  | non-empty scalar text naming the conflict-signal class the evidence records (IA-08 \u00a714A.3 evidenceType; example value CompetingUnderstanding). No closed enumeration is ratified \u2014 the dissonance input and evidence lists are open (IA-08 \u00a75.2, \u00a75.3) and IA-08-AC19 accepts \"or equivalent\" conflict signals; the value is recorded-not-enumerated and minting a closed set would exceed enumeration authority (ADR-0140 D-6; ACA-10 discipline). |"
+        }
+      ]
+    },
+    {
+      "id": "SC-39",
+      "repository": "lattice",
+      "domain": "Lattice",
+      "source": "/home/calum/dev/lattice/design-concerns/semantic-docs-generation.md",
+      "sha256": "0a513341bd53db2a6ac635ee604d0aa829540291d0ffeba613b1f55abeb38a48",
+      "source_status": "Semantic documentation design; name-only weak pattern evidence",
+      "context_and_purpose": "Signal Amplification appears in example pattern list",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 423,
+          "end_line": 445,
+          "excerpt": "Patterns Domain\n\nPatterns describe recurring structures.\n\nExamples:\n\nConsensus\n\nPolarisation\n\nConfidence Collapse\n\nKnowledge Drift\n\nCompeting Narratives\n\nEmergent Understanding\n\nSignal Amplification\n\nEvidence Cascading\n\nPerspective Shift"
+        }
+      ]
+    },
+    {
+      "id": "SC-40",
+      "repository": "lattice",
+      "domain": "Lattice",
+      "source": "/home/calum/dev/lattice/internal/understanding/provider.go",
+      "sha256": "32c9e16c244e92c8b0223afebf7f16b90e4e58ee9ec1ab485249bd289c29dd1e",
+      "source_status": "Implementation model; descriptive output only",
+      "context_and_purpose": "ProductionOutput carries Understanding Signals",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 52,
+          "end_line": 60,
+          "excerpt": "// ProductionOutput is the deterministic production result: the produced\n// descriptive content of an Understanding Artefact \u2014 descriptive content\n// only, never governance (B-2/B-3 posture; the descriptive-content block of\n// ECOS-F:8:1 D-1 \u00a73).\ntype ProductionOutput struct {\n\tResults    []map[string]any // Understanding Results elements\n\tCandidates []map[string]any // Understanding Candidates elements\n\tSignals    []map[string]any // Understanding Signals elements\n}"
+        }
+      ]
+    },
+    {
+      "id": "SC-41",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/docs/design/cognition/m3-experimental-substrate-classification.md",
+      "sha256": "89ac065936d52ed8c0ef97270b196a31fa8c3e90483411c7f3149c76fca2a570",
+      "source_status": "Architecture analysis; secondary evidence",
+      "context_and_purpose": "Cognition validating-only versus execution-layer signal manager",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 50,
+          "end_line": 55,
+          "excerpt": "| **Weights** | `cognition/weights/engine.py` (`WeightCompositionEngine`) | **Live** \u2014 `_compose_weights` reads only `model.weights` (`:120-147`); applies fixed +0.1 intent/cluster/risk biases (`:137-146`); cluster path `:74` | Stage 7 (`orchestrator.py:112`) | **None** | **Experimental** \u2014 fed hardcoded `{\"base\": 1.0}` from the materialisation adapter (`cognition/registry/chord_adapter.py:49`, `:89`, `:125`, `:142` \u2014 authored-weights path bypassed; D-M3-03) | weights/engine.py `:120-147` |\n| **Epistemic ops** | `cognition/epistemic_ops/engine.py` | **Live but shallow** \u2014 shared uncertainty = 1 \u2212 avg confidence (`:94-108`); truth-maintenance reads `payload.get(\"contradiction\")` (`:137`) \u2014 orchestrator personas **never** emit `contradiction` | Stage 6 (`orchestrator.py:111`) | **None** | **Experimental** \u2014 live skeleton on fabricated inputs | epistemic_ops/engine.py `:94-137` |\n| **Governance (arbiter)** | `cognition/governance/arbiter.py` | **Live** (`:18-129`; stale docstring `:22-24`) | **Not orchestrator-wired** \u2014 Stage 11 is inline checks (`orchestrator.py:378-399`); arbiter only via facade `engine/runtime.py:85` | **Yes \u2014 canonical**: `GovernanceEvaluator` \"Canonical governance evaluator (X.8.2.C)\" (`chorais/chorais/execution/evaluators/governance.py:94-95`); pipeline order governance\u2192security\u2192precedence\u2192federation\u2192compatibility\u2192replay_sealing (`evaluators/pipeline.py:32-40`) | **Parallel substrate** | arbiter.py; runtime.py `:85`; evaluators |\n| **Cluster assembly** | `cognition/cluster/model.py` + `cognition/prompt_builder/cluster.py` (live sort + cluster prompt dict `:24-71`; `propagated_metadata` carried `:68`) | **Partial** \u2014 static cluster path canonical *within* cognition; `DynamicClusterAssemblyEngine` declared-not-implemented (**zero** Python matches repo-wide; doc-only \"(Future)\" `cognition-engine-api.md:323-331`, endpoints `:412-413`, optional param `:139`) | Stage 10 (`orchestrator.py:115`) | Static-cluster equivalents in runtime (`ClusterExecutor`); dynamic assembly none | **Partial / future-facing** \u2014 the dynamic engine is an **unstarted future feature, NOT a retirement candidate** | cluster.py `:24-71`; API `:323-331` |\n| **Signals (cognition)** | `cognition/signals/__init__.py` (`Signal`, `SignalDispatcher`) | **Validating-only** (`:14-46`; `_last_signal`, no fan-out) | No | **Yes \u2014 runtime fully live**: `SignalManager` (`chorais/chorais/execution/signal_manager.py:21-118`); wired via `sync_engine.py:66-72`, `:133-143`, `:203-241`, `:274-299`, `:319-332`, `:394-406` | **Parallel substrate** | signals/__init__.py; signal_manager.py |\n| **Hooks (cognition)** | `cognition/hooks/runtime.py` | **Name-collector only** \u2014 records hook names (`:151`; live bodies `:48`, `:70`; `:19-168` overall) | Stages 2/5/10 (pre/post hook calls) | **Yes \u2014 runtime executes HookIR bodies**: `HookManager` (`chorais/chorais/execution/hook_manager.py:26-51`, `_execute_hook` `:93-120`) wired into `SyncExecutionEngine` | **Parallel substrate** | hooks/runtime.py; hook_manager.py |"
+        }
+      ]
+    },
+    {
+      "id": "SC-42",
+      "repository": "chorais",
+      "domain": "Lattice",
+      "source": "/home/calum/dev/chorais/.fugue/work/adr-extraction/ECOS-F-07-second-implementation-feasibility-assessment-2026-11.md",
+      "sha256": "4774e639555a3e12ddb35bd9c5da0b69d9ae76474253a18dea7f4561879be0db",
+      "source_status": "Lattice implementation-feasibility analysis; not independent Chorais semantics",
+      "context_and_purpose": "Lifecycle signal processing in scheduling context",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 249,
+          "end_line": 253,
+          "excerpt": "| **Search / graph traversal** | 5-stage discovery pipeline, relationship traversal, aggregate rebuild, multi-hop candidate construction (ADR-0126\u20130128, ADR-0139) |\n| **Policy execution** | Governance acts, placement policies, visibility evaluation-at-access (ADR-0141 D-3, ADR-0144 D-6, ADR-0133) |\n| **Scheduling** | Lifecycle signal processing, lease renewal, re-evaluation carriage, snapshot schedules, budget enforcement (ADR-0136, ADR-0143 D-2, ADR-0144 D-4/D-8, ADR-0137 D11) |\n| **Messaging / eventing** | Subscription delivery behaviour, discovery coordination, membership recorded-act propagation (ADR-0137 D11, ADR-0143 D-4; delivery behaviour ratified, transport never) |\n| **Identity** | Actor identity for governance attribution (references only \u2014 AR-1), Fabric Id/Node Id provisioning (FF-A) |"
+        }
+      ]
+    },
+    {
+      "id": "SC-43",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/chorais/execution/safety/pipeline_runtime.py",
+      "sha256": "31034f46fc7c349c141b4fda8d1a2a64a1d838374dcb0761b6bdf12672dc4693",
+      "source_status": "Implementation; inspected, not executed",
+      "context_and_purpose": "Direct backend evaluation of SafetySignal",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 166,
+          "end_line": 177,
+          "excerpt": "        \"\"\"\n        config = self._resolve_safety_config()\n        backend = self._resolve_backend(config.backend_name)\n\n        # Construct signal with runtime metadata\n        signal = self._construct_signal(text, config)\n\n        # Delegate to backend\n        result = backend.evaluate(signal)\n\n        # Apply scena-level filtering\n        result = self._apply_scena_violation_filters(result, config)"
+        }
+      ]
+    },
+    {
+      "id": "SC-44",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/chorais/execution/orchestrator/runtime.py",
+      "sha256": "0b038676d1ebbda1e0d41782d1e4e88c4ff91b63c030d28624ba3eaa411e48de",
+      "source_status": "Implementation; inspected, not executed",
+      "context_and_purpose": "Orchestration entry accepts OrchestratorSignal",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 144,
+          "end_line": 166,
+          "excerpt": "\n    def run_and_finalize(\n        self,\n        context: Any,\n        signal: OrchestratorSignal,\n        graph: ExecutionGraph,\n    ) -> str | Mapping[str, Any]:\n        \"\"\"Canonical one-call orchestrator entrypoint: execute then finalize.\"\"\"\n        decision = self.run(context, signal, graph)\n        return self.finalization.finalize(context, decision)\n\n    def run(\n        self,\n        context: Any,\n        signal: OrchestratorSignal,\n        graph: ExecutionGraph,\n    ) -> OrchestratorDecision:\n        \"\"\"Execute one scena graph deterministically from entrypoint to completion.\"\"\"\n        if not isinstance(signal, OrchestratorSignal):\n            raise OrchestratorExecutionError(\n                \"ScenaOrchestratorRuntime.run requires OrchestratorSignal\",\n                scena_name=self._resolve_scena_name(context),\n                context_metadata={\"signal_type\": type(signal).__name__},"
+        }
+      ]
+    },
+    {
+      "id": "SC-45",
+      "repository": "chorais",
+      "domain": "Chorais",
+      "source": "/home/calum/dev/chorais/chorais/execution/provider/execution_runtime.py",
+      "sha256": "bf9f60babcdbd07c877a8a144f239504e5aa878b564d9cd7a884b7c1809e54fd",
+      "source_status": "Implementation; inspected, not executed",
+      "context_and_purpose": "Constructed ProviderSignal carried by request",
+      "classification": "Confirmed",
+      "confidence": "High for passage and scoped implementation/document wording; no generic semantic confidence assigned",
+      "passages": [
+        {
+          "start_line": 62,
+          "end_line": 81,
+          "excerpt": "        signal = ProviderSignal(\n            text=text,\n            source=signal_source,  # type: ignore[arg-type]\n            timestamp=datetime.now(timezone.utc),\n            metadata=signal_metadata,\n        )\n\n        request_metadata = {\n            \"scena_name\": self._resolve_scena_name(context),\n            \"request_id\": getattr(context, \"request_id\", None),\n            \"persona_id\": getattr(context, \"persona_id\", None),\n            \"cluster_id\": getattr(context, \"cluster_id\", None),\n        }\n        request = ProviderRequest(\n            provider_name=provider_name,\n            model_name=model_name,\n            signal=signal,\n            parameters=self._request_parameters_from_config(provider_cfg),\n            metadata=request_metadata,\n        )"
+        }
+      ]
+    }
+  ]
+}

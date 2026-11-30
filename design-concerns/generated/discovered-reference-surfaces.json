@@ -1,0 +1,994 @@
+{
+  "schema_version": 1,
+  "project": "lattice",
+  "generated_by": "docs-discover",
+  "generated_at": "2026-11-29T00:00:52.138Z",
+  "source_revision": "55c975954eb8d2247938973a74c2a40b26cb5e81",
+  "metadata_file": "design-concerns-summary.json",
+  "policy": "Implemented means source implementation found, not fresh runtime certification. Commands are discovered usage examples, not commands executed by discovery. Internal packages are non-exported module implementation, not a public SDK.",
+  "surfaces": [
+    {
+      "id": "reference-build",
+      "title": "Go Module and Build",
+      "type": "Reference",
+      "category": "Build",
+      "found": "Found",
+      "status": "Recorded",
+      "audience": [
+        "audience-engineer",
+        "audience-integrator"
+      ],
+      "summary": "Independent github.com/chorais/lattice Go module; go.mod declares Go 1.26.0 and pgx, yaml.v3 and pure-Go SQLite dependencies.",
+      "commands": [
+        "go build ./...",
+        "go vet ./...",
+        "go test ./..."
+      ],
+      "boundary": "Commands found in milestone notes; discovery has not run them. No shared build/module/deployment with Chorais or Chord.",
+      "related": [
+        "canonical-contract-register",
+        "knowledge-fabric"
+      ],
+      "sources": [
+        "go.mod#L1",
+        "README.md#L9",
+        "docs/assertion-path.md#L120"
+      ],
+      "canonical_id": "reference:build",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-lattice-cli",
+      "title": "Lattice Runtime CLI",
+      "type": "Reference",
+      "category": "CLI",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-integrator"
+      ],
+      "summary": "Subcommands: discovery, query, assess, propose, determine, foundation, enumerate, persist, fabric, capabilities.",
+      "request_surface": "Provider flags: -provider filesystem|sqlite|postgres; -location root-or-DSN. Behaviour/persist payload: -file or -payload, mutually exclusive. Enumerate requires -class; fabric accepts repeatable -class.",
+      "output_surface": "Behaviour: LATTICE: <kind> and rendered payload. Enumerate: class/id references and ENUMERATION count. Persist: record reference. Fabric: DOT. Capabilities: provider and enumeration/transactions/optimistic-concurrency booleans.",
+      "errors": "Usage exit 2; operational/refusal exit 1; NOT REALISED for an unregistered executor.",
+      "commands": [
+        "go run ./cmd/lattice capabilities -provider filesystem -location <root>",
+        "go run ./cmd/lattice persist -provider filesystem -location <root> -file <document.yaml>",
+        "go run ./cmd/lattice enumerate -provider filesystem -location <root> -class FA-ASSERTION",
+        "go run ./cmd/lattice fabric -provider filesystem -location <root>"
+      ],
+      "related": [
+        "query",
+        "discovery",
+        "identity",
+        "knowledge-fabric",
+        "reference-discovery-runtime",
+        "reference-query-runtime"
+      ],
+      "sources": [
+        "cmd/lattice/main.go#L44",
+        "cmd/lattice/main.go#L70",
+        "cmd/lattice/main.go#L191",
+        "cmd/lattice/main.go#L240",
+        "cmd/lattice/main.go#L302"
+      ],
+      "canonical_id": "reference:lattice-cli",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-understanding-cli",
+      "title": "Understanding Demonstration CLI",
+      "type": "Reference",
+      "category": "CLI",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-ai-builder",
+        "audience-integrator"
+      ],
+      "summary": "Demonstrates create/admit/inspect/resolve/trust/replay/use and produces reproducible E-1..E-5 / EB-1..EB-8 evidence.",
+      "commands": [
+        "go run ./cmd/understanding",
+        "go run ./cmd/understanding -root <root> -evidence-out <directory>"
+      ],
+      "request_surface": "-root defaults to a new temporary provider root; -evidence-out optionally writes evidence YAML.",
+      "output_surface": "Lifecycle transcript followed by UNDERSTANDING: PASS, or typed error and UNDERSTANDING: FAIL.",
+      "boundary": "Echo Producer demonstration; not a general AI Provider. Named-root identity reuse may collide; default temporary root is removed by the command.",
+      "related": [
+        "understanding-artefact",
+        "engram",
+        "trust",
+        "provenance",
+        "journey-understanding-lifecycle"
+      ],
+      "sources": [
+        "cmd/understanding/main.go#L1",
+        "cmd/understanding/main.go#L33",
+        "cmd/understanding/main.go#L45"
+      ],
+      "canonical_id": "reference:understanding-cli",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-registergen-cli",
+      "title": "Contract Register Generator",
+      "type": "Reference",
+      "category": "CLI",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer"
+      ],
+      "summary": "Mechanically generates types, validators, contract docs, fixture corpus and indexes from register families.",
+      "commands": [
+        "go run ./cmd/registergen",
+        "go run ./cmd/registergen -verify"
+      ],
+      "boundary": "Generated contract artefacts are not edited by hand; -verify checks regeneration drift. Discovery does not invoke generation.",
+      "related": [
+        "canonical-contract-register",
+        "identity",
+        "reference-schema"
+      ],
+      "sources": [
+        "cmd/registergen/main.go#L1",
+        "contracts/register.yaml#L13",
+        "internal/registergen/generate.go#L1"
+      ],
+      "canonical_id": "reference:registergen-cli",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-behaviourgen-cli",
+      "title": "Behaviour Corpus Generator",
+      "type": "Reference",
+      "category": "CLI",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer"
+      ],
+      "summary": "Generates and verifies the behavioural corpus with empty-diff and zero-orphan gates.",
+      "commands": [
+        "go run ./cmd/behaviourgen",
+        "go run ./cmd/behaviourgen -verify"
+      ],
+      "boundary": "Corpus-generation gate, not website-content generation.",
+      "related": [
+        "canonical-contract-register",
+        "fact-status",
+        "reference-semantic-runtime"
+      ],
+      "sources": [
+        "cmd/behaviourgen/main.go#L1",
+        "internal/behaviourgen/generate_test.go#L38"
+      ],
+      "canonical_id": "reference:behaviourgen-cli",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-certify-cli",
+      "title": "Contract Certification CLI",
+      "type": "Reference",
+      "category": "CLI",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-governance"
+      ],
+      "summary": "Executes the repository contract certification matrix; optionally writes a machine-readable report.",
+      "commands": [
+        "go run ./cmd/certify",
+        "go run ./cmd/certify -report <report.yaml>"
+      ],
+      "boundary": "Certification claims require actual execution and report scope; historical wp-07 report is not current whole-system certification.",
+      "related": [
+        "canonical-contract-register",
+        "evidence",
+        "reference-tests"
+      ],
+      "sources": [
+        "cmd/certify/main.go#L1",
+        "internal/certify/certify_test.go#L68",
+        "docs/certification/wp-07-certification-report.yaml#L1"
+      ],
+      "canonical_id": "reference:certify-cli",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-conformance-cli",
+      "title": "Provider Conformance and Equivalence CLI",
+      "type": "Reference",
+      "category": "CLI",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-integrator"
+      ],
+      "summary": "Provider-neutral corpus execution with selected provider and one or multiple baseline providers.",
+      "commands": [
+        "go run ./cmd/conformance -provider sqlite -against filesystem",
+        "go run ./cmd/conformance -provider postgres -against filesystem,sqlite -report <report.yaml>"
+      ],
+      "request_surface": "-provider, -against, -report.",
+      "output_surface": "RunResult, EquivalenceReport or CrossProviderReport.",
+      "boundary": "Postgres requires live maintenance connection; may create disposable certification databases.",
+      "related": [
+        "canonical-contract-register",
+        "identity",
+        "pattern-contract-admission-round-trip",
+        "journey-provider-conformance"
+      ],
+      "sources": [
+        "cmd/conformance/main.go#L1",
+        "cmd/conformance/main.go#L105",
+        "docs/providers/equivalence-specification.md#L1"
+      ],
+      "canonical_id": "reference:conformance-cli",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-restart-cli",
+      "title": "Restart/Re-read Validation CLI",
+      "type": "Reference",
+      "category": "CLI",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-integrator"
+      ],
+      "summary": "Separate persist/verify/compare phases cover restart, enumeration, discovery, query, determination and foundation evidence through persisted manifests.",
+      "commands": [
+        "go run ./cmd/restartcheck -provider filesystem -phase persist -storage <root> -manifest <manifest.yaml>",
+        "go run ./cmd/restartcheck -provider filesystem -phase verify -manifest <manifest.yaml> -report <report.yaml>"
+      ],
+      "request_surface": "Provider, phase, storage, manifest/report paths; specialised qmanifest/detmanifest/fmanifest and report-list flags; pg-dsn for maintenance override.",
+      "boundary": "Verification must run separately from persistence. PostgreSQL phases can dispose provider-owned test databases; not invoked by discovery.",
+      "related": [
+        "identity",
+        "provenance",
+        "canonical-contract-register",
+        "journey-provider-conformance"
+      ],
+      "sources": [
+        "cmd/restartcheck/main.go#L1",
+        "cmd/restartcheck/main.go#L29",
+        "cmd/restartcheck/main.go#L127",
+        "docs/providers/restart-validation-specification.md#L1"
+      ],
+      "canonical_id": "reference:restart-cli",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-semantic-matrix-cli",
+      "title": "Semantic Invariant Matrix CLI",
+      "type": "Reference",
+      "category": "CLI",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-governance"
+      ],
+      "summary": "Prints the deterministic invariant corpus matrix.",
+      "commands": [
+        "go run ./cmd/semantic-matrix"
+      ],
+      "boundary": "Matrix inspection, not governance grants or website generation.",
+      "related": [
+        "canonical-contract-register",
+        "reference-semantic-runtime"
+      ],
+      "sources": [
+        "cmd/semantic-matrix/main.go#L1"
+      ],
+      "canonical_id": "reference:semantic-matrix-cli",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-provider-interface",
+      "title": "Persistence Provider Interface",
+      "type": "Reference",
+      "category": "API",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-integrator"
+      ],
+      "summary": "store.Store: Capabilities, Persist, Retrieve, Exists, Enumerate. RecordRef: Class and ID. Typed errors: Error class/op/rule/field/detail/cause; ET-1 and ET-2 helpers.",
+      "boundary": "Enumerate is ordered reference presence listing, not validation, indexing or pagination; Retrieve governs validated document access. Capability booleans do not imply support.",
+      "related": [
+        "identity",
+        "canonical-contract-register",
+        "assertion",
+        "pattern-contract-admission-round-trip"
+      ],
+      "sources": [
+        "internal/store/store.go#L1",
+        "internal/store/store.go#L114",
+        "internal/store/store.go#L145"
+      ],
+      "canonical_id": "reference:provider-interface",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-filesystem-provider",
+      "title": "Filesystem Provider",
+      "type": "Reference",
+      "category": "Configuration",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-integrator"
+      ],
+      "summary": "fs.Open(root); authoritative records/<class>/<id>.yaml bytes; provider-owned operational directory; atomic per-record persistence and retrieval revalidation.",
+      "boundary": "Milestone prose omits newer enumeration/admission layers; use current Store interface. No provider-surface update/delete, replication, sharding, backup/restore or multi-record transactions claimed.",
+      "related": [
+        "identity",
+        "assertion",
+        "canonical-contract-register",
+        "reference-provider-interface"
+      ],
+      "sources": [
+        "docs/providers/filesystem.md#L10",
+        "internal/store/fs/fs.go#L1",
+        "internal/store/fs/enumeration_test.go#L125"
+      ],
+      "canonical_id": "reference:filesystem-provider",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-sqlite-provider",
+      "title": "SQLite Provider",
+      "type": "Reference",
+      "category": "Configuration",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-integrator"
+      ],
+      "summary": "sqlite.Open(root); records.db in WAL mode, schema_meta plus authoritative records(class,id,document BLOB); pure-Go modernc driver and byte-preserving records.",
+      "boundary": "Database transaction capability does not imply exposed multi-record provider transactions. Older API prose is milestone-scoped.",
+      "related": [
+        "identity",
+        "canonical-contract-register",
+        "reference-provider-interface",
+        "journey-provider-conformance"
+      ],
+      "sources": [
+        "docs/providers/sqlite.md#L23",
+        "docs/providers/sqlite.md#L119",
+        "internal/store/sqlite/sqlite.go#L1",
+        "internal/store/sqlite/enumeration_test.go#L149"
+      ],
+      "canonical_id": "reference:sqlite-provider",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-postgres-provider",
+      "title": "PostgreSQL Provider",
+      "type": "Reference",
+      "category": "Configuration",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-integrator"
+      ],
+      "summary": "postgres.Open(connection string); pgx driver; authoritative records(class,id,document BYTEA). Provider-owned Provision/ProvisionEphemeral/DropDatabase lifecycle for disposable certification databases.",
+      "request_surface": "Runtime -location is a DSN, not directory. Certification maintenance configuration: LATTICE_PG_BASE_DSN.",
+      "boundary": "Network-capable database is not a Lattice federation runtime. Live-server certification required; skips do not establish certification. Never run disposable database lifecycle against unrelated stores.",
+      "related": [
+        "identity",
+        "canonical-contract-register",
+        "reference-provider-interface",
+        "journey-provider-conformance"
+      ],
+      "sources": [
+        "docs/providers/postgres.md#L27",
+        "docs/providers/postgres.md#L93",
+        "docs/providers/postgres.md#L134",
+        "internal/store/postgres/postgres.go#L1"
+      ],
+      "canonical_id": "reference:postgres-provider",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-schema",
+      "title": "Canonical Record Schema and Families",
+      "type": "Reference",
+      "category": "Schema",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-integrator",
+        "audience-governance"
+      ],
+      "summary": "Register revision 14 supports document revisions 1..14. Envelope revision/type/object is closed; IR reference typing, required fields, cardinality, value shapes and closed-set membership are structural validation.",
+      "families": [
+        "F-A Knowledge Artefacts",
+        "F-B Governance/Trust/Bridge",
+        "F-C Lifecycle/Preservation",
+        "F-D Discovery/Exchange",
+        "F-E Observation/Health",
+        "F-F Evolution/Maturity/Dissonance",
+        "Post-ratification Fabric",
+        "ECOS Understanding"
+      ],
+      "documented_classes": [
+        "FA-ASSERTION",
+        "FA-RELATIONSHIP",
+        "FA-RELATIONSHIP-AGGREGATE",
+        "FA-COLLECTION",
+        "FA-PERSPECTIVE",
+        "FA-LENS",
+        "FA-ENGRAM",
+        "FA-UNDERSTANDING-EVENT",
+        "FB-GOVERNANCE-RECORDS",
+        "FB-TRUST-POSTURE-RECORD",
+        "FB-TRUST-EVENT-RECORDS",
+        "FB-ALIGNMENT-RECORD",
+        "FB-BRIDGE-LATTICE-AGREEMENT",
+        "FB-BRIDGE-PER-LEG-POSTURE-RECORDS",
+        "FB-BRIDGE-GOVERNANCE-AND-LIFECYCLE-RECORDS",
+        "FC-LIFECYCLE-STATE-RECORDS",
+        "FC-DARK-TIER-DELETION-RECORDS",
+        "FC-SNAPSHOT-MANIFEST",
+        "FC-SNAPSHOT-LAYER-RECORDS",
+        "FC-REHYDRATION-RECORDS",
+        "FC-VERIFICATION-GATE-RECORDS",
+        "FC-RECOVERY-OUTCOME-RECORDS",
+        "FC-DRIFT-OBSERVATION-RECORDS",
+        "FC-RETENTION-ENFORCEMENT-RECORDS",
+        "FD-DISCOVERY-RESULT-RECORDS",
+        "FD-DISCOVERY-CONTEXT-RECORDS",
+        "FD-DISTRIBUTED-DISCOVERY-RECORDS",
+        "FD-EXCHANGE-RECORDS",
+        "FD-RANKING-SELECTION-RECORDS",
+        "FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS",
+        "FE-ANALYTICS-OBSERVATION-RECORDS",
+        "FE-HEALTH-RECORDS",
+        "FE-AGGREGATE-OBSERVATION-RECORDS",
+        "FF-EVOLUTION-STATE",
+        "FF-EVOLUTION-EVIDENCE",
+        "FF-EVOLUTION-CANDIDATE",
+        "FF-MATURITY-EVIDENCE",
+        "FF-MATURITY-CANDIDATE",
+        "FF-DISSONANCE-EVIDENCE",
+        "FF-DISSONANCE-CANDIDATE",
+        "FABRIC-FF-B",
+        "FABRIC-FF-C",
+        "ECOS-UNDERSTANDING"
+      ],
+      "excluded_class": {
+        "id": "FABRIC-FF-A",
+        "status": "determined-no-derivation",
+        "generation": "deferred",
+        "boundary": "Do not invent a field contract or current runtime."
+      },
+      "boundary": "Active field-level class generation does not certify every semantic lifecycle or distributed service. Some generated deliberate-deferral paragraphs are stale even at revision 14.",
+      "related": [
+        "canonical-contract-register",
+        "assertion",
+        "relationship",
+        "engram",
+        "understanding-artefact",
+        "identity"
+      ],
+      "sources": [
+        "contracts/register.yaml#L22",
+        "contracts/register.yaml#L153",
+        "contracts/families/fa-knowledge.yaml#L33",
+        "contracts/families/post-ratification-fabric.yaml#L30",
+        "contracts/families/f-ecos-understanding.yaml#L56",
+        "docs/contracts/generated/manifest.md#L1"
+      ],
+      "canonical_id": "reference:schema",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-assertion-path",
+      "title": "Typed Assertion Lifecycle API",
+      "type": "Reference",
+      "category": "API",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer"
+      ],
+      "summary": "assertion.New(provider, registerRevision), Path.Persist, Retrieve, Exists, Supersede. Canonical ULID identity/reference admission; supersession-only updates; generated conformance authority consumed unchanged.",
+      "boundary": "Internal Go API, not public SDK; raw provider and CLI persist have distinct admission policies. Identity issuance and IA-01 RecordVersion envelope are not claimed.",
+      "related": [
+        "assertion",
+        "identity",
+        "provenance",
+        "journey-assertion-persistence"
+      ],
+      "sources": [
+        "docs/assertion-path.md#L29",
+        "docs/assertion-path.md#L41",
+        "docs/assertion-path.md#L56",
+        "internal/assertion/path.go#L1"
+      ],
+      "canonical_id": "reference:assertion-path",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-semantic-runtime",
+      "title": "Layer-2 Semantic and Behaviour Evaluation",
+      "type": "Reference",
+      "category": "API",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-governance"
+      ],
+      "summary": "semantic.Engine evaluates conformant records; behaviour.Runtime hosts B-2 Fact Status, B-3 Relationship, B-4 Collection, B-5 Lifecycle, B-6 Trust, B-7 Visibility and X-12 estate policy. Outcomes carry rule identity, disposition and authority lineage.",
+      "boundary": "Layer-1 schema admission unchanged; all semantic governance results are proposals/observations, never grants. NOT-EVALUABLE is not a successful evaluation.",
+      "related": [
+        "canonical-contract-register",
+        "fact-status",
+        "relationship",
+        "collection",
+        "trust",
+        "visibility",
+        "pattern-engines-propose-governance-decides"
+      ],
+      "sources": [
+        "internal/semantic/engine.go#L13",
+        "internal/behaviour/behaviour.go#L1",
+        "internal/behaviour/behaviour.go#L104"
+      ],
+      "canonical_id": "reference:semantic-runtime",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-discovery-runtime",
+      "title": "B-8 Discovery Request and Outcome",
+      "type": "Reference",
+      "category": "API",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-integrator",
+        "audience-ai-builder"
+      ],
+      "summary": "Closed request keys request/scope/materialisation; scope.classes is a class list, optional materialisation defaults to Transient. Scope derived from Result References typed targets. Pipeline persists and verifies a discovery record.",
+      "request_example": {
+        "request": "dis-positive-single-class",
+        "scope": {
+          "classes": [
+            "FA-ASSERTION"
+          ]
+        }
+      },
+      "boundary": "Out-of-scope yields content-free denial record; malformed requests ET-1 without record; identity re-execution collides. Not an IA-04 query or full distributed runtime.",
+      "related": [
+        "discovery",
+        "visibility",
+        "canonical-contract-register",
+        "journey-discovery-query"
+      ],
+      "sources": [
+        "internal/discovery/request.go#L39",
+        "internal/discovery/request.go#L72",
+        "internal/discovery/discovery.go#L1",
+        "tests/fixtures/discovery/dis-positive-single-class.yaml#L11"
+      ],
+      "canonical_id": "reference:discovery-runtime",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-query-runtime",
+      "title": "B-9 IA-04 Query Document",
+      "type": "Reference",
+      "category": "API",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-integrator"
+      ],
+      "summary": "Closed from/using/where/sort/limit/as sections. USING schemes perspective/lens/time/viewer; AS count/ids/references/headers/records/payloads/hydrated, default references. Intrinsic id/type; realised computed trust only.",
+      "request_example": {
+        "from": [
+          "FA-ASSERTION"
+        ],
+        "where": [
+          "id=asrt-positive-001"
+        ],
+        "sort": [
+          "id asc"
+        ],
+        "limit": 5,
+        "as": "ids"
+      },
+      "operators": [
+        "=",
+        "!=",
+        ">",
+        ">=",
+        "<",
+        "<=",
+        "~=",
+        "^=",
+        "$=",
+        "in"
+      ],
+      "boundary": "Conjunctive WHERE; AND/OR and procedural chaining rejected. Register-exact RG-1 resolution; no projection artefacts, indexing or pagination; AS hydrated does not establish a separate hydration engine.",
+      "related": [
+        "query",
+        "trust",
+        "visibility",
+        "identity",
+        "journey-discovery-query"
+      ],
+      "sources": [
+        "internal/query/request.go#L1",
+        "internal/query/request.go#L37",
+        "internal/query/request.go#L84",
+        "internal/query/query.go#L46",
+        "tests/fixtures/query/qry-positive-full-sections.yaml#L11"
+      ],
+      "canonical_id": "reference:query-runtime",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-assessment-runtime",
+      "title": "B-11 Assessment Request and Proposal",
+      "type": "Reference",
+      "category": "API",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-governance",
+        "audience-integrator"
+      ],
+      "summary": "Request wrapper carries id, assessment evolution|maturity|dissonance and subject reference. Output is a deterministic, read-only proposal/digest over observable recorded evidence.",
+      "request_example": {
+        "request": {
+          "id": "ass-mat-001",
+          "assessment": "maturity",
+          "subject": {
+            "target_class": "FA-ENGRAM",
+            "identifier": "fa-engram-001"
+          }
+        }
+      },
+      "boundary": "Assessment never grades or grants; maturity/dissonance axes governance-configured. Visibility gating only at realised B-7 subject surfaces.",
+      "related": [
+        "maturity",
+        "dissonance",
+        "evidence",
+        "evolution",
+        "trust",
+        "journey-proposal-determination"
+      ],
+      "sources": [
+        "internal/assessment/assessment.go#L1",
+        "internal/assessment/outcome.go#L1",
+        "tests/fixtures/assessment/ass-positive-maturity.yaml#L19"
+      ],
+      "canonical_id": "reference:assessment-runtime",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-determination-runtime",
+      "title": "B-11 Propose and Determine",
+      "type": "Reference",
+      "category": "API",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-governance",
+        "audience-integrator"
+      ],
+      "summary": "Propose request: id plus proposal.subject/transition/evidence/record. Determine request: id plus determination.proposal/outcome/authority_class/instrument/roles/attribution/audit_tier/record. Instants caller-supplied; taxonomies register-derived.",
+      "output_surface": "Propose persists FF-EVOLUTION-CANDIDATE; determine persists FB-GOVERNANCE-RECORDS, with round-trip evidence.",
+      "boundary": "Recorded decision supplied externally, never runtime authority or mutation of proposal/subject; denials persist nothing, duplicate identities fail closed.",
+      "related": [
+        "fact-status",
+        "evidence",
+        "evolution",
+        "provenance",
+        "journey-proposal-determination"
+      ],
+      "sources": [
+        "internal/determination/request.go#L1",
+        "internal/determination/doc.go#L10",
+        "tests/fixtures/determination/det-positive-determination.yaml#L8"
+      ],
+      "canonical_id": "reference:determination-runtime",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-foundation-runtime",
+      "title": "Re-evaluation Foundation Request",
+      "type": "Reference",
+      "category": "API",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-governance",
+        "audience-integrator"
+      ],
+      "summary": "Request id/foundation.candidate/trigger/record; candidate must be FF-EVOLUTION-CANDIDATE; trigger enum register-derived. Resolves linkage, integrates assessment and persists FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS.",
+      "output_surface": "Trigger-event record/outcome with re_evaluation_executed: false.",
+      "boundary": "No re-evaluation execution engine, background scheduler, stimulus or lifecycle orchestration inferred.",
+      "related": [
+        "evolution",
+        "evidence",
+        "provenance",
+        "journey-proposal-determination"
+      ],
+      "sources": [
+        "internal/evolution/request.go#L1",
+        "internal/evolution/doc.go#L1",
+        "tests/fixtures/foundation/fnd-positive-assertion.yaml#L8"
+      ],
+      "canonical_id": "reference:foundation-runtime",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-registry-seam",
+      "title": "Identity, Admission, Provenance and Registry Seam",
+      "type": "Reference",
+      "category": "Integration",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-integrator",
+        "audience-governance"
+      ],
+      "summary": "Registry identity namespace/name@version is distinct from class/ULID storage key. Optional locator and authority-designation reference layers; canonical admission pipeline plus Layer-A claim gate; six-element provenance chain; RG-1 local pinned-register resolution.",
+      "boundary": "Only local Canonical Contract Register authority realised. No remote registry consultation or federation; plugins:// has no local realised authority. Grammar errors retain E classification; consultation failure FF-4. Resolution grants no authority/capability/trust.",
+      "related": [
+        "identity",
+        "provenance",
+        "trust",
+        "resolution",
+        "canonical-contract-register"
+      ],
+      "sources": [
+        "contracts/register.yaml#L43",
+        "contracts/register.yaml#L68",
+        "contracts/register.yaml#L92",
+        "internal/store/admission/admission.go#L1",
+        "internal/registryseam/seam.go#L1",
+        "tests/registry_seam_validation_test.go#L319"
+      ],
+      "canonical_id": "reference:registry-seam",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-tests",
+      "title": "Fixture, Operational and Boundary Test Surfaces",
+      "type": "Reference",
+      "category": "Testing",
+      "found": "Found",
+      "status": "Recorded",
+      "audience": [
+        "audience-engineer",
+        "audience-governance"
+      ],
+      "summary": "Generated structural/behaviour fixture corpus; discovery/query/assessment/determination/foundation scenario directories; provider equivalence/restart tests; identity/addressability/admission/trust/seam tests; Understanding replay/boundary/evidence tests.",
+      "boundary": "Source tests discovered, not executed. Fixture comments may pin historical register revisions while current records remain supported; do not equate an old comment with current executor revision.",
+      "related": [
+        "identity",
+        "evidence",
+        "trust",
+        "understanding-artefact",
+        "canonical-contract-register"
+      ],
+      "sources": [
+        "tests/contracts_test.go#L1",
+        "tests/identity_test.go#L41",
+        "tests/registry_seam_validation_test.go#L129",
+        "internal/query/query_test.go#L836",
+        "internal/understanding/understanding_test.go#L409",
+        "internal/understanding/understanding_test.go#L597"
+      ],
+      "canonical_id": "reference:tests",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-architecture-lineage",
+      "title": "Architecture Decision Records and Fugue Lineage",
+      "type": "Reference",
+      "category": "Architecture",
+      "found": "Found",
+      "status": "Recorded",
+      "audience": [
+        "audience-architect",
+        "audience-governance"
+      ],
+      "summary": "Lattice links to Architecture Decision Records in sibling Chorais docs/adr and ECOS-F history containing shared understanding, platform decisions, implementation architecture, authority acts and work-package records.",
+      "boundary": "External source dependency, not a shared deployment. Historical pauses/amendments retain their scope. ADR means Architecture Decision Record. No authority lifecycle operation performed.",
+      "related": [
+        "knowledge-fabric",
+        "understanding",
+        "engram",
+        "canonical-contract-register",
+        "provenance"
+      ],
+      "sources": [
+        "README.md#L10",
+        "../chorais/docs/adr/ADR-0115-knowledge-ontology-stewardship-foundations.md#L119",
+        "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/knowledge-ontology.md#L1120"
+      ],
+      "canonical_id": "reference:architecture-lineage",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-website-context",
+      "title": "Requested GitHub Website Root",
+      "type": "Reference",
+      "category": "Publication Context",
+      "found": "Found",
+      "status": "Recorded",
+      "audience": [
+        "audience-engineer"
+      ],
+      "summary": "User-selected root /home/calum/dev/website; existing Just the Docs Jekyll configuration is Chorais-labelled. Future projection paths /home/calum/dev/website/lattice/generated and /home/calum/dev/website/lattice/custom follow Appendix E.",
+      "boundary": "No Lattice website subtree, generated pages, navigation or publishing manifest created. Theme/layout desired structure does not override human-owned root/custom areas.",
+      "related": [
+        "reference-architecture-lineage",
+        "reference-build"
+      ],
+      "sources": [
+        "../website/_config.yml#L1",
+        "../website/README.md#L1",
+        "design-concerns/documentation-invariants.md#L563",
+        "design-concerns/documentation-invariants.md#L613"
+      ],
+      "canonical_id": "reference:website-context",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    }
+  ],
+  "unestablished_surfaces": [
+    {
+      "title": "Public REST/HTTP API",
+      "found": "Not Found",
+      "status": "Unknown",
+      "reason": "Layout-specification reference category only; no dedicated server/router implementation discovered.",
+      "sources": [
+        "design-concerns/repository-layout-spec.md#L535"
+      ],
+      "evidence_state": "Missing",
+      "capability_state": "Unknown"
+    },
+    {
+      "title": "Public SDK",
+      "found": "Not Found",
+      "status": "Unknown",
+      "reason": "Internal Go packages do not establish a public SDK.",
+      "sources": [
+        "design-concerns/repository-layout-spec.md#L545",
+        "README.md#L30"
+      ],
+      "evidence_state": "Missing",
+      "capability_state": "Unknown"
+    },
+    {
+      "title": "Webhooks and public event API",
+      "found": "Not Found",
+      "status": "Unknown",
+      "reason": "Desired layout-specification categories; record classes and internal events are not public delivery endpoints.",
+      "sources": [
+        "design-concerns/repository-layout-spec.md#L549"
+      ],
+      "evidence_state": "Missing",
+      "capability_state": "Unknown"
+    },
+    {
+      "title": "Production deployment guide",
+      "found": "Not Found",
+      "status": "Unknown",
+      "reason": "Provider setup/certification notes exist; no complete deployment/operations guide found.",
+      "sources": [
+        "design-concerns/repository-layout-spec.md#L528",
+        "docs/providers/postgres.md#L93"
+      ],
+      "evidence_state": "Missing",
+      "capability_state": "Unknown"
+    },
+    {
+      "title": "Full re-evaluation/lifecycle execution",
+      "found": "Not Found",
+      "status": "Deferred",
+      "reason": "Foundation explicitly records triggers without executing re-evaluation.",
+      "sources": [
+        "internal/evolution/doc.go#L9"
+      ],
+      "evidence_state": "Missing",
+      "capability_state": "Deferred"
+    },
+    {
+      "title": "Remote registry, federation and distributed mesh runtime",
+      "found": "Not Found",
+      "status": "Unknown",
+      "reason": "Architectural records and contracts exist; local seam explicitly has no remote registry runtime. Field-class realisation is not distributed implementation evidence.",
+      "sources": [
+        "internal/registryseam/seam.go#L9",
+        "contracts/register.yaml#L43"
+      ],
+      "evidence_state": "Missing",
+      "capability_state": "Unknown"
+    },
+    {
+      "title": "Provider update/delete/index/pagination/multi-record transactions",
+      "found": "Not Found",
+      "status": "Unknown",
+      "reason": "Current Store surface contains persistence/retrieval/existence/enumeration only. Assertion supersession is not in-place provider update.",
+      "sources": [
+        "internal/store/store.go#L145",
+        "docs/assertion-path.md#L56"
+      ],
+      "evidence_state": "Missing",
+      "capability_state": "Unknown"
+    }
+  ],
+  "generator_revision": "e96ef5b40dad28914324f1980bfb4b34f6460d29",
+  "readiness_report": "discovery-readiness-report.md",
+  "readiness_scope": "HIGH for bounded current CLI, internal API, provider configuration and local integration reference; not COMPLETE for deployment or unestablished public/distributed surfaces."
+}

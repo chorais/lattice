@@ -1,0 +1,33 @@
+{
+  "commission":"DOCS-DISCOVER-02",
+  "generated_by":"docs-discover",
+  "generated_at":"2026-11-30",
+  "manifest":"discovery-manifest.json",
+  "evidence_register":"evidence-register.json",
+  "baseline":"../discovered-audiences.json",
+  "evidence_quality":"Confirmed design intent; actual user identities, observed questions, demonstrated demand, decision outcomes and audience-specific terminology Not Found in the inspected sources",
+  "common_fields":{"category":"Audience","classification":"Active Candidate","priority":"Medium","evidence_density":"Moderate intended-use evidence; actual-demand evidence Missing","actual_users":null,"actual_questions_asked":null,"documented_decisions_supported":null,"audience_specific_terminology":null,"interview_suitability":"Needs discovery is justified, conditional on identifying attributable representatives; no actual demand is presumed","dependencies":["D-ATTR","D-AUTH"],"sources":["E06","E59"],"recommendation":"proceed to interview"},
+  "audiences":[
+    {"id":"audience-individual","name":"Individual","specification_questions":["What do I know?","What am I learning?","How confident am I?"],"documented_informational_need":"Intended self-knowledge, learning and confidence questions; not observed demand"},
+    {"id":"audience-researcher","name":"Researcher","specification_questions":["What evidence exists?","What theories compete?","What remains unresolved?"],"documented_informational_need":"Intended evidence, competing-theory and unresolved-question access"},
+    {"id":"audience-engineer","name":"Engineer","specification_questions":["Why was this decision made?","What assumptions exist?"],"documented_informational_need":"Intended decision rationale and assumption access"},
+    {"id":"audience-architect","name":"Architect","specification_questions":["How do viewpoints differ?","Where does conflict exist?"],"documented_informational_need":"Intended viewpoint differences and conflict visibility"},
+    {"id":"audience-team-lead","name":"Team Lead","specification_questions":["Does the team share understanding?"],"documented_informational_need":"Intended shared-understanding question"},
+    {"id":"audience-executive","name":"Executive","specification_questions":["What is the organisation confident about?"],"documented_informational_need":"Intended organisational confidence question"},
+    {"id":"audience-governance","name":"Governance","specification_questions":["What evidence supports this position?"],"documented_informational_need":"Intended evidential support access; not an authority appointment"},
+    {"id":"audience-ai-builder","name":"AI Builder","specification_questions":["How can AI systems consume Lattice?"],"documented_informational_need":"Intended AI consumption/integration question; no public SDK assumed"},
+    {"id":"audience-integrator","name":"Integrator","specification_questions":["How does Lattice fit into an existing ecosystem?"],"documented_informational_need":"Intended ecosystem integration question"}
+  ],
+  "entry_contexts":[
+    {"name":"For Me","documented_uses":["Personal research","Notes","Learning systems","Understanding maps"],"audience_role_mapping":null,"sources":["E07"]},
+    {"name":"For My Team","documented_uses":["Design reviews","Decision records","Project understanding","Team knowledge"],"audience_role_mapping":null,"sources":["E07"]},
+    {"name":"For My Organisation","documented_uses":["Governance","Strategy","Risk","Architecture","Institutional memory"],"audience_role_mapping":null,"sources":["E07"]},
+    {"name":"Develop","documented_uses":["Installation","Building","Configuration","Embedding","Deployment"],"explicit_label":"Builders","audience_role_mapping":null,"sources":["E60"]}
+  ],
+  "refresh_dispositions":[
+    "Do not carry baseline role-to-entry mappings as confirmed: the four entry contexts and nine roles are separate source inventories.",
+    "Code implementing a related operation does not prove a role's actual need or terminology.",
+    "Operator in a story title or visual perspective does not establish a tenth actual audience.",
+    "Reviewer/Approver role representations and fixture roles are not actual audience members or appointments."
+  ]
+}

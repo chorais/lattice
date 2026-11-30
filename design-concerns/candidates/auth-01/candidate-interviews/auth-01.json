@@ -1,0 +1,43 @@
+{
+  "id": "interview:auth-01",
+  "set_id": "AUTH-01",
+  "title": "Authority & Governance Ownership Interview Set",
+  "type": "governance-discovery",
+  "opening_request_timestamp": "2026-11-30T12:30:36.447+00:00",
+  "scope_confirmation_source": "Subsequent explicit user scope confirmation in the current conversation",
+  "status": "Open",
+  "hold_status": "Active Hold",
+  "hold_record": "../interview-sessions/AUTH-HOLD-01.md",
+  "hold_record_date": "2026-11-30",
+  "closure_assessment": "Not entered",
+  "style": "subject-led",
+  "execution_gate": "interview-hold; evidential-search-only",
+  "answer_maturity_initial": "Draft",
+  "answers_captured": true,
+  "response_maturity": "Draft",
+  "follow_up": "No further interview round against unchanged evidence; acquire material governance evidence under AUTH-EVIDENCE-SEARCH-01",
+  "evidence_search_commission": {
+    "id": "AUTH-EVIDENCE-SEARCH-01",
+    "status_as_supplied": "Approved",
+    "execution_status": "Initial scoped evidential pass completed; not exhaustive lead adjudication",
+    "report": "../authority-evidence-reports/AUTH-EVIDENCE-SEARCH-01.md",
+    "supplied_scope": ["Category A - Authority Assignment Records", "Category B - Review Assignment Records", "Category C - Approval Authority Records"],
+    "authority_status": "Non-authoritative governance recommendation; no authority assignment"
+  },
+  "response_records": ["../interview-sessions/auth-response-001.md"],
+  "authority_assignment_performed": false,
+  "ten_closed_before_opening": true,
+  "ten_closure_record": "../../interview-sessions/INTERVIEW-CLOSURE-TEN-01.md",
+  "inherited_ten_governance_gaps": ["TEN-02", "TEN-03", "TEN-09 approval ownership only", "TEN-13 approval ownership only"],
+  "question_source": "../question-set.md",
+  "research": "../question-research-packs/auth-question-research.md",
+  "session": "../interview-sessions/auth-session.md",
+  "questions": [
+    {"id": "AUTH-01", "title": "Semantic Source Ownership", "state": "Partially Answered", "respondent_finding": "Partial Identification", "response_ids": ["AUTH-R001"], "review_dependencies": [], "research_sources": ["G01", "G02", "G03", "G06", "G08", "G09", "G10"]},
+    {"id": "AUTH-02", "title": "Review Ownership", "state": "Unresolved", "respondent_finding": "Unresolved", "response_ids": ["AUTH-R001"], "review_dependencies": ["AUTH-01"], "research_sources": ["G02", "G03", "G04", "G06", "G07", "G09"]},
+    {"id": "AUTH-03", "title": "Approval Responsibility", "state": "Partially Answered", "respondent_finding": "Partial Identification", "response_ids": ["AUTH-R001"], "review_dependencies": ["AUTH-01", "AUTH-02"], "research_sources": ["G02", "G03", "G04", "G06", "G07", "G08", "G09"]},
+    {"id": "AUTH-04", "title": "Escalation Route", "state": "Partially Answered", "respondent_finding": "Partial Identification", "response_ids": ["AUTH-R001"], "review_dependencies": [], "research_sources": ["G03", "G05", "G09"]},
+    {"id": "AUTH-05", "title": "Canonical Artefact Ownership", "state": "Partially Answered", "respondent_finding": "Partial Identification", "response_ids": ["AUTH-R001"], "review_dependencies": ["AUTH-01", "AUTH-02", "AUTH-03"], "research_sources": ["G01", "G02", "G03", "G07", "G08", "G09"]}
+  ],
+  "valid_set_outcomes": ["Authority Identified", "Authority Partially Identified", "Shared Authority", "No Formal Authority", "Authority Unknown"]
+}

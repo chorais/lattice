@@ -1,0 +1,1218 @@
+{
+  "schema_version": 1,
+  "project": "lattice",
+  "generated_by": "docs-discover",
+  "generated_at": "2026-11-29T00:00:52.138Z",
+  "timestamp_basis": "Discovery request time supplied by the user.",
+  "source_root": "/home/calum/dev/lattice",
+  "website_root": "/home/calum/dev/website",
+  "discovery_root": "/home/calum/dev/lattice/design-concerns/generated",
+  "future_website_generated_root": "/home/calum/dev/website/lattice/generated",
+  "future_website_custom_root": "/home/calum/dev/website/lattice/custom",
+  "source_revision": "55c975954eb8d2247938973a74c2a40b26cb5e81",
+  "website_revision": "78cd7e77d7b6cc44ae143d27f4adab3b256df888",
+  "architecture_repository_revision": "e96ef5b40dad28914324f1980bfb4b34f6460d29",
+  "generator_revision": "e96ef5b40dad28914324f1980bfb4b34f6460d29",
+  "generator_skill_sha256": "b3460fddd105116deac2a60916ca8f6b2675bef7df5741f94bba47ed91842be9",
+  "source_state": "Design concerns were supplied as untracked working-tree material; HEAD alone does not identify these inputs.",
+  "source_reference_format": "Paths are relative to source_root; ../chorais and ../website name sibling repositories. #L<number> identifies a 1-based evidence line, not a URL route.",
+  "contracts_read": [
+    "../chorais/.agents/skills/docs-shared/contracts/design-concerns-contract.md",
+    "../chorais/.agents/skills/docs-shared/contracts/content-graph-contract.md",
+    "../chorais/.agents/skills/docs-shared/contracts/generation-contract.md",
+    "../chorais/.agents/skills/docs-shared/contracts/website-contract.md"
+  ],
+  "principles_read": [
+    "../chorais/.agents/skills/docs-shared/principles/documentation-truthfulness.md",
+    "../chorais/.agents/skills/docs-shared/principles/content-first.md",
+    "../chorais/.agents/skills/docs-shared/principles/projection-not-authority.md",
+    "../chorais/.agents/skills/docs-shared/principles/documentation-is-a-graph.md",
+    "../chorais/.agents/skills/docs-shared/principles/concept-stability.md"
+  ],
+  "design_concerns": [
+    {
+      "path": "design-concerns/documentation-invariants.md",
+      "status": "Found",
+      "read": "complete, first",
+      "sha256": "2e6c3eacb8deed25be10987dba3fe07388d17bda2bc4a4236993310978b395cd"
+    },
+    {
+      "path": "design-concerns/lattice-theme.md",
+      "status": "Found",
+      "read": "complete",
+      "sha256": "b67f0855cb87a02aff30fe5caa7094b27d0253098e00bdbe8fdf2ecd1728ab66"
+    },
+    {
+      "path": "design-concerns/semantic-docs-generation.md",
+      "status": "Found",
+      "read": "complete",
+      "sha256": "0a513341bd53db2a6ac635ee604d0aa829540291d0ffeba613b1f55abeb38a48"
+    },
+    {
+      "path": "design-concerns/content-graph-updates-spec.md",
+      "status": "Found",
+      "read": "complete",
+      "sha256": "983593b1fa898e9c728d85412dd0b79820d945766bd2b2c9e161630601728531"
+    },
+    {
+      "path": "design-concerns/repository-layout-spec.md",
+      "status": "Found",
+      "read": "complete",
+      "sha256": "441613a83c5307a155662b7468e6527e5625439d9e4a637c20dd8578b41b97ee"
+    },
+    {
+      "path": "design-concerns/README.md",
+      "status": "Found",
+      "read": "complete",
+      "sha256": "7af5352e9653c0ab98712263e383e19c68c497963c4c2eedf8731d2485fdf6e3"
+    }
+  ],
+  "discovery_order": [
+    "Documentation Invariants",
+    "Theme",
+    "Lexicon",
+    "Audience Model",
+    "Concepts",
+    "Patterns",
+    "Journeys",
+    "Stories",
+    "References"
+  ],
+  "theme": {
+    "status": "Found",
+    "source_status": "Canonical",
+    "specification": "LATTICE-THEME-01",
+    "name": "Cognitive Fabric",
+    "metaphor": "A Living Cognitive Fabric; A Map Of Thought.",
+    "narrative": [
+      "Many Assertions",
+      "Connected Relationships",
+      "Emerging Understanding",
+      "Cognitive Tension",
+      "Evolving Knowledge"
+    ],
+    "visual_motifs": [
+      "Knowledge Fields",
+      "Synaptic Structures",
+      "Relationship Networks",
+      "Cognitive Clusters",
+      "Perspective Layers",
+      "Understanding Topologies"
+    ],
+    "avoid_imagery": [
+      "Brains",
+      "Robots",
+      "Artificial Intelligence Faces",
+      "Hexagon Grids",
+      "Blockchain Graphics",
+      "Corporate Stock Photography"
+    ],
+    "colours": {
+      "Void Navy": "#061326",
+      "Deep Ocean": "#0F2747",
+      "Lattice Silver": "#DCE8F0",
+      "Structural Steel": "#92A8BD",
+      "Assertion Cyan": "#55D8FF",
+      "Understanding Violet": "#8B7DFF",
+      "Confidence Gold": "#F5C85A",
+      "Tension Amber": "#FF8A65"
+    },
+    "typography": {
+      "headings": "Space Grotesk",
+      "body": "Inter",
+      "technical_content": "JetBrains Mono"
+    },
+    "representation": {
+      "Assertions": "Nodes",
+      "Relationships": "Connections between assertions",
+      "Confidence": "Brightness, Weight, Prominence",
+      "Perspectives": "View Layers, Filters, Lenses",
+      "Tension": "Visible Strain, Competing Connections, Topology Distortion; not Error Indicators"
+    },
+    "permitted_motion": [
+      "Relationship Flow",
+      "Node Pulsing",
+      "Knowledge Emergence",
+      "Subtle Glow",
+      "Perspective Shifts"
+    ],
+    "forbidden_motion": [
+      "Continuous Rotation",
+      "Particle Storms",
+      "Neon Effects",
+      "Gaming Aesthetics",
+      "Cyberpunk Themes"
+    ],
+    "experience_principles": [
+      "Understanding Before Features",
+      "Relationships Before Lists",
+      "Exploration Before Reference"
+    ],
+    "must_not_imply": [
+      "One Truth",
+      "One Perspective",
+      "Absolute Certainty"
+    ],
+    "boundary": "Visual specification only; it does not redefine protected concepts or establish runtime capabilities.",
+    "sources": [
+      "design-concerns/lattice-theme.md#L1",
+      "design-concerns/lattice-theme.md#L74",
+      "design-concerns/lattice-theme.md#L110",
+      "design-concerns/lattice-theme.md#L144",
+      "design-concerns/lattice-theme.md#L184",
+      "design-concerns/lattice-theme.md#L312",
+      "design-concerns/lattice-theme.md#L372",
+      "design-concerns/lattice-theme.md#L448",
+      "design-concerns/lattice-theme.md#L466",
+      "design-concerns/lattice-theme.md#L500",
+      "design-concerns/lattice-theme.md#L550",
+      "design-concerns/lattice-theme.md#L610"
+    ]
+  },
+  "audience_model": {
+    "status": "Found",
+    "audiences": [
+      "Individual",
+      "Researcher",
+      "Engineer",
+      "Architect",
+      "Team Lead",
+      "Executive",
+      "Governance",
+      "AI Builder",
+      "Integrator"
+    ],
+    "website_entry_groups": [
+      "For Me",
+      "For My Team",
+      "For My Organisation",
+      "Develop"
+    ],
+    "sources": [
+      "design-concerns/semantic-docs-generation.md#L263",
+      "design-concerns/lattice-theme.md#L550",
+      "design-concerns/repository-layout-spec.md#L347"
+    ],
+    "entry_group_authority": "repository-layout-spec.md, not the amended visual theme."
+  },
+  "generation_constraints": {
+    "authority_order": [
+      "Design Concerns",
+      "Architecture Decision Records",
+      "Source Code",
+      "Tests",
+      "Generated Documentation",
+      "Website Content"
+    ],
+    "discovery_only": true,
+    "website_modified": false,
+    "source_modified": false,
+    "truthfulness_states": [
+      "Found",
+      "Not Found",
+      "Unknown"
+    ],
+    "future_labels": [
+      "Proposed",
+      "Planned",
+      "Candidate",
+      "Experimental",
+      "Draft",
+      "Future Direction"
+    ],
+    "protected_concepts": [
+      "Assertion",
+      "Evidence",
+      "Confidence",
+      "Perspective",
+      "Lens",
+      "Engram",
+      "Relationship",
+      "Topology",
+      "Tension",
+      "Understanding"
+    ],
+    "permitted_graph_node_types": [
+      "Foundation",
+      "Concept",
+      "Pattern",
+      "Journey",
+      "Story",
+      "Reference"
+    ],
+    "permitted_relationship_types": [
+      "supports",
+      "challenges",
+      "depends_on",
+      "demonstrates",
+      "implements",
+      "related_to"
+    ],
+    "connectivity": "Degree >= 3; meaningful evidence only, never invented links to satisfy density.",
+    "journey_requirements": {
+      "concept_links": 5,
+      "pattern_links": 3,
+      "story_links": 2
+    },
+    "story_requirements": {
+      "concept_links": 3,
+      "stories_per_significant_concept": 3
+    },
+    "sources": [
+      "design-concerns/documentation-invariants.md#L904",
+      "design-concerns/content-graph-updates-spec.md#L157",
+      "design-concerns/semantic-docs-generation.md#L342"
+    ],
+    "discovery_states": [
+      "Found",
+      "Not Found",
+      "Unknown",
+      "Missing",
+      "Unresolved",
+      "Candidate"
+    ],
+    "allowed_readiness_ratings": [
+      "NONE",
+      "LOW",
+      "MEDIUM",
+      "HIGH",
+      "COMPLETE"
+    ]
+  },
+  "foundation_evidence": [
+    {
+      "title": "Knowledge is distinct from information, interpretation and memory",
+      "status": "Found",
+      "summary": "A single Assertion is Knowledge; the Knowledge Fabric requires Relationships. Perspectives interpret canonical Assertions rather than duplicate them. Memory concerns execution state or storage, not the meaning of Knowledge.",
+      "related": [
+        "assertion",
+        "knowledge",
+        "knowledge-fabric",
+        "relationship",
+        "perspective",
+        "memory"
+      ],
+      "sources": [
+        "../chorais/docs/adr/ADR-0115-knowledge-ontology-stewardship-foundations.md#L139",
+        "../chorais/docs/adr/ADR-0116-knowledge-assertion-model.md#L169"
+      ]
+    },
+    {
+      "title": "Understanding synthesis and Engram construction are separate",
+      "status": "Found",
+      "summary": "The controlled ontology amendment replaces the older direct-output formulation: Understanding produces Results, Candidates and Signals; Engram construction is a distinct subsequent stage. The ECOS-UNDERSTANDING class carries descriptive outputs and is not FA-ENGRAM.",
+      "related": [
+        "understanding",
+        "understanding-artefact",
+        "engram",
+        "signal"
+      ],
+      "sources": [
+        "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/knowledge-ontology.md#L1129",
+        "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/implementation-architecture/IA-05-understanding-and-evaluation-contract.md#L701",
+        "contracts/families/f-ecos-understanding.yaml#L56",
+        "internal/understanding/artefact.go#L1"
+      ]
+    },
+    {
+      "title": "Schema is not governance; engines propose",
+      "status": "Found",
+      "summary": "Generated contracts govern structural conformance. Semantic and behaviour runtimes issue observations or proposals, not grants. Determination records transcribe decisions supplied from governance space without mutating the subject.",
+      "related": [
+        "canonical-contract-register",
+        "fact-status",
+        "evolution",
+        "trust",
+        "visibility"
+      ],
+      "sources": [
+        "internal/semantic/engine.go#L13",
+        "internal/behaviour/behaviour.go#L20",
+        "internal/determination/doc.go#L16"
+      ]
+    }
+  ],
+  "conflicts_and_gaps": [
+    {
+      "id": "G-ROOT",
+      "status": "Found",
+      "issue": "Section 1 now declares <project>/design-concerns/ at line 21, matching Appendix E.2, but still says generation must begin from design-concerns/lattice/ at line 41. That nested directory is Missing.",
+      "handling": "Record the residual internal inconsistency. Use the explicitly supplied, existing project/design-concerns root for discovery; no authority text is changed.",
+      "sources": [
+        "design-concerns/documentation-invariants.md#L21",
+        "design-concerns/documentation-invariants.md#L41",
+        "design-concerns/documentation-invariants.md#L514"
+      ],
+      "state": "Unresolved"
+    },
+    {
+      "id": "G-LAYOUT",
+      "status": "Found",
+      "issue": "The amended LATTICE-THEME-01 is now distinct from repository-layout-spec.md; the previous byte-identical duplication finding is no longer current.",
+      "handling": "Keep visual authority in the amended theme, and navigation/inspiration/reference intentions in the existing layout specification. Detailed template/URL implementation remains Unknown; Appendix E supplies generated/custom/root ownership.",
+      "sources": [
+        "design-concerns/lattice-theme.md#L1",
+        "design-concerns/repository-layout-spec.md#L1",
+        "design-concerns/repository-layout-spec.md#L246",
+        "design-concerns/documentation-invariants.md#L569"
+      ],
+      "state": "Found"
+    },
+    {
+      "id": "G-LEXICON",
+      "status": "Not Found",
+      "issue": "No dedicated Lattice lexicon was found. The required term list is not a set of definitions.",
+      "handling": "Carry quoted ADR definitions where found; leave absent definitions null and block their promotion.",
+      "sources": [
+        "design-concerns/semantic-docs-generation.md#L231"
+      ],
+      "state": "Missing"
+    },
+    {
+      "id": "G-UNDERSTANDING",
+      "status": "Found",
+      "issue": "Older ADR language identifies Engrams directly as Understanding outputs; the controlled ontology amendment and IA-05 separate synthesis from construction.",
+      "handling": "Preserve the old evidence as historical and carry the recorded amendment plus current class boundary. Do not redefine Understanding as ECOS-UNDERSTANDING.",
+      "sources": [
+        "../chorais/docs/adr/ADR-0123-understanding-model.md#L106",
+        "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/knowledge-ontology.md#L1129",
+        "internal/understanding/artefact.go#L1"
+      ],
+      "state": "Found"
+    },
+    {
+      "id": "G-CAPABILITY",
+      "status": "Found",
+      "issue": "README standing pauses, provider milestone notes and generated deliberate-deferral prose predate active register classes, enumeration and executable discovery/query/assessment/determination paths.",
+      "handling": "Keep historical scope labels. Use current code and active class declarations for implementation existence; no fresh certification or production-readiness claim.",
+      "sources": [
+        "README.md#L20",
+        "docs/providers/outstanding-persistence-capabilities.md#L27",
+        "docs/contracts/generated/FA-ENGRAM.md#L58",
+        "contracts/register.yaml#L26",
+        "internal/store/store.go#L145",
+        "cmd/lattice/main.go#L44"
+      ],
+      "state": "Unresolved"
+    },
+    {
+      "id": "G-STORIES",
+      "status": "Not Found",
+      "issue": "Seven Lattice story titles are found, but complete project narratives are Missing. A complete Two Architects Disagree story exists only as a shared format example.",
+      "handling": "Keep the shared example separately labelled; do not count it as a completed, project-authoritative story or transplant its assertions into the Lattice lexicon.",
+      "sources": [
+        "design-concerns/semantic-docs-generation.md#L397",
+        "design-concerns/content-graph-updates-spec.md#L144",
+        "../chorais/.agents/skills/docs-shared/examples/story-example.md#L1"
+      ],
+      "state": "Missing"
+    },
+    {
+      "id": "G-WEBSITE",
+      "status": "Found",
+      "issue": "The supplied website root is a Chorais-labelled Just the Docs site; no Lattice subtree was found.",
+      "handling": "Bind the requested root and prospective lattice/generated and lattice/custom locations only. Do not change global configuration or create website pages.",
+      "sources": [
+        "../website/README.md#L1",
+        "../website/_config.yml#L1"
+      ]
+    },
+    {
+      "id": "G-HTTP",
+      "status": "Not Found",
+      "issue": "REST API, SDK, events and webhooks remain desired categories in repository-layout-spec.md, not capability claims in the amended visual theme. Dedicated public implementations were not found.",
+      "handling": "Do not advertise them as current. Internal Go packages are not a public SDK.",
+      "sources": [
+        "design-concerns/repository-layout-spec.md#L535",
+        "go.mod#L1",
+        "cmd/lattice/main.go#L44"
+      ]
+    },
+    {
+      "id": "G-GOVERNANCE",
+      "status": "Found",
+      "issue": "Architectural decisions and governance lineage are external to Lattice, in the sibling Chorais repository; Lattice has no local ADR or Fugue root.",
+      "handling": "Include explicit external paths and captured repository revision; do not invoke or mutate programme state.",
+      "sources": [
+        "README.md#L10"
+      ]
+    },
+    {
+      "id": "G-CERTIFICATION",
+      "status": "Unknown",
+      "issue": "Existing tests and certification reports are evidence sources; they were not executed during discovery.",
+      "handling": "All executable claims mean implementation found, not freshly tested or certified. PostgreSQL certification requires a live server.",
+      "sources": [
+        "docs/providers/postgres.md#L134",
+        "docs/providers/persistence-capability-inventory.md#L20"
+      ],
+      "state": "Unknown"
+    },
+    {
+      "id": "G-SHARED-EXAMPLES",
+      "status": "Found",
+      "state": "Unresolved",
+      "issue": "The shared concept example calls Assertion a claim about the world and a fundamental unit of understanding. ADR-0116 defines atomic canonical Knowledge; the shared confidence examples use support while ADR-0117 Canonical Confidence records strength of belief.",
+      "handling": "Treat shared examples as format/quality examples, not authority to replace project meanings. Preserve scope-specific ADR wording and surface the mismatch; no lexicon decision is made.",
+      "sources": [
+        "../chorais/.agents/skills/docs-shared/examples/concept-example.md#L1",
+        "../chorais/.agents/skills/docs-shared/principles/concept-stability.md#L1",
+        "../chorais/docs/adr/ADR-0116-knowledge-assertion-model.md#L151",
+        "../chorais/docs/adr/ADR-0117-fact-status-and-behaviour-profiles.md#L429"
+      ]
+    },
+    {
+      "id": "G-SHARED-MODEL",
+      "status": "Found",
+      "state": "Unresolved",
+      "issue": "The content-graph contract lists six title-case node categories, while node-types.md lists seven lowercase types including audience. Graph schema/examples and concept schema also use different required metadata shapes.",
+      "handling": "Record the contract/enum/schema distinctions for the next audit. Discovery inventories are not a ratified graph-model reconciliation, and no node is promoted or published.",
+      "sources": [
+        "../chorais/.agents/skills/docs-shared/contracts/content-graph-contract.md#L1",
+        "../chorais/.agents/skills/docs-shared/enums/node-types.md#L1",
+        "../chorais/.agents/skills/docs-shared/schemas/concept.schema.json#L1",
+        "../chorais/.agents/skills/docs-shared/schemas/graph.schema.json#L1",
+        "../chorais/.agents/skills/docs-shared/examples/graph-example.json#L1"
+      ]
+    }
+  ],
+  "handoff": {
+    "to": "docs-audit (recommendation only; not executed)",
+    "inventory_files": [
+      "discovered-concepts.json",
+      "discovered-patterns.json",
+      "discovered-audiences.json",
+      "discovered-journeys.json",
+      "discovered-stories.json",
+      "discovered-reference-surfaces.json"
+    ],
+    "rule": "Consume descriptions, quotations, evidence anchors, boundary notes and relationship evidence in these outputs. Do not promote Candidate entries with Unknown definitions or narratives. Do not fabricate relationships to reach density or use reference code to replace canonical meaning.",
+    "graph_readiness": "LOW: explicit core relationship evidence can be retained, but a complete contract-compliant graph is not established; missing semantics, narratives and density cannot be filled by invention.",
+    "outputs_not_created": [
+      "content-graph.json",
+      "navigation-model.json",
+      "coverage-report.json",
+      "generation-manifest.json",
+      "website pages"
+    ],
+    "recommended_next_activity": "Audit unresolved definition/protection, source-root and shared-model conflicts; obtain source-owner decisions and missing canonical lexicon/narrative evidence before full graph construction.",
+    "recommended_next_skill": "docs-audit",
+    "blocked_activities": [
+      "Full contract-compliant docs-graph without resolving missing evidence and model conflicts",
+      "docs-generate before an accepted graph and sufficient content evidence",
+      "docs-validate as a substitute for missing content",
+      "docs-publish without validated generated content and useful navigation/audience coverage"
+    ]
+  },
+  "readiness_report": "discovery-readiness-report.md",
+  "discovery_operation": "Re-execution of DOCS-DISCOVER-SKILL-01; no downstream skill executed.",
+  "schemas_read": [
+    "../chorais/.agents/skills/docs-shared/schemas/audience.schema.json",
+    "../chorais/.agents/skills/docs-shared/schemas/concept.schema.json",
+    "../chorais/.agents/skills/docs-shared/schemas/graph.schema.json",
+    "../chorais/.agents/skills/docs-shared/schemas/journey.schema.json",
+    "../chorais/.agents/skills/docs-shared/schemas/pattern.schema.json",
+    "../chorais/.agents/skills/docs-shared/schemas/relationship.schema.json",
+    "../chorais/.agents/skills/docs-shared/schemas/story.schema.json"
+  ],
+  "examples_read": [
+    "../chorais/.agents/skills/docs-shared/examples/anti-patterns.md",
+    "../chorais/.agents/skills/docs-shared/examples/concept-example.md",
+    "../chorais/.agents/skills/docs-shared/examples/graph-example.json",
+    "../chorais/.agents/skills/docs-shared/examples/journey-example.md",
+    "../chorais/.agents/skills/docs-shared/examples/story-example.md"
+  ],
+  "enums_read": [
+    "../chorais/.agents/skills/docs-shared/enums/audiences.md",
+    "../chorais/.agents/skills/docs-shared/enums/concept-protection-levels.md",
+    "../chorais/.agents/skills/docs-shared/enums/content-status.md",
+    "../chorais/.agents/skills/docs-shared/enums/node-types.md",
+    "../chorais/.agents/skills/docs-shared/enums/relationship-confidence.md",
+    "../chorais/.agents/skills/docs-shared/enums/relationship-types.md"
+  ],
+  "id_conventions_read": [
+    "../chorais/.agents/skills/docs-shared/ids/graph-artifact-ids.md",
+    "../chorais/.agents/skills/docs-shared/ids/node-id-format.md",
+    "../chorais/.agents/skills/docs-shared/ids/relationship-id-format.md"
+  ],
+  "schema_boundary": {
+    "reference_schema": "Missing: the shared resources contain no standalone Reference schema.",
+    "foundation_schema": "Missing: the shared resources contain no standalone Foundation schema.",
+    "node_types_enum": ["foundation", "concept", "pattern", "journey", "story", "reference", "audience"],
+    "discovery_inventory_schema": "Missing: no shared schema is supplied for discovery inventory/report envelopes.",
+    "inventory_status": "Recorded/Implemented/Candidate describe evidence, not content lifecycle authority.",
+    "graph_status_enum": [
+      "draft",
+      "connected",
+      "validated",
+      "canonical",
+      "retired"
+    ],
+    "graph_node_id_format": "<node-type>:<slug>",
+    "inventory_ids": "Existing discovery IDs are retained; canonical_id records the shared-format equivalent, not a published node or promotion.",
+    "node_schema_applicability": "Single-node schemas govern later graph/content objects, not these evidence envelopes. Null evidence remains Missing/Unknown; it is not filled with schema-shaped placeholder text.",
+    "relationship_schema_applicability": "Explicit relationship_evidence carries source/target/type/confidence/sourceEvidence for the shared relationship schema.",
+    "related_lists": "Inventory associations and source co-occurrences only; they are not typed semantic edges or proof of graph density. Only explicit relationship_evidence may be treated as confirmed edges.",
+    "sources": [
+      "../chorais/.agents/skills/docs-shared/schemas/concept.schema.json#L1",
+      "../chorais/.agents/skills/docs-shared/schemas/pattern.schema.json#L1",
+      "../chorais/.agents/skills/docs-shared/schemas/journey.schema.json#L1",
+      "../chorais/.agents/skills/docs-shared/schemas/story.schema.json#L1",
+      "../chorais/.agents/skills/docs-shared/schemas/audience.schema.json#L1",
+      "../chorais/.agents/skills/docs-shared/schemas/relationship.schema.json#L1",
+      "../chorais/.agents/skills/docs-shared/ids/node-id-format.md#L1",
+      "../chorais/.agents/skills/docs-shared/enums/content-status.md#L1"
+    ]
+  },
+  "readiness": {
+    "Lexicon Readiness": "MEDIUM",
+    "Pattern Readiness": "LOW",
+    "Journey Readiness": "LOW",
+    "Story Readiness": "NONE",
+    "Reference Readiness": "HIGH",
+    "Graph Readiness": "LOW",
+    "Documentation Generation Readiness": "LOW",
+    "Publication Readiness": "NONE"
+  },
+  "discovery_completion": "Complete discovery evidence/reporting operation; downstream readiness is assessed separately.",
+  "comparison_to_previous_run": {
+    "amended_inputs": [
+      "DOCS-DISCOVER-SKILL-01",
+      "documentation-invariants.md",
+      "lattice-theme.md",
+      "docs-shared contracts/principles/schemas/examples/enums/IDs"
+    ],
+    "source_revision_comparison": "Lattice tracked HEAD is unchanged. Chorais architectural/history sources referenced by the previous pass are unchanged between the captured revisions; shared skill resources changed and were re-read.",
+    "theme_layout_duplication": "No longer present.",
+    "residual_root_conflict": "Unresolved at invariant line 41.",
+    "shared_story_example": "Found, not promoted into project story coverage.",
+    "new_required_output": "discovery-readiness-report.md"
+  },
+  "source_inputs": [
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-discover/SKILL.md",
+      "sha256": "b3460fddd105116deac2a60916ca8f6b2675bef7df5741f94bba47ed91842be9",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/contracts/content-graph-contract.md",
+      "sha256": "85953c9142507d5e0a5d3a0dcaa2340f1da472f4ebcf8d66042367bf2b6047a9",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/contracts/design-concerns-contract.md",
+      "sha256": "3fc78ea03742f1d9f18419a47eca708f7afb20ab122f568bd1244bd4263da616",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/contracts/generation-contract.md",
+      "sha256": "9a66fafd94c513c62cba2a543a2de18bbb0c54287087230742fbc5f38fd2b9b2",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/contracts/website-contract.md",
+      "sha256": "639dce10869033c761487d9c675ff357dbc0cf09a6c86c2bfaeecda4b51d2da4",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/enums/audiences.md",
+      "sha256": "cc1558ed58c31244df47b76e8d35cd272857983a3fee067593b42eb77d5e4910",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/enums/concept-protection-levels.md",
+      "sha256": "d39746e328b7c81ebad3b78cab7f199b1d33fd8bc748b72539e462c5bfcd1e80",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/enums/content-status.md",
+      "sha256": "0c94877e80287ac3759022a10438aa96bc3858be5e768564459cb1a4964919dd",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/enums/node-types.md",
+      "sha256": "6b2d9d54a450361229d5d342d8c8912296b300f4d7650c9d58096eab1cdabaf8",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/enums/relationship-confidence.md",
+      "sha256": "0431e07e40c0a6cb0690fe41f588a6d664ac2296c5e51b091d4bf71807d913bc",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/enums/relationship-types.md",
+      "sha256": "adcfe903a45620bab8d579f797bf1044954295f51b4f52067970d967d5d5c296",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/examples/anti-patterns.md",
+      "sha256": "96f63dc9112e3c6b773db6f35031a9eaf3a1bf449ee7fccf8709a0c3fc3b620f",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/examples/concept-example.md",
+      "sha256": "be4b0f3ef1ccfb55f4d8d17b0767c716269d3ce94ea1318933a3872498077f44",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/examples/graph-example.json",
+      "sha256": "0e4b6a6226602236c86b699eb5fdf7307dadf77ba574797843eab60e931f42e0",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/examples/journey-example.md",
+      "sha256": "f0e6393d58ac10f990ecfd363dfedc5054068bb11de68ac018317dcec3509614",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/examples/story-example.md",
+      "sha256": "7df7f70dca807b1d754fbaf645c90a162fac0f9148bd608efaeca739fdfad8e3",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/ids/graph-artifact-ids.md",
+      "sha256": "201e5df02c147723fbd2a4e726259437310ebec49ee97aaaa9b0079581d60171",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/ids/node-id-format.md",
+      "sha256": "ea9e1e4a7c03da2196f3c98eaf300799976421360e1c2f883a66cc34d02570c4",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/ids/relationship-id-format.md",
+      "sha256": "3c95fd21b143b66b786bd9034e6d796c38ee06a667e371c6798e0e38f6fcad50",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/principles/concept-stability.md",
+      "sha256": "1a6feb76c918ccf447ac38921c2a4ed3950756bd3513b2a4482f5d30a4c1211d",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/principles/content-first.md",
+      "sha256": "cc9877f511ece6112a2930ca6ac55e04387141e908ee368ff9d294cfc34c0c03",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/principles/documentation-is-a-graph.md",
+      "sha256": "3007fbb0571c0b6c3499398abb60d56b209fd70781bb90d8bcad18cdb154010e",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/principles/documentation-truthfulness.md",
+      "sha256": "5fcad5868e22795735f985f7de8f5b41cf66fb518c2e644c78d1c895e62d3cf6",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/principles/projection-not-authority.md",
+      "sha256": "c9b613aecde415c8e8b7a437e002bb17721942c24e092bb85c95b5e94799eccf",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/schemas/audience.schema.json",
+      "sha256": "e8e043c3d131b242e07bfc58f67b8d61f856481ad37b452ec73ff57f4252a2ee",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/schemas/concept.schema.json",
+      "sha256": "2eb15bcd32e5f80e8b00d6d4648cdeb682fc01c29be12523d34be741a5754703",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/schemas/graph.schema.json",
+      "sha256": "f49b06b1ec3528be8121b92565507e1b180a4dd69e26358a1106120f074c230b",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/schemas/journey.schema.json",
+      "sha256": "ac386049cc4d50aeec528a600a1596c1689ca7aa507ee5ad4690041831d334eb",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/schemas/pattern.schema.json",
+      "sha256": "1c6d415732ef3fb5b7134fd5bad70203d06ae2fedecce8f3ffe3359e00d4f00c",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/schemas/relationship.schema.json",
+      "sha256": "c6702b7644d8a10d4d33297766bdbe5ce39bddcb163c5d8eeeaf14b4951cf6fd",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.agents/skills/docs-shared/schemas/story.schema.json",
+      "sha256": "ff4e36447ebc09418b171acb8a5342899b0cad25b5e3132989b2c6d5b4dbb3e9",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/implementation-architecture/IA-05-understanding-and-evaluation-contract.md",
+      "sha256": "9c41290c2378f1e68d948286e1b9a8b336fa4b0ff7fa69e4865343d8cf3a8273",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/knowledge-ontology.md",
+      "sha256": "106517a84621aa60945566b869c5c52012056e8e8bf679ba818ce58a800d370e",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/understanding-model.md",
+      "sha256": "73a1657cd3fc416acb4bb4f28628cd8828c6b7bc309e42610f8bee0e7d8da91c",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/docs/adr/ADR-0115-knowledge-ontology-stewardship-foundations.md",
+      "sha256": "bedefcf33808682df7365f31eb0e02e73023f448d6d244f210cbe515cc2943f0",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/docs/adr/ADR-0116-knowledge-assertion-model.md",
+      "sha256": "750f7eedcf41e8f7c9e20dfc9fce25bf624c904555fd8055909ec4a6960b38d2",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/docs/adr/ADR-0117-fact-status-and-behaviour-profiles.md",
+      "sha256": "c768b286ee9fb38b138f08f05176e6fa1b6b3d8eba1ecde82f37b177f46ed8e3",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/docs/adr/ADR-0118-relationship-model.md",
+      "sha256": "9dabd2c7035037c45a79d53e8ef340b3a716ef78f0c5ff657c7270e57da5e3ed",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/docs/adr/ADR-0121-perspective-and-lens-registry-model.md",
+      "sha256": "38132d0e58ec95173c67a74ef6ccfc9fd9ce5d5215a41a0cb22f16c18977a1c0",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/docs/adr/ADR-0122-engram-model.md",
+      "sha256": "e8c324756b84f79665e1c2b72f69e833dbeaab75585046fc892ed94036df95d8",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/docs/adr/ADR-0123-understanding-model.md",
+      "sha256": "29cc9aa93f0ae3a83e547054d4db0ff5bc518eae6df509d90d6b15ed79ede440",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/docs/adr/ADR-0125-collection-model.md",
+      "sha256": "0de8d6127b104d0b3e5da13ba80dc45bc6a6c90c7a8f69b5da400e70642fff66",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/docs/adr/ADR-0126-discovery-model.md",
+      "sha256": "d840acaf118db0e92bfe726b4b1a8ff736f621c42c5c1bcfc7b3588b2da40e64",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/docs/adr/ADR-0133-visibility-model.md",
+      "sha256": "d868e14ea89a135ff3f70725760cc851ffe879d07e0ef92e198b79a6c3dab54b",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/chorais/docs/adr/ADR-0134-federation-trust-and-governance-alignment-model.md",
+      "sha256": "0093c72082752dcb87fbeaeb795924ca49c5fd9c0542a4bcce0586d9c33e2e10",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/README.md",
+      "sha256": "7132fb2791fc9e8306c898bcc0bf85edb60f3f3d401ba24fa7c6f4e0e6efb187",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/cmd/behaviourgen/main.go",
+      "sha256": "f3dbb6c2b5ac0eb763d3ea040b6872ad3f6667cfbafdfd7783814fa4a1781b93",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/cmd/certify/main.go",
+      "sha256": "64c5c6075222efb844d831f0ee92f0fdd49c5ff7f5a8be3ccab2a25093e7539c",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/cmd/conformance/main.go",
+      "sha256": "67060cb8dff103b17370f1a11030f79cc155148bce4becddb1c0a3678a226287",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/cmd/lattice/main.go",
+      "sha256": "32a6d30185bee8881afcc49d193f82e11c0e32877bf78a642f51fc1b0856ca1b",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/cmd/registergen/main.go",
+      "sha256": "538e556cfd360447fe558d6f611b22fb349f74092cd7708d7f479e479eb65c3d",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/cmd/restartcheck/main.go",
+      "sha256": "e1315618b9af8c45a2a531540bc8e79049548bca021c3edb2fb26d4452bc5283",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/cmd/semantic-matrix/main.go",
+      "sha256": "7ed213ec92363adb2861dd7b79ccbc5ccfe590296b8784b49ab2bfdf6a04ddf4",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/cmd/understanding/main.go",
+      "sha256": "24946a284c1ab0a6e8fdeedfbf6936c97ea079a16dcd05252ab479b01a78bd91",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/contracts/families/f-ecos-understanding.yaml",
+      "sha256": "c939b16efa8abaace2601ba36861f09829c16510885009b29cc2fadbbd53940a",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/contracts/families/fa-knowledge.yaml",
+      "sha256": "6b106b735c7c8bf1576dc80d1a3a1570160f67b04f6372d97db75fb056dd1250",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/contracts/families/ff-evolution-maturity-dissonance.yaml",
+      "sha256": "ba22624a19c5000e40e1fd74c5af6eae512a2896297418a11e32258fbcf331bf",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/contracts/families/post-ratification-fabric.yaml",
+      "sha256": "21accf52cc70935b2a4dd6808f91ef189ff720828dbe2c1693be635ca64af08a",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/contracts/register.yaml",
+      "sha256": "dadd5ba297fbad5295256aef24ac3a67e27aa2309dc90588ea19b476c5cbdfba",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/design-concerns/README.md",
+      "sha256": "7af5352e9653c0ab98712263e383e19c68c497963c4c2eedf8731d2485fdf6e3",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/design-concerns/content-graph-updates-spec.md",
+      "sha256": "983593b1fa898e9c728d85412dd0b79820d945766bd2b2c9e161630601728531",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/design-concerns/documentation-invariants.md",
+      "sha256": "2e6c3eacb8deed25be10987dba3fe07388d17bda2bc4a4236993310978b395cd",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/design-concerns/lattice-theme.md",
+      "sha256": "b67f0855cb87a02aff30fe5caa7094b27d0253098e00bdbe8fdf2ecd1728ab66",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/design-concerns/repository-layout-spec.md",
+      "sha256": "441613a83c5307a155662b7468e6527e5625439d9e4a637c20dd8578b41b97ee",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/design-concerns/semantic-docs-generation.md",
+      "sha256": "0a513341bd53db2a6ac635ee604d0aa829540291d0ffeba613b1f55abeb38a48",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/docs/assertion-path.md",
+      "sha256": "fd6e12969877629cc3c17105f38e306098593909ad0867d4a1065f282a10bc69",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/docs/certification/wp-07-certification-report.yaml",
+      "sha256": "43577f4fcaa749cc7b45091a74ebfd2296193505a010e4e7ab3d7ec079667d39",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/docs/contracts/generated/ECOS-UNDERSTANDING.md",
+      "sha256": "b797d20eb697cfad596527e298ade79cad729d16832dec346ef274b33bae45e9",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/docs/contracts/generated/FA-COLLECTION.md",
+      "sha256": "effcd0644e85949df595c993fedacfec0d49e5c6005eb31c9199e9ece24f0e45",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/docs/contracts/generated/FA-ENGRAM.md",
+      "sha256": "baddd037730bddb29dad68ce52978c3724cbeea9e4ab301ec10edc52ee5852c2",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/docs/contracts/generated/FA-LENS.md",
+      "sha256": "73fb3e1cb4bbb7c191dbaa0dc0c0966a0dff65be923e2f8262f9c6aca266fb78",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/docs/contracts/generated/FA-PERSPECTIVE.md",
+      "sha256": "f3c4ee0754a2d3a89113486e81c6f851fc954c074e0b8f3a1016088b438ca0f6",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/docs/contracts/generated/manifest.md",
+      "sha256": "992c20c29e1c402825c1574314d119bc28d24521b945d474494f52f41c89ed0f",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/docs/providers/equivalence-specification.md",
+      "sha256": "4dceddb88413dfc4b7f5a6d2eb69a336c814393541bce7d3feff80d3bfe744ff",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/docs/providers/filesystem.md",
+      "sha256": "2752674527c98d7c120810d58f5cc5778e94c1c73d47c4d7696feea88e0a0c64",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/docs/providers/outstanding-persistence-capabilities.md",
+      "sha256": "7de0b5382eec9c2e8a074b6c2b92f3f5881f4875313c967bd853d59720a9409e",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/docs/providers/persistence-capability-inventory.md",
+      "sha256": "64bcd594c1946ad3029f14be409eb7af2ac9e408c09336f2f1461b93109b4a29",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/docs/providers/postgres.md",
+      "sha256": "dc654faa9910f74bde4d6e2930db79c10a04ed63006bfa11636cb989ada7637b",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/docs/providers/restart-validation-specification.md",
+      "sha256": "5daf6377cd85ef99f8e7a4a06f59bf39088e8d274048acd37b72b5155bab0651",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/docs/providers/sqlite.md",
+      "sha256": "e5c2642c51069261c6961bd496a49d9de3ae1c86555016578712992359de0044",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/go.mod",
+      "sha256": "40a16b924c501a3cb187649951af6867c3db490300151747acf817d7c8635de3",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/assertion/path.go",
+      "sha256": "064387616b33ee2282bae2795141b4d1ce621318e14ff6162fa71d70207f11eb",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/assertion/path_test.go",
+      "sha256": "f1ee2641c154f9f01649c3cfa826ad15df772f38ac28e2097e97395280fb54d5",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/assessment/assessment.go",
+      "sha256": "91ebaaf3e6af3c55912e14225919e34bdfac43dd022633b97509f2251a160ee5",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/assessment/outcome.go",
+      "sha256": "ba6d126e29d49e154cfcfe6029cb78d351f1edba18f87ca296998d2b9f27c0cb",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/behaviour/behaviour.go",
+      "sha256": "b2b6bd5890a43e2cf844e9b4c6f0b2c893e071d849f2c6e91cffbe98d093544a",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/behaviour/ladder.go",
+      "sha256": "f47f24999634ba4830a83bf7bea0481d9edab4c119970864efb7c71a529c6f5c",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/behaviourgen/generate_test.go",
+      "sha256": "cf34c734dec3fc4be5ad0a540e5096384ba9902fe0369a8302f6cefa81fe9ba7",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/certify/certify_test.go",
+      "sha256": "5d539c030bf80691c042ac2deb3a9733b231e8025c8936461e72c304ff4b2272",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/determination/doc.go",
+      "sha256": "0e63f7ec50a92ec80c4f9f523d1575928b607d794aa0253d2a58120193eaca4a",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/determination/request.go",
+      "sha256": "f30827aeb2559a2bad0e4edf71c19bc5d84b234f23181f13b7f0770c5d86c1a8",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/discovery/discovery.go",
+      "sha256": "dbd88f0ceba668f11610a83e60b1864a37822d51a54c2fdd863a329b98ed786e",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/discovery/request.go",
+      "sha256": "3771f526285c1e42ced1896932fbae77a13a5b4754864c3770934e7f9f376dc9",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/evolution/doc.go",
+      "sha256": "d4985fa17d011efb4016b582111d29e8e9f91462219d68df08bd87102d43771c",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/evolution/request.go",
+      "sha256": "dc0fbf0567dd04f2dcbefdbd15964df8209d3735152dcf7c3f6ee61bfa035db5",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/fabric/fabric.go",
+      "sha256": "15c3dd00e37a29cc18392e35fc569404573208b9e38fc8b6e5607ea569205859",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/fabric/fabric_test.go",
+      "sha256": "adccd07166a8043d9bafb4c5c3d96778d3f60c1bba265f03d5a9bfc653c14320",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/invocation/invocation.go",
+      "sha256": "188f3c6d2842aebfb8ebe4eed661ce3ab6eaef661a2b9b27f107ee52450b1c4e",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/query/query.go",
+      "sha256": "60ad4660ecc7d7df4e1673977090369731a983fa64b55c04386bdd5e56e9a5e9",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/query/query_test.go",
+      "sha256": "e2487e0d115cc31555ef165e2e747136524afbecdeb562e7a77ab8563d5a50a0",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/query/request.go",
+      "sha256": "d841314a4269251ddb5997472a0a5e6e7da28af73efb30ccdbef5ae816d2b86c",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/registergen/generate.go",
+      "sha256": "35d9cc8c49c326ca8c6908bdb1e810f259917de094d3d6702f7b96c613538d6c",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/registryseam/seam.go",
+      "sha256": "f13f8bc8b6cae1c4032e201bf08fd0aa7d656759380c867e1f080e520abea4ea",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/semantic/engine.go",
+      "sha256": "d123bf3e7b6134f05526276f063d5f6b6fc86069e7c557efc1664e0e6680effd",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/store/admission/admission.go",
+      "sha256": "1ce9bbcb9f446c76d39c935ee682fce9dddd375ef5a76bd1e382c72280c03a83",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/store/fs/enumeration_test.go",
+      "sha256": "b630b241d274203f02765ac3f234c6a85dc73939d57038dde2a952e96f494625",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/store/fs/fs.go",
+      "sha256": "959d1a46b19ee6889c420a1fac56f0c7c0e984512e279af85e47e6946cdabbb0",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/store/postgres/postgres.go",
+      "sha256": "280a225287b8e04ebb7b6cfacfa97040febf43879204b7ed85e2fbe2e9f40cf9",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/store/sqlite/enumeration_test.go",
+      "sha256": "fe9af3dbf9b44861ecb803ce19d99850bacf3e3a4c08d13ad6b8b8079cff9ab6",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/store/sqlite/sqlite.go",
+      "sha256": "2e276aef06429a32127288aaa06b27c96367660d42052fbfe80417868544f458",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/store/store.go",
+      "sha256": "0c25634c1ef53710ddddd2f0c80b5db5f59dc5066d434d0ec2574aa6502a84c1",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/understanding/artefact.go",
+      "sha256": "e7d386b0c942bb53f5e7cdc006616512d3aefebf3cf485ef59e28b27ecb55b77",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/understanding/evidence.go",
+      "sha256": "e6345f581ddcfa64b370bf2a6503291385de0215d9558159ad94e3856c8a9687",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/understanding/trust.go",
+      "sha256": "db4bd3d4704ece03b051ce2e5a24111be9c353c492f1546649b802f4a893d7d0",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/internal/understanding/understanding_test.go",
+      "sha256": "51c76d89b18c9b765e4abd9157b87b76b5a00141efdabcfdab7d42c635bbdfbc",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/tests/contracts_test.go",
+      "sha256": "66dbe80886f562dbab39289f1327cacae70979b3e16076befd61e6fc6b0a0a3b",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/tests/fixtures/assessment/ass-positive-maturity.yaml",
+      "sha256": "ba5fad39c636c89e8c4791b9c05d241c92e72600c8aa185e773398baa8fcfc80",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/tests/fixtures/determination/det-positive-determination.yaml",
+      "sha256": "5a98d7d82499a76e2dc41bcde0ef8f0aa73da398d3d02137ae0d315c60a813e1",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/tests/fixtures/discovery/dis-positive-single-class.yaml",
+      "sha256": "8e190f7b5436530779c587ff823b2fc59562e5e14dde6db89d3655cc5c47a55f",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/tests/fixtures/foundation/fnd-positive-assertion.yaml",
+      "sha256": "567f051f1edc912c50ddfc58422b68899f71c9ad664eb7b1cac8fa0d1901b350",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/tests/fixtures/query/qry-positive-full-sections.yaml",
+      "sha256": "b0ac491e2d1d70c42bea1fcdfcfa100217f1f419961894d745cd8f36c3ca51de",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/tests/identity_test.go",
+      "sha256": "3bc60313bebc10b5644af7f48c1793fe747d7f6d60d910b912a93bf3eee2a14c",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/lattice/tests/registry_seam_validation_test.go",
+      "sha256": "64ce36067d5d9d459305a8f67cd1bec4d2766e209bf2f3625036fc0bc02cdeef",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/website/README.md",
+      "sha256": "21ed888b9c85d7bd5364213bdbc41ea7cd154171f0971b9463caeccc38bdc664",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    },
+    {
+      "path": "/home/calum/dev/website/_config.yml",
+      "sha256": "a42e1c569d3e463207ff2a27997f90eff07203a6bf79fab570f69622c56a9fac",
+      "provenance_scope": "Working-tree bytes captured for this discovery pass."
+    }
+  ]
+}

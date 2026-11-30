@@ -1,0 +1,60 @@
+{
+  "commission":"DOCS-DISCOVER-02",
+  "generated_by":"docs-discover",
+  "generated_at":"2026-11-30",
+  "manifest":"discovery-manifest.json",
+  "evidence_register":"evidence-register.json",
+  "baseline":"../discovered-concepts.json",
+  "scope":"Six requested remaining candidates; the 38-record baseline is preserved, not redefined or promoted",
+  "definition_policy":"No generic definition is supplied. Scoped source accounts are evidence only. A lexicon requirement is not proof of standalone meaning or interview suitability.",
+  "concepts":[
+    {
+      "id":"cluster","name":"Cluster","definition":null,"classification":"Weak Candidate","priority":"Low","evidence_density":"Low",
+      "authoritative_references":[],"explanatory_references":["E01","E02","E03"],"examples":["Documentation graph examples: Confidence/Evidence/Perspective/Engram Cluster; visual Knowledge Clusters"],"example_quality":"Design examples, not observed human or organisational cases",
+      "relationship_evidence":"Documentation grouping and visual uses only; generic semantic endpoints/directions Unresolved",
+      "unresolved_concerns":["Whether a standalone semantic concept is intended beyond graph/visual grouping","Boundary against unrelated runtime/persona/deployment clusters","Attributable source account and actual usage"],
+      "interview_suitability":"Obtain evidence first; documentation motifs alone do not justify a dedicated programme",
+      "recommendation":"obtain evidence first","dependencies":["D-SCOPE","D-AUTH"],"overlaps":["TOP follow-up","pattern-consumer evidence"],"change":"Retained as weak rather than assumed valid"
+    },
+    {
+      "id":"narrative","name":"Narrative","definition":null,"classification":"Weak Candidate","priority":"Low","evidence_density":"Low",
+      "authoritative_references":[],"explanatory_references":["E01","E04","E05"],"examples":["Competing Narratives is a named pattern; Narrative is a documentation-graph bridge example"],"example_quality":"Names and documentation structure, not an independent narrative mechanism",
+      "relationship_evidence":"Graph bridge example only; do not infer generic Narrative-Understanding or Narrative-Relationship edges",
+      "unresolved_concerns":["Standalone semantic role versus ordinary story/documentation usage","Evidence distinguishing the concept from the named pattern","Attributable examples"],
+      "interview_suitability":"Obtain evidence first; gather with story/pattern source discovery without assuming equivalence",
+      "recommendation":"obtain evidence first","dependencies":["D-SCOPE","D-ATTR","D-AUTH"],"overlaps":["pattern-competing-narratives","story-domain"],"change":"Retained as weak"
+    },
+    {
+      "id":"resolution","name":"Resolution","definition":null,"classification":"Active Candidate","priority":"High","evidence_density":"High within separate scopes; generic meaning Unresolved",
+      "authoritative_references":["E12","E13"],"explanatory_references":["E01","E30"],"examples":["Override/Merge/Preserve/Abort/Escalate/Least Privilege are recorded interpretation modes","Exact RG-1 registry designation consultation is realised locally"],"example_quality":"Scoped architectural modes and technical implementation, not a universal definition or human outcome",
+      "relationship_evidence":"ADR-0121 routes interpretation conflict by class; ADR-0153 places registry resolution in an authority-consultation model. These are distinct scoped source statements, not one synthesized relationship.",
+      "unresolved_concerns":["Which documented sense the required generic lexicon entry is intended to address","Whether separate explanations are required","Actual examples within the chosen scope"],
+      "interview_suitability":"Source-led scope/boundary clarification is justified; do not redefine ratified registry resolution or reopen TEN",
+      "recommendation":"proceed to interview","dependencies":["D-SCOPE","D-AUTH","D-TEN"],"overlaps":["Registry technical reference","Interpretation conflict reference"],"change":"Updated evidence includes ratified ADR-0153; not an undefined-term-only candidate"
+    },
+    {
+      "id":"belief","name":"Belief","definition":null,"classification":"Active Candidate","priority":"High","evidence_density":"Moderate",
+      "authoritative_references":["E11"],"explanatory_references":["E01","E07"],"examples":["ADR-0117 contrasts strongly believed but unevaluated claims with authorised claims whose support weakened"],"example_quality":"Architectural examples, not observed user cases",
+      "relationship_evidence":"Canonical Confidence explicitly records strength of belief; no independent Belief object, generic definition or new semantic edge is inferred",
+      "unresolved_concerns":["Whether the generic lexicon term adds meaning beyond the already scoped confidence account","Boundary against acceptance, Fact Status and assertion content","Attributable usage and examples"],
+      "interview_suitability":"Enough semantic source material exists for non-authoritative boundary clarification",
+      "recommendation":"proceed to interview","dependencies":["D-SCOPE","D-AUTH"],"overlaps":["Canonical Confidence source account"],"change":"Retained with scoped evidence; not newly designated protected"
+    },
+    {
+      "id":"signal","name":"Signal","definition":null,"classification":"Active Candidate","priority":"High","evidence_density":"High within scoped signal uses",
+      "authoritative_references":["E14","E15","E16","E17"],"explanatory_references":["E01","E18"],"examples":["AssertionSelected","AssertionUsed","RelationshipUsed","EngramReferenced","CoOccurrenceObserved","InterpretationSupport"],"example_quality":"Existing IA-05 example signal names, not an observed event log or a closed catalogue",
+      "relationship_evidence":"Controlled reconciliation records Understanding Signals as outputs; IA-05 separates descriptive utilisation signals from mutation; ADR-0136 lifecycle signals drive review candidacy only.",
+      "unresolved_concerns":["Generic lexicon scope across Understanding signals, lifecycle inputs and documentation pattern vocabulary","Open catalogue and source boundaries","Actual consumers and attributable observations"],
+      "interview_suitability":"Source-led clarification is justified; no stimulus delivery, mutation mechanism or Signal Amplification meaning may be inferred",
+      "recommendation":"proceed to interview","dependencies":["D-SCOPE","D-AUTH"],"overlaps":["pattern-signal-amplification","Understanding technical reference"],"change":"Retained with controlling reconciliation rather than superseded Engram-output wording"
+    },
+    {
+      "id":"consensus","name":"Consensus","definition":null,"classification":"Dependency Only","priority":"Low","evidence_density":"Low",
+      "authoritative_references":[],"explanatory_references":["E01","E05","E58","E41","E42"],"examples":["A shared illustrative story contrasts Tension with immediate consensus; shared journey names the pattern"],"example_quality":"Shared illustration and design names; no project consensus case or engine",
+      "relationship_evidence":"No confirmed project-specific generic semantic relationship identified in inspected material",
+      "unresolved_concerns":["Whether a standalone concept is intended","Pattern meaning, indicators and actual cases","Distinction from distributed coordination technology"],
+      "interview_suitability":"Collect evidence with the existing Consensus pattern candidate; no separate programme justified yet",
+      "recommendation":"merge with another candidate","merge_with":"pattern-consensus","dependencies":["D-CONSENSUS","D-AUTH"],"overlaps":["pattern-consensus"],"change":"Merged evidence-gathering scope only; no semantic alias or concept identity asserted"
+    }
+  ]
+}
