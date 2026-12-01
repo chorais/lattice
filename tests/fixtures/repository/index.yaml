@@ -1,0 +1,70 @@
+# ECOS-F:11:3 repository capability corpus estate index — the authoritative
+# fixture and document list for the hand-authored repository-capability
+# corpus. The corpus runner (internal/repository/corpus_test.go) executes
+# every listed scenario over fresh certified providers and the
+# estate-integrity gate proves the list and the tree are orphan-free in
+# both directions. Deliberately outside tests/fixtures/generated/: that
+# tree is registergen/behaviourgen generated-contract territory (WP-04/GE-1).
+# Declared expectations are data, never executable logic (RE-3 posture).
+# Pinned to Register Revision 14: a register advance is a corpus
+# re-derivation event.
+estate:
+  tranche: ECOS-F:11
+  work_unit: ECOS-F:11:3
+  corpus: repository
+  pinned_register: 14
+  note: >-
+    Hand-authored realisation-grade repository capability corpus (UPS/DEL/
+    GE/IDX/PAG/RM golden and dark scenarios). Every refusal carries its
+    typed F11-* rule and asserts estate atomicity (INV-11-5). Executed
+    under AUTHORITY-ECOS-F-11-3-COMMISSION-01; completion is not M-11
+    achievement.
+documents:
+  - rep-doc-asrt-rep-base-001.yaml
+  - rep-doc-asrt-rep-base-002.yaml
+  - rep-doc-asrt-rep-succ-001.yaml
+  - rep-doc-asrt-rep-succ-002.yaml
+  - rep-doc-asrt-rep-succ-003.yaml
+  - rep-doc-asrt-rep-succ-004.yaml
+  - rep-doc-asrt-rep-succ-005.yaml
+  - rep-doc-asrt-rep-succ-unbound-001.yaml
+  - rep-doc-asrt-rep-tomb-001.yaml
+  - rep-doc-asrt-rep-tomb-001-b.yaml
+  - rep-doc-asrt-rep-tomb-002.yaml
+  - rep-doc-asrt-rep-tomb-003.yaml
+  - rep-doc-asrt-rep-carrier-001.yaml
+  - rep-doc-tomb-unmarked.yaml
+  - rep-doc-tomb-malformed.yaml
+  - rep-doc-stale-revision.yaml
+  - rep-doc-unknown-class.yaml
+  - rep-doc-lens-001.yaml
+fixtures:
+  - rep-pos-persist.yaml
+  - rep-pos-update-chain.yaml
+  - rep-pos-update-chain-tip.yaml
+  - rep-pos-update-independent.yaml
+  - rep-pos-retire-tombstone.yaml
+  - rep-pos-retire-identity.yaml
+  - rep-pos-retire-second-chain.yaml
+  - rep-pos-enumerate-multi-class.yaml
+  - rep-pos-enumerate-empty.yaml
+  - rep-pos-page-walk.yaml
+  - rep-pos-index-consume.yaml
+  - rep-pos-registry-admit.yaml
+  - rep-dark-update-unbound.yaml
+  - rep-dark-update-competing.yaml
+  - rep-dark-update-absent-predecessor.yaml
+  - rep-dark-update-terminal.yaml
+  - rep-dark-update-carrier.yaml
+  - rep-dark-persist-carrier.yaml
+  - rep-dark-retire-unmarked.yaml
+  - rep-dark-retire-malformed.yaml
+  - rep-dark-retire-absent-target.yaml
+  - rep-dark-retire-terminal-identity.yaml
+  - rep-dark-registry-stale-revision.yaml
+  - rep-dark-registry-unknown-class.yaml
+  - rep-dark-lens-update.yaml
+  - rep-dark-page-size-zero.yaml
+  - rep-dark-page-size-over-bound.yaml
+  - rep-dark-page-cursor-malformed.yaml
+  - rep-dark-index-divergence.yaml

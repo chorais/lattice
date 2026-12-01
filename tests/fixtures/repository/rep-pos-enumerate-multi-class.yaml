@@ -1,0 +1,21 @@
+# ECOS-F:11:3 repository capability corpus scenario — declared
+# expectations, never executable logic (RE-3 posture). Pinned to
+# Register Revision 14.
+fixture:
+  id: rep-pos-enumerate-multi-class
+  kind: positive
+  surface: GE
+  requirements: [GE-1, GE-2, GE-11]
+  note: >-
+    Class-agnostic canonical-order composition over FA-ASSERTION and
+    FA-LENS populations.
+seed:
+  - file: rep-doc-asrt-rep-base-001.yaml
+  - file: rep-doc-lens-001.yaml
+op:
+  kind: enumerate-all
+expect:
+  et: none
+  refs:
+    - FA-ASSERTION/asrt-rep-base-001
+    - FA-LENS/asrt-rep-lens-001

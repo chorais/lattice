@@ -1,0 +1,20 @@
+# ECOS-F:11:3 repository capability corpus dark scenario — declared
+# expectations, never executable logic (RE-3 posture). Every refusal
+# asserts estate atomicity (INV-11-5). Pinned to Register Revision 14.
+fixture:
+  id: rep-dark-retire-terminal-identity
+  kind: dark
+  surface: DEL-2
+  requirements: [DEL-2, INV-11-3, INV-11-5]
+  note: >-
+    Retirement is terminal and idempotent-absent: a second tombstone
+    binding the already-retired chain degrades ET-2.
+seed:
+  - file: rep-doc-asrt-rep-base-001.yaml
+  - file: rep-doc-asrt-rep-tomb-001.yaml
+    via: retire
+op:
+  kind: retire
+  document: rep-doc-asrt-rep-tomb-001-b.yaml
+expect:
+  et: ET-2

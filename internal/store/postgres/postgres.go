@@ -146,6 +146,9 @@ func (p *Provider) Capabilities() store.Capabilities {
 		SupportsEncryption:            false,
 		SupportsOptimisticConcurrency: false, // version conflict discipline deferred with the IA-01 Record Envelope
 		SupportsEnumeration:           true,  // Scoped Read-Path Enumeration (ECOS-F:6:1): read-only, additive, per-class listing
+		SupportsGeneralEnumeration:    true,  // General Enumeration (ECOS-F:11 GE-11): all-classes listing composes over the per-class surface
+		SupportsRepositoryIndex:       false, // ECOS-F:11 IDX-9: no provider-side index; realised by the additive repository layer
+		SupportsRegistryMode:          false, // ECOS-F:11 RM-4: raw admission performs no register-revision gating; realised by the additive repository layer
 	}
 }
 

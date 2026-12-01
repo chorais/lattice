@@ -131,6 +131,26 @@ type Capabilities struct {
 	// ordered listing of persisted record references per contract class.
 	// Declared, never implied (IA-01 §14 capability posture).
 	SupportsEnumeration bool
+	// SupportsGeneralEnumeration declares the class-agnostic listing posture
+	// (General Enumeration, ECOS-F:11 D-3 GE-11): the store's certified
+	// per-class enumeration surface imposes no class-set barrier, so an
+	// all-classes listing composes over it with identical outcomes on every
+	// provider. Declared, never implied; the F:6 per-class capability is
+	// preserved and extended, never replaced (SSI-1 additive posture).
+	SupportsGeneralEnumeration bool
+	// SupportsRepositoryIndex declares index support (ECOS-F:11 D-1 IDX-9).
+	// Providers declare false: no provider maintains a derived index on the
+	// raw certified surface. Index support is realised by the additive
+	// repository layer (internal/repository), which re-declares the composed
+	// posture. Absence on the raw surface is an explicit declaration —
+	// consumers degrade ET-2, never success-shaped (IA-01 §14).
+	SupportsRepositoryIndex bool
+	// SupportsRegistryMode declares registry-mode conformance posture
+	// (ECOS-F:11 D-2 RM-4). Providers declare false: raw admission performs
+	// no register-revision gating. Registry Mode is realised and re-declared
+	// by the additive repository layer (internal/repository), whose gates
+	// run before (and in addition to) generated-validator conformance.
+	SupportsRegistryMode bool
 }
 
 // RecordRef identifies a persisted record by contract class and record

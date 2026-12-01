@@ -1,0 +1,22 @@
+# ECOS-F:11:3 repository capability corpus dark scenario — declared
+# expectations, never executable logic (RE-3 posture). Every refusal
+# asserts estate atomicity (INV-11-5). Pinned to Register Revision 14.
+fixture:
+  id: rep-dark-index-divergence
+  kind: dark
+  surface: IDX-2
+  requirements: [IDX-2, IDX-7]
+  note: >-
+    Fail-closed divergence handling: after the population changes, indexed
+    consumption against the stale index digest is refused (F11-IDX-
+    DIVERGENCE); recovery is RebuildIndex. The mid-operation admission is
+    intentional and by design, so the estate-atomicity assertion is scoped
+    out for this scenario.
+seed:
+  - file: rep-doc-asrt-rep-base-001.yaml
+op:
+  kind: index-divergence
+  document: rep-doc-asrt-rep-base-002.yaml
+expect:
+  et: ET-1
+  rule: F11-IDX-DIVERGENCE

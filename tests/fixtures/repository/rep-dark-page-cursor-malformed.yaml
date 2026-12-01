@@ -1,0 +1,20 @@
+# ECOS-F:11:3 repository capability corpus dark scenario — declared
+# expectations, never executable logic (RE-3 posture). Every refusal
+# asserts estate atomicity (INV-11-5). Pinned to Register Revision 14.
+fixture:
+  id: rep-dark-page-cursor-malformed
+  kind: dark
+  surface: PAG-5
+  requirements: [PAG-5, INV-11-5]
+  note: >-
+    A malformed cursor is refused, never silently reinterpreted.
+seed:
+  - file: rep-doc-asrt-rep-base-001.yaml
+op:
+  kind: page
+  scope: all
+  page_size: 1
+  cursor: not-a-token
+expect:
+  et: ET-1
+  rule: F11-PAG-CURSOR

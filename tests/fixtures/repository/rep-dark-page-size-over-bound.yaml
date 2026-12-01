@@ -1,0 +1,19 @@
+# ECOS-F:11:3 repository capability corpus dark scenario — declared
+# expectations, never executable logic (RE-3 posture). Every refusal
+# asserts estate atomicity (INV-11-5). Pinned to Register Revision 14.
+fixture:
+  id: rep-dark-page-size-over-bound
+  kind: dark
+  surface: PAG-7
+  requirements: [PAG-7, INV-11-5]
+  note: >-
+    Page-size discipline: a size above the declared bound (256) is refused.
+seed:
+  - file: rep-doc-asrt-rep-base-001.yaml
+op:
+  kind: page-walk
+  scope: all
+  page_size: 512
+expect:
+  et: ET-1
+  rule: F11-PAG-SIZE

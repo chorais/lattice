@@ -1,0 +1,20 @@
+# ECOS-F:11:3 repository capability corpus dark scenario — declared
+# expectations, never executable logic (RE-3 posture). Every refusal
+# asserts estate atomicity (INV-11-5). Pinned to Register Revision 14.
+fixture:
+  id: rep-dark-update-competing
+  kind: dark
+  surface: UPS-8
+  requirements: [UPS-8, INV-11-2, INV-11-5]
+  note: >-
+    Chains advance at the tip only: a second successor of A1 is refused
+    (INV-11-2).
+seed:
+  - file: rep-doc-asrt-rep-base-001.yaml
+  - file: rep-doc-asrt-rep-succ-001.yaml
+op:
+  kind: update
+  document: rep-doc-asrt-rep-succ-003.yaml
+expect:
+  et: ET-1
+  rule: F11-UPS-COMPETING

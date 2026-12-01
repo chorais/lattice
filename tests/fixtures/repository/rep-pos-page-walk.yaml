@@ -1,0 +1,23 @@
+# ECOS-F:11:3 repository capability corpus scenario — declared
+# expectations, never executable logic (RE-3 posture). Pinned to
+# Register Revision 14.
+fixture:
+  id: rep-pos-page-walk
+  kind: positive
+  surface: PAG
+  requirements: [PAG-1, PAG-2, PAG-4]
+  note: >-
+    Deterministic stateless cursor walk at page size 1 over the canonical
+    listing; the walk reproduces the full population.
+seed:
+  - file: rep-doc-asrt-rep-base-001.yaml
+  - file: rep-doc-asrt-rep-base-002.yaml
+op:
+  kind: page-walk
+  scope: all
+  page_size: 1
+expect:
+  et: none
+  page_complete:
+    - FA-ASSERTION/asrt-rep-base-001
+    - FA-ASSERTION/asrt-rep-base-002

@@ -1,0 +1,19 @@
+# ECOS-F:11:3 repository capability corpus dark scenario — declared
+# expectations, never executable logic (RE-3 posture). Every refusal
+# asserts estate atomicity (INV-11-5). Pinned to Register Revision 14.
+fixture:
+  id: rep-dark-registry-stale-revision
+  kind: dark
+  surface: RM-1
+  requirements: [RM-1, RM-9, INV-11-5]
+  note: >-
+    Registry Mode refuses a stale-revision document with its own typed
+    rule, independent of the E-* contract namespace (RM-9). Generated
+    conformance alone would accept revision 13.
+op:
+  kind: persist
+  document: rep-doc-stale-revision.yaml
+  registry_mode: true
+expect:
+  et: ET-1
+  rule: F11-RM-REVISION

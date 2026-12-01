@@ -1,0 +1,19 @@
+# ECOS-F:11:3 repository capability corpus dark scenario — declared
+# expectations, never executable logic (RE-3 posture). Every refusal
+# asserts estate atomicity (INV-11-5). Pinned to Register Revision 14.
+fixture:
+  id: rep-dark-update-unbound
+  kind: dark
+  surface: UPS-9
+  requirements: [UPS-9, INV-11-5]
+  note: >-
+    A record carrying no binding cannot supersede (UPS-9): fail closed
+    F11-UPS-BINDING.
+seed:
+  - file: rep-doc-asrt-rep-base-001.yaml
+op:
+  kind: update
+  document: rep-doc-asrt-rep-succ-unbound-001.yaml
+expect:
+  et: ET-1
+  rule: F11-UPS-BINDING

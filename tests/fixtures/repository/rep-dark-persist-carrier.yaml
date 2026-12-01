@@ -1,0 +1,19 @@
+# ECOS-F:11:3 repository capability corpus dark scenario — declared
+# expectations, never executable logic (RE-3 posture). Every refusal
+# asserts estate atomicity (INV-11-5). Pinned to Register Revision 14.
+fixture:
+  id: rep-dark-persist-carrier
+  kind: dark
+  surface: OC-0
+  requirements: [OC-0, AUP-8, DEL-7, INV-11-5]
+  note: >-
+    Marker-carrying documents are refused at raw admission: retirement
+    enters the repository only through Retire.
+seed:
+  - file: rep-doc-asrt-rep-base-001.yaml
+op:
+  kind: persist
+  document: rep-doc-asrt-rep-carrier-001.yaml
+expect:
+  et: ET-1
+  rule: F11-DEL-CARRIER
