@@ -1,0 +1,684 @@
+# CG-C-7 operator workflow transcript — ADDENDUM-05 Scenario A (filesystem)
+
+$ lattice provider use filesystem -location /tmp/latt-fs-e2e/estate --config /tmp/latt-fs-e2e/c.yaml
+PROVIDER: USED filesystem (location "/tmp/latt-fs-e2e/estate"; written to /tmp/latt-fs-e2e/c.yaml)
+[exit 0]
+
+$ lattice assertion create sample-assertion --statement The operator estate crafts assertions. --config /tmp/latt-fs-e2e/c.yaml
+ASSERTION: CREATED FA-ASSERTION/sample-assertion address assertion://sample-assertion
+[exit 0]
+
+$ lattice perspective create sample-perspective --config /tmp/latt-fs-e2e/c.yaml
+PERSPECTIVE: CREATED FA-PERSPECTIVE/sample-perspective address perspective://sample-perspective
+[exit 0]
+
+$ lattice lens create sample-lens --config /tmp/latt-fs-e2e/c.yaml
+LENS: CREATED FA-LENS/sample-lens address lens://sample-lens
+[exit 0]
+
+$ lattice engram create sample-engram --perspective sample-perspective --knowledge sample-assertion --config /tmp/latt-fs-e2e/c.yaml
+ENGRAM: CREATED FA-ENGRAM/sample-engram address engram://sample-engram
+[exit 0]
+
+$ lattice query assertion:sample-assertion -provider filesystem -location /tmp/latt-fs-e2e/estate
+QUERY: FOUND assertion://sample-assertion state=ACTIVE ref=FA-ASSERTION/sample-assertion class=FA-ASSERTION
+[exit 0]
+
+$ lattice address resolve -address assertion://sample-assertion -provider filesystem -location /tmp/latt-fs-e2e/estate
+  address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  registry lookup: chain located FA-ASSERTION/sample-assertion
+  chain state ACTIVE, tip FA-ASSERTION/sample-assertion
+  layer-1 revalidation held for tip FA-ASSERTION/sample-assertion
+  B-7 visibility gate held; content delivered
+  class: FA-ASSERTION
+  ref: FA-ASSERTION/sample-assertion
+  state: ACTIVE
+  document: 619 bytes (B-7 gate held; content delivered)
+ADDRESS: RESOLVE DONE (OBJECT)
+[exit 0]
+
+$ lattice discover -id ws14c-discover-filesystem --config /tmp/latt-fs-e2e/c.yaml
+DISCOVERY CHAIN — request ws14c-discover-filesystem
+  scope: FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP
+  STAGE GOVERNANCE-FILTER — in 2, out 1 — authority consultation per scope class plus pre-discovery B-7 visibility evaluation
+    authority consulted: class FA-ASSERTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-COLLECTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-ENGRAM (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-RELATIONSHIP (mode class, revision 14, regime RG-1)
+    B-7 DENIED FA-ENGRAM/sample-engram (content-free; counted, never content-identified)
+    governance filter admitted 1 of 2 enumerated candidates; 1 visibility denials counted content-free
+  STAGE COLLECTION-FILTER — in 1, out 1 — declared class subset narrowing the governed candidate set (DM-8 accelerator)
+    collection filter retained 1 candidates
+  STAGE DISCOVERY — in 1, out 1 — delegation to the real B-8 discovery executor over the effective scope
+    discovery executed over effective scope FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP (post-accelerator)
+    discovery record FD-DISCOVERY-RESULT-RECORDS/ws14c-discover-filesystem (enumerated 2, evaluated 1, results 1, visibility denials 1)
+  STAGE RANKED-CANDIDATES — in 1, out 1 — canonical result set from the discovery record (Result References + ordering digest)
+    candidate FA-ASSERTION/sample-assertion
+  STAGE DESIGNATION-HANDOFF — in 1, out 1 — candidate provenance rendered into designated canonical object addresses
+    FA-ASSERTION/sample-assertion -> assertion://sample-assertion
+  STAGE REFERENCE-RESOLUTION — in 1, out 1 — designated addresses resolved through the resolution engine (authority, lookup, revalidation, B-7)
+    assertion://sample-assertion -> FA-ASSERTION/sample-assertion ACTIVE, visible, content delivered
+  NARROWING: enumerated 2 > governed 1 > collected 1 > discovered 1 > designated 1 > resolved 1 (monotonic true)
+  DISCOVERY RECORD: FD-DISCOVERY-RESULT-RECORDS/ws14c-discover-filesystem
+  ORDERING DIGEST: 4d6c9a4450630f6437e6bdbeac5d095950ff93966c115d0c2afb2f39fb3faeae
+  VISIBILITY DENIALS (content-free): 1
+DISCOVER: DONE (DM-1 chain executed and its discovery record persisted)
+[exit 0]
+
+$ lattice lookup sample --config /tmp/latt-fs-e2e/c.yaml
+assertion://sample-assertion	FA-ASSERTION/sample-assertion	AUTHORITY	ACTIVE
+engram://sample-engram	FA-ENGRAM/sample-engram	AUTHORITY	ACTIVE
+lens://sample-lens	FA-LENS/sample-lens	AUTHORITY	ACTIVE
+perspective://sample-perspective	FA-PERSPECTIVE/sample-perspective	AUTHORITY	ACTIVE
+LOOKUP: MATCHED 4 of 5 addressable records (active tips only; retired chains are located by resolution, not listed)
+[exit 0]
+
+$ lattice trace assertion:sample-assertion --config /tmp/latt-fs-e2e/c.yaml
+TRACE: short form assertion:sample-assertion normalised to assertion://sample-assertion (canonical rendering; disclosed, never silent)
+ADDRESS: TRACE assertion://sample-assertion
+  1. address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  2. authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  3. registry lookup: chain located FA-ASSERTION/sample-assertion
+  4. chain state ACTIVE, tip FA-ASSERTION/sample-assertion
+  5. layer-1 revalidation held for tip FA-ASSERTION/sample-assertion
+  6. B-7 visibility gate held; content delivered
+ADDRESS: TRACE DONE (identity-first procedure; authority consulted before lookup, RG-1)
+[exit 0]
+
+$ lattice verify assertion://sample-assertion --config /tmp/latt-fs-e2e/c.yaml
+ADDRESS: VERIFY assertion://sample-assertion
+  parse and designation validity: PASS
+  resolve-twice determinism: PASS ("kind=OBJECT class=FA-ASSERTION found=true visible=true state=ACTIVE ref=FA-ASSERTION/sample-assertion\naddress parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)\nauthority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)\nregistry lookup: chain located FA-ASSERTION/sample-assertion\nchain state ACTIVE, tip FA-ASSERTION/sample-assertion\nlayer-1 revalidation held for tip FA-ASSERTION/sample-assertion\nB-7 visibility gate held; content delivered" vs "kind=OBJECT class=FA-ASSERTION found=true visible=true state=ACTIVE ref=FA-ASSERTION/sample-assertion\naddress parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)\nauthority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)\nregistry lookup: chain located FA-ASSERTION/sample-assertion\nchain state ACTIVE, tip FA-ASSERTION/sample-assertion\nlayer-1 revalidation held for tip FA-ASSERTION/sample-assertion\nB-7 visibility gate held; content delivered")
+ADDRESS: VERIFY PASS
+[exit 0]
+
+$ lattice inspect assertion://sample-assertion --config /tmp/latt-fs-e2e/c.yaml
+INSPECT: assertion://sample-assertion
+  kind: OBJECT
+  scheme: assertion
+  plane: KNOWLEDGE
+  class: FA-ASSERTION
+  ref: FA-ASSERTION/sample-assertion
+  state: ACTIVE
+  document: 619 bytes (B-7 gate held; content delivered)
+INSPECT: DONE (OBJECT)
+[exit 0]
+
+$ lattice explain assertion://sample-assertion --config /tmp/latt-fs-e2e/c.yaml
+EXPLAIN: assertion://sample-assertion
+  step 1: address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  step 2: authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  step 3: registry lookup: chain located FA-ASSERTION/sample-assertion
+  step 4: chain state ACTIVE, tip FA-ASSERTION/sample-assertion
+  step 5: layer-1 revalidation held for tip FA-ASSERTION/sample-assertion
+  step 6: B-7 visibility gate held; content delivered
+  terminal outcome: OBJECT (state ACTIVE)
+  LEGEND — resolution outcomes:
+    INVALID-ADDRESS: the address rendering is not a lattice address
+    AUTHORITY-BOUNDARY: authority consultation refused the class (boundary preserved)
+    NO-AUTHORITY: no authority governs the address's class
+    UNRESOLVED: the address is well-formed but locates nothing in this estate
+    ESTATE-INCONSISTENCY: the estate is internally inconsistent; fail closed
+    VISIBILITY-DENIED: the record exists but the visibility gate withholds content (B-7; nothing is synthesised)
+EXPLAIN: DONE (identity-first procedure; authority consulted before lookup, RG-1; addressability never confers authority, AM-7)
+[exit 0]
+
+$ lattice status --config /tmp/latt-fs-e2e/c.yaml
+STATUS: provider filesystem
+STATUS: location /tmp/latt-fs-e2e/estate
+STATUS: register revision 14 (RM-3)
+STATUS: family AUTHORITY      4 active
+STATUS: family ROUTING        1 active
+STATUS: estate total 5 active addressable records
+[exit 0]
+
+$ lattice validate --config /tmp/latt-fs-e2e/c.yaml
+TOPOLOGY: VALIDATE PASS — register-revision: derivation pinned to register revision 14 (authoritative 14)
+TOPOLOGY: VALIDATE PASS — single-domain: exactly one authority domain "core" derived (DT-6 single-authority-domain reduction)
+TOPOLOGY: VALIDATE PASS — class-coverage: 45 declared classes covered across 6 owning boundaries
+TOPOLOGY: VALIDATE PASS — scope-separation: family and operability scopes pairwise disjoint (REG-8)
+TOPOLOGY: VALIDATE PASS — containment: 6 boundaries contained within domain core (N-5)
+TOPOLOGY: VALIDATE PASS — locator-plane-discipline: sub-lattice posture rendered in the locator plane only (TD-7R/SL-1): organisation and visibility, never authority, never a node
+TOPOLOGY: VALIDATE CONFORMANT (6 checks)
+[exit 0]
+
+$ lattice audit --config /tmp/latt-fs-e2e/c.yaml
+AUDIT: PASS — Closed walk scope discipline: 6 classes, 8 evidence-path fields, 2 provenance-declaring classes; Register Revision 14
+AUDIT: PASS — Walk integrity: every walked record retrieved and envelope-typed
+AUDIT: PASS — Evidence-path resolution (ECOS-REEVAL): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (ECOS-UNDERSTANDING): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (FF-DISSONANCE-CANDIDATE): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (FF-DISSONANCE-EVIDENCE): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (FF-MATURITY-CANDIDATE): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (FF-MATURITY-EVIDENCE): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Provenance presence where declared: 0 provenance-declaring records walked, all present
+AUDIT: PASS — No trust carriage in claim provenance: 0 carriage surfaces scanned, no trust markers
+AUDIT: counters — classes walked 0, records walked 0, references checked 0, designation refs (informational) 0, trust surfaces scanned 0
+AUDIT: PASS (10 checks)
+[exit 0]
+
+$ lattice diagnostics --config /tmp/latt-fs-e2e/c.yaml
+DIAGNOSTICS: fidelity (FID)
+DIAGNOSTICS: PASS — Closed walk scope discipline: 6 classes, 8 evidence-path fields, 2 provenance-declaring classes; Register Revision 14
+DIAGNOSTICS: PASS — Walk integrity: every walked record retrieved and envelope-typed
+DIAGNOSTICS: PASS — Evidence-path resolution (ECOS-REEVAL): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (ECOS-UNDERSTANDING): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (FF-DISSONANCE-CANDIDATE): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (FF-DISSONANCE-EVIDENCE): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (FF-MATURITY-CANDIDATE): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (FF-MATURITY-EVIDENCE): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Provenance presence where declared: 0 provenance-declaring records walked, all present
+DIAGNOSTICS: PASS — No trust carriage in claim provenance: 0 carriage surfaces scanned, no trust markers
+DIAGNOSTICS: topology (DT-6)
+DIAGNOSTICS: PASS — register-revision: derivation pinned to register revision 14 (authoritative 14)
+DIAGNOSTICS: PASS — single-domain: exactly one authority domain "core" derived (DT-6 single-authority-domain reduction)
+DIAGNOSTICS: PASS — class-coverage: 45 declared classes covered across 6 owning boundaries
+DIAGNOSTICS: PASS — scope-separation: family and operability scopes pairwise disjoint (REG-8)
+DIAGNOSTICS: PASS — containment: 6 boundaries contained within domain core (N-5)
+DIAGNOSTICS: PASS — locator-plane-discipline: sub-lattice posture rendered in the locator plane only (TD-7R/SL-1): organisation and visibility, never authority, never a node
+DIAGNOSTICS: family AUTHORITY      4 active
+DIAGNOSTICS: family ROUTING        1 active
+DIAGNOSTICS: estate total 5 active addressable records
+DIAGNOSTICS: PASS
+[exit 0]
+
+$ lattice doctor --config /tmp/latt-fs-e2e/c.yaml
+DOCTOR: PASS — configuration resolved (provider filesystem, location /tmp/latt-fs-e2e/estate)
+DOCTOR: PASS — registry seam constructed (register revision 14 in force, RM-3)
+DOCTOR: PASS — resolution engine constructed (addressability, AM-7)
+DOCTOR: PASS — topology register-revision: derivation pinned to register revision 14 (authoritative 14)
+DOCTOR: PASS — topology single-domain: exactly one authority domain "core" derived (DT-6 single-authority-domain reduction)
+DOCTOR: PASS — topology class-coverage: 45 declared classes covered across 6 owning boundaries
+DOCTOR: PASS — topology scope-separation: family and operability scopes pairwise disjoint (REG-8)
+DOCTOR: PASS — topology containment: 6 boundaries contained within domain core (N-5)
+DOCTOR: PASS — topology locator-plane-discipline: sub-lattice posture rendered in the locator plane only (TD-7R/SL-1): organisation and visibility, never authority, never a node
+DOCTOR: PASS — fidelity Closed walk scope discipline: 6 classes, 8 evidence-path fields, 2 provenance-declaring classes; Register Revision 14
+DOCTOR: PASS — fidelity Walk integrity: every walked record retrieved and envelope-typed
+DOCTOR: PASS — fidelity Evidence-path resolution (ECOS-REEVAL): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (ECOS-UNDERSTANDING): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (FF-DISSONANCE-CANDIDATE): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (FF-DISSONANCE-EVIDENCE): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (FF-MATURITY-CANDIDATE): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (FF-MATURITY-EVIDENCE): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Provenance presence where declared: 0 provenance-declaring records walked, all present
+DOCTOR: PASS — fidelity No trust carriage in claim provenance: 0 carriage surfaces scanned, no trust markers
+DOCTOR: family AUTHORITY      4 active
+DOCTOR: family ROUTING        1 active
+DOCTOR: estate total 5 active addressable records
+DOCTOR: PASS — provider, seam, resolver, topology and fidelity estate healthy
+[exit 0]
+
+$ lattice export assertion:sample-assertion --out /tmp/latt-fs-e2e/assertion.json --config /tmp/latt-fs-e2e/c.yaml
+EXPORT: EXPORTED sample-assertion -> /tmp/latt-fs-e2e/assertion.json (byte-exact document; round-trip integrity, E2E-10)
+[exit 0]
+
+$ lattice assertion retire sample-assertion --config /tmp/latt-fs-e2e/c.yaml
+ASSERTION: RETIRED sample-assertion (tombstone FA-ASSERTION/sample-assertion-tomb; retirement binds the chain identity, DEL-4; terminal, DEL-3)
+[exit 0]
+
+$ lattice import assertion /tmp/latt-fs-e2e/assertion.json --config /tmp/latt-fs-e2e/c.yaml
+IMPORT: IMPORTED FA-ASSERTION/sample-assertion outcome=PRESENT-IDENTICAL
+IMPORT: IMPORTED note: record already present with byte-identical content; nothing written (IA-01 §9.3; DEL-3 terminality untouched)
+[exit 0]
+
+$ lattice assertion verify sample-assertion --config /tmp/latt-fs-e2e/c.yaml
+ASSERTION: VERIFIED assertion://sample-assertion state=RETIRED ref=FA-ASSERTION/sample-assertion (revalidation held; state disclosed per DEL-10)
+[exit 0]
+
+# CG-C-7 operator workflow transcript — ADDENDUM-05 Scenario B (sqlite)
+
+$ lattice provider use sqlite -location /tmp/latt-sq-e2e/estate --config /tmp/latt-sq-e2e/c.yaml
+PROVIDER: USED sqlite (location "/tmp/latt-sq-e2e/estate"; written to /tmp/latt-sq-e2e/c.yaml)
+[exit 0]
+
+$ lattice assertion create sample-assertion --statement The operator estate crafts assertions. --config /tmp/latt-sq-e2e/c.yaml
+ASSERTION: CREATED FA-ASSERTION/sample-assertion address assertion://sample-assertion
+[exit 0]
+
+$ lattice perspective create sample-perspective --config /tmp/latt-sq-e2e/c.yaml
+PERSPECTIVE: CREATED FA-PERSPECTIVE/sample-perspective address perspective://sample-perspective
+[exit 0]
+
+$ lattice lens create sample-lens --config /tmp/latt-sq-e2e/c.yaml
+LENS: CREATED FA-LENS/sample-lens address lens://sample-lens
+[exit 0]
+
+$ lattice engram create sample-engram --perspective sample-perspective --knowledge sample-assertion --config /tmp/latt-sq-e2e/c.yaml
+ENGRAM: CREATED FA-ENGRAM/sample-engram address engram://sample-engram
+[exit 0]
+
+$ lattice query assertion:sample-assertion -provider sqlite -location /tmp/latt-sq-e2e/estate
+QUERY: FOUND assertion://sample-assertion state=ACTIVE ref=FA-ASSERTION/sample-assertion class=FA-ASSERTION
+[exit 0]
+
+$ lattice address resolve -address assertion://sample-assertion -provider sqlite -location /tmp/latt-sq-e2e/estate
+  address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  registry lookup: chain located FA-ASSERTION/sample-assertion
+  chain state ACTIVE, tip FA-ASSERTION/sample-assertion
+  layer-1 revalidation held for tip FA-ASSERTION/sample-assertion
+  B-7 visibility gate held; content delivered
+  class: FA-ASSERTION
+  ref: FA-ASSERTION/sample-assertion
+  state: ACTIVE
+  document: 619 bytes (B-7 gate held; content delivered)
+ADDRESS: RESOLVE DONE (OBJECT)
+[exit 0]
+
+$ lattice discover -id ws14c-discover-sqlite --config /tmp/latt-sq-e2e/c.yaml
+DISCOVERY CHAIN — request ws14c-discover-sqlite
+  scope: FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP
+  STAGE GOVERNANCE-FILTER — in 2, out 1 — authority consultation per scope class plus pre-discovery B-7 visibility evaluation
+    authority consulted: class FA-ASSERTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-COLLECTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-ENGRAM (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-RELATIONSHIP (mode class, revision 14, regime RG-1)
+    B-7 DENIED FA-ENGRAM/sample-engram (content-free; counted, never content-identified)
+    governance filter admitted 1 of 2 enumerated candidates; 1 visibility denials counted content-free
+  STAGE COLLECTION-FILTER — in 1, out 1 — declared class subset narrowing the governed candidate set (DM-8 accelerator)
+    collection filter retained 1 candidates
+  STAGE DISCOVERY — in 1, out 1 — delegation to the real B-8 discovery executor over the effective scope
+    discovery executed over effective scope FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP (post-accelerator)
+    discovery record FD-DISCOVERY-RESULT-RECORDS/ws14c-discover-sqlite (enumerated 2, evaluated 1, results 1, visibility denials 1)
+  STAGE RANKED-CANDIDATES — in 1, out 1 — canonical result set from the discovery record (Result References + ordering digest)
+    candidate FA-ASSERTION/sample-assertion
+  STAGE DESIGNATION-HANDOFF — in 1, out 1 — candidate provenance rendered into designated canonical object addresses
+    FA-ASSERTION/sample-assertion -> assertion://sample-assertion
+  STAGE REFERENCE-RESOLUTION — in 1, out 1 — designated addresses resolved through the resolution engine (authority, lookup, revalidation, B-7)
+    assertion://sample-assertion -> FA-ASSERTION/sample-assertion ACTIVE, visible, content delivered
+  NARROWING: enumerated 2 > governed 1 > collected 1 > discovered 1 > designated 1 > resolved 1 (monotonic true)
+  DISCOVERY RECORD: FD-DISCOVERY-RESULT-RECORDS/ws14c-discover-sqlite
+  ORDERING DIGEST: 4d6c9a4450630f6437e6bdbeac5d095950ff93966c115d0c2afb2f39fb3faeae
+  VISIBILITY DENIALS (content-free): 1
+DISCOVER: DONE (DM-1 chain executed and its discovery record persisted)
+[exit 0]
+
+$ lattice lookup sample --config /tmp/latt-sq-e2e/c.yaml
+assertion://sample-assertion	FA-ASSERTION/sample-assertion	AUTHORITY	ACTIVE
+engram://sample-engram	FA-ENGRAM/sample-engram	AUTHORITY	ACTIVE
+lens://sample-lens	FA-LENS/sample-lens	AUTHORITY	ACTIVE
+perspective://sample-perspective	FA-PERSPECTIVE/sample-perspective	AUTHORITY	ACTIVE
+LOOKUP: MATCHED 4 of 5 addressable records (active tips only; retired chains are located by resolution, not listed)
+[exit 0]
+
+$ lattice trace assertion:sample-assertion --config /tmp/latt-sq-e2e/c.yaml
+TRACE: short form assertion:sample-assertion normalised to assertion://sample-assertion (canonical rendering; disclosed, never silent)
+ADDRESS: TRACE assertion://sample-assertion
+  1. address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  2. authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  3. registry lookup: chain located FA-ASSERTION/sample-assertion
+  4. chain state ACTIVE, tip FA-ASSERTION/sample-assertion
+  5. layer-1 revalidation held for tip FA-ASSERTION/sample-assertion
+  6. B-7 visibility gate held; content delivered
+ADDRESS: TRACE DONE (identity-first procedure; authority consulted before lookup, RG-1)
+[exit 0]
+
+$ lattice verify assertion://sample-assertion --config /tmp/latt-sq-e2e/c.yaml
+ADDRESS: VERIFY assertion://sample-assertion
+  parse and designation validity: PASS
+  resolve-twice determinism: PASS ("kind=OBJECT class=FA-ASSERTION found=true visible=true state=ACTIVE ref=FA-ASSERTION/sample-assertion\naddress parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)\nauthority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)\nregistry lookup: chain located FA-ASSERTION/sample-assertion\nchain state ACTIVE, tip FA-ASSERTION/sample-assertion\nlayer-1 revalidation held for tip FA-ASSERTION/sample-assertion\nB-7 visibility gate held; content delivered" vs "kind=OBJECT class=FA-ASSERTION found=true visible=true state=ACTIVE ref=FA-ASSERTION/sample-assertion\naddress parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)\nauthority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)\nregistry lookup: chain located FA-ASSERTION/sample-assertion\nchain state ACTIVE, tip FA-ASSERTION/sample-assertion\nlayer-1 revalidation held for tip FA-ASSERTION/sample-assertion\nB-7 visibility gate held; content delivered")
+ADDRESS: VERIFY PASS
+[exit 0]
+
+$ lattice inspect assertion://sample-assertion --config /tmp/latt-sq-e2e/c.yaml
+INSPECT: assertion://sample-assertion
+  kind: OBJECT
+  scheme: assertion
+  plane: KNOWLEDGE
+  class: FA-ASSERTION
+  ref: FA-ASSERTION/sample-assertion
+  state: ACTIVE
+  document: 619 bytes (B-7 gate held; content delivered)
+INSPECT: DONE (OBJECT)
+[exit 0]
+
+$ lattice explain assertion://sample-assertion --config /tmp/latt-sq-e2e/c.yaml
+EXPLAIN: assertion://sample-assertion
+  step 1: address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  step 2: authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  step 3: registry lookup: chain located FA-ASSERTION/sample-assertion
+  step 4: chain state ACTIVE, tip FA-ASSERTION/sample-assertion
+  step 5: layer-1 revalidation held for tip FA-ASSERTION/sample-assertion
+  step 6: B-7 visibility gate held; content delivered
+  terminal outcome: OBJECT (state ACTIVE)
+  LEGEND — resolution outcomes:
+    INVALID-ADDRESS: the address rendering is not a lattice address
+    AUTHORITY-BOUNDARY: authority consultation refused the class (boundary preserved)
+    NO-AUTHORITY: no authority governs the address's class
+    UNRESOLVED: the address is well-formed but locates nothing in this estate
+    ESTATE-INCONSISTENCY: the estate is internally inconsistent; fail closed
+    VISIBILITY-DENIED: the record exists but the visibility gate withholds content (B-7; nothing is synthesised)
+EXPLAIN: DONE (identity-first procedure; authority consulted before lookup, RG-1; addressability never confers authority, AM-7)
+[exit 0]
+
+$ lattice status --config /tmp/latt-sq-e2e/c.yaml
+STATUS: provider sqlite
+STATUS: location /tmp/latt-sq-e2e/estate
+STATUS: register revision 14 (RM-3)
+STATUS: family AUTHORITY      4 active
+STATUS: family ROUTING        1 active
+STATUS: estate total 5 active addressable records
+[exit 0]
+
+$ lattice validate --config /tmp/latt-sq-e2e/c.yaml
+TOPOLOGY: VALIDATE PASS — register-revision: derivation pinned to register revision 14 (authoritative 14)
+TOPOLOGY: VALIDATE PASS — single-domain: exactly one authority domain "core" derived (DT-6 single-authority-domain reduction)
+TOPOLOGY: VALIDATE PASS — class-coverage: 45 declared classes covered across 6 owning boundaries
+TOPOLOGY: VALIDATE PASS — scope-separation: family and operability scopes pairwise disjoint (REG-8)
+TOPOLOGY: VALIDATE PASS — containment: 6 boundaries contained within domain core (N-5)
+TOPOLOGY: VALIDATE PASS — locator-plane-discipline: sub-lattice posture rendered in the locator plane only (TD-7R/SL-1): organisation and visibility, never authority, never a node
+TOPOLOGY: VALIDATE CONFORMANT (6 checks)
+[exit 0]
+
+$ lattice audit --config /tmp/latt-sq-e2e/c.yaml
+AUDIT: PASS — Closed walk scope discipline: 6 classes, 8 evidence-path fields, 2 provenance-declaring classes; Register Revision 14
+AUDIT: PASS — Walk integrity: every walked record retrieved and envelope-typed
+AUDIT: PASS — Evidence-path resolution (ECOS-REEVAL): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (ECOS-UNDERSTANDING): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (FF-DISSONANCE-CANDIDATE): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (FF-DISSONANCE-EVIDENCE): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (FF-MATURITY-CANDIDATE): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (FF-MATURITY-EVIDENCE): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Provenance presence where declared: 0 provenance-declaring records walked, all present
+AUDIT: PASS — No trust carriage in claim provenance: 0 carriage surfaces scanned, no trust markers
+AUDIT: counters — classes walked 0, records walked 0, references checked 0, designation refs (informational) 0, trust surfaces scanned 0
+AUDIT: PASS (10 checks)
+[exit 0]
+
+$ lattice diagnostics --config /tmp/latt-sq-e2e/c.yaml
+DIAGNOSTICS: fidelity (FID)
+DIAGNOSTICS: PASS — Closed walk scope discipline: 6 classes, 8 evidence-path fields, 2 provenance-declaring classes; Register Revision 14
+DIAGNOSTICS: PASS — Walk integrity: every walked record retrieved and envelope-typed
+DIAGNOSTICS: PASS — Evidence-path resolution (ECOS-REEVAL): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (ECOS-UNDERSTANDING): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (FF-DISSONANCE-CANDIDATE): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (FF-DISSONANCE-EVIDENCE): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (FF-MATURITY-CANDIDATE): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (FF-MATURITY-EVIDENCE): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Provenance presence where declared: 0 provenance-declaring records walked, all present
+DIAGNOSTICS: PASS — No trust carriage in claim provenance: 0 carriage surfaces scanned, no trust markers
+DIAGNOSTICS: topology (DT-6)
+DIAGNOSTICS: PASS — register-revision: derivation pinned to register revision 14 (authoritative 14)
+DIAGNOSTICS: PASS — single-domain: exactly one authority domain "core" derived (DT-6 single-authority-domain reduction)
+DIAGNOSTICS: PASS — class-coverage: 45 declared classes covered across 6 owning boundaries
+DIAGNOSTICS: PASS — scope-separation: family and operability scopes pairwise disjoint (REG-8)
+DIAGNOSTICS: PASS — containment: 6 boundaries contained within domain core (N-5)
+DIAGNOSTICS: PASS — locator-plane-discipline: sub-lattice posture rendered in the locator plane only (TD-7R/SL-1): organisation and visibility, never authority, never a node
+DIAGNOSTICS: family AUTHORITY      4 active
+DIAGNOSTICS: family ROUTING        1 active
+DIAGNOSTICS: estate total 5 active addressable records
+DIAGNOSTICS: PASS
+[exit 0]
+
+$ lattice doctor --config /tmp/latt-sq-e2e/c.yaml
+DOCTOR: PASS — configuration resolved (provider sqlite, location /tmp/latt-sq-e2e/estate)
+DOCTOR: PASS — registry seam constructed (register revision 14 in force, RM-3)
+DOCTOR: PASS — resolution engine constructed (addressability, AM-7)
+DOCTOR: PASS — topology register-revision: derivation pinned to register revision 14 (authoritative 14)
+DOCTOR: PASS — topology single-domain: exactly one authority domain "core" derived (DT-6 single-authority-domain reduction)
+DOCTOR: PASS — topology class-coverage: 45 declared classes covered across 6 owning boundaries
+DOCTOR: PASS — topology scope-separation: family and operability scopes pairwise disjoint (REG-8)
+DOCTOR: PASS — topology containment: 6 boundaries contained within domain core (N-5)
+DOCTOR: PASS — topology locator-plane-discipline: sub-lattice posture rendered in the locator plane only (TD-7R/SL-1): organisation and visibility, never authority, never a node
+DOCTOR: PASS — fidelity Closed walk scope discipline: 6 classes, 8 evidence-path fields, 2 provenance-declaring classes; Register Revision 14
+DOCTOR: PASS — fidelity Walk integrity: every walked record retrieved and envelope-typed
+DOCTOR: PASS — fidelity Evidence-path resolution (ECOS-REEVAL): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (ECOS-UNDERSTANDING): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (FF-DISSONANCE-CANDIDATE): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (FF-DISSONANCE-EVIDENCE): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (FF-MATURITY-CANDIDATE): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (FF-MATURITY-EVIDENCE): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Provenance presence where declared: 0 provenance-declaring records walked, all present
+DOCTOR: PASS — fidelity No trust carriage in claim provenance: 0 carriage surfaces scanned, no trust markers
+DOCTOR: family AUTHORITY      4 active
+DOCTOR: family ROUTING        1 active
+DOCTOR: estate total 5 active addressable records
+DOCTOR: PASS — provider, seam, resolver, topology and fidelity estate healthy
+[exit 0]
+
+$ lattice export assertion:sample-assertion --out /tmp/latt-sq-e2e/assertion.json --config /tmp/latt-sq-e2e/c.yaml
+EXPORT: EXPORTED sample-assertion -> /tmp/latt-sq-e2e/assertion.json (byte-exact document; round-trip integrity, E2E-10)
+[exit 0]
+
+$ lattice assertion retire sample-assertion --config /tmp/latt-sq-e2e/c.yaml
+ASSERTION: RETIRED sample-assertion (tombstone FA-ASSERTION/sample-assertion-tomb; retirement binds the chain identity, DEL-4; terminal, DEL-3)
+[exit 0]
+
+$ lattice import assertion /tmp/latt-sq-e2e/assertion.json --config /tmp/latt-sq-e2e/c.yaml
+IMPORT: IMPORTED FA-ASSERTION/sample-assertion outcome=PRESENT-IDENTICAL
+IMPORT: IMPORTED note: record already present with byte-identical content; nothing written (IA-01 §9.3; DEL-3 terminality untouched)
+[exit 0]
+
+$ lattice assertion verify sample-assertion --config /tmp/latt-sq-e2e/c.yaml
+ASSERTION: VERIFIED assertion://sample-assertion state=RETIRED ref=FA-ASSERTION/sample-assertion (revalidation held; state disclosed per DEL-10)
+[exit 0]
+
+# CG-C-7 operator workflow transcript — ADDENDUM-05 Scenario C (postgres)
+
+$ lattice provider use postgres -location postgres://127.0.0.1:5432/ws14c_workflow_c?sslmode=disable --config /tmp/latt-pg-e2e/c.yaml
+PROVIDER: USED postgres (location "postgres://127.0.0.1:5432/ws14c_workflow_c?sslmode=disable"; written to /tmp/latt-pg-e2e/c.yaml)
+[exit 0]
+
+$ lattice assertion create sample-assertion --statement The operator estate crafts assertions. --config /tmp/latt-pg-e2e/c.yaml
+ASSERTION: CREATED FA-ASSERTION/sample-assertion address assertion://sample-assertion
+[exit 0]
+
+$ lattice perspective create sample-perspective --config /tmp/latt-pg-e2e/c.yaml
+PERSPECTIVE: CREATED FA-PERSPECTIVE/sample-perspective address perspective://sample-perspective
+[exit 0]
+
+$ lattice lens create sample-lens --config /tmp/latt-pg-e2e/c.yaml
+LENS: CREATED FA-LENS/sample-lens address lens://sample-lens
+[exit 0]
+
+$ lattice engram create sample-engram --perspective sample-perspective --knowledge sample-assertion --config /tmp/latt-pg-e2e/c.yaml
+ENGRAM: CREATED FA-ENGRAM/sample-engram address engram://sample-engram
+[exit 0]
+
+$ lattice query assertion:sample-assertion -provider postgres -location postgres://127.0.0.1:5432/ws14c_workflow_c?sslmode=disable
+QUERY: FOUND assertion://sample-assertion state=ACTIVE ref=FA-ASSERTION/sample-assertion class=FA-ASSERTION
+[exit 0]
+
+$ lattice address resolve -address assertion://sample-assertion -provider postgres -location postgres://127.0.0.1:5432/ws14c_workflow_c?sslmode=disable
+  address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  registry lookup: chain located FA-ASSERTION/sample-assertion
+  chain state ACTIVE, tip FA-ASSERTION/sample-assertion
+  layer-1 revalidation held for tip FA-ASSERTION/sample-assertion
+  B-7 visibility gate held; content delivered
+  class: FA-ASSERTION
+  ref: FA-ASSERTION/sample-assertion
+  state: ACTIVE
+  document: 619 bytes (B-7 gate held; content delivered)
+ADDRESS: RESOLVE DONE (OBJECT)
+[exit 0]
+
+$ lattice discover -id ws14c-discover-postgres --config /tmp/latt-pg-e2e/c.yaml
+DISCOVERY CHAIN — request ws14c-discover-postgres
+  scope: FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP
+  STAGE GOVERNANCE-FILTER — in 2, out 1 — authority consultation per scope class plus pre-discovery B-7 visibility evaluation
+    authority consulted: class FA-ASSERTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-COLLECTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-ENGRAM (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-RELATIONSHIP (mode class, revision 14, regime RG-1)
+    B-7 DENIED FA-ENGRAM/sample-engram (content-free; counted, never content-identified)
+    governance filter admitted 1 of 2 enumerated candidates; 1 visibility denials counted content-free
+  STAGE COLLECTION-FILTER — in 1, out 1 — declared class subset narrowing the governed candidate set (DM-8 accelerator)
+    collection filter retained 1 candidates
+  STAGE DISCOVERY — in 1, out 1 — delegation to the real B-8 discovery executor over the effective scope
+    discovery executed over effective scope FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP (post-accelerator)
+    discovery record FD-DISCOVERY-RESULT-RECORDS/ws14c-discover-postgres (enumerated 2, evaluated 1, results 1, visibility denials 1)
+  STAGE RANKED-CANDIDATES — in 1, out 1 — canonical result set from the discovery record (Result References + ordering digest)
+    candidate FA-ASSERTION/sample-assertion
+  STAGE DESIGNATION-HANDOFF — in 1, out 1 — candidate provenance rendered into designated canonical object addresses
+    FA-ASSERTION/sample-assertion -> assertion://sample-assertion
+  STAGE REFERENCE-RESOLUTION — in 1, out 1 — designated addresses resolved through the resolution engine (authority, lookup, revalidation, B-7)
+    assertion://sample-assertion -> FA-ASSERTION/sample-assertion ACTIVE, visible, content delivered
+  NARROWING: enumerated 2 > governed 1 > collected 1 > discovered 1 > designated 1 > resolved 1 (monotonic true)
+  DISCOVERY RECORD: FD-DISCOVERY-RESULT-RECORDS/ws14c-discover-postgres
+  ORDERING DIGEST: 4d6c9a4450630f6437e6bdbeac5d095950ff93966c115d0c2afb2f39fb3faeae
+  VISIBILITY DENIALS (content-free): 1
+DISCOVER: DONE (DM-1 chain executed and its discovery record persisted)
+[exit 0]
+
+$ lattice lookup sample --config /tmp/latt-pg-e2e/c.yaml
+assertion://sample-assertion	FA-ASSERTION/sample-assertion	AUTHORITY	ACTIVE
+engram://sample-engram	FA-ENGRAM/sample-engram	AUTHORITY	ACTIVE
+lens://sample-lens	FA-LENS/sample-lens	AUTHORITY	ACTIVE
+perspective://sample-perspective	FA-PERSPECTIVE/sample-perspective	AUTHORITY	ACTIVE
+LOOKUP: MATCHED 4 of 5 addressable records (active tips only; retired chains are located by resolution, not listed)
+[exit 0]
+
+$ lattice trace assertion:sample-assertion --config /tmp/latt-pg-e2e/c.yaml
+TRACE: short form assertion:sample-assertion normalised to assertion://sample-assertion (canonical rendering; disclosed, never silent)
+ADDRESS: TRACE assertion://sample-assertion
+  1. address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  2. authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  3. registry lookup: chain located FA-ASSERTION/sample-assertion
+  4. chain state ACTIVE, tip FA-ASSERTION/sample-assertion
+  5. layer-1 revalidation held for tip FA-ASSERTION/sample-assertion
+  6. B-7 visibility gate held; content delivered
+ADDRESS: TRACE DONE (identity-first procedure; authority consulted before lookup, RG-1)
+[exit 0]
+
+$ lattice verify assertion://sample-assertion --config /tmp/latt-pg-e2e/c.yaml
+ADDRESS: VERIFY assertion://sample-assertion
+  parse and designation validity: PASS
+  resolve-twice determinism: PASS ("kind=OBJECT class=FA-ASSERTION found=true visible=true state=ACTIVE ref=FA-ASSERTION/sample-assertion\naddress parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)\nauthority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)\nregistry lookup: chain located FA-ASSERTION/sample-assertion\nchain state ACTIVE, tip FA-ASSERTION/sample-assertion\nlayer-1 revalidation held for tip FA-ASSERTION/sample-assertion\nB-7 visibility gate held; content delivered" vs "kind=OBJECT class=FA-ASSERTION found=true visible=true state=ACTIVE ref=FA-ASSERTION/sample-assertion\naddress parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)\nauthority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)\nregistry lookup: chain located FA-ASSERTION/sample-assertion\nchain state ACTIVE, tip FA-ASSERTION/sample-assertion\nlayer-1 revalidation held for tip FA-ASSERTION/sample-assertion\nB-7 visibility gate held; content delivered")
+ADDRESS: VERIFY PASS
+[exit 0]
+
+$ lattice inspect assertion://sample-assertion --config /tmp/latt-pg-e2e/c.yaml
+INSPECT: assertion://sample-assertion
+  kind: OBJECT
+  scheme: assertion
+  plane: KNOWLEDGE
+  class: FA-ASSERTION
+  ref: FA-ASSERTION/sample-assertion
+  state: ACTIVE
+  document: 619 bytes (B-7 gate held; content delivered)
+INSPECT: DONE (OBJECT)
+[exit 0]
+
+$ lattice explain assertion://sample-assertion --config /tmp/latt-pg-e2e/c.yaml
+EXPLAIN: assertion://sample-assertion
+  step 1: address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  step 2: authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  step 3: registry lookup: chain located FA-ASSERTION/sample-assertion
+  step 4: chain state ACTIVE, tip FA-ASSERTION/sample-assertion
+  step 5: layer-1 revalidation held for tip FA-ASSERTION/sample-assertion
+  step 6: B-7 visibility gate held; content delivered
+  terminal outcome: OBJECT (state ACTIVE)
+  LEGEND — resolution outcomes:
+    INVALID-ADDRESS: the address rendering is not a lattice address
+    AUTHORITY-BOUNDARY: authority consultation refused the class (boundary preserved)
+    NO-AUTHORITY: no authority governs the address's class
+    UNRESOLVED: the address is well-formed but locates nothing in this estate
+    ESTATE-INCONSISTENCY: the estate is internally inconsistent; fail closed
+    VISIBILITY-DENIED: the record exists but the visibility gate withholds content (B-7; nothing is synthesised)
+EXPLAIN: DONE (identity-first procedure; authority consulted before lookup, RG-1; addressability never confers authority, AM-7)
+[exit 0]
+
+$ lattice status --config /tmp/latt-pg-e2e/c.yaml
+STATUS: provider postgres
+STATUS: location postgres://127.0.0.1:5432/ws14c_workflow_c?sslmode=disable
+STATUS: register revision 14 (RM-3)
+STATUS: family AUTHORITY      4 active
+STATUS: family ROUTING        1 active
+STATUS: estate total 5 active addressable records
+[exit 0]
+
+$ lattice validate --config /tmp/latt-pg-e2e/c.yaml
+TOPOLOGY: VALIDATE PASS — register-revision: derivation pinned to register revision 14 (authoritative 14)
+TOPOLOGY: VALIDATE PASS — single-domain: exactly one authority domain "core" derived (DT-6 single-authority-domain reduction)
+TOPOLOGY: VALIDATE PASS — class-coverage: 45 declared classes covered across 6 owning boundaries
+TOPOLOGY: VALIDATE PASS — scope-separation: family and operability scopes pairwise disjoint (REG-8)
+TOPOLOGY: VALIDATE PASS — containment: 6 boundaries contained within domain core (N-5)
+TOPOLOGY: VALIDATE PASS — locator-plane-discipline: sub-lattice posture rendered in the locator plane only (TD-7R/SL-1): organisation and visibility, never authority, never a node
+TOPOLOGY: VALIDATE CONFORMANT (6 checks)
+[exit 0]
+
+$ lattice audit --config /tmp/latt-pg-e2e/c.yaml
+AUDIT: PASS — Closed walk scope discipline: 6 classes, 8 evidence-path fields, 2 provenance-declaring classes; Register Revision 14
+AUDIT: PASS — Walk integrity: every walked record retrieved and envelope-typed
+AUDIT: PASS — Evidence-path resolution (ECOS-REEVAL): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (ECOS-UNDERSTANDING): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (FF-DISSONANCE-CANDIDATE): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (FF-DISSONANCE-EVIDENCE): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (FF-MATURITY-CANDIDATE): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (FF-MATURITY-EVIDENCE): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Provenance presence where declared: 0 provenance-declaring records walked, all present
+AUDIT: PASS — No trust carriage in claim provenance: 0 carriage surfaces scanned, no trust markers
+AUDIT: counters — classes walked 0, records walked 0, references checked 0, designation refs (informational) 0, trust surfaces scanned 0
+AUDIT: PASS (10 checks)
+[exit 0]
+
+$ lattice diagnostics --config /tmp/latt-pg-e2e/c.yaml
+DIAGNOSTICS: fidelity (FID)
+DIAGNOSTICS: PASS — Closed walk scope discipline: 6 classes, 8 evidence-path fields, 2 provenance-declaring classes; Register Revision 14
+DIAGNOSTICS: PASS — Walk integrity: every walked record retrieved and envelope-typed
+DIAGNOSTICS: PASS — Evidence-path resolution (ECOS-REEVAL): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (ECOS-UNDERSTANDING): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (FF-DISSONANCE-CANDIDATE): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (FF-DISSONANCE-EVIDENCE): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (FF-MATURITY-CANDIDATE): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (FF-MATURITY-EVIDENCE): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Provenance presence where declared: 0 provenance-declaring records walked, all present
+DIAGNOSTICS: PASS — No trust carriage in claim provenance: 0 carriage surfaces scanned, no trust markers
+DIAGNOSTICS: topology (DT-6)
+DIAGNOSTICS: PASS — register-revision: derivation pinned to register revision 14 (authoritative 14)
+DIAGNOSTICS: PASS — single-domain: exactly one authority domain "core" derived (DT-6 single-authority-domain reduction)
+DIAGNOSTICS: PASS — class-coverage: 45 declared classes covered across 6 owning boundaries
+DIAGNOSTICS: PASS — scope-separation: family and operability scopes pairwise disjoint (REG-8)
+DIAGNOSTICS: PASS — containment: 6 boundaries contained within domain core (N-5)
+DIAGNOSTICS: PASS — locator-plane-discipline: sub-lattice posture rendered in the locator plane only (TD-7R/SL-1): organisation and visibility, never authority, never a node
+DIAGNOSTICS: family AUTHORITY      4 active
+DIAGNOSTICS: family ROUTING        1 active
+DIAGNOSTICS: estate total 5 active addressable records
+DIAGNOSTICS: PASS
+[exit 0]
+
+$ lattice doctor --config /tmp/latt-pg-e2e/c.yaml
+DOCTOR: PASS — configuration resolved (provider postgres, location postgres://127.0.0.1:5432/ws14c_workflow_c?sslmode=disable)
+DOCTOR: PASS — registry seam constructed (register revision 14 in force, RM-3)
+DOCTOR: PASS — resolution engine constructed (addressability, AM-7)
+DOCTOR: PASS — topology register-revision: derivation pinned to register revision 14 (authoritative 14)
+DOCTOR: PASS — topology single-domain: exactly one authority domain "core" derived (DT-6 single-authority-domain reduction)
+DOCTOR: PASS — topology class-coverage: 45 declared classes covered across 6 owning boundaries
+DOCTOR: PASS — topology scope-separation: family and operability scopes pairwise disjoint (REG-8)
+DOCTOR: PASS — topology containment: 6 boundaries contained within domain core (N-5)
+DOCTOR: PASS — topology locator-plane-discipline: sub-lattice posture rendered in the locator plane only (TD-7R/SL-1): organisation and visibility, never authority, never a node
+DOCTOR: PASS — fidelity Closed walk scope discipline: 6 classes, 8 evidence-path fields, 2 provenance-declaring classes; Register Revision 14
+DOCTOR: PASS — fidelity Walk integrity: every walked record retrieved and envelope-typed
+DOCTOR: PASS — fidelity Evidence-path resolution (ECOS-REEVAL): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (ECOS-UNDERSTANDING): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (FF-DISSONANCE-CANDIDATE): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (FF-DISSONANCE-EVIDENCE): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (FF-MATURITY-CANDIDATE): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (FF-MATURITY-EVIDENCE): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Provenance presence where declared: 0 provenance-declaring records walked, all present
+DOCTOR: PASS — fidelity No trust carriage in claim provenance: 0 carriage surfaces scanned, no trust markers
+DOCTOR: family AUTHORITY      4 active
+DOCTOR: family ROUTING        1 active
+DOCTOR: estate total 5 active addressable records
+DOCTOR: PASS — provider, seam, resolver, topology and fidelity estate healthy
+[exit 0]
+
+$ lattice export assertion:sample-assertion --out /tmp/latt-pg-e2e/assertion.json --config /tmp/latt-pg-e2e/c.yaml
+EXPORT: EXPORTED sample-assertion -> /tmp/latt-pg-e2e/assertion.json (byte-exact document; round-trip integrity, E2E-10)
+[exit 0]
+
+$ lattice assertion retire sample-assertion --config /tmp/latt-pg-e2e/c.yaml
+ASSERTION: RETIRED sample-assertion (tombstone FA-ASSERTION/sample-assertion-tomb; retirement binds the chain identity, DEL-4; terminal, DEL-3)
+[exit 0]
+
+$ lattice import assertion /tmp/latt-pg-e2e/assertion.json --config /tmp/latt-pg-e2e/c.yaml
+IMPORT: IMPORTED FA-ASSERTION/sample-assertion outcome=PRESENT-IDENTICAL
+IMPORT: IMPORTED note: record already present with byte-identical content; nothing written (IA-01 §9.3; DEL-3 terminality untouched)
+[exit 0]
+
+$ lattice assertion verify sample-assertion --config /tmp/latt-pg-e2e/c.yaml
+ASSERTION: VERIFIED assertion://sample-assertion state=RETIRED ref=FA-ASSERTION/sample-assertion (revalidation held; state disclosed per DEL-10)
+[exit 0]
+

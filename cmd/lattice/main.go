@@ -44,7 +44,15 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return usage(stderr)
 	}
 	switch args[0] {
-	case "discovery", "query", "assess", "propose", "determine", "foundation":
+	case "discovery", "assess", "propose", "determine", "foundation":
+		return behaviourCommand(args[0], args[1:], stdout, stderr)
+	case "query":
+		// Object-query fast path (AC-CLI-14, E2E-4): an address argument
+		// (scheme://id or scheme:id) resolves through the certified engine.
+		// The B-9 executor form (-file / -payload) is unchanged.
+		if len(args) > 1 && !strings.HasPrefix(args[1], "-") && strings.Contains(args[1], ":") {
+			return objectQueryCommand(args[1:], stdout, stderr)
+		}
 		return behaviourCommand(args[0], args[1:], stdout, stderr)
 	case "enumerate":
 		return enumerateCommand(args[1:], stdout, stderr)
@@ -58,6 +66,30 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return nodeCommand(args[1:], stdout, stderr)
 	case "persist":
 		return persistCommand(args[1:], stdout, stderr)
+	case "provider":
+		return providerCommand(args[1:], stdout, stderr)
+	case "assertion", "perspective", "lens", "engram":
+		return lifecycleCommand(args[0], args[1:], stdout, stderr)
+	case "discover":
+		return discoverCommand(args[1:], stdout, stderr)
+	case "lookup":
+		return lookupCommand(args[1:], stdout, stderr)
+	case "trace", "verify", "inspect", "explain":
+		return operatorAddressCommand(args[0], args[1:], stdout, stderr)
+	case "validate":
+		return validateCommand(args[1:], stdout, stderr)
+	case "audit":
+		return auditCommand(args[1:], stdout, stderr)
+	case "diagnostics":
+		return diagnosticsCommand(args[1:], stdout, stderr)
+	case "doctor":
+		return doctorCommand(args[1:], stdout, stderr)
+	case "status":
+		return statusCommand(args[1:], stdout, stderr)
+	case "export":
+		return exportCommand(args[1:], stdout, stderr)
+	case "import":
+		return importCommand(args[1:], stdout, stderr)
 	case "fabric":
 		return fabricCommand(args[1:], stdout, stderr)
 	case "capabilities":
@@ -322,6 +354,22 @@ usage:
   lattice address    -provider P -location L OPERATION                          (addressing surface, ECOS-F:14:2)
   lattice node       -provider P -location L OPERATION                          (node-test surface, ECOS-F:14:2)
   lattice persist    -provider P -location L [-payload TEXT | -file PATH]
+  lattice provider   list|use|show|verify [...]                                      (provider configuration estate, ECOS-F:14:3)
+  lattice assertion|perspective|lens|engram create|show|query|list|update|retire|verify|export|import [...]   (object lifecycle, ECOS-F:14:3)
+  lattice export     <scheme://id> --out PATH                                        (top-level export, ADDENDUM-05)
+	  lattice import     <scheme> PATH                                                   (top-level import, ADDENDUM-05)
+	  lattice discover   [-class C]... [-collection C]... [-id ID]                       (DM-1 chain operator, BL-X-6)
+	  lattice lookup     [PATTERN] [-class C] [-scheme S]                                (address lookup operator, BL-X-6)
+	  lattice trace      <scheme://id | scheme:id>                                       (resolution trace operator, BL-X-6)
+	  lattice verify     <scheme://id | scheme:id>                                       (address verification operator, BL-X-7)
+	  lattice validate   [-provider P -location L --config F]                            (topology validation operator, BL-X-7)
+	  lattice audit      [-provider P -location L --config F]                            (fidelity walk operator, BL-X-7)
+	  lattice diagnostics                                                                (fidelity + topology + census, BL-X-7)
+	  lattice doctor                                                                     (operator health check, BL-X-8)
+	  lattice inspect    <scheme://id | scheme:id>                                       (object inspection operator, BL-X-8)
+	  lattice status                                                                     (provider posture and estate census, BL-X-8)
+	  lattice explain    <scheme://id | scheme:id>                                       (resolution explanation and legend, BL-X-8)
+  lattice query      <scheme://id | scheme:id> [-trace]                              (object query; -file/-payload remains the B-9 executor)
   lattice fabric     -provider P -location L [-class CLASS]...            (DOT fabric visualisation, ALPHA-DEMO:2)
   lattice capabilities -provider P -location L`)
 	return 2
