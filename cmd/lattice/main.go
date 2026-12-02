@@ -50,6 +50,12 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return enumerateCommand(args[1:], stdout, stderr)
 	case "registry":
 		return registryCommand(args[1:], stdout, stderr)
+	case "topology":
+		return topologyCommand(args[1:], stdout, stderr)
+	case "address":
+		return addressCommand(args[1:], stdout, stderr)
+	case "node":
+		return nodeCommand(args[1:], stdout, stderr)
 	case "persist":
 		return persistCommand(args[1:], stdout, stderr)
 	case "fabric":
@@ -312,6 +318,9 @@ usage:
   lattice foundation -provider P -location L [-payload TEXT | -file PATH]   (re-evaluation foundation, ECOS-F:7:3)
   lattice enumerate  -provider P -location L -class CLASS
   lattice registry   -provider P -location L OPERATION [...]                     (registry surface, ECOS-F:14:1)
+  lattice topology   -provider P -location L OPERATION                          (topology surface, ECOS-F:14:2)
+  lattice address    -provider P -location L OPERATION                          (addressing surface, ECOS-F:14:2)
+  lattice node       -provider P -location L OPERATION                          (node-test surface, ECOS-F:14:2)
   lattice persist    -provider P -location L [-payload TEXT | -file PATH]
   lattice fabric     -provider P -location L [-class CLASS]...            (DOT fabric visualisation, ALPHA-DEMO:2)
   lattice capabilities -provider P -location L`)
