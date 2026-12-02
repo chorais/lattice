@@ -48,6 +48,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return behaviourCommand(args[0], args[1:], stdout, stderr)
 	case "enumerate":
 		return enumerateCommand(args[1:], stdout, stderr)
+	case "registry":
+		return registryCommand(args[1:], stdout, stderr)
 	case "persist":
 		return persistCommand(args[1:], stdout, stderr)
 	case "fabric":
@@ -309,6 +311,7 @@ usage:
   lattice determine  -provider P -location L [-payload TEXT | -file PATH]   (B-11, ECOS-F:7:2)
   lattice foundation -provider P -location L [-payload TEXT | -file PATH]   (re-evaluation foundation, ECOS-F:7:3)
   lattice enumerate  -provider P -location L -class CLASS
+  lattice registry   -provider P -location L OPERATION [...]                     (registry surface, ECOS-F:14:1)
   lattice persist    -provider P -location L [-payload TEXT | -file PATH]
   lattice fabric     -provider P -location L [-class CLASS]...            (DOT fabric visualisation, ALPHA-DEMO:2)
   lattice capabilities -provider P -location L`)
