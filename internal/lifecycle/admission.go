@@ -162,7 +162,7 @@ var subjectTargetSet = []string{
 
 // The certified register class identifiers consumed by the Subject Reference
 // typed target set (the class identifiers as registered in the Canonical
-// Contract Register, Revision 14).
+// Contract Register, Revision 17).
 const (
 	reevalClassUnderstanding      = "ECOS-UNDERSTANDING"
 	reevalClassAssertion          = "FA-ASSERTION"

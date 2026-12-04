@@ -120,8 +120,8 @@ func loadCorpusIndex(t *testing.T) corpusIndex {
 	if idx.Estate.Corpus != "assessment" {
 		t.Fatalf("corpus index names the wrong corpus: %+v", idx.Estate)
 	}
-	if idx.Estate.PinnedRegister != 14 {
-		t.Fatalf("corpus index is not pinned to Register Revision 14: %+v", idx.Estate)
+	if idx.Estate.PinnedRegister != 18 {
+		t.Fatalf("corpus index is not pinned to Register Revision 17: %+v", idx.Estate)
 	}
 	if len(idx.Fixtures) == 0 {
 		t.Fatalf("corpus index lists no fixtures")

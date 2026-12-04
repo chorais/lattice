@@ -101,8 +101,8 @@ func loadCorpusIndex(t *testing.T) corpusIndex {
 	if idx.Estate.Tranche != "ECOS-F:6" || idx.Estate.WorkUnit != "ECOS-F:6:4" {
 		t.Fatalf("corpus index provenance mismatch: %+v", idx.Estate)
 	}
-	if idx.Estate.PinnedRegister != 14 {
-		t.Fatalf("corpus index is not pinned to Register Revision 14: %+v", idx.Estate)
+	if idx.Estate.PinnedRegister != 18 {
+		t.Fatalf("corpus index is not pinned to Register Revision 17: %+v", idx.Estate)
 	}
 	if len(idx.Fixtures) == 0 {
 		t.Fatalf("corpus index lists no fixtures")

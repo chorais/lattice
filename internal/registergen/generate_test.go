@@ -26,8 +26,8 @@ func TestImplementedClassesMultiClassCapable(t *testing.T) {
 	classes := src.ImplementedClasses()
 	_, derived, staged, determined := derivationCounts(src)
 	dispositioned := derived + staged + determined
-	if len(classes)+dispositioned != 46 {
-		t.Fatalf("expected the full 46-class register population to be accounted for, got %d implemented + %d not-yet-implemented", len(classes), dispositioned)
+	if len(classes)+dispositioned != 50 {
+		t.Fatalf("expected the full 50-class register population to be accounted for, got %d implemented + %d not-yet-implemented", len(classes), dispositioned)
 	}
 	foundAssertion := false
 	for _, c := range classes {

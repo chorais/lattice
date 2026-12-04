@@ -354,7 +354,7 @@ func TestProposeAssertionPositive(t *testing.T) {
 	if o.Kind != "propose" || o.Request.ID != "prp-evo-001" {
 		t.Fatalf("outcome request echo mismatch: %+v", o.Request)
 	}
-	if o.Provenance.Revision != 14 || o.Provenance.Discipline == "" || o.Provenance.Authority == "" {
+	if o.Provenance.Revision != 18 || o.Provenance.Discipline == "" || o.Provenance.Authority == "" {
 		t.Fatalf("provenance mismatch: %+v", o.Provenance)
 	}
 	if !o.Subject.Realised || o.Subject.TargetClass != "FA-ASSERTION" || o.Subject.Identifier != assertionID {
@@ -447,7 +447,7 @@ func TestProposeCandidateRecordVerification(t *testing.T) {
 	if err := yaml.Unmarshal(doc, &env); err != nil {
 		t.Fatalf("decode candidate record: %v", err)
 	}
-	if env.Revision != 14 || env.Type != candidateClass {
+	if env.Revision != 18 || env.Type != candidateClass {
 		t.Fatalf("candidate envelope mismatch: %+v", env)
 	}
 	obj := env.Object
@@ -580,7 +580,7 @@ func TestDeterminePositive(t *testing.T) {
 	if err := yaml.Unmarshal(doc, &genv); err != nil {
 		t.Fatalf("decode governance record: %v", err)
 	}
-	if genv.Revision != 14 || genv.Type != governanceClass {
+	if genv.Revision != 18 || genv.Type != governanceClass {
 		t.Fatalf("governance envelope mismatch: %+v", genv)
 	}
 	g := genv.Object

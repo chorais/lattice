@@ -354,7 +354,7 @@ func TestLifecycleDarkCorpus(t *testing.T) {
 
 	// VG-2: perspective content is not deliverable at access under the
 	// certified behaviour estate (B-7 access behaviour is declared for
-	// FA-ASSERTION and FA-COLLECTION at Register Revision 14); its export
+	// FA-ASSERTION and FA-COLLECTION at Register Revision 17); its export
 	// is refused fail-closed with the rule disclosed — an empty envelope
 	// is never emitted.
 	_, stderr, code = runCLI(append([]string{"perspective", "export", "dark-perspective", "--out", filepath.Join(f.dir, "p.json")}, common...)...)

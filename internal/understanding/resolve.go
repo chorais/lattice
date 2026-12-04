@@ -96,7 +96,7 @@ const AmbiguityNote = "AC-8-7-3: ambiguity cannot resolve successfully — dupli
 // structurally unreachable (the consulted register is verified against the
 // pinned revision at construction). Revision divergence is a construction
 // concern, never a runtime resolution outcome (ECOS-F:8:7 RF-2).
-const FF4Only = "FF-4 is the only reachable resolution failure class; FF-3 is structurally unreachable at Revision 14 (construction-refused drift)"
+const FF4Only = "FF-4 is the only reachable resolution failure class; FF-3 is structurally unreachable at Revision 17 (construction-refused drift)"
 
 // Verbatim carries the seam failure formatting for evidence surfaces.
 func Verbatim(f *registryseam.Failure) string {

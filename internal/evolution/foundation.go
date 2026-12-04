@@ -42,7 +42,7 @@ import (
 // RegisterRevision is the authoritative Canonical Contract Register
 // revision the executor is built against. The executor fails closed if the
 // register source ever moves off this revision.
-const RegisterRevision = 14
+const RegisterRevision = 18
 
 // Register classes consumed by the re-evaluation foundation pipeline
 // (ratified register class IDs; consumed, never modified).

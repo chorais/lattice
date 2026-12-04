@@ -14,7 +14,7 @@
 // clause realises accepted doctrine; the package introduces no new
 // architecture, no new record class, no register amendment — it is a
 // checks-only consumer of the store contract surface riding Register
-// Revision 14.
+// Revision 17.
 //
 // Posture:
 //
@@ -317,7 +317,7 @@ func scopeCheck() Check {
 		Name: "Closed walk scope discipline",
 		Pass: len(fails) == 0,
 		Detail: detailOrCount(fails,
-			fmt.Sprintf("%d classes, %d evidence-path fields, %d provenance-declaring classes; Register Revision 14",
+			fmt.Sprintf("%d classes, %d evidence-path fields, %d provenance-declaring classes; Register Revision 18",
 				len(claimWalk), fieldTotal, provenanceClasses)),
 	}
 }

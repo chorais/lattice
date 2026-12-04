@@ -165,12 +165,12 @@ func TestIntegrationWholeCorpus(t *testing.T) {
 func TestIntegrationFiveOneRuntimeContinuity(t *testing.T) {
 	rt := newTestRuntime(t)
 	s := rt.corpus.Stats()
-	if s.Classes != 46 || s.Implemented != 45 || s.Determined != 1 {
-		t.Fatalf("corpus continuity: classes=%d implemented=%d determined=%d, want 46/45/1",
+	if s.Classes != 50 || s.Implemented != 49 || s.Determined != 1 {
+		t.Fatalf("corpus continuity: classes=%d implemented=%d determined=%d, want 50/49/1",
 			s.Classes, s.Implemented, s.Determined)
 	}
-	if s.Invariants != 321 {
-		t.Fatalf("corpus continuity: invariants=%d, want 321", s.Invariants)
+	if s.Invariants != 348 {
+		t.Fatalf("corpus continuity: invariants=%d, want 348", s.Invariants)
 	}
 	// The behaviour runtime shares the 5:1 corpus instance (integration,
 	// not duplication).

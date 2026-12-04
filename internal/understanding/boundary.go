@@ -68,7 +68,7 @@ var (
 	IX5Refused = &BoundaryRefusal{IX: "IX-5", BV: "BV-6",
 		Detail: "untyped or non-deterministic linkage is prohibited (INV-8-18/8-19/8-20); such forms never resolve"}
 	// IX6Refused — INV-8-20/seam doctrine: resolution-side widening (BV-7);
-	// FF-4-only resolution at Revision 14; no fallback, no synthesis.
+	// FF-4-only resolution at Revision 17; no fallback, no synthesis.
 	IX6Refused = &BoundaryRefusal{IX: "IX-6", BV: "BV-7",
 		Detail: "resolution-side widening is prohibited — no cached resolution state, no persisted seam outcome, no second resolution pathway (ADR-0153 D-7)"}
 	// IX7Refused — INV-8-25/R-4: replay-side conversion (BV-8); the

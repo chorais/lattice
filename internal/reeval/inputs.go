@@ -7,7 +7,7 @@ import (
 )
 
 // The certified input-class surfaces (ECOS-F:9:2 D-2 §2, RI-1..RI-6): the
-// classes registered in the Canonical Contract Register at Revision 14 that
+// classes registered in the Canonical Contract Register at Revision 17 that
 // a re-evaluation may reference as Trigger Origin or Pinned Inputs. RI-4
 // (lifecycle events) is carried by ECOS-LIFECYCLE (registered at ECOS-F:9:5,
 // additive in-Revision-14; CR-9 delta register, ECOS-F:9:5 — specification

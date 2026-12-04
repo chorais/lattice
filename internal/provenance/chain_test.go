@@ -114,11 +114,11 @@ func TestResolvePositiveFixtures(t *testing.T) {
 			if chain.ClassID != class {
 				t.Errorf("class = %q, want %q", chain.ClassID, class)
 			}
-			if chain.Revision != 14 {
-				t.Errorf("revision = %d, want 14", chain.Revision)
+			if chain.Revision != 18 {
+				t.Errorf("revision = %d, want 18", chain.Revision)
 			}
 			if !chain.IdentityKnown {
-				t.Fatalf("identity unknown for %s@14", class)
+				t.Fatalf("identity unknown for %s@18", class)
 			}
 			if len(chain.Elements) != 6 {
 				t.Fatalf("resolved %d elements, want 6", len(chain.Elements))
@@ -148,9 +148,9 @@ func TestResolvePositiveFixtures(t *testing.T) {
 // machinery.
 func TestResolveIdentityTriple(t *testing.T) {
 	want := map[string]string{
-		"FA-ASSERTION":    "FA/ASSERTION@14",
-		"FA-ENGRAM":       "FA/ENGRAM@14",
-		"FA-RELATIONSHIP": "FA/RELATIONSHIP@14",
+		"FA-ASSERTION":    "FA/ASSERTION@18",
+		"FA-ENGRAM":       "FA/ENGRAM@18",
+		"FA-RELATIONSHIP": "FA/RELATIONSHIP@18",
 	}
 	for class, canonical := range want {
 		t.Run(class, func(t *testing.T) {
@@ -161,7 +161,7 @@ func TestResolveIdentityTriple(t *testing.T) {
 			if chain.Identity.Canonical() != canonical {
 				t.Errorf("identity = %q, want %q", chain.Identity.Canonical(), canonical)
 			}
-			ref, ok := gen.IdentityOf(class, 14)
+			ref, ok := gen.IdentityOf(class, 18)
 			if !ok || ref != chain.Identity {
 				t.Errorf("chain identity does not match gen.IdentityOf: %+v vs %+v", chain.Identity, ref)
 			}

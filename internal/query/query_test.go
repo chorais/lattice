@@ -534,7 +534,7 @@ func TestQueryResultShapes(t *testing.T) {
 	o = executeOK(t, e, st, []byte("from:\n  - FA-ASSERTION\nas: headers\n"))
 	h := o.Results[0]
 	if h.Kind != yaml.MappingNode || len(h.Content) != 6 ||
-		h.Content[0].Value != "revision" || h.Content[1].Value != "14" ||
+		h.Content[0].Value != "revision" || h.Content[1].Value != "18" ||
 		h.Content[2].Value != "type" || h.Content[3].Value != "FA-ASSERTION" ||
 		h.Content[4].Value != "id" || h.Content[5].Value != "asrt-positive-001" {
 		t.Fatalf("headers shape mismatch: %v", h)

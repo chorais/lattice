@@ -39,7 +39,7 @@ import (
 // revision the topology derivation is pinned to. Derivation fails closed
 // on any other revision: topology is derived from register authority and a
 // revision change is a re-derivation event, never a silent one.
-const RegisterRevision = 14
+const RegisterRevision = 18
 
 // CoreDesignation is the presentation handle of the single authority
 // domain (DT-6). The name confers nothing (E-2 Q2: naming is presentation,

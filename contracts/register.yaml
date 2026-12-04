@@ -26,8 +26,8 @@ register:
   subordination: >-
     Derived artefact; no authority beyond the contracts; divergence resolves
     to the record (ADR-0140 Determination 11).
-  revision: 14
-  revised: "2026-11-26"
+  revision: 18
+  revised: "2026-12-04"
   obligation: ADR-0140 Follow-On F-4; ECOS-F Tranche A CC-2
   generator: lattice-registergen
   generator_version: "1.0.0"
@@ -40,6 +40,80 @@ register:
       Interchange documents declare the register revision and class they were
       produced under; unknown revisions are structural non-conformance, never
       silently interpreted (WP-02 §6.1 V-3; ADR-0140 D-7 Y-5).
+  # Revision 18: ECOS-F:15 WS-B-3 M-B3-4 realisation (OPERATION PERMISSIONS;
+  # AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-04).
+  # Class contract addition, F-B family: FB-GOVERNANCE-OPERATION-PERMISSION
+  # (CCR-STAGE-46) field-level derived from the ADR-0124 role model (F:7 §5)
+  # with the ADR-0136 D-3/D-4 governance-record persistence posture (R-2
+  # pattern) and the recorded-posture doctrine (ADR-0136 D-11), commissioned
+  # by the WS-B-3 Commission ADDENDUM-04 (deliverables WS-B-3-M4-D1..D6). The
+  # class realises the final foundational element of the Option-C chain
+  # Role → Role Assignment → Authority Binding → Operation Permission: a
+  # permission answers May this assigned role participate in this governance
+  # operation? and nothing more (permissions attach to operations, never
+  # meaning — the ADDENDUM-04 §3 hard rule). Every permission names its live
+  # declared role record and its authority binding (Declaration → Binding →
+  # Permission lineage reconstructable from persisted records alone;
+  # binding-permission consistency AC-B3-4-4) and carries permission
+  # attribution (Permitted By, Permission Basis; AC-B3-4-2). The class
+  # introduces no authority side-effect and no forbidden surface: no ACL, no
+  # capability token, no authentication check, no session artefact and no
+  # trust score; a permission never grants authority directly — authority
+  # remains governance-evaluated through the referenced binding chain
+  # (AC-B3-4-4..10; ADDENDUM-04 §3, §11). No existing field or class is
+  # amended; revisions 1-17 remain supported — persisted records stay
+  # conformant (certified restart behaviour preserved).
+  # Revision 17: ECOS-F:15 WS-B-3 M-B3-3 realisation (AUTHORITY BINDINGS;
+  # AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-03).
+  # Class contract addition, F-B family: FB-GOVERNANCE-AUTHORITY-BINDING
+  # (CCR-STAGE-45) field-level derived from the ADR-0124 role model (F:7 §5)
+  # with the ADR-0136 D-3/D-4 governance-record persistence posture (R-2
+  # pattern) and the recorded-posture doctrine (ADR-0136 D-11), commissioned
+  # by the WS-B-3 Commission ADDENDUM-03 (deliverables WS-B3-M3-D1..D6). The
+  # class binds Declared Governance Roles to governing operational authority
+  # (which role may perform which operation — and nothing more;
+  # Authority = Governance Constraint, never Credential Possession; the
+  # operation catalogue is the closed ADDENDUM-03 §6 set transcribed
+  # verbatim). Every binding names its live declared role record
+  # (Declaration → Binding lineage reconstructable from persisted records
+  # alone; AC-B3-3-9) and carries binding attribution (Bound By, Binding
+  # Basis; AC-B3-3-2). The class introduces no authority side-effect and no
+  # forbidden surface: no permission grant, no access/capability token, no
+  # ACL model, no requester-evaluated access, no authentication decision, no
+  # provider or confidence authority leakage (AC-B3-3-4..10; BP-3, BP-4).
+  # No existing field or class is amended; revisions 1-16 remain supported —
+  # persisted records stay conformant (certified restart behaviour
+  # preserved).
+  # Revision 16: ECOS-F:15 WS-B-3 M-B3-2 realisation (ROLE ASSIGNMENT
+  # RECORDS; AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-02).
+  # Class contract addition, F-B family: FB-GOVERNANCE-ROLE-ASSIGNMENT
+  # (CCR-STAGE-44) field-level derived from the ADR-0124 role model (F:7 §5)
+  # with the ADR-0136 D-3/D-4 governance-record persistence posture (R-2
+  # pattern) and the recorded-posture doctrine (ADR-0136 D-11), commissioned
+  # by the WS-B-3 Commission ADDENDUM-02 (deliverables M-B3-2-D1..D3). The
+  # class transforms Declared Governance Roles into Attributed Governance
+  # Facts (BP-2: assignment is a governance fact; BP-2A: attributed,
+  # replayable, auditable; BP-2B: who assigned / who received / why / on
+  # what basis — answered through persisted state alone) and binds every
+  # assignment to a live declared role record (Declaration → Assignment
+  # lineage reconstructable from persisted records alone; AC-B3-2-9). The
+  # class introduces no authority side-effect: recording an assignment
+  # never grants authority, never authenticates and never issues identities
+  # (AC-B3-2-6..8; C-B3-1, C-B3-3, C-B3-4). No existing field or class is
+  # amended; revisions 1-15 remain supported — persisted records stay
+  # conformant (certified restart behaviour preserved).
+  # Revision 15: ECOS-F:15 WS-B-3 M-B3-1 realisation (DECLARED ROLE RECORDS;
+  # AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01, Option C Foundation-Only).
+  # Class contract addition, F-B family: FB-GOVERNANCE-ROLE (CCR-STAGE-43)
+  # field-level derived from the ADR-0124 role model (F:7 §5) with the
+  # ADR-0136 D-3/D-4 governance-record persistence posture and the recorded-
+  # posture doctrine (ADR-0136 D-11), commissioned by the WS-B-3 Commission
+  # (deliverable WS-B3-D1). The class declares closed role vocabulary
+  # (BP-1: roles are declared, never issued, never credential-bearing;
+  # BP-3: permissions attach to operations, never meaning; BP-4: roles
+  # never decide meaning). No existing field or class is amended; revisions
+  # 1-14 remain supported — persisted records stay conformant (certified
+  # restart behaviour preserved).
   # Revision 14: REGISTRY-ARCHITECTURE realisation (AUTHORITY-REAL-LAT-04,
   # PL-5 registry-seam activation; ADR-0153). Machinery-level declaration
   # only — no field or class contract change, no source record amended: the
@@ -148,7 +222,7 @@ register:
   # Revision 2: ECOS-F:3:2 field-level promotion of CCR-STAGE-1..7 (F-A
   # knowledge cohort). Revision 1 remains supported — persisted revision-1
   # records stay conformant (certified restart behaviour preserved).
-  supported_revisions: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  supported_revisions: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
 
 provenance_model:
   header_fields:

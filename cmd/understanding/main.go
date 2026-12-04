@@ -103,7 +103,7 @@ func run(root, evidenceOut string) error {
 	fmt.Printf("INSPECT:  %s carried digest %s…\n",
 		understanding.IdentityOf(live).String(), live.CanonicalProductionDigest[:16])
 
-	// Resolve — exclusively through the Registry Seam, RG-1, Revision 14.
+	// Resolve — exclusively through the Registry Seam, RG-1, Revision 17.
 	for _, target := range []string{"ECOS-UNDERSTANDING", "FA-ASSERTION"} {
 		outcome, err := resolver.Resolve(target)
 		if err != nil {

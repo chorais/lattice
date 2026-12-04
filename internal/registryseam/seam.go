@@ -54,7 +54,7 @@ import (
 // RegisterRevision is the authoritative Canonical Contract Register
 // revision the seam is built against. The seam refuses construction against
 // a register source at any other revision (register-pinning bound).
-const RegisterRevision = 14
+const RegisterRevision = 18
 
 // LocalRegistryAuthority is the authority value the local resolution
 // machinery recognises as consultable (register-declared; see

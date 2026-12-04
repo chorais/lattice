@@ -74,7 +74,7 @@ import (
 // RegisterRevision is the authoritative Canonical Contract Register
 // revision the executor is built against. The executor fails closed if the
 // register source ever moves off this revision.
-const RegisterRevision = 14
+const RegisterRevision = 18
 
 // trustPostureClass is the register class whose realised records carry the
 // B-6 trust postures consumed by the computed trust field (S-8).

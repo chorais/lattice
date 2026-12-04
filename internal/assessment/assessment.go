@@ -6,7 +6,7 @@
 // Authority discipline (binding throughout):
 //
 //	schema definitions, generated contracts, validator generation and
-//	register content are consumed, never modified (Register Revision 14
+//	register content are consumed, never modified (Register Revision 17
 //	is pinned; a register advance fails the executor closed);
 //	assessment consumes B-6 trust evaluation at use and B-7 visibility
 //	evaluation at access through the behaviour runtime — it never
@@ -66,7 +66,7 @@ import (
 // RegisterRevision is the authoritative Canonical Contract Register
 // revision the executor is built against. The executor fails closed if the
 // register source ever moves off this revision.
-const RegisterRevision = 14
+const RegisterRevision = 18
 
 // Register classes consumed by the assessment pipeline (ratified register
 // class IDs; consumed, never modified).

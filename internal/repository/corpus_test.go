@@ -11,7 +11,7 @@
 //
 // The corpus is deliberately outside tests/fixtures/generated/ (that tree
 // is registergen/behaviourgen generated-contract territory, WP-04/GE-1).
-// Pinned to Register Revision 14: a register advance is a corpus
+// Pinned to Register Revision 17: a register advance is a corpus
 // re-derivation event.
 //
 // Realised under AUTHORITY-ECOS-F-11-3-COMMISSION-01. Completion is
@@ -100,8 +100,8 @@ func loadRepoCorpusIndex(t *testing.T) repoCorpusIndex {
 	if idx.Estate.Tranche != "ECOS-F:11" || idx.Estate.WorkUnit != "ECOS-F:11:3" || idx.Estate.Corpus != "repository" {
 		t.Fatalf("corpus index provenance mismatch: %+v", idx.Estate)
 	}
-	if idx.Estate.PinnedRegister != 14 {
-		t.Fatalf("corpus index is not pinned to Register Revision 14: %+v", idx.Estate)
+	if idx.Estate.PinnedRegister != 18 {
+		t.Fatalf("corpus index is not pinned to Register Revision 17: %+v", idx.Estate)
 	}
 	if len(idx.Fixtures) == 0 || len(idx.Documents) == 0 {
 		t.Fatalf("corpus index lists no fixtures or no documents")

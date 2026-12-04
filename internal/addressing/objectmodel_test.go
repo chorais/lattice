@@ -59,11 +59,11 @@ func TestObjectModelMatrix(t *testing.T) {
 		familyCounts[row.Family]++
 	}
 
-	// REG-17 mechanical scopes: FA- 8, FB- 7, FC- 9, FABRIC- 2, FD- 6;
+	// REG-17 mechanical scopes: FA- 8, FB- 10, FC- 9, FABRIC- 2, FD- 6;
 	// the remaining 13 ECOS-/FE-/FF- classes are REG-18 unscoped.
 	wantCounts := map[string]int{
 		"AUTHORITY":    8,
-		"IDENTITY":     7,
+		"IDENTITY":     11,
 		"TOPOLOGY":     9,
 		"CAPABILITY":   2,
 		"ROUTING":      6,

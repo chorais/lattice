@@ -26,7 +26,7 @@ family:
   id: F-B
   name: Governance, Trust & Bridge Artefacts
   owning_adr: ADR-0140 D-2
-  class_count_declared: 7
+  class_count_declared: 11
 
 classes:
 
@@ -932,3 +932,656 @@ classes:
         rule: Single canonical identity — exactly one Id field value (IR-1).
     field_derivation: complete
     staging_ref: CCR-STAGE-14
+
+  - id: FB-GOVERNANCE-ROLE
+    name: Governance Role
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0124 (Governance)
+    owning_determination: >-
+      ADR-0124 role model (F:7 §5) — the closed declared governance role
+      taxonomy; commissioned for realisation by
+      AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 (WS-B-3 M-B3-1 Declared Role
+      Records, deliverable WS-B3-D1) under the Option C foundation-only
+      scope: roles are declared, never issued, never credential-bearing
+      (BP-1); permissions attach to operations, never meaning (BP-3); roles
+      never decide meaning (BP-4).
+    derivation_source: >-
+      ADR-0124 ratified role taxonomy with the ADR-0136 D-3/D-4 governance
+      record persistence posture and the recorded-posture doctrine
+      (ADR-0136 D-11); derived field-level by ECOS-F:15 WS-B-3 M-B3-1
+      (AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01). Every field is traceable
+      to the cited determinations and the Commission's foundational
+      principles BP-1..BP-4; no field is introduced beyond them.
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        ADR-0124 ratifies the role taxonomy as closed declared vocabulary,
+        not a stored record table. The field surface derives from that
+        taxonomy plus the declaration discipline mandated by
+        AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 (BP-1: a declared role
+        carries its declaration basis; a declaration without a recorded
+        basis would be an unattributed governance act) and the
+        ADR-0136 D-3/D-4 persistence posture; every field is traceable and
+        no field is introduced beyond those surfaces.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: >-
+          IR-1 identity field. The role record identity is declared, addressable
+          and replayable (DG-08 DP-ID-A; AC-B3-1).
+      - name: Role
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Knowledge Curator, Reviewer, Approver, Collection Owner, Governance Officer, Administrator]
+        enum_authority: ADR-0124 role model (F:7 §5), transcribed verbatim.
+        value_rule: must be a member of the closed set above (E-ENUM-MEMBERSHIP)
+        notes: >-
+          The declared governance role. The set is closed — no new role may
+          be introduced by any consumer (ADR-0124; WS-B-3 BP-1: roles are
+          declared, never issued). Role vocabulary, never a credential,
+          never an authority grant (AC-B3-9).
+      - name: Declared Basis
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping naming the declaration's basis — the governing
+          determination or instrument under which the role is declared and
+          the declaration outcome. The record is a governance record of the
+          declaration itself (the R-2 pattern, ADR-0129; ADR-0136 D-3).
+        notes: >-
+          Recorded content, never an executable instruction: the record
+          never exercises the role, never grants authority and never mutates
+          its subject (read-only record discipline; BP-4; AC-B3-8).
+      - name: Declared At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: >-
+          Grounds the declared posture — the role declaration is recorded,
+          never ambient (ADR-0136 D-11 recorded-posture doctrine).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only, never
+          semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          Declared, never issued — the record declares role vocabulary; no
+          field issues, authenticates or carries credentials, and no
+          authentication surface exists or may attach to it (WS-B-3 BP-1;
+          AC-B3-6; AUTHORITY-ECOS-F-15-WS-S-SCOPING-DECLARATION-01 boundary).
+      - id: INV-2
+        rule: >-
+          The role taxonomy is closed — no new role may be introduced by any
+          consumer (ADR-0124 role model, F:7 §5; WS-B-3 BP-1).
+      - id: INV-3
+        rule: >-
+          Roles never decide meaning — the record never interprets,
+          classifies, promotes, modifies confidence or governs meaning;
+          permissions attach to operations, never meaning (WS-B-3 BP-3,
+          BP-4; AC-B3-8).
+      - id: INV-4
+        rule: >-
+          The record records, never exercises — no field re-runs the
+          declaration, mutates a subject artefact or applies a governance
+          consequence; outcomes are recorded facts, not executable
+          instructions (read-only record discipline; ADR-0124).
+      - id: INV-5
+        rule: >-
+          Role records persist as governance records — never ephemeral (the
+          R-2 pattern, ADR-0129; ADR-0136 D-3, D-4); role information
+          survives replay (AC-B3-10).
+      - id: INV-6
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-43
+
+  - id: FB-GOVERNANCE-ROLE-ASSIGNMENT
+    name: Governance Role Assignment
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0124 (Governance)
+    owning_determination: >-
+      ADR-0124 role model (F:7 §5) with the ADR-0136 D-3/D-4 governance-record
+      persistence posture (R-2 pattern) and the recorded-posture doctrine
+      (ADR-0136 D-11); commissioned for realisation by
+      AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-02 (WS-B-3 M-B3-2
+      Role Assignment Records) as the transformation of Declared Governance
+      Roles into Attributed Governance Facts — who holds a role, who assigned
+      it, why it was assigned and when it was assigned, through replayable
+      governance records (BP-2, BP-2A, BP-2B).
+    derivation_source: >-
+      ADR-0124 role model with the ADR-0136 D-3/D-4 governance-record
+      persistence posture and the recorded-posture doctrine (ADR-0136 D-11);
+      derived field-level by ECOS-F:15 WS-B-3 M-B3-2
+      (AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-02). Every field is
+      traceable to the cited determinations, the WS-B-3 foundational
+      principles BP-1..BP-4 and the addendum principles BP-2/BP-2A/BP-2B;
+      no field is introduced beyond those surfaces.
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        ADR-0124 ratifies no stored assignment record table. The field
+        surface derives from the ratified role taxonomy plus the attributed
+        governance-fact discipline mandated by the WS-B-3 Commission
+        ADDENDUM-02 (BP-2: assignment is a governance fact; BP-2A: attributed,
+        replayable, auditable; BP-2B: who assigned / who received / why /
+        on what basis, answered through persisted state alone) and the
+        ADR-0136 D-3/D-4 persistence posture; every field is traceable and
+        no field is introduced beyond those surfaces.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: >-
+          IR-1 identity field. The assignment record identity is declared,
+          addressable and replayable (DG-08 DP-ID-A; AC-B3-2-2).
+      - name: Role
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Knowledge Curator, Reviewer, Approver, Collection Owner, Governance Officer, Administrator]
+        enum_authority: ADR-0124 role model (F:7 §5), transcribed verbatim.
+        value_rule: >-
+          must be a member of the closed set above (E-ENUM-MEMBERSHIP) and
+          must equal the declared Role of the referenced declared role record
+          (role consistency, AC-B3-2-5).
+        notes: >-
+          The assigned governance role. Vocabulary, never a credential,
+          never an authority grant (C-B3-1; AC-B3-2-6).
+      - name: Declared Role
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FB-GOVERNANCE-ROLE]
+        value_rule: >-
+          RecordReference mapping; exactly one; the referenced declared role
+          record must resolve to an ACTIVE chain at craft (a missing or
+          retired role record is refused typed — assignments bind live
+          declarations, never dangling or retired vocabulary).
+        notes: >-
+          Assignment lineage: every assignment names the declaration it
+          binds to; the chain Declaration → Assignment is reconstructable
+          from persisted records alone (BP-2B; AC-B3-2-9).
+      - name: Assignee
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string — the declared identity of the
+          principal holding the role.
+        notes: >-
+          Who received the assignment (BP-2B). A declared identity reference,
+          never an authenticated principal and never an issued identity
+          (C-B3-3, C-B3-4; AC-B3-2-4 identity consistency).
+      - name: Assigned By
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string — the declared identity of the
+          assigning actor.
+        notes: >-
+          Who assigned the role (BP-2B). Provenance attribution of the
+          assigning actor — never an authority grant, never an
+          authentication record (AC-B3-2-6, AC-B3-2-7).
+      - name: Assigned At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: >-
+          When the assignment was made (BP-2B); grounds the recorded posture
+          — the assignment is recorded, never ambient (ADR-0136 D-11).
+      - name: Assignment Basis
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping naming the assignment's basis — the governing
+          determination or instrument under which the role is assigned and
+          the assignment outcome. The record is a governance record of the
+          assignment itself (the R-2 pattern, ADR-0129; ADR-0136 D-3).
+        notes: >-
+          Why the role was assigned (BP-2B). Recorded content, never an
+          executable instruction: the record never exercises the assignment,
+          never grants authority and never mutates its subject (read-only
+          record discipline; AC-B3-2-6).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only, never
+          semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          Attributed governance fact — the record is attributed (Assigned By,
+          Assignee, Assignment Basis), replayable and auditable (WS-B-3 BP-2,
+          BP-2A; AC-B3-2-1..3); it persists as a governance record, never
+          ephemeral (the R-2 pattern, ADR-0129; ADR-0136 D-3, D-4).
+      - id: INV-2
+        rule: >-
+          Consistency — the assigned Role is a member of the closed ADR-0124
+          role set and equals the declared Role of the referenced declared
+          role record; the Assignee and Assigned By identities are declared,
+          never redefined (AC-B3-2-4, AC-B3-2-5).
+      - id: INV-3
+        rule: >-
+          No authority side-effect — recording an assignment never grants
+          authority, never creates authority automatically, never
+          authenticates a user and never issues an identity (WS-B-3 BP-1;
+          AC-B3-2-6, AC-B3-2-7, AC-B3-2-8; C-B3-1, C-B3-3, C-B3-4;
+          ADR-0124 provenance doctrine).
+      - id: INV-4
+        rule: >-
+          Roles never decide meaning — the record never interprets,
+          classifies, promotes, modifies confidence or governs meaning;
+          permissions attach to operations, never meaning (WS-B-3 BP-3,
+          BP-4; AC-B3-8 posture).
+      - id: INV-5
+        rule: >-
+          The record records, never exercises — no field re-runs the
+          assignment, mutates a subject artefact or applies a governance
+          consequence; outcomes are recorded facts, not executable
+          instructions (read-only record discipline; ADR-0124).
+      - id: INV-6
+        rule: >-
+          Lineage survives replay — the Declaration → Assignment chain is
+          reconstructable from persisted records alone; assignment lineage
+          survives replay (BP-2B; AC-B3-2-9).
+      - id: INV-7
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-44
+
+  - id: FB-GOVERNANCE-AUTHORITY-BINDING
+    name: Governance Authority Binding
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0124 (Governance)
+    owning_determination: >-
+      ADR-0124 role model (F:7 §5) with the ADR-0136 D-3/D-4 governance-record
+      persistence posture (R-2 pattern) and the recorded-posture doctrine
+      (ADR-0136 D-11); commissioned for realisation by
+      AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-03 (WS-B-3 M-B3-3
+      Authority Bindings) as the binding of Declared Governance Roles and
+      Attributed Role Assignment Records to governing operational authority —
+      which role may perform which operation, and nothing more, answered
+      through replayable governance records (Authority = Governance
+      Constraint, never Credential Possession).
+    derivation_source: >-
+      ADR-0124 role model with the ADR-0136 D-3/D-4 governance-record
+      persistence posture and the recorded-posture doctrine (ADR-0136 D-11);
+      derived field-level by ECOS-F:15 WS-B-3 M-B3-3
+      (AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-03). Every field is
+      traceable to the cited determinations, the WS-B-3 foundational
+      principles BP-1..BP-4 and the addendum's authority-binding model and
+      acceptance criteria AC-B3-3-1..10; no field is introduced beyond those
+      surfaces.
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        ADR-0124 ratifies no stored authority-binding record table. The field
+        surface derives from the ratified role taxonomy plus the governance-
+        constraint discipline mandated by the WS-B-3 Commission ADDENDUM-03
+        (Authority = Governance Constraint; a binding answers which role may
+        perform which operation and nothing more — never who may see
+        information, who is authenticated, who is trusted or who owns
+        identity) and the ADR-0136 D-3/D-4 persistence posture; every field
+        is traceable and no field is introduced beyond those surfaces.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: >-
+          IR-1 identity field. The binding record identity is declared,
+          addressable and replayable (DG-08 DP-ID-A; AC-B3-3-1).
+      - name: Role
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Knowledge Curator, Reviewer, Approver, Collection Owner, Governance Officer, Administrator]
+        enum_authority: ADR-0124 role model (F:7 §5), transcribed verbatim.
+        value_rule: >-
+          must be a member of the closed set above (E-ENUM-MEMBERSHIP) and
+          must equal the declared Role of the referenced declared role record
+          (role consistency posture, AC-B3-2-5 lineage).
+        notes: >-
+          The bound governance role. Vocabulary under governance evaluation,
+          never a credential and never authority by possession (WS-B-3 BP-1;
+          Authority = Governance Constraint, ADDENDUM-03 §3).
+      - name: Declared Role
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FB-GOVERNANCE-ROLE]
+        value_rule: >-
+          RecordReference mapping; exactly one; the referenced declared role
+          record must resolve to an ACTIVE chain at craft (a missing or
+          retired role record is refused typed — bindings bind live
+          declarations, never dangling or retired vocabulary).
+        notes: >-
+          Binding lineage: every binding names the declaration it binds to;
+          the chain Declaration → Binding is reconstructable from persisted
+          records alone (AC-B3-3-9).
+      - name: Operation
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Review, Approve, Promote, Reject, Retire, Escalate, Create Event, Create Candidate, Create Engram Candidate, Replay, Re-Evaluate, Role Assignment, Role Revocation, Role Retirement]
+        enum_authority: >-
+          AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-03 §6 operation
+          catalogue, transcribed verbatim (Governance Operations · Runtime
+          Operations · Administrative Operations).
+        value_rule: >-
+          must be a member of the closed set above (E-ENUM-MEMBERSHIP); the
+          operation's declared category (Governance, Runtime or
+          Administrative, ADDENDUM-03 §6) is carried by the governance
+          operation catalogue, never re-declared per binding.
+        notes: >-
+          The operation the role may perform under governance evaluation. A
+          binding answers which role may perform which operation — and
+          nothing more (ADDENDUM-03 §4): it never answers who may see
+          information, who is authenticated, who is trusted or who owns
+          identity.
+      - name: Bound By
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string — the declared identity of the
+          binding actor.
+        notes: >-
+          Who declared the binding (AC-B3-3-2). Provenance attribution of the
+          binding actor — never an authority grant, never an authentication
+          record (AC-B3-3-5).
+      - name: Bound At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: >-
+          When the binding was declared; grounds the recorded posture — the
+          binding is recorded, never ambient (ADR-0136 D-11).
+      - name: Binding Basis
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping naming the binding's basis — the governing
+          determination or instrument under which the role is bound to the
+          operation and the binding outcome. The record is a governance
+          record of the binding itself (the R-2 pattern, ADR-0129; ADR-0136
+          D-3).
+        notes: >-
+          The governance evaluation the binding records (ADDENDUM-03 §3:
+          authority exists only after governance evaluation). Recorded
+          content, never an executable instruction: the record never
+          exercises the binding, never grants a capability and never mutates
+          its subject artefact (read-only record discipline).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only, never
+          semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          Declared governance constraint — the record is attributed (Bound
+          By, Binding Basis), replayable and auditable (WS-B-3 BP-3;
+          AC-B3-3-1..3); it persists as a governance record, never ephemeral
+          (the R-2 pattern, ADR-0129; ADR-0136 D-3, D-4).
+      - id: INV-2
+        rule: >-
+          Consistency — the bound Role is a member of the closed ADR-0124
+          role set and equals the declared Role of the referenced declared
+          role record; the Operation is a member of the closed ADDENDUM-03
+          §6 operation catalogue; the Bound By identity is declared, never
+          redefined (AC-B3-2-5 lineage posture).
+      - id: INV-3
+        rule: >-
+          Governance constraint only — a binding declares a governance
+          constraint, never a credential, capability token, permission grant,
+          authentication record or trust verdict; authority exists only after
+          governance evaluation (ADDENDUM-03 §3; AC-B3-3-5, AC-B3-3-6).
+      - id: INV-4
+        rule: >-
+          Distinction preservation — role assignment remains distinct from
+          authority (AC-B3-3-4); provider identity never becomes authority
+          (AC-B3-3-7); confidence never becomes authority (AC-B3-3-8); the
+          record carries no provider, confidence, authentication, capability
+          or requester-evaluated access surface (AC-B3-3-10).
+      - id: INV-5
+        rule: >-
+          Roles never decide meaning — the binding attaches authority to
+          operations, never meaning (WS-B-3 BP-3, BP-4); it never interprets,
+          classifies, promotes truth, modifies confidence or governs
+          visibility.
+      - id: INV-6
+        rule: >-
+          Lineage survives replay — the Declaration → Binding chain is
+          reconstructable from persisted records alone, and every authority
+          decision evaluated against the binding is reconstructable from
+          persisted records (AC-B3-3-9).
+      - id: INV-7
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-45
+  - id: FB-GOVERNANCE-OPERATION-PERMISSION
+    name: Governance Operation Permission
+    status: field-level-implemented
+    generation: active
+    owning_adr: ADR-0124 (Governance)
+    owning_determination: >-
+      ADR-0124 role model (F:7 §5) with the ADR-0136 D-3/D-4 governance-record
+      persistence posture (R-2 pattern) and the recorded-posture doctrine
+      (ADR-0136 D-11); commissioned for realisation by
+      AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-04 (WS-B-3 M-B3-4
+      Operation Permissions) as the final foundational element of the Option-C
+      chain Role → Role Assignment → Authority Binding → Operation Permission —
+      a permission answers May this assigned role participate in this governance
+      operation? and nothing more, answered through replayable governance
+      records (permissions attach to operations, never meaning).
+    derivation_source: >-
+      ADR-0124 role model with the ADR-0136 D-3/D-4 governance-record
+      persistence posture and the recorded-posture doctrine (ADR-0136 D-11);
+      derived field-level by ECOS-F:15 WS-B-3 M-B3-4
+      (AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-04). Every field is
+      traceable to the cited determinations, the WS-B-3 foundational
+      principles BP-1..BP-4 and the addendum's permission model and
+      acceptance criteria AC-B3-4-1..10; no field is introduced beyond those
+      surfaces.
+    classification:
+      grade: derived-doctrine
+      basis: >-
+        ADR-0124 ratifies no stored operation-permission record table. The
+        field surface derives from the ratified role taxonomy plus the
+        operation-attachment discipline mandated by the WS-B-3 Commission
+        ADDENDUM-04 (permissions attach to operations and never to meaning;
+        a permission answers May this assigned role participate in this
+        governance operation? and nothing more — it is never credential-based,
+        session-based or authentication-based) and the ADR-0136 D-3/D-4
+        persistence posture; every field is traceable and no field is
+        introduced beyond those surfaces.
+    fields:
+      - name: Id
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string
+        notes: >-
+          IR-1 identity field. The permission record identity is declared,
+          addressable and replayable (DG-08 DP-ID-A; AC-B3-4-1).
+      - name: Role
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Knowledge Curator, Reviewer, Approver, Collection Owner, Governance Officer, Administrator]
+        enum_authority: ADR-0124 role model (F:7 §5), transcribed verbatim.
+        value_rule: >-
+          must be a member of the closed set above (E-ENUM-MEMBERSHIP) and
+          must equal the declared Role of the referenced declared role record
+          and of the referenced authority binding (role consistency posture,
+          AC-B3-2-5 lineage; binding-permission consistency AC-B3-4-4).
+        notes: >-
+          The permitted governance role. Vocabulary under governance
+          evaluation, never a credential, never session state and never
+          authentication-based (WS-B-3 BP-1; ADDENDUM-04 §4).
+      - name: Declared Role
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FB-GOVERNANCE-ROLE]
+        value_rule: >-
+          RecordReference mapping; exactly one; the referenced declared role
+          record must resolve to an ACTIVE chain at craft (a missing or
+          retired role record is refused typed — permissions attach to live
+          declarations, never dangling or retired vocabulary).
+        notes: >-
+          Permission lineage: every permission names the declaration it
+          attaches to; the chain Declaration → Binding → Permission is
+          reconstructable from persisted records alone (AC-B3-4-3).
+      - name: Authority Binding
+        type: RecordReference
+        cardinality: exactly-one
+        required: true
+        typed_targets: [FB-GOVERNANCE-AUTHORITY-BINDING]
+        value_rule: >-
+          RecordReference mapping; exactly one; the referenced authority
+          binding must resolve to an ACTIVE chain at craft, and its Role and
+          Operation must equal the permission's Role and Operation
+          (binding-permission consistency, AC-B3-4-4 — a permission realises
+          a declared governance constraint; it never stands alone).
+        notes: >-
+          The binding the permission realises. The permission never grants
+          authority directly: authority remains governance-evaluated through
+          the binding chain (ADDENDUM-04 §11 RAT-B3-4F-5; AC-B3-4-4).
+      - name: Operation
+        type: ClosedEnumValue
+        cardinality: exactly-one
+        required: true
+        carriage: value-carrying
+        enum: [Review, Approve, Promote, Reject, Retire, Escalate, Create Event, Create Candidate, Create Engram Candidate, Replay, Re-Evaluate, Role Assignment, Role Revocation, Role Retirement]
+        enum_authority: >-
+          The closed operation catalogue established by
+          AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-03 §6 and carried
+          by the governance operation catalogue (WS-B-3 M-B3-3 D1); the
+          permission's Operation must equal the referenced binding's Operation
+          (AC-B3-4-4). The ADDENDUM-04 §6 category classification
+          (Governance · Administration · Runtime) is carried by the catalogue
+          and prose, never re-declared per permission.
+        value_rule: >-
+          must be a member of the closed set above (E-ENUM-MEMBERSHIP).
+        notes: >-
+          The governance operation the role may participate in. The permission
+          is operation-scoped (AC-B3-4-4) and never attaches to meaning,
+          confidence, interpretation or visibility (ADDENDUM-04 §3 hard rule;
+          AC-B3-4-5..7).
+      - name: Permitted By
+        type: Identifier
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty scalar string — the declared identity of the
+          permission actor.
+        notes: >-
+          Who declared the permission (AC-B3-4-2). Provenance attribution of
+          the permission actor — never an authority grant, never an
+          authentication record (AC-B3-4-8).
+      - name: Permitted At
+        type: TemporalInstant
+        cardinality: exactly-one
+        required: true
+        value_rule: non-empty temporal instant
+        notes: >-
+          When the permission was declared; grounds the recorded posture — the
+          permission is recorded, never ambient (ADR-0136 D-11).
+      - name: Permission Basis
+        type: StructuredRecord
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          non-empty mapping naming the permission's basis — the governing
+          determination or instrument under which the role is permitted to
+          participate in the operation and the permission outcome. The record
+          is a governance record of the permission itself (the R-2 pattern,
+          ADR-0129; ADR-0136 D-3).
+        notes: >-
+          The governance evaluation the permission records (ADDENDUM-04 §4).
+          Recorded content, never an executable instruction: the record never
+          exercises the permission, never grants a capability and never
+          mutates its subject artefact (read-only record discipline).
+      - name: Metadata
+        type: Metadata
+        cardinality: exactly-one
+        required: true
+        value_rule: >-
+          mapping; may be empty. Operational and carrying metadata only, never
+          semantic (ADR-0140 D-2 Metadata rule).
+    invariants:
+      - id: INV-1
+        rule: >-
+          Declared operational permission — the record is attributed (Permitted
+          By, Permission Basis), replayable and auditable (AC-B3-4-1..3); it
+          persists as a governance record, never ephemeral (the R-2 pattern,
+          ADR-0129; ADR-0136 D-3, D-4).
+      - id: INV-2
+        rule: >-
+          Consistency — the permitted Role is a member of the closed ADR-0124
+          role set and equals the declared Role of the referenced declared role
+          record and of the referenced authority binding; the Operation is a
+          member of the closed operation catalogue and equals the referenced
+          binding's Operation (binding-permission consistency, AC-B3-4-4); the
+          Permitted By identity is declared, never redefined (AC-B3-2-5
+          lineage posture).
+      - id: INV-3
+        rule: >-
+          Governance constraint only — a permission declares an
+          operation-participation constraint, never a credential, capability
+          token, ACL, authentication record, session artefact or trust score;
+          it is never credential-based, session-based or authentication-based
+          (ADDENDUM-04 §4; AC-B3-4-8, AC-B3-4-9).
+      - id: INV-4
+        rule: >-
+          Distinction preservation — a permission never grants authority
+          directly: authority remains governance-evaluated through the
+          referenced binding chain (ADDENDUM-04 §11 RAT-B3-4F-5); provider
+          identity never becomes authority; confidence never becomes
+          authority; the record carries no provider, confidence,
+          authentication, capability, ACL or requester-evaluated access
+          surface (AC-B3-4-10).
+      - id: INV-5
+        rule: >-
+          Permissions never decide meaning — the permission attaches to
+          operations, never meaning (ADDENDUM-04 §3 hard rule; WS-B-3 BP-3,
+          BP-4); it never interprets, classifies truth, alters confidence,
+          changes meaning or governs visibility (AC-B3-4-5..7).
+      - id: INV-6
+        rule: >-
+          Lineage survives replay — the Declaration → Binding → Permission
+          chain is reconstructable from persisted records alone, and every
+          participation decision evaluated against the permission is
+          reconstructable from persisted records (AC-B3-4-1, AC-B3-4-3).
+      - id: INV-7
+        rule: Single canonical identity — exactly one Id field value (IR-1).
+    field_derivation: complete
+    staging_ref: CCR-STAGE-46

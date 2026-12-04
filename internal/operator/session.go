@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 
 	"github.com/chorais/lattice/internal/addressing"
@@ -155,6 +156,21 @@ func (s *Session) Create(class string, r CreateRequest) (store.RecordRef, error)
 			return store.RecordRef{}, err
 		}
 		r.UnderstandingConfidence = conf
+	}
+	if class == ClassGovernanceRoleAssignment {
+		if err := s.roleAssignmentGuard(r); err != nil {
+			return store.RecordRef{}, err
+		}
+	}
+	if class == ClassGovernanceAuthorityBinding {
+		if err := s.authorityBindingGuard(r); err != nil {
+			return store.RecordRef{}, err
+		}
+	}
+	if class == ClassGovernanceOperationPermission {
+		if err := s.operationPermissionGuard(r); err != nil {
+			return store.RecordRef{}, err
+		}
 	}
 	doc, err := CraftCreate(s.Revision(), class, r)
 	if err != nil {
@@ -377,6 +393,378 @@ func (s *Session) engramUnderstandingConfidence(eventID string) (*string, error)
 		return nil, fmt.Errorf("operator: engram understanding confidence event decode %s: %w", ref.String(), err)
 	}
 	return doc.Object.UnderstandingConfidence, nil
+}
+
+// roleAssignmentGuard verifies assignment lineage against the declared role
+// estate before craft (WS-B-3 M-B3-2; BP-2/2A/2B). Three postures are
+// refused typed, matching the FF-4 typed-refusal posture established for
+// engram craft (WS-B-5 M-B5-6): a Declared Role reference that does not
+// resolve (Role Missing), a reference resolving to a retired role chain
+// (Role Retired — DEL-3: retirement is terminal) and a reference whose
+// declared Role diverges from the assigned Role (role consistency,
+// AC-B3-2-5). Assignment lineage (Declaration → Assignment) must be
+// reconstructable from persisted records alone (AC-B3-2-9) — the runtime
+// never repairs, substitutes or infers lineage. A blank reference defers
+// to the craft-hop refusal. Store errors are operational and propagate.
+func (s *Session) roleAssignmentGuard(r CreateRequest) error {
+	if strings.TrimSpace(r.RoleRef) == "" {
+		return nil
+	}
+	roleRef := store.RecordRef{Class: ClassGovernanceRole, ID: r.RoleRef}
+	present, err := s.Store.Exists(roleRef)
+	if err != nil {
+		return fmt.Errorf("operator: role assignment declared role lookup %s: %w", roleRef.String(), err)
+	}
+	if !present {
+		return store.ET1("role-assignment", "", "Declared Role",
+			"the declared role reference "+roleRef.String()+" does not resolve in the estate; "+
+				"assignment against an unresolvable declared role record is refused — assignment lineage "+
+				"(Declaration → Assignment) must be reconstructable from persisted records alone "+
+				"(FF-4 typed refusal; WS-B-3 BP-2B, AC-B3-2-9; M-B3-2)")
+	}
+	_, state, err := s.Layer.CurrentOf(roleRef)
+	if err != nil {
+		return fmt.Errorf("operator: role assignment declared role chain state %s: %w", roleRef.String(), err)
+	}
+	if state != repository.ChainActive {
+		return store.ET1("role-assignment", "", "Declared Role",
+			"the declared role record "+roleRef.String()+" is "+string(state)+"; retirement is terminal "+
+				"(DEL-3) and a retired role can no longer receive assignments (WS-B-3 BP-2; M-B3-2)")
+	}
+	stored, err := s.Store.Retrieve(roleRef)
+	if err != nil {
+		return fmt.Errorf("operator: role assignment declared role retrieval %s: %w", roleRef.String(), err)
+	}
+	var declared struct {
+		Object struct {
+			Role string `yaml:"Role"`
+		} `yaml:"object"`
+	}
+	if err := yaml.Unmarshal(stored, &declared); err != nil {
+		return fmt.Errorf("operator: role assignment declared role decode %s: %w", roleRef.String(), err)
+	}
+	if declared.Object.Role != r.Role {
+		return store.ET1("role-assignment", "", "Role",
+			"assignment Role "+strconv.Quote(r.Role)+" diverges from the declared role record's Role "+
+				strconv.Quote(declared.Object.Role)+" at "+roleRef.String()+"; role consistency between an "+
+				"assignment and its declared role record is mandatory (WS-B-3 AC-B3-2-5; M-B3-2)")
+	}
+	return s.requireNoActiveDuplicateAssignment(r)
+}
+
+// requireNoActiveDuplicateAssignment refuses a second ACTIVE assignment
+// binding the same principal to the same role (WS-B-3 M-B3-2 dark posture:
+// Duplicate Assignment). Role standing changes are recorded as new
+// governance facts through supersession or retirement paths, never by
+// silently re-declaring standing — a duplicate would make "who currently
+// holds this role?" ambiguous (ADR-0133 D-9: ambiguous determinations
+// deny). Retired assignment chains contribute no current records and are
+// skipped. Store errors are operational and propagate.
+func (s *Session) requireNoActiveDuplicateAssignment(r CreateRequest) error {
+	refs, err := s.Layer.EnumerateClass(ClassGovernanceRoleAssignment)
+	if err != nil {
+		return fmt.Errorf("operator: role assignment duplicate enumeration: %w", err)
+	}
+	for _, eref := range refs {
+		_, state, err := s.Layer.CurrentOf(eref)
+		if err != nil {
+			return fmt.Errorf("operator: role assignment duplicate chain state %s: %w", eref.String(), err)
+		}
+		if state != repository.ChainActive {
+			continue
+		}
+		stored, err := s.Store.Retrieve(eref)
+		if err != nil {
+			return fmt.Errorf("operator: role assignment duplicate retrieval %s: %w", eref.String(), err)
+		}
+		var existing struct {
+			Object struct {
+				Assignee string `yaml:"Assignee"`
+				Role     string `yaml:"Role"`
+			} `yaml:"object"`
+		}
+		if err := yaml.Unmarshal(stored, &existing); err != nil {
+			return fmt.Errorf("operator: role assignment duplicate decode %s: %w", eref.String(), err)
+		}
+		if existing.Object.Assignee == r.Assignee && existing.Object.Role == r.Role {
+			return store.ET1("role-assignment", "", "Assignee",
+				"an active role assignment for principal "+strconv.Quote(r.Assignee)+" holding role "+
+					strconv.Quote(r.Role)+" already exists at "+eref.String()+"; duplicate assignment is "+
+					"refused — role standing changes are recorded as new governance facts, never silently "+
+					"re-declared (WS-B-3 BP-2A; M-B3-2)")
+		}
+	}
+	return nil
+}
+
+// authorityBindingGuard verifies binding lineage against the declared role
+// estate before craft (WS-B-3 M-B3-3; ADDENDUM-03). Matching the FF-4
+// typed-refusal posture established for engram and role-assignment craft: a
+// Declared Role reference that does not resolve (Role Missing) is refused
+// typed, a reference resolving to a retired role chain is refused (DEL-3:
+// retirement is terminal; defence-in-depth — the operator surface cannot
+// retire governance-role chains, so the posture is disclosed as unreachable
+// through the commissioned surfaces) and a reference whose declared Role
+// diverges from the bound Role is refused (role consistency, INV-2, AC-B3-2-5
+// lineage posture). Additionally, a second ACTIVE binding for the same Role
+// and Operation is refused: binding standing changes are recorded as new
+// governance facts through supersession or retirement paths, never by
+// silently re-declaring authority — a duplicate would make "which binding
+// governs this role/operation pair?" ambiguous (ADR-0133 D-9: ambiguous
+// determinations deny). Binding lineage (Declaration → Binding) must be
+// reconstructable from persisted records alone (AC-B3-3-9) — the runtime
+// never repairs, substitutes or infers lineage. A blank reference defers to
+// the craft-hop refusal. Store errors are operational and propagate.
+func (s *Session) authorityBindingGuard(r CreateRequest) error {
+	if strings.TrimSpace(r.RoleRef) == "" {
+		return nil
+	}
+	roleRef := store.RecordRef{Class: ClassGovernanceRole, ID: r.RoleRef}
+	present, err := s.Store.Exists(roleRef)
+	if err != nil {
+		return fmt.Errorf("operator: authority binding declared role lookup %s: %w", roleRef.String(), err)
+	}
+	if !present {
+		return store.ET1("authority-binding", "", "Declared Role",
+			"the declared role reference "+roleRef.String()+" does not resolve in the estate; "+
+				"binding against an unresolvable declared role record is refused — binding lineage "+
+				"(Declaration → Binding) must be reconstructable from persisted records alone "+
+				"(FF-4 typed refusal; WS-B-3 AC-B3-3-9; M-B3-3)")
+	}
+	_, state, err := s.Layer.CurrentOf(roleRef)
+	if err != nil {
+		return fmt.Errorf("operator: authority binding declared role chain state %s: %w", roleRef.String(), err)
+	}
+	if state != repository.ChainActive {
+		return store.ET1("authority-binding", "", "Declared Role",
+			"the declared role record "+roleRef.String()+" is "+string(state)+"; retirement is terminal "+
+				"(DEL-3) and a retired role can no longer receive authority bindings (WS-B-3 BP-3; M-B3-3)")
+	}
+	stored, err := s.Store.Retrieve(roleRef)
+	if err != nil {
+		return fmt.Errorf("operator: authority binding declared role retrieval %s: %w", roleRef.String(), err)
+	}
+	var declared struct {
+		Object struct {
+			Role string `yaml:"Role"`
+		} `yaml:"object"`
+	}
+	if err := yaml.Unmarshal(stored, &declared); err != nil {
+		return fmt.Errorf("operator: authority binding declared role decode %s: %w", roleRef.String(), err)
+	}
+	if declared.Object.Role != r.Role {
+		return store.ET1("authority-binding", "", "Role",
+			"binding Role "+strconv.Quote(r.Role)+" diverges from the declared role record's Role "+
+				strconv.Quote(declared.Object.Role)+" at "+roleRef.String()+"; role consistency between a "+
+				"binding and its declared role record is mandatory (WS-B-3 INV-2; M-B3-3)")
+	}
+	return s.requireNoActiveDuplicateBinding(r)
+}
+
+// requireNoActiveDuplicateBinding refuses a second ACTIVE authority binding
+// for the same declared role and operation pair (WS-B-3 M-B3-3 dark posture,
+// ADR-0133 D-9: ambiguous determinations deny). Binding standing changes are
+// recorded as new governance facts through supersession or retirement paths,
+// never by silently re-declaring authority. Retired binding chains
+// contribute no current records and are skipped. Store errors are
+// operational and propagate.
+func (s *Session) requireNoActiveDuplicateBinding(r CreateRequest) error {
+	refs, err := s.Layer.EnumerateClass(ClassGovernanceAuthorityBinding)
+	if err != nil {
+		return fmt.Errorf("operator: authority binding duplicate enumeration: %w", err)
+	}
+	for _, eref := range refs {
+		_, state, err := s.Layer.CurrentOf(eref)
+		if err != nil {
+			return fmt.Errorf("operator: authority binding duplicate chain state %s: %w", eref.String(), err)
+		}
+		if state != repository.ChainActive {
+			continue
+		}
+		stored, err := s.Store.Retrieve(eref)
+		if err != nil {
+			return fmt.Errorf("operator: authority binding duplicate retrieval %s: %w", eref.String(), err)
+		}
+		var existing struct {
+			Object struct {
+				Role      string `yaml:"Role"`
+				Operation string `yaml:"Operation"`
+			} `yaml:"object"`
+		}
+		if err := yaml.Unmarshal(stored, &existing); err != nil {
+			return fmt.Errorf("operator: authority binding duplicate decode %s: %w", eref.String(), err)
+		}
+		if existing.Object.Role == r.Role && existing.Object.Operation == r.Operation {
+			return store.ET1("authority-binding", "", "Operation",
+				"an active authority binding for role "+strconv.Quote(r.Role)+" and operation "+
+					strconv.Quote(r.Operation)+" already exists at "+eref.String()+"; duplicate binding is "+
+					"refused — binding standing changes are recorded as new governance facts, never silently "+
+					"re-declared (WS-B-3 BP-3; ADR-0133 D-9; M-B3-3)")
+		}
+	}
+	return nil
+}
+
+// operationPermissionGuard verifies permission lineage against the declared
+// role and authority-binding estate before craft (WS-B-3 M-B3-4;
+// ADDENDUM-04). Matching the FF-4 typed-refusal posture established for
+// engram, role-assignment and authority-binding craft: a Declared Role or
+// Authority Binding reference that does not resolve is refused typed, a
+// reference resolving to a retired chain is refused (DEL-3: retirement is
+// terminal; defence-in-depth — the operator surface cannot retire
+// governance-role or authority-binding chains, so the posture is disclosed
+// as unreachable through the commissioned surfaces), a declared role whose
+// Role diverges from the permission's Role is refused (role consistency,
+// INV-2 lineage posture) and a referenced binding whose Role or Operation
+// diverges from the permission's is refused (binding-permission
+// consistency, AC-B3-4-4 — a permission realises a declared governance
+// constraint; it never stands alone). Additionally, a second ACTIVE
+// permission for the same Role and Operation pair is refused: permission
+// standing changes are recorded as new governance facts through supersession
+// or retirement paths, never by silently re-declaring participation standing
+// — a duplicate would make "which permission governs this role/operation
+// pair?" ambiguous (ADR-0133 D-9: ambiguous determinations deny).
+// Permission lineage (Declaration → Binding → Permission) must be
+// reconstructable from persisted records alone (AC-B3-4-3) — the runtime
+// never repairs, substitutes or infers lineage. A blank reference defers to
+// the craft-hop refusal. Store errors are operational and propagate.
+func (s *Session) operationPermissionGuard(r CreateRequest) error {
+	if strings.TrimSpace(r.RoleRef) == "" || strings.TrimSpace(r.BindingRef) == "" {
+		return nil
+	}
+	roleRef := store.RecordRef{Class: ClassGovernanceRole, ID: r.RoleRef}
+	present, err := s.Store.Exists(roleRef)
+	if err != nil {
+		return fmt.Errorf("operator: operation permission declared role lookup %s: %w", roleRef.String(), err)
+	}
+	if !present {
+		return store.ET1("operation-permission", "", "Declared Role",
+			"the declared role reference "+roleRef.String()+" does not resolve in the estate; "+
+				"permission against an unresolvable declared role record is refused — permission lineage "+
+				"(Declaration → Binding → Permission) must be reconstructable from persisted records alone "+
+				"(FF-4 typed refusal; WS-B-3 AC-B3-4-3; M-B3-4)")
+	}
+	_, state, err := s.Layer.CurrentOf(roleRef)
+	if err != nil {
+		return fmt.Errorf("operator: operation permission declared role chain state %s: %w", roleRef.String(), err)
+	}
+	if state != repository.ChainActive {
+		return store.ET1("operation-permission", "", "Declared Role",
+			"the declared role record "+roleRef.String()+" is "+string(state)+"; retirement is terminal "+
+				"(DEL-3) and a retired role can no longer receive operation permissions (WS-B-3 BP-3; M-B3-4)")
+	}
+	stored, err := s.Store.Retrieve(roleRef)
+	if err != nil {
+		return fmt.Errorf("operator: operation permission declared role retrieval %s: %w", roleRef.String(), err)
+	}
+	var declared struct {
+		Object struct {
+			Role string `yaml:"Role"`
+		} `yaml:"object"`
+	}
+	if err := yaml.Unmarshal(stored, &declared); err != nil {
+		return fmt.Errorf("operator: operation permission declared role decode %s: %w", roleRef.String(), err)
+	}
+	if declared.Object.Role != r.Role {
+		return store.ET1("operation-permission", "", "Role",
+			"permission Role "+strconv.Quote(r.Role)+" diverges from the declared role record's Role "+
+				strconv.Quote(declared.Object.Role)+" at "+roleRef.String()+"; role consistency between a "+
+				"permission and its declared role record is mandatory (WS-B-3 INV-2; M-B3-4)")
+	}
+	bindingRef := store.RecordRef{Class: ClassGovernanceAuthorityBinding, ID: r.BindingRef}
+	present, err = s.Store.Exists(bindingRef)
+	if err != nil {
+		return fmt.Errorf("operator: operation permission authority binding lookup %s: %w", bindingRef.String(), err)
+	}
+	if !present {
+		return store.ET1("operation-permission", "", "Authority Binding",
+			"the authority binding reference "+bindingRef.String()+" does not resolve in the estate; "+
+				"a permission realises a declared governance constraint and never stands alone — "+
+				"permission lineage must be reconstructable from persisted records alone "+
+				"(FF-4 typed refusal; WS-B-3 AC-B3-4-3/AC-B3-4-4; M-B3-4)")
+	}
+	_, state, err = s.Layer.CurrentOf(bindingRef)
+	if err != nil {
+		return fmt.Errorf("operator: operation permission authority binding chain state %s: %w", bindingRef.String(), err)
+	}
+	if state != repository.ChainActive {
+		return store.ET1("operation-permission", "", "Authority Binding",
+			"the authority binding record "+bindingRef.String()+" is "+string(state)+"; retirement is terminal "+
+				"(DEL-3) and a retired binding can no longer be realised by an operation permission "+
+				"(WS-B-3 BP-3; M-B3-4)")
+	}
+	bindingStored, err := s.Store.Retrieve(bindingRef)
+	if err != nil {
+		return fmt.Errorf("operator: operation permission authority binding retrieval %s: %w", bindingRef.String(), err)
+	}
+	var binding struct {
+		Object struct {
+			Role      string `yaml:"Role"`
+			Operation string `yaml:"Operation"`
+		} `yaml:"object"`
+	}
+	if err := yaml.Unmarshal(bindingStored, &binding); err != nil {
+		return fmt.Errorf("operator: operation permission authority binding decode %s: %w", bindingRef.String(), err)
+	}
+	if binding.Object.Role != r.Role {
+		return store.ET1("operation-permission", "", "Role",
+			"permission Role "+strconv.Quote(r.Role)+" diverges from the referenced authority binding's Role "+
+				strconv.Quote(binding.Object.Role)+" at "+bindingRef.String()+"; a permission realises the "+
+				"binding it references and binding-permission consistency is mandatory "+
+				"(WS-B-3 AC-B3-4-4; ADDENDUM-04 INV-2; M-B3-4)")
+	}
+	if binding.Object.Operation != r.Operation {
+		return store.ET1("operation-permission", "", "Operation",
+			"permission Operation "+strconv.Quote(r.Operation)+" diverges from the referenced authority binding's "+
+				"Operation "+strconv.Quote(binding.Object.Operation)+" at "+bindingRef.String()+"; a permission "+
+				"realises the binding it references and binding-permission consistency is mandatory "+
+				"(WS-B-3 AC-B3-4-4; ADDENDUM-04 INV-2; M-B3-4)")
+	}
+	return s.requireNoActiveDuplicatePermission(r)
+}
+
+// requireNoActiveDuplicatePermission refuses a second ACTIVE operation
+// permission for the same declared role and operation pair (WS-B-3 M-B3-4
+// dark posture, ADR-0133 D-9: ambiguous determinations deny). Permission
+// standing changes are recorded as new governance facts through supersession
+// or retirement paths, never by silently re-declaring participation standing.
+// Retired permission chains contribute no current records and are skipped.
+// Store errors are operational and propagate.
+func (s *Session) requireNoActiveDuplicatePermission(r CreateRequest) error {
+	refs, err := s.Layer.EnumerateClass(ClassGovernanceOperationPermission)
+	if err != nil {
+		return fmt.Errorf("operator: operation permission duplicate enumeration: %w", err)
+	}
+	for _, eref := range refs {
+		_, state, err := s.Layer.CurrentOf(eref)
+		if err != nil {
+			return fmt.Errorf("operator: operation permission duplicate chain state %s: %w", eref.String(), err)
+		}
+		if state != repository.ChainActive {
+			continue
+		}
+		stored, err := s.Store.Retrieve(eref)
+		if err != nil {
+			return fmt.Errorf("operator: operation permission duplicate retrieval %s: %w", eref.String(), err)
+		}
+		var existing struct {
+			Object struct {
+				Role      string `yaml:"Role"`
+				Operation string `yaml:"Operation"`
+			} `yaml:"object"`
+		}
+		if err := yaml.Unmarshal(stored, &existing); err != nil {
+			return fmt.Errorf("operator: operation permission duplicate decode %s: %w", eref.String(), err)
+		}
+		if existing.Object.Role == r.Role && existing.Object.Operation == r.Operation {
+			return store.ET1("operation-permission", "", "Operation",
+				"an active operation permission for role "+strconv.Quote(r.Role)+" and operation "+
+					strconv.Quote(r.Operation)+" already exists at "+eref.String()+"; duplicate permission is "+
+					"refused — permission standing changes are recorded as new governance facts, never silently "+
+					"re-declared (WS-B-3 BP-3; ADR-0133 D-9; M-B3-4)")
+		}
+	}
+	return nil
 }
 
 // deriveID derives a unique identity in the class namespace (store

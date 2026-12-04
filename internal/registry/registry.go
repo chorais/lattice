@@ -12,7 +12,7 @@
 // authority grant, and every report is conditions-never-records — Validate,
 // Reconcile, Audit and Export are strictly read-only and mutate nothing.
 //
-// Register Revision 14 is a governing input sourced from the canonical
+// Register Revision 17 is a governing input sourced from the canonical
 // contract register, never invented (RM-3). The register is never mutated
 // (RM-12); this package performs no register maintenance and edits no
 // register file.
@@ -30,7 +30,7 @@ import (
 // RegisterRevision is the register revision the registry is built against.
 // The registry fails closed if the register source ever moves off this
 // revision (RM-3: sourced, never invented).
-const RegisterRevision = 14
+const RegisterRevision = 18
 
 // Registry-discipline rule labels carried on typed ET-1 refusals (F14-1
 // backlog BL-R-1..BL-R-10). These are registry-surface refusals layered over

@@ -66,20 +66,20 @@ func TestCorpusClassificationIntegrity(t *testing.T) {
 	e := newTestEngine(t)
 	c := e.Corpus()
 	s := c.Stats()
-	if s.Classes != 46 || s.Implemented != 45 || s.Determined != 1 {
-		t.Fatalf("class totals: classes=%d implemented=%d determined=%d, want 46/45/1",
+	if s.Classes != 50 || s.Implemented != 49 || s.Determined != 1 {
+		t.Fatalf("class totals: classes=%d implemented=%d determined=%d, want 50/49/1",
 			s.Classes, s.Implemented, s.Determined)
 	}
-	if s.Invariants != 321 {
-		t.Fatalf("invariants=%d, want 321", s.Invariants)
+	if s.Invariants != 348 {
+		t.Fatalf("invariants=%d, want 348", s.Invariants)
 	}
 	want := map[InvKind]int{
-		KindIdentity:      36,
+		KindIdentity:      40,
 		KindRefNoEmbed:    7,
 		KindEpistemicKey:  4,
 		KindMinimumRefs:   2,
 		KindCorpusUnique:  1,
-		KindDoctrineBound: 271,
+		KindDoctrineBound: 294,
 	}
 	got := map[InvKind]int{
 		KindIdentity: s.Identity, KindRefNoEmbed: s.RefNoEmbed,
@@ -91,8 +91,8 @@ func TestCorpusClassificationIntegrity(t *testing.T) {
 			t.Fatalf("kind %s: got %d, want %d", kind, got[kind], n)
 		}
 	}
-	if s.DirectEvaluated != 50 {
-		t.Fatalf("direct kinds=%d, want 50", s.DirectEvaluated)
+	if s.DirectEvaluated != 54 {
+		t.Fatalf("direct kinds=%d, want 54", s.DirectEvaluated)
 	}
 	// Determinism: identical corpus renders byte-identically.
 	if c.Classification() != c.Classification() {
@@ -105,8 +105,8 @@ func TestCorpusClassificationIntegrity(t *testing.T) {
 			rows++
 		}
 	}
-	if rows != 321 {
-		t.Fatalf("matrix rows=%d, want 321", rows)
+	if rows != 348 {
+		t.Fatalf("matrix rows=%d, want 348", rows)
 	}
 }
 

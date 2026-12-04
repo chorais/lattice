@@ -235,7 +235,7 @@ func TestPackagingMandatoryProvenance(t *testing.T) {
 	if !p.GatePassed || p.GateDiffStatus != "empty" {
 		t.Fatal("gate result not recorded (RT-4)")
 	}
-	if p.RegisterRevision != 14 {
+	if p.RegisterRevision != 18 {
 		t.Fatalf("Register Revision identity not recorded: %d (RT-4; PB-12)", p.RegisterRevision)
 	}
 	if p.Commit == "" || p.Digest != pkg.Digest || p.BuildRole != RoleConfig || p.Time == "" {
@@ -247,7 +247,7 @@ func TestPackagingMandatoryProvenance(t *testing.T) {
 	names := map[string]bool{}
 	for _, e := range p.Estates {
 		names[e.Namespace] = true
-		if e.Digest == "" || e.Revision != 14 {
+		if e.Digest == "" || e.Revision != 18 {
 			t.Fatalf("estate provenance incomplete for %s (PKG-5)", e.Namespace)
 		}
 	}

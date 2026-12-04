@@ -167,7 +167,7 @@ func TestExportImportRoundTrip(t *testing.T) {
 		t.Fatalf("import ref = %s", ref)
 	}
 	// Divergent content refuses.
-	divergent := "revision: 14\ntype: FA-ASSERTION\nobject:\n  Id: asrt-rt-001\n  Statement: divergent\n"
+	divergent := "revision: 17\ntype: FA-ASSERTION\nobject:\n  Id: asrt-rt-001\n  Statement: divergent\n"
 	if _, _, err := s.Import(ClassAssertion, []byte(divergent)); err == nil {
 		t.Fatalf("import of divergent content must refuse (IA-01 §9.3)")
 	}

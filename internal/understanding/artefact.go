@@ -69,7 +69,7 @@ type Path struct {
 
 // New constructs an Understanding Artefact persistence path over the given
 // provider. The register revision must be sourced from the Canonical
-// Contract Register (Revision 14), never invented; the path refuses any
+// Contract Register (Revision 17), never invented; the path refuses any
 // other construction.
 func New(s store.Store, registerRevision int) (*Path, error) {
 	if s == nil {

@@ -1944,7 +1944,7 @@ func validateRegister(src *ContractSource) error {
 	}
 
 	// Registry Seam declaration (ADR-0153; REGISTRY-ARCHITECTURE PL-5 M-L3,
-	// register revision 14): the seam regime must be the exact regime RG-1,
+	// register revision 17): the seam regime must be the exact regime RG-1,
 	// every declared mode must designate its registry authority, the only
 	// reachable resolution-layer failure class is FF-4 (ADR-0153 D-6), and
 	// the reserved registry-mode schemes must not alias any knowledge scheme

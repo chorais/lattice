@@ -82,7 +82,7 @@ func scenarioAssertionDoc(id, statement string, opts map[string]any) []byte {
 		}
 	}
 	doc := map[string]any{
-		"revision": 14,
+		"revision": 18,
 		"type":     "FA-ASSERTION",
 		"object": map[string]any{
 			"Id":                              id,
@@ -130,7 +130,7 @@ func scenarioMustActive(t *testing.T, s *operator.Session, class, id string) {
 // the other), perspectives and a risk lens are created as records, an engram
 // forms over perspective+knowledge. SP-7 gap recorded: the discovery
 // ordering digest is INVARIANT across perspective creation — discovery is
-// perspective-invariant at Register Revision 14.
+// perspective-invariant at Register Revision 17.
 func TestLS1DelayedProject(t *testing.T) {
 	s := scenarioSession(t)
 	// FF-4 (WS-B-5 M-B5-6): the engram craft's declared event reference must
@@ -434,7 +434,7 @@ func TestLS6UnderstandingFormation(t *testing.T) {
 	// resolve — persist the producing event first.
 	persistUnderstandingEvent(t, s, "ue-ls6-001")
 	// SP-8 GAP (recorded): no Signal record class exists at Register
-	// Revision 14 — signals enter as operator acts.
+	// Revision 17 — signals enter as operator acts.
 	if _, err := s.Create(operator.ClassAssertion, operator.CreateRequest{
 		ID:         "ls6-signal-support-volume",
 		Statement:  "Support volume tripled within one release cycle for the addressing workflows.",

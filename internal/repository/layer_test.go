@@ -32,7 +32,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-const registerRevision = 14
+const registerRevision = 18
 
 // opener is one certified provider leg of the test matrix.
 type opener struct {
@@ -104,7 +104,7 @@ func refsToAny(refs []store.RecordRef) []any {
 }
 
 // assertDoc builds a minimal contract-valid FA-ASSERTION document (register
-// revision 14). An empty supersedes list realises the unbound base posture.
+// revision 17). An empty supersedes list realises the unbound base posture.
 func assertDoc(id, statement string, revision int, supersedes []store.RecordRef, metadata map[string]any) []byte {
 	obj := map[string]any{
 		"Id":                              id,
@@ -590,7 +590,7 @@ func TestRegistryModeGates(t *testing.T) {
 
 			// RM-2: an undeclared class is refused with its own typed rule,
 			// independent of the E-* contract namespace (RM-9).
-			unknownClass := []byte("revision: 14\ntype: FA-NOT-DECLARED\nobject:\n  Id: asrt-rep-unknown-001\n")
+			unknownClass := []byte("revision: 17\ntype: FA-NOT-DECLARED\nobject:\n  Id: asrt-rep-unknown-001\n")
 			expectAtomicRefusal(t, gated, before, attempt(gated.Persist(unknownClass)), RuleRegistryClass)
 
 			// RM-1/RM-2 conformance admits.

@@ -20,6 +20,34 @@ const (
 	ClassPerspective = "FA-PERSPECTIVE"
 	ClassLens        = "FA-LENS"
 	ClassEngram      = "FA-ENGRAM"
+	// WS-B-3 M-B3-1 (AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01): the declared
+	// governance role record class. Role surfaces live in the operator
+	// plane; the DM-9 access-path package set is untouched (AC-B3-5).
+	ClassGovernanceRole = "FB-GOVERNANCE-ROLE"
+	// WS-B-3 M-B3-2 (AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-02):
+	// the attributed role assignment record class — the transformation of
+	// declared governance vocabulary into attributed governance facts
+	// (BP-2/2A/2B). Assignment surfaces live in the operator plane too;
+	// the DM-9 access-path package set remains untouched (AC-B3-2-10).
+	ClassGovernanceRoleAssignment = "FB-GOVERNANCE-ROLE-ASSIGNMENT"
+	// WS-B-3 M-B3-3 (AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-03):
+	// the authority binding record class — which declared governance role may
+	// perform which operation, and nothing more (ADDENDUM-03 §4). The binding
+	// is a governance constraint (Authority = Governance Evaluation), never a
+	// credential, capability token, permission grant, authentication record
+	// or trust verdict (INV-3); binding surfaces live in the operator plane
+	// and the DM-9 access-path package set remains untouched (AC-B3-3-10).
+	ClassGovernanceAuthorityBinding = "FB-GOVERNANCE-AUTHORITY-BINDING"
+	// WS-B-3 M-B3-4 (AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-04):
+	// the operation permission record class — the final foundational element
+	// of the Option-C chain Role → Role Assignment → Authority Binding →
+	// Operation Permission. A permission answers May this assigned role
+	// participate in this governance operation? and nothing more: it attaches
+	// to operations, never meaning, and is never credential-based,
+	// session-based or authentication-based (ADDENDUM-04 §3/§4). Permission
+	// surfaces live in the operator plane; the DM-9 access-path package set
+	// remains untouched (AC-B3-4-10).
+	ClassGovernanceOperationPermission = "FB-GOVERNANCE-OPERATION-PERMISSION"
 )
 
 // SchemeForClass maps an operator family name (or full register class) to
@@ -35,6 +63,14 @@ func SchemeForClass(name string) (string, bool) {
 		return ClassLens, true
 	case "engram", ClassEngram:
 		return ClassEngram, true
+	case "role", ClassGovernanceRole:
+		return ClassGovernanceRole, true
+	case "role-assignment", ClassGovernanceRoleAssignment:
+		return ClassGovernanceRoleAssignment, true
+	case "authority-binding", ClassGovernanceAuthorityBinding:
+		return ClassGovernanceAuthorityBinding, true
+	case "operation-permission", ClassGovernanceOperationPermission:
+		return ClassGovernanceOperationPermission, true
 	default:
 		return "", false
 	}
@@ -115,10 +151,88 @@ type CreateRequest struct {
 	// (Session.Create/Update resolve the event document); operators do not
 	// supply it — it is copied verbatim, never invented, never repaired
 	// (PI-1). Nil = Absent (ACM-1..6): a carried "0.0" is a judgement, never
-	// absence. Distinct from Confidence (Engram Confidence, ADR-0122 D-5
+	// never absence. Distinct from Confidence (Engram Confidence, ADR-0122 D-5
 	// Trust Metadata) and from candidate Producer Confidence Recommendation
 	// (DP-DA-G). No additional confidence class is introduced.
 	UnderstandingConfidence *string
+	// WS-B-3 M-B3-1 declared role carriage (BP-1): Role names the declared
+	// governance role from the closed ADR-0124 role model set (F:7 §5) —
+	// declared vocabulary, never a credential, never an authority grant
+	// (AC-B3-9). DeclaredBasis names the declaration's governing basis (a
+	// declaration without a recorded basis would be an unattributed
+	// governance act). DeclaredAt grounds the declared posture (recorded,
+	// never ambient; ADR-0136 D-11); empty uses the canonical corpus
+	// instant (deterministic craft: the runtime never injects wall-clock
+	// time). Only role-class craft consults these fields; all other
+	// families ignore them. Role craft carries no attribution mandate:
+	// roles are declared, not issued, and attribution is M-B3-2 assignment
+	// scope (AC-B3-9 — authority and attribution remain separable).
+	Role          string
+	DeclaredBasis map[string]any
+	DeclaredAt    string
+	// WS-B-3 M-B3-2 role assignment carriage (BP-2/2A/2B): RoleRef names the
+	// declared role record identity the assignment binds to (assignment
+	// lineage: Declaration → Assignment reconstructable from persisted
+	// records alone, BP-2B; AC-B3-2-9). The reference must resolve to an
+	// ACTIVE declared role record whose declared Role equals the assignment
+	// Role (role consistency, AC-B3-2-5) — missing, retired and divergent
+	// references are refused typed (FF-4 typed-refusal posture at the
+	// creation surface). Assignee is the declared identity of the principal
+	// holding the role (who received); AssignedBy is the declared identity
+	// of the assigning actor (who assigned — provenance attribution, never
+	// an authority grant, never an authentication record); AssignmentBasis
+	// records why the role was assigned and on what governing basis.
+	// AssignedAt grounds the recorded posture (ADR-0136 D-11); empty uses
+	// the canonical corpus instant (deterministic craft, never wall-clock).
+	// Assignment records carry attribution — unlike declared role records
+	// (M-B3-1), attribution is the assignment's substance (BP-2A).
+	RoleRef         string
+	Assignee        string
+	AssignedBy      string
+	AssignedAt      string
+	AssignmentBasis map[string]any
+	// WS-B-3 M-B3-3 authority binding carriage (ADDENDUM-03; BP-3): Operation
+	// names the governed operation from the closed ADDENDUM-03 §6 catalogue
+	// (transcribed verbatim into the contract enum); BoundBy is the declared
+	// identity of the binding actor — provenance attribution of who declared
+	// the binding, never an authority grant, never an authentication record
+	// (AC-B3-3-5); BindingBasis records the governing determination under
+	// which the role is bound to the operation (authority exists only after
+	// governance evaluation, ADDENDUM-03 §3). BoundAt grounds the recorded
+	// posture (ADR-0136 D-11); empty uses the canonical corpus instant
+	// (deterministic craft, never wall-clock). Binding records carry no
+	// provider-identity or confidence surface: provider identity never
+	// becomes authority (AC-B3-3-7, RAT-B3-3F-1) and confidence never becomes
+	// authority (AC-B3-3-8, RAT-B3-3F-2) — both are refused typed on the
+	// binding craft path (INV-3/INV-4).
+	Operation    string
+	BoundBy      string
+	BoundAt      string
+	BindingBasis map[string]any
+	// WS-B-3 M-B3-4 operation permission carriage (ADDENDUM-04; BP-3): the
+	// permission realises the referenced authority binding — BindingRef names
+	// the FB-GOVERNANCE-AUTHORITY-BINDING record the permission attaches to
+	// (binding-permission consistency, AC-B3-4-4: the binding's Role and
+	// Operation must equal the permission's, enforced at the session guard).
+	// PermittedBy is the declared identity of the permission actor — provenance
+	// attribution of who declared the permission, never an authority grant,
+	// never an authentication record (AC-B3-4-8). PermissionBasis records the
+	// governing determination under which the role is permitted to participate
+	// in the operation (the permission records a governance evaluation,
+	// ADDENDUM-04 §4). PermittedAt grounds the recorded posture (ADR-0136
+	// D-11); empty uses the canonical corpus instant (deterministic craft,
+	// never wall-clock). RoleRef, Role and Operation are reused from the
+	// binding carriage above. Permission records carry no provider-identity or
+	// confidence surface: provider identity never becomes authority (INV-4,
+	// RAT-B3-4F-5 lineage) and confidence never becomes authority
+	// (AC-B3-4-6, RAT-B3-4F-1) — both are refused typed on the permission
+	// craft path. A permission never grants authority directly: authority
+	// remains governance-evaluated through the binding chain, and the record
+	// carries no authority-grant surface (INV-4; ADDENDUM-04 §11 RAT-B3-4F-5).
+	PermittedBy     string
+	PermittedAt     string
+	PermissionBasis map[string]any
+	BindingRef      string
 }
 
 // envelope is the WP-04 canonical interchange envelope.
@@ -276,6 +390,31 @@ func mark(obj any, marker map[string]any) {
 			o.Metadata = map[string]any{}
 		}
 		o.Metadata["repository-retirement"] = marker
+	case gen.GovernanceRole:
+		if o.Metadata == nil {
+			o.Metadata = map[string]any{}
+		}
+		o.Metadata["repository-retirement"] = marker
+	case gen.GovernanceRoleAssignment:
+		if o.Metadata == nil {
+			o.Metadata = map[string]any{}
+		}
+		o.Metadata["repository-retirement"] = marker
+	case roleAssignmentObject:
+		if o.Metadata == nil {
+			o.Metadata = map[string]any{}
+		}
+		o.Metadata["repository-retirement"] = marker
+	case authorityBindingObject:
+		if o.Metadata == nil {
+			o.Metadata = map[string]any{}
+		}
+		o.Metadata["repository-retirement"] = marker
+	case operationPermissionObject:
+		if o.Metadata == nil {
+			o.Metadata = map[string]any{}
+		}
+		o.Metadata["repository-retirement"] = marker
 	}
 }
 
@@ -409,6 +548,410 @@ type engramObject struct {
 	Lineage                 map[string]any        `yaml:"Lineage"`
 	GeneratedAt             string                `yaml:"Generated At"`
 	Metadata                map[string]any        `yaml:"Metadata"`
+}
+
+// governanceRoles is the closed declared role set (ADR-0124 role model,
+// F:7 §5, transcribed verbatim; WS-B-3 BP-1). No new role may be introduced
+// by any consumer.
+var governanceRoles = []string{
+	"Knowledge Curator",
+	"Reviewer",
+	"Approver",
+	"Collection Owner",
+	"Governance Officer",
+	"Administrator",
+}
+
+// declaredRoleCanonicalInstant is the canonical corpus instant used when the
+// operator does not supply Declared At (deterministic craft: the runtime
+// never injects wall-clock time; same posture as the engram Generated At
+// default).
+const declaredRoleCanonicalInstant = "2026-01-01T00:00:00Z"
+
+// craftGovernanceRole crafts the declared role object (WS-B-3 M-B3-1, BP-1).
+// The refusals are typed ET-1 and fail closed: an unknown role name, an
+// absent declared basis and an empty declared identity are fabrication
+// attempts against the declaration discipline, never repairable — the
+// runtime never invents a role, a basis or a declaration posture (PI-1).
+func craftGovernanceRole(r CreateRequest) (gen.GovernanceRole, error) {
+	if strings.TrimSpace(r.Role) == "" {
+		return gen.GovernanceRole{}, store.ET1("craft", ClassGovernanceRole, "Role",
+			"declared role record carries no Role: roles are declared, never issued "+
+				"(WS-B-3 BP-1; AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01, M-B3-1)")
+	}
+	known := false
+	for _, role := range governanceRoles {
+		if r.Role == role {
+			known = true
+			break
+		}
+	}
+	if !known {
+		return gen.GovernanceRole{}, store.ET1("craft", ClassGovernanceRole, "Role",
+			"role "+strconv.Quote(r.Role)+" is not a member of the closed ADR-0124 role "+
+				"model set (F:7 §5): the taxonomy is closed and no new role may be "+
+				"introduced (WS-B-3 BP-1; E-ENUM-MEMBERSHIP posture)")
+	}
+	if len(r.DeclaredBasis) == 0 {
+		return gen.GovernanceRole{}, store.ET1("craft", ClassGovernanceRole, "Declared Basis",
+			"declared role record carries no Declared Basis: a declaration without a "+
+				"recorded basis is an unattributed governance act and is refused "+
+				"(WS-B-3 BP-1; ADR-0136 D-3/D-11 recorded-posture doctrine)")
+	}
+	declaredAt := r.DeclaredAt
+	if declaredAt == "" {
+		declaredAt = declaredRoleCanonicalInstant
+	}
+	return gen.GovernanceRole{
+		Id:            r.ID,
+		Role:          r.Role,
+		DeclaredBasis: r.DeclaredBasis,
+		DeclaredAt:    declaredAt,
+		Metadata:      map[string]any{},
+	}, nil
+}
+
+// roleAssignmentObject mirrors the FB-GOVERNANCE-ROLE-ASSIGNMENT contract
+// surface with faithful field types: "Declared Role" is a RecordReference
+// mapping (ExactlyOne, typed FB-GOVERNANCE-ROLE), which the generated Go
+// struct types as a scalar string and therefore cannot round-trip (same
+// generated-type posture as the engramObject precedent).
+type roleAssignmentObject struct {
+	Id              string              `yaml:"Id"`
+	Role            string              `yaml:"Role"`
+	DeclaredRole    gen.RecordReference `yaml:"Declared Role"`
+	Assignee        string              `yaml:"Assignee"`
+	AssignedBy      string              `yaml:"Assigned By"`
+	AssignedAt      string              `yaml:"Assigned At"`
+	AssignmentBasis map[string]any      `yaml:"Assignment Basis"`
+	Metadata        map[string]any      `yaml:"Metadata"`
+}
+
+// craftGovernanceRoleAssignment crafts the role assignment record (WS-B-3
+// M-B3-2; AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-02, BP-2/2A/2B).
+// An assignment is an attributed governance fact: it must name who assigned,
+// who received, why and on what basis — every missing attribution surface is
+// refused typed, never defaulted (the runtime never invents an actor, a
+// recipient or a governing basis; PI-1). The assigned Role must be a member
+// of the closed ADR-0124 role model set (BP-1 vocabulary; E-ENUM-MEMBERSHIP).
+// Reference existence, chain state and role consistency against the declared
+// role record are verified at the session boundary (roleAssignmentGuard);
+// this hop refuses only absent carriage.
+func craftGovernanceRoleAssignment(r CreateRequest) (roleAssignmentObject, error) {
+	if strings.TrimSpace(r.Role) == "" {
+		return roleAssignmentObject{}, store.ET1("craft", ClassGovernanceRoleAssignment, "Role",
+			"role assignment carries no Role: an assignment binds a declared governance "+
+				"role and cannot exist without one (WS-B-3 BP-2; M-B3-2)")
+	}
+	known := false
+	for _, role := range governanceRoles {
+		if r.Role == role {
+			known = true
+			break
+		}
+	}
+	if !known {
+		return roleAssignmentObject{}, store.ET1("craft", ClassGovernanceRoleAssignment, "Role",
+			"assigned role "+strconv.Quote(r.Role)+" is not a member of the closed ADR-0124 role "+
+				"model set (F:7 §5): assignments may only bind declared vocabulary and no new role may "+
+				"be introduced by any consumer (WS-B-3 BP-1; E-ENUM-MEMBERSHIP posture)")
+	}
+	if strings.TrimSpace(r.Assignee) == "" {
+		return roleAssignmentObject{}, store.ET1("craft", ClassGovernanceRoleAssignment, "Assignee",
+			"role assignment carries no Assignee: an assignment without a recorded recipient is not "+
+				"an attributable governance fact (WS-B-3 BP-2A, AC-B3-2-1; M-B3-2)")
+	}
+	if strings.TrimSpace(r.AssignedBy) == "" {
+		return roleAssignmentObject{}, store.ET1("craft", ClassGovernanceRoleAssignment, "Assigned By",
+			"role assignment carries no Assigned By: an assignment without a recorded assigning actor "+
+				"is an unattributed governance act and is refused (WS-B-3 BP-2A, AC-B3-2-1; M-B3-2)")
+	}
+	if len(r.AssignmentBasis) == 0 {
+		return roleAssignmentObject{}, store.ET1("craft", ClassGovernanceRoleAssignment, "Assignment Basis",
+			"role assignment carries no Assignment Basis: an assignment without a recorded governing "+
+				"basis cannot answer why the role was assigned (WS-B-3 BP-2B; ADR-0136 D-3/D-11 "+
+				"recorded-posture doctrine)")
+	}
+	if strings.TrimSpace(r.RoleRef) == "" {
+		return roleAssignmentObject{}, store.ET1("craft", ClassGovernanceRoleAssignment, "Declared Role",
+			"role assignment carries no Declared Role reference: assignment lineage "+
+				"(Declaration → Assignment) must be reconstructable from persisted records alone "+
+				"(WS-B-3 BP-2B, AC-B3-2-9; M-B3-2)")
+	}
+	assignedAt := r.AssignedAt
+	if assignedAt == "" {
+		assignedAt = declaredRoleCanonicalInstant
+	}
+	return roleAssignmentObject{
+		Id:              r.ID,
+		Role:            r.Role,
+		DeclaredRole:    ref(ClassGovernanceRole, r.RoleRef),
+		Assignee:        r.Assignee,
+		AssignedBy:      r.AssignedBy,
+		AssignedAt:      assignedAt,
+		AssignmentBasis: nonNilMap(r.AssignmentBasis),
+		Metadata:        map[string]any{},
+	}, nil
+}
+
+// governanceOperations is the closed operation catalogue of
+// AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-03 §6, transcribed
+// verbatim (Governance Operations · Runtime Operations · Administrative
+// Operations). The catalogue is closed: bindings may only bind declared
+// operations and no new operation may be introduced by any consumer
+// (E-ENUM-MEMBERSHIP posture). The operation's declared category is carried
+// by this catalogue and the governance operation review record, never
+// re-declared per binding (contract field derivation).
+var governanceOperations = []string{
+	"Review", "Approve", "Promote", "Reject", "Retire", "Escalate",
+	"Create Event", "Create Candidate", "Create Engram Candidate",
+	"Replay", "Re-Evaluate",
+	"Role Assignment", "Role Revocation", "Role Retirement",
+}
+
+// authorityBindingObject mirrors the FB-GOVERNANCE-AUTHORITY-BINDING contract
+// surface with faithful field types: "Declared Role" is a RecordReference
+// mapping (ExactlyOne, typed FB-GOVERNANCE-ROLE), which the generated Go
+// struct types as a scalar string and therefore cannot round-trip (same
+// generated-type posture as the engramObject and roleAssignmentObject
+// precedents).
+type authorityBindingObject struct {
+	Id           string              `yaml:"Id"`
+	Role         string              `yaml:"Role"`
+	DeclaredRole gen.RecordReference `yaml:"Declared Role"`
+	Operation    string              `yaml:"Operation"`
+	BoundBy      string              `yaml:"Bound By"`
+	BoundAt      string              `yaml:"Bound At"`
+	BindingBasis map[string]any      `yaml:"Binding Basis"`
+	Metadata     map[string]any      `yaml:"Metadata"`
+}
+
+// craftGovernanceAuthorityBinding crafts the authority binding record
+// (WS-B-3 M-B3-3; AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-03).
+// A binding is a governance constraint: it records which declared role may
+// perform which operation after governance evaluation, and nothing more
+// (ADDENDUM-03 §4). Every missing carriage surface is refused typed, never
+// defaulted (the runtime never invents a role, an operation, a binding
+// actor or a governing basis; PI-1). The bound Role must be a member of the
+// closed ADR-0124 role set and the Operation a member of the closed §6
+// catalogue (INV-2, E-ENUM-MEMBERSHIP). Provider identity and confidence
+// are refused outright on the binding path: provider identity never becomes
+// authority (AC-B3-3-7, RAT-B3-3F-1) and confidence never becomes authority
+// (AC-B3-3-8, RAT-B3-3F-2) — a binding carrying either surface would be an
+// authority leak (INV-3/INV-4). Reference existence, chain state and role
+// consistency against the declared role record are verified at the session
+// boundary (authorityBindingGuard); this hop refuses only absent carriage.
+func craftGovernanceAuthorityBinding(r CreateRequest) (authorityBindingObject, error) {
+	if strings.TrimSpace(r.Role) == "" {
+		return authorityBindingObject{}, store.ET1("craft", ClassGovernanceAuthorityBinding, "Role",
+			"authority binding carries no Role: a binding binds a declared governance "+
+				"role and cannot exist without one (WS-B-3 BP-3; M-B3-3)")
+	}
+	knownRole := false
+	for _, role := range governanceRoles {
+		if r.Role == role {
+			knownRole = true
+			break
+		}
+	}
+	if !knownRole {
+		return authorityBindingObject{}, store.ET1("craft", ClassGovernanceAuthorityBinding, "Role",
+			"bound role "+strconv.Quote(r.Role)+" is not a member of the closed ADR-0124 role "+
+				"model set (F:7 §5): bindings may only bind declared vocabulary and no new role may "+
+				"be introduced by any consumer (WS-B-3 BP-1; E-ENUM-MEMBERSHIP posture)")
+	}
+	if strings.TrimSpace(r.Operation) == "" {
+		return authorityBindingObject{}, store.ET1("craft", ClassGovernanceAuthorityBinding, "Operation",
+			"authority binding carries no Operation: a binding answers which role may perform "+
+				"which operation and cannot exist without one (WS-B-3 BP-3; M-B3-3)")
+	}
+	knownOperation := false
+	for _, op := range governanceOperations {
+		if r.Operation == op {
+			knownOperation = true
+			break
+		}
+	}
+	if !knownOperation {
+		return authorityBindingObject{}, store.ET1("craft", ClassGovernanceAuthorityBinding, "Operation",
+			"bound operation "+strconv.Quote(r.Operation)+" is not a member of the closed "+
+				"ADDENDUM-03 §6 operation catalogue: bindings may only bind declared operations "+
+				"and no new operation may be introduced by any consumer (WS-B-3 BP-3; "+
+				"E-ENUM-MEMBERSHIP posture)")
+	}
+	if strings.TrimSpace(r.ProviderIdentity) != "" {
+		return authorityBindingObject{}, store.ET1("craft", ClassGovernanceAuthorityBinding, "Provider Identity",
+			"authority binding carries a Provider Identity surface: provider identity is provenance, "+
+				"never authority (DP-ID-C) and a binding is a governance constraint, never a provider "+
+				"authority grant — the surface is refused fail-closed (WS-B-3 AC-B3-3-7; RAT-B3-3F-1)")
+	}
+	if strings.TrimSpace(r.Confidence) != "" {
+		return authorityBindingObject{}, store.ET1("craft", ClassGovernanceAuthorityBinding, "Confidence",
+			"authority binding carries a Confidence surface: confidence never becomes authority "+
+				"(D13; IA-07 §8.3) and a binding is a governance constraint, never a confidence-derived "+
+				"grant — the surface is refused fail-closed (WS-B-3 AC-B3-3-8; RAT-B3-3F-2)")
+	}
+	if strings.TrimSpace(r.BoundBy) == "" {
+		return authorityBindingObject{}, store.ET1("craft", ClassGovernanceAuthorityBinding, "Bound By",
+			"authority binding carries no Bound By: a binding without a recorded binding actor "+
+				"is an unattributed governance act and is refused (WS-B-3 AC-B3-3-2; M-B3-3)")
+	}
+	if len(r.BindingBasis) == 0 {
+		return authorityBindingObject{}, store.ET1("craft", ClassGovernanceAuthorityBinding, "Binding Basis",
+			"authority binding carries no Binding Basis: authority exists only after governance "+
+				"evaluation and a binding without a recorded governing basis records no evaluation "+
+				"(WS-B-3 ADDENDUM-03 §3; ADR-0136 D-3/D-11 recorded-posture doctrine)")
+	}
+	if strings.TrimSpace(r.RoleRef) == "" {
+		return authorityBindingObject{}, store.ET1("craft", ClassGovernanceAuthorityBinding, "Declared Role",
+			"authority binding carries no Declared Role reference: binding lineage "+
+				"(Declaration → Binding) must be reconstructable from persisted records alone "+
+				"(WS-B-3 AC-B3-3-9; M-B3-3)")
+	}
+	boundAt := r.BoundAt
+	if boundAt == "" {
+		boundAt = declaredRoleCanonicalInstant
+	}
+	return authorityBindingObject{
+		Id:           r.ID,
+		Role:         r.Role,
+		DeclaredRole: ref(ClassGovernanceRole, r.RoleRef),
+		Operation:    r.Operation,
+		BoundBy:      r.BoundBy,
+		BoundAt:      boundAt,
+		BindingBasis: nonNilMap(r.BindingBasis),
+		Metadata:     map[string]any{},
+	}, nil
+}
+
+// craftGovernanceOperationPermission crafts the operation permission record
+// (WS-B-3 M-B3-4; AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-04).
+// A permission is a declared, attributed, replayable, auditable governance
+// record answering one question — may this assigned role participate in
+// this governance operation? — and nothing more (ADDENDUM-04 §4). Every
+// missing carriage surface is refused typed, never defaulted (the runtime
+// never invents a role, an operation, a permission actor, a governing basis
+// or a lineage reference; PI-1). The permitted Role must be a member of the
+// closed ADR-0124 role set and the Operation a member of the closed §6
+// catalogue (INV-2, E-ENUM-MEMBERSHIP). Provider identity and confidence
+// are refused outright on the permission path: a permission never carries a
+// provider, confidence, authentication, capability, ACL or requester-evaluated
+// access surface (INV-4; AC-B3-4-6, AC-B3-4-10; RAT-B3-4F-1). The permission
+// never grants authority directly: authority remains governance-evaluated
+// through the referenced binding chain (INV-4; RAT-B3-4F-5), and the record
+// structurally carries no authority-grant field. Reference existence, chain
+// state, role consistency and binding-permission consistency are verified at
+// the session boundary (operationPermissionGuard); this hop refuses only
+// absent carriage.
+func craftGovernanceOperationPermission(r CreateRequest) (operationPermissionObject, error) {
+	if strings.TrimSpace(r.Role) == "" {
+		return operationPermissionObject{}, store.ET1("craft", ClassGovernanceOperationPermission, "Role",
+			"operation permission carries no Role: a permission permits a declared governance "+
+				"role and cannot exist without one (WS-B-3 BP-3; M-B3-4)")
+	}
+	knownRole := false
+	for _, role := range governanceRoles {
+		if r.Role == role {
+			knownRole = true
+			break
+		}
+	}
+	if !knownRole {
+		return operationPermissionObject{}, store.ET1("craft", ClassGovernanceOperationPermission, "Role",
+			"permitted role "+strconv.Quote(r.Role)+" is not a member of the closed ADR-0124 role "+
+				"model set (F:7 §5): permissions may only permit declared vocabulary and no new role may "+
+				"be introduced by any consumer (WS-B-3 BP-1; E-ENUM-MEMBERSHIP posture; M-B3-4)")
+	}
+	if strings.TrimSpace(r.Operation) == "" {
+		return operationPermissionObject{}, store.ET1("craft", ClassGovernanceOperationPermission, "Operation",
+			"operation permission carries no Operation: a permission answers which role may "+
+				"participate in which operation and cannot exist without one (WS-B-3 BP-3; M-B3-4)")
+	}
+	knownOperation := false
+	for _, op := range governanceOperations {
+		if r.Operation == op {
+			knownOperation = true
+			break
+		}
+	}
+	if !knownOperation {
+		return operationPermissionObject{}, store.ET1("craft", ClassGovernanceOperationPermission, "Operation",
+			"permitted operation "+strconv.Quote(r.Operation)+" is not a member of the closed "+
+				"ADDENDUM-03 §6 operation catalogue: permissions may only permit declared operations "+
+				"and no new operation may be introduced by any consumer (WS-B-3 BP-3; "+
+				"E-ENUM-MEMBERSHIP posture; M-B3-4)")
+	}
+	if strings.TrimSpace(r.ProviderIdentity) != "" {
+		return operationPermissionObject{}, store.ET1("craft", ClassGovernanceOperationPermission, "Provider Identity",
+			"operation permission carries a Provider Identity surface: provider identity is provenance, "+
+				"never authority (DP-ID-C) and a permission is an operation-participation constraint, "+
+				"never a provider authority grant — the surface is refused fail-closed "+
+				"(WS-B-3 ADDENDUM-04 INV-4; AC-B3-4-10; M-B3-4)")
+	}
+	if strings.TrimSpace(r.Confidence) != "" {
+		return operationPermissionObject{}, store.ET1("craft", ClassGovernanceOperationPermission, "Confidence",
+			"operation permission carries a Confidence surface: permissions never influence "+
+				"confidence (WS-B-3 AC-B3-4-6; RAT-B3-4F-1) and a permission is a governance record, "+
+				"never a confidence-derived grant — the surface is refused fail-closed "+
+				"(WS-B-3 ADDENDUM-04 INV-4/INV-5; M-B3-4)")
+	}
+	if strings.TrimSpace(r.PermittedBy) == "" {
+		return operationPermissionObject{}, store.ET1("craft", ClassGovernanceOperationPermission, "Permitted By",
+			"operation permission carries no Permitted By: a permission without a recorded "+
+				"permission actor is an unattributed governance act and is refused "+
+				"(WS-B-3 AC-B3-4-2; M-B3-4)")
+	}
+	if len(r.PermissionBasis) == 0 {
+		return operationPermissionObject{}, store.ET1("craft", ClassGovernanceOperationPermission, "Permission Basis",
+			"operation permission carries no Permission Basis: a permission records a governance "+
+				"evaluation (ADDENDUM-04 §4) and a permission without a recorded governing basis "+
+				"records none (WS-B-3 ADR-0136 D-3/D-11 recorded-posture doctrine; M-B3-4)")
+	}
+	if strings.TrimSpace(r.RoleRef) == "" {
+		return operationPermissionObject{}, store.ET1("craft", ClassGovernanceOperationPermission, "Declared Role",
+			"operation permission carries no Declared Role reference: permission lineage "+
+				"(Declaration → Binding → Permission) must be reconstructable from persisted records "+
+				"alone (WS-B-3 AC-B3-4-3; M-B3-4)")
+	}
+	if strings.TrimSpace(r.BindingRef) == "" {
+		return operationPermissionObject{}, store.ET1("craft", ClassGovernanceOperationPermission, "Authority Binding",
+			"operation permission carries no Authority Binding reference: a permission realises a "+
+				"declared governance constraint and never stands alone — authority remains "+
+				"governance-evaluated through the binding chain (WS-B-3 AC-B3-4-4; ADDENDUM-04 INV-4; M-B3-4)")
+	}
+	permittedAt := r.PermittedAt
+	if permittedAt == "" {
+		permittedAt = declaredRoleCanonicalInstant
+	}
+	return operationPermissionObject{
+		Id:               r.ID,
+		Role:             r.Role,
+		DeclaredRole:     ref(ClassGovernanceRole, r.RoleRef),
+		AuthorityBinding: ref(ClassGovernanceAuthorityBinding, r.BindingRef),
+		Operation:        r.Operation,
+		PermittedBy:      r.PermittedBy,
+		PermittedAt:      permittedAt,
+		PermissionBasis:  nonNilMap(r.PermissionBasis),
+		Metadata:         map[string]any{},
+	}, nil
+}
+
+// operationPermissionObject mirrors the FB-GOVERNANCE-OPERATION-PERMISSION
+// contract surface with faithful field types: "Declared Role" and "Authority
+// Binding" are RecordReference mappings (ExactlyOne, typed
+// FB-GOVERNANCE-ROLE / FB-GOVERNANCE-AUTHORITY-BINDING), which the generated
+// Go struct types as scalar strings and therefore cannot round-trip (same
+// generated-type posture as the authorityBindingObject precedent).
+type operationPermissionObject struct {
+	Id               string              `yaml:"Id"`
+	Role             string              `yaml:"Role"`
+	DeclaredRole     gen.RecordReference `yaml:"Declared Role"`
+	AuthorityBinding gen.RecordReference `yaml:"Authority Binding"`
+	Operation        string              `yaml:"Operation"`
+	PermittedBy      string              `yaml:"Permitted By"`
+	PermittedAt      string              `yaml:"Permitted At"`
+	PermissionBasis  map[string]any      `yaml:"Permission Basis"`
+	Metadata         map[string]any      `yaml:"Metadata"`
 }
 
 // craftObject crafts the family object with corpus-faithful defaults. Every
@@ -559,6 +1102,14 @@ func craftObject(class string, r CreateRequest) (any, error) {
 			GeneratedAt:             "2026-01-01T00:00:00Z",
 			Metadata:                map[string]any{},
 		}, nil
+	case ClassGovernanceRole:
+		return craftGovernanceRole(r)
+	case ClassGovernanceRoleAssignment:
+		return craftGovernanceRoleAssignment(r)
+	case ClassGovernanceAuthorityBinding:
+		return craftGovernanceAuthorityBinding(r)
+	case ClassGovernanceOperationPermission:
+		return craftGovernanceOperationPermission(r)
 	default:
 		return nil, fmt.Errorf("operator: family %q is not a lifecycle-realised class", class)
 	}

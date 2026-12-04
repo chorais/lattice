@@ -103,8 +103,8 @@ func loadFndCorpusIndex(t *testing.T) fndCorpusIndex {
 		idx.Estate.Corpus != "foundation" {
 		t.Fatalf("corpus index provenance mismatch: %+v", idx.Estate)
 	}
-	if idx.Estate.PinnedRegister != 14 {
-		t.Fatalf("corpus index is not pinned to Register Revision 14: %+v", idx.Estate)
+	if idx.Estate.PinnedRegister != 18 {
+		t.Fatalf("corpus index is not pinned to Register Revision 17: %+v", idx.Estate)
 	}
 	if len(idx.Fixtures) == 0 {
 		t.Fatalf("corpus index lists no fixtures")

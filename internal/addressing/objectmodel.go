@@ -211,7 +211,7 @@ func RoutedOverlay() []RoutedItem {
 			Object:    "Memory",
 			Addendum:  "Knowledge Family object",
 			Status:    "unroutable",
-			Direction: "No declared lattice record class named Memory exists in Register Revision 14; the object cannot be mapped without a record-model amendment (RM-12/CR-8). Routed to Authority.",
+			Direction: "No declared lattice record class named Memory exists in Register Revision 17; the object cannot be mapped without a record-model amendment (RM-12/CR-8). Routed to Authority.",
 		},
 		{
 			Object:    "Recorded Artefact",

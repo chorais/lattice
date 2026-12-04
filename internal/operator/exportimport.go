@@ -36,7 +36,7 @@ func (s *Session) Export(class, id string) (ExportEnvelope, error) {
 		return ExportEnvelope{}, fmt.Errorf("operator: export %s/%s: chain state is %s; retired identities name no active object and their content is withheld (VG-2)", class, id, st.State)
 	}
 	if len(st.Document) == 0 {
-		return ExportEnvelope{}, fmt.Errorf("operator: export %s/%s: content is withheld by the B-7 visibility gate (VG-2 fail-closed plane); the record is located and ACTIVE but its content is not deliverable at access under the certified behaviour estate (B-7 access behaviour is declared for FA-ASSERTION and FA-COLLECTION at Register Revision 14) — export is refused fail-closed", class, id)
+		return ExportEnvelope{}, fmt.Errorf("operator: export %s/%s: content is withheld by the B-7 visibility gate (VG-2 fail-closed plane); the record is located and ACTIVE but its content is not deliverable at access under the certified behaviour estate (B-7 access behaviour is declared for FA-ASSERTION and FA-COLLECTION at Register Revision 17) — export is refused fail-closed", class, id)
 	}
 	// The envelope names the current record of the resolved identity —
 	// the chain tip after supersession (UPS-8) — not the requested base.

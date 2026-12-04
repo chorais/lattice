@@ -234,7 +234,7 @@ func TestOperatorStatusDoctorGolden(t *testing.T) {
 	if !strings.Contains(out, "STATUS: provider filesystem") {
 		t.Fatalf("status provider posture missing: %s", out)
 	}
-	if !strings.Contains(out, "STATUS: register revision 14 (RM-3)") {
+	if !strings.Contains(out, "STATUS: register revision 18 (RM-3)") {
 		t.Fatalf("status register revision missing: %s", out)
 	}
 	if !strings.Contains(out, "estate total 1 active addressable records") {
@@ -245,7 +245,7 @@ func TestOperatorStatusDoctorGolden(t *testing.T) {
 	if !strings.Contains(out, "DOCTOR: PASS — provider, seam, resolver, topology and fidelity estate healthy") {
 		t.Fatalf("doctor did not pass: %s", out)
 	}
-	if !strings.Contains(out, "DOCTOR: PASS — registry seam constructed (register revision 14 in force, RM-3)") {
+	if !strings.Contains(out, "DOCTOR: PASS — registry seam constructed (register revision 18 in force, RM-3)") {
 		t.Fatalf("doctor seam step missing: %s", out)
 	}
 

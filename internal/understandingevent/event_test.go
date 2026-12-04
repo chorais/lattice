@@ -695,12 +695,12 @@ func TestLifecycleVocabulary(t *testing.T) {
 // never success-shaped results.
 func TestEnvelopeDecodeTypedRefusals(t *testing.T) {
 	t.Run("non-event payload refused", func(t *testing.T) {
-		data := []byte("revision: 14\ntype: FA-ASSERTION\nobject:\n  Id: fa-assertion-000\n")
+		data := []byte("revision: 17\ntype: FA-ASSERTION\nobject:\n  Id: fa-assertion-000\n")
 		_, err := DecodeEnvelope(data)
 		wantTyped(t, err, "non-event payload")
 	})
 	t.Run("absent type refused", func(t *testing.T) {
-		data := []byte("revision: 14\nobject: {}\n")
+		data := []byte("revision: 17\nobject: {}\n")
 		_, err := DecodeEnvelope(data)
 		wantTyped(t, err, "absent type")
 	})

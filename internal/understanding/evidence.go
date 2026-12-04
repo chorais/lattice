@@ -74,7 +74,7 @@ func ReplayEvidenceE1(report ReplayReport) (EvidenceItem, error) {
 
 // ResolutionEvidenceE2 builds E-2 (resolution-bearing trace corpus): trace
 // evidence that replay/use paths exercise resolution-bearing references
-// resolved at the pinned revision (14) through the Registry Seam —
+// resolved at the pinned revision (17) through the Registry Seam —
 // evidence-of-exercise with no resolution outcome persisted (INV-8-20).
 func ResolutionEvidenceE2(resolutions []ResolutionTrace) (EvidenceItem, error) {
 	if len(resolutions) == 0 {
@@ -95,7 +95,7 @@ func ResolutionEvidenceE2(resolutions []ResolutionTrace) (EvidenceItem, error) {
 		Element:   "Resolution-bearing trace corpus",
 		Witnesses: "INV-8-20; M6-7 continuity; DP-5-5-b",
 		Observation: map[string]any{
-			"pinned_revision":   14,
+			"pinned_revision":   17,
 			"trace_count":       len(resolutions),
 			"traces":            traces,
 			"outcome_persisted": false,
@@ -291,7 +291,7 @@ func BoundaryEvidenceEB4(report ReplayReport) (EvidenceItem, error) {
 // BoundaryEvidenceEB5 builds EB-5 (typed-reference linkage): all external
 // linkage is typed L2 (INV-8-18), with no persisted discovery expression
 // (INV-8-19) and no persisted locator or cached resolution (INV-8-20);
-// resolution at use through the seam at Revision 14.
+// resolution at use through the seam at Revision 17.
 func BoundaryEvidenceEB5(a gen.Understanding) (EvidenceItem, error) {
 	if err := checkReferences(a); err != nil {
 		return EvidenceItem{}, store.ET1("evidence", "", "", "EB-5 preconditions violated: "+err.Error())
@@ -305,7 +305,7 @@ func BoundaryEvidenceEB5(a gen.Understanding) (EvidenceItem, error) {
 			"discovery_expression_persisted": false,
 			"persisted_locator":              false,
 			"cached_resolution":              false,
-			"resolution_regime":              "RG-1 at Revision 14",
+			"resolution_regime":              "RG-1 at Revision 17",
 		},
 	}, nil
 }
