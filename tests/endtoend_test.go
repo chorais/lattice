@@ -132,9 +132,10 @@ func runEndToEnd(t *testing.T, spec, dstSpec invocation.ProviderSpec) {
 		t.Fatalf("E2E-1 %s lens create: %v", spec.Name, err)
 	}
 	if _, err := s.Create(operator.ClassEngram, operator.CreateRequest{
-		ID:             "sample-engram",
-		PerspectiveRef: "sample-perspective",
-		KnowledgeRef:   "sample-assertion",
+		ID:                 "sample-engram",
+		PerspectiveRef:     "sample-perspective",
+		KnowledgeRef:       "sample-assertion",
+		UnderstandingEvent: "ue-e2e-001",
 	}); err != nil {
 		t.Fatalf("E2E-1 %s engram create: %v", spec.Name, err)
 	}

@@ -6,11 +6,13 @@ import (
 	"os"
 
 	"github.com/chorais/lattice/internal/addressing"
+	gen "github.com/chorais/lattice/internal/contract/gen"
 	"github.com/chorais/lattice/internal/invocation"
 	"github.com/chorais/lattice/internal/registergen"
 	"github.com/chorais/lattice/internal/registryseam"
 	"github.com/chorais/lattice/internal/repository"
 	"github.com/chorais/lattice/internal/store"
+	"gopkg.in/yaml.v3"
 )
 
 // Session is one opened operator session: a certified provider store, the
@@ -156,16 +158,24 @@ func (s *Session) Update(class, id string, r CreateRequest) (store.RecordRef, Ou
 
 // Retire crafts a tombstone and retires the chain identity (DEL-1..4).
 // Retirement is terminal (DEL-3): the tombstone binds the whole chain and
-// retired chains contribute no current records.
+// retired chains contribute no current records. For engrams the tombstone
+// carries the target record's own Understanding Event reference (extracted
+// from the stored document), never a craft-time placeholder (DP-UE-E/F,
+// WS-B-4 M-B4-6 runtime cutover).
 func (s *Session) Retire(class, id string) (store.RecordRef, error) {
-	if _, _, err := s.Layer.CurrentOf(store.RecordRef{Class: class, ID: id}); err != nil {
+	tip, _, err := s.Layer.CurrentOf(store.RecordRef{Class: class, ID: id})
+	if err != nil {
+		return store.RecordRef{}, fmt.Errorf("operator: retire %s/%s: %w", class, id, err)
+	}
+	eventRef, err := s.understandingEventOf(class, tip)
+	if err != nil {
 		return store.RecordRef{}, fmt.Errorf("operator: retire %s/%s: %w", class, id, err)
 	}
 	tombstoneID, err := s.deriveID(class, id+"-tomb")
 	if err != nil {
 		return store.RecordRef{}, err
 	}
-	doc, err := CraftTombstone(s.Revision(), class, tombstoneID, id)
+	doc, err := CraftTombstone(s.Revision(), class, tombstoneID, id, eventRef)
 	if err != nil {
 		return store.RecordRef{}, err
 	}
@@ -174,6 +184,43 @@ func (s *Session) Retire(class, id string) (store.RecordRef, error) {
 		return store.RecordRef{}, fmt.Errorf("operator: retire %s/%s: %w", class, id, err)
 	}
 	return ref, nil
+}
+
+// understandingEventOf discloses the Understanding Event identifier carried
+// by a stored engram document (empty for every other family). The tombstone
+// carries the retired record's own recorded event reference — provenance
+// preserved, never fabricated and never the retired placeholder. The stored
+// document may render the reference either as the craft-path mapping
+// (target_class/identifier) or as the generated contract's scalar string;
+// both shapes are decoded.
+func (s *Session) understandingEventOf(class string, tip store.RecordRef) (string, error) {
+	if class != ClassEngram {
+		return "", nil
+	}
+	stored, err := s.Store.Retrieve(tip)
+	if err != nil {
+		return "", fmt.Errorf("engram target record retrieval: %w", err)
+	}
+	var doc struct {
+		Object struct {
+			UnderstandingEvent yaml.Node `yaml:"Understanding Event"`
+		} `yaml:"object"`
+	}
+	if err := yaml.Unmarshal(stored, &doc); err != nil {
+		return "", fmt.Errorf("engram target document decode: %w", err)
+	}
+	node := doc.Object.UnderstandingEvent
+	if node.Kind == yaml.ScalarNode {
+		return node.Value, nil
+	}
+	if node.Kind == yaml.MappingNode {
+		var ref gen.RecordReference
+		if err := node.Decode(&ref); err != nil {
+			return "", fmt.Errorf("engram target event reference decode: %w", err)
+		}
+		return ref.Identifier, nil
+	}
+	return "", nil
 }
 
 // deriveID derives a unique identity in the class namespace (store

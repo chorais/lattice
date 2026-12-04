@@ -37,7 +37,7 @@ func TestCreateLifecycleFamilies(t *testing.T) {
 		{ClassAssertion, CreateRequest{ID: "asrt-op-001", Statement: "The operator estate crafts assertions."}},
 		{ClassPerspective, CreateRequest{ID: "persp-op-001", Purpose: "Operator perspective."}},
 		{ClassLens, CreateRequest{ID: "lens-op-001", Purpose: "Operator lens."}},
-		{ClassEngram, CreateRequest{ID: "engram-op-001", Name: "Operator engram"}},
+		{ClassEngram, CreateRequest{ID: "engram-op-001", Name: "Operator engram", UnderstandingEvent: "ue-op-001"}},
 	} {
 		ref, err := s.Create(tc.class, tc.req)
 		if err != nil {

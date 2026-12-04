@@ -32,6 +32,9 @@ func SignalEnvelopes(e gen.UnderstandingEvent, source string) ([]stimulus.Signal
 	if source != stimulus.SourceHistorical && source != stimulus.SourceReplay {
 		return nil, store.ET1("signal-project", "", "Source", "signal projection source must be Historical or Replay (ADDENDUM-05 §10): "+source)
 	}
+	if e.Id == PlaceholderIdentity {
+		return nil, store.ET1("signal-project", "", "Id", "the placeholder identity "+PlaceholderIdentity+" is retired (DP-UE-E/DP-UE-F); no stimulus envelope may carry it")
+	}
 	roles := attributionRoles(e.Attribution)
 	if err := roles.Validate(); err != nil {
 		return nil, err

@@ -68,9 +68,10 @@ func lifecycleTranscript(t *testing.T, provider string) []string {
 	}
 	note("CREATE %s/%s", operator.ClassLens, "lc-lens")
 	ref, err = s.Create(operator.ClassEngram, operator.CreateRequest{
-		ID:             "lc-engram",
-		PerspectiveRef: "lc-perspective",
-		KnowledgeRef:   "lc-assertion",
+		ID:                 "lc-engram",
+		PerspectiveRef:     "lc-perspective",
+		KnowledgeRef:       "lc-assertion",
+		UnderstandingEvent: "ue-lc-001",
 	})
 	if err != nil {
 		t.Fatalf("%s engram create: %v", provider, err)

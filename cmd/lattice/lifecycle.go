@@ -105,6 +105,7 @@ func lifecycleCommand(family string, args []string, stdout, stderr io.Writer) in
 	name := fs.String("name", "", "engram name")
 	perspective := fs.String("perspective", "", "engram perspective contributor reference")
 	knowledge := fs.String("knowledge", "", "engram source-knowledge reference")
+	event := fs.String("event", "", "engram understanding event reference (required for engram; DP-UE-F: no Understanding Event = no Engram)")
 	confidence := fs.String("confidence", "", "confidence value in [0,1] (default 0.86)")
 	out := fs.String("out", "", "export output path")
 	if err := fs.Parse(append(pflags, ppos...)); err != nil {
@@ -124,13 +125,14 @@ func lifecycleCommand(family string, args []string, stdout, stderr io.Writer) in
 			return lifecycleUsage(stderr, family, "create requires exactly one identity")
 		}
 		ref, err := s.Create(class, operator.CreateRequest{
-			ID:             fs.Arg(0),
-			Statement:      *statement,
-			Purpose:        *purpose,
-			Name:           *name,
-			PerspectiveRef: *perspective,
-			KnowledgeRef:   *knowledge,
-			Confidence:     *confidence,
+			ID:                 fs.Arg(0),
+			Statement:          *statement,
+			Purpose:            *purpose,
+			Name:               *name,
+			PerspectiveRef:     *perspective,
+			KnowledgeRef:       *knowledge,
+			UnderstandingEvent: *event,
+			Confidence:         *confidence,
 		})
 		if err != nil {
 			fmt.Fprintf(stderr, "%s: FAIL (create): %v\n", strings.ToUpper(family), err)
@@ -181,12 +183,13 @@ func lifecycleCommand(family string, args []string, stdout, stderr io.Writer) in
 			return lifecycleUsage(stderr, family, "update requires exactly one identity")
 		}
 		ref, outcome, err := s.Update(class, fs.Arg(0), operator.CreateRequest{
-			Statement:      *statement,
-			Purpose:        *purpose,
-			Name:           *name,
-			PerspectiveRef: *perspective,
-			KnowledgeRef:   *knowledge,
-			Confidence:     *confidence,
+			Statement:          *statement,
+			Purpose:            *purpose,
+			Name:               *name,
+			PerspectiveRef:     *perspective,
+			KnowledgeRef:       *knowledge,
+			UnderstandingEvent: *event,
+			Confidence:         *confidence,
 		})
 		if err != nil {
 			fmt.Fprintf(stderr, "%s: FAIL (update): %v\n", strings.ToUpper(family), err)

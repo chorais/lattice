@@ -192,7 +192,7 @@ func TestPerspectiveLensEngramGolden(t *testing.T) {
 	if !strings.Contains(out, "CREATED FA-LENS/sample-lens") {
 		t.Fatalf("lens create output: %s", out)
 	}
-	out = f.execf(t, 0, common, "engram", "create", "sample-engram", "--name", "Operator engram.", "--perspective", "sample-perspective", "--knowledge", "sample-assertion")
+	out = f.execf(t, 0, common, "engram", "create", "sample-engram", "--name", "Operator engram.", "--perspective", "sample-perspective", "--knowledge", "sample-assertion", "--event", "ue-golden-001")
 	if !strings.Contains(out, "CREATED FA-ENGRAM/sample-engram") {
 		t.Fatalf("engram create output: %s", out)
 	}
@@ -370,7 +370,7 @@ func TestProviderEquivalence(t *testing.T) {
 		step("assertion", "create", "equiv-assertion", "--statement", "Equivalence.", "--config", cfg)
 		step("perspective", "create", "equiv-perspective", "--config", cfg)
 		step("lens", "create", "equiv-lens", "--config", cfg)
-		step("engram", "create", "equiv-engram", "--perspective", "equiv-perspective", "--knowledge", "equiv-assertion", "--config", cfg)
+		step("engram", "create", "equiv-engram", "--perspective", "equiv-perspective", "--knowledge", "equiv-assertion", "--event", "ue-equiv-001", "--config", cfg)
 		step("query", "assertion://equiv-assertion", "--config", cfg)
 		step("assertion", "update", "equiv-assertion", "--statement", "Equivalence 2.", "--config", cfg)
 		step("assertion", "verify", "equiv-assertion", "--config", cfg)

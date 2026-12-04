@@ -28,11 +28,20 @@
 //	contract-realisation surface for the WS-B-4-owned runtime stages.
 //
 // Milestone scope (M-B4-1 + M-B4-2 prerequisite + M-B4-2 + M-B4-3 + M-B4-4 +
-// M-B4-5). Later milestones are deliberately absent:
+// M-B4-5 + M-B4-6). The one remaining WS-B-4 milestone surface is
+// deliberately absent:
 //
 //	no full replay execution — reconstruction, loading and provenance only;
-//	  outcome assignment is WS-D work (M-B4-5 delivered the foundation);
-//	no runtime cutover and no craft-path placeholder retirement (M-B4-6).
+//	  outcome assignment is WS-D work (M-B4-5 delivered the foundation).
+//
+// M-B4-6 (runtime cutover) is live: the placeholder identity is refused on
+// every event surface — construction (NewEvent, ValidateConstruction),
+// addressing (Resolve, Query, Enumerate via the shared ref guard),
+// replay (ReplayPrepare, ReplayLoad), and stimulus projection
+// (SignalEnvelopes) — and the operator craft path no longer emits it:
+// engram craft requires a real Understanding Event reference (DP-UE-F) and
+// the retired placeholder identity is refused (DP-UE-E); retirement
+// tombstones carry the retired record's own recorded event reference.
 //
 // Derivation repair (WS-B-4 prerequisite disposition
 // AUTHORITY-ECOS-F-15-WS-B-4-PREREQUISITE-DISPOSITION-01, Option B, resolving

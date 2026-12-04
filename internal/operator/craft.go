@@ -6,6 +6,7 @@ import (
 
 	gen "github.com/chorais/lattice/internal/contract/gen"
 	"github.com/chorais/lattice/internal/store"
+	"github.com/chorais/lattice/internal/understandingevent"
 	"gopkg.in/yaml.v3"
 )
 
@@ -52,8 +53,17 @@ type CreateRequest struct {
 	// to the reference-lattice placeholders retained from the certified
 	// positive corpus (reference existence is not an admission concern;
 	// dangling references are admitted, as the tombstone corpus proves).
+	// The Understanding Event placeholder is NOT retained: DP-UE-E retired
+	// it and DP-UE-F binds it (no Understanding Event = no Engram).
 	PerspectiveRef string
 	KnowledgeRef   string
+	// UnderstandingEvent names the engram's Understanding Event reference
+	// (the FA-UNDERSTANDING-EVENT record identity). It is mandatory for
+	// engram craft (DP-UE-F: no Understanding Event = no Engram) and must
+	// be a real event identity — the corpus placeholder is retired
+	// (DP-UE-E) and refused on every craft path (WS-B-4 M-B4-6 runtime
+	// cutover). Other families ignore it.
+	UnderstandingEvent string
 	// Confidence overrides the canonical confidence (assertion) or engram
 	// confidence; empty uses the corpus default 0.86.
 	Confidence string
@@ -124,9 +134,13 @@ func CraftSuccessor(revision int, class string, r CreateRequest, successorID str
 // CraftTombstone crafts a retirement document: a full document of the
 // carrier class whose Metadata carries the typed repository-retirement
 // marker naming the target (DEL-1). The tombstone must not supersede
-// (DEL-1) and its own identity must be unique.
-func CraftTombstone(revision int, class, tombstoneID, targetID string) ([]byte, error) {
-	obj, err := craftObject(class, CreateRequest{ID: tombstoneID})
+// (DEL-1) and its own identity must be unique. For engrams the caller
+// supplies the target's own Understanding Event reference (session.Retire
+// extracts it from the stored record): the tombstone carries the retired
+// record's real event provenance, never the retired placeholder (DP-UE-E/F,
+// WS-B-4 M-B4-6). Other families ignore the event reference.
+func CraftTombstone(revision int, class, tombstoneID, targetID, understandingEvent string) ([]byte, error) {
+	obj, err := craftObject(class, CreateRequest{ID: tombstoneID, UnderstandingEvent: understandingEvent})
 	if err != nil {
 		return nil, err
 	}
@@ -287,13 +301,22 @@ func craftObject(class string, r CreateRequest) (any, error) {
 		if knowledge == "" {
 			knowledge = "fa-assertion-000"
 		}
+		// DP-UE-E/DP-UE-F runtime cutover (WS-B-4 M-B4-6): the craft path
+		// no longer emits the retired placeholder. An engram is only crafted
+		// against a real Understanding Event identity.
+		if r.UnderstandingEvent == understandingevent.PlaceholderIdentity {
+			return nil, fmt.Errorf("operator: engram craft refuses the retired Understanding Event placeholder %q (DP-UE-E; WS-B-4 M-B4-6 cutover)", r.UnderstandingEvent)
+		}
+		if r.UnderstandingEvent == "" {
+			return nil, fmt.Errorf("operator: engram craft requires an Understanding Event reference (DP-UE-F: no Understanding Event = no Engram)")
+		}
 		return engramObject{
 			Id:                      r.ID,
 			Name:                    name,
 			Version:                 "version",
 			PerspectiveContributors: []gen.RecordReference{ref(ClassPerspective, perspective)},
 			SourceKnowledge:         []gen.RecordReference{ref(ClassAssertion, knowledge)},
-			UnderstandingEvent:      ref("FA-UNDERSTANDING-EVENT", "fa-understanding-event-000"),
+			UnderstandingEvent:      ref("FA-UNDERSTANDING-EVENT", r.UnderstandingEvent),
 			Provenance:              map[string]any{"note": "Provenance"},
 			Attribution:             map[string]any{"note": "Attribution"},
 			EngramConfidence:        conf,

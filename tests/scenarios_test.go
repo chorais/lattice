@@ -186,6 +186,7 @@ func TestLS1DelayedProject(t *testing.T) {
 	if _, err := s.Create(operator.ClassEngram, operator.CreateRequest{
 		ID: "ls1-engram-delay", PerspectiveRef: "ls1-persp-engineering",
 		KnowledgeRef: "ls1-eng-cause", Confidence: "0.74",
+		UnderstandingEvent: "ue-ls1-001",
 	}); err != nil {
 		t.Fatalf("LS-1 engram create: %v", err)
 	}
@@ -411,6 +412,7 @@ func TestLS5KnowledgeEvolution(t *testing.T) {
 	if _, err := s.Create(operator.ClassEngram, operator.CreateRequest{
 		ID: "ls5-engram-outage", PerspectiveRef: "ls5-persp-incident",
 		KnowledgeRef: "ls5-hypothesis", Confidence: "0.79",
+		UnderstandingEvent: "ue-ls5-001",
 	}); err != nil {
 		t.Fatalf("LS-5 engram create: %v", err)
 	}
@@ -452,11 +454,12 @@ func TestLS6UnderstandingFormation(t *testing.T) {
 	}); err != nil {
 		t.Fatalf("LS-6 lens create: %v", err)
 	}
-	// Engram formation (recorded gap: operator craft through the
-	// understanding-event placeholder, not an understanding engine).
+	// Engram formation (recorded gap: operator craft with a real event
+	// reference — the placeholder path is retired, WS-B-4 M-B4-6).
 	if _, err := s.Create(operator.ClassEngram, operator.CreateRequest{
 		ID: "ls6-engram-support-health", PerspectiveRef: "ls6-persp-support",
 		KnowledgeRef: "ls6-signal-support-volume", Confidence: "0.77",
+		UnderstandingEvent: "ue-ls6-001",
 	}); err != nil {
 		t.Fatalf("LS-6 engram create: %v", err)
 	}
@@ -517,6 +520,7 @@ func TestLS7MeaningOfCustomer(t *testing.T) {
 	if _, err := s.Create(operator.ClassEngram, operator.CreateRequest{
 		ID: "ls7-engram-customer-finance", PerspectiveRef: "ls7-persp-finance",
 		KnowledgeRef: "ls7-customer-finance", Confidence: "0.90",
+		UnderstandingEvent: "ue-ls7-001",
 	}); err != nil {
 		t.Fatalf("LS-7 engram create: %v", err)
 	}
