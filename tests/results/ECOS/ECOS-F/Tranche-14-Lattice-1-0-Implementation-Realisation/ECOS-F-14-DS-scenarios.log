@@ -1,0 +1,897 @@
+
+===================================================================
+LS-1  Delayed Project  (competing assertions, perspectives, risk lens, SP-7 disclosure)
+estate: filesystem /tmp/ws14ds/ls1  |  register revision 14
+===================================================================
+$ /tmp/ws14ds/lattice registry create -provider filesystem -location /tmp/ws14ds/ls1 -payload '{"revision": 14, "type": "FA-ASSERTION", "object": {"Id": "ls1-eng-cause", "Statement": "The delivery delay was caused by an under-specified integration contract between the registry and addressing subsystems.", "Fact Status": "Supposed", "Canonical Confidence": "0.72", "Perspective Confidence Profiles": {"engineering": "0.85"}, "Evidence": [{"target_class": "FA-ASSERTION", "identifier": "ls1-eng-cause-evidence-000"}], "Provenance": "Inferred", "Authority": {"authority_ref": "ECOS-F", "regime": "organisational"}, "Behaviour": {"profile": "default"}, "Perspective Interpretations": [], "Derived From": [], "Supersedes": [], "Contradictions": [{"target_class": "FA-ASSERTION", "identifier": "ls1-sales-cause"}], "Metadata": {}, "Visibility Classification": "Standard"}}'
+REGISTRY: CREATED FA-ASSERTION/ls1-eng-cause
+[exit 0]
+$ /tmp/ws14ds/lattice registry create -provider filesystem -location /tmp/ws14ds/ls1 -payload '{"revision": 14, "type": "FA-ASSERTION", "object": {"Id": "ls1-sales-cause", "Statement": "The delivery delay was caused by scope expansion agreed with the customer, not by technical fault.", "Fact Status": "Supposed", "Canonical Confidence": "0.66", "Perspective Confidence Profiles": {"sales": "0.88"}, "Evidence": [{"target_class": "FA-ASSERTION", "identifier": "ls1-sales-cause-evidence-000"}], "Provenance": "Declared", "Authority": {"authority_ref": "ECOS-F", "regime": "organisational"}, "Behaviour": {"profile": "default"}, "Perspective Interpretations": [], "Derived From": [], "Supersedes": [], "Contradictions": [{"target_class": "FA-ASSERTION", "identifier": "ls1-eng-cause"}], "Metadata": {}, "Visibility Classification": "Standard"}}'
+REGISTRY: CREATED FA-ASSERTION/ls1-sales-cause
+[exit 0]
+$ /tmp/ws14ds/lattice lookup ls1- -provider filesystem -location /tmp/ws14ds/ls1
+assertion://ls1-eng-cause	FA-ASSERTION/ls1-eng-cause	AUTHORITY	ACTIVE
+assertion://ls1-sales-cause	FA-ASSERTION/ls1-sales-cause	AUTHORITY	ACTIVE
+LOOKUP: MATCHED 2 of 2 addressable records (active tips only; retired chains are located by resolution, not listed)
+[exit 0]
+$ /tmp/ws14ds/lattice discover -id ls1-discovery-baseline -provider filesystem -location /tmp/ws14ds/ls1
+DISCOVERY CHAIN — request ls1-discovery-baseline
+  scope: FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP
+  STAGE GOVERNANCE-FILTER — in 2, out 2 — authority consultation per scope class plus pre-discovery B-7 visibility evaluation
+    authority consulted: class FA-ASSERTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-COLLECTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-ENGRAM (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-RELATIONSHIP (mode class, revision 14, regime RG-1)
+    governance filter admitted 2 of 2 enumerated candidates; 0 visibility denials counted content-free
+  STAGE COLLECTION-FILTER — in 2, out 2 — declared class subset narrowing the governed candidate set (DM-8 accelerator)
+    collection filter retained 2 candidates
+  STAGE DISCOVERY — in 2, out 2 — delegation to the real B-8 discovery executor over the effective scope
+    discovery executed over effective scope FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP (post-accelerator)
+    discovery record FD-DISCOVERY-RESULT-RECORDS/ls1-discovery-baseline (enumerated 2, evaluated 2, results 2, visibility denials 0)
+  STAGE RANKED-CANDIDATES — in 2, out 2 — canonical result set from the discovery record (Result References + ordering digest)
+    candidate FA-ASSERTION/ls1-eng-cause
+    candidate FA-ASSERTION/ls1-sales-cause
+  STAGE DESIGNATION-HANDOFF — in 2, out 2 — candidate provenance rendered into designated canonical object addresses
+    FA-ASSERTION/ls1-eng-cause -> assertion://ls1-eng-cause
+    FA-ASSERTION/ls1-sales-cause -> assertion://ls1-sales-cause
+  STAGE REFERENCE-RESOLUTION — in 2, out 2 — designated addresses resolved through the resolution engine (authority, lookup, revalidation, B-7)
+    assertion://ls1-eng-cause -> FA-ASSERTION/ls1-eng-cause ACTIVE, visible, content delivered
+    assertion://ls1-sales-cause -> FA-ASSERTION/ls1-sales-cause ACTIVE, visible, content delivered
+  NARROWING: enumerated 2 > governed 2 > collected 2 > discovered 2 > designated 2 > resolved 2 (monotonic true)
+  DISCOVERY RECORD: FD-DISCOVERY-RESULT-RECORDS/ls1-discovery-baseline
+  ORDERING DIGEST: 9d8dd600d84583f1fd94336d6be389471087b2fa0f04bb971b689044d50412e0
+DISCOVER: DONE (DM-1 chain executed and its discovery record persisted)
+[exit 0]
+$ /tmp/ws14ds/lattice perspective create ls1-persp-engineering -purpose "Engineering view: correlate the technical cause assertion with schedule risk." -confidence 0.85 -config /tmp/ws14ds/ls1/.lattice/config.yaml
+PERSPECTIVE: CREATED FA-PERSPECTIVE/ls1-persp-engineering address perspective://ls1-persp-engineering
+[exit 0]
+$ /tmp/ws14ds/lattice perspective create ls1-persp-sales -purpose "Sales view: track the commercial cause assertion and customer commitments." -confidence 0.82 -config /tmp/ws14ds/ls1/.lattice/config.yaml
+PERSPECTIVE: CREATED FA-PERSPECTIVE/ls1-persp-sales address perspective://ls1-persp-sales
+[exit 0]
+$ /tmp/ws14ds/lattice perspective show ls1-persp-engineering -config /tmp/ws14ds/ls1/.lattice/config.yaml
+PERSPECTIVE: SHOW perspective://ls1-persp-engineering state=ACTIVE ref=FA-PERSPECTIVE/ls1-persp-engineering
+  address parsed: OBJECT scheme=perspective designation=absent (local-only, AM-4)
+  authority consulted: seam RG-1 scheme=perspective -> class=FA-PERSPECTIVE (revision 14, regime RG-1)
+  registry lookup: chain located FA-PERSPECTIVE/ls1-persp-engineering
+  chain state ACTIVE, tip FA-PERSPECTIVE/ls1-persp-engineering
+  layer-1 revalidation held for tip FA-PERSPECTIVE/ls1-persp-engineering
+  B-7 visibility gate DENIED; content withheld (fail-closed plane)
+PERSPECTIVE: SHOW content withheld (state=ACTIVE; VG-2 fail-closed plane)
+[exit 0]
+$ /tmp/ws14ds/lattice lens create ls1-lens-risk -purpose "Risk lens: surface schedule-threatening understanding first." -confidence 0.75 -config /tmp/ws14ds/ls1/.lattice/config.yaml
+LENS: CREATED FA-LENS/ls1-lens-risk address lens://ls1-lens-risk
+[exit 0]
+--- NOTE: SP-7 disclosure: the ordering digest below is expected to equal the baseline digest — discovery is perspective-invariant at Register Revision 14. ---
+$ /tmp/ws14ds/lattice discover -id ls1-discovery-with-perspectives -provider filesystem -location /tmp/ws14ds/ls1
+DISCOVERY CHAIN — request ls1-discovery-with-perspectives
+  scope: FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP
+  STAGE GOVERNANCE-FILTER — in 2, out 2 — authority consultation per scope class plus pre-discovery B-7 visibility evaluation
+    authority consulted: class FA-ASSERTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-COLLECTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-ENGRAM (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-RELATIONSHIP (mode class, revision 14, regime RG-1)
+    governance filter admitted 2 of 2 enumerated candidates; 0 visibility denials counted content-free
+  STAGE COLLECTION-FILTER — in 2, out 2 — declared class subset narrowing the governed candidate set (DM-8 accelerator)
+    collection filter retained 2 candidates
+  STAGE DISCOVERY — in 2, out 2 — delegation to the real B-8 discovery executor over the effective scope
+    discovery executed over effective scope FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP (post-accelerator)
+    discovery record FD-DISCOVERY-RESULT-RECORDS/ls1-discovery-with-perspectives (enumerated 2, evaluated 2, results 2, visibility denials 0)
+  STAGE RANKED-CANDIDATES — in 2, out 2 — canonical result set from the discovery record (Result References + ordering digest)
+    candidate FA-ASSERTION/ls1-eng-cause
+    candidate FA-ASSERTION/ls1-sales-cause
+  STAGE DESIGNATION-HANDOFF — in 2, out 2 — candidate provenance rendered into designated canonical object addresses
+    FA-ASSERTION/ls1-eng-cause -> assertion://ls1-eng-cause
+    FA-ASSERTION/ls1-sales-cause -> assertion://ls1-sales-cause
+  STAGE REFERENCE-RESOLUTION — in 2, out 2 — designated addresses resolved through the resolution engine (authority, lookup, revalidation, B-7)
+    assertion://ls1-eng-cause -> FA-ASSERTION/ls1-eng-cause ACTIVE, visible, content delivered
+    assertion://ls1-sales-cause -> FA-ASSERTION/ls1-sales-cause ACTIVE, visible, content delivered
+  NARROWING: enumerated 2 > governed 2 > collected 2 > discovered 2 > designated 2 > resolved 2 (monotonic true)
+  DISCOVERY RECORD: FD-DISCOVERY-RESULT-RECORDS/ls1-discovery-with-perspectives
+  ORDERING DIGEST: 9d8dd600d84583f1fd94336d6be389471087b2fa0f04bb971b689044d50412e0
+DISCOVER: DONE (DM-1 chain executed and its discovery record persisted)
+[exit 0]
+--- NOTE: Expected honest denial: FA-PERSPECTIVE is outside the ratified discovery scope set (content-free ECOS-F:6 denial) and B-7-denied. ---
+$ /tmp/ws14ds/lattice discover -class FA-PERSPECTIVE -provider filesystem -location /tmp/ws14ds/ls1
+DISCOVER: request identity defaulted (timestamp-derived, unique per execution): discover-20261202T220807.223860000
+DISCOVERY CHAIN — request discover-20261202T220807.223860000
+  scope: FA-PERSPECTIVE
+  STAGE GOVERNANCE-FILTER — in 2, out 0 — authority consultation per scope class plus pre-discovery B-7 visibility evaluation
+    authority consulted: class FA-PERSPECTIVE (mode class, revision 14, regime RG-1)
+    B-7 DENIED FA-PERSPECTIVE/ls1-persp-engineering (content-free; counted, never content-identified)
+    B-7 DENIED FA-PERSPECTIVE/ls1-persp-sales (content-free; counted, never content-identified)
+    governance filter admitted 0 of 2 enumerated candidates; 2 visibility denials counted content-free
+  STAGE COLLECTION-FILTER — in 0, out 0 — declared class subset narrowing the governed candidate set (DM-8 accelerator)
+    collection filter retained 0 candidates
+  STAGE COLLECTION-FILTER — in 0, out 0 — declared class subset narrowing the governed candidate set (DM-8 accelerator)
+    collection filter retained 0 candidates
+  STAGE DISCOVERY — in 0, out 0 — delegation to the real B-8 discovery executor over the effective scope
+    discovery executed over effective scope FA-PERSPECTIVE (post-accelerator)
+    discovery record FD-DISCOVERY-RESULT-RECORDS/discover-20261202T220807.223860000 (enumerated 0, evaluated 0, results 0, visibility denials 0)
+    DISCOVERY DENIAL (content-free): request scope contains classes outside the ratified discovery scope set (ECOS-F:6 Scoped Read-Path Enumeration); no content evaluated, content-free denial record persisted
+    the denied request never touches content; denial is doctrine (ADR-0126), not an error — routed, disclosed, terminal
+  NARROWING: enumerated 2 > governed 0 > collected 0 > discovered 0 > designated 0 > resolved 0 (monotonic true)
+  VISIBILITY DENIALS (content-free): 2
+DISCOVER: DONE (DM-1 chain executed and its discovery record persisted)
+[exit 0]
+$ /tmp/ws14ds/lattice engram create ls1-engram-delay -perspective ls1-persp-engineering -knowledge ls1-eng-cause -confidence 0.74 -config /tmp/ws14ds/ls1/.lattice/config.yaml
+ENGRAM: CREATED FA-ENGRAM/ls1-engram-delay address engram://ls1-engram-delay
+[exit 0]
+$ /tmp/ws14ds/lattice engram show ls1-engram-delay -config /tmp/ws14ds/ls1/.lattice/config.yaml
+ENGRAM: SHOW engram://ls1-engram-delay state=ACTIVE ref=FA-ENGRAM/ls1-engram-delay
+  address parsed: OBJECT scheme=engram designation=absent (local-only, AM-4)
+  authority consulted: seam RG-1 scheme=engram -> class=FA-ENGRAM (revision 14, regime RG-1)
+  registry lookup: chain located FA-ENGRAM/ls1-engram-delay
+  chain state ACTIVE, tip FA-ENGRAM/ls1-engram-delay
+  layer-1 revalidation held for tip FA-ENGRAM/ls1-engram-delay
+  B-7 visibility gate DENIED; content withheld (fail-closed plane)
+ENGRAM: SHOW content withheld (state=ACTIVE; VG-2 fail-closed plane)
+[exit 0]
+$ /tmp/ws14ds/lattice verify engram://ls1-engram-delay -config /tmp/ws14ds/ls1/.lattice/config.yaml
+ADDRESS: VERIFY engram://ls1-engram-delay
+  parse and designation validity: PASS
+  resolve-twice determinism: PASS ("kind=OBJECT class=FA-ENGRAM found=true visible=false state=ACTIVE ref=FA-ENGRAM/ls1-engram-delay failure=VISIBILITY-DENIED\naddress parsed: OBJECT scheme=engram designation=absent (local-only, AM-4)\nauthority consulted: seam RG-1 scheme=engram -> class=FA-ENGRAM (revision 14, regime RG-1)\nregistry lookup: chain located FA-ENGRAM/ls1-engram-delay\nchain state ACTIVE, tip FA-ENGRAM/ls1-engram-delay\nlayer-1 revalidation held for tip FA-ENGRAM/ls1-engram-delay\nB-7 visibility gate DENIED; content withheld (fail-closed plane)" vs "kind=OBJECT class=FA-ENGRAM found=true visible=false state=ACTIVE ref=FA-ENGRAM/ls1-engram-delay failure=VISIBILITY-DENIED\naddress parsed: OBJECT scheme=engram designation=absent (local-only, AM-4)\nauthority consulted: seam RG-1 scheme=engram -> class=FA-ENGRAM (revision 14, regime RG-1)\nregistry lookup: chain located FA-ENGRAM/ls1-engram-delay\nchain state ACTIVE, tip FA-ENGRAM/ls1-engram-delay\nlayer-1 revalidation held for tip FA-ENGRAM/ls1-engram-delay\nB-7 visibility gate DENIED; content withheld (fail-closed plane)")
+ADDRESS: VERIFY PASS
+[exit 0]
+$ /tmp/ws14ds/lattice trace engram://ls1-engram-delay -config /tmp/ws14ds/ls1/.lattice/config.yaml
+ADDRESS: TRACE engram://ls1-engram-delay
+  1. address parsed: OBJECT scheme=engram designation=absent (local-only, AM-4)
+  2. authority consulted: seam RG-1 scheme=engram -> class=FA-ENGRAM (revision 14, regime RG-1)
+  3. registry lookup: chain located FA-ENGRAM/ls1-engram-delay
+  4. chain state ACTIVE, tip FA-ENGRAM/ls1-engram-delay
+  5. layer-1 revalidation held for tip FA-ENGRAM/ls1-engram-delay
+  6. B-7 visibility gate DENIED; content withheld (fail-closed plane)
+  terminal: VISIBILITY-DENIED — B-7 access gate denied FA-ENGRAM/ls1-engram-delay; the record is located but its content is withheld
+ADDRESS: TRACE DONE (identity-first procedure; authority consulted before lookup, RG-1)
+[exit 0]
+$ /tmp/ws14ds/lattice query assertion://ls1-eng-cause -config /tmp/ws14ds/ls1/.lattice/config.yaml
+QUERY: FOUND assertion://ls1-eng-cause state=ACTIVE ref=FA-ASSERTION/ls1-eng-cause class=FA-ASSERTION
+[exit 0]
+$ /tmp/ws14ds/lattice query assertion://ls1-sales-cause -config /tmp/ws14ds/ls1/.lattice/config.yaml
+QUERY: FOUND assertion://ls1-sales-cause state=ACTIVE ref=FA-ASSERTION/ls1-sales-cause class=FA-ASSERTION
+[exit 0]
+$ /tmp/ws14ds/lattice explain assertion://ls1-eng-cause -config /tmp/ws14ds/ls1/.lattice/config.yaml
+EXPLAIN: assertion://ls1-eng-cause
+  step 1: address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  step 2: authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  step 3: registry lookup: chain located FA-ASSERTION/ls1-eng-cause
+  step 4: chain state ACTIVE, tip FA-ASSERTION/ls1-eng-cause
+  step 5: layer-1 revalidation held for tip FA-ASSERTION/ls1-eng-cause
+  step 6: B-7 visibility gate held; content delivered
+  terminal outcome: OBJECT (state ACTIVE)
+  LEGEND — resolution outcomes:
+    INVALID-ADDRESS: the address rendering is not a lattice address
+    AUTHORITY-BOUNDARY: authority consultation refused the class (boundary preserved)
+    NO-AUTHORITY: no authority governs the address's class
+    UNRESOLVED: the address is well-formed but locates nothing in this estate
+    ESTATE-INCONSISTENCY: the estate is internally inconsistent; fail closed
+    VISIBILITY-DENIED: the record exists but the visibility gate withholds content (B-7; nothing is synthesised)
+EXPLAIN: DONE (identity-first procedure; authority consulted before lookup, RG-1; addressability never confers authority, AM-7)
+[exit 0]
+
+===================================================================
+LS-2  Corporate Reorganisation  (assertion versioning, retirement, historical retrieval, SP-5 disclosure)
+estate: filesystem /tmp/ws14ds/ls2  |  register revision 14
+===================================================================
+$ /tmp/ws14ds/lattice assertion create ls2-org-design -statement "Organisation design: centralised reporting lines with a single integration office." -confidence 0.80 -config /tmp/ws14ds/ls2/.lattice/config.yaml
+ASSERTION: CREATED FA-ASSERTION/ls2-org-design address assertion://ls2-org-design
+[exit 0]
+$ /tmp/ws14ds/lattice discover -id ls2-discovery-pre-evolution -provider filesystem -location /tmp/ws14ds/ls2
+DISCOVERY CHAIN — request ls2-discovery-pre-evolution
+  scope: FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP
+  STAGE GOVERNANCE-FILTER — in 1, out 1 — authority consultation per scope class plus pre-discovery B-7 visibility evaluation
+    authority consulted: class FA-ASSERTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-COLLECTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-ENGRAM (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-RELATIONSHIP (mode class, revision 14, regime RG-1)
+    governance filter admitted 1 of 1 enumerated candidates; 0 visibility denials counted content-free
+  STAGE COLLECTION-FILTER — in 1, out 1 — declared class subset narrowing the governed candidate set (DM-8 accelerator)
+    collection filter retained 1 candidates
+  STAGE DISCOVERY — in 1, out 1 — delegation to the real B-8 discovery executor over the effective scope
+    discovery executed over effective scope FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP (post-accelerator)
+    discovery record FD-DISCOVERY-RESULT-RECORDS/ls2-discovery-pre-evolution (enumerated 1, evaluated 1, results 1, visibility denials 0)
+  STAGE RANKED-CANDIDATES — in 1, out 1 — canonical result set from the discovery record (Result References + ordering digest)
+    candidate FA-ASSERTION/ls2-org-design
+  STAGE DESIGNATION-HANDOFF — in 1, out 1 — candidate provenance rendered into designated canonical object addresses
+    FA-ASSERTION/ls2-org-design -> assertion://ls2-org-design
+  STAGE REFERENCE-RESOLUTION — in 1, out 1 — designated addresses resolved through the resolution engine (authority, lookup, revalidation, B-7)
+    assertion://ls2-org-design -> FA-ASSERTION/ls2-org-design ACTIVE, visible, content delivered
+  NARROWING: enumerated 1 > governed 1 > collected 1 > discovered 1 > designated 1 > resolved 1 (monotonic true)
+  DISCOVERY RECORD: FD-DISCOVERY-RESULT-RECORDS/ls2-discovery-pre-evolution
+  ORDERING DIGEST: 3722239443e978caae19b86ac3f81455fa9ecf17974efb65db0482ba6e235933
+DISCOVER: DONE (DM-1 chain executed and its discovery record persisted)
+[exit 0]
+$ /tmp/ws14ds/lattice assertion update ls2-org-design -statement "Organisation design: federated reporting lines; the integration office is dissolved into domain teams." -config /tmp/ws14ds/ls2/.lattice/config.yaml
+ASSERTION: SUPERSEDED FA-ASSERTION/ls2-org-design-2 (successor of the chain tip; predecessor history retained, UPS-2)
+[exit 0]
+$ /tmp/ws14ds/lattice assertion show ls2-org-design -config /tmp/ws14ds/ls2/.lattice/config.yaml
+ASSERTION: SHOW assertion://ls2-org-design state=ACTIVE ref=FA-ASSERTION/ls2-org-design-2
+  address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  registry lookup: chain located FA-ASSERTION/ls2-org-design
+  chain state ACTIVE, tip FA-ASSERTION/ls2-org-design-2
+  layer-1 revalidation held for tip FA-ASSERTION/ls2-org-design-2
+  B-7 visibility gate held; content delivered
+revision: 14
+type: FA-ASSERTION
+object:
+    Id: ls2-org-design-2
+    Statement: 'Organisation design: federated reporting lines; the integration office is dissolved into domain teams.'
+    Fact Status: Evidenced
+    Canonical Confidence: "0.86"
+    Perspective Confidence Profiles: {}
+    Evidence:
+        - target_class: FA-ASSERTION
+          identifier: -evidence-000
+    Provenance: Declared
+    Authority:
+        authority_ref: ECOS-F
+        regime: organisational
+    Behaviour:
+        profile: default
+    Perspective Interpretations: []
+    Derived From: []
+    Supersedes:
+        - target_class: FA-ASSERTION
+          identifier: ls2-org-design
+    Contradictions: []
+    Metadata: {}
+    Visibility Classification: Standard
+[exit 0]
+$ /tmp/ws14ds/lattice trace assertion://ls2-org-design -config /tmp/ws14ds/ls2/.lattice/config.yaml
+ADDRESS: TRACE assertion://ls2-org-design
+  1. address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  2. authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  3. registry lookup: chain located FA-ASSERTION/ls2-org-design
+  4. chain state ACTIVE, tip FA-ASSERTION/ls2-org-design-2
+  5. layer-1 revalidation held for tip FA-ASSERTION/ls2-org-design-2
+  6. B-7 visibility gate held; content delivered
+ADDRESS: TRACE DONE (identity-first procedure; authority consulted before lookup, RG-1)
+[exit 0]
+$ /tmp/ws14ds/lattice registry query -provider filesystem -location /tmp/ws14ds/ls2 -class FA-ASSERTION -id ls2-org-design
+REGISTRY: QUERY FA-ASSERTION/ls2-org-design
+  state: ACTIVE
+  tip: FA-ASSERTION/ls2-org-design-2
+  document: 740 bytes
+[exit 0]
+$ /tmp/ws14ds/lattice assertion create ls2-policy-escalation -statement "Escalation policy: all cross-team decisions route through the integration office." -config /tmp/ws14ds/ls2/.lattice/config.yaml
+ASSERTION: CREATED FA-ASSERTION/ls2-policy-escalation address assertion://ls2-policy-escalation
+[exit 0]
+$ /tmp/ws14ds/lattice lookup ls2- -provider filesystem -location /tmp/ws14ds/ls2
+assertion://ls2-org-design-2	FA-ASSERTION/ls2-org-design-2	AUTHORITY	ACTIVE
+assertion://ls2-org-design-2	FA-ASSERTION/ls2-org-design-2	AUTHORITY	ACTIVE
+assertion://ls2-policy-escalation	FA-ASSERTION/ls2-policy-escalation	AUTHORITY	ACTIVE
+discovery-result-records://ls2-discovery-pre-evolution	FD-DISCOVERY-RESULT-RECORDS/ls2-discovery-pre-evolution	ROUTING	ACTIVE
+LOOKUP: MATCHED 4 of 4 addressable records (active tips only; retired chains are located by resolution, not listed)
+[exit 0]
+$ /tmp/ws14ds/lattice assertion retire ls2-policy-escalation -config /tmp/ws14ds/ls2/.lattice/config.yaml
+ASSERTION: RETIRED ls2-policy-escalation (tombstone FA-ASSERTION/ls2-policy-escalation-tomb; retirement binds the chain identity, DEL-4; terminal, DEL-3)
+[exit 0]
+$ /tmp/ws14ds/lattice registry enumerate -provider filesystem -location /tmp/ws14ds/ls2 -class FA-ASSERTION
+ACTIVE FA-ASSERTION/ls2-org-design
+ACTIVE FA-ASSERTION/ls2-org-design-2
+RETIRED FA-ASSERTION/ls2-policy-escalation (by FA-ASSERTION/ls2-policy-escalation-tomb)
+TOMBSTONE FA-ASSERTION/ls2-policy-escalation-tomb (for FA-ASSERTION/ls2-policy-escalation)
+REGISTRY: ENUMERATED 4 records (FA-ASSERTION)
+[exit 0]
+--- NOTE: SP-5 disclosure: retired chains are located by resolution, not listed; retired content is withheld through the CLI. ---
+$ /tmp/ws14ds/lattice lookup ls2- -provider filesystem -location /tmp/ws14ds/ls2
+assertion://ls2-org-design-2	FA-ASSERTION/ls2-org-design-2	AUTHORITY	ACTIVE
+assertion://ls2-org-design-2	FA-ASSERTION/ls2-org-design-2	AUTHORITY	ACTIVE
+discovery-result-records://ls2-discovery-pre-evolution	FD-DISCOVERY-RESULT-RECORDS/ls2-discovery-pre-evolution	ROUTING	ACTIVE
+LOOKUP: MATCHED 3 of 3 addressable records (active tips only; retired chains are located by resolution, not listed)
+[exit 0]
+$ /tmp/ws14ds/lattice assertion show ls2-policy-escalation -config /tmp/ws14ds/ls2/.lattice/config.yaml
+ASSERTION: SHOW assertion://ls2-policy-escalation state=RETIRED ref=FA-ASSERTION/ls2-policy-escalation
+  address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  registry lookup: chain located FA-ASSERTION/ls2-policy-escalation
+  chain retired (retired by FA-ASSERTION/ls2-policy-escalation-tomb); content withheld per registry query discipline
+ASSERTION: SHOW content withheld (state=RETIRED; VG-2 fail-closed plane)
+[exit 0]
+--- NOTE: Expected honest fail-closed outcome: the retired chain is still enumerated into the candidate set, designated, and then resolution withholds content, so the DM-1 chain refuses as an estate inconsistency. Post-retirement discovery is not operable at Register Revision 14. ---
+$ /tmp/ws14ds/lattice discover -id ls2-discovery-post-retirement -provider filesystem -location /tmp/ws14ds/ls2
+DISCOVER: FAIL (chain): chain: designated candidate assertion://ls2-policy-escalation failed resolution: resolution did not deliver content (estate inconsistency; fail closed)
+[exit 1]
+$ /tmp/ws14ds/lattice explain assertion://ls2-org-design -config /tmp/ws14ds/ls2/.lattice/config.yaml
+EXPLAIN: assertion://ls2-org-design
+  step 1: address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  step 2: authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  step 3: registry lookup: chain located FA-ASSERTION/ls2-org-design
+  step 4: chain state ACTIVE, tip FA-ASSERTION/ls2-org-design-2
+  step 5: layer-1 revalidation held for tip FA-ASSERTION/ls2-org-design-2
+  step 6: B-7 visibility gate held; content delivered
+  terminal outcome: OBJECT (state ACTIVE)
+  LEGEND — resolution outcomes:
+    INVALID-ADDRESS: the address rendering is not a lattice address
+    AUTHORITY-BOUNDARY: authority consultation refused the class (boundary preserved)
+    NO-AUTHORITY: no authority governs the address's class
+    UNRESOLVED: the address is well-formed but locates nothing in this estate
+    ESTATE-INCONSISTENCY: the estate is internally inconsistent; fail closed
+    VISIBILITY-DENIED: the record exists but the visibility gate withholds content (B-7; nothing is synthesised)
+EXPLAIN: DONE (identity-first procedure; authority consulted before lookup, RG-1; addressability never confers authority, AM-7)
+[exit 0]
+
+===================================================================
+LS-3  Product Strategy Conflict  (dissonance across product, engineering and security; truth is not overwritten)
+estate: filesystem /tmp/ws14ds/ls3  |  register revision 14
+===================================================================
+$ /tmp/ws14ds/lattice registry create -provider filesystem -location /tmp/ws14ds/ls3 -payload '{"revision": 14, "type": "FA-ASSERTION", "object": {"Id": "ls3-product-goal", "Statement": "The platform should expose every capability directly through the CLI to maximise adoption.", "Fact Status": "Supposed", "Canonical Confidence": "0.75", "Perspective Confidence Profiles": {"product": "0.85"}, "Evidence": [{"target_class": "FA-ASSERTION", "identifier": "ls3-product-goal-evidence-000"}], "Provenance": "Declared", "Authority": {"authority_ref": "ECOS-F", "regime": "organisational"}, "Behaviour": {"profile": "default"}, "Perspective Interpretations": [], "Derived From": [], "Supersedes": [], "Contradictions": [{"target_class": "FA-ASSERTION", "identifier": "ls3-sec-goal"}], "Metadata": {}, "Visibility Classification": "Standard"}}'
+REGISTRY: CREATED FA-ASSERTION/ls3-product-goal
+[exit 0]
+$ /tmp/ws14ds/lattice registry create -provider filesystem -location /tmp/ws14ds/ls3 -payload '{"revision": 14, "type": "FA-ASSERTION", "object": {"Id": "ls3-eng-goal", "Statement": "The platform should minimise CLI surface until the underlying machinery is certified, to reduce maintenance load.", "Fact Status": "Supposed", "Canonical Confidence": "0.70", "Perspective Confidence Profiles": {"engineering": "0.80"}, "Evidence": [{"target_class": "FA-ASSERTION", "identifier": "ls3-eng-goal-evidence-000"}], "Provenance": "Declared", "Authority": {"authority_ref": "ECOS-F", "regime": "organisational"}, "Behaviour": {"profile": "default"}, "Perspective Interpretations": [], "Derived From": [], "Supersedes": [], "Contradictions": [{"target_class": "FA-ASSERTION", "identifier": "ls3-product-goal"}], "Metadata": {}, "Visibility Classification": "Standard"}}'
+REGISTRY: CREATED FA-ASSERTION/ls3-eng-goal
+[exit 0]
+$ /tmp/ws14ds/lattice registry create -provider filesystem -location /tmp/ws14ds/ls3 -payload '{"revision": 14, "type": "FA-ASSERTION", "object": {"Id": "ls3-sec-goal", "Statement": "The platform should withhold capability content until visibility governance is complete.", "Fact Status": "Supposed", "Canonical Confidence": "0.68", "Perspective Confidence Profiles": {"security": "0.83"}, "Evidence": [{"target_class": "FA-ASSERTION", "identifier": "ls3-sec-goal-evidence-000"}], "Provenance": "Declared", "Authority": {"authority_ref": "ECOS-F", "regime": "organisational"}, "Behaviour": {"profile": "default"}, "Perspective Interpretations": [], "Derived From": [], "Supersedes": [], "Contradictions": [{"target_class": "FA-ASSERTION", "identifier": "ls3-product-goal"}], "Metadata": {}, "Visibility Classification": "Standard"}}'
+REGISTRY: CREATED FA-ASSERTION/ls3-sec-goal
+[exit 0]
+$ /tmp/ws14ds/lattice discover -id ls3-discovery-baseline -provider filesystem -location /tmp/ws14ds/ls3
+DISCOVERY CHAIN — request ls3-discovery-baseline
+  scope: FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP
+  STAGE GOVERNANCE-FILTER — in 3, out 3 — authority consultation per scope class plus pre-discovery B-7 visibility evaluation
+    authority consulted: class FA-ASSERTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-COLLECTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-ENGRAM (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-RELATIONSHIP (mode class, revision 14, regime RG-1)
+    governance filter admitted 3 of 3 enumerated candidates; 0 visibility denials counted content-free
+  STAGE COLLECTION-FILTER — in 3, out 3 — declared class subset narrowing the governed candidate set (DM-8 accelerator)
+    collection filter retained 3 candidates
+  STAGE DISCOVERY — in 3, out 3 — delegation to the real B-8 discovery executor over the effective scope
+    discovery executed over effective scope FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP (post-accelerator)
+    discovery record FD-DISCOVERY-RESULT-RECORDS/ls3-discovery-baseline (enumerated 3, evaluated 3, results 3, visibility denials 0)
+  STAGE RANKED-CANDIDATES — in 3, out 3 — canonical result set from the discovery record (Result References + ordering digest)
+    candidate FA-ASSERTION/ls3-eng-goal
+    candidate FA-ASSERTION/ls3-product-goal
+    candidate FA-ASSERTION/ls3-sec-goal
+  STAGE DESIGNATION-HANDOFF — in 3, out 3 — candidate provenance rendered into designated canonical object addresses
+    FA-ASSERTION/ls3-eng-goal -> assertion://ls3-eng-goal
+    FA-ASSERTION/ls3-product-goal -> assertion://ls3-product-goal
+    FA-ASSERTION/ls3-sec-goal -> assertion://ls3-sec-goal
+  STAGE REFERENCE-RESOLUTION — in 3, out 3 — designated addresses resolved through the resolution engine (authority, lookup, revalidation, B-7)
+    assertion://ls3-eng-goal -> FA-ASSERTION/ls3-eng-goal ACTIVE, visible, content delivered
+    assertion://ls3-product-goal -> FA-ASSERTION/ls3-product-goal ACTIVE, visible, content delivered
+    assertion://ls3-sec-goal -> FA-ASSERTION/ls3-sec-goal ACTIVE, visible, content delivered
+  NARROWING: enumerated 3 > governed 3 > collected 3 > discovered 3 > designated 3 > resolved 3 (monotonic true)
+  DISCOVERY RECORD: FD-DISCOVERY-RESULT-RECORDS/ls3-discovery-baseline
+  ORDERING DIGEST: e929d81a75180478659e591254c54084b08fb3934ad626ec92660d7fa4bbd73b
+DISCOVER: DONE (DM-1 chain executed and its discovery record persisted)
+[exit 0]
+$ /tmp/ws14ds/lattice perspective create ls3-persp-product -purpose "Product view over strategy assertions." -confidence 0.80 -config /tmp/ws14ds/ls3/.lattice/config.yaml
+PERSPECTIVE: CREATED FA-PERSPECTIVE/ls3-persp-product address perspective://ls3-persp-product
+[exit 0]
+$ /tmp/ws14ds/lattice perspective create ls3-persp-engineering -purpose "Engineering view over strategy assertions." -confidence 0.78 -config /tmp/ws14ds/ls3/.lattice/config.yaml
+PERSPECTIVE: CREATED FA-PERSPECTIVE/ls3-persp-engineering address perspective://ls3-persp-engineering
+[exit 0]
+$ /tmp/ws14ds/lattice perspective create ls3-persp-security -purpose "Security view over strategy assertions." -confidence 0.76 -config /tmp/ws14ds/ls3/.lattice/config.yaml
+PERSPECTIVE: CREATED FA-PERSPECTIVE/ls3-persp-security address perspective://ls3-persp-security
+[exit 0]
+$ /tmp/ws14ds/lattice lens create ls3-lens-strategy -purpose "Strategy lens mediating the three conflicting perspectives." -confidence 0.72 -config /tmp/ws14ds/ls3/.lattice/config.yaml
+LENS: CREATED FA-LENS/ls3-lens-strategy address lens://ls3-lens-strategy
+[exit 0]
+--- NOTE: SP-7 disclosure: the ordering digest below is expected to equal the baseline digest. ---
+$ /tmp/ws14ds/lattice discover -id ls3-discovery-with-perspectives -provider filesystem -location /tmp/ws14ds/ls3
+DISCOVERY CHAIN — request ls3-discovery-with-perspectives
+  scope: FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP
+  STAGE GOVERNANCE-FILTER — in 3, out 3 — authority consultation per scope class plus pre-discovery B-7 visibility evaluation
+    authority consulted: class FA-ASSERTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-COLLECTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-ENGRAM (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-RELATIONSHIP (mode class, revision 14, regime RG-1)
+    governance filter admitted 3 of 3 enumerated candidates; 0 visibility denials counted content-free
+  STAGE COLLECTION-FILTER — in 3, out 3 — declared class subset narrowing the governed candidate set (DM-8 accelerator)
+    collection filter retained 3 candidates
+  STAGE DISCOVERY — in 3, out 3 — delegation to the real B-8 discovery executor over the effective scope
+    discovery executed over effective scope FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP (post-accelerator)
+    discovery record FD-DISCOVERY-RESULT-RECORDS/ls3-discovery-with-perspectives (enumerated 3, evaluated 3, results 3, visibility denials 0)
+  STAGE RANKED-CANDIDATES — in 3, out 3 — canonical result set from the discovery record (Result References + ordering digest)
+    candidate FA-ASSERTION/ls3-eng-goal
+    candidate FA-ASSERTION/ls3-product-goal
+    candidate FA-ASSERTION/ls3-sec-goal
+  STAGE DESIGNATION-HANDOFF — in 3, out 3 — candidate provenance rendered into designated canonical object addresses
+    FA-ASSERTION/ls3-eng-goal -> assertion://ls3-eng-goal
+    FA-ASSERTION/ls3-product-goal -> assertion://ls3-product-goal
+    FA-ASSERTION/ls3-sec-goal -> assertion://ls3-sec-goal
+  STAGE REFERENCE-RESOLUTION — in 3, out 3 — designated addresses resolved through the resolution engine (authority, lookup, revalidation, B-7)
+    assertion://ls3-eng-goal -> FA-ASSERTION/ls3-eng-goal ACTIVE, visible, content delivered
+    assertion://ls3-product-goal -> FA-ASSERTION/ls3-product-goal ACTIVE, visible, content delivered
+    assertion://ls3-sec-goal -> FA-ASSERTION/ls3-sec-goal ACTIVE, visible, content delivered
+  NARROWING: enumerated 3 > governed 3 > collected 3 > discovered 3 > designated 3 > resolved 3 (monotonic true)
+  DISCOVERY RECORD: FD-DISCOVERY-RESULT-RECORDS/ls3-discovery-with-perspectives
+  ORDERING DIGEST: e929d81a75180478659e591254c54084b08fb3934ad626ec92660d7fa4bbd73b
+DISCOVER: DONE (DM-1 chain executed and its discovery record persisted)
+[exit 0]
+$ /tmp/ws14ds/lattice discover -class FA-LENS -provider filesystem -location /tmp/ws14ds/ls3
+DISCOVER: request identity defaulted (timestamp-derived, unique per execution): discover-20261202T220808.135200000
+DISCOVERY CHAIN — request discover-20261202T220808.135200000
+  scope: FA-LENS
+  STAGE GOVERNANCE-FILTER — in 1, out 0 — authority consultation per scope class plus pre-discovery B-7 visibility evaluation
+    authority consulted: class FA-LENS (mode class, revision 14, regime RG-1)
+    B-7 DENIED FA-LENS/ls3-lens-strategy (content-free; counted, never content-identified)
+    governance filter admitted 0 of 1 enumerated candidates; 1 visibility denials counted content-free
+  STAGE COLLECTION-FILTER — in 0, out 0 — declared class subset narrowing the governed candidate set (DM-8 accelerator)
+    collection filter retained 0 candidates
+  STAGE COLLECTION-FILTER — in 0, out 0 — declared class subset narrowing the governed candidate set (DM-8 accelerator)
+    collection filter retained 0 candidates
+  STAGE DISCOVERY — in 0, out 0 — delegation to the real B-8 discovery executor over the effective scope
+    discovery executed over effective scope FA-LENS (post-accelerator)
+    discovery record FD-DISCOVERY-RESULT-RECORDS/discover-20261202T220808.135200000 (enumerated 0, evaluated 0, results 0, visibility denials 0)
+    DISCOVERY DENIAL (content-free): request scope contains classes outside the ratified discovery scope set (ECOS-F:6 Scoped Read-Path Enumeration); no content evaluated, content-free denial record persisted
+    the denied request never touches content; denial is doctrine (ADR-0126), not an error — routed, disclosed, terminal
+  NARROWING: enumerated 1 > governed 0 > collected 0 > discovered 0 > designated 0 > resolved 0 (monotonic true)
+  VISIBILITY DENIALS (content-free): 1
+DISCOVER: DONE (DM-1 chain executed and its discovery record persisted)
+[exit 0]
+$ /tmp/ws14ds/lattice query assertion://ls3-product-goal -config /tmp/ws14ds/ls3/.lattice/config.yaml
+QUERY: FOUND assertion://ls3-product-goal state=ACTIVE ref=FA-ASSERTION/ls3-product-goal class=FA-ASSERTION
+[exit 0]
+$ /tmp/ws14ds/lattice query assertion://ls3-eng-goal -config /tmp/ws14ds/ls3/.lattice/config.yaml
+QUERY: FOUND assertion://ls3-eng-goal state=ACTIVE ref=FA-ASSERTION/ls3-eng-goal class=FA-ASSERTION
+[exit 0]
+$ /tmp/ws14ds/lattice query assertion://ls3-sec-goal -config /tmp/ws14ds/ls3/.lattice/config.yaml
+QUERY: FOUND assertion://ls3-sec-goal state=ACTIVE ref=FA-ASSERTION/ls3-sec-goal class=FA-ASSERTION
+[exit 0]
+
+===================================================================
+LS-4  Family Memory  (competing memories, evidence weighting, confidence layering; SP-1, SP-3, SP-4)
+estate: filesystem /tmp/ws14ds/ls4  |  register revision 14
+===================================================================
+$ /tmp/ws14ds/lattice registry create -provider filesystem -location /tmp/ws14ds/ls4 -payload '{"revision": 14, "type": "FA-ASSERTION", "object": {"Id": "ls4-memory-trip-1998", "Statement": "The family trip to the coast happened in the summer of 1998.", "Fact Status": "Supposed", "Canonical Confidence": "0.55", "Perspective Confidence Profiles": {"grandad": "0.90", "aunty": "0.40"}, "Evidence": [{"target_class": "FA-ASSERTION", "identifier": "ls4-memory-trip-1998-evidence-000"}], "Provenance": "Experiential", "Authority": {"authority_ref": "ECOS-F", "regime": "organisational"}, "Behaviour": {"profile": "default"}, "Perspective Interpretations": [], "Derived From": [], "Supersedes": [], "Contradictions": [{"target_class": "FA-ASSERTION", "identifier": "ls4-memory-trip-2001"}], "Metadata": {}, "Visibility Classification": "Standard"}}'
+REGISTRY: CREATED FA-ASSERTION/ls4-memory-trip-1998
+[exit 0]
+$ /tmp/ws14ds/lattice registry create -provider filesystem -location /tmp/ws14ds/ls4 -payload '{"revision": 14, "type": "FA-ASSERTION", "object": {"Id": "ls4-memory-trip-2001", "Statement": "The family trip to the coast happened in the summer of 2001.", "Fact Status": "Supposed", "Canonical Confidence": "0.80", "Perspective Confidence Profiles": {"aunty": "0.85", "grandad": "0.30"}, "Evidence": [{"target_class": "FA-ASSERTION", "identifier": "ls4-memory-trip-2001-evidence-000"}], "Provenance": "Declared", "Authority": {"authority_ref": "ECOS-F", "regime": "organisational"}, "Behaviour": {"profile": "default"}, "Perspective Interpretations": [], "Derived From": [], "Supersedes": [], "Contradictions": [{"target_class": "FA-ASSERTION", "identifier": "ls4-memory-trip-1998"}], "Metadata": {}, "Visibility Classification": "Standard"}}'
+REGISTRY: CREATED FA-ASSERTION/ls4-memory-trip-2001
+[exit 0]
+$ /tmp/ws14ds/lattice lookup ls4- -provider filesystem -location /tmp/ws14ds/ls4
+assertion://ls4-memory-trip-1998	FA-ASSERTION/ls4-memory-trip-1998	AUTHORITY	ACTIVE
+assertion://ls4-memory-trip-2001	FA-ASSERTION/ls4-memory-trip-2001	AUTHORITY	ACTIVE
+LOOKUP: MATCHED 2 of 2 addressable records (active tips only; retired chains are located by resolution, not listed)
+[exit 0]
+$ /tmp/ws14ds/lattice assertion show ls4-memory-trip-1998 -config /tmp/ws14ds/ls4/.lattice/config.yaml
+ASSERTION: SHOW assertion://ls4-memory-trip-1998 state=ACTIVE ref=FA-ASSERTION/ls4-memory-trip-1998
+  address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  registry lookup: chain located FA-ASSERTION/ls4-memory-trip-1998
+  chain state ACTIVE, tip FA-ASSERTION/ls4-memory-trip-1998
+  layer-1 revalidation held for tip FA-ASSERTION/ls4-memory-trip-1998
+  B-7 visibility gate held; content delivered
+{"revision": 14, "type": "FA-ASSERTION", "object": {"Id": "ls4-memory-trip-1998", "Statement": "The family trip to the coast happened in the summer of 1998.", "Fact Status": "Supposed", "Canonical Confidence": "0.55", "Perspective Confidence Profiles": {"grandad": "0.90", "aunty": "0.40"}, "Evidence": [{"target_class": "FA-ASSERTION", "identifier": "ls4-memory-trip-1998-evidence-000"}], "Provenance": "Experiential", "Authority": {"authority_ref": "ECOS-F", "regime": "organisational"}, "Behaviour": {"profile": "default"}, "Perspective Interpretations": [], "Derived From": [], "Supersedes": [], "Contradictions": [{"target_class": "FA-ASSERTION", "identifier": "ls4-memory-trip-2001"}], "Metadata": {}, "Visibility Classification": "Standard"}}[exit 0]
+$ /tmp/ws14ds/lattice assertion show ls4-memory-trip-2001 -config /tmp/ws14ds/ls4/.lattice/config.yaml
+ASSERTION: SHOW assertion://ls4-memory-trip-2001 state=ACTIVE ref=FA-ASSERTION/ls4-memory-trip-2001
+  address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  registry lookup: chain located FA-ASSERTION/ls4-memory-trip-2001
+  chain state ACTIVE, tip FA-ASSERTION/ls4-memory-trip-2001
+  layer-1 revalidation held for tip FA-ASSERTION/ls4-memory-trip-2001
+  B-7 visibility gate held; content delivered
+{"revision": 14, "type": "FA-ASSERTION", "object": {"Id": "ls4-memory-trip-2001", "Statement": "The family trip to the coast happened in the summer of 2001.", "Fact Status": "Supposed", "Canonical Confidence": "0.80", "Perspective Confidence Profiles": {"aunty": "0.85", "grandad": "0.30"}, "Evidence": [{"target_class": "FA-ASSERTION", "identifier": "ls4-memory-trip-2001-evidence-000"}], "Provenance": "Declared", "Authority": {"authority_ref": "ECOS-F", "regime": "organisational"}, "Behaviour": {"profile": "default"}, "Perspective Interpretations": [], "Derived From": [], "Supersedes": [], "Contradictions": [{"target_class": "FA-ASSERTION", "identifier": "ls4-memory-trip-1998"}], "Metadata": {}, "Visibility Classification": "Standard"}}[exit 0]
+$ /tmp/ws14ds/lattice perspective create ls4-persp-grandad -purpose "Grandad's recollection of the family trip." -confidence 0.90 -config /tmp/ws14ds/ls4/.lattice/config.yaml
+PERSPECTIVE: CREATED FA-PERSPECTIVE/ls4-persp-grandad address perspective://ls4-persp-grandad
+[exit 0]
+$ /tmp/ws14ds/lattice perspective create ls4-persp-aunty -purpose "Aunty's recollection of the family trip." -confidence 0.85 -config /tmp/ws14ds/ls4/.lattice/config.yaml
+PERSPECTIVE: CREATED FA-PERSPECTIVE/ls4-persp-aunty address perspective://ls4-persp-aunty
+[exit 0]
+--- NOTE: Disclosure: no highest-confidence retrieval operator exists; discovery ordering is confidence-invariant, shown by the digest below. ---
+$ /tmp/ws14ds/lattice discover -id ls4-discovery-confidence -provider filesystem -location /tmp/ws14ds/ls4
+DISCOVERY CHAIN — request ls4-discovery-confidence
+  scope: FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP
+  STAGE GOVERNANCE-FILTER — in 2, out 2 — authority consultation per scope class plus pre-discovery B-7 visibility evaluation
+    authority consulted: class FA-ASSERTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-COLLECTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-ENGRAM (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-RELATIONSHIP (mode class, revision 14, regime RG-1)
+    governance filter admitted 2 of 2 enumerated candidates; 0 visibility denials counted content-free
+  STAGE COLLECTION-FILTER — in 2, out 2 — declared class subset narrowing the governed candidate set (DM-8 accelerator)
+    collection filter retained 2 candidates
+  STAGE DISCOVERY — in 2, out 2 — delegation to the real B-8 discovery executor over the effective scope
+    discovery executed over effective scope FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP (post-accelerator)
+    discovery record FD-DISCOVERY-RESULT-RECORDS/ls4-discovery-confidence (enumerated 2, evaluated 2, results 2, visibility denials 0)
+  STAGE RANKED-CANDIDATES — in 2, out 2 — canonical result set from the discovery record (Result References + ordering digest)
+    candidate FA-ASSERTION/ls4-memory-trip-1998
+    candidate FA-ASSERTION/ls4-memory-trip-2001
+  STAGE DESIGNATION-HANDOFF — in 2, out 2 — candidate provenance rendered into designated canonical object addresses
+    FA-ASSERTION/ls4-memory-trip-1998 -> assertion://ls4-memory-trip-1998
+    FA-ASSERTION/ls4-memory-trip-2001 -> assertion://ls4-memory-trip-2001
+  STAGE REFERENCE-RESOLUTION — in 2, out 2 — designated addresses resolved through the resolution engine (authority, lookup, revalidation, B-7)
+    assertion://ls4-memory-trip-1998 -> FA-ASSERTION/ls4-memory-trip-1998 ACTIVE, visible, content delivered
+    assertion://ls4-memory-trip-2001 -> FA-ASSERTION/ls4-memory-trip-2001 ACTIVE, visible, content delivered
+  NARROWING: enumerated 2 > governed 2 > collected 2 > discovered 2 > designated 2 > resolved 2 (monotonic true)
+  DISCOVERY RECORD: FD-DISCOVERY-RESULT-RECORDS/ls4-discovery-confidence
+  ORDERING DIGEST: 4fe1fc9c1697785bcfb40076e87ae95d9081028b1f27e53053c9f790e32222e7
+DISCOVER: DONE (DM-1 chain executed and its discovery record persisted)
+[exit 0]
+$ /tmp/ws14ds/lattice query assertion://ls4-memory-trip-1998 -config /tmp/ws14ds/ls4/.lattice/config.yaml
+QUERY: FOUND assertion://ls4-memory-trip-1998 state=ACTIVE ref=FA-ASSERTION/ls4-memory-trip-1998 class=FA-ASSERTION
+[exit 0]
+$ /tmp/ws14ds/lattice query assertion://ls4-memory-trip-2001 -config /tmp/ws14ds/ls4/.lattice/config.yaml
+QUERY: FOUND assertion://ls4-memory-trip-2001 state=ACTIVE ref=FA-ASSERTION/ls4-memory-trip-2001 class=FA-ASSERTION
+[exit 0]
+
+===================================================================
+LS-5  Knowledge Evolution  (root-cause hypothesis refinement, UPS-2 lineage, UPS-9 refusal for perspectives)
+estate: filesystem /tmp/ws14ds/ls5  |  register revision 14
+===================================================================
+$ /tmp/ws14ds/lattice assertion create ls5-hypothesis -statement "Root-cause hypothesis V1: the outage was caused by a registry cache misconfiguration." -confidence 0.60 -config /tmp/ws14ds/ls5/.lattice/config.yaml
+ASSERTION: CREATED FA-ASSERTION/ls5-hypothesis address assertion://ls5-hypothesis
+[exit 0]
+$ /tmp/ws14ds/lattice assertion update ls5-hypothesis -statement "Root-cause hypothesis V2: the outage was caused by an admission-policy rollback replaying stale records." -confidence 0.72 -config /tmp/ws14ds/ls5/.lattice/config.yaml
+ASSERTION: SUPERSEDED FA-ASSERTION/ls5-hypothesis-2 (successor of the chain tip; predecessor history retained, UPS-2)
+[exit 0]
+$ /tmp/ws14ds/lattice assertion update ls5-hypothesis -statement "Root-cause hypothesis V3: the outage was caused by an admission-policy rollback replaying stale records, compounded by absent staleness detection." -confidence 0.84 -config /tmp/ws14ds/ls5/.lattice/config.yaml
+ASSERTION: SUPERSEDED FA-ASSERTION/ls5-hypothesis-2-2 (successor of the chain tip; predecessor history retained, UPS-2)
+[exit 0]
+$ /tmp/ws14ds/lattice assertion show ls5-hypothesis -config /tmp/ws14ds/ls5/.lattice/config.yaml
+ASSERTION: SHOW assertion://ls5-hypothesis state=ACTIVE ref=FA-ASSERTION/ls5-hypothesis-2-2
+  address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  registry lookup: chain located FA-ASSERTION/ls5-hypothesis
+  chain state ACTIVE, tip FA-ASSERTION/ls5-hypothesis-2-2
+  layer-1 revalidation held for tip FA-ASSERTION/ls5-hypothesis-2-2
+  B-7 visibility gate held; content delivered
+revision: 14
+type: FA-ASSERTION
+object:
+    Id: ls5-hypothesis-2-2
+    Statement: 'Root-cause hypothesis V3: the outage was caused by an admission-policy rollback replaying stale records, compounded by absent staleness detection.'
+    Fact Status: Evidenced
+    Canonical Confidence: "0.84"
+    Perspective Confidence Profiles: {}
+    Evidence:
+        - target_class: FA-ASSERTION
+          identifier: -evidence-000
+    Provenance: Declared
+    Authority:
+        authority_ref: ECOS-F
+        regime: organisational
+    Behaviour:
+        profile: default
+    Perspective Interpretations: []
+    Derived From: []
+    Supersedes:
+        - target_class: FA-ASSERTION
+          identifier: ls5-hypothesis-2
+    Contradictions: []
+    Metadata: {}
+    Visibility Classification: Standard
+[exit 0]
+$ /tmp/ws14ds/lattice trace assertion://ls5-hypothesis -config /tmp/ws14ds/ls5/.lattice/config.yaml
+ADDRESS: TRACE assertion://ls5-hypothesis
+  1. address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  2. authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  3. registry lookup: chain located FA-ASSERTION/ls5-hypothesis
+  4. chain state ACTIVE, tip FA-ASSERTION/ls5-hypothesis-2-2
+  5. layer-1 revalidation held for tip FA-ASSERTION/ls5-hypothesis-2-2
+  6. B-7 visibility gate held; content delivered
+ADDRESS: TRACE DONE (identity-first procedure; authority consulted before lookup, RG-1)
+[exit 0]
+$ /tmp/ws14ds/lattice explain assertion://ls5-hypothesis -config /tmp/ws14ds/ls5/.lattice/config.yaml
+EXPLAIN: assertion://ls5-hypothesis
+  step 1: address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  step 2: authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  step 3: registry lookup: chain located FA-ASSERTION/ls5-hypothesis
+  step 4: chain state ACTIVE, tip FA-ASSERTION/ls5-hypothesis-2-2
+  step 5: layer-1 revalidation held for tip FA-ASSERTION/ls5-hypothesis-2-2
+  step 6: B-7 visibility gate held; content delivered
+  terminal outcome: OBJECT (state ACTIVE)
+  LEGEND — resolution outcomes:
+    INVALID-ADDRESS: the address rendering is not a lattice address
+    AUTHORITY-BOUNDARY: authority consultation refused the class (boundary preserved)
+    NO-AUTHORITY: no authority governs the address's class
+    UNRESOLVED: the address is well-formed but locates nothing in this estate
+    ESTATE-INCONSISTENCY: the estate is internally inconsistent; fail closed
+    VISIBILITY-DENIED: the record exists but the visibility gate withholds content (B-7; nothing is synthesised)
+EXPLAIN: DONE (identity-first procedure; authority consulted before lookup, RG-1; addressability never confers authority, AM-7)
+[exit 0]
+$ /tmp/ws14ds/lattice perspective create ls5-persp-incident -purpose "Incident-review view over the root-cause chain." -confidence 0.75 -config /tmp/ws14ds/ls5/.lattice/config.yaml
+PERSPECTIVE: CREATED FA-PERSPECTIVE/ls5-persp-incident address perspective://ls5-persp-incident
+[exit 0]
+--- NOTE: Expected honest refusal: perspectives are immutable (UPS-9) — knowledge evolution is realised for assertions only. ---
+$ /tmp/ws14ds/lattice perspective update ls5-persp-incident -purpose "Attempted perspective evolution." -config /tmp/ws14ds/ls5/.lattice/config.yaml
+PERSPECTIVE: FAIL (update): operator: class FA-PERSPECTIVE does not declare a Supersedes binding (UPS-9)
+[exit 1]
+$ /tmp/ws14ds/lattice engram create ls5-engram-outage -perspective ls5-persp-incident -knowledge ls5-hypothesis -confidence 0.79 -config /tmp/ws14ds/ls5/.lattice/config.yaml
+ENGRAM: CREATED FA-ENGRAM/ls5-engram-outage address engram://ls5-engram-outage
+[exit 0]
+$ /tmp/ws14ds/lattice inspect engram://ls5-engram-outage -config /tmp/ws14ds/ls5/.lattice/config.yaml
+INSPECT: engram://ls5-engram-outage
+  kind: OBJECT
+  scheme: engram
+  plane: KNOWLEDGE
+  resolution: VISIBILITY-DENIED — B-7 access gate denied FA-ENGRAM/ls5-engram-outage; the record is located but its content is withheld
+INSPECT: OUTCOME VISIBILITY-DENIED (honest negative; content withheld, nothing synthesised)
+[exit 0]
+
+===================================================================
+LS-6  Chorais Understanding Formation  (signal -> assertion -> perspective -> lens -> understanding -> engram; SP-8 disclosure)
+estate: filesystem /tmp/ws14ds/ls6  |  register revision 14
+===================================================================
+--- NOTE: SP-8 disclosure: no Signal record class exists at Register Revision 14; signals enter as operator acts (IR-1 typed refusal). ---
+$ /tmp/ws14ds/lattice lookup -class SIGNAL -provider filesystem -location /tmp/ws14ds/ls6
+LOOKUP: FAIL: addressing: UNRESOLVED (IR-1): class "SIGNAL" is not a declared register class
+[exit 1]
+$ /tmp/ws14ds/lattice assertion create ls6-signal-support-volume -statement "Support volume tripled within one release cycle for the addressing workflows." -confidence 0.70 -config /tmp/ws14ds/ls6/.lattice/config.yaml
+ASSERTION: CREATED FA-ASSERTION/ls6-signal-support-volume address assertion://ls6-signal-support-volume
+[exit 0]
+$ /tmp/ws14ds/lattice assertion create ls6-signal-defect-clusters -statement "Two defect clusters concentrate in provider switching documentation." -confidence 0.74 -config /tmp/ws14ds/ls6/.lattice/config.yaml
+ASSERTION: CREATED FA-ASSERTION/ls6-signal-defect-clusters address assertion://ls6-signal-defect-clusters
+[exit 0]
+$ /tmp/ws14ds/lattice discover -id ls6-chorais-request -provider filesystem -location /tmp/ws14ds/ls6
+DISCOVERY CHAIN — request ls6-chorais-request
+  scope: FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP
+  STAGE GOVERNANCE-FILTER — in 2, out 2 — authority consultation per scope class plus pre-discovery B-7 visibility evaluation
+    authority consulted: class FA-ASSERTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-COLLECTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-ENGRAM (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-RELATIONSHIP (mode class, revision 14, regime RG-1)
+    governance filter admitted 2 of 2 enumerated candidates; 0 visibility denials counted content-free
+  STAGE COLLECTION-FILTER — in 2, out 2 — declared class subset narrowing the governed candidate set (DM-8 accelerator)
+    collection filter retained 2 candidates
+  STAGE DISCOVERY — in 2, out 2 — delegation to the real B-8 discovery executor over the effective scope
+    discovery executed over effective scope FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP (post-accelerator)
+    discovery record FD-DISCOVERY-RESULT-RECORDS/ls6-chorais-request (enumerated 2, evaluated 2, results 2, visibility denials 0)
+  STAGE RANKED-CANDIDATES — in 2, out 2 — canonical result set from the discovery record (Result References + ordering digest)
+    candidate FA-ASSERTION/ls6-signal-defect-clusters
+    candidate FA-ASSERTION/ls6-signal-support-volume
+  STAGE DESIGNATION-HANDOFF — in 2, out 2 — candidate provenance rendered into designated canonical object addresses
+    FA-ASSERTION/ls6-signal-defect-clusters -> assertion://ls6-signal-defect-clusters
+    FA-ASSERTION/ls6-signal-support-volume -> assertion://ls6-signal-support-volume
+  STAGE REFERENCE-RESOLUTION — in 2, out 2 — designated addresses resolved through the resolution engine (authority, lookup, revalidation, B-7)
+    assertion://ls6-signal-defect-clusters -> FA-ASSERTION/ls6-signal-defect-clusters ACTIVE, visible, content delivered
+    assertion://ls6-signal-support-volume -> FA-ASSERTION/ls6-signal-support-volume ACTIVE, visible, content delivered
+  NARROWING: enumerated 2 > governed 2 > collected 2 > discovered 2 > designated 2 > resolved 2 (monotonic true)
+  DISCOVERY RECORD: FD-DISCOVERY-RESULT-RECORDS/ls6-chorais-request
+  ORDERING DIGEST: f6a404ef04882e5664d20e05ba7f27ad631d700c3a0a92681cfc8ed645bb74ac
+DISCOVER: DONE (DM-1 chain executed and its discovery record persisted)
+[exit 0]
+$ /tmp/ws14ds/lattice perspective create ls6-persp-support -purpose "Support view: correlate support-volume and defect-cluster signals." -confidence 0.78 -config /tmp/ws14ds/ls6/.lattice/config.yaml
+PERSPECTIVE: CREATED FA-PERSPECTIVE/ls6-persp-support address perspective://ls6-persp-support
+[exit 0]
+$ /tmp/ws14ds/lattice lens create ls6-lens-support-health -purpose "Support-health lens over the correlating perspective." -confidence 0.71 -config /tmp/ws14ds/ls6/.lattice/config.yaml
+LENS: CREATED FA-LENS/ls6-lens-support-health address lens://ls6-lens-support-health
+[exit 0]
+--- NOTE: Understanding realisation demonstrator: the in-tree echo demonstrator executes the Understanding Artefact lifecycle over a fresh root. ---
+$ cd /Users/calum.shaw-mackay/dev/lattice && go run ./cmd/understanding -root /tmp/ws14ds/understanding-ls6 -evidence-out /tmp/ws14ds/understanding-ls6-evidence && cd /Users/calum.shaw-mackay/dev/lattice
+ADMIT:    01ARZ3NDEKTSV4RRFFQ69G5FA admitted (ECOS-UNDERSTANDING)
+INSPECT:  ecos/understanding/ecos-demonstration@1.0.0 carried digest e38956dac9b81ce1…
+RESOLVE:  ECOS-UNDERSTANDING -> class ECOS-UNDERSTANDING (RG-1 at revision 14)
+RESOLVE:  FA-ASSERTION -> class FA-ASSERTION (RG-1 at revision 14)
+TRUST:    evaluated at use; permitted=true; verdict discarded at post-use
+REPLAY:   ecos/understanding/ecos-demonstration@1.0.0 phases complete; digest match=true
+USE:      consumed as input candidate; provenance observed read-only; artefact unchanged; authority conferred: zero
+EVIDENCE: written to /tmp/ws14ds/understanding-ls6-evidence/evidence-package.yaml
+EVIDENCE: 13 items (E-1..E-5, EB-1..EB-8)
+UNDERSTANDING: PASS
+[exit 0]
+--- NOTE: SP-8 disclosure: engram creation is operator craft through the understanding-event placeholder (fa-understanding-event-000); no re-evaluation machinery exists. ---
+$ /tmp/ws14ds/lattice engram create ls6-engram-support-health -perspective ls6-persp-support -knowledge ls6-signal-support-volume -confidence 0.77 -config /tmp/ws14ds/ls6/.lattice/config.yaml
+ENGRAM: CREATED FA-ENGRAM/ls6-engram-support-health address engram://ls6-engram-support-health
+[exit 0]
+$ /tmp/ws14ds/lattice trace engram://ls6-engram-support-health -config /tmp/ws14ds/ls6/.lattice/config.yaml
+ADDRESS: TRACE engram://ls6-engram-support-health
+  1. address parsed: OBJECT scheme=engram designation=absent (local-only, AM-4)
+  2. authority consulted: seam RG-1 scheme=engram -> class=FA-ENGRAM (revision 14, regime RG-1)
+  3. registry lookup: chain located FA-ENGRAM/ls6-engram-support-health
+  4. chain state ACTIVE, tip FA-ENGRAM/ls6-engram-support-health
+  5. layer-1 revalidation held for tip FA-ENGRAM/ls6-engram-support-health
+  6. B-7 visibility gate DENIED; content withheld (fail-closed plane)
+  terminal: VISIBILITY-DENIED — B-7 access gate denied FA-ENGRAM/ls6-engram-support-health; the record is located but its content is withheld
+ADDRESS: TRACE DONE (identity-first procedure; authority consulted before lookup, RG-1)
+[exit 0]
+$ /tmp/ws14ds/lattice verify engram://ls6-engram-support-health -config /tmp/ws14ds/ls6/.lattice/config.yaml
+ADDRESS: VERIFY engram://ls6-engram-support-health
+  parse and designation validity: PASS
+  resolve-twice determinism: PASS ("kind=OBJECT class=FA-ENGRAM found=true visible=false state=ACTIVE ref=FA-ENGRAM/ls6-engram-support-health failure=VISIBILITY-DENIED\naddress parsed: OBJECT scheme=engram designation=absent (local-only, AM-4)\nauthority consulted: seam RG-1 scheme=engram -> class=FA-ENGRAM (revision 14, regime RG-1)\nregistry lookup: chain located FA-ENGRAM/ls6-engram-support-health\nchain state ACTIVE, tip FA-ENGRAM/ls6-engram-support-health\nlayer-1 revalidation held for tip FA-ENGRAM/ls6-engram-support-health\nB-7 visibility gate DENIED; content withheld (fail-closed plane)" vs "kind=OBJECT class=FA-ENGRAM found=true visible=false state=ACTIVE ref=FA-ENGRAM/ls6-engram-support-health failure=VISIBILITY-DENIED\naddress parsed: OBJECT scheme=engram designation=absent (local-only, AM-4)\nauthority consulted: seam RG-1 scheme=engram -> class=FA-ENGRAM (revision 14, regime RG-1)\nregistry lookup: chain located FA-ENGRAM/ls6-engram-support-health\nchain state ACTIVE, tip FA-ENGRAM/ls6-engram-support-health\nlayer-1 revalidation held for tip FA-ENGRAM/ls6-engram-support-health\nB-7 visibility gate DENIED; content withheld (fail-closed plane)")
+ADDRESS: VERIFY PASS
+[exit 0]
+$ /tmp/ws14ds/lattice inspect engram://ls6-engram-support-health -config /tmp/ws14ds/ls6/.lattice/config.yaml
+INSPECT: engram://ls6-engram-support-health
+  kind: OBJECT
+  scheme: engram
+  plane: KNOWLEDGE
+  resolution: VISIBILITY-DENIED — B-7 access gate denied FA-ENGRAM/ls6-engram-support-health; the record is located but its content is withheld
+INSPECT: OUTCOME VISIBILITY-DENIED (honest negative; content withheld, nothing synthesised)
+[exit 0]
+$ /tmp/ws14ds/lattice query assertion://ls6-signal-support-volume -trace -config /tmp/ws14ds/ls6/.lattice/config.yaml
+QUERY: FOUND assertion://ls6-signal-support-volume state=ACTIVE ref=FA-ASSERTION/ls6-signal-support-volume class=FA-ASSERTION
+  address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  registry lookup: chain located FA-ASSERTION/ls6-signal-support-volume
+  chain state ACTIVE, tip FA-ASSERTION/ls6-signal-support-volume
+  layer-1 revalidation held for tip FA-ASSERTION/ls6-signal-support-volume
+  B-7 visibility gate held; content delivered
+[exit 0]
+$ /tmp/ws14ds/lattice explain assertion://ls6-signal-defect-clusters -config /tmp/ws14ds/ls6/.lattice/config.yaml
+EXPLAIN: assertion://ls6-signal-defect-clusters
+  step 1: address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  step 2: authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  step 3: registry lookup: chain located FA-ASSERTION/ls6-signal-defect-clusters
+  step 4: chain state ACTIVE, tip FA-ASSERTION/ls6-signal-defect-clusters
+  step 5: layer-1 revalidation held for tip FA-ASSERTION/ls6-signal-defect-clusters
+  step 6: B-7 visibility gate held; content delivered
+  terminal outcome: OBJECT (state ACTIVE)
+  LEGEND — resolution outcomes:
+    INVALID-ADDRESS: the address rendering is not a lattice address
+    AUTHORITY-BOUNDARY: authority consultation refused the class (boundary preserved)
+    NO-AUTHORITY: no authority governs the address's class
+    UNRESOLVED: the address is well-formed but locates nothing in this estate
+    ESTATE-INCONSISTENCY: the estate is internally inconsistent; fail closed
+    VISIBILITY-DENIED: the record exists but the visibility gate withholds content (B-7; nothing is synthesised)
+EXPLAIN: DONE (identity-first procedure; authority consulted before lookup, RG-1; addressability never confers authority, AM-7)
+[exit 0]
+$ /tmp/ws14ds/lattice capabilities -provider filesystem -location /tmp/ws14ds/ls6
+PROVIDER: filesystem
+  supports_enumeration: true
+  supports_transactions: false
+  supports_optimistic_concurrency: false
+[exit 0]
+
+===================================================================
+LS-7  The Meaning of Customer  (definitions vary by perspective; confidence layering; SP-7 disclosure)
+estate: filesystem /tmp/ws14ds/ls7  |  register revision 14
+===================================================================
+$ /tmp/ws14ds/lattice registry create -provider filesystem -location /tmp/ws14ds/ls7 -payload '{"revision": 14, "type": "FA-ASSERTION", "object": {"Id": "ls7-customer-finance", "Statement": "A customer is any organisation that has generated revenue.", "Fact Status": "Accepted", "Canonical Confidence": "0.82", "Perspective Confidence Profiles": {"finance": "0.93", "legal": "0.40"}, "Evidence": [{"target_class": "FA-ASSERTION", "identifier": "ls7-customer-finance-evidence-000"}], "Provenance": "Declared", "Authority": {"authority_ref": "ECOS-F", "regime": "organisational"}, "Behaviour": {"profile": "default"}, "Perspective Interpretations": [], "Derived From": [], "Supersedes": [], "Contradictions": [], "Metadata": {}, "Visibility Classification": "Standard"}}'
+REGISTRY: CREATED FA-ASSERTION/ls7-customer-finance
+[exit 0]
+$ /tmp/ws14ds/lattice registry create -provider filesystem -location /tmp/ws14ds/ls7 -payload '{"revision": 14, "type": "FA-ASSERTION", "object": {"Id": "ls7-customer-sales", "Statement": "A customer is any organisation with an active commercial relationship.", "Fact Status": "Accepted", "Canonical Confidence": "0.79", "Perspective Confidence Profiles": {"sales": "0.91", "finance": "0.45"}, "Evidence": [{"target_class": "FA-ASSERTION", "identifier": "ls7-customer-sales-evidence-000"}], "Provenance": "Declared", "Authority": {"authority_ref": "ECOS-F", "regime": "organisational"}, "Behaviour": {"profile": "default"}, "Perspective Interpretations": [], "Derived From": [], "Supersedes": [], "Contradictions": [], "Metadata": {}, "Visibility Classification": "Standard"}}'
+REGISTRY: CREATED FA-ASSERTION/ls7-customer-sales
+[exit 0]
+$ /tmp/ws14ds/lattice registry create -provider filesystem -location /tmp/ws14ds/ls7 -payload '{"revision": 14, "type": "FA-ASSERTION", "object": {"Id": "ls7-customer-support", "Statement": "A customer is any user consuming support services.", "Fact Status": "Accepted", "Canonical Confidence": "0.74", "Perspective Confidence Profiles": {"support": "0.89", "sales": "0.50"}, "Evidence": [{"target_class": "FA-ASSERTION", "identifier": "ls7-customer-support-evidence-000"}], "Provenance": "Declared", "Authority": {"authority_ref": "ECOS-F", "regime": "organisational"}, "Behaviour": {"profile": "default"}, "Perspective Interpretations": [], "Derived From": [], "Supersedes": [], "Contradictions": [], "Metadata": {}, "Visibility Classification": "Standard"}}'
+REGISTRY: CREATED FA-ASSERTION/ls7-customer-support
+[exit 0]
+$ /tmp/ws14ds/lattice registry create -provider filesystem -location /tmp/ws14ds/ls7 -payload '{"revision": 14, "type": "FA-ASSERTION", "object": {"Id": "ls7-customer-legal", "Statement": "A customer is any organisation covered by contractual obligations.", "Fact Status": "Accepted", "Canonical Confidence": "0.77", "Perspective Confidence Profiles": {"legal": "0.92", "support": "0.35"}, "Evidence": [{"target_class": "FA-ASSERTION", "identifier": "ls7-customer-legal-evidence-000"}], "Provenance": "Declared", "Authority": {"authority_ref": "ECOS-F", "regime": "organisational"}, "Behaviour": {"profile": "default"}, "Perspective Interpretations": [], "Derived From": [], "Supersedes": [], "Contradictions": [], "Metadata": {}, "Visibility Classification": "Standard"}}'
+REGISTRY: CREATED FA-ASSERTION/ls7-customer-legal
+[exit 0]
+$ /tmp/ws14ds/lattice discover -id ls7-discovery-baseline -provider filesystem -location /tmp/ws14ds/ls7
+DISCOVERY CHAIN — request ls7-discovery-baseline
+  scope: FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP
+  STAGE GOVERNANCE-FILTER — in 4, out 4 — authority consultation per scope class plus pre-discovery B-7 visibility evaluation
+    authority consulted: class FA-ASSERTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-COLLECTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-ENGRAM (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-RELATIONSHIP (mode class, revision 14, regime RG-1)
+    governance filter admitted 4 of 4 enumerated candidates; 0 visibility denials counted content-free
+  STAGE COLLECTION-FILTER — in 4, out 4 — declared class subset narrowing the governed candidate set (DM-8 accelerator)
+    collection filter retained 4 candidates
+  STAGE DISCOVERY — in 4, out 4 — delegation to the real B-8 discovery executor over the effective scope
+    discovery executed over effective scope FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP (post-accelerator)
+    discovery record FD-DISCOVERY-RESULT-RECORDS/ls7-discovery-baseline (enumerated 4, evaluated 4, results 4, visibility denials 0)
+  STAGE RANKED-CANDIDATES — in 4, out 4 — canonical result set from the discovery record (Result References + ordering digest)
+    candidate FA-ASSERTION/ls7-customer-finance
+    candidate FA-ASSERTION/ls7-customer-legal
+    candidate FA-ASSERTION/ls7-customer-sales
+    candidate FA-ASSERTION/ls7-customer-support
+  STAGE DESIGNATION-HANDOFF — in 4, out 4 — candidate provenance rendered into designated canonical object addresses
+    FA-ASSERTION/ls7-customer-finance -> assertion://ls7-customer-finance
+    FA-ASSERTION/ls7-customer-legal -> assertion://ls7-customer-legal
+    FA-ASSERTION/ls7-customer-sales -> assertion://ls7-customer-sales
+    FA-ASSERTION/ls7-customer-support -> assertion://ls7-customer-support
+  STAGE REFERENCE-RESOLUTION — in 4, out 4 — designated addresses resolved through the resolution engine (authority, lookup, revalidation, B-7)
+    assertion://ls7-customer-finance -> FA-ASSERTION/ls7-customer-finance ACTIVE, visible, content delivered
+    assertion://ls7-customer-legal -> FA-ASSERTION/ls7-customer-legal ACTIVE, visible, content delivered
+    assertion://ls7-customer-sales -> FA-ASSERTION/ls7-customer-sales ACTIVE, visible, content delivered
+    assertion://ls7-customer-support -> FA-ASSERTION/ls7-customer-support ACTIVE, visible, content delivered
+  NARROWING: enumerated 4 > governed 4 > collected 4 > discovered 4 > designated 4 > resolved 4 (monotonic true)
+  DISCOVERY RECORD: FD-DISCOVERY-RESULT-RECORDS/ls7-discovery-baseline
+  ORDERING DIGEST: 4c12e5f7908888bf07eff578de056bc5b21830c6eeeb67fb49592160e4d1047b
+DISCOVER: DONE (DM-1 chain executed and its discovery record persisted)
+[exit 0]
+$ /tmp/ws14ds/lattice lookup ls7- -provider filesystem -location /tmp/ws14ds/ls7
+assertion://ls7-customer-finance	FA-ASSERTION/ls7-customer-finance	AUTHORITY	ACTIVE
+assertion://ls7-customer-legal	FA-ASSERTION/ls7-customer-legal	AUTHORITY	ACTIVE
+assertion://ls7-customer-sales	FA-ASSERTION/ls7-customer-sales	AUTHORITY	ACTIVE
+assertion://ls7-customer-support	FA-ASSERTION/ls7-customer-support	AUTHORITY	ACTIVE
+discovery-result-records://ls7-discovery-baseline	FD-DISCOVERY-RESULT-RECORDS/ls7-discovery-baseline	ROUTING	ACTIVE
+LOOKUP: MATCHED 5 of 5 addressable records (active tips only; retired chains are located by resolution, not listed)
+[exit 0]
+$ /tmp/ws14ds/lattice perspective create ls7-persp-finance -purpose "Finance definition of customer." -confidence 0.93 -config /tmp/ws14ds/ls7/.lattice/config.yaml
+PERSPECTIVE: CREATED FA-PERSPECTIVE/ls7-persp-finance address perspective://ls7-persp-finance
+[exit 0]
+$ /tmp/ws14ds/lattice perspective create ls7-persp-sales -purpose "Sales definition of customer." -confidence 0.91 -config /tmp/ws14ds/ls7/.lattice/config.yaml
+PERSPECTIVE: CREATED FA-PERSPECTIVE/ls7-persp-sales address perspective://ls7-persp-sales
+[exit 0]
+$ /tmp/ws14ds/lattice perspective create ls7-persp-support -purpose "Support definition of customer." -confidence 0.89 -config /tmp/ws14ds/ls7/.lattice/config.yaml
+PERSPECTIVE: CREATED FA-PERSPECTIVE/ls7-persp-support address perspective://ls7-persp-support
+[exit 0]
+$ /tmp/ws14ds/lattice perspective create ls7-persp-legal -purpose "Legal definition of customer." -confidence 0.92 -config /tmp/ws14ds/ls7/.lattice/config.yaml
+PERSPECTIVE: CREATED FA-PERSPECTIVE/ls7-persp-legal address perspective://ls7-persp-legal
+[exit 0]
+--- NOTE: SP-7 disclosure: the ordering digest below is expected to equal the baseline digest — each definition remains discoverable, but discovery cannot vary by perspective. ---
+$ /tmp/ws14ds/lattice discover -id ls7-discovery-with-perspectives -provider filesystem -location /tmp/ws14ds/ls7
+DISCOVERY CHAIN — request ls7-discovery-with-perspectives
+  scope: FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP
+  STAGE GOVERNANCE-FILTER — in 4, out 4 — authority consultation per scope class plus pre-discovery B-7 visibility evaluation
+    authority consulted: class FA-ASSERTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-COLLECTION (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-ENGRAM (mode class, revision 14, regime RG-1)
+    authority consulted: class FA-RELATIONSHIP (mode class, revision 14, regime RG-1)
+    governance filter admitted 4 of 4 enumerated candidates; 0 visibility denials counted content-free
+  STAGE COLLECTION-FILTER — in 4, out 4 — declared class subset narrowing the governed candidate set (DM-8 accelerator)
+    collection filter retained 4 candidates
+  STAGE DISCOVERY — in 4, out 4 — delegation to the real B-8 discovery executor over the effective scope
+    discovery executed over effective scope FA-ASSERTION, FA-COLLECTION, FA-ENGRAM, FA-RELATIONSHIP (post-accelerator)
+    discovery record FD-DISCOVERY-RESULT-RECORDS/ls7-discovery-with-perspectives (enumerated 4, evaluated 4, results 4, visibility denials 0)
+  STAGE RANKED-CANDIDATES — in 4, out 4 — canonical result set from the discovery record (Result References + ordering digest)
+    candidate FA-ASSERTION/ls7-customer-finance
+    candidate FA-ASSERTION/ls7-customer-legal
+    candidate FA-ASSERTION/ls7-customer-sales
+    candidate FA-ASSERTION/ls7-customer-support
+  STAGE DESIGNATION-HANDOFF — in 4, out 4 — candidate provenance rendered into designated canonical object addresses
+    FA-ASSERTION/ls7-customer-finance -> assertion://ls7-customer-finance
+    FA-ASSERTION/ls7-customer-legal -> assertion://ls7-customer-legal
+    FA-ASSERTION/ls7-customer-sales -> assertion://ls7-customer-sales
+    FA-ASSERTION/ls7-customer-support -> assertion://ls7-customer-support
+  STAGE REFERENCE-RESOLUTION — in 4, out 4 — designated addresses resolved through the resolution engine (authority, lookup, revalidation, B-7)
+    assertion://ls7-customer-finance -> FA-ASSERTION/ls7-customer-finance ACTIVE, visible, content delivered
+    assertion://ls7-customer-legal -> FA-ASSERTION/ls7-customer-legal ACTIVE, visible, content delivered
+    assertion://ls7-customer-sales -> FA-ASSERTION/ls7-customer-sales ACTIVE, visible, content delivered
+    assertion://ls7-customer-support -> FA-ASSERTION/ls7-customer-support ACTIVE, visible, content delivered
+  NARROWING: enumerated 4 > governed 4 > collected 4 > discovered 4 > designated 4 > resolved 4 (monotonic true)
+  DISCOVERY RECORD: FD-DISCOVERY-RESULT-RECORDS/ls7-discovery-with-perspectives
+  ORDERING DIGEST: 4c12e5f7908888bf07eff578de056bc5b21830c6eeeb67fb49592160e4d1047b
+DISCOVER: DONE (DM-1 chain executed and its discovery record persisted)
+[exit 0]
+$ /tmp/ws14ds/lattice discover -class FA-PERSPECTIVE -provider filesystem -location /tmp/ws14ds/ls7
+DISCOVER: request identity defaulted (timestamp-derived, unique per execution): discover-20261202T220809.556851000
+DISCOVERY CHAIN — request discover-20261202T220809.556851000
+  scope: FA-PERSPECTIVE
+  STAGE GOVERNANCE-FILTER — in 4, out 0 — authority consultation per scope class plus pre-discovery B-7 visibility evaluation
+    authority consulted: class FA-PERSPECTIVE (mode class, revision 14, regime RG-1)
+    B-7 DENIED FA-PERSPECTIVE/ls7-persp-finance (content-free; counted, never content-identified)
+    B-7 DENIED FA-PERSPECTIVE/ls7-persp-legal (content-free; counted, never content-identified)
+    B-7 DENIED FA-PERSPECTIVE/ls7-persp-sales (content-free; counted, never content-identified)
+    B-7 DENIED FA-PERSPECTIVE/ls7-persp-support (content-free; counted, never content-identified)
+    governance filter admitted 0 of 4 enumerated candidates; 4 visibility denials counted content-free
+  STAGE COLLECTION-FILTER — in 0, out 0 — declared class subset narrowing the governed candidate set (DM-8 accelerator)
+    collection filter retained 0 candidates
+  STAGE COLLECTION-FILTER — in 0, out 0 — declared class subset narrowing the governed candidate set (DM-8 accelerator)
+    collection filter retained 0 candidates
+  STAGE DISCOVERY — in 0, out 0 — delegation to the real B-8 discovery executor over the effective scope
+    discovery executed over effective scope FA-PERSPECTIVE (post-accelerator)
+    discovery record FD-DISCOVERY-RESULT-RECORDS/discover-20261202T220809.556851000 (enumerated 0, evaluated 0, results 0, visibility denials 0)
+    DISCOVERY DENIAL (content-free): request scope contains classes outside the ratified discovery scope set (ECOS-F:6 Scoped Read-Path Enumeration); no content evaluated, content-free denial record persisted
+    the denied request never touches content; denial is doctrine (ADR-0126), not an error — routed, disclosed, terminal
+  NARROWING: enumerated 4 > governed 0 > collected 0 > discovered 0 > designated 0 > resolved 0 (monotonic true)
+  VISIBILITY DENIALS (content-free): 4
+DISCOVER: DONE (DM-1 chain executed and its discovery record persisted)
+[exit 0]
+$ /tmp/ws14ds/lattice query assertion://ls7-customer-finance -config /tmp/ws14ds/ls7/.lattice/config.yaml
+QUERY: FOUND assertion://ls7-customer-finance state=ACTIVE ref=FA-ASSERTION/ls7-customer-finance class=FA-ASSERTION
+[exit 0]
+$ /tmp/ws14ds/lattice query assertion://ls7-customer-sales -config /tmp/ws14ds/ls7/.lattice/config.yaml
+QUERY: FOUND assertion://ls7-customer-sales state=ACTIVE ref=FA-ASSERTION/ls7-customer-sales class=FA-ASSERTION
+[exit 0]
+$ /tmp/ws14ds/lattice query assertion://ls7-customer-support -config /tmp/ws14ds/ls7/.lattice/config.yaml
+QUERY: FOUND assertion://ls7-customer-support state=ACTIVE ref=FA-ASSERTION/ls7-customer-support class=FA-ASSERTION
+[exit 0]
+$ /tmp/ws14ds/lattice query assertion://ls7-customer-legal -config /tmp/ws14ds/ls7/.lattice/config.yaml
+QUERY: FOUND assertion://ls7-customer-legal state=ACTIVE ref=FA-ASSERTION/ls7-customer-legal class=FA-ASSERTION
+[exit 0]
+$ /tmp/ws14ds/lattice engram create ls7-engram-customer-finance -perspective ls7-persp-finance -knowledge ls7-customer-finance -confidence 0.90 -config /tmp/ws14ds/ls7/.lattice/config.yaml
+ENGRAM: CREATED FA-ENGRAM/ls7-engram-customer-finance address engram://ls7-engram-customer-finance
+[exit 0]
+$ /tmp/ws14ds/lattice verify engram://ls7-engram-customer-finance -config /tmp/ws14ds/ls7/.lattice/config.yaml
+ADDRESS: VERIFY engram://ls7-engram-customer-finance
+  parse and designation validity: PASS
+  resolve-twice determinism: PASS ("kind=OBJECT class=FA-ENGRAM found=true visible=false state=ACTIVE ref=FA-ENGRAM/ls7-engram-customer-finance failure=VISIBILITY-DENIED\naddress parsed: OBJECT scheme=engram designation=absent (local-only, AM-4)\nauthority consulted: seam RG-1 scheme=engram -> class=FA-ENGRAM (revision 14, regime RG-1)\nregistry lookup: chain located FA-ENGRAM/ls7-engram-customer-finance\nchain state ACTIVE, tip FA-ENGRAM/ls7-engram-customer-finance\nlayer-1 revalidation held for tip FA-ENGRAM/ls7-engram-customer-finance\nB-7 visibility gate DENIED; content withheld (fail-closed plane)" vs "kind=OBJECT class=FA-ENGRAM found=true visible=false state=ACTIVE ref=FA-ENGRAM/ls7-engram-customer-finance failure=VISIBILITY-DENIED\naddress parsed: OBJECT scheme=engram designation=absent (local-only, AM-4)\nauthority consulted: seam RG-1 scheme=engram -> class=FA-ENGRAM (revision 14, regime RG-1)\nregistry lookup: chain located FA-ENGRAM/ls7-engram-customer-finance\nchain state ACTIVE, tip FA-ENGRAM/ls7-engram-customer-finance\nlayer-1 revalidation held for tip FA-ENGRAM/ls7-engram-customer-finance\nB-7 visibility gate DENIED; content withheld (fail-closed plane)")
+ADDRESS: VERIFY PASS
+[exit 0]
+$ /tmp/ws14ds/lattice explain assertion://ls7-customer-finance -config /tmp/ws14ds/ls7/.lattice/config.yaml
+EXPLAIN: assertion://ls7-customer-finance
+  step 1: address parsed: OBJECT scheme=assertion designation=absent (local-only, AM-4)
+  step 2: authority consulted: seam RG-1 scheme=assertion -> class=FA-ASSERTION (revision 14, regime RG-1)
+  step 3: registry lookup: chain located FA-ASSERTION/ls7-customer-finance
+  step 4: chain state ACTIVE, tip FA-ASSERTION/ls7-customer-finance
+  step 5: layer-1 revalidation held for tip FA-ASSERTION/ls7-customer-finance
+  step 6: B-7 visibility gate held; content delivered
+  terminal outcome: OBJECT (state ACTIVE)
+  LEGEND — resolution outcomes:
+    INVALID-ADDRESS: the address rendering is not a lattice address
+    AUTHORITY-BOUNDARY: authority consultation refused the class (boundary preserved)
+    NO-AUTHORITY: no authority governs the address's class
+    UNRESOLVED: the address is well-formed but locates nothing in this estate
+    ESTATE-INCONSISTENCY: the estate is internally inconsistent; fail closed
+    VISIBILITY-DENIED: the record exists but the visibility gate withholds content (B-7; nothing is synthesised)
+EXPLAIN: DONE (identity-first procedure; authority consulted before lookup, RG-1; addressability never confers authority, AM-7)
+[exit 0]
+
+===================================================================
+ECOS-F-14-DS Mode B execution complete: LS-1..LS-7
+===================================================================

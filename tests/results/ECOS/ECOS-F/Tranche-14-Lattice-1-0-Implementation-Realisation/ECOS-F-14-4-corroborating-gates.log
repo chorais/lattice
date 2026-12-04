@@ -1,0 +1,134 @@
+=== corroborating gate: absencecheck (structural-absence observability, F:13:2) ===
+$ go run ./cmd/absencecheck
+STEMS: [federat collaborat crossestate crossboundary] — identifiers only, never comments or prose
+ESTATE: 46 register classes, 216 Go files scanned
+CHECKS:
+  AB-1         Register class-id absence                  PASS
+  AB-2         Generated contract-layer absence           PASS
+  AB-3         Realised-source absence                    PASS
+  AB-4         Command-surface absence                    PASS
+  AB-5         Negative-guard presence: PKG-9             PASS
+  AB-6         Negative-guard presence: VIS-CLASS-MESH    PASS
+  AB-7         Negative-guard presence: FF-3/FF-9         PASS
+ABSENCE: PASS
+[exit 0]
+=== corroborating gate: fidelitycheck (C-12 fidelity contract, F:13:2) ===
+$ go run ./cmd/fidelitycheck
+FIDELITY: FAIL (-store is required)
+exit status 2
+[exit 1]
+=== corroborating gate: fidelitycheck against the WS-14-D scenario estate ===
+$ go run ./cmd/fidelitycheck -store /tmp/ws14d/estate
+ESTATE: 0 classes walked, 0 records walked, 0 references checked
+INFORMATIONAL: 0 designation references (FID-2, not existence-checked), 0 trust carriage surfaces scanned
+CHECKS:
+  FID-6                            Closed walk scope discipline                   PASS
+  FID-WALK                         Walk integrity                                 PASS
+  FID-1:ECOS-REEVAL                Evidence-path resolution (ECOS-REEVAL)         PASS
+  FID-1:ECOS-UNDERSTANDING         Evidence-path resolution (ECOS-UNDERSTANDING)  PASS
+  FID-1:FF-DISSONANCE-CANDIDATE    Evidence-path resolution (FF-DISSONANCE-CANDIDATE) PASS
+  FID-1:FF-DISSONANCE-EVIDENCE     Evidence-path resolution (FF-DISSONANCE-EVIDENCE) PASS
+  FID-1:FF-MATURITY-CANDIDATE      Evidence-path resolution (FF-MATURITY-CANDIDATE) PASS
+  FID-1:FF-MATURITY-EVIDENCE       Evidence-path resolution (FF-MATURITY-EVIDENCE) PASS
+  FID-3                            Provenance presence where declared             PASS
+  FID-4                            No trust carriage in claim provenance          PASS
+FIDELITY: PASS
+[exit 0]
+=== corroborating gate: fidelitycheck against the WS-14-D scenario records (retry) ===
+$ go run ./cmd/fidelitycheck -store /tmp/ws14d/estate/records
+ESTATE: 0 classes walked, 0 records walked, 0 references checked
+INFORMATIONAL: 0 designation references (FID-2, not existence-checked), 0 trust carriage surfaces scanned
+CHECKS:
+  FID-6                            Closed walk scope discipline                   PASS
+  FID-WALK                         Walk integrity                                 PASS
+  FID-1:ECOS-REEVAL                Evidence-path resolution (ECOS-REEVAL)         PASS
+  FID-1:ECOS-UNDERSTANDING         Evidence-path resolution (ECOS-UNDERSTANDING)  PASS
+  FID-1:FF-DISSONANCE-CANDIDATE    Evidence-path resolution (FF-DISSONANCE-CANDIDATE) PASS
+  FID-1:FF-DISSONANCE-EVIDENCE     Evidence-path resolution (FF-DISSONANCE-EVIDENCE) PASS
+  FID-1:FF-MATURITY-CANDIDATE      Evidence-path resolution (FF-MATURITY-CANDIDATE) PASS
+  FID-1:FF-MATURITY-EVIDENCE       Evidence-path resolution (FF-MATURITY-EVIDENCE) PASS
+  FID-3                            Provenance presence where declared             PASS
+  FID-4                            No trust carriage in claim provenance          PASS
+FIDELITY: PASS
+[exit 0]
+=== corroborating gate: estate health over the WS-14-D scenario estate ===
+$ lattice audit
+AUDIT: PASS — Closed walk scope discipline: 6 classes, 8 evidence-path fields, 2 provenance-declaring classes; Register Revision 14
+AUDIT: PASS — Walk integrity: every walked record retrieved and envelope-typed
+AUDIT: PASS — Evidence-path resolution (ECOS-REEVAL): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (ECOS-UNDERSTANDING): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (FF-DISSONANCE-CANDIDATE): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (FF-DISSONANCE-EVIDENCE): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (FF-MATURITY-CANDIDATE): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Evidence-path resolution (FF-MATURITY-EVIDENCE): 0 records walked, all evidence-path references resolve
+AUDIT: PASS — Provenance presence where declared: 0 provenance-declaring records walked, all present
+AUDIT: PASS — No trust carriage in claim provenance: 0 carriage surfaces scanned, no trust markers
+AUDIT: counters — classes walked 0, records walked 0, references checked 0, designation refs (informational) 0, trust surfaces scanned 0
+AUDIT: PASS (10 checks)
+[exit 0]
+$ lattice validate
+TOPOLOGY: VALIDATE PASS — register-revision: derivation pinned to register revision 14 (authoritative 14)
+TOPOLOGY: VALIDATE PASS — single-domain: exactly one authority domain "core" derived (DT-6 single-authority-domain reduction)
+TOPOLOGY: VALIDATE PASS — class-coverage: 45 declared classes covered across 6 owning boundaries
+TOPOLOGY: VALIDATE PASS — scope-separation: family and operability scopes pairwise disjoint (REG-8)
+TOPOLOGY: VALIDATE PASS — containment: 6 boundaries contained within domain core (N-5)
+TOPOLOGY: VALIDATE PASS — locator-plane-discipline: sub-lattice posture rendered in the locator plane only (TD-7R/SL-1): organisation and visibility, never authority, never a node
+TOPOLOGY: VALIDATE CONFORMANT (6 checks)
+[exit 0]
+$ lattice diagnostics
+DIAGNOSTICS: fidelity (FID)
+DIAGNOSTICS: PASS — Closed walk scope discipline: 6 classes, 8 evidence-path fields, 2 provenance-declaring classes; Register Revision 14
+DIAGNOSTICS: PASS — Walk integrity: every walked record retrieved and envelope-typed
+DIAGNOSTICS: PASS — Evidence-path resolution (ECOS-REEVAL): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (ECOS-UNDERSTANDING): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (FF-DISSONANCE-CANDIDATE): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (FF-DISSONANCE-EVIDENCE): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (FF-MATURITY-CANDIDATE): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Evidence-path resolution (FF-MATURITY-EVIDENCE): 0 records walked, all evidence-path references resolve
+DIAGNOSTICS: PASS — Provenance presence where declared: 0 provenance-declaring records walked, all present
+DIAGNOSTICS: PASS — No trust carriage in claim provenance: 0 carriage surfaces scanned, no trust markers
+DIAGNOSTICS: topology (DT-6)
+DIAGNOSTICS: PASS — register-revision: derivation pinned to register revision 14 (authoritative 14)
+DIAGNOSTICS: PASS — single-domain: exactly one authority domain "core" derived (DT-6 single-authority-domain reduction)
+DIAGNOSTICS: PASS — class-coverage: 45 declared classes covered across 6 owning boundaries
+DIAGNOSTICS: PASS — scope-separation: family and operability scopes pairwise disjoint (REG-8)
+DIAGNOSTICS: PASS — containment: 6 boundaries contained within domain core (N-5)
+DIAGNOSTICS: PASS — locator-plane-discipline: sub-lattice posture rendered in the locator plane only (TD-7R/SL-1): organisation and visibility, never authority, never a node
+DIAGNOSTICS: family AUTHORITY      11 active
+DIAGNOSTICS: family ROUTING        10 active
+DIAGNOSTICS: estate total 21 active addressable records
+DIAGNOSTICS: PASS
+[exit 0]
+$ lattice doctor
+DOCTOR: PASS — configuration resolved (provider filesystem, location /tmp/ws14d/estate)
+DOCTOR: PASS — registry seam constructed (register revision 14 in force, RM-3)
+DOCTOR: PASS — resolution engine constructed (addressability, AM-7)
+DOCTOR: PASS — topology register-revision: derivation pinned to register revision 14 (authoritative 14)
+DOCTOR: PASS — topology single-domain: exactly one authority domain "core" derived (DT-6 single-authority-domain reduction)
+DOCTOR: PASS — topology class-coverage: 45 declared classes covered across 6 owning boundaries
+DOCTOR: PASS — topology scope-separation: family and operability scopes pairwise disjoint (REG-8)
+DOCTOR: PASS — topology containment: 6 boundaries contained within domain core (N-5)
+DOCTOR: PASS — topology locator-plane-discipline: sub-lattice posture rendered in the locator plane only (TD-7R/SL-1): organisation and visibility, never authority, never a node
+DOCTOR: PASS — fidelity Closed walk scope discipline: 6 classes, 8 evidence-path fields, 2 provenance-declaring classes; Register Revision 14
+DOCTOR: PASS — fidelity Walk integrity: every walked record retrieved and envelope-typed
+DOCTOR: PASS — fidelity Evidence-path resolution (ECOS-REEVAL): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (ECOS-UNDERSTANDING): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (FF-DISSONANCE-CANDIDATE): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (FF-DISSONANCE-EVIDENCE): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (FF-MATURITY-CANDIDATE): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Evidence-path resolution (FF-MATURITY-EVIDENCE): 0 records walked, all evidence-path references resolve
+DOCTOR: PASS — fidelity Provenance presence where declared: 0 provenance-declaring records walked, all present
+DOCTOR: PASS — fidelity No trust carriage in claim provenance: 0 carriage surfaces scanned, no trust markers
+DOCTOR: family AUTHORITY      11 active
+DOCTOR: family ROUTING        10 active
+DOCTOR: estate total 21 active addressable records
+DOCTOR: PASS — provider, seam, resolver, topology and fidelity estate healthy
+[exit 0]
+$ lattice status
+STATUS: provider filesystem
+STATUS: location /tmp/ws14d/estate
+STATUS: register revision 14 (RM-3)
+STATUS: family AUTHORITY      11 active
+STATUS: family ROUTING        10 active
+STATUS: estate total 21 active addressable records
+[exit 0]

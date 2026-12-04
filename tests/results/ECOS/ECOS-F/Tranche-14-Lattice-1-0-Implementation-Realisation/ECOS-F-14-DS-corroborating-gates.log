@@ -1,0 +1,51 @@
+ECOS-F-14-DS corroborating gates — execution environment record
+Commission: AUTHORITY-ECOS-F-14-D-SCENARIOS-COMMISSION-01
+lattice HEAD: 4cc637f (ECOS-F-14-3 CLI and operability implementation) + uncommitted working tree
+date: 2026-12-02
+
+--------------------------------------------------------------------
+MODE A SUITE (tests/scenarios_test.go, TestLS1..TestLS7)
+--------------------------------------------------------------------
+$ go test ./tests/ -run 'TestLS' -v
+=== RUN   TestLS1DelayedProject
+--- PASS: TestLS1DelayedProject (0.07s)
+=== RUN   TestLS2CorporateReorganisation
+--- PASS: TestLS2CorporateReorganisation (0.05s)
+=== RUN   TestLS3ProductStrategyConflict
+--- PASS: TestLS3ProductStrategyConflict (0.05s)
+=== RUN   TestLS4FamilyMemory
+--- PASS: TestLS4FamilyMemory (0.03s)
+=== RUN   TestLS5KnowledgeEvolution
+--- PASS: TestLS5KnowledgeEvolution (0.02s)
+=== RUN   TestLS6UnderstandingFormation
+--- PASS: TestLS6UnderstandingFormation (0.03s)
+=== RUN   TestLS7MeaningOfCustomer
+--- PASS: TestLS7MeaningOfCustomer (0.06s)
+PASS
+ok  	github.com/chorais/lattice/tests	0.913s
+[exit 0]
+(full verbose output: ECOS-F-14-DS-modeA-tests.log)
+
+--------------------------------------------------------------------
+REGENERATION AND DISCIPLINE GATES
+--------------------------------------------------------------------
+$ go vet ./...
+[exit 0] — clean
+$ go build ./...
+[exit 0] — clean
+$ gofmt -l .
+internal/contract/gen/latticecontracts_gen.go
+internal/harness/harness.go
+(pre-existing formatting drift, unchanged since before WS-14-A; not
+modified by this work unit per disclosure discipline)
+
+--------------------------------------------------------------------
+FULL TEST SUITE
+--------------------------------------------------------------------
+$ go test ./...
+[exit 0] — 36 packages ok, 0 failures
+--------------------------------------------------------------------
+
+No production behaviour was added or changed by this work unit. New files:
+tests/scenarios_test.go (Mode A suite) and the ECOS-F-14-DS evidence logs.
+No commits were made: no preservation grant has been issued for this unit.

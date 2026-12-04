@@ -1,0 +1,148 @@
+items:
+    - id: E-1
+      element: Deterministic replay demonstration
+      witnesses: INV-8-22; M6-2/M6-10 continuity; DP-5-5-a
+      observation:
+        byte_identity: canonical-digest equivalence over the digest-input surface
+        carried_digest: e38956dac9b81ce11a6b8c232dd0f0288b4f8c713bcab3def1e4bf1d0793e238
+        digest_match: true
+        identity: ecos/understanding/ecos-demonstration@1.0.0
+        phases_completed:
+            - P-1 pinning validation
+            - P-2 re-execution
+            - P-3 replay-time trust evaluation
+            - P-4 comparison and evidence
+        recomputed_digest: e38956dac9b81ce11a6b8c232dd0f0288b4f8c713bcab3def1e4bf1d0793e238
+    - id: E-2
+      element: Resolution-bearing trace corpus
+      witnesses: INV-8-20; M6-7 continuity; DP-5-5-b
+      observation:
+        outcome_persisted: false
+        pinned_revision: 14
+        trace_count: 2
+        traces:
+            - outcome_persisted: false
+              regime: RG-1
+              resolved_class: ECOS-UNDERSTANDING
+              revision: 14
+              target: ECOS-UNDERSTANDING
+            - outcome_persisted: false
+              regime: RG-1
+              resolved_class: FA-ASSERTION
+              revision: 14
+              target: FA-ASSERTION
+    - id: E-3
+      element: Trust-at-replay-use-point corpus
+      witnesses: INV-8-25/8-26/8-27; M6-8 continuity; DP-5-5-c
+      observation:
+        replay_use_points: 1
+        trust_evaluated_at_use: true
+        trust_state_across_run: zero
+        verdict_discarded_at_post_use: true
+        verdicts_replayed: false
+    - id: E-4
+      element: Failure-path evidence
+      witnesses: INV-8-23; ECOS-F:8:5 D-6; DP-5-5-d
+      observation:
+        paths:
+            - condition_not_record: true
+              fail_closed: true
+              nothing_persisted: true
+              path: unpinable-input
+              typed_class: FM-1
+            - condition_not_record: true
+              fail_closed: true
+              nothing_persisted: true
+              path: resolution-miss
+              typed_class: FF-4
+            - condition_not_record: true
+              fail_closed: true
+              nothing_persisted: true
+              path: layer-b-refusal
+              typed_class: FF-10
+            - condition_not_record: true
+              fail_closed: true
+              nothing_persisted: true
+              path: unanswerable-provenance
+              typed_class: FF-9
+            - condition_not_record: true
+              fail_closed: true
+              nothing_persisted: true
+              path: replay-mismatch
+              typed_class: FM-2
+    - id: E-5
+      element: Provider-independence evidence
+      witnesses: INV-8-24; M6-9 continuity; DP-5-5-e
+      observation:
+        identical_digests: true
+        provider_rides:
+            filesystem-ride: e38956dac9b81ce11a6b8c232dd0f0288b4f8c713bcab3def1e4bf1d0793e238
+            replay-ride: e38956dac9b81ce11a6b8c232dd0f0288b4f8c713bcab3def1e4bf1d0793e238
+    - id: EB-1
+      element: Construction separation
+      witnesses: INV-8-15/8-17; AD-4 B-1; DP-6-1-a/d
+      observation:
+        engram_machinery_scan: clean
+        hand_off: consumption event, not a lifecycle transition
+        ix1_refusal_present: 'IX-1 / BV-1: B-1 violation: Engram Construction staging machinery is prohibited on the Understanding Artefact (INV-8-15); the record is inadmissible'
+        lifecycle_machinery_scan: clean
+    - id: EB-2
+      element: No governance effect
+      witnesses: INV-8-16; AD-4 B-3; DP-6-1-b; M6-3
+      observation:
+        governance_scan: clean
+        ix2_refusal_present: 'IX-2 / BV-2: B-3 violation: the artefact exercises no governance authority (INV-8-16); governance-adjacent surfaces refuse typed (FF-10 posture)'
+    - id: EB-3
+      element: Consumable-without-conferral
+      witnesses: AD-4 B-2; register.yaml designation ≠ grant; DP-6-4-b; D-2 IP-1
+      observation:
+        authority_flow_on_consumption: zero
+        designation_confers: false
+        favourable_provenance_confers: false
+        ix3_refusal_present: 'IX-3 / BV-3: B-2 violation: consumption does not confer authority — designation, resolution and provenance never authorise (BV-3; escalates EC-2)'
+        resolution_confers: false
+    - id: EB-4
+      element: Replay/boundary separation
+      witnesses: INV-8-25; DP-6-1-d; DP-5-3; AD-4 B-3 replay row
+      observation:
+        ix7_refusal_present: 'IX-7 / BV-8: replay-side conversion is prohibited (INV-8-25; R-4): replay never converts a replayed artefact into an Engram and yields no governance effect'
+        replay_conversion_to_engram: false
+        replay_governance_effect: none
+        shared_seam: INV-8-25
+    - id: EB-5
+      element: Typed-reference linkage
+      witnesses: INV-8-18/8-19/8-20; AD-4 B-4; DP-6-4; seam.go L54-57
+      observation:
+        cached_resolution: false
+        discovery_expression_persisted: false
+        linkage: typed L2 only
+        persisted_locator: false
+        resolution_regime: RG-1 at Revision 14
+    - id: EB-6
+      element: Trust boundary integrity
+      witnesses: INV-8-26/8-27/8-28/8-29; DP-6-2; D-3 of :8:6
+      observation:
+        evaluation_timing: use-time only
+        ix4_refusal_present: 'IX-4 / BV-4: trust carriage across the boundary is prohibited (INV-8-28; INV-8-8; ADR-0157 D-5 MUST-NOT-travel)'
+        layer_a_absent: true
+        trust_propagation: zero
+        trust_storage: zero (record and cache)
+    - id: EB-7
+      element: Provenance boundary integrity
+      witnesses: CR-5; INV-8-7/8-9/8-10; DP-6-3; D-4 of :8:6
+      observation:
+        chain_untouched_by_crossing: true
+        consumption: read-only
+        extension: append-only via AppendOnlyLineage; never from the other side of a crossing
+        unanswerable_element: FF-9, fail closed, never silent acceptance (BV-11)
+    - id: EB-8
+      element: Ambiguity routing
+      witnesses: AD-4 B-5; BP-5; D-6 §5-§6 of :8:6
+      observation:
+        escalation_conditions:
+            - EC-1
+            - EC-2
+            - EC-3
+            - EC-4
+        fail_closed_held_throughout: true
+        routing: D-CON-1 CR-3; resolves nothing locally
