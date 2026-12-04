@@ -12,6 +12,11 @@
 #                   Relationships, Collections, Understanding are standing
 #                   pauses). All other entries: generation deferred, never
 #                   silently lapsed (CC-4 discipline).
+#                   [Reconciliation ECOS-F:15 WS-B-4 (2026-12-03):
+#                   FA-UNDERSTANDING-EVENT generation resolved as active per
+#                   AUTHORITY-ECOS-F-15-WS-B-4-CONTRACT-DIRECTION (Q2); the
+#                   standing-pause line above remains historically true and
+#                   is no longer current.]
 #
 # Field contract notes (ADR-0116 D-3, ratified Assertion responsibility table):
 #   - All fourteen D-3 fields plus Visibility Classification (D2-3) are
@@ -1118,7 +1123,11 @@ classes:
         value_rule: >-
           list of mappings; may be empty. Applied lenses with version and
           declared position of each; compound composition mode where
-          applicable; composition order is deterministic (F:4.4).
+          applicable; composition order is deterministic (F:4.4). Lens Chain
+          provenance carries execution ordering, versions, composition modes
+          and the declared flow type (DG-07 DP-L5 six-type set: Direct,
+          Serial, Parallel, Federated, Engram Rehydration, Hybrid; declared,
+          never inferred — DG-07 D5.2; DG-10 D4 event provenance).
       - name: Reasoning Goal
         type: StructuredRecord
         cardinality: exactly-one
@@ -1162,6 +1171,18 @@ classes:
           contextual sources are provenance-grade locators, not contracted
           classes (ADR-0116 D-5 note discipline). Recorded as context,
           never as Knowledge (ADR-0123 D-2).
+      - name: Signal Carriage
+        type: Sequence
+        element_type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          list of mappings; may be empty. Signals observed or emitted during
+          execution, carried explicitly by the Event contract (SIG-12; DG-03
+          DP-UE-C Option A — structural-gap routing, not a taxonomy change,
+          DG-05 SIG-1..12). Signal content governance is SIG-11 (IA-05 +
+          ACA-09 D-2). Carriage here is structural completion; signals are
+          never smuggled into Metadata (ADR-0140 D-2 Metadata rule).
       - name: Input State Reference
         type: Text
         cardinality: exactly-one
@@ -1195,6 +1216,18 @@ classes:
           Metadata, Classification Candidates); non-class candidates are
           provenance-grade records. Candidate discipline: Understanding may
           propose; owning systems decide.
+      - name: Understanding Confidence
+        type: ConfidenceValue
+        cardinality: zero-or-one
+        required: true
+        value_rule: >-
+          non-empty scalar string (bounded-scalar carriage); exactly one
+          where the Event completed with a materialised Understanding Result,
+          absent where execution aborted or failed before a result was
+          materialised (RS-9 Confidence Failure posture). The Event copy is
+          authoritative; the Engram Candidate copy is consumptive, copied at
+          construction time (DG-03 DP-UE-D Option C; D1 DP-E). Written at
+          completion (RS-10 → RS-12); immutable after completion (INV-5).
       - name: Determinism Profile
         type: StructuredRecord
         cardinality: exactly-one
@@ -1271,4 +1304,12 @@ classes:
     deferral_note: >-
       Field-level derivation complete (ECOS-F:3:2). Code generation remains
       deferred — Understanding is a standing pause (TA-01 D-7 exclusion);
-      deferral is recorded, never silently lapsed (CC-4).
+      deferral is recorded, never silently lapsed (CC-4). Generation-status
+      reconciliation (ECOS-F:15 WS-B-4,
+      AUTHORITY-ECOS-F-15-WS-B-4-CONTRACT-DIRECTION Q2): resolved as
+      generation: active — DG-03 disposition adopted, WS-B-4 commissioned,
+      materialisation authorised; the deferred posture above remains
+      historically true and is no longer current. Contract amendment adds
+      Signal Carriage (DP-UE-C Option A) and Understanding Confidence
+      (DP-UE-D Option C); the 19-field baseline is otherwise unchanged
+      (DP-UE-A Option A).

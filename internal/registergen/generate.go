@@ -408,6 +408,16 @@ func validateValue(fc fieldContract, n *yaml.Node, violations *[]ValidationViola
 			*violations = append(*violations, ValidationViolation{Rule: RuleMalformedValue, Field: fc.Name, Detail: "expected scalar value, got " + kindName(n.Kind)})
 			return
 		}
+		// Explicit absence (ECOS-F:15 WS-B-4 M-B4-2, ACM-1..6; Authority
+		// disposition AUTHORITY-ECOS-F-15-WS-B-4-PREREQUISITE-DISPOSITION-01):
+		// a zero-or-one scalar may carry an explicit null — Present and Absent
+		// are distinct carriage states (ACM-2/ACM-4: 0.0 is a carried
+		// judgement, null is no judgement; empty-string remains invalid, so
+		// absence is expressible only as null, never coerced). Exactly-one
+		// scalars keep the non-empty requirement.
+		if isNullNode(n) && !fc.ExactlyOne {
+			return
+		}
 		if strings.TrimSpace(n.Value) == "" {
 			*violations = append(*violations, ValidationViolation{Rule: RuleMalformedValue, Field: fc.Name, Detail: "single-valued field must be non-empty"})
 			return
@@ -421,6 +431,12 @@ func validateValue(fc fieldContract, n *yaml.Node, violations *[]ValidationViola
 			*violations = append(*violations, ValidationViolation{Rule: RuleEnumMembership, Field: fc.Name, Detail: "value not in ratified closed set (ADR-0140 D-6): " + n.Value})
 		}
 	case "StructuredRecord", "Metadata":
+		// Explicit absence for zero-or-one structured records mirrors the
+		// scalar posture (same Authority disposition): null is valid where the
+		// cardinality admits it; exactly-one keeps the mapping requirement.
+		if isNullNode(n) && !fc.ExactlyOne {
+			return
+		}
 		if n.Kind != yaml.MappingNode {
 			*violations = append(*violations, ValidationViolation{Rule: RuleMalformedValue, Field: fc.Name, Detail: "expected mapping, got " + kindName(n.Kind)})
 			return

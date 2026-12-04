@@ -271,7 +271,7 @@ type Engram struct {
 	Id                       string              `yaml:"Id"`
 	Name                     string              `yaml:"Name"`
 	Version                  string              `yaml:"Version"`
-	PerspectiveIdentity      string              `yaml:"Perspective Identity"`
+	PerspectiveIdentity      *RecordReference    `yaml:"Perspective Identity"`
 	PerspectiveContributors  []RecordReference   `yaml:"Perspective Contributors"`
 	SourceKnowledge          []RecordReference   `yaml:"Source Knowledge"`
 	UnderstandingEvent       string              `yaml:"Understanding Event"`
@@ -295,7 +295,7 @@ type Engram struct {
 // the canonical contract names.
 type UnderstandingEvent struct {
 	Id                       string              `yaml:"Id"`
-	DrivingPerspective       string              `yaml:"Driving Perspective"`
+	DrivingPerspective       *RecordReference    `yaml:"Driving Perspective"`
 	PerspectiveContributors  []RecordReference   `yaml:"Perspective Contributors"`
 	LensChain                []map[string]any    `yaml:"Lens Chain"`
 	ReasoningGoal            map[string]any      `yaml:"Reasoning Goal"`
@@ -303,10 +303,12 @@ type UnderstandingEvent struct {
 	UnderstandingProvider    map[string]any      `yaml:"Understanding Provider"`
 	InputKnowledge           []RecordReference   `yaml:"Input Knowledge"`
 	ExternalContext          []RecordReference   `yaml:"External Context"`
+	SignalCarriage           []map[string]any    `yaml:"Signal Carriage"`
 	InputStateReference      string              `yaml:"Input State Reference"`
 	ConflictRecord           map[string]any      `yaml:"Conflict Record"`
-	OutputEngram             string              `yaml:"Output Engram"`
+	OutputEngram             *RecordReference    `yaml:"Output Engram"`
 	CandidateOutputs         []RecordReference   `yaml:"Candidate Outputs"`
+	UnderstandingConfidence  *string             `yaml:"Understanding Confidence"`
 	DeterminismProfile       map[string]any      `yaml:"Determinism Profile"`
 	Provenance               map[string]any      `yaml:"Provenance"`
 	Attribution              map[string]any      `yaml:"Attribution"`
@@ -541,9 +543,9 @@ type RetentionEnforcementRecords struct {
 // the canonical contract names.
 type DiscoveryResultRecords struct {
 	Id                     string              `yaml:"Id"`
-	RequestLinkage         string              `yaml:"Request Linkage"`
+	RequestLinkage         *RecordReference    `yaml:"Request Linkage"`
 	ResultReferences       []RecordReference   `yaml:"Result References"`
-	RankingStrategy        string              `yaml:"Ranking Strategy"`
+	RankingStrategy        *RecordReference    `yaml:"Ranking Strategy"`
 	VisibilityContext      map[string]any      `yaml:"Visibility Context"`
 	MaterialisationPolicy  string              `yaml:"Materialisation Policy"`
 	Expiry                 map[string]any      `yaml:"Expiry"`
@@ -556,16 +558,16 @@ type DiscoveryResultRecords struct {
 type DiscoveryContextRecords struct {
 	Id                         string              `yaml:"Id"`
 	StructureClass             string              `yaml:"Structure Class"`
-	RootRequest                string              `yaml:"Root Request"`
-	ParentState                string              `yaml:"Parent State"`
-	DiscoveryRequestReference  string              `yaml:"Discovery Request Reference"`
+	RootRequest                *RecordReference    `yaml:"Root Request"`
+	ParentState                *RecordReference    `yaml:"Parent State"`
+	DiscoveryRequestReference  *RecordReference    `yaml:"Discovery Request Reference"`
 	ActivatedAssertions        []RecordReference   `yaml:"Activated Assertions"`
 	ActivatedRelationships     []RecordReference   `yaml:"Activated Relationships"`
 	ActivatedEngrams           []RecordReference   `yaml:"Activated Engrams"`
 	ActivatedCollections       []RecordReference   `yaml:"Activated Collections"`
-	CandidateSetReference      string              `yaml:"Candidate Set Reference"`
+	CandidateSetReference      *RecordReference    `yaml:"Candidate Set Reference"`
 	Context                    map[string]any      `yaml:"Context"`
-	RankingStrategyReference   string              `yaml:"Ranking Strategy Reference"`
+	RankingStrategyReference   *RecordReference    `yaml:"Ranking Strategy Reference"`
 	WeightingConfiguration     map[string]any      `yaml:"Weighting Configuration"`
 	OrderedStateLineage        []RecordReference   `yaml:"Ordered State Lineage"`
 	WindowState                map[string]any      `yaml:"Window State"`
@@ -574,15 +576,15 @@ type DiscoveryContextRecords struct {
 	Branches                   []RecordReference   `yaml:"Branches"`
 	Snapshots                  []RecordReference   `yaml:"Snapshots"`
 	Materialisations           []RecordReference   `yaml:"Materialisations"`
-	RootState                  string              `yaml:"Root State"`
-	SourceState                string              `yaml:"Source State"`
-	ActivationWindow           string              `yaml:"Activation Window"`
+	RootState                  *RecordReference    `yaml:"Root State"`
+	SourceState                *RecordReference    `yaml:"Source State"`
+	ActivationWindow           *RecordReference    `yaml:"Activation Window"`
 	DiscoveryPath              map[string]any      `yaml:"Discovery Path"`
 	VisibilityClass            string              `yaml:"Visibility Class"`
 	SnapshotTimestamp          string              `yaml:"Snapshot Timestamp"`
-	ChainReference             string              `yaml:"Chain Reference"`
-	StartState                 string              `yaml:"Start State"`
-	EndState                   string              `yaml:"End State"`
+	ChainReference             *RecordReference    `yaml:"Chain Reference"`
+	StartState                 *RecordReference    `yaml:"Start State"`
+	EndState                   *RecordReference    `yaml:"End State"`
 	MovementHistory            map[string]any      `yaml:"Movement History"`
 	Reconstructability         string              `yaml:"Reconstructability"`
 	Metadata                   map[string]any      `yaml:"Metadata"`
@@ -604,7 +606,7 @@ type RankingSelectionRecords struct {
 	OverridableParameters  map[string]any      `yaml:"Overridable Parameters"`
 	Constraints            map[string]any      `yaml:"Constraints"`
 	RegistryGovernance     map[string]any      `yaml:"Registry Governance"`
-	RequestLinkage         string              `yaml:"Request Linkage"`
+	RequestLinkage         *RecordReference    `yaml:"Request Linkage"`
 	StrategyReferences     []RecordReference   `yaml:"Strategy References"`
 	EffectiveComposition   map[string]any      `yaml:"Effective Composition"`
 	InputReadings          map[string]any      `yaml:"Input Readings"`
@@ -635,7 +637,7 @@ type DistributedDiscoveryRecords struct {
 	CandidateSet                             []RecordReference   `yaml:"Candidate Set"`
 	DenialRecords                            []map[string]any    `yaml:"Denial Records"`
 	OrderingRecord                           map[string]any      `yaml:"Ordering Record"`
-	ContextLinkage                           string              `yaml:"Context Linkage"`
+	ContextLinkage                           *RecordReference    `yaml:"Context Linkage"`
 	CompletionPosture                        map[string]any      `yaml:"Completion Posture"`
 	Provenance                               map[string]any      `yaml:"Provenance"`
 	Metadata                                 map[string]any      `yaml:"Metadata"`
@@ -647,7 +649,7 @@ type DistributedDiscoveryRecords struct {
 type ExchangeRecords struct {
 	Id                             string              `yaml:"Id"`
 	RecordKind                     string              `yaml:"Record Kind"`
-	RequestLinkage                 string              `yaml:"Request Linkage"`
+	RequestLinkage                 *RecordReference    `yaml:"Request Linkage"`
 	ExchangeDirective              map[string]any      `yaml:"Exchange Directive"`
 	ResponseContent                map[string]any      `yaml:"Response Content"`
 	CandidateReferences            []RecordReference   `yaml:"Candidate References"`
@@ -1138,10 +1140,12 @@ var classRegistry = map[string]classContract{
 			{Name: "Understanding Provider", Type: "StructuredRecord", ExactlyOne: true},
 			{Name: "Input Knowledge", Type: "RecordReferenceSet", TypedTargets: []string{"FA-ASSERTION", "FA-RELATIONSHIP", "FA-ENGRAM"}},
 			{Name: "External Context", Type: "RecordReferenceSet"},
+			{Name: "Signal Carriage", Type: "Sequence", ElementType: "StructuredRecord"},
 			{Name: "Input State Reference", Type: "Text", ExactlyOne: true},
 			{Name: "Conflict Record", Type: "StructuredRecord"},
 			{Name: "Output Engram", Type: "RecordReference", TypedTargets: []string{"FA-ENGRAM"}},
 			{Name: "Candidate Outputs", Type: "RecordReferenceSet", TypedTargets: []string{"FA-ASSERTION", "FA-RELATIONSHIP"}},
+			{Name: "Understanding Confidence", Type: "ConfidenceValue"},
 			{Name: "Determinism Profile", Type: "StructuredRecord", ExactlyOne: true},
 			{Name: "Provenance", Type: "StructuredRecord", ExactlyOne: true},
 			{Name: "Attribution", Type: "StructuredRecord", ExactlyOne: true},
@@ -2196,6 +2200,16 @@ func validateValue(fc fieldContract, n *yaml.Node, violations *[]ValidationViola
 			*violations = append(*violations, ValidationViolation{Rule: RuleMalformedValue, Field: fc.Name, Detail: "expected scalar value, got " + kindName(n.Kind)})
 			return
 		}
+		// Explicit absence (ECOS-F:15 WS-B-4 M-B4-2, ACM-1..6; Authority
+		// disposition AUTHORITY-ECOS-F-15-WS-B-4-PREREQUISITE-DISPOSITION-01):
+		// a zero-or-one scalar may carry an explicit null — Present and Absent
+		// are distinct carriage states (ACM-2/ACM-4: 0.0 is a carried
+		// judgement, null is no judgement; empty-string remains invalid, so
+		// absence is expressible only as null, never coerced). Exactly-one
+		// scalars keep the non-empty requirement.
+		if isNullNode(n) && !fc.ExactlyOne {
+			return
+		}
 		if strings.TrimSpace(n.Value) == "" {
 			*violations = append(*violations, ValidationViolation{Rule: RuleMalformedValue, Field: fc.Name, Detail: "single-valued field must be non-empty"})
 			return
@@ -2209,6 +2223,12 @@ func validateValue(fc fieldContract, n *yaml.Node, violations *[]ValidationViola
 			*violations = append(*violations, ValidationViolation{Rule: RuleEnumMembership, Field: fc.Name, Detail: "value not in ratified closed set (ADR-0140 D-6): " + n.Value})
 		}
 	case "StructuredRecord", "Metadata":
+		// Explicit absence for zero-or-one structured records mirrors the
+		// scalar posture (same Authority disposition): null is valid where the
+		// cardinality admits it; exactly-one keeps the mapping requirement.
+		if isNullNode(n) && !fc.ExactlyOne {
+			return
+		}
 		if n.Kind != yaml.MappingNode {
 			*violations = append(*violations, ValidationViolation{Rule: RuleMalformedValue, Field: fc.Name, Detail: "expected mapping, got " + kindName(n.Kind)})
 			return

@@ -438,15 +438,36 @@ func (s *ContractSource) AllClasses() []FamilyClass {
 // GoType maps an ADR-0140 D-3 abstract type to an implementation-layer Go
 // type. This mapping carries no contract authority (ADR-0140 D-3 layer
 // allocation): the Register fixes per-field types; Go is a derivation target.
+//
+// Nullability is cardinality-scoped (ECOS-F:15 WS-B-4,
+// AUTHORITY-ECOS-F-15-WS-B-4-PREREQUISITE-DISPOSITION-01, Option B): fields
+// whose contract posture admits explicit null derive as nullable Go
+// carriage; exactly-one fields retain their non-nullable carriage (the
+// canonical string carriage for exactly-one RecordReference fields is
+// preserved — PR-1 reference-carriage preservation). Understanding
+// Confidence (the register's sole zero-or-one ConfidenceValue, DG-03
+// DP-UE-D + ACM-1..6) derives as *string: Present and Absent are distinct
+// carriage states and an absent confidence must render as explicit null,
+// never as an empty scalar (ACM-2/ACM-3: no coercion, no fabrication).
 func GoType(f Field) string {
 	switch f.Type {
 	case "Identifier", "Text", "LadderPosition", "ClosedEnumValue",
-		"ConfidenceValue", "ClassificationMarker":
+		"ClassificationMarker":
 		return "string"
+	case "ConfidenceValue":
+		if f.Cardinality == "exactly-one" {
+			return "string"
+		}
+		return "*string"
 	case "StructuredRecord", "Metadata":
 		return "map[string]any"
 	case "RecordReferenceSet":
 		return "[]RecordReference"
+	case "RecordReference":
+		if f.Cardinality == "exactly-one" {
+			return "string"
+		}
+		return "*RecordReference"
 	case "Sequence":
 		return "[]map[string]any"
 	default:
