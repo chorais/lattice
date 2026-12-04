@@ -9,6 +9,7 @@ import (
 	"github.com/chorais/lattice/internal/invocation"
 	"github.com/chorais/lattice/internal/repository"
 	"github.com/chorais/lattice/internal/store"
+	"github.com/chorais/lattice/internal/understandingevent"
 )
 
 // openTestSession opens a filesystem-provider session over a fresh
@@ -26,10 +27,18 @@ func openTestSession(t *testing.T) *Session {
 
 // TestCreateLifecycleFamilies crafts and persists one record of every
 // lifecycle family over Registry Mode admission (AC-B3-1; the engram's
-// dangling references are admitted — reference existence is not an
-// admission concern, as the tombstone corpus proves).
+// Understanding Event reference resolves — FF-4 typed refusal, WS-B-5
+// M-B5-6 — while the perspective/knowledge references remain dangling by
+// design: reference existence is not an admission concern for them, as the
+// tombstone corpus proves).
 func TestCreateLifecycleFamilies(t *testing.T) {
 	s := openTestSession(t)
+	// FF-4 (WS-B-5 M-B5-6): the engram craft's declared event reference must
+	// resolve in the session's estate — persist the producing event first.
+	ec := completedAttributedEvent(t, "ue-op-001")
+	if _, err := understandingevent.Persist(s.Store, ec, 1); err != nil {
+		t.Fatalf("persist producing event: %v", err)
+	}
 	for _, tc := range []struct {
 		class string
 		req   CreateRequest
@@ -37,7 +46,7 @@ func TestCreateLifecycleFamilies(t *testing.T) {
 		{ClassAssertion, CreateRequest{ID: "asrt-op-001", Statement: "The operator estate crafts assertions."}},
 		{ClassPerspective, CreateRequest{ID: "persp-op-001", Purpose: "Operator perspective."}},
 		{ClassLens, CreateRequest{ID: "lens-op-001", Purpose: "Operator lens."}},
-		{ClassEngram, CreateRequest{ID: "engram-op-001", Name: "Operator engram", UnderstandingEvent: "ue-op-001"}},
+		{ClassEngram, attributedRequest(CreateRequest{ID: "engram-op-001", Name: "Operator engram", UnderstandingEvent: "ue-op-001"})},
 	} {
 		ref, err := s.Create(tc.class, tc.req)
 		if err != nil {

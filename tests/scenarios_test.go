@@ -133,6 +133,9 @@ func scenarioMustActive(t *testing.T, s *operator.Session, class, id string) {
 // perspective-invariant at Register Revision 14.
 func TestLS1DelayedProject(t *testing.T) {
 	s := scenarioSession(t)
+	// FF-4 (WS-B-5 M-B5-6): the engram craft's declared event reference must
+	// resolve — persist the producing event first.
+	persistUnderstandingEvent(t, s, "ue-ls1-001")
 	scenarioCreateAssertion(t, s, "ls1-eng-cause",
 		"The delivery delay was caused by an under-specified integration contract between the registry and addressing subsystems.",
 		map[string]any{"confidence": "0.72", "provenance": "Inferred",
@@ -183,11 +186,11 @@ func TestLS1DelayedProject(t *testing.T) {
 
 	// Engram formation as a record (SP-8: recorded, not yet produced by an
 	// understanding engine).
-	if _, err := s.Create(operator.ClassEngram, operator.CreateRequest{
+	if _, err := s.Create(operator.ClassEngram, attributedRequest(operator.CreateRequest{
 		ID: "ls1-engram-delay", PerspectiveRef: "ls1-persp-engineering",
 		KnowledgeRef: "ls1-eng-cause", Confidence: "0.74",
 		UnderstandingEvent: "ue-ls1-001",
-	}); err != nil {
+	})); err != nil {
 		t.Fatalf("LS-1 engram create: %v", err)
 	}
 	st, err := s.Verify("FA-ENGRAM", "ls1-engram-delay")
@@ -373,6 +376,9 @@ func TestLS4FamilyMemory(t *testing.T) {
 // refuse evolution (UPS-9).
 func TestLS5KnowledgeEvolution(t *testing.T) {
 	s := scenarioSession(t)
+	// FF-4 (WS-B-5 M-B5-6): the engram craft's declared event reference must
+	// resolve — persist the producing event first.
+	persistUnderstandingEvent(t, s, "ue-ls5-001")
 	if _, err := s.Create(operator.ClassAssertion, operator.CreateRequest{
 		ID: "ls5-hypothesis", Statement: "Root-cause hypothesis V1: registry cache misconfiguration.",
 		Confidence: "0.60",
@@ -409,11 +415,11 @@ func TestLS5KnowledgeEvolution(t *testing.T) {
 		t.Fatalf("LS-5 perspective update: unexpected failure class: %v", err)
 	}
 	// Engram over the evolved understanding.
-	if _, err := s.Create(operator.ClassEngram, operator.CreateRequest{
+	if _, err := s.Create(operator.ClassEngram, attributedRequest(operator.CreateRequest{
 		ID: "ls5-engram-outage", PerspectiveRef: "ls5-persp-incident",
 		KnowledgeRef: "ls5-hypothesis", Confidence: "0.79",
 		UnderstandingEvent: "ue-ls5-001",
-	}); err != nil {
+	})); err != nil {
 		t.Fatalf("LS-5 engram create: %v", err)
 	}
 }
@@ -424,6 +430,9 @@ func TestLS5KnowledgeEvolution(t *testing.T) {
 // passes over a fresh root.
 func TestLS6UnderstandingFormation(t *testing.T) {
 	s := scenarioSession(t)
+	// FF-4 (WS-B-5 M-B5-6): the engram craft's declared event reference must
+	// resolve — persist the producing event first.
+	persistUnderstandingEvent(t, s, "ue-ls6-001")
 	// SP-8 GAP (recorded): no Signal record class exists at Register
 	// Revision 14 — signals enter as operator acts.
 	if _, err := s.Create(operator.ClassAssertion, operator.CreateRequest{
@@ -456,11 +465,11 @@ func TestLS6UnderstandingFormation(t *testing.T) {
 	}
 	// Engram formation (recorded gap: operator craft with a real event
 	// reference — the placeholder path is retired, WS-B-4 M-B4-6).
-	if _, err := s.Create(operator.ClassEngram, operator.CreateRequest{
+	if _, err := s.Create(operator.ClassEngram, attributedRequest(operator.CreateRequest{
 		ID: "ls6-engram-support-health", PerspectiveRef: "ls6-persp-support",
 		KnowledgeRef: "ls6-signal-support-volume", Confidence: "0.77",
 		UnderstandingEvent: "ue-ls6-001",
-	}); err != nil {
+	})); err != nil {
 		t.Fatalf("LS-6 engram create: %v", err)
 	}
 	st, err := s.Verify("FA-ENGRAM", "ls6-engram-support-health")
@@ -479,6 +488,9 @@ func TestLS6UnderstandingFormation(t *testing.T) {
 // contextual, but discovery cannot yet scope by perspective.
 func TestLS7MeaningOfCustomer(t *testing.T) {
 	s := scenarioSession(t)
+	// FF-4 (WS-B-5 M-B5-6): the engram craft's declared event reference must
+	// resolve — persist the producing event first.
+	persistUnderstandingEvent(t, s, "ue-ls7-001")
 	defs := []struct {
 		id, stmt, persona string
 		profiles          map[string]string
@@ -517,11 +529,11 @@ func TestLS7MeaningOfCustomer(t *testing.T) {
 		t.Fatalf("LS-7 with-perspectives discovery: want 4 resolved results, got %d", after.Resolved)
 	}
 	// Engram over one definition.
-	if _, err := s.Create(operator.ClassEngram, operator.CreateRequest{
+	if _, err := s.Create(operator.ClassEngram, attributedRequest(operator.CreateRequest{
 		ID: "ls7-engram-customer-finance", PerspectiveRef: "ls7-persp-finance",
 		KnowledgeRef: "ls7-customer-finance", Confidence: "0.90",
 		UnderstandingEvent: "ue-ls7-001",
-	}); err != nil {
+	})); err != nil {
 		t.Fatalf("LS-7 engram create: %v", err)
 	}
 }

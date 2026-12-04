@@ -45,6 +45,11 @@ func lifecycleTranscript(t *testing.T, provider string) []string {
 	root := filepath.Join(t.TempDir(), "estate")
 	s := openOperatorOn(t, provider, root)
 
+	// FF-4 (WS-B-5 M-B5-6): the engram craft's declared Understanding Event
+	// reference must resolve in the session's estate — persist the producing
+	// event through its own event layer first.
+	persistUnderstandingEvent(t, s, "ue-lc-001")
+
 	var tr []string
 	note := func(format string, args ...any) {
 		tr = append(tr, fmt.Sprintf(format, args...))
@@ -67,12 +72,12 @@ func lifecycleTranscript(t *testing.T, provider string) []string {
 		t.Fatalf("%s lens create: %v", provider, err)
 	}
 	note("CREATE %s/%s", operator.ClassLens, "lc-lens")
-	ref, err = s.Create(operator.ClassEngram, operator.CreateRequest{
+	ref, err = s.Create(operator.ClassEngram, attributedRequest(operator.CreateRequest{
 		ID:                 "lc-engram",
 		PerspectiveRef:     "lc-perspective",
 		KnowledgeRef:       "lc-assertion",
 		UnderstandingEvent: "ue-lc-001",
-	})
+	}))
 	if err != nil {
 		t.Fatalf("%s engram create: %v", provider, err)
 	}

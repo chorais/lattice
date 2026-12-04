@@ -19,8 +19,76 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/chorais/lattice/internal/invocation"
 	"github.com/chorais/lattice/internal/operator"
+	"github.com/chorais/lattice/internal/understandingevent"
 )
+
+// persistEstateEvent persists one completed Understanding Event into an
+// estate through its own event layer. The CLI surface carries no event
+// subcommand (M-B5-1-F3 CLI deferral accepted), so the estates that craft
+// engrams persist the producing event programmatically: FF-4 (WS-B-5 M-B5-6
+// disposition) requires the engram craft's declared event reference to
+// resolve in the estate. The construction mirrors the operator and tests
+// package event fixtures (full DP-ID-E attribution plus the execution
+// provider, determinism profile, reasoning goal, understanding strategy,
+// provenance, input state reference and replay metadata carriages).
+func persistEstateEvent(t *testing.T, provider, location, id string) {
+	t.Helper()
+	op, err := operator.Open(invocation.ProviderSpec{Name: provider, Location: location})
+	if err != nil {
+		t.Fatalf("open %s estate at %s: %v", provider, location, err)
+	}
+	defer op.Close()
+	e, err := understandingevent.NewEvent(id)
+	if err != nil {
+		t.Fatalf("new event %s: %v", id, err)
+	}
+	e, err = understandingevent.WithAttribution(e, understandingevent.Attribution{
+		RequestedBy: "requested-by-principal",
+		ExecutedBy:  "understanding-runtime",
+		ReviewedBy:  "governance-review",
+		ApprovedBy:  "owning-system",
+	})
+	if err != nil {
+		t.Fatalf("attribution %s: %v", id, err)
+	}
+	e, err = understandingevent.WithUnderstandingProvider(e, map[string]any{"provider": "test-provider", "model-version": "1.0.0"})
+	if err != nil {
+		t.Fatalf("provider %s: %v", id, err)
+	}
+	e, err = understandingevent.WithDeterminismProfile(e, map[string]any{"profile": "deterministic-lens-chain"})
+	if err != nil {
+		t.Fatalf("determinism profile %s: %v", id, err)
+	}
+	e, err = understandingevent.WithReasoningGoal(e, map[string]any{"goal": "realise understanding capability", "version": "1.0.0"})
+	if err != nil {
+		t.Fatalf("reasoning goal %s: %v", id, err)
+	}
+	e, err = understandingevent.WithUnderstandingStrategy(e, map[string]any{"strategy": "specification-consumption", "version": "1.0.0"})
+	if err != nil {
+		t.Fatalf("understanding strategy %s: %v", id, err)
+	}
+	e, err = understandingevent.WithProvenance(e, map[string]any{"class": "System Initiated"})
+	if err != nil {
+		t.Fatalf("provenance %s: %v", id, err)
+	}
+	e, err = understandingevent.WithInputStateReference(e, "register-baseline-14")
+	if err != nil {
+		t.Fatalf("input state reference %s: %v", id, err)
+	}
+	e, err = understandingevent.WithReplayMetadataNonEmpty(e, map[string]any{"regime": "cand-0126"})
+	if err != nil {
+		t.Fatalf("replay metadata %s: %v", id, err)
+	}
+	ec, err := understandingevent.Complete(e)
+	if err != nil {
+		t.Fatalf("complete event %s: %v", id, err)
+	}
+	if _, err := understandingevent.Persist(op.Store, ec, 1); err != nil {
+		t.Fatalf("persist event %s: %v", id, err)
+	}
+}
 
 // runCLI dispatches one lattice command, returning stdout, stderr and the
 // exit code.
@@ -186,13 +254,19 @@ func TestAssertionLifecycleGolden(t *testing.T) {
 func TestPerspectiveLensEngramGolden(t *testing.T) {
 	f := newLifecycleFixture(t, "filesystem")
 	common := []string{"--config", f.config, "-location", f.location}
+	// FF-4 (WS-B-5 M-B5-6): the engram craft's declared event reference must
+	// resolve in the estate — persist the producing event first (no event
+	// subcommand exists on the CLI surface; M-B5-1-F3 deferral).
+	persistEstateEvent(t, "filesystem", f.location, "ue-golden-001")
 	f.execf(t, 0, common, "assertion", "create", "sample-assertion", "--statement", "Knowledge.")
 	f.execf(t, 0, common, "perspective", "create", "sample-perspective", "--purpose", "Operator perspective.")
 	out := f.execf(t, 0, common, "lens", "create", "sample-lens", "--purpose", "Operator lens.")
 	if !strings.Contains(out, "CREATED FA-LENS/sample-lens") {
 		t.Fatalf("lens create output: %s", out)
 	}
-	out = f.execf(t, 0, common, "engram", "create", "sample-engram", "--name", "Operator engram.", "--perspective", "sample-perspective", "--knowledge", "sample-assertion", "--event", "ue-golden-001")
+	out = f.execf(t, 0, common, "engram", "create", "sample-engram", "--name", "Operator engram.", "--perspective", "sample-perspective", "--knowledge", "sample-assertion", "--event", "ue-golden-001",
+		"--requested-by", "requested-by-principal", "--executed-by", "understanding-runtime", "--reviewed-by", "governance-review", "--approved-by", "owning-system",
+		"--provider-identity", "provider-lattice", "--determinism-profile", "deterministic-replay")
 	if !strings.Contains(out, "CREATED FA-ENGRAM/sample-engram") {
 		t.Fatalf("engram create output: %s", out)
 	}
@@ -239,6 +313,10 @@ func TestPerspectiveLensEngramGolden(t *testing.T) {
 func TestLifecycleDarkCorpus(t *testing.T) {
 	f := newLifecycleFixture(t, "filesystem")
 	common := []string{"--config", f.config, "-location", f.location}
+	// FF-4 (WS-B-5 M-B5-6): the CA-25-2/CA-25-3 dark pins below exercise the
+	// explicit-lineage-reference mandate at craft, which fires after event
+	// resolution — resolve ue-dark-001 so those pins keep their refusals.
+	persistEstateEvent(t, "filesystem", f.location, "ue-dark-001")
 	f.execf(t, 0, common, "assertion", "create", "dark-assertion")
 
 	dark := []struct {
@@ -294,6 +372,28 @@ func TestLifecycleDarkCorpus(t *testing.T) {
 	_, stderr, code = runCLI(append([]string{"assertion", "retire", "dark-assertion"}, common...)...)
 	if code != 1 {
 		t.Fatalf("second retirement: exit %d stderr %s", code, stderr)
+	}
+
+	// WS-B-5 M-B5-5 (F-MB25-A determination, Option B refuse-and-require):
+	// the CLI surface inherits the explicit-provenance mandate — an engram
+	// create without --perspective or --knowledge is refused typed with the
+	// retired placeholder disclosed (CA-25-2/CA-25-3; PI-1: no runtime
+	// provenance default, no third path).
+	fullEngram := []string{"engram", "create", "dark-engram-refs", "--name", "Refuse-and-require",
+		"--event", "ue-dark-001", "--requested-by", "requested-by-principal", "--executed-by", "understanding-runtime",
+		"--reviewed-by", "governance-review", "--approved-by", "owning-system",
+		"--provider-identity", "provider-lattice", "--determinism-profile", "deterministic-replay"}
+	_, stderr, code = runCLI(append(append([]string{}, fullEngram...), common...)...)
+	if code != 1 || !strings.Contains(stderr, "fa-perspective-000") || !strings.Contains(stderr, "retired") {
+		t.Fatalf("engram create without --perspective: exit %d stderr %s (CA-25-2)", code, stderr)
+	}
+	knowledgeless := []string{"engram", "create", "dark-engram-refs", "--name", "Refuse-and-require",
+		"--perspective", "dark-perspective", "--event", "ue-dark-001", "--requested-by", "requested-by-principal",
+		"--executed-by", "understanding-runtime", "--reviewed-by", "governance-review", "--approved-by", "owning-system",
+		"--provider-identity", "provider-lattice", "--determinism-profile", "deterministic-replay"}
+	_, stderr, code = runCLI(append(knowledgeless, common...)...)
+	if code != 1 || !strings.Contains(stderr, "fa-assertion-000") || !strings.Contains(stderr, "retired") {
+		t.Fatalf("engram create without --knowledge: exit %d stderr %s (CA-25-3)", code, stderr)
 	}
 }
 
@@ -367,6 +467,10 @@ func TestProviderEquivalence(t *testing.T) {
 				provider, "<provider>"))
 		}
 		step("provider", "use", provider, "-location", loc, "--config", cfg)
+		// FF-4 (WS-B-5 M-B5-6): the engram craft's declared event reference
+		// must resolve in the estate — persist the producing event first (no
+		// event subcommand exists on the CLI surface; M-B5-1-F3 deferral).
+		persistEstateEvent(t, provider, loc, "ue-equiv-001")
 		step("assertion", "create", "equiv-assertion", "--statement", "Equivalence.", "--config", cfg)
 		step("perspective", "create", "equiv-perspective", "--config", cfg)
 		step("lens", "create", "equiv-lens", "--config", cfg)

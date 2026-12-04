@@ -275,6 +275,13 @@ type Engram struct {
 	PerspectiveContributors  []RecordReference   `yaml:"Perspective Contributors"`
 	SourceKnowledge          []RecordReference   `yaml:"Source Knowledge"`
 	UnderstandingEvent       string              `yaml:"Understanding Event"`
+	LensChain                []map[string]any    `yaml:"Lens Chain"`
+	EvidenceReferences       []RecordReference   `yaml:"Evidence References"`
+	SupportingArtefacts      []RecordReference   `yaml:"Supporting Artefacts"`
+	InputProvenance          map[string]any      `yaml:"Input Provenance"`
+	SourceLineage            map[string]any      `yaml:"Source Lineage"`
+	DerivedAssertions        []map[string]any    `yaml:"Derived Assertions"`
+	UnderstandingConfidence  *string             `yaml:"Understanding Confidence"`
 	Provenance               map[string]any      `yaml:"Provenance"`
 	Attribution              map[string]any      `yaml:"Attribution"`
 	EngramConfidence         string              `yaml:"Engram Confidence"`
@@ -1110,6 +1117,13 @@ var classRegistry = map[string]classContract{
 			{Name: "Perspective Contributors", Type: "RecordReferenceSet", TypedTargets: []string{"FA-PERSPECTIVE"}},
 			{Name: "Source Knowledge", Type: "RecordReferenceSet", TypedTargets: []string{"FA-ASSERTION", "FA-RELATIONSHIP", "FA-ENGRAM"}},
 			{Name: "Understanding Event", Type: "RecordReference", ExactlyOne: true, TypedTargets: []string{"FA-UNDERSTANDING-EVENT"}},
+			{Name: "Lens Chain", Type: "Sequence", ElementType: "StructuredRecord"},
+			{Name: "Evidence References", Type: "RecordReferenceSet"},
+			{Name: "Supporting Artefacts", Type: "RecordReferenceSet"},
+			{Name: "Input Provenance", Type: "StructuredRecord"},
+			{Name: "Source Lineage", Type: "StructuredRecord"},
+			{Name: "Derived Assertions", Type: "Sequence", ElementType: "StructuredRecord"},
+			{Name: "Understanding Confidence", Type: "ConfidenceValue"},
 			{Name: "Provenance", Type: "StructuredRecord", ExactlyOne: true},
 			{Name: "Attribution", Type: "StructuredRecord", ExactlyOne: true},
 			{Name: "Engram Confidence", Type: "ConfidenceValue", ExactlyOne: true},

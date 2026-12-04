@@ -169,8 +169,8 @@ func TestIntegrationFiveOneRuntimeContinuity(t *testing.T) {
 		t.Fatalf("corpus continuity: classes=%d implemented=%d determined=%d, want 46/45/1",
 			s.Classes, s.Implemented, s.Determined)
 	}
-	if s.Invariants != 319 {
-		t.Fatalf("corpus continuity: invariants=%d, want 319", s.Invariants)
+	if s.Invariants != 321 {
+		t.Fatalf("corpus continuity: invariants=%d, want 321", s.Invariants)
 	}
 	// The behaviour runtime shares the 5:1 corpus instance (integration,
 	// not duplication).

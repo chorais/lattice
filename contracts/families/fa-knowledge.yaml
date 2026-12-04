@@ -865,7 +865,12 @@ classes:
     derivation_source: >-
       ADR-0122 D-5 responsibility table (16 responsibilities) + D-6
       classifications; promoted from CCR-STAGE-6 to field-level derived by
-      ECOS-F:3:2.
+      ECOS-F:3:2; lens and evidence reference contract completion per
+      AUTHORITY-ECOS-F-15-WS-B-5-COMMISSION-01 (WS-B-5-D1 Lens Reference
+      Contract Completion; WS-B-5-D2 Evidence Reference Contract
+      Completion); derived assertion candidate representation per
+      AUTHORITY-ECOS-F-15-WS-B-5-COMMISSION-ADDENDUM-01 (WS-B-5-D3,
+      DG-04 DP-DA-E=A — no new record class).
     classification:
       grade: full
       basis: >-
@@ -923,6 +928,111 @@ classes:
         typed_targets: [FA-UNDERSTANDING-EVENT]
         value_rule: RecordReference mapping; exactly one
         notes: Every Engram records the Understanding Event that produced it (ADR-0123 D-2; ADR-0122 D-4).
+      - name: Lens Chain
+        type: Sequence
+        element_type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          list of mappings; may be empty. Provenance-grade carriage of the
+          lens lineage applied by the producing Understanding Event: the
+          lens reference, version, declared position, composition mode and
+          flow type of each stage, copied consumptively from the Event's
+          declared Lens Chain at Engram construction (the Event copy is
+          authoritative; the Engram copy is consumptive — DP-UE-D Option C
+          posture). Flow types are the DG-07 DP-L5 six-type set, declared,
+          never inferred (DG-07 D5.2; DG-10 D4 event provenance). Never
+          re-derived, never fabricated; an unresolvable Event reference
+          carries an empty chain, which fails typed at use (FF-4) and is
+          never repaired proactively. AUTHORITY-ECOS-F-15-WS-B-5-COMMISSION-01
+          WS-B-5-D1.
+      - name: Evidence References
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          list of RecordReference mappings; may be empty. Untyped
+          provenance-grade references to the evidence supporting the
+          understanding (External Context discipline: provenance-grade
+          locators, not contracted classes; recorded as evidence carriage,
+          never auto-converted into Knowledge — ADR-0123 D-2 INV-4
+          posture). References never embed (INV-1).
+          AUTHORITY-ECOS-F-15-WS-B-5-COMMISSION-01 WS-B-5-D2.
+      - name: Supporting Artefacts
+        type: RecordReferenceSet
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          list of RecordReference mappings; may be empty. Untyped
+          provenance-grade references to supporting artefacts consumed or
+          produced alongside the understanding; recorded as carriage only.
+          References never embed (INV-1).
+          AUTHORITY-ECOS-F-15-WS-B-5-COMMISSION-01 WS-B-5-D2.
+      - name: Input Provenance
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. The provenance posture of the inputs
+          consumed by the understanding (input classes, knowledge-state
+          reference, source carriage); descriptive provenance content only,
+          never a trust verdict, grant, interpretation or acceptance
+          decision (ADR-0157 D-5 MUST-NOT-travel).
+          AUTHORITY-ECOS-F-15-WS-B-5-COMMISSION-01 WS-B-5-D2.
+      - name: Source Lineage
+        type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          mapping; may be empty. Source lineage of the understanding —
+          where the understanding traces to beyond the producing Event
+          (source records, derivation posture); descriptive provenance
+          content only, never a trust verdict (ADR-0157 D-5).
+          AUTHORITY-ECOS-F-15-WS-B-5-COMMISSION-01 WS-B-5-D2.
+      - name: Derived Assertions
+        type: Sequence
+        element_type: StructuredRecord
+        cardinality: zero-or-more
+        required: true
+        value_rule: >-
+          list of mappings; may be empty. Encapsulated Derived Assertion
+          Candidates per DG-04 (DP-DA-E=A; AD-14-ENGRAM-1;
+          AUTHORITY-ECOS-F-15-WS-B-5-COMMISSION-ADDENDUM-01, WS-B-5-D3):
+          each entry carries the declared candidate content, the candidate
+          status class, the producer confidence recommendation (DP-DA-G=A
+          — a recommendation, never an authority signal; distinct from
+          Engram Confidence and Understanding Confidence; absent where the
+          producing Result carried none — disclosed absence, never
+          fabricated) and provenance-grade lineage (the producing
+          Understanding Event, evidence references and producer
+          attribution). Identity is by containment (DP-DA-B): the
+          containing Engram answers "which Engram contains me". Entries
+          carry lineage references only — no embedded record artefacts
+          (INV-1; IR-3). Proposal ≠ Candidate ≠ Assertion: execution
+          proposals carry no identity, lifecycle, addressability or
+          governance standing (DG-04 ADDENDUM-01 DA-1..DA-5); formal
+          candidates exist only from Event completion + Result
+          materialisation into Engram construction inputs; promotion
+          yields a standard FA-ASSERTION carrying lineage provenance to
+          the producing Event and containing Engram (DP-DA-B=A) — no new
+          record class exists (DP-DA-E).
+      - name: Understanding Confidence
+        type: ConfidenceValue
+        cardinality: zero-or-one
+        required: true
+        value_rule: >-
+          optional scalar string; nil = Absent (ACM-1..6 explicit absence
+          model); where present, the verbatim consumptive copy of the
+          producing Understanding Event's authoritative Understanding
+          Confidence (DP-UE-D Option C; D13 DP-5=B). A carried "0.0" is a
+          judgement, never absence (ACM-4). Runtime-consumed at craft —
+          never operator-supplied, never fabricated, never repaired;
+          immutable after admission. Distinct from Engram Confidence
+          (ADR-0122 D-5 Trust Metadata sub-field) and from candidate
+          Producer Confidence Recommendation (DP-DA-G). No additional
+          confidence class is introduced (DP-UE-D). No confidence
+          evaluation, promotion or governance surface is authorised.
+          AUTHORITY-ECOS-F-15-WS-B-5-COMMISSION-ADDENDUM-02, WS-B-5-M3.
       - name: Provenance
         type: StructuredRecord
         cardinality: exactly-one
@@ -1035,8 +1145,9 @@ classes:
       - id: INV-1
         rule: >-
           References never embed — Perspective Identity, Perspective
-          Contributors, Source Knowledge and Understanding Event carry
-          references only (IR-3; ADR-0122 D-5).
+          Contributors, Source Knowledge, Understanding Event, Evidence
+          References and Supporting Artefacts carry references only (IR-3;
+          ADR-0122 D-5; WS-B-5-D2).
       - id: INV-2
         rule: >-
           No Fact Status on Engrams — Engram Acceptance State is distinct
@@ -1061,6 +1172,21 @@ classes:
           to the Engram; a challenge to an Engram never challenges its
           source Assertions; staleness never mutates Assertions or
           Relationships (ADR-0122 D-6).
+      - id: INV-7
+        rule: >-
+          Candidate discipline — an encapsulated Derived Assertion
+          Candidate never becomes an Assertion except through governed
+          promotion yielding a standard FA-ASSERTION carrying lineage
+          provenance to the producing Event and containing Engram
+          (DP-DA-B/C=A); no derived-assertion record class exists and none
+          is created by this contract (DP-DA-E).
+      - id: INV-8
+        rule: >-
+          Promotion non-mutation — governed promotion never mutates the
+          Engram or its contained candidates; the contained copy remains
+          as encapsulated history and any Engram-side record of promotion
+          occurs only through a new Understanding Event (DP-DA-D=A;
+          INV-5; MUT-8/DP-H).
     field_derivation: complete
     staging_ref: CCR-STAGE-6
     deferral_note: >-

@@ -118,6 +118,11 @@ func runEndToEnd(t *testing.T, spec, dstSpec invocation.ProviderSpec) {
 	t.Helper()
 	s := openOperatorOn(t, spec.Name, spec.Location)
 
+	// FF-4 (WS-B-5 M-B5-6): the engram craft's declared Understanding Event
+	// reference must resolve in the session's estate — persist the producing
+	// event through its own event layer first.
+	persistUnderstandingEvent(t, s, "ue-e2e-001")
+
 	// E2E-1 — object creation across the commissioned families.
 	if _, err := s.Create(operator.ClassAssertion, operator.CreateRequest{
 		ID:        "sample-assertion",
@@ -131,12 +136,12 @@ func runEndToEnd(t *testing.T, spec, dstSpec invocation.ProviderSpec) {
 	if _, err := s.Create(operator.ClassLens, operator.CreateRequest{ID: "sample-lens"}); err != nil {
 		t.Fatalf("E2E-1 %s lens create: %v", spec.Name, err)
 	}
-	if _, err := s.Create(operator.ClassEngram, operator.CreateRequest{
+	if _, err := s.Create(operator.ClassEngram, attributedRequest(operator.CreateRequest{
 		ID:                 "sample-engram",
 		PerspectiveRef:     "sample-perspective",
 		KnowledgeRef:       "sample-assertion",
 		UnderstandingEvent: "ue-e2e-001",
-	}); err != nil {
+	})); err != nil {
 		t.Fatalf("E2E-1 %s engram create: %v", spec.Name, err)
 	}
 

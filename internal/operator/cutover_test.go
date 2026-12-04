@@ -20,10 +20,20 @@ import (
 )
 
 // cutoverEventRef is the real Understanding Event identity used by the
-// cutover suite. The operator surface admits dangling references (reference
-// existence is not an admission concern); the requirement is that the
-// reference is a real event identity, never the retired placeholder.
+// cutover suite. The reference must resolve in the session estate (FF-4
+// typed refusal, WS-B-5 M-B5-6 disposition) — the requirement is a real,
+// resolvable event identity, never the retired placeholder.
 const cutoverEventRef = "ue-cutover-001"
+
+// persistCutoverEvent persists the cutover suite's producing event into the
+// session estate through the event layer (FF-4, WS-B-5 M-B5-6).
+func persistCutoverEvent(t *testing.T, s *Session) {
+	t.Helper()
+	ec := completedAttributedEvent(t, cutoverEventRef)
+	if _, err := understandingevent.Persist(s.Store, ec, 1); err != nil {
+		t.Fatalf("persist cutover event: %v", err)
+	}
+}
 
 // decodeEngramEvent extracts the Understanding Event reference from a
 // stored engram document.
@@ -44,6 +54,7 @@ func decodeEngramEvent(t *testing.T, doc []byte) (targetClass, identifier string
 // only).
 func TestMB46EngramCraftRequiresRealUnderstandingEvent(t *testing.T) {
 	s := openTestSession(t)
+	persistCutoverEvent(t, s)
 
 	t.Run("absent refused", func(t *testing.T) {
 		_, err := s.Create(ClassEngram, CreateRequest{ID: "eng-cutover-absent", Name: "No event"})
@@ -72,7 +83,7 @@ func TestMB46EngramCraftRequiresRealUnderstandingEvent(t *testing.T) {
 	})
 
 	t.Run("real event accepted", func(t *testing.T) {
-		ref, err := s.Create(ClassEngram, CreateRequest{ID: "eng-cutover-real", Name: "Real event", UnderstandingEvent: cutoverEventRef})
+		ref, err := s.Create(ClassEngram, attributedRequest(CreateRequest{ID: "eng-cutover-real", Name: "Real event", UnderstandingEvent: cutoverEventRef}))
 		if err != nil {
 			t.Fatalf("engram craft with a real event reference: %v", err)
 		}
@@ -101,8 +112,9 @@ func TestMB46EngramCraftRequiresRealUnderstandingEvent(t *testing.T) {
 // unaffected by the signature change.
 func TestMB46EngramTombstoneCarriesRealEventReference(t *testing.T) {
 	s := openTestSession(t)
+	persistCutoverEvent(t, s)
 
-	if _, err := s.Create(ClassEngram, CreateRequest{ID: "eng-cutover-ret", Name: "To retire", UnderstandingEvent: cutoverEventRef}); err != nil {
+	if _, err := s.Create(ClassEngram, attributedRequest(CreateRequest{ID: "eng-cutover-ret", Name: "To retire", UnderstandingEvent: cutoverEventRef})); err != nil {
 		t.Fatalf("engram create: %v", err)
 	}
 	tombRef, err := s.Retire(ClassEngram, "eng-cutover-ret")
@@ -124,6 +136,30 @@ func TestMB46EngramTombstoneCarriesRealEventReference(t *testing.T) {
 	if identifier == understandingevent.PlaceholderIdentity {
 		t.Fatalf("tombstone carries the retired placeholder")
 	}
+	// WS-B-5 M-B5-5 (CA-25-1/CA-25-4): the tombstone also carries the
+	// retired record's own recorded Perspective Contributor and Source
+	// Knowledge references — provenance preserved, never substituted by
+	// the retired corpus placeholders.
+	tm := decodeEngramDocument(t, stored)
+	tc0, ok := tm["Perspective Contributors"].([]any)
+	if !ok || len(tc0) != 1 {
+		t.Fatalf("tombstone perspective contributors: %v (CA-25-4)", tm["Perspective Contributors"])
+	}
+	c0, _ := tc0[0].(map[string]any)
+	if got, _ := c0["identifier"].(string); got != "test-perspective-811" {
+		t.Fatalf("tombstone perspective contributor = %q, want the retired record's recorded reference test-perspective-811 (CA-25-4)", got)
+	}
+	tk, ok := tm["Source Knowledge"].([]any)
+	if !ok || len(tk) != 1 {
+		t.Fatalf("tombstone source knowledge: %v (CA-25-4)", tm["Source Knowledge"])
+	}
+	k0, _ := tk[0].(map[string]any)
+	if got, _ := k0["identifier"].(string); got != "test-assertion-811" {
+		t.Fatalf("tombstone source knowledge = %q, want the retired record's recorded reference test-assertion-811 (CA-25-4)", got)
+	}
+	if got, _ := c0["identifier"].(string); got == "fa-perspective-000" {
+		t.Fatalf("tombstone carries the retired corpus default (CA-25-1)")
+	}
 
 	// Non-engram retirement is unaffected (the tombstone signature change
 	// must not regress DEL-1..4 for the other families).
@@ -132,6 +168,12 @@ func TestMB46EngramTombstoneCarriesRealEventReference(t *testing.T) {
 	}
 	if _, err := s.Retire(ClassPerspective, "persp-cutover-ret"); err != nil {
 		t.Fatalf("perspective retire: %v", err)
+	}
+
+	// WS-B-5 M-B5-5 (CA-25-1): an engram tombstone without recorded
+	// lineage references is refused — provenance is never substituted.
+	if _, err := CraftTombstone(s.Revision(), ClassEngram, "eng-tomb-noref", "eng-anywhere", cutoverEventRef, "", ""); err == nil || !store.IsET1(err) {
+		t.Fatalf("engram tombstone without recorded refs is not a typed ET-1 refusal: %v (CA-25-1)", err)
 	}
 	pst, err := s.Status(ClassPerspective, "persp-cutover-ret")
 	if err != nil || !pst.Found || pst.State != "RETIRED" {

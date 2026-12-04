@@ -67,6 +67,7 @@ import (
 	"strings"
 
 	gen "github.com/chorais/lattice/internal/contract/gen"
+	"github.com/chorais/lattice/internal/identity"
 
 	"github.com/chorais/lattice/internal/store"
 
@@ -150,7 +151,11 @@ func IsLifecycleState(s string) bool {
 // PlaceholderIdentity is the retired F:14 placeholder event identifier
 // (DP-UE-E/DP-UE-F): construction surfaces refuse it in any newly declared
 // event identity; it remains only as historical evidence.
-const PlaceholderIdentity = "fa-understanding-event-000"
+//
+// It is single-sourced to the canonical constant in the identity package
+// (WS-B-2 M-B2-1): the identity layer owns the placeholder's canonical
+// spelling, and every surface that refuses it cites the same constant.
+const PlaceholderIdentity = identity.RetiredUnderstandingEventPlaceholder
 
 // envelopeDocument is the canonical interchange envelope. Field order is
 // canonical: revision, type, object. Envelope keys are closed (ADR-0140).

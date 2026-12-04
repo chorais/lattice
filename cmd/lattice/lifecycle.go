@@ -5,6 +5,9 @@ package main
 // canonical end-to-end demonstration, F14-3B commission):
 //
 //	lattice assertion|perspective|lens|engram create <id> [--statement S --purpose P --name N --perspective ID --knowledge ID --confidence C]
+//	lattice engram create <id> --perspective ID --knowledge ID --event ID --requested-by R --executed-by E --reviewed-by V --approved-by A --provider-identity P --determinism-profile D
+//	    (DP-ID-E attribution capture, WS-B-2 M-B2-2: no anonymous engram creation; WS-B-5 M-B5-5:
+//	    explicit PerspectiveRef/KnowledgeRef — refuse-and-require, no runtime provenance defaults)
 //	lattice assertion|perspective|lens|engram show <id>
 //	lattice assertion|perspective|lens|engram query <id>
 //	lattice assertion|perspective|lens|engram list
@@ -103,10 +106,16 @@ func lifecycleCommand(family string, args []string, stdout, stderr io.Writer) in
 	statement := fs.String("statement", "", "assertion statement")
 	purpose := fs.String("purpose", "", "perspective/lens purpose")
 	name := fs.String("name", "", "engram name")
-	perspective := fs.String("perspective", "", "engram perspective contributor reference")
-	knowledge := fs.String("knowledge", "", "engram source-knowledge reference")
+	perspective := fs.String("perspective", "", "engram perspective contributor reference (required for engram; WS-B-5 M-B5-5 refuse-and-require — no default is substituted)")
+	knowledge := fs.String("knowledge", "", "engram source-knowledge reference (required for engram; WS-B-5 M-B5-5 refuse-and-require — no default is substituted)")
 	event := fs.String("event", "", "engram understanding event reference (required for engram; DP-UE-F: no Understanding Event = no Engram)")
 	confidence := fs.String("confidence", "", "confidence value in [0,1] (default 0.86)")
+	requestedBy := fs.String("requested-by", "", "engram attribution: Requested By principal (DP-ID-E; required for engram create, WS-B-2 M-B2-2)")
+	executedBy := fs.String("executed-by", "", "engram attribution: Executed By principal (DP-ID-E)")
+	reviewedBy := fs.String("reviewed-by", "", "engram attribution: Reviewed By principal (DP-ID-E)")
+	approvedBy := fs.String("approved-by", "", "engram attribution: Approved By principal (DP-ID-E)")
+	providerIdentity := fs.String("provider-identity", "", "engram provenance: provider identity (DP-ID-C: provenance, never authority)")
+	determinismProfile := fs.String("determinism-profile", "", "engram provenance: determinism profile (DP-ID-E)")
 	out := fs.String("out", "", "export output path")
 	if err := fs.Parse(append(pflags, ppos...)); err != nil {
 		return 2
@@ -133,6 +142,12 @@ func lifecycleCommand(family string, args []string, stdout, stderr io.Writer) in
 			KnowledgeRef:       *knowledge,
 			UnderstandingEvent: *event,
 			Confidence:         *confidence,
+			RequestedBy:        *requestedBy,
+			ExecutedBy:         *executedBy,
+			ReviewedBy:         *reviewedBy,
+			ApprovedBy:         *approvedBy,
+			ProviderIdentity:   *providerIdentity,
+			DeterminismProfile: *determinismProfile,
 		})
 		if err != nil {
 			fmt.Fprintf(stderr, "%s: FAIL (create): %v\n", strings.ToUpper(family), err)
