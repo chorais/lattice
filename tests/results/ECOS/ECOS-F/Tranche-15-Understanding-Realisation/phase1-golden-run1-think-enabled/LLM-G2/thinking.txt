@@ -1,0 +1,113 @@
+*   Task: Execute one "Understanding Generation" step.
+    *   Input: Admitted evidence estate (3 references).
+    *   Goal (Interpretive Aim): Determine what the admitted estate establishes about the cause of the recurring nightly ingestion outage.
+    *   Output Format: Exactly one structured document with nine specific sections.
+    *   Constraints: No preamble, no commentary, no markdown fencing. Use specific vocabulary. 0-based contiguous ordinals. Verbatim quotes in EVIDENCE.
+
+    *   `FA-ASSERTION/asrt-metrics-001`: "Nightly ingestion jobs failed 14 consecutive nights between 02:00 and 02:20, always during the metrics rollup window."
+    *   `FA-ASSERTION/asrt-config-002`: "The metrics rollup job acquires an exclusive database lock with a 20-minute timeout while the ingestion pipeline runs."
+    *   `FA-ASSERTION/asrt-incident-003`: "The most recent incident review attributed the ingestion failure to lock contention during the metrics rollup window."
+
+    *   *Summary:* The evidence indicates that the nightly ingestion outage is caused by lock contention occurring during the metrics rollup window, which prevents the ingestion pipeline from completing.
+    *   *Findings:*
+        *   0, Structural, The ingestion failure is temporally linked to the metrics rollup window, 0.
+        *   1, Anomaly, The ingestion jobs have failed for 14 consecutive nights during a specific time window, 0.
+        *   2, Anomaly, The metrics rollup job uses an exclusive database lock that conflicts with the ingestion pipeline, 1.
+        *   3, Procedural, An incident review has identified lock contention as the cause of the failure, 2.
+    *   *Evidence:*
+        *   0, FA-ASSERTION/asrt-metrics-001, "Nightly ingestion jobs failed 14 consecutive nights between 02:00 and 02:20, always during the metrics rollup window."
+        *   1, FA-ASSERTION/asrt-config-002, "The metrics rollup job acquires an exclusive database lock with a 20-minute timeout while the ingestion pipeline runs."
+        *   2, FA-ASSERTION/asrt-incident-003, "The most recent incident review attributed the ingestion failure to lock contention during the metrics rollup window."
+    *   *Reasoning Trace:*
+        *   Identify the timing of the failures from asrt-metrics-001.
+        *   Identify the mechanism of the lock from asrt-config-002.
+        *   Correlate the timing of the failures with the lock acquisition window.
+        *   Verify the causal attribution from asrt-incident-003.
+    *   *Proposed Assertions:*
+        *   0, Primary, Lock contention during the metrics rollup window causes the nightly ingestion outage, 1, 2, Adopt.
+        *   1, Supporting, The outage occurs consistently between 02:00 and 02:20, 0, Adopt.
+    *   *Proposed Relationships:*
+        *   0, Supports, 1, 2, The exclusive lock mechanism supports the attribution of failure to lock contention.
+        *   1, Supports, 0, 2, The incident review supports the identification of the failure window.
+    *   *Confidence Recommendations:*
+        *   Causality, The evidence strongly links the timing and the mechanism to the reported cause.
+    *   *Explanation:* This execution interpreted the provided assertions to establish a causal link between the metrics rollup lock and the ingestion failures. It did not investigate the specific contents of the database or the ingestion pipeline code.
+
+    *   *Check Schema Version:* ur-1.
+    *   *Check Summary:* One paragraph.
+    *   *Check Findings:* 0-based, class (Anomaly, Procedural, Structural), statement (one sentence), evidence ordinals.
+    *   *Check Evidence:* 0-based, reference (exact), quote (verbatim).
+    *   *Check Reasoning Trace:* One step per line.
+    *   *Check Proposed Assertions:* 0-based, class (Primary, Supporting), statement, evidence ordinals, status (Adopt, Discard, Hold).
+    *   *Check Proposed Relationships:* 0-based, type (Contradicts, Supports), subject, object, statement.
+    *   *Check Confidence Recommendations:* key, recommendation.
+    *   *Check Explanation:* One paragraph.
+    *   *No Markdown Fencing:* Crucial.
+
+    *   *Refining Findings:*
+        0, Anomaly, Ingestion jobs have failed for 14 consecutive nights during the metrics rollup window, 0
+        1, Structural, The metrics rollup job utilizes an exclusive database lock that interferes with the ingestion pipeline, 1
+        2, Procedural, An incident review has attributed the ingestion failure to lock contention, 2
+
+    *   *Refining Assertions:*
+        0, Primary, Lock contention during the metrics rollup window causes the nightly ingestion outage, 1, 2, Adopt
+        1, Supporting, The ingestion failures occur consistently between 02:00 and 02:20, 0, Adopt
+
+    *   *Refining Relationships:*
+        0, Supports, 1, 2, The existence of an exclusive lock supports the incident review's attribution of lock contention.
+
+    *   *Refining Confidence:*
+        Causal Link, The evidence provides a consistent temporal and mechanical link between the lock and the failure.
+
+    *   *Refining Explanation:*
+        This execution interpreted the provided assertions to establish a causal link between the metrics rollup lock and the ingestion failures. It did not investigate the specific contents of the database or the ingestion pipeline code.
+
+    *   *Wait, check the "Findings" class list:* Anomaly, Procedural, Structural.
+    *   *Check "Assertions" class list:* Primary, Supporting.
+    *   *Check "Relationships" type list:* Contradicts, Supports.
+    *   *Check "Status" list:* Adopt, Discard, Hold.
+
+    *   *Self-Correction on Findings:*
+        0, Anomaly, Ingestion jobs have failed for 14 consecutive nights during the metrics rollup window, 0
+        1, Structural, The metrics rollup job utilizes an exclusive database lock that interferes with the ingestion pipeline, 1
+        2, Procedural, An incident review has attributed the ingestion failure to lock contention, 2
+
+    *   *Self-Correction on Evidence:*
+        0, FA-ASSERTION/asrt-metrics-001, "Nightly ingestion jobs failed 14 consecutive nights between 02:00 and 02:20, always during the metrics rollup window."
+        1, FA-ASSERTION/asrt-config-002, "The metrics rollup job acquires an exclusive database lock with a 20-minute timeout while the ingestion pipeline runs."
+        2, FA-ASSERTION/asrt-incident-003, "The most recent incident review attributed the ingestion failure to lock contention during the metrics rollup window."
+
+    *   *Self-Correction on Reasoning Trace:*
+        1. Observe the temporal pattern of failures in asrt-metrics-001.
+        2. Identify the mechanism of database locking in asrt-config-002.
+        3. Correlate the timing of the failures with the lock acquisition window.
+        4. Validate the causal attribution using asrt-incident-003.
+
+    *   *Self-Correction on Assertions:*
+        0, Primary, Lock contention during the metrics rollup window causes the nightly ingestion outage, 1, 2, Adopt
+        1, Supporting, The ingestion failures occur consistently between 02:00 and 02:20, 0, Adopt
+
+    *   *Self-Correction on Relationships:*
+        0, Supports, 1, 2, The existence of an exclusive lock supports the incident review's attribution of lock contention.
+
+    *   *Self-Correction on Confidence:*
+        Causal Link, The evidence provides a consistent temporal and mechanical link between the lock and the failure.
+
+    *   *Self-Correction on Explanation:*
+        This execution interpreted the provided assertions to establish a causal link between the metrics rollup lock and the ingestion failures. It did not investigate the specific contents of the database or the ingestion pipeline code.
+
+    *   *Final check of constraints:*
+        - No preamble/commentary/markdown.
+        - 9 sections.
+        - Correct order.
+        - Correct vocabulary.
+        - 0-based contiguous ordinals.
+        - Verbatim quotes.
+        - No invented references.
+
+    *   *Wait, check the "Findings" section again:*
+        "Each entry, on its own lines: ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural), statement (one sentence), evidence ordinals (comma-separated 0-based Evidence ordinals anchoring the finding)."
+        My plan:
+        0, Anomaly, Ingestion jobs have failed for 14 consecutive nights during the metrics rollup window, 0
+        1, Structural, The metrics/pipeline conflict is driven by an exclusive database lock, 1
+        2, Procedural, An incident review has

@@ -1,0 +1,122 @@
+*   Task: Execute one "Understanding Generation" step.
+    *   Input: Admitted evidence estate (three references).
+    *   Output: Exactly one structured document with nine specific sections.
+    *   Constraints: No preamble, no commentary, no markdown fencing.
+    *   Sections:
+        1.  SCHEMA VERSION (ur-1)
+        2.  SUMMARY (one paragraph interpreting the estate against the aim).
+        3.  FINDINGS (ordinal, class [Anomaly, Procedural, Structural], statement, evidence ordinals).
+        4.  EVIDENCE (ordinal, reference, quote).
+        5.  REASONING TRACE (ordered steps).
+        6.  PROPOSED ASSERTIONS (ordinal, class [Primary, Supporting], statement, evidence ordinals, status recommendation [Adopt, Discard, Hold]).
+        7.  PROPOSED RELATIONSHIPS (ordinal, type [Contradicts, Supports], subject evidence ordinal, object evidence ordinal, statement).
+        8.  CONFIDENCE RECOMMENDATIONS (optional: key, recommendation).
+        9.  EXPLANATION (one paragraph disclosing posture).
+    *   Interpretive Aim: Determine how the admitted obligations relate to one another and what the connected structure establishes.
+    *   Admitted References:
+        *   `FA-ASSERTION/asrt-policy-001`: "Record retention policy obliges every adjudication record to be retained for seven years after closure."
+        *   `FA-ASSERTION/asrt-archive-002`: "The archive service deletes adjudication records once their closure marker is older than seven years."
+        *   `FA-ENGRAM/fa-engram-003`: "Retention compliance depends on the closure marker being written at adjudication closure time."
+
+    *   `asrt-policy-001` (0): Policy requires 7-year retention after closure.
+    *   `asrt-archive-002` (1): Archive service deletes records after 7 years from closure marker.
+    *   `fa-engram-003` (2): Compliance depends on the marker being written at closure time.
+
+    *   *Relationship:* The policy (0) sets the rule. The archive service (1) implements the rule. The compliance (2) depends on the accuracy of the marker used by the service.
+    *   *Structure:* A closed-loop system where policy dictates retention, service executes deletion, and a specific procedural condition (marker timing) ensures the policy is met.
+
+    *   *Findings:*
+        *   0, Structural, The archive service's deletion mechanism is designed to enforce the seven-year retention policy, 0, 1.
+        *   1, Procedural, The accuracy of the retention period is contingent upon the timely application of the closure marker, 2.
+    *   *Evidence:*
+        *   0, FA-ASSERTION/asrt-policy-001, "Record retention policy obliges every adjudication record to be retained for seven years after closure."
+        *   1, FA-ASSERTION/asrt-archive-002, "The archive service deletes adjudication records once their closure marker is older than seven years."
+        *   2, FA-ENGRAM/fa-engram-003, "Retention compliance depends on the closure marker being written at adjudication closure time."
+    *   *Reasoning Trace:*
+        1.  Identify the retention requirement in asrt-policy-001.
+        2.  Identify the deletion mechanism in asrt-archive-002.
+        3.  Identify the dependency for compliance in fa-engram-003.
+        4.  Synthesize the relationship between policy, implementation, and compliance dependency.
+    *   *Proposed Assertions:*
+        *   0, Primary, The archive service implements the seven-year retention policy through marker-based deletion, 0, 1, Adopt.
+        *   1, Supporting, Failure to write the closure marker at the time of adjudication closure undermines retention compliance, 2, Hold.
+    *   *Proposed Relationships:*
+        *   0, Supports, 1, 0, The archive service's deletion logic aligns with the retention policy requirement.
+    *   *Confidence Recommendations:*
+        *   Marker Accuracy, Ensure the mechanism for writing the closure marker is verified to maintain compliance.
+    *   *Explanation:*
+        *   Interpreted the relationship between the retention policy, the archive service's deletion logic, and the procedural dependency of the closure marker. Did not interpret the specific technical implementation of the archive service or the specific method of writing the marker.
+
+    *   Check schema version: `ur-1`.
+    *   Check classes: `Anomaly, Procedural, Structural` (Findings); `Primary, Supporting` (Assertions).
+    *   Check status: `Adopt, Discard, Hold`.
+    *   Check types: `Contradicts, Supports`.
+    *   Check ordinals: 0-based, contiguous.
+    *   Check quotes: Verbatim.
+    *   Check no preamble/markdown.
+
+    *   *Self-Correction during drafting:*
+        *   Finding 0: Class "Structural" is valid.
+        *   Finding 1: Class "Procedural" is valid.
+        *   Assertion 0: Class "Primary" is valid. Status "Adopt" is valid.
+        *   Assertion 1: Class "Supporting" is/is not valid? Yes. Status "Hold" is valid.
+        *   Relationship 0: Type "Supports" is valid.
+        *   Evidence 0, 1, 2 are the indices.
+
+    *   *Refining Findings:*
+        0, Structural, The archive service's deletion logic is the operational implementation of the seven-year retention policy, 0, 1
+        1, Procedural, Compliance with the retention policy is dependent on the temporal accuracy of the closure marker, 2
+
+    *   *Refining Assertions:*
+        0, Primary, The archive service executes the retention policy by deleting records based on the age of the closure marker, 0, 1, Adopt
+        1, Supporting, The integrity of the retention period relies on the closure marker being recorded at the moment of adjudication closure, 2, Hold
+
+    *   *Refining Relationships:*
+        0, Supports, 1, 0, The archive service's deletion mechanism supports the enforcement of the retention policy.
+
+    *   *Refining Explanation:*
+        This execution interpreted the functional relationship between the retention policy, the archive service's deletion mechanism, and the procedural requirement for the closure marker. It did not interpret the technical details of the archive service or the specific process for writing the closure marker.
+
+    *   *Final check of constraints:*
+        - No markdown fencing.
+        - No preamble.
+        - No commentary.
+        - Exactly nine sections.
+        - All classes/types/status values are from the allowed list.
+        - Evidence is verbatim.
+        - Ordinals are 0-based and contiguous.
+
+    *   *Wait, check the "Findings" class list:* `Anomaly, Procedural, Structural`.
+    *   *Check "Assertions" class list:* `Primary, Supporting`.
+    *   *Check "Relationships" type list:* `Contradicts, Supports`.
+    *   *Check "Status" list:* `Adopt, Discard, Hold`.
+
+    *   *Check Evidence references:*
+        0: FA-ASSERTION/asrt-policy-001
+        1: FA-ASSERTION/asrt-archive-002
+        2: FA-ENGRAM/fa-engram-003
+
+    *   *Check Findings:*
+        0, Structural, The archive service's deletion logic is the operational implementation of the seven-year retention policy, 0, 1
+        1, Procedural, Compliance with the retention policy is dependent on the temporal accuracy of the closure marker, 2
+
+    *   *Check Assertions:*
+        0, Primary, The archive service executes the retention policy by deleting records based on the age of the closure marker, 0, 1, Adopt
+        1, Supporting, The integrity of the retention period relies on the closure marker being recorded at the moment of adjudication closure, 2, Hold
+
+    *   *Check Relationships:*
+        0, Supports, 1, 0, The archive service's deletion mechanism supports the enforcement of the retention policy.
+
+    *   *Check Confidence:*
+        Marker Accuracy, Ensure the mechanism for writing the closure marker is verified to maintain compliance.
+
+    *   *Check Explanation:*
+        This execution interpreted the functional relationship between the retention policy, the archive service's deletion mechanism, and the procedural requirement for the closure marker. It did not interpret the technical details of the archive service or the specific process for writing the closure marker.
+
+    *   *Final check of the "Summary" section:*
+        The admitted estate establishes a structured-procedural loop where a retention policy is enforced by an automated archive service, provided that the procedural step of writing a closure marker at the time of adjudication closure is executed accurately.
+
+    *   *Final check of "Reasoning Trace":*
+        1. Analyze the retention requirement in asrt-policy-001.
+        2. Analyze the deletion mechanism in asrt-archive-002.
+        3. Analyze the compliance dependency in

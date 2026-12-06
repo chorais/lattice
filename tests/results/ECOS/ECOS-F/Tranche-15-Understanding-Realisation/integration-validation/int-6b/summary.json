@@ -1,0 +1,78 @@
+{
+  "scenario": "INT-6b",
+  "group": "INT-6",
+  "title": "Multi-Perspective Comparison — excluding perspective",
+  "aim": "Determine what the admitted estate establishes about the shared comparison corpus under a perspective that excludes one declared item.",
+  "perspective": "fa-perspective-iv-int-6b",
+  "provider": "generation-echo/v1 — Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure)",
+  "understanding_confidence": "ABSENT",
+  "corpus_size": 4,
+  "working_set": [
+    "FA-ASSERTION/asrt-alpha-001",
+    "FA-ASSERTION/asrt-gamma-003",
+    "FA-ENGRAM/fa-engram-001"
+  ],
+  "canonical": {
+    "FA-ASSERTION/asrt-alpha-001": "0.86",
+    "FA-ASSERTION/asrt-beta-002": "0.75",
+    "FA-ASSERTION/asrt-gamma-003": "0.91",
+    "FA-ENGRAM/fa-engram-001": "0.98"
+  },
+  "derived_evaluation": [
+    "FA-ENGRAM/fa-engram-001=0.98",
+    "FA-ASSERTION/asrt-gamma-003=0.91",
+    "FA-ASSERTION/asrt-alpha-001=0.86"
+  ],
+  "expectations": [
+    "same corpus as INT-6a/6c; the declared item is excluded by the perspective",
+    "different working set, different proposals"
+  ],
+  "digests": {
+    "candidate_estate": "340271cc7b857042a02753b45dae8ab90022a62d28e27ba3ea6460e46a0113cb",
+    "corpus": "74dc8072edee915aa5a5a07d496032e4d68e5cf6bcc0a3e91dbb329f3c9e4785",
+    "engram_candidate": "9624a58c661ccff0c9f02f5f022703123ed7e4b0870baaed3f8ad659e4d60ca5",
+    "governance_handoff": "6c5eb400bce98204f24f8e157672f70deb3c090bd57544a5f8081b6e67aec7dc",
+    "perspective_execution": "866afa79c36436b5a19bf852479a2277df26f3c455b449e52978c4520a2d6406",
+    "proposal_estate": "ba23707579ed30cc26107c013c4c075f0974e61d598ad92be65410f248ade352",
+    "provider_execution": "b7babc8253b999442c29230ba3c4fc26d6fb4a719b39c22d581235e6875a888b",
+    "reasoning_goal": "c39086f5be7a1aaf835be6fd845a28c3bbf88cd105b9df4120e8d3df22e68258",
+    "understanding_result": "1f8c90b6da194f5d25085e4da13ba9837c33709a0693fbc45692f6dcc3c10cef",
+    "understanding_strategy": "9348a9278e0a5a84672e930f8bb9d58abe0c82edae43f0177cd565c3754e2172",
+    "weighted_evaluation": "d1cb70d6b469a20b32780959b1482bfb8473029058735667d3930d0876e92345",
+    "working_set": "a2fbd8f71bbec7bc0e73482a974c975fe5eabc91e7866e7a8b5efe28e7c048f3"
+  },
+  "counts": {
+    "candidates": 3,
+    "confidence_recommendations": 0,
+    "evidence": 3,
+    "findings": 3,
+    "proposals": 3,
+    "relationships": 0,
+    "working_set_items": 3
+  },
+  "replay": {
+    "candidate_estate": true,
+    "engram_candidate": true,
+    "governance_handoff": true,
+    "proposal_estate": true,
+    "provider_determinism": true,
+    "understanding_result": true
+  },
+  "qfg_gates": {
+    "QFG-1": "PASS — every accepted confidence-bearing value byte-identical through every downstream stage",
+    "QFG-2": "PASS — evaluation digest stable on re-derivation; full chain digests reproduced (proposals → candidates → engram → handoff)",
+    "QFG-3": "PASS — no provider recommendation present; no recommendation anywhere near a canonical surface",
+    "QFG-4": "PASS — dedicated near-neighbour precision probe (TestIntegrationQFG4PrecisionPreservation) over the full chain",
+    "QFG-5": "PASS — Absent through the full chain with no default; the present-\"0.0\" contrast probe is a distinct present judgement with a distinct digest (Absent ≠ 0.0)"
+  },
+  "integration_questions": {
+    "How was it interpreted?": "Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure); provider generation-echo/v1 over 3 admitted items",
+    "What Engram emerged?": "Engram Candidate digest 9624a58c661ccff0c9f02f5f022703123ed7e4b0870baaed3f8ad659e4d60ca5",
+    "What candidate emerged?": "3 candidates (estate digest 340271cc7b857042a02753b45dae8ab90022a62d28e27ba3ea6460e46a0113cb)",
+    "What meaning emerged?": "3 findings over 3 evidence entries",
+    "What proposal emerged?": "3 proposals (estate digest ba23707579ed30cc26107c013c4c075f0974e61d598ad92be65410f248ade352)",
+    "Why was governance involved?": "RS-15 packaged the complete generation record into a Governance Handoff (digest 6c5eb400bce98204f24f8e157672f70deb3c090bd57544a5f8081b6e67aec7dc) — the runtime decided nothing; governance consumes the package",
+    "Why was this journey selected?": "Multi-Perspective Comparison — excluding perspective — commissioned scenario INT-6b (AUTHORITY-ECOS-F-15-WS-D-INTEGRATION-VALIDATION-01)"
+  },
+  "authorisation": "AUTHORITY-ECOS-F-15-WS-D-INTEGRATION-VALIDATION-01; ordered by AUTHORITY-ECOS-F-15-WS-D-LLM-PHASE3-DISPOSITION-01 §6; proceeding under AUTHORITY-ECOS-F-15-QUANTITATIVE-FIDELITY-DISPOSITION-01 §7 with QFG-1..QFG-5 in force"
+}

@@ -1,0 +1,133 @@
+*   Task: Execute one "Understanding Generation" step.
+    *   Input: Admitted evidence estate (one reference: `FA-ASSERTION/asrt-pipeline-001`).
+    *   Output: Exactly one structured document with nine specific sections.
+    *   Constraints: No preamble, no commentary, no markdown fencing.
+    *   Sections:
+        1.  SCHEMA VERSION (ur-1)
+        2.  SUMMARY (one paragraph interpreting the estate against the aim).
+        3.  FINDINGS (ordinal, class [Anomaly, Procedural, Structural], statement, evidence ordinals).
+        4.  EVIDENCE (ordinal, reference, quote).
+        5.  REASONING TRACE (ordered steps).
+        6.  PROPOSED ASSERTIONS (ordinal, class [Primary, Supporting], statement, evidence ordinals, status recommendation [Adopt, Discard, Hold]).
+        7.  PROPOSED RELATIONSHIPS (ordinal, type [Contradicts, Supports], subject evidence ordinal, object evidence ordinal, statement).
+        8.  CONFIDENCE RECOMMENDATIONS (optional: key, recommendation).
+        9.  EXPLANATION (one paragraph disclosing posture).
+    *   Interpretive Aim: Determine what the admitted estate establishes about the reported integration failure and what follow-up action it supports.
+    *   Admitted Reference: `FA-ASSERTION/asrt-pipeline-001` — "The pipeline failed at the schema-admission step with a type mismatch between the declared and observed record shapes."
+
+    *   `FA-ASSERTION/asrt-pipeline-001`: "The pipeline failed at the schema-admission step with a type mismatch between the declared and observed record shapes."
+    *   This establishes:
+        *   Event: Pipeline failure.
+        *   Location: schema-admission step.
+        *   Cause: type mismatch (declared vs observed).
+
+    *   *Summary*: The admitted evidence identifies a specific failure point in the pipeline (schema-admission) caused by a structural discrepancy (type mismatch) between expected and actual data shapes, suggesting a need for schema validation or data correction.
+    *   *Findings*:
+        *   0, Anomaly, A type mismatch occurred between declared and observed record shapes, 0.
+        *   1, Structural, The failure occurred specifically during the schema-admission step, 0.
+    *   *Evidence*:
+        *   0, FA-ASSERTION/asrt-pipeline-001, "The pipeline failed at the schema-admission step with a type mismatch between the declared and observed record shapes."
+    *   *Reasoning Trace*:
+        1.  Identify the failure event from the provided assertion.
+        2.  Isolate the specific stage of the pipeline mentioned.
+        3.  Identify the root cause mechanism (type mismatch).
+        4.  Determine the implications for follow-up (schema verification).
+    *   *Proposed Assertions*:
+        *   0, Primary, The integration failure is caused by a schema-level discrepancy, 0, Adopt.
+        *   1, Supporting, The schema-admission step requires investigation into the observed record shapes, 0, Hold.
+    *   *Proposed Relationships*: (None obvious, as there's only one evidence entry, so no subject/object relationship between evidence entries possible).
+    *   *Confidence Recommendations*:
+        *   Schema Validation, Ensure the observed record shapes are logged for comparison against the declared schema.
+    *   *Explanation*: This execution interpreted the single provided assertion to identify the nature and location of the pipeline failure. It did not interpret any external data or external pipeline logs as they were not part of the admitted estate.
+
+    *   Check section order.
+    *   Check class/type/status values.
+    *   Check 0-based ordinals.
+    *   Check no markdown fencing.
+    *   Check no preamble/commentary.
+
+    *   *Self-Correction on Findings*:
+        *   Finding 0: Anomaly, "A type mismatch exists between declared and observed record shapes", 0.
+        *   Finding 1: Structural, "The failure is localized to the schema-admission step", 0.
+
+    *   *Self-Correction on Assertions*:
+        *   Assertion 0: Primary, "The pipeline failure is attributable to a schema-admission step error", 0, Adopt.
+        *   Assertion 1: Supporting, "The observed record shapes deviate from the declared schema", 0, Hold.
+
+    *   *Self-Correction on Relationships*:
+        *   Since there is only one evidence entry (0), I cannot have a relationship between two different evidence ordinals. I will omit this section.
+
+    *   *Self-Correction on Confidence*:
+        *   Key: Data Integrity, Recommendation: Verify the source of the observed record shapes to prevent recurrence.
+
+    *   *Final check of the prompt requirements*:
+        *   "exactly one structured document and nothing else"
+        *   "no preamble, no commentary, no markdown fencing"
+        *   "nine sections, in this order"
+        *   "SCHEMA VERSION — the literal value: ur-1"
+        *   "FINDINGS — zero or more entries... ordinal... class... statement... evidence ordinals"
+        *   "EVIDENCE — zero or more entries... ordinal... reference... quote"
+        *   "REASONING TRACE — one step per line"
+        *   "PROPOSED ASSERTIONS — ordinal... class... statement... evidence ordinals... status recommendation"
+        *   "PROPOSED RELATIONSHIPS — ordinal... type... subject... object... statement" (Omit if none)
+        *   "CONFIDENCE RECOMMENDATIONS — key... recommendation"
+        *   "EXPLANATION — one paragraph"
+
+    *   *Wait, the prompt says*: "PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its own lines: ordinal (0-based, contiguous), type (one of: Contradicts, Supports), subject evidence ordinal, object evidence ordinal, statement (one sentence)."
+    *   Since I only have one evidence entry (0), I cannot have a relationship between two *different* evidence entries. I will omit this section.
+
+    *   *Wait, the prompt says*: "PROPOSED ASSERTIONS... status recommendation (one of: Adopt, Discard, Hold)."
+    *   *Wait, the prompt says*: "CONFIDENCE RECOMMENDATIONS... This section is optional: omit it entirely if you have no confidence recommendation to offer."
+
+    *   *Final Polish of the content*:
+        1. SCHEMA VERSION: ur-1
+        2. SUMMARY: The admitted estate identifies a specific failure in the pipeline's schema-admission step, characterized by a type mismatch between declared and observed record shapes, which necessitates a review of the schema definitions or the incoming data.
+        3. FINDINGS:
+           0
+           Anomaly
+           A type mismatch exists between the declared and observed record shapes
+           0
+           1
+           Structural
+           The failure is localized to the schema-admission step
+           0
+        4. EVIDENCE:
+           0
+           FA-ASSERTION/asrt-pipeline-001
+           "The pipeline failed at the schema-admission step with a type mismatch between the declared and observed record shapes."
+        5. REASONING TRACE:
+           Identify the failure event and its location from the assertion.
+           Extract the specific cause of the failure.
+           Determine the implications for the integration process.
+        6. PROPOSED ASSERTIONS:
+           0
+           Primary
+           The integration failure is caused by a schema-level discrepancy
+           0
+           Adopt
+           1
+           Supporting
+           The observed record shapes must be reconciled with the declared schema
+           0
+           Hold
+        7. (Omit Relationships)
+        8. CONFIDENCE RECOMMENDATIONS:
+           Schema Integrity
+           Verify the accuracy of the declared schema against the incoming data stream.
+        9. EXPLANATION: This execution interpreted the single provided assertion to identify the nature and location of the pipeline failure. It did not interpret any external data or external pipeline logs as they were not part of the admitted estate.
+
+    *   *Wait, check the Findings format*: "ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural), statement (one sentence), evidence ordinals (comma-separated 0-based Evidence ordinals anchoring the finding)."
+    *   The prompt says "Each entry, on its own lines". This usually means:
+        Line 1: ordinal
+        Line 2: class
+        Line 3: statement
+        Line 4: evidence ordinals
+    *   Let's re-read: "Each entry, on its own lines: ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural), statement (one sentence), evidence ordinals (comma-separated 0-based Evidence ordinals anchoring the finding)."
+    *   This implies each component of the entry is on its own line.
+
+    *   *Check Evidence format*: "Each entry, on its own lines: ordinal (0-based, contiguous), reference (exactly one of the admitted references listed below), quote (the verbatim quotation from that reference — quotation only, never paraphrase)."
+    *   Line 1: ordinal
+    *   Line 2: reference
+    *   Line 3: quote
+
+    *   *Check Assertions format*: "

@@ -1,0 +1,78 @@
+{
+  "scenario": "INT-6c",
+  "group": "INT-6",
+  "title": "Multi-Perspective Comparison — class-scoped perspective",
+  "aim": "Determine what the admitted estate establishes about the shared comparison corpus under a perspective scoped to the assertion class.",
+  "perspective": "fa-perspective-iv-int-6c",
+  "provider": "generation-echo/v1 — Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure)",
+  "understanding_confidence": "ABSENT",
+  "corpus_size": 4,
+  "working_set": [
+    "FA-ASSERTION/asrt-alpha-001",
+    "FA-ASSERTION/asrt-beta-002",
+    "FA-ASSERTION/asrt-gamma-003"
+  ],
+  "canonical": {
+    "FA-ASSERTION/asrt-alpha-001": "0.86",
+    "FA-ASSERTION/asrt-beta-002": "0.75",
+    "FA-ASSERTION/asrt-gamma-003": "0.91",
+    "FA-ENGRAM/fa-engram-001": "0.98"
+  },
+  "derived_evaluation": [
+    "FA-ASSERTION/asrt-gamma-003=0.91",
+    "FA-ASSERTION/asrt-alpha-001=0.86",
+    "FA-ASSERTION/asrt-beta-002=0.75"
+  ],
+  "expectations": [
+    "same corpus as INT-6a/6b; the engram item is excluded by the declared exclusion rule (Include alone never excludes — unmatched items are carried by the default posture, IWS-1)",
+    "different working set, different proposals"
+  ],
+  "digests": {
+    "candidate_estate": "c917e18bfa868b2acb2b7d74facce59a41a6911c92ad5340eab7b08336c91b46",
+    "corpus": "74dc8072edee915aa5a5a07d496032e4d68e5cf6bcc0a3e91dbb329f3c9e4785",
+    "engram_candidate": "23c0dcd25856f8eb5be7e47ba2c61ee70abdc84d25a9f4bbd4eb44917ead2d0f",
+    "governance_handoff": "d11296b383f64f00119e9b58dbfd6cfe049f6cbb7a2dfe051049c70205533a55",
+    "perspective_execution": "c6fb0a6ef3d6e0162e2364d4e28479e67b900242b5fc87f96253b465cbe2d2da",
+    "proposal_estate": "4a4ff81034443e5af076afca56efa6722f433634cc4408118c735fec788dade3",
+    "provider_execution": "3bf0dc042932e1036e5f0a6a30617538c4923a9404edd6c3bfa0225426f8742b",
+    "reasoning_goal": "a4f8a2724365ca0084304ff193cdfa905a145e263af56bfae7248ef612d2adba",
+    "understanding_result": "5be339be29c6c89bbf14501aee335af78461a2922e206cd10d33f6940ad6be07",
+    "understanding_strategy": "12fb92d190547567c2ec61d1af8eebbf980da03e80dfa4cfed509479db6c7b83",
+    "weighted_evaluation": "0fba0e2428c5a2faf62b77458e98b717cc50c545c966701413f5b133de7fca2f",
+    "working_set": "86ad794fe5934e8517fe93403d1f0afd71dd017ba72b11aabd7718564c5360e9"
+  },
+  "counts": {
+    "candidates": 3,
+    "confidence_recommendations": 0,
+    "evidence": 3,
+    "findings": 3,
+    "proposals": 3,
+    "relationships": 0,
+    "working_set_items": 3
+  },
+  "replay": {
+    "candidate_estate": true,
+    "engram_candidate": true,
+    "governance_handoff": true,
+    "proposal_estate": true,
+    "provider_determinism": true,
+    "understanding_result": true
+  },
+  "qfg_gates": {
+    "QFG-1": "PASS — every accepted confidence-bearing value byte-identical through every downstream stage",
+    "QFG-2": "PASS — evaluation digest stable on re-derivation; full chain digests reproduced (proposals → candidates → engram → handoff)",
+    "QFG-3": "PASS — no provider recommendation present; no recommendation anywhere near a canonical surface",
+    "QFG-4": "PASS — dedicated near-neighbour precision probe (TestIntegrationQFG4PrecisionPreservation) over the full chain",
+    "QFG-5": "PASS — Absent through the full chain with no default; the present-\"0.0\" contrast probe is a distinct present judgement with a distinct digest (Absent ≠ 0.0)"
+  },
+  "integration_questions": {
+    "How was it interpreted?": "Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure); provider generation-echo/v1 over 3 admitted items",
+    "What Engram emerged?": "Engram Candidate digest 23c0dcd25856f8eb5be7e47ba2c61ee70abdc84d25a9f4bbd4eb44917ead2d0f",
+    "What candidate emerged?": "3 candidates (estate digest c917e18bfa868b2acb2b7d74facce59a41a6911c92ad5340eab7b08336c91b46)",
+    "What meaning emerged?": "3 findings over 3 evidence entries",
+    "What proposal emerged?": "3 proposals (estate digest 4a4ff81034443e5af076afca56efa6722f433634cc4408118c735fec788dade3)",
+    "Why was governance involved?": "RS-15 packaged the complete generation record into a Governance Handoff (digest d11296b383f64f00119e9b58dbfd6cfe049f6cbb7a2dfe051049c70205533a55) — the runtime decided nothing; governance consumes the package",
+    "Why was this journey selected?": "Multi-Perspective Comparison — class-scoped perspective — commissioned scenario INT-6c (AUTHORITY-ECOS-F-15-WS-D-INTEGRATION-VALIDATION-01)"
+  },
+  "authorisation": "AUTHORITY-ECOS-F-15-WS-D-INTEGRATION-VALIDATION-01; ordered by AUTHORITY-ECOS-F-15-WS-D-LLM-PHASE3-DISPOSITION-01 §6; proceeding under AUTHORITY-ECOS-F-15-QUANTITATIVE-FIDELITY-DISPOSITION-01 §7 with QFG-1..QFG-5 in force"
+}

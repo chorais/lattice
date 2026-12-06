@@ -1,0 +1,55 @@
+{
+  "scenario": "LLM-G4",
+  "provider": "ollama",
+  "model": "gemma4:26b",
+  "endpoint": "http://192.168.68.86:11434",
+  "posture": "Live single-shot capture-and-pin (Phase 1 Golden; AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §3); separate thinking channel disabled — disclosed reasoning carried by the in-document Reasoning Trace",
+  "aim": "Determine how the admitted obligations relate to one another and what the connected structure establishes.",
+  "authorisation": "AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §3 — Phase 1 Golden only",
+  "outcome": "completed",
+  "stages_completed": [
+    "RS-9 provider execution",
+    "RS-10 understanding result",
+    "RS-10 replay (digest reproduced)",
+    "RS-11 proposal generation",
+    "RS-13 candidate construction",
+    "RS-14 engram candidate construction",
+    "RS-15 governance handoff"
+  ],
+  "digests": {
+    "candidate_estate": "a25d9a0cb15bec1fbb462a47aed32713f750f7a72bfc7a3bdb11d3f69e54f2b2",
+    "engram_candidate": "47d071fe219e708c79fb0ec70221f65bd69f52f5ae2a96262a1fa1e1e2765148",
+    "governance_handoff": "2353b30312a45b3c20d4d6030c1fc70e09012c458dc9d66f26ccc98fe29819f4",
+    "proposal_estate": "3c1e9dd89984c0e3224f1980324cb786da0c2c9bae3fd9b2c5b33ceb92cb8115",
+    "provider_execution": "00953ab4ad2849ad57250b295f22683c62bcf3435d8b452e45f11812994dbaba",
+    "reasoning_goal": "bae32cde9b8d80ed3fb71230b21146e7416110baa7f9211b86722d16e8ffa517",
+    "replayed_candidate_estate": "a25d9a0cb15bec1fbb462a47aed32713f750f7a72bfc7a3bdb11d3f69e54f2b2",
+    "replayed_engram_candidate": "47d071fe219e708c79fb0ec70221f65bd69f52f5ae2a96262a1fa1e1e2765148",
+    "replayed_governance_handoff": "2353b30312a45b3c20d4d6030c1fc70e09012c458dc9d66f26ccc98fe29819f4",
+    "replayed_proposal_estate": "3c1e9dd89984c0e3224f1980324cb786da0c2c9bae3fd9b2c5b33ceb92cb8115",
+    "replayed_understanding_result": "e733f975e6718cd951a2dc6571758ac7bb07db77f4f1a18c92da2ea8e19ea0ae",
+    "understanding_result": "e733f975e6718cd951a2dc6571758ac7bb07db77f4f1a18c92da2ea8e19ea0ae",
+    "understanding_strategy": "df298f066640bc97cacd411d084e0c2c4a1dae3394913645db17907c31eecf45",
+    "working_set": "a700dedc7e739fcb1f5309e08203b03200cfc01f0f01a68df8a41fd4022fd26c"
+  },
+  "counts": {
+    "candidates": 2,
+    "confidence_recommendations": 0,
+    "evidence": 3,
+    "findings": 1,
+    "proposals": 2,
+    "proposed_assertions": 2,
+    "proposed_relationships": 1,
+    "reasoning_trace_steps": 6
+  },
+  "replay": {
+    "candidate_estate_digest_reproduced": true,
+    "engram_candidate_digest_reproduced": true,
+    "governance_handoff_digest_reproduced": true,
+    "proposal_estate_digest_reproduced": true,
+    "understanding_result_digest_reproduced": true
+  },
+  "expectations": [
+    "at least one relationship proposal"
+  ]
+}

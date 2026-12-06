@@ -1,0 +1,73 @@
+{
+  "scenario": "INT-2",
+  "title": "Contradictory Evidence Investigation",
+  "aim": "Determine what the admitted estate establishes about whether the nightly export job writes to the archive table, and how the conflicting evidence stands.",
+  "perspective": "fa-perspective-iv-int-2",
+  "provider": "generation-echo/v1 — Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure)",
+  "understanding_confidence": "ABSENT",
+  "corpus_size": 2,
+  "working_set": [
+    "FA-ASSERTION/asrt-export-001",
+    "FA-ASSERTION/asrt-export-002"
+  ],
+  "canonical": {
+    "FA-ASSERTION/asrt-export-001": "0.80",
+    "FA-ASSERTION/asrt-export-002": "0.80"
+  },
+  "derived_evaluation": [
+    "FA-ASSERTION/asrt-export-001=0.8",
+    "FA-ASSERTION/asrt-export-002=0.8"
+  ],
+  "expectations": [
+    "conflicting estate traverses the full chain without fabricated resolution",
+    "understanding confidence Absent; Absent ≠ 0.0 demonstrated by contrast (QFG-5 probe)"
+  ],
+  "digests": {
+    "candidate_estate": "033dd7d735fbcf2c0ae4ace1c973f5ae8e3bdecac07396d406f43c8fd1946d8b",
+    "corpus": "6c0dd9d38bb8cbf02f5eee1c566d0fd63ea48324be578cdb31f986aa17142814",
+    "engram_candidate": "ff8115ffb1df6ec7fe03f96a19b6063d0716af1737265a2fa1a141a4dcb4e72a",
+    "governance_handoff": "b9c77b09d2be4f23a6fd5974a4c2135ef7a553cc50860710995aceb12339cebf",
+    "perspective_execution": "e7245dda6368844fcbaa0f036814e622b12ee56f5d275c68db898395877fe6c0",
+    "proposal_estate": "08544988aeac4122ba38fdc9e4364200e0f2b28e7d6282f92b8178a66810b219",
+    "provider_execution": "dfd9cb99762850efe0ac4b7332048afe51c996013df55c0732cbb37cd2d47ae7",
+    "reasoning_goal": "6ff47946b40bb7bc1f7ca77b44883343690db82de9d5208344e7d42e227ec0af",
+    "understanding_result": "c6ade265e42451d6f6c40d5a212baabc69d31ae4333a622d414a30d70614b6b7",
+    "understanding_strategy": "b36ef94029f8912a9a3b2fc5c2626f3ccda7e446c17a32d58ef8383f60283243",
+    "weighted_evaluation": "deeb4773f33a8dfd1ef8f97601368de73d5e058d32d0963342fdac4e7a1c477e",
+    "working_set": "5311690c4b40b30e78dc9da27f3ada206a6257b1226c5d8edd755f080fe3f452"
+  },
+  "counts": {
+    "candidates": 2,
+    "confidence_recommendations": 0,
+    "evidence": 2,
+    "findings": 2,
+    "proposals": 2,
+    "relationships": 0,
+    "working_set_items": 2
+  },
+  "replay": {
+    "candidate_estate": true,
+    "engram_candidate": true,
+    "governance_handoff": true,
+    "proposal_estate": true,
+    "provider_determinism": true,
+    "understanding_result": true
+  },
+  "qfg_gates": {
+    "QFG-1": "PASS — every accepted confidence-bearing value byte-identical through every downstream stage",
+    "QFG-2": "PASS — evaluation digest stable on re-derivation; full chain digests reproduced (proposals → candidates → engram → handoff)",
+    "QFG-3": "PASS — no provider recommendation present; no recommendation anywhere near a canonical surface",
+    "QFG-4": "PASS — dedicated near-neighbour precision probe (TestIntegrationQFG4PrecisionPreservation) over the full chain",
+    "QFG-5": "PASS — Absent through the full chain with no default; the present-\"0.0\" contrast probe is a distinct present judgement with a distinct digest (Absent ≠ 0.0)"
+  },
+  "integration_questions": {
+    "How was it interpreted?": "Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure); provider generation-echo/v1 over 2 admitted items",
+    "What Engram emerged?": "Engram Candidate digest ff8115ffb1df6ec7fe03f96a19b6063d0716af1737265a2fa1a141a4dcb4e72a",
+    "What candidate emerged?": "2 candidates (estate digest 033dd7d735fbcf2c0ae4ace1c973f5ae8e3bdecac07396d406f43c8fd1946d8b)",
+    "What meaning emerged?": "2 findings over 2 evidence entries",
+    "What proposal emerged?": "2 proposals (estate digest 08544988aeac4122ba38fdc9e4364200e0f2b28e7d6282f92b8178a66810b219)",
+    "Why was governance involved?": "RS-15 packaged the complete generation record into a Governance Handoff (digest b9c77b09d2be4f23a6fd5974a4c2135ef7a553cc50860710995aceb12339cebf) — the runtime decided nothing; governance consumes the package",
+    "Why was this journey selected?": "Contradictory Evidence Investigation — commissioned scenario INT-2 (AUTHORITY-ECOS-F-15-WS-D-INTEGRATION-VALIDATION-01)"
+  },
+  "authorisation": "AUTHORITY-ECOS-F-15-WS-D-INTEGRATION-VALIDATION-01; ordered by AUTHORITY-ECOS-F-15-WS-D-LLM-PHASE3-DISPOSITION-01 §6; proceeding under AUTHORITY-ECOS-F-15-QUANTITATIVE-FIDELITY-DISPOSITION-01 §7 with QFG-1..QFG-5 in force"
+}

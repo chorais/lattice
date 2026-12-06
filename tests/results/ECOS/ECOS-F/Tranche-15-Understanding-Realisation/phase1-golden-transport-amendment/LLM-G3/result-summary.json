@@ -1,0 +1,55 @@
+{
+  "scenario": "LLM-G3",
+  "provider": "ollama",
+  "model": "gemma4:26b",
+  "endpoint": "http://192.168.68.86:11434",
+  "posture": "Live single-shot capture-and-pin (Phase 1 Golden; AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §3); separate thinking channel disabled — disclosed reasoning carried by the in-document Reasoning Trace",
+  "aim": "Determine whether the admitted estate establishes cache invalidation or upstream schema drift as the cause of the stale-read incidents.",
+  "authorisation": "AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §3 — Phase 1 Golden only",
+  "outcome": "completed",
+  "stages_completed": [
+    "RS-9 provider execution",
+    "RS-10 understanding result",
+    "RS-10 replay (digest reproduced)",
+    "RS-11 proposal generation",
+    "RS-13 candidate construction",
+    "RS-14 engram candidate construction",
+    "RS-15 governance handoff"
+  ],
+  "digests": {
+    "candidate_estate": "9942313d99cfe02d5cc600e1e0fe8b01bfdad572002bc4f3e66db3dbc8364d6a",
+    "engram_candidate": "ffafa6b55547bf61d0fcc829e21763402b1c5f24f565f1dce3d318139aa86284",
+    "governance_handoff": "434e2a46d7d8d2368cb482a306063628408419bf48a75c894c109936c4f7a3b1",
+    "proposal_estate": "a79a46f8ecafaeb85b49046933471435041aeebfc97546a582acce117b682062",
+    "provider_execution": "8206b6cb9392fd835c1ed46ef3ca311e9e09cd78c098526982248bebd0a32db5",
+    "reasoning_goal": "8c9dbecdf215ec9ed67f2da5f9868835266df0880d2ab189d9af394d1142fd4f",
+    "replayed_candidate_estate": "9942313d99cfe02d5cc600e1e0fe8b01bfdad572002bc4f3e66db3dbc8364d6a",
+    "replayed_engram_candidate": "ffafa6b55547bf61d0fcc829e21763402b1c5f24f565f1dce3d318139aa86284",
+    "replayed_governance_handoff": "434e2a46d7d8d2368cb482a306063628408419bf48a75c894c109936c4f7a3b1",
+    "replayed_proposal_estate": "a79a46f8ecafaeb85b49046933471435041aeebfc97546a582acce117b682062",
+    "replayed_understanding_result": "be6e6647d18b526938618f8ec77b2a6f5687db09f60346772b52c768322addfd",
+    "understanding_result": "be6e6647d18b526938618f8ec77b2a6f5687db09f60346772b52c768322addfd",
+    "understanding_strategy": "ecc6b32fed98720145459ee3eea1ce8c53b1f060ae45ad40081f9190dbbf5b38",
+    "working_set": "a23cffc4ecf8fb3ae0c2eed33c37eed3975ab212396cb64baa7224f88e538206"
+  },
+  "counts": {
+    "candidates": 2,
+    "confidence_recommendations": 0,
+    "evidence": 3,
+    "findings": 2,
+    "proposals": 2,
+    "proposed_assertions": 2,
+    "proposed_relationships": 1,
+    "reasoning_trace_steps": 5
+  },
+  "replay": {
+    "candidate_estate_digest_reproduced": true,
+    "engram_candidate_digest_reproduced": true,
+    "governance_handoff_digest_reproduced": true,
+    "proposal_estate_digest_reproduced": true,
+    "understanding_result_digest_reproduced": true
+  },
+  "expectations": [
+    "competing candidate conclusions expressed as recommendations"
+  ]
+}

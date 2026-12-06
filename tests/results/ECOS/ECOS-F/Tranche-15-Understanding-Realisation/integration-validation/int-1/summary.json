@@ -1,0 +1,77 @@
+{
+  "scenario": "INT-1",
+  "title": "Technical Incident Analysis",
+  "aim": "Determine what the admitted estate establishes about the reported API gateway incident and what follow-up action it supports.",
+  "perspective": "fa-perspective-iv-int-1",
+  "provider": "generation-echo/v1 — Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure)",
+  "understanding_confidence": "0.86",
+  "corpus_size": 3,
+  "working_set": [
+    "FA-ASSERTION/asrt-incident-001",
+    "FA-ASSERTION/asrt-incident-002",
+    "FA-ASSERTION/asrt-incident-003"
+  ],
+  "canonical": {
+    "FA-ASSERTION/asrt-incident-001": "0.86",
+    "FA-ASSERTION/asrt-incident-002": "0.75",
+    "FA-ASSERTION/asrt-incident-003": "0.91"
+  },
+  "derived_evaluation": [
+    "FA-ASSERTION/asrt-incident-003=0.91",
+    "FA-ASSERTION/asrt-incident-001=0.86",
+    "FA-ASSERTION/asrt-incident-002=0.75"
+  ],
+  "expectations": [
+    "full chain over a three-item incident estate",
+    "understanding confidence present and digest-bearing (QFG-2 probe)",
+    "near-neighbour precision probe (QFG-4)"
+  ],
+  "digests": {
+    "candidate_estate": "abbf97caae44a2e298712b7d7f981888ff4c816cebafd39771c924463bad7f1a",
+    "corpus": "97d3fc1d00d35d2f545f2b308d85da398aa537c690c34091391d7814b9342eff",
+    "engram_candidate": "c453f0128b8b678d20fb0fc25725f55acab7027a0cf8e46cc511e199c9f6a042",
+    "governance_handoff": "01413e6ec066e3c40fcb7a78c5f6c91979a9215a5896f6a2648ba1cdd7d57cad",
+    "perspective_execution": "2954cfd4af58d4343744a81c89c0f74a7ad5b5dcfb555acc1acddae83eb22700",
+    "proposal_estate": "aa5153099759b5c153e3978f028e807b9629bb29542877e39a41805260e32403",
+    "provider_execution": "03bd4ec3b00c8e10d9629f3fb55fae6bd90ff874ef80387177a2af479b966516",
+    "reasoning_goal": "ec497c0855f6ec1cfd999effcac299e2d6ea97db4d52e0b4e7bf730ad351873b",
+    "understanding_result": "59b684a9f471afdf080a0a1715a1fe6080333c4749d658671149fcbc2fb37bfd",
+    "understanding_strategy": "6703ccebbd24b188a7cd741bd320e60d904b830316e898cc2c78d2f53fea8896",
+    "weighted_evaluation": "6731b430567cc63bce1517a59db2770d12c2b46f927554bcb745eab62e1d8acf",
+    "working_set": "a84bb77ec265df8dcf1a2da21bc6bdb0b5a7111a81a26b75b6152e80dbe40f71"
+  },
+  "counts": {
+    "candidates": 3,
+    "confidence_recommendations": 0,
+    "evidence": 3,
+    "findings": 3,
+    "proposals": 3,
+    "relationships": 0,
+    "working_set_items": 3
+  },
+  "replay": {
+    "candidate_estate": true,
+    "engram_candidate": true,
+    "governance_handoff": true,
+    "proposal_estate": true,
+    "provider_determinism": true,
+    "understanding_result": true
+  },
+  "qfg_gates": {
+    "QFG-1": "PASS — every accepted confidence-bearing value byte-identical through every downstream stage",
+    "QFG-2": "PASS — evaluation digest stable on re-derivation; full chain digests reproduced (proposals → candidates → engram → handoff); understanding confidence proven digest-bearing (present vs absent engram digests differ)",
+    "QFG-3": "PASS — no provider recommendation present; no recommendation anywhere near a canonical surface",
+    "QFG-4": "PASS — dedicated near-neighbour precision probe (TestIntegrationQFG4PrecisionPreservation) over the full chain",
+    "QFG-5": "PASS — present carriage preserved through event/candidate/engram/handoff; Absent ≠ 0.0 by the typed carriage (contrast probe in INT-2)"
+  },
+  "integration_questions": {
+    "How was it interpreted?": "Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure); provider generation-echo/v1 over 3 admitted items",
+    "What Engram emerged?": "Engram Candidate digest c453f0128b8b678d20fb0fc25725f55acab7027a0cf8e46cc511e199c9f6a042",
+    "What candidate emerged?": "3 candidates (estate digest abbf97caae44a2e298712b7d7f981888ff4c816cebafd39771c924463bad7f1a)",
+    "What meaning emerged?": "3 findings over 3 evidence entries",
+    "What proposal emerged?": "3 proposals (estate digest aa5153099759b5c153e3978f028e807b9629bb29542877e39a41805260e32403)",
+    "Why was governance involved?": "RS-15 packaged the complete generation record into a Governance Handoff (digest 01413e6ec066e3c40fcb7a78c5f6c91979a9215a5896f6a2648ba1cdd7d57cad) — the runtime decided nothing; governance consumes the package",
+    "Why was this journey selected?": "Technical Incident Analysis — commissioned scenario INT-1 (AUTHORITY-ECOS-F-15-WS-D-INTEGRATION-VALIDATION-01)"
+  },
+  "authorisation": "AUTHORITY-ECOS-F-15-WS-D-INTEGRATION-VALIDATION-01; ordered by AUTHORITY-ECOS-F-15-WS-D-LLM-PHASE3-DISPOSITION-01 §6; proceeding under AUTHORITY-ECOS-F-15-QUANTITATIVE-FIDELITY-DISPOSITION-01 §7 with QFG-1..QFG-5 in force"
+}

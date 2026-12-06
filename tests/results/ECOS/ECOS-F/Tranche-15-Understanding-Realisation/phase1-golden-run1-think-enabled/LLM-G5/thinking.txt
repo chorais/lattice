@@ -1,0 +1,134 @@
+*   Task: Execute one "Understanding Generation" step.
+    *   Input: Admitted evidence estate (three assertions).
+    *   Interpretive Aim: Determine how strongly the admitted estate supports each candidate explanation of the delayed report delivery.
+    *   Output Format: Exactly one structured document, no preamble, no markdown, no commentary.
+    *   Sections (9):
+        1.  SCHEMA VERSION (ur-1)
+        2.  SUMMARY (one paragraph)
+        3.  FINDINGS (ordinal, class, statement, evidence ordinals)
+        4.  EVIDENCE (ordinal, reference, quote)
+        5.  REASONING TRACE (ordered steps)
+        6.  PROPOSED ASSERTIONS (ordinal, class, statement, evidence ordinals, status recommendation)
+        7.  PROPOSED RELATIONSHIPS (ordinal, type, subject, object, statement)
+        8.  CONFIDENCE RECOMMENDATIONS (optional)
+        9.  EXPLANATION (one paragraph)
+
+    *   `FA-ASSERTION/asrt-report-001`: "The weekly delivery report was produced 47 minutes late on every occasion the upstream export queue exceeded 500 pending jobs."
+    *   `FA-ASSERTION/asrt-report-002`: "On two occasions the report was late while the export queue remained below 100 pending jobs."
+    *   `FA-ASSERTION/asrt-report-003`: "The report scheduler logs confirm it polls the export queue at fixed one-minute intervals."
+
+    *   *Candidate Explanation A: High queue volume causes delays.*
+        *   Supported by `asrt-report-001` (47 mins late when > 500 jobs).
+    *   *Candidate Explanation B: Queue volume is the sole cause of delays.*
+        *   Contradicted by `asrt-report-002` (late when < 100 jobs).
+    *   *Candidate Explanation C: Scheduler polling interval is the cause.*
+        *   `asrt-report-003` says it polls every minute. This doesn't directly explain a 47-minute delay, but it's a piece of the system architecture.
+
+    *   *Summary:* The evidence indicates a correlation between high export queue volume and report delays, but also demonstrates that delays occur independently of high queue volume, suggesting that queue congestion is not the exclusive cause of late deliveries.
+
+    *   *Findings:*
+        0. Anomaly, High queue volume correlates with a specific delay duration, 0.
+        1. Structural, The report scheduler operates on a fixed one-minute polling interval, 2.
+        2. Anomaly, Delays occur even when the export queue is low, 1.
+
+    *   *Evidence:*
+        0. FA-ASSERTION/asrt-report-001, "The weekly delivery report was produced 47 minutes late on every occasion the upstream export queue exceeded 500 pending jobs."
+        1. FA-ASSERTION/asrt-report-002, "On two occasions the report was late while the export queue remained below 100 pending jobs."
+        2. FA-ASSERTION/asrt-report-003, "The report scheduler logs confirm it polls the export queue at fixed one-minute intervals."
+
+    *   *Reasoning Trace:*
+        1. Analyze the relationship between queue size and delay duration from asrt-report-001.
+        2. Evaluate if queue size is the only factor by examining asrt-report-002.
+        3. Examine the scheduler's polling mechanism in asrt-report-003 to identify potential architectural constraints.
+        4. Synthesize findings to assess the strength of the candidate explanations.
+
+    *   *Proposed Assertions:*
+        0. Primary, High export queue volume is a contributing factor to report delays, 0, Adopt.
+        1. Primary, High export queue volume is not the sole cause of report delays, 1, Adopt.
+
+    *   *Proposed Relationships:*
+        0. Contradicts, 0, 1, The occurrence of delays at low queue volumes contradicts the hypothesis that only high queue volume causes delays.
+
+    *   *Confidence Recommendations:*
+        0. Explanation Strength, High confidence in the identification of non-queue-related delays.
+
+    *   *Explanation:* This execution interpreted the provided assertions to evaluate the relationship between export queue volume and report delivery delays. It did not evaluate specific alternative causes for the delays occurring at low queue volumes, such as scheduler failures or other system bottlenecks, as no evidence was provided for those specific mechanisms.
+
+    *   Check constraints: No markdown fencing, no preamble.
+    *   Check classes: Anomaly, Procedural, Structural (Findings); Primary, Supporting (Assertions); Contradicts, Supports (Relationships); Adopt, Discard, Hold (Status).
+    *   Check ordinals: 0-based, contiguous.
+    *   Check quotes: Verbatim.
+    *   Check references: Only from the list.
+
+    *Self-Correction during drafting:*
+    - Finding 0: Class "Anomaly" is valid.
+    - Finding 1: Class "Structural" is valid.
+    - Finding 2: Class "Anomaly" is valid.
+    - Assertion 0: Class "Primary" is valid. Status "Adopt" is valid.
+    - Relationship 0: Type "Contradicts" is valid.
+    - Evidence 0, 1, 2: References are correct. Quotes are verbatim.
+
+    *Refining Findings:*
+    0. Anomaly, High queue volume is associated with a 47-minute delay, 0
+    1. Anomaly, Report delays occur even when the export queue is below 100 jobs, 1
+
+    *Refining Assertions:*
+    0. Primary, Large export queue volumes correlate with report delays, 0, Adopt
+    1. Primary, The export queue volume is not the exclusive driver of report delays, 1, Adopt
+
+    *Refining Relationships:*
+    0. Contradicts, 0, 1, The presence of delays at low queue volumes contradicts the idea that delays only occur when the queue exceeds 500 jobs.
+
+    *Refining Explanation:*
+    This execution interpreted the provided assertions to evaluate the relationship between export queue volume and report delivery delays. It did not investigate the specific causes of the delays observed when the queue was below 100 jobs, as the admitted estate lacks information on other potential failure modes.
+
+    *Final check of the prompt requirements:*
+    - "Produce exactly one structured document and nothing else — no preamble, no commentary, no markdown fencing."
+    - "nine sections, in this order"
+    - "SCHEMA VERSION — the literal value: ur-1"
+    - "SUMMARY — one paragraph"
+    - "FINDINGS — zero or more entries... ordinal, class, statement, evidence ordinals"
+    - "EVIDENCE — zero or more entries... ordinal, reference, quote"
+    - "REASONING TRACE — ordered steps... one step per line"
+    - "PROPOSED ASSERTIONS — zero or more entries... ordinal, class, statement, evidence ordinals, status recommendation"
+    - "PROPOSED RELATIONSHIPS — zero or more entries... ordinal, type, subject evidence ordinal, object evidence ordinal, statement"
+    - "CONFIDENCE RECOMMENDATIONS — zero or more entries... key, recommendation"
+    - "EXPLANATION — one paragraph"
+
+    *Wait, I need to make sure I don't use markdown fencing.*
+
+    *Checking the "Findings" class:* Anomaly, Procedural, Structural.
+    *Checking the "Assertions" class:* Primary, Supporting.
+    *Checking the "Status" recommendation:* Adopt, Discard, Hold.
+    *Checking the "Relationship" type:* Contradicts, Supports.
+
+    *Drafting the final text:*
+
+    SCHEMA VERSION
+    ur-1
+    SUMMARY
+    The admitted estate indicates that while high export queue volumes are correlated with specific report delays, they are not the sole cause of late deliveries, as delays have been observed even when the queue remains low.
+    FINDINGS
+    0
+    Anomaly
+    High export queue volumes are associated with a 47-minute delay in report production
+    0
+    1
+    Anomaly
+    Report delays occur even when the export queue is below 100 pending jobs
+    1
+    EVIDENCE
+    0
+    FA-ASSERTION/asrt-report-001
+    "The weekly delivery report was produced 47 minutes late on every occasion the upstream export queue exceeded 500 pending jobs."
+    1
+    FA-ASSERTION/asrt-report-002
+    "On two occasions the report was late while the export queue remained below 100 pending jobs."
+    2
+    FA-ASSERTION/asrt-report-003
+    "The report scheduler logs confirm it polls the export queue at fixed one-minute intervals."
+    REASONING TRACE
+    Identify the correlation between queue size and delay duration from asrt-report-001.
+    Identify the existence of delays during low queue volume from asrt-report-002.
+    Evaluate the scheduler polling frequency from asrt-report-003.
+    Synthesize the evidence

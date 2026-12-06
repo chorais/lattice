@@ -1,0 +1,26 @@
+{
+  "scenario": "LLM-G4",
+  "provider": "ollama",
+  "model": "gemma4:26b",
+  "endpoint": "http://192.168.68.86:11434",
+  "posture": "Live single-shot capture-and-pin (Phase 1 Golden; AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §3)",
+  "aim": "Determine how the admitted obligations relate to one another and what the connected structure establishes.",
+  "authorisation": "AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §3 — Phase 1 Golden only",
+  "outcome": "provider-execution-refused",
+  "refusal": {
+    "stage": "RS-9/RS-10 provider execution",
+    "typed_et1": true,
+    "error": "ET-1 phase1-provider (Document): the provider emitted no document — a disclosed failure, never repaired"
+  },
+  "stages_completed": null,
+  "digests": {
+    "reasoning_goal": "bae32cde9b8d80ed3fb71230b21146e7416110baa7f9211b86722d16e8ffa517",
+    "understanding_strategy": "df298f066640bc97cacd411d084e0c2c4a1dae3394913645db17907c31eecf45",
+    "working_set": "a700dedc7e739fcb1f5309e08203b03200cfc01f0f01a68df8a41fd4022fd26c"
+  },
+  "counts": {},
+  "replay": {},
+  "expectations": [
+    "at least one relationship proposal"
+  ]
+}

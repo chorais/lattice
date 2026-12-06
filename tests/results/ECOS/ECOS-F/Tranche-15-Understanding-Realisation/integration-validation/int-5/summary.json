@@ -1,0 +1,70 @@
+{
+  "scenario": "INT-5",
+  "title": "Sparse Evidence Assessment",
+  "aim": "Determine what the admitted estate establishes about the single reported deprecation warning.",
+  "perspective": "fa-perspective-iv-int-5",
+  "provider": "generation-echo/v1 — Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure)",
+  "understanding_confidence": "0.75",
+  "corpus_size": 1,
+  "working_set": [
+    "FA-ASSERTION/asrt-sparse-001"
+  ],
+  "canonical": {
+    "FA-ASSERTION/asrt-sparse-001": "0.75"
+  },
+  "derived_evaluation": [
+    "FA-ASSERTION/asrt-sparse-001=0.75"
+  ],
+  "expectations": [
+    "a one-item estate traverses the full chain",
+    "sparse posture disclosed, never padded"
+  ],
+  "digests": {
+    "candidate_estate": "c765a77fe00f798828e3ce0becedb3790e8d9e9c6e900ea40388e0dfbcf03041",
+    "corpus": "2558e4f35f61dcee1900a3436ac252cf7d6db8918e696dfd8a8918c184dc8b29",
+    "engram_candidate": "da1aa8473b486157954698473929a3c4cca4b3cd9c93e33a735a404d006845a3",
+    "governance_handoff": "71b6af1bb40ad98bcacdf74b014e9853470c8cc64b5478f47c8124b633968815",
+    "perspective_execution": "09b676c3352645fff9884026bfacbc7bf19eceb23c114d4e3c9cf988ae1afce4",
+    "proposal_estate": "d5b8aafb05beafda038323f06b69345c7f9d883e15b4eca8fff8879bc850d96a",
+    "provider_execution": "fce870a6abe08b1adb28f7652c6a8e41a1d7bdb00b6d2dbaf26037b98f572f06",
+    "reasoning_goal": "984608a31b4e82a6f408c35395e793aec93109206b74dd2607c0d85c108aa3bd",
+    "understanding_result": "afb9bd159f8b36a129a19f68498a533c8c9be0fb5256a0712b9e5e8114e88368",
+    "understanding_strategy": "393abee620f7b885da9d2a09a87504ae69d4d44c92ca6a9038ac4f3614f953d8",
+    "weighted_evaluation": "95a1ab95438200f8c709601ec56f68d706ede0ad1484b2e9cf409fcb76213dd5",
+    "working_set": "fbc9d033c46fdd98d25be026dc797b68fff4bf64a81f07d2f43ba169880ec7ce"
+  },
+  "counts": {
+    "candidates": 1,
+    "confidence_recommendations": 0,
+    "evidence": 1,
+    "findings": 1,
+    "proposals": 1,
+    "relationships": 0,
+    "working_set_items": 1
+  },
+  "replay": {
+    "candidate_estate": true,
+    "engram_candidate": true,
+    "governance_handoff": true,
+    "proposal_estate": true,
+    "provider_determinism": true,
+    "understanding_result": true
+  },
+  "qfg_gates": {
+    "QFG-1": "PASS — every accepted confidence-bearing value byte-identical through every downstream stage",
+    "QFG-2": "PASS — evaluation digest stable on re-derivation; full chain digests reproduced (proposals → candidates → engram → handoff)",
+    "QFG-3": "PASS — no provider recommendation present; no recommendation anywhere near a canonical surface",
+    "QFG-4": "PASS — dedicated near-neighbour precision probe (TestIntegrationQFG4PrecisionPreservation) over the full chain",
+    "QFG-5": "PASS — present carriage preserved through event/candidate/engram/handoff; Absent ≠ 0.0 by the typed carriage (contrast probe in INT-2)"
+  },
+  "integration_questions": {
+    "How was it interpreted?": "Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure); provider generation-echo/v1 over 1 admitted items",
+    "What Engram emerged?": "Engram Candidate digest da1aa8473b486157954698473929a3c4cca4b3cd9c93e33a735a404d006845a3",
+    "What candidate emerged?": "1 candidates (estate digest c765a77fe00f798828e3ce0becedb3790e8d9e9c6e900ea40388e0dfbcf03041)",
+    "What meaning emerged?": "1 findings over 1 evidence entries",
+    "What proposal emerged?": "1 proposals (estate digest d5b8aafb05beafda038323f06b69345c7f9d883e15b4eca8fff8879bc850d96a)",
+    "Why was governance involved?": "RS-15 packaged the complete generation record into a Governance Handoff (digest 71b6af1bb40ad98bcacdf74b014e9853470c8cc64b5478f47c8124b633968815) — the runtime decided nothing; governance consumes the package",
+    "Why was this journey selected?": "Sparse Evidence Assessment — commissioned scenario INT-5 (AUTHORITY-ECOS-F-15-WS-D-INTEGRATION-VALIDATION-01)"
+  },
+  "authorisation": "AUTHORITY-ECOS-F-15-WS-D-INTEGRATION-VALIDATION-01; ordered by AUTHORITY-ECOS-F-15-WS-D-LLM-PHASE3-DISPOSITION-01 §6; proceeding under AUTHORITY-ECOS-F-15-QUANTITATIVE-FIDELITY-DISPOSITION-01 §7 with QFG-1..QFG-5 in force"
+}

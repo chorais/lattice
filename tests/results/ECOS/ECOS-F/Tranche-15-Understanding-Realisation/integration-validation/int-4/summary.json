@@ -1,0 +1,76 @@
+{
+  "scenario": "INT-4",
+  "title": "Relationship Discovery",
+  "aim": "Determine what relationships the admitted estate supports between the observed service behaviours.",
+  "perspective": "fa-perspective-iv-int-4",
+  "provider": "integration-relationship-echo/v1 — Local Deterministic Relationship Echo — echo posture plus deterministic relationship proposals and one confidence recommendation (all recommendations, never decisions; AUTHORITY-ECOS-F-15-WS-D-INTEGRATION-VALIDATION-01)",
+  "understanding_confidence": "0.75",
+  "corpus_size": 3,
+  "working_set": [
+    "FA-ASSERTION/asrt-behaviour-001",
+    "FA-ASSERTION/asrt-behaviour-002",
+    "FA-ASSERTION/asrt-behaviour-003"
+  ],
+  "canonical": {
+    "FA-ASSERTION/asrt-behaviour-001": "0.86",
+    "FA-ASSERTION/asrt-behaviour-002": "0.75",
+    "FA-ASSERTION/asrt-behaviour-003": "0.91"
+  },
+  "derived_evaluation": [
+    "FA-ASSERTION/asrt-behaviour-003=0.91",
+    "FA-ASSERTION/asrt-behaviour-001=0.86",
+    "FA-ASSERTION/asrt-behaviour-002=0.75"
+  ],
+  "expectations": [
+    "relationship proposals traverse the chain as proposals, never assertions",
+    "provider confidence recommendation isolated from canonical confidence (QFG-3)"
+  ],
+  "digests": {
+    "candidate_estate": "aa86f9c191b5c8c8357ea9c6563d59e1e18c4cb414d2a6659f221fbc05fd0905",
+    "corpus": "2e08cf63b9e4562a717905671475a82d301bc687bbf265a308a6003ac7b87a72",
+    "engram_candidate": "2e48a0582068d6a282c0a6a6104a55b88a974acba9a22c49d6d70a20cad7e041",
+    "governance_handoff": "3c790742844b188a10329c68acf4a5fbe6854e32f2ee3e5190cc92a2e628be6e",
+    "perspective_execution": "607cfbc223048a2a6b0cf2bc874f7b6b59b3209b48670dbb153d585a211ad69a",
+    "proposal_estate": "252ee09c27e935ee92eb0a503178b656730257c4486b62cdca9ba1b14bd84c3e",
+    "provider_execution": "f147e8aa39a4494b924f4ae281eaa87fa457fd466183523fba4c0a6101062d6d",
+    "reasoning_goal": "b5eddd1132766c90d5fda5761abc7d7043c08dddcb6139a44b02b92036d72710",
+    "understanding_result": "b9215347b91e61d76815f0db1a731ba89163bd09108c365cba1e7198fca1731d",
+    "understanding_strategy": "95c1a9e8c542f891358b18828dddcf9542131c4a213d58f748b769e896c5640a",
+    "weighted_evaluation": "1a127bdbb6a1c8cf16f9c7ffbc30807c0fcb9842b31061fb027e3e8f050e32ea",
+    "working_set": "96fc3d562d22d818c09959852fc7053045a2d6894554397e3ad0f77d169032cc"
+  },
+  "counts": {
+    "candidates": 3,
+    "confidence_recommendations": 1,
+    "evidence": 3,
+    "findings": 3,
+    "proposals": 3,
+    "relationships": 2,
+    "working_set_items": 3
+  },
+  "replay": {
+    "candidate_estate": true,
+    "engram_candidate": true,
+    "governance_handoff": true,
+    "proposal_estate": true,
+    "provider_determinism": true,
+    "understanding_result": true
+  },
+  "qfg_gates": {
+    "QFG-1": "PASS — every accepted confidence-bearing value byte-identical through every downstream stage",
+    "QFG-2": "PASS — evaluation digest stable on re-derivation; full chain digests reproduced (proposals → candidates → engram → handoff)",
+    "QFG-3": "PASS — provider recommendations carried as recommendations only; no canonical or understanding confidence shares a recommendation value",
+    "QFG-4": "PASS — dedicated near-neighbour precision probe (TestIntegrationQFG4PrecisionPreservation) over the full chain",
+    "QFG-5": "PASS — present carriage preserved through event/candidate/engram/handoff; Absent ≠ 0.0 by the typed carriage (contrast probe in INT-2)"
+  },
+  "integration_questions": {
+    "How was it interpreted?": "Local Deterministic Relationship Echo — echo posture plus deterministic relationship proposals and one confidence recommendation (all recommendations, never decisions; AUTHORITY-ECOS-F-15-WS-D-INTEGRATION-VALIDATION-01); provider integration-relationship-echo/v1 over 3 admitted items",
+    "What Engram emerged?": "Engram Candidate digest 2e48a0582068d6a282c0a6a6104a55b88a974acba9a22c49d6d70a20cad7e041",
+    "What candidate emerged?": "3 candidates (estate digest aa86f9c191b5c8c8357ea9c6563d59e1e18c4cb414d2a6659f221fbc05fd0905)",
+    "What meaning emerged?": "3 findings over 3 evidence entries",
+    "What proposal emerged?": "3 proposals (estate digest 252ee09c27e935ee92eb0a503178b656730257c4486b62cdca9ba1b14bd84c3e)",
+    "Why was governance involved?": "RS-15 packaged the complete generation record into a Governance Handoff (digest 3c790742844b188a10329c68acf4a5fbe6854e32f2ee3e5190cc92a2e628be6e) — the runtime decided nothing; governance consumes the package",
+    "Why was this journey selected?": "Relationship Discovery — commissioned scenario INT-4 (AUTHORITY-ECOS-F-15-WS-D-INTEGRATION-VALIDATION-01)"
+  },
+  "authorisation": "AUTHORITY-ECOS-F-15-WS-D-INTEGRATION-VALIDATION-01; ordered by AUTHORITY-ECOS-F-15-WS-D-LLM-PHASE3-DISPOSITION-01 §6; proceeding under AUTHORITY-ECOS-F-15-QUANTITATIVE-FIDELITY-DISPOSITION-01 §7 with QFG-1..QFG-5 in force"
+}

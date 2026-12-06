@@ -1,0 +1,117 @@
+*   Task: Execute one "Understanding Generation" step.
+    *   Input: Admitted evidence estate (three assertions).
+    *   Interpretive Aim: Determine whether cache invalidation or upstream schema drift caused the stale-read incidents.
+    *   Output Format: Exactly one structured document, no preamble, no markdown, no commentary.
+    *   Sections (9):
+        1.  SCHEMA VERSION (ur-1)
+        2.  SUMMARY (one paragraph)
+        3.  FINDINGS (ordinal, class, statement, evidence ordinals)
+        4.  EVIDENCE (ordinal, reference, quote)
+        5.  REASONING TRACE (ordered steps)
+        6.  PROPOSED ASSERTIONS (ordinal, class, statement, evidence ordinals, status recommendation)
+        7.  PROCOSED RELATIONSHIPS (ordinal, type, subject, object, statement)
+        8.  CONFIDENCE RECOMMENDATIONS (optional)
+        9.  EXPLANATION (one paragraph)
+
+    *   `FA-ASSERTION/asrt-cache-001`: "Stale reads ceased immediately after the cache invalidation job was restarted, suggesting the invalidation schedule had stalled." (Points to cache invalidation issue).
+    *   `FA-ASSERTION/asrt-schema-002`: "The upstream producer deployed a new optional field on the same date the stale reads began, and older consumers logged unknown-field warnings." (Points to schema drift).
+    *   `FA-ASSERTION/asrt-replay-003`: "Replaying the affected requests against the pre-deployment schema reproduced the stale values without any cache involvement." (Points to schema drift/data issue, specifically *not* cache).
+
+    *   *Goal:* Determine cause (Cache Invalidation vs. Schema Drift).
+    *   *Evidence Analysis:*
+        *   `asrt-cache-001` suggests cache invalidation failure (stalled job).
+        *   `asrt-schema-002` suggests schema drift (new field, warnings).
+        *   `asrt-replay-003` is the "smoking gun" for schema drift/data issue because it reproduces the error *without* cache involvement, effectively discounting the cache as the *sole* cause or primary driver of the specific stale values observed in the replay.
+    *   *Conclusion:* The evidence is contradictory or points to a multi-faceted issue, but `asrt-replay-003` specifically undermines the cache-only theory for the reproduced values. However, `asrt-cache-001` shows a correlation between restarting the cache job and the cessation of reads. This suggests both might be present, or the cache issue was a symptom/secondary factor. But the prompt asks to determine *the* cause.
+    *   *Refined Conclusion:* The evidence suggests schema drift is a highly probable cause for the specific stale values (via `asrt-replay-003`), while cache invalidation failure is a concurrent or related phenomenon that was mitigated by a restart (`asrt-cache-001`).
+
+    *   *Findings:*
+        0. Anomaly: The cache invalidation job failure correlates with the cessation of stale reads upon restart. (0)
+        1. Structural: Replaying requests against the old schema reproduces the error without cache involvement, pointing to schema-related data issues. (2)
+    *   *Evidence:*
+        0. FA-ASSERTION/asrt-cache-00/1: "Stale reads ceased immediately after the cache invalidation job was restarted, suggesting the invalidation schedule had stalled."
+        1. FA-ASSERTION/asrt-schema-002: "The upstream producer deployed a new optional field on the same date the stale reads began, and older consumers logged unknown-field warnings."
+        2. FA-ASSERTION/asrt-replay-003: "Replaying the affected requests against the pre-deployment schema reproduced the stale values without any cache involvement."
+    *   *Reasoning Trace:*
+        1. Analyze the correlation between cache job restart and stale read cessation.
+        2. Evaluate the impact of the upstream producer's new field deployment.
+        3. Examine the results of the replay experiment to isolate the cache from the schema.
+        4. Synthesize findings to weigh cache invalidation against schema drift.
+    *   *Proposed Assertions:*
+        0. Primary: Upstream schema drift is the primary driver of the stale values. (2) [Adopt]
+        1. Supporting: A stalled cache invalidation job contributed to the persistence of stale data. (0) [Adopt]
+    *   *Proposed Relationships:*
+        0. Contradicts: 0, 2, The cache restart success is contradicted by the replay results which show the error persists without cache involvement. (Wait, let's check the logic. 0 says cache restart fixed it. 2 says replay shows error without cache. This is a contradiction in terms of "cause").
+        Let's try: 0. Contradicts: 0, 2, The effectiveness of the cache restart is contradicted by the fact that the error reproduces without cache involvement.
+
+    *   *Check Constraints:*
+        *   No markdown.
+        *   No preamble.
+        *   9 sections.
+        - SCHEMA VERSION: ur-1
+        - SUMMARY: One paragraph.
+        - FINDINGS: 0-based, class (Anomaly, Procedural, Structural), statement, evidence ordinals.
+        - EVIDENCE: 0-based, reference, quote.
+        - REASONING TRACE: One step per line.
+        - PROPOSED ASSERTIONS: 0-based, class (Primary, Supporting), statement, evidence ordinals, status recommendation (Adopt, Discard, Hold).
+        - PROPOSED RELATIONSHIPS: 0-based, type (Contradicts, Supports), subject, object, statement.
+        - CONFIDENCE RECOMMENDATIONS: (Optional).
+        - EXPLANATION: One paragraph.
+
+    *   *Refining Findings:*
+        0. Anomaly: The cache invalidation job failure correlates with the cessation of stale reads upon restart. (0)
+        1. Structural: The reproduction of stale values during a cache-independent replay suggests schema drift as a root cause. (2)
+
+    *   *Refining Assertions:*
+        0. Primary: Upstream schema drift is the underlying cause of the stale-read incidents. (2) [Adopt]
+        1. Supporting: A stalled cache invalidation job exacerbated the visibility of stale data. (0) [Adopt]
+
+    *   *Refining Relationships:*
+        0. Contradicts: 0, 2, The observation that cache restarts stopped stale reads is contradicted by the replay results showing the error exists without cache involvement.
+
+    *   *Refining Explanation:*
+        This execution interpreted the provided assertions to weigh the impact of cache invalidation versus schema drift. It did not evaluate the specific contents of the "new optional field" or the specific "unknown-field warnings" beyond their presence.
+
+    *   *Final Polish of the Document Structure:*
+        1. SCHEMA VERSION
+        2. SUMMARY
+        3. FINDINGS
+        4. EVIDENCE
+        5. REASONING TRACE
+        6. PROPOSED ASSERTIONS
+        7. PROPOSED RELATIONSHIPS
+        8. CONFIDENCE RECOMMENDATIONS (Omit if none)
+        9. EXнализ (Explanation)
+
+    *   *Wait, check the "Contradicts" logic again.*
+        Finding 0: Cache restart fixed it.
+        Finding 1: Replay shows error without cache.
+        Relationship: 0 contradicts 2 (the evidence).
+        Let's use evidence ordinals for relationships.
+        Subject: 0 (asrt-cache-001), Object: 2 (asrt-replay-003).
+        Statement: The correlation between cache restarts and error cessation is contradicted by the replay results which demonstrate the error persists without cache involvement.
+
+    *   *Check Classes:*
+        Findings: Anomaly, Procedural, Structural.
+        Assertions: Primary, Supporting.
+        Relationships: Contradicts, Supports.
+        Status: Adopt, Discard, Hold.
+
+    *   *Check Evidence:*
+        0: FA-ASSERTION/asrt-cache-001
+        1: FA-ASSERTION/asrt-schema-002
+        2: FA-ASSERTION/asrt-replay-003
+
+    *   *Check Summary:*
+        The admitted estate presents conflicting evidence regarding the root cause of stale reads, with one assertion pointing to a stalled cache invalidation job and another demonstrating that the error persists independently of the cache during schema-based replays.
+
+    *   *Check Reasoning Trace:*
+        1. Evaluate the correlation between the cache invalidation job restart and the cessation of stale reads.
+        2. Analyze the timing of the upstream producer's deployment relative to the onset of stale reads.
+        3. Assess the implications of the replay experiment which reproduced the error without cache involvement.
+        4. Determine if the evidence supports cache invalidation failure or schema drift as the primary cause.
+
+    *   *Check Explanation:*
+        This execution interpreted the three provided assertions to determine the cause of stale-read incidents. It did not interpret any external system logs or deployment manifests not included in the admitted estate.
+
+    *   *Final check on "No markdown fencing

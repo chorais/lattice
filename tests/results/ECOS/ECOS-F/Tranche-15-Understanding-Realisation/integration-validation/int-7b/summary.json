@@ -1,0 +1,77 @@
+{
+  "scenario": "INT-7b",
+  "group": "INT-7",
+  "title": "Multi-Lens Comparison — single elevate lens",
+  "aim": "Determine what the admitted estate establishes about the shared lens-comparison corpus under a one-lens elevate chain.",
+  "perspective": "fa-perspective-iv-int-7b",
+  "provider": "generation-echo/v1 — Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure)",
+  "understanding_confidence": "0.86",
+  "corpus_size": 3,
+  "working_set": [
+    "FA-ASSERTION/asrt-chain-001",
+    "FA-ASSERTION/asrt-chain-002",
+    "FA-ASSERTION/asrt-chain-003"
+  ],
+  "canonical": {
+    "FA-ASSERTION/asrt-chain-001": "0.86",
+    "FA-ASSERTION/asrt-chain-002": "0.75",
+    "FA-ASSERTION/asrt-chain-003": "0.91"
+  },
+  "derived_evaluation": [
+    "FA-ASSERTION/asrt-chain-003=0.91",
+    "FA-ASSERTION/asrt-chain-001=0.86",
+    "FA-ASSERTION/asrt-chain-002=0.75"
+  ],
+  "expectations": [
+    "same corpus and perspective posture as INT-7a/7c; one declared elevate lens",
+    "different lens lineage, different proposals"
+  ],
+  "digests": {
+    "candidate_estate": "22ef9433e0112a641023435b4f30b896d9d605f5298cf94df517d0c3267b0b3a",
+    "corpus": "ab82472eafd3d10968883476d9050fe25d769c991e737f55dd287ccd1cdd6a4d",
+    "engram_candidate": "b3132f3d365c3062f1e0a1df9e8e817aa60050d8493a5a05743ad6eae9614005",
+    "governance_handoff": "cd45270063ab92fbda55ae7478fe794fc8fb8b64c9e75c58262f65367748a24b",
+    "perspective_execution": "6e1feed17ca5b3b18fafa239454b531b5f5881612dcfa70ec2dce9535128fed4",
+    "proposal_estate": "0f9c341d10ab74bc2798cb7977f9fe8f7d5a94eeca82fdd111dff0d46f9c0f72",
+    "provider_execution": "3935e6025cc21ca8d1bc24aad79858390c16fb9550ff0a15146e8771d4e6f4fe",
+    "reasoning_goal": "6a65cc9bc27891968bfb21fed69397efaf0aae39f1415892f8ac02d06ef33250",
+    "understanding_result": "1bf60787be5a67776653187226df473256b495a4495c142fed9a3bfa16ea8b75",
+    "understanding_strategy": "5a6d7ad3cf242bd07a770aab312274bfc5ecafa3cadf8d034bc0f6b089b14808",
+    "weighted_evaluation": "af67300e138ec154d7c8c512aa7ae5862b74f3805599ca81fe66ee14c58f567d",
+    "working_set": "ae66c50d7d766666bce89c11b4b99300ceb6b6aff8ecbe4ce612a5897df4f7c5"
+  },
+  "counts": {
+    "candidates": 3,
+    "confidence_recommendations": 0,
+    "evidence": 3,
+    "findings": 3,
+    "proposals": 3,
+    "relationships": 0,
+    "working_set_items": 3
+  },
+  "replay": {
+    "candidate_estate": true,
+    "engram_candidate": true,
+    "governance_handoff": true,
+    "proposal_estate": true,
+    "provider_determinism": true,
+    "understanding_result": true
+  },
+  "qfg_gates": {
+    "QFG-1": "PASS — every accepted confidence-bearing value byte-identical through every downstream stage",
+    "QFG-2": "PASS — evaluation digest stable on re-derivation; full chain digests reproduced (proposals → candidates → engram → handoff)",
+    "QFG-3": "PASS — no provider recommendation present; no recommendation anywhere near a canonical surface",
+    "QFG-4": "PASS — dedicated near-neighbour precision probe (TestIntegrationQFG4PrecisionPreservation) over the full chain",
+    "QFG-5": "PASS — present carriage preserved through event/candidate/engram/handoff; Absent ≠ 0.0 by the typed carriage (contrast probe in INT-2)"
+  },
+  "integration_questions": {
+    "How was it interpreted?": "Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure); provider generation-echo/v1 over 3 admitted items",
+    "What Engram emerged?": "Engram Candidate digest b3132f3d365c3062f1e0a1df9e8e817aa60050d8493a5a05743ad6eae9614005",
+    "What candidate emerged?": "3 candidates (estate digest 22ef9433e0112a641023435b4f30b896d9d605f5298cf94df517d0c3267b0b3a)",
+    "What meaning emerged?": "3 findings over 3 evidence entries",
+    "What proposal emerged?": "3 proposals (estate digest 0f9c341d10ab74bc2798cb7977f9fe8f7d5a94eeca82fdd111dff0d46f9c0f72)",
+    "Why was governance involved?": "RS-15 packaged the complete generation record into a Governance Handoff (digest cd45270063ab92fbda55ae7478fe794fc8fb8b64c9e75c58262f65367748a24b) — the runtime decided nothing; governance consumes the package",
+    "Why was this journey selected?": "Multi-Lens Comparison — single elevate lens — commissioned scenario INT-7b (AUTHORITY-ECOS-F-15-WS-D-INTEGRATION-VALIDATION-01)"
+  },
+  "authorisation": "AUTHORITY-ECOS-F-15-WS-D-INTEGRATION-VALIDATION-01; ordered by AUTHORITY-ECOS-F-15-WS-D-LLM-PHASE3-DISPOSITION-01 §6; proceeding under AUTHORITY-ECOS-F-15-QUANTITATIVE-FIDELITY-DISPOSITION-01 §7 with QFG-1..QFG-5 in force"
+}

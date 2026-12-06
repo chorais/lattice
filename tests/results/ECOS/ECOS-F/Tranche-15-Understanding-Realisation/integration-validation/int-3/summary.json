@@ -1,0 +1,73 @@
+{
+  "scenario": "INT-3",
+  "title": "Policy Interpretation",
+  "aim": "Determine what the admitted policy estate requires of a requester citing the data-retention clause.",
+  "perspective": "fa-perspective-iv-int-3",
+  "provider": "generation-echo/v1 — Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure)",
+  "understanding_confidence": "0.91",
+  "corpus_size": 3,
+  "working_set": [
+    "FA-ASSERTION/asrt-policy-001",
+    "FA-ASSERTION/asrt-policy-002"
+  ],
+  "canonical": {
+    "FA-ASSERTION/asrt-policy-001": "0.91",
+    "FA-ASSERTION/asrt-policy-002": "0.88"
+  },
+  "derived_evaluation": [
+    "FA-ASSERTION/asrt-policy-001=0.91",
+    "FA-ASSERTION/asrt-policy-002=0.88"
+  ],
+  "expectations": [
+    "two-rule selection carriage (first-applicable-rule-wins) narrows the working set to the declared class",
+    "Include does not exclude (IWS-1: unmatched items default to carried); the engram corpus item is excluded by the declared exclusion rule, never by the runtime"
+  ],
+  "digests": {
+    "candidate_estate": "3d37f21e2d6deb1b0571d2dd354742ed3bd0cc35bd29c5055777950d103c0e70",
+    "corpus": "ab7cc3ea815212ff079a341251eb21395954718e1e22508d1cefa72866089872",
+    "engram_candidate": "8c9f62d5977aff31b771104695233de8b7b6789741a494371883e5eabcc018ff",
+    "governance_handoff": "485a03fed2529603205f40af9eb324c38d49f889fd3a6d50f8660e8d43e55e3d",
+    "perspective_execution": "2eb3748d97601017b383ccb856d31c6881907250f8724b67e5a2a399febbc751",
+    "proposal_estate": "7fed64b1b0d839a324fc78d8f1adaea640212dafa1b6937bece00e3ff3d67caf",
+    "provider_execution": "26d8ec1a57f4304179366ed4c5bf4f0b0edc9e1cf13215b95acf8e3f765aec10",
+    "reasoning_goal": "213239bee8d74efa9eea0601070e6d2962fb6019ec3811c27b2cbb0450a656be",
+    "understanding_result": "5de281c6f34a9f6709d9593b59cb8ee06e991046d12d1f7f78a272393fd455ea",
+    "understanding_strategy": "83e97bf996e8fc2ea1ed8b0820c9412c96e8fec05f2b19860cb67976e3d297ca",
+    "weighted_evaluation": "c565bf344dbef36079016fbaf1946ecc96e1761627e36806fce56a2ed2f2162a",
+    "working_set": "f923646dde5f1e5d3079d4b497c004074eddd46a36b1b04c57eaf9a45eb231e2"
+  },
+  "counts": {
+    "candidates": 2,
+    "confidence_recommendations": 0,
+    "evidence": 2,
+    "findings": 2,
+    "proposals": 2,
+    "relationships": 0,
+    "working_set_items": 2
+  },
+  "replay": {
+    "candidate_estate": true,
+    "engram_candidate": true,
+    "governance_handoff": true,
+    "proposal_estate": true,
+    "provider_determinism": true,
+    "understanding_result": true
+  },
+  "qfg_gates": {
+    "QFG-1": "PASS — every accepted confidence-bearing value byte-identical through every downstream stage",
+    "QFG-2": "PASS — evaluation digest stable on re-derivation; full chain digests reproduced (proposals → candidates → engram → handoff)",
+    "QFG-3": "PASS — no provider recommendation present; no recommendation anywhere near a canonical surface",
+    "QFG-4": "PASS — dedicated near-neighbour precision probe (TestIntegrationQFG4PrecisionPreservation) over the full chain",
+    "QFG-5": "PASS — present carriage preserved through event/candidate/engram/handoff; Absent ≠ 0.0 by the typed carriage (contrast probe in INT-2)"
+  },
+  "integration_questions": {
+    "How was it interpreted?": "Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure); provider generation-echo/v1 over 2 admitted items",
+    "What Engram emerged?": "Engram Candidate digest 8c9f62d5977aff31b771104695233de8b7b6789741a494371883e5eabcc018ff",
+    "What candidate emerged?": "2 candidates (estate digest 3d37f21e2d6deb1b0571d2dd354742ed3bd0cc35bd29c5055777950d103c0e70)",
+    "What meaning emerged?": "2 findings over 2 evidence entries",
+    "What proposal emerged?": "2 proposals (estate digest 7fed64b1b0d839a324fc78d8f1adaea640212dafa1b6937bece00e3ff3d67caf)",
+    "Why was governance involved?": "RS-15 packaged the complete generation record into a Governance Handoff (digest 485a03fed2529603205f40af9eb324c38d49f889fd3a6d50f8660e8d43e55e3d) — the runtime decided nothing; governance consumes the package",
+    "Why was this journey selected?": "Policy Interpretation — commissioned scenario INT-3 (AUTHORITY-ECOS-F-15-WS-D-INTEGRATION-VALIDATION-01)"
+  },
+  "authorisation": "AUTHORITY-ECOS-F-15-WS-D-INTEGRATION-VALIDATION-01; ordered by AUTHORITY-ECOS-F-15-WS-D-LLM-PHASE3-DISPOSITION-01 §6; proceeding under AUTHORITY-ECOS-F-15-QUANTITATIVE-FIDELITY-DISPOSITION-01 §7 with QFG-1..QFG-5 in force"
+}

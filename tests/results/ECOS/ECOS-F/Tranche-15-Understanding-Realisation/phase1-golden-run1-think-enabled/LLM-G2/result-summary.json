@@ -1,0 +1,27 @@
+{
+  "scenario": "LLM-G2",
+  "provider": "ollama",
+  "model": "gemma4:26b",
+  "endpoint": "http://192.168.68.86:11434",
+  "posture": "Live single-shot capture-and-pin (Phase 1 Golden; AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §3)",
+  "aim": "Determine what the admitted estate establishes about the cause of the recurring nightly ingestion outage.",
+  "authorisation": "AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §3 — Phase 1 Golden only",
+  "outcome": "provider-execution-refused",
+  "refusal": {
+    "stage": "RS-9/RS-10 provider execution",
+    "typed_et1": true,
+    "error": "ET-1 phase1-provider (Document): the provider emitted no document — a disclosed failure, never repaired"
+  },
+  "stages_completed": null,
+  "digests": {
+    "reasoning_goal": "49728b7e6275a0ba7f762710020fe4d7795a5ca7a856e3fa13368cd05cd5c654",
+    "understanding_strategy": "5ec8304f5ba12664c0cd5882fc68306c1603875ccbef9160df230a9de6c49c08",
+    "working_set": "2c216f12e1a5748e8d6289739725461732c63b439fabf9efcb0eeb13ea4af0e8"
+  },
+  "counts": {},
+  "replay": {},
+  "expectations": [
+    "multiple evidence entries",
+    "anchored findings"
+  ]
+}
