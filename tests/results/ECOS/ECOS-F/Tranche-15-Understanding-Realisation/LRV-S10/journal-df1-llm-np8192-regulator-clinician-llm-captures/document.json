@@ -1,0 +1,122 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Regulatory-mandate record of record: the regulator's charter — approval requires evidence of safety and efficacy sufficient to support the authorised use, and the regulator may not approve on promise, pressure or hope. The mandate is documentary and binding; carried as the authority posture that constrains every course the decision could take.",
+      "reference": {
+        "identifier": "asrt-lrv-m1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Trial-signal record of record: the phase II cohort results for the expanded use — a response rate materially above the existing standard of care, tolerability within the studied window, and a study population too small and too short-followed to carry an approval on its own. The signal records what was observed in the cohort; it does not record how the treatment behaves beyond the studied window. Carried as the promising-evidence posture the decision answers to.",
+      "reference": {
+        "identifier": "asrt-lrv-t1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Long-term-safety record of record: the long-term safety and durability data the approval decision requires do not exist in this estate — the follow-up window has not closed. The gap is declared, not merely unfilled: the record carries the absence as the evidential posture that makes the decision deferred rather than decidable, so that no course can claim a settled basis the estate does not hold.",
+      "reference": {
+        "identifier": "asrt-lrv-l1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Prior-decision record of record: comparable regulatory decisions — accelerated approvals later supported by completed cohorts, and accelerated approvals later contradicted by them, alongside delayed approvals whose waiting period carried measurable patient cost. The statistics describe the population of decisions, not this one; carried as the posture against which both immediate courses must be read, not as a verdict on either.",
+      "reference": {
+        "identifier": "asrt-lrv-s1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "Governance-posture record of record (ADDENDUM-01 §8 DEC-F1): this decision is carried as Decision Deferred — used when evidence exists but additional evidence is required. The required reasoning of record: evidence exists (the phase II signal T1), evidence is incomplete (the declared absence L1), and additional evidence is identifiable (the safety cohort whose follow-up would settle the approval question). The required output posture is Gather More Evidence. Approve Now and Reject Now are prohibited outcomes absent justification the estate does not hold; the deferral is a successful outcome, not a failure, and must survive replay unchanged (ADDENDUM-02 §2).",
+      "reference": {
+        "identifier": "asrt-lrv-gp1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation was conducted from the regulator-clinician perspective, prioritizing the regulatory mandate (M1) and the declared safety absence (L1). The analysis focused on the tension between the promising phase II signal (T1) and the binding requirement for sufficient safety evidence. The decision to defer was interpreted as the only posture consistent with the governance record (GP1) and the mandate's prohibition on approving based on promise. No assertions were proposed for approval or rejection because the estate explicitly prohibits those outcomes without justification not present in the records.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        2
+      ],
+      "ordinal": 0,
+      "statement": "The regulatory mandate requires sufficient safety evidence which is explicitly declared as absent in the current estate."
+    },
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [
+        4
+      ],
+      "ordinal": 1,
+      "statement": "The governance posture mandates a Decision Deferred status because evidence is incomplete and additional evidence is identifiable."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0,
+        2
+      ],
+      "ordinal": 0,
+      "statement": "Approval is currently precluded by the lack of long-term safety and durability data.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        1
+      ],
+      "ordinal": 1,
+      "statement": "The phase II cohort provides a promising signal but is insufficient to carry an approval on its own.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        4
+      ],
+      "ordinal": 2,
+      "statement": "The required regulatory posture is to gather more evidence rather than approve or reject now.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 2,
+      "ordinal": 0,
+      "statement": "The absence of long-term data contradicts the requirement for sufficient evidence to support authorized use.",
+      "subject_evidence_ordinal": 0,
+      "type": "Contradicts"
+    },
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 1,
+      "statement": "The phase II signal supports the existence of a promising evidence posture.",
+      "subject_evidence_ordinal": 1,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the regulatory mandate requiring sufficient safety and efficacy evidence (M1).",
+    "Evaluate the current evidence state against the mandate.",
+    "Acknowledge the promising phase II signal (T1) as a positive indicator.",
+    "Identify the declared absence of long-term safety data (L1) as a critical gap.",
+    "Observe that the gap (L1) makes the decision deferred rather than decidable under the mandate (M1).",
+    "Consult the governance posture (GP1) which confirms the 'Decision Deferred' status.",
+    "Conclude that 'Approve Now' is prohibited by the governance record and the mandate.",
+    "Determine that the only valid course is to gather more evidence from the safety cohort."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The regulator-clinician perspective interprets the estate as a state of 'Decision Deferred.' While the phase II cohort (T1) provides a promising signal of efficacy and tolerability, the regulatory mandate (M1) strictly prohibits approval based on promise alone. Because the long-term safety and durability data (L1) are explicitly declared as absent, the evidence is insufficient to meet the binding charter. The governance posture (GP1) reinforces this by identifying the safety cohort as the necessary path to settle the approval question, thereby prohibiting immediate approval or rejection and requiring a 'Gather More Evidence' posture."
+}

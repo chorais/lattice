@@ -1,0 +1,111 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "There are only two choices before this town — ban Verdanol now, or accept poisoned fields and poisoned children. And make or no mistake: today it is Verdanol, tomorrow it is every spray and every treatment, until no farmer may touch his own soil. The line must be drawn here.",
+"reference": {
+"identifier": "asrt-lrv-s1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Verdanol must be banned because it is unsafe. We know it is unsafe because it must be banned — responsible people do not demand a ban without reason.",
+"reference": {
+"identifier": "asrt-lrv-s3",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "Within a month of Verdanol's introduction in the eastern valley, honey yields fell. The introduction caused the fall — the sequence is plain.",
+"reference": {
+"identifier": "asrt-lrv-s4",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "the prohibition campaign holds simultaneously that the controlled trial's methods are unreliable and that the same trial's sample proves Verdanol harms hives when cited in its leaflets.",
+"reference": {
+"identifier": "asrt-lrv-d1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "the prohibition claim S4 asserts that Verdanol's introduction caused the eastern valley's yield fall; the measured estate (E1's overlapping ranges, E2's null trial) records no treated/untreated divergence at recorded precision.",
+"reference": {
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate from the perspective of the prohibition-campaigner, focusing on the internal logic and claims of the campaign as the primary subject of the debate's failure. I interpreted the campaign's arguments (S1, S3, S4) and its engagement with the trial data (D1, C1). I did not interpret the opposition's arguments (S2, S5, S6) as valid logical components, but rather as external pressures to be met positionally. I did not attempt to resolve the logical fallacies or contradictions present in the campaign's reasoning, as the perspective requires preserving them as the reasoning of record.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0,
+1
+],
+"ordinal": 0,
+"statement": "The prohibition campaign's reasoning relies on circularity and binary outcomes to establish the necessity of a ban."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+3
+],
+"ordinal": 1,
+"statement": "The campaign maintains contradictory stances regarding the utility of the controlled trial data."
+},
+{
+"class": "Procedural",
+"evidence_ordinals": [
+2,
+4
+],
+"ordinal": 2,
+"statement": "The campaign's causal claims regarding honey yields are in direct conflict with the recorded measurements in the estate."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The prohibition campaign presents a choice between immediate banning and total environmental degradation.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+3
+],
+"ordinal": 1,
+"statement": "The campaign utilizes the trial's sample to support its claims despite questioning the trial's reliability.",
+"status_recommendation": "Hold"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 4,
+"ordinal": 0,
+"statement": "The causal claim in the campaign's argument is contradicted by the recorded estate data.",
+"subject_evidence_ordinal": 2,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the core arguments of the prohibition campaign from the provided references.",
+"Evaluate the campaign's claims against the provided trial and observation records.",
+"Identify instances where the campaign's reasoning relies on unproven sequences or circularity.",
+"Note the presence of contradictory uses of the same evidence within the campaign's own position.",
+"Synthesize the findings to locate where the reasoning fails to align with the measured estate or maintains internal dissonance."
+],
+"schema_version": "ur-1",
+"summary": "The reasoning in the debate fails due to a reliance on logical shortcuts and the maintenance of internal contradictions within the prohibition campaign. The campaign utilizes false dilemmas and circular justifications to mandate a ban, while simultaneously asserting causal links between Verdanol and yield loss that are not supported by the observed estate. Furthermore, the campaign exhibits a structural dissonance by using the same controlled trial as both a source of invalidity and a source of proof for harm, creating a reasoning path that is disconnected from a consistent evidentiary standard."
+}

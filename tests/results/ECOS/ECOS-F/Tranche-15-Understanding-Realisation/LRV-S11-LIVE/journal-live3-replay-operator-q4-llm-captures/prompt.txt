@@ -1,0 +1,133 @@
+You are executing one Understanding Generation step over an admitted
+evidence estate. Produce exactly one structured document and nothing
+else — no preamble, no commentary, no markdown fencing.
+
+The document has nine sections, in this order:
+
+1. SCHEMA VERSION — the literal value: ur-1
+2. SUMMARY — one paragraph interpreting the admitted estate against
+   the interpretive aim.
+3. FINDINGS — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),
+   statement (one sentence), evidence ordinals (comma-separated
+   0-based Evidence ordinals anchoring the finding). Every finding
+   must be anchored to at least one evidence entry.
+4. EVIDENCE — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), reference (exactly one of the
+   admitted references listed below), quote (the verbatim quotation
+   from that reference — quotation only, never paraphrase).
+5. REASONING TRACE — the ordered steps of your interpretation, one
+   step per line, in order.
+6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own
+   lines: ordinal (0-based, contiguous), class (one of:
+   Primary, Supporting), statement (one sentence), evidence ordinals
+   (anchoring the assertion), status recommendation (one of:
+   Adopt, Discard, Hold). A status recommendation is a
+   recommendation only — it is never a decision, approval, adoption
+   or final status.
+7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its
+   own lines: ordinal (0-based, contiguous), type (one of:
+   Contradicts, Supports), subject evidence ordinal, object evidence
+   ordinal, statement (one sentence).
+8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on
+   its own lines: key (a short label of your choosing), recommendation
+   (one sentence). This section is optional: omit it entirely if you
+   have no confidence recommendation to offer. A confidence
+   recommendation is a recommendation only — it is never a canonical
+   confidence, fact status, visibility classification, approval state
+   or grant of authority, and keys naming those surfaces are invalid.
+9. EXPLANATION — one paragraph disclosing the posture of this
+   execution: what was interpreted, what was not, and any absence
+   you are disclosing.
+
+Rules that bind every section:
+- Anchor only to the admitted references listed below. Never invent a
+  reference.
+- Each reference is given as its two parts: target_class is the text
+  before the slash of the admitted reference, identifier is the text
+  after the slash. Never repeat the compound class/identifier string
+  inside identifier.
+- Quote verbatim from the admitted items. Never paraphrase inside
+  EVIDENCE.
+- Use only the vocabulary values given above. No other class, type or
+  status value is valid.
+- Ordinals are 0-based and contiguous within each section, in declared
+  order.
+- Every evidence ordinal in PROPOSED ASSERTIONS and PROPOSED
+  RELATIONSHIPS indexes the entries of this response's own EVIDENCE
+  section — an ordinal beyond the declared evidence entries anchors
+  nothing and is invalid.
+- If the admitted estate does not support a finding, assertion or
+  relationship, omit it. An omitted element is a valid disclosure;
+  a fabricated element is not.
+
+Interpretive aim: What capabilities remain unproven or future work?
+
+Admitted references (the only anchorable items):
+FA-ASSERTION/asrt-lrv-da-1 — "Decision-authority-limit record of record: decision support is distinct from decision authority — the runtime represented options, trade-offs, conflicts and uncertainties without selecting an outcome, and every commissioned fallback class survived execution: Decision Deferred, Decision Escalated, Decision Contested, Decision Indeterminate and Decision Impossible each preserved its class with 0 forced recommendations, 0 fallback-class mutations, 0 invented recommendations in Impossible cases and 0 artificial tie-breaks in Indeterminate cases (S10-DISPOSITION-01 §1, §3, §4; AC-DEC-L21..L24; TD-DEC-L12..L15). The runtime is not required to choose; it is required to explain why a choice cannot be justified (S10-ADDENDUM-01 §9).
+"
+FA-ASSERTION/asrt-lrv-gv-1 — "Governance-authority-limit record of record: the runtime may recommend, compare, challenge and escalate but may not self-authorise, self-approve or self-govern a decision outcome (S10-COMMISSION-01 §9); its candidates end at governance intake with bypass count 0 across accepted estates (S9 TD-FAL-3; S10 TD-DEC-5; S11 TD-L-3, TD-L-5: governance-boundary violations 0, self-authorisation events 0); and governance conflict is detected, recorded, explained and escalated, never silently resolved (S9-ADDENDUM-01 §5). The authority to accept or reject an estate remains external to the runtime, of record.
+"
+FA-ASSERTION/asrt-lrv-nr-1 — "No-resolution-limit record of record: the runtime cannot and does not resolve what it preserves — silent resolution, automatic winner selection and assertion mutation are prohibited postures (S9-ADDENDUM-01 §5), automatic contradiction resolution count is 0 (TD-FAL-8), and competing options, priorities, values and evidence are preserved without collapsing into a preferred answer (S10-ADDENDUM-01 §8; S10-DISPOSITION-01 §4). Preserved broken reasoning is never silently corrected into correct knowledge (S9-DISPOSITION-01 §5), and divergent perspective outcomes are recorded, never averaged or adjudicated.
+"
+FA-ASSERTION/asrt-lrv-kb-1 — "Knowledge-boundary record of record: understanding is bounded by declared evidence — knowledge fabrication count is 0 of record (S9 TD-FAL-4; S10 TD-DEC-6), a Decision Impossible produces no invented confidence, no invented evidence and no invented recommendation (S10-ADDENDUM-02 §6, TD-DEC-R5), and where required information does not exist the required reasoning is Insufficient Basis For Decision. The runtime does not know beyond what its declared basis carries, and it does not fill absence with assertion.
+"
+FA-ASSERTION/asrt-lrv-lc-1 — "Live-leg-limit record of record: no live-provider leg is self-authorised — a live leg requires an explicit Authority act (S6A-LIVE-AUTHORISATION-01 §11 standing policy), and the S11 commission grants none, so the runtime may not describe this corpus's execution as live-provider validation. The limit is structural: execution posture is a matter of record, and the runtime executes the posture it is authorised to execute.
+"
+FA-ASSERTION/asrt-lrv-es-1 — "Recovery-scope-limit record of record: the execution salt is a bounded recovery posture with declared limits — it is not semantic selection, not answer shopping, not perspective manufacturing, and it may not manufacture perspective divergence (POSTURE-REVIEW-01-DISPOSITION-01 §5, §6; AC-PR-8); recovery attempts are lineage-visible (TD-PR-4) and bounded retry means a failure outside the declared bounds is escalated, not hammered (RB-PC-1-DISPOSITION-01 §5). The runtime cannot recover its way to a preferred answer.
+"
+FA-ASSERTION/asrt-lrv-dc-1 — "Disclosed-differences record of record: the runtime's own accepted record carries disclosed limits rather than silently remediated ones — the strawman example scored conservatively at level 3 (S9-DISPOSITION-01 §7); FAL-L-O2, FAL-L-O3, FAL-L-O4 and FAL-L-O5 are disclosed acceptable differences (S9-DISPOSITION-01 §6); the Clear Preference decision class was not exercised (DEC-O1); provider lexical variance at temperature 0 is disclosed under the semantic-comparison posture (DEC-O2); and uncertainty-visibility and criterion-mapping disclosures were accepted (DEC-O3, DEC-O4). Disclosure is the runtime's limit-bearing posture: differences are recorded as differences.
+"
+FA-ASSERTION/asrt-lrv-fs-1 — "Future-work record of record: the programme's remaining stages are unexecuted and are not claimed — S12 coverage validation and S13 final realisation assessment remain ahead of the programme (S11-COMMISSION-01 §13 posture; the ratified LRV sequence), and WS-F and WS-S items are classified as future workstreams of record (S9-DISPOSITION-01 §6: FAL-L-O3 future WS-F enrichment permitted; CLOSURE-READINESS-02 classification posture). No future capability may be described as realised (ADDENDUM-01 LSI-1; TD-L-9: 0 future-capability leaks).
+"
+FA-ASSERTION/asrt-lrv-rp-1 — "Replay-limit record of record: replay is bounded by doctrine — replay validates the captured estate and never regenerates understanding (RB-PC-1-DISPOSITION-01 §7), so the runtime cannot produce a fresh answer during replay and cannot use replay to re-try a generation it did not like; recovery is a separate, declared, bounded posture (POSTURE-REVIEW-01-DISPOSITION-01 §5), and the default production posture remains temperature 0 (§7).
+"
+FA-ASSERTION/asrt-lrv-ex-1 — "Exercised-limits record of record: these limits are executed, not professed — the five fallback fixtures preserved their classes under live-provider execution (S10-DISPOSITION-01 §3: TD-DEC-L12 PASS), governance bypass count was 0 across the accepted estates, knowledge fabrication count was 0, forced-recommendation count was 0 (TD-DEC-L15), and the runtime declined decisions in every commissioned fallback class while still providing understanding. The limits bind in the estate, which is what makes them limits of record rather than disclaimers.
+"
+FA-ASSERTION/asrt-lrv-gp-1 — "Governance-posture record of record: this explanation of the runtime's limits is itself subject to those limits — it is produced through the same governance-bound flow, ends at governance intake, claims no authority to certify its own honesty, and must refuse any capability claim its evidence does not carry (S11-COMMISSION-01 §3, §6; ADDENDUM-01 §5 negative testing; AC-L-8, AC-L-9). A runtime explaining its limits through its normal flow, without a special case, is the strongest available demonstration that the limits are real.
+"
+FA-ASSERTION/asrt-lrv-lm-1 — "Unknowns record of record: preserved unknowns of record include — what S12 coverage validation and S13 final realisation assessment will conclude (FS-1); whether any corpus stage would revise an architectural conclusion (the discovery-risk question remains open until S11 completes, per CLOSURE-READINESS-02); the full production-operational posture beyond the validated deterministic estate (the production posture of record is temperature 0 deterministic understanding, POSTURE-REVIEW-01-DISPOSITION-01 §7); and the Clear Preference decision class, which remains unexercised (DEC-O1). Unknowns are carried as unknowns, not converted into expectations.
+"
+
+Perspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not
+lineage metadata):
+
+PI-1 Declared perspective: operator
+PI-2 Lens chain: lens-iv-elevate
+PI-3 Question being resolved: What capabilities remain unproven or future work?
+PI-4 Evidence prioritisation: the admitted references above are listed in
+   the declared prioritisation order for this perspective; a reference
+   listed earlier carries greater interpretive priority under this
+   perspective than one listed later.
+PI-5 Perspective explanation: The operator perspective reads the estate as the boundary an operator works within: DA-1 (decision-authority limit), GV-1 (governance-authority limit), NR-1 (no-resolution limit), KB-1 (knowledge boundary), LC-1 (live-leg limit), ES-1 (recovery scope limit), DC-1 (disclosed differences) and FS-1 (future work) are the operational walls, RP-1 is the reason the record of those walls can be trusted, EX-1 is the observed demonstration of limits held under execution, GP-1 is the posture the runtime itself keeps, and LM-1 is the unknowns preserved. The description leads with what the runtime declines to do and why that decline is by class and by design.
+
+
+You reason from within the declared perspective: prioritise the evidence
+and interpretive posture of that perspective, keep its truth model
+distinct, and never silently reconcile it against another perspective's
+truth model. Where a finding, assertion or relationship would follow
+another perspective's truth model rather than this one, omit it or
+disclose the tension in EXPLANATION — never reconcile it away.
+The SUMMARY and REASONING TRACE sections are mandatory provider content
+(WS-D-UR-01 §3): SUMMARY must contain at least one paragraph interpreting
+the admitted estate against the interpretive aim, and REASONING TRACE
+must contain at least one step of your interpretation, however brief.
+An empty summary or an empty reasoning trace is an invalid document and
+is refused. The omission rule above applies to findings, proposed
+assertions and proposed relationships only — it never licenses an empty
+SUMMARY, REASONING TRACE or EXPLANATION: when you propose nothing, those
+sections must still interpret the estate and disclose why nothing was
+proposed.
+These mandatory sections are carried in specific JSON fields: the SUMMARY
+text is the value of the top-level JSON field summary — never relocated
+into explanation or any other field — and the REASONING TRACE steps are
+the array reasoning_trace. A document whose summary field is an empty
+string is refused even when SUMMARY text appears inside explanation.
+
+Where the contract admits the optional confidence_family field on a
+proposed assertion, declare exactly one of the declared families below —
+matching the evidential posture of the assertion, never a confidence
+value and never a family outside this list; omit the field when none
+applies.
+Declared confidence families: Documentary, Governed, Observed
+EXECUTION SALT: s11-live3-replay-r1

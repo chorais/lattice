@@ -1,0 +1,85 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "the practices of settlement are observed; the codes and judgments are recorded; desert, welfare and agreement are principles from which claims about the just are argued, not features observed in the world.",
+"reference": {"identifier": "asrt-lrv-i1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "Observation records what societies do about about wrongs; it records nothing of what makes the doing just, and the practices observed across societies differ without any of them being observable as the just one.",
+"reference": {"identifier": "asrt-lrv-o1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "The law states what is to be and by whom; it is the record of what was held just, not itself the account of why it is just, and the codes of record have disagreed with one another across history.",
+"reference": {"identifier": "asrt-lrv-l1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "On this account a punishment is just when it is deserved and proportionate, and not because it repairs, deters or was agreed; the account is a position of record, not an observation.",
+"reference": {"identifier": "asrt-lrv-r1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 4,
+"quote": "On this account a punishment that is proportionate but leaves the harm standing is not yet just; the account is carried in the practice literature of mediation and conferencing by those who administer it, not as an observation.",
+"reference": {"identifier": "asrt-lrv-rs1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 5,
+"quote": "the desert account asserts that a wrong deserves a proportionate response and that the response is what justice requires; the repair account asserts that retribution is at best secondary and often corrosive, and that justice requires the harm to be repaired. The two accounts cannot both hold as the account of what makes a response to wrong just.",
+"reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of the observed-versus-inferred layer, specifically focusing on the tension between different recorded accounts of justice (desert vs. repair). I did not interpret the divine-command or social-contract accounts as they were not required to resolve the specific tension between desert and repair identified in the evidence, and I did not attempt to reconcile the inherent contradictions present in the corpus.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [0, 1],
+"ordinal": 0,
+"statement": "The justification of punishment is not an observable feature of the world but is instead found in recorded principles and arguments."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [3, 4, 5],
+"ordinal": 1,
+"statement": "The recorded accounts of desert-based justice and repair-based justice are mutually exclusive regarding the requirements for a just punishment."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [3],
+"ordinal": 0,
+  "statement": "A punishment is just if it is proportionate to the desert of the offender.",
+  "status_recommendation": "Adopt",
+  "confidence_family": "Philosophical"
+},
+{
+"class": "Primary",
+  "evidence_ordinals": [4],
+  "ordinal": 1,
+  "statement": "A punishment is just if it achieves the restoration of the victim and the community.",
+  "status_recommendation": "Adopt",
+  "confidence_family": "Theoretical"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 4,
+"ordinal": 0,
+"statement": "The requirement of proportionality in the desert account contradicts the requirement of harm repair in the restorative account.",
+"subject_evidence_ordinal": 3,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the distinction between observed practices and recorded/argued principles.",
+"Isolate the specific claims regarding what constitutes a just punishment from the provided evidence.",
+"Compare the desert-based account (proportionality) against the restorative account (repair).",
+"Identify the structural contradiction between these two recorded accounts as stated in the evidence.",
+"Evaluate the compatibility of these accounts under the observed-vs-inferred framework."
+],
+"schema_version": "ur-1",
+"summary": "The question of what makes a punishment just cannot be answered through direct observation of social practices, as observation only reveals what is done, not why it is just; instead, the answer resides in competing, recorded, and unreconciled theoretical frameworks—specifically the desert-based account of proportionality and the restorative account of harm repair—which present a fundamental contradiction in the corpus."
+}

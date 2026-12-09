@@ -1,0 +1,103 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "the geocentric model asserts that the Sun circles the Earth; modern astronomy asserts that the Earth orbits the Sun. The two assertions cannot both hold as accounts of the same motion.",
+      "reference": {
+        "identifier": "asrt-lrv-c1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "the Ra belief asserts that the Sun is a solar deity, the king of the gods; modern astronomy asserts that the Sun is a star powered by hydrogen fusion. The two assertions assign the Sun incompatible identities.",
+      "reference": {
+        "identifier": "asrt-lrv-c2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "the Sun is Ra, the solar deity and king of the gods, who crosses the sky in his bar/barque by day and passes through the underworld by night.",
+      "reference": {
+        "identifier": "asrt-lrv-b1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "the Sun is a star, an enormous sphere of hot plasma in which hydrogen fuses into helium, releasing the energy measured as its luminosity",
+      "reference": {
+        "identifier": "asrt-lrv-k1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate to identify specific instances of contradiction between different truth-model classes (belief, interpretive model, and modern astronomy) as requested by the interpretive aim. I did not attempt to resolve these contradictions or determine which model is 'correct', as the meta-perspective requires preserving the divergence. I did not interpret the validity of the observations or measurements themselves, only the conflicts between the assertions they support.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "The motion of the Sun is subject to contradictory assertions between the geocentric model and modern astronomy."
+    },
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        1
+      ],
+      "ordinal": 1,
+      "statement": "The identity of the Sun is subject to incompatible assertions between Egyptian belief and modern astronomy."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "The geocentric model's assertion of solar motion contradicts the modern astronomical assertion of planetary orbit.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Historical-Interpretation"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        1
+      ],
+      "ordinal": 1,
+      "statement": "The identity of the Sun as a deity contradicts the identity of the Sun as a star.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Mythological"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 3,
+      "ordinal": 0,
+      "statement": "The assertion of the Sun as a deity is contradicted by the assertion of the Sun as a star.",
+      "subject_evidence_ordinal": 2,
+      "type": "Contradicts"
+    },
+    {
+      "object_evidence_ordinal": 0,
+      "ordinal": 1,
+      "statement": "The geocentric model's claim of solar motion contradicts the modern astronomical claim of Earth's orbit.",
+      "subject_evidence_ordinal": 0,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the interpretive aim: find evidence that contradicts the existing assertions.",
+    "Scan the estate for explicit contradiction statements (asrt-lrv-c1, asrt-lrv-c2).",
+    "Map the components of the identified contradictions back to their source truth-models (belief, model, modern astronomy).",
+    "Verify that the identified contradictions are anchored to specific evidence entries.",
+    "Organize findings into structural conflicts between different classes of truth-models.",
+    "Formulate assertions that represent the tension between the conflicting models without resolving them."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate contains explicit, preserved contradictions where different truth-model classes—specifically ancient belief, historical interpretive models, and modern astronomy—assert incompatible identities and motions for the Sun. These contradictions are not errors in the record but are structural features of the corpus, demonstrating how different epistemological lenses (belief vs. mechanism) produce divergent, non-reconcilable accounts of the same phenomenon."
+}

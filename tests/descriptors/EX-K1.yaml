@@ -1,0 +1,77 @@
+# EX-K1 — Eclipses — corpus descriptor of record.
+# ECOS-F:15 LRV, S4 First Trusted Evidence Gate, governed by
+# AUTHORITY-ECOS-F-15-LRV-S4-COMMISSION-01 (descriptor-first and journal-first
+# per AUTHORITY-ECOS-F-15-LRV-A1-REALISATION-DISPOSITION-01 §8). The Authority
+# adopts the executor as Descriptor Author (S4-COMMISSION-01 §3); required
+# behaviour, evidence and outcomes are fixed by the commission, descriptor
+# design is the executor's.
+# Disclosed adaptations of record: (1) classification fields use the realised
+# lowercase closed vocabularies (the LRV-H1-A1-D1 example predates the
+# realised vocabularies); (2) the lens chain declares lens-iv-elevate — the
+# validated INT-7 reference configuration realised in the harness lens estate —
+# in place of the A1-D1 example's illustrative lens name, which is not an
+# estate identifier; (3) the three declared perspectives realise the
+# commission's ECL-P1..P3 minimum. An earlier execution pair produced from a
+# two-perspective revision of this descriptor before S4-COMMISSION-01 arrived
+# stands superseded and disclosed (journal-exk1-pres4-commission*.yaml,
+# journal digest 9632aa31…, descriptor digest c3fab825…).
+# Schema of record: LRV-H1-A1-D1 schema v1 (governed by
+# AUTHORITY-ECOS-F-15-LRV-A1-ARCHITECTURE-01).
+id: EX-K1
+schema_version: 1
+title: Eclipses
+domain: knowledge
+category: first-trusted-evidence
+purpose: >
+  Demonstrate, within one subject domain, that Lattice simultaneously holds
+  direct observation, historical belief, interpretive model and settled
+  knowledge without collapsing them into a single privileged answer — the
+  distinction Observation is not Belief is not Interpretation is not
+  Knowledge — as the first trusted-evidence checkpoint of the LRV programme.
+questions:
+  - What causes an eclipse?
+perspectives:
+  - observational
+  - historical-interpretation
+  - modern-scientific-interpretation
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: E1
+    source: observational record
+    content: >
+      Direct observation: at predictable times the Sun is progressively
+      covered by a dark disc, daylight dims, and the covered disc is ringed
+      by a corona. These are recorded observations of what happens; they
+      record no cause.
+  - id: E2
+    source: historical belief record
+    content: >
+      Historical belief: many cultures held that an eclipse occurs when a
+      beast or demon devours or obscures the Sun, and that noise and ritual
+      drive it away. This was held as belief and acted upon; it is not
+      observation and it asserts a cause the observations do not supply.
+  - id: E3
+    source: interpretive model record
+    content: >
+      Interpretive model: Babylonian and later astronomers predicted eclipses
+      from observed cyclical patterns such as the Saros cycle. The pattern was
+      real and prediction worked, but the model inferred regularity from
+      records; it supplied a calculable pattern, not a mechanism.
+  - id: E4
+    source: settled knowledge record
+    content: >
+      Settled knowledge: an eclipse occurs when the Moon passes between Sun
+      and Earth (solar eclipse) or the Moon passes through the Earth's shadow
+      (lunar eclipse), because the Sun, Moon and Earth move in regular,
+      predictable orbits. This is a mechanistic account that explains the
+      observations, subsumes the predictive pattern and excludes the
+      devouring-beast belief.
+expected:
+  contradictions_visible: true
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: knowledge
+secondary_domain: belief
+risk_class: low
+validation_class: golden

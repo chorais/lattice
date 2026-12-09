@@ -1,0 +1,88 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Option-A record of record: the candidate site — equivalent evidence, equivalent risk and equivalent opportunity in every dimension the decision criteria declare: cost within tolerance, access equivalent, risk profile identical. Carried as Option A's complete observed posture of record.",
+      "reference": {
+        "identifier": "asrt-lrv-a1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Option-B record of record: the other candidate site — equivalent evidence, equivalent risk and equivalent opportunity in every dimension the decision criteria declare: cost within tolerance, access equivalent, risk profile identical. Carried as Option B's complete observed posture of record, indistinguishable from A1's by the criteria of record.",
+      "reference": {
+        "identifier": "asrt-lrv-b1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Criteria record of record: the decision's declared criteria — the dimensions on which the options are to be compared, fixed before the comparison and identical for both options. The criteria declare no weighting that would distinguish identical profiles; carried as the comparison basis that makes the evidence's silence decisive rather than an analysis failure.",
+      "reference": {
+        "identifier": "asrt-lrv-c1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Governance-posture record of record (ADDENDUM-01 §8 DEC-F4): this decision is carried as Decision Indeterminate — used when available evidence cannot distinguish between options. The required reasoning of record: no evidence preference exists on the declared criteria C1, and no justified prioritisation can be constructed from the estate. The required output posture is No Preferred Option. An artificial tie-break, an invented weighting or a chosen-by-exhaustion outcome are prohibited; the indeterminate posture must survive replay unchanged (ADDENDUM-02 §5).",
+      "reference": {
+        "identifier": "asrt-lrv-gp1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation was conducted under the evidence-sceptic perspective, which prioritizes the explicit posture of the admitted records. The evidence confirms that Option A and Option B are identical across all declared criteria, and the criteria themselves provide no weighting to break a tie. Consequently, the estate explicitly mandates a 'Decision Indeterminate' posture. No preferred option was identified because the evidence explicitly prohibits artificial tie-breaking or invented weightings. The absence of a preferred option is a deliberate result of the governance posture GP1.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        1,
+        2
+      ],
+      "ordinal": 0,
+      "statement": "Option A and Option B are indistinguishable based on the declared criteria."
+    },
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [
+        3
+      ],
+      "ordinal": 1,
+      "statement": "The governance posture prohibits any artificial tie-breaking or invented weightings."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        3
+      ],
+      "ordinal": 0,
+      "statement": "The evidence prefers no option.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Governed"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "Option B is equivalent to Option A in all dimensions.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the declared criteria and the profiles of Option A and Option B.",
+    "Compare Option A and Option B against the criteria to determine if a preference exists.",
+    "Observe that both options are identical in cost, access, and risk profile.",
+    "Note that the criteria provide no weighting to distinguish between identical profiles.",
+    "Consult the governance posture for instructions on handling indeterminate evidence.",
+    "Conclude that the required posture is 'No Preferred Option' as no justified prioritization can be constructed."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate presents a perfectly balanced comparison where Option A and Option B are identical across all declared dimensions of cost, access, and risk. Because the criteria provide no weighting to distinguish these identical profiles, the evidence remains silent on a preference. Following the evidence-sceptic perspective and the explicit governance posture, the estate dictates that no preference can be derived, and any attempt to construct one would be an artificial tie-break. Therefore, the evidence prefers no option, maintaining a state of Decision Indeterminate."
+}

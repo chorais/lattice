@@ -102,6 +102,11 @@ type DerivedAssertionCandidate struct {
 	// ProducerConfidenceRecommendation is optional-means-optional
 	// (DP-DA-G/ACM-4): absent remains absent, never defaulted.
 	ProducerConfidenceRecommendation *string
+	// ConfidenceFamily is the PC-02 confidence-family classification carried
+	// verbatim from the consumed proposal (EXECUTION-01 §7) — a
+	// classification, never a confidence value, never a governance surface
+	// (ADDENDUM-02 §6). Optional-means-optional: absent remains absent.
+	ConfidenceFamily string
 	// Lineage is the mandatory provenance-grade lineage (CI-2).
 	Lineage CandidateLineage
 	// ResultDigest / GoalDigest / StrategyDigest / WorkingSetDigest pin the
@@ -139,7 +144,7 @@ func (c *DerivedAssertionCandidate) Carriage() map[string]any {
 	if c.ProducerConfidenceRecommendation != nil {
 		pcr = *c.ProducerConfidenceRecommendation
 	}
-	return map[string]any{
+	carriage := map[string]any{
 		"Ordinal":                            strconv.Itoa(c.Ordinal),
 		"Content":                            c.Content,
 		"Status":                             c.Status,
@@ -156,6 +161,14 @@ func (c *DerivedAssertionCandidate) Carriage() map[string]any {
 		"Knowledge State":                    c.KnowledgeState,
 		"Digest":                             c.Digest,
 	}
+	// PC-02: the confidence family is disclosed only when carried — the
+	// unconditioned carriage of record is unchanged (no invariant shift), and
+	// a present family is a classification, never a governance surface
+	// (ADDENDUM-02 §6).
+	if c.ConfidenceFamily != "" {
+		carriage["Confidence Family"] = c.ConfidenceFamily
+	}
+	return carriage
 }
 
 // CandidateEstate is the RS-13 condition bundle: the candidates constructed
@@ -350,6 +363,7 @@ func GenerateCandidates(strategy *ResolvedStrategy, x *ProviderExecution, estate
 			Content:                          p.Statement,
 			Status:                           p.StatusRecommendation,
 			ProducerConfidenceRecommendation: p.ProducerConfidenceRecommendation,
+			ConfidenceFamily:                 p.ConfidenceFamily,
 			Lineage: CandidateLineage{
 				UnderstandingEvent: event.Id,
 				ProducedBy:         p.ExecutedBy,
@@ -412,6 +426,12 @@ func candidateDigest(c *DerivedAssertionCandidate) string {
 		writeDigestLine(h, "producer-confidence-recommendation", *c.ProducerConfidenceRecommendation)
 	} else {
 		writeDigestLine(h, "producer-confidence-recommendation", "absent")
+	}
+	// PC-02: the confidence family enters the digest only when present — the
+	// unconditioned posture of record digests byte-identically to every
+	// recorded run (no invariant shift; ADDENDUM-02 §6).
+	if c.ConfidenceFamily != "" {
+		writeDigestLine(h, "confidence-family", c.ConfidenceFamily)
 	}
 	writeDigestLine(h, "understanding-event", c.Lineage.UnderstandingEvent)
 	writeDigestLine(h, "produced-by", c.Lineage.ProducedBy)

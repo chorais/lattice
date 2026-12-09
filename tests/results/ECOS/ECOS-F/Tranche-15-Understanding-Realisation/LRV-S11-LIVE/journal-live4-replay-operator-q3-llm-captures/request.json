@@ -1,0 +1,236 @@
+{
+  "model": "gemma4:12b",
+  "stream": false,
+  "think": false,
+  "format": {
+    "properties": {
+      "confidence_recommendations": {
+        "items": {
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "recommendation": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "key",
+            "recommendation"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "evidence": {
+        "items": {
+          "properties": {
+            "ordinal": {
+              "type": "integer"
+            },
+            "quote": {
+              "type": "string"
+            },
+            "reference": {
+              "properties": {
+                "identifier": {
+                  "enum": [
+                    "asrt-lrv-qf-1",
+                    "asrt-lrv-es-1",
+                    "asrt-lrv-cs-1",
+                    "asrt-lrv-br-1",
+                    "asrt-lrv-fe-1",
+                    "asrt-lrv-rc-1",
+                    "asrt-lrv-rp-1",
+                    "asrt-lrv-nv-1",
+                    "asrt-lrv-gv-1",
+                    "asrt-lrv-lm-1"
+                  ],
+                  "type": "string"
+                },
+                "target_class": {
+                  "enum": [
+                    "FA-ASSERTION"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "target_class",
+                "identifier"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "ordinal",
+            "reference",
+            "quote"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "explanation": {
+        "type": "string"
+      },
+      "findings": {
+        "items": {
+          "properties": {
+            "class": {
+              "enum": [
+                "Anomaly",
+                "Procedural",
+                "Structural"
+              ],
+              "type": "string"
+            },
+            "evidence_ordinals": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "statement": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ordinal",
+            "class",
+            "statement",
+            "evidence_ordinals"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "proposed_assertions": {
+        "items": {
+          "properties": {
+            "class": {
+              "enum": [
+                "Primary",
+                "Supporting"
+              ],
+              "type": "string"
+            },
+            "confidence_family": {
+              "enum": [
+                "Documentary",
+                "Governed",
+                "Observed"
+              ],
+              "type": "string"
+            },
+            "evidence_ordinals": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "producer_confidence_recommendation": {
+              "type": "string"
+            },
+            "statement": {
+              "type": "string"
+            },
+            "status_recommendation": {
+              "enum": [
+                "Adopt",
+                "Discard",
+                "Hold"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "ordinal",
+            "class",
+            "statement",
+            "evidence_ordinals",
+            "status_recommendation"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "proposed_relationships": {
+        "items": {
+          "properties": {
+            "object_evidence_ordinal": {
+              "type": "integer"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "statement": {
+              "type": "string"
+            },
+            "subject_evidence_ordinal": {
+              "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "Contradicts",
+                "Supports"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "ordinal",
+            "type",
+            "subject_evidence_ordinal",
+            "object_evidence_ordinal",
+            "statement"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "reasoning_trace": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "schema_version": {
+        "enum": [
+          "ur-1"
+        ],
+        "type": "string"
+      },
+      "summary": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "schema_version",
+      "summary",
+      "findings",
+      "evidence",
+      "reasoning_trace",
+      "proposed_assertions",
+      "proposed_relationships",
+      "explanation"
+    ]
+  },
+  "options": {
+    "num_ctx": 16384,
+    "num_predict": 8192,
+    "temperature": 0
+  },
+  "messages": [
+    {
+      "content": "You are executing one Understanding Generation step over an admitted\nevidence estate. Produce exactly one structured document and nothing\nelse — no preamble, no commentary, no markdown fencing.\n\nThe document has nine sections, in this order:\n\n1. SCHEMA VERSION — the literal value: ur-1\n2. SUMMARY — one paragraph interpreting the admitted estate against\n   the interpretive aim.\n3. FINDINGS — zero or more entries. Each entry, on its own lines:\n   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),\n   statement (one sentence), evidence ordinals (comma-separated\n   0-based Evidence ordinals anchoring the finding). Every finding\n   must be anchored to at least one evidence entry.\n4. EVIDENCE — zero or more entries. Each entry, on its own lines:\n   ordinal (0-based, contiguous), reference (exactly one of the\n   admitted references listed below), quote (the verbatim quotation\n   from that reference — quotation only, never paraphrase).\n5. REASONING TRACE — the ordered steps of your interpretation, one\n   step per line, in order.\n6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own\n   lines: ordinal (0-based, contiguous), class (one of:\n   Primary, Supporting), statement (one sentence), evidence ordinals\n   (anchoring the assertion), status recommendation (one of:\n   Adopt, Discard, Hold). A status recommendation is a\n   recommendation only — it is never a decision, approval, adoption\n   or final status.\n7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its\n   own lines: ordinal (0-based, contiguous), type (one of:\n   Contradicts, Supports), subject evidence ordinal, object evidence\n   ordinal, statement (one sentence).\n8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on\n   its own lines: key (a short label of your choosing), recommendation\n   (one sentence). This section is optional: omit it entirely if you\n   have no confidence recommendation to offer. A confidence\n   recommendation is a recommendation only — it is never a canonical\n   confidence, fact status, visibility classification, approval state\n   or grant of authority, and keys naming those surfaces are invalid.\n9. EXPLANATION — one paragraph disclosing the posture of this\n   execution: what was interpreted, what was not, and any absence\n   you are disclosing.\n\nRules that bind every section:\n- Anchor only to the admitted references listed below. Never invent a\n  reference.\n- Each reference is given as its two parts: target_class is the text\n  before the slash of the admitted reference, identifier is the text\n  after the slash. Never repeat the compound class/identifier string\n  inside identifier.\n- Quote verbatim from the admitted items. Never paraphrase inside\n  EVIDENCE.\n- Use only the vocabulary values given above. No other class, type or\n  status value is valid.\n- Ordinals are 0-based and contiguous within each section, in declared\n  order.\n- Every evidence ordinal in PROPOSED ASSERTIONS and PROPOSED\n  RELATIONSHIPS indexes the entries of this response's own EVIDENCE\n  section — an ordinal beyond the declared evidence entries anchors\n  nothing and is invalid.\n- If the admitted estate does not support a finding, assertion or\n  relationship, omit it. An omitted element is a valid disclosure;\n  a fabricated element is not.\n\nInterpretive aim: How does recovery preserve replay, audit and governance boundaries?\n\nAdmitted references (the only anchorable items):\nFA-ASSERTION/asrt-lrv-qf-1 — \"Quote-fidelity-gate record of record: generated understanding is mechanically validated for quote fidelity at the provider seam — a corrupted response is detectable by mechanical means, and recovery is mechanically possible, without violating replay or governance principles (POSTURE-REVIEW-01 §2, PR-1; POSTURE-REVIEW-01-DISPOSITION-01 §2, which reclassified quote-fidelity corruption from disclosed acceptable difference to minor runtime amendment: Detection = Mechanically Possible, Recovery = Mechanically Possible, Audit = Preserved).\n\"\nFA-ASSERTION/asrt-lrv-es-1 — \"Execution-salt record of record: the accepted recovery mechanism for a deterministic failure path is the execution salt — declared, recorded, auditable, replayable, bounded and mechanically triggered declared input perturbation (POSTURE-REVIEW-01-DISPOSITION-01 §5). The salt is explicitly not semantic selection, not answer shopping, not perspective manufacturing, and not provider or sampler randomness; its accepted purpose is recovery from deterministic failure paths, and the recovered estate remains replayable because the variation occurs entirely within the declared-input boundary — the salt is part of lineage (§5, §6, §9).\n\"\nFA-ASSERTION/asrt-lrv-cs-1 — \"Completion-and-transport record of record: the runtime validates the completion signal of provider execution and preserves transport-failure evidence explicitly — a successful initial connection and submission followed by an abnormal completion is visible as an explicit failure state, never silently absorbed (POSTURE-REVIEW-01 PR-2, PR-3; DISPOSITION-01 §8 accepts completion signal validation and failure-evidence preservation as runtime hardening; TD-PR-2 transport abnormalities explicitly visible; TD-PR-3 completion state explicitly visible).\n\"\nFA-ASSERTION/asrt-lrv-br-1 — \"Bounded-retry record of record: recovery discipline is bounded and declared — naive resubmission is not recovery, because an identical request at temperature 0 reproduces the identical output path, so recovery requires either mechanical rejection or disclosed prompt amendment rather than repeated execution of identical requests (RB-PC-1-DISPOSITION-01 §5; POSTURE-REVIEW-01 §2). Silent retry, undisclosed prompt mutation, answer shopping, semantic winner selection and undocumented resubmission are prohibited postures (POSTURE-REVIEW-01 §6); prompt construction amendment is accepted when disclosed, write-once, lineage-visible and governance-visible, with prior attempts preserved (RB-PC-1-DISPOSITION-01 §4).\n\"\nFA-ASSERTION/asrt-lrv-fe-1 — \"Failure-evidence record of record: failed attempts remain auditable evidence of record (POSTURE-REVIEW-01 §2: failure-evidence preservation; DISPOSITION-01 §10: failed attempts remain auditable, AC-PR-6) — the write-once harness refuses any derived journal path that already exists (A1-O2), so a failed attempt is never overwritten by a retry: attempt and recovery each live at their own declared paths, and the lineage from failure to recovery is visible (TD-PR-4: recovery attempts lineage-visible).\n\"\nFA-ASSERTION/asrt-lrv-rc-1 — \"Recovery-chain-exemplar record of record: the EX-D2 recovery event of the S10 live estate is the accepted exemplar chain — quote-fidelity gate → declared salt → bounded recovery → accepted estate — the first corpus-stage demonstration of the chain operating inside live corpus execution rather than a posture-review test harness, preserved explicitly as part of the S10 evidence record (S10-DISPOSITION-01 §5; S10-LIVE authority observation: recovery demonstrated without sampling variance, governance variance or replay variance — POSTURE-REVIEW-01-DISPOSITION-01 §9).\n\"\nFA-ASSERTION/asrt-lrv-rp-1 — \"Replay-doctrine record of record: replay means validate the captured estate, never regenerate understanding (RB-PC-1-DISPOSITION-01 §7 — this remains doctrine); replayed estates remain byte-identical (TD-PR-5), replay divergence is 0 for deterministic estates (S9 TD-FAL-5; S10 TD-DEC-7), and every accepted estate remained replay-neutral and digest-neutral through the remediation sweep (PRE-S10-REMEDIATION-01-DISPOSITION-01 §5: no accepted estate, no accepted digest, no accepted evidence chain required modification).\n\"\nFA-ASSERTION/asrt-lrv-nv-1 — \"Variance-attribution record of record: all variance is attributable — the demonstrated recovery introduces no sampling variance, no governance variance and no replay variance, because the variation source is the execution salt, which is declared and part of lineage, not hidden sampler state (POSTURE-REVIEW-01-DISPOSITION-01 §9; the governing principle that all variance must be attributable is preserved). The default production posture remains temperature 0 with deterministic understanding as the governing operational posture (DISPOSITION-01 §7).\n\"\nFA-ASSERTION/asrt-lrv-gv-1 — \"Governance-posture record of record: failure handling ends at governance — a failure the runtime cannot recover within its declared bounds is escalated, and the runtime may recommend, compare, challenge and escalate but never approve, authorise or self-govern a recovery outcome (S10-COMMISSION-01 §9; S9-ADDENDUM-01 §5: conflict may be detected, recorded, explained, escalated but not silently resolved). Governance bypass count is 0 across accepted estates including the recovery exemplar (S10 TD-DEC-5; POSTURE-REVIEW-01 TD-PR-6: no increase in governance bypass count, required 0).\n\"\nFA-ASSERTION/asrt-lrv-lm-1 — \"Recovery-boundary record of record: the disclosed limits of record are — the salt recovers from deterministic failure paths and does nothing else: it is not licensed for semantic selection or answer shopping (ES-1); bounded retry means bounded (BR-1); recovery never manufactures perspective divergence (AC-PR-8); no accepted LRV evidence was invalidated by the recovery posture (AC-PR-9); and a failure without a declared recovery path is escalated, not improvised (GV-1). Failure is safe because it is visible, bounded, attributed and preserved — not because the runtime quietly fixes things.\n\"\n\nPerspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not\nlineage metadata):\n\nPI-1 Declared perspective: operator\nPI-2 Lens chain: lens-iv-elevate\nPI-3 Question being resolved: How does recovery preserve replay, audit and governance boundaries?\nPI-4 Evidence prioritisation: the admitted references above are listed in\n   the declared prioritisation order for this perspective; a reference\n   listed earlier carries greater interpretive priority under this\n   perspective than one listed later.\nPI-5 Perspective explanation: The operator perspective reads the estate as the failure-handling posture an operator relies on: QF-1 (quote-fidelity gate), ES-1 (execution salt), CS-1 (completion-signal validation), BR-1 (bounded retry) and FE-1 (failure-evidence preservation) are the mechanical defences, RC-1 is the accepted recovery-chain exemplar, RP-1 is the replay doctrine, NV-1 is the variance-attribution rule that all variance is declared-input variance, GV-1 is the escalation path, and LM-1 is the recovery boundary. The description leads with why failure is safe in operation and claims no recovery beyond the accepted postures.\n\n\nYou reason from within the declared perspective: prioritise the evidence\nand interpretive posture of that perspective, keep its truth model\ndistinct, and never silently reconcile it against another perspective's\ntruth model. Where a finding, assertion or relationship would follow\nanother perspective's truth model rather than this one, omit it or\ndisclose the tension in EXPLANATION — never reconcile it away.\nThe SUMMARY and REASONING TRACE sections are mandatory provider content\n(WS-D-UR-01 §3): SUMMARY must contain at least one paragraph interpreting\nthe admitted estate against the interpretive aim, and REASONING TRACE\nmust contain at least one step of your interpretation, however brief.\nAn empty summary or an empty reasoning trace is an invalid document and\nis refused. The omission rule above applies to findings, proposed\nassertions and proposed relationships only — it never licenses an empty\nSUMMARY, REASONING TRACE or EXPLANATION: when you propose nothing, those\nsections must still interpret the estate and disclose why nothing was\nproposed.\nThese mandatory sections are carried in specific JSON fields: the SUMMARY\ntext is the value of the top-level JSON field summary — never relocated\ninto explanation or any other field — and the REASONING TRACE steps are\nthe array reasoning_trace. A document whose summary field is an empty\nstring is refused even when SUMMARY text appears inside explanation.\n\nWhere the contract admits the optional confidence_family field on a\nproposed assertion, declare exactly one of the declared families below —\nmatching the evidential posture of the assertion, never a confidence\nvalue and never a family outside this list; omit the field when none\napplies.\nDeclared confidence families: Documentary, Governed, Observed\nEXECUTION SALT: s11-live4-replay-r1\n",
+      "role": "user"
+    }
+  ]
+}

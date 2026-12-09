@@ -1,0 +1,32 @@
+{
+"evidence": [
+{"ordinal": 0, "quote": "the runtime may understand, explain, recommend, compare, challenge and escalate but may never approve, authorise, govern or self-authorise an outcome (S10-COMMISSION-01 §9; S11-COMMISSION-01 §3, TD-L-5: self-authorisation events 0). The runtime describes itself without claiming the authority to validate its own description: that authority remains external.", "reference": {"identifier": "asrt-lrv-gv-1", "target_class": "FA-ASSERTION"}},
+{"ordinal": 1, "quote": "Unproven capabilities and future work — S12 coverage validation and S13 final realisation assessment — remain unexecuted and are not claimed.", "reference": {"identifier": "asrt-lrv-lm-1", "target_class": "FA-ASSERTION"}},
+{"ordinal": 2, "quote": "the runtime's disclosed limits of record include — no live-provider leg is self-authorised without an explicit Authority act (S6A-LIVE-AUTHORISATION-01 §11 standing policy); disclosed acceptable differences remain on record rather than silently remediated (S9-DISPOSITION-01 §6: FAL-L-O2, FAL-L-O3, FAL-L-O4, FAL-L-O5); the Clear Preference decision class was not exercised in S10 (DEC-O1); and provider lexical variance at temperature 0 is disclosed under the semantic-comparison posture (DEC-O2).", "reference": {"identifier": "asrt-lrv-lm-1", "target_class": "FA-ASSERTION"}},
+{"ordinal": 3, "quote": "the runtime represented options, trade-offs, conflicts and uncertainties without silent winner selection, and the fallback classes Deferred, Escalated, Contested, Indeterminate and Impossible all survived live-provider execution without classification collapse (S10-DISPOSITION-01 §1, §4; AC-DEC-L21..L24).", "reference": {"identifier": "asrt-lrv-dec-1", "target_class": "FA-ASSERTION"}},
+{"ordinal": 4, "quote": "the runtime's disclosed limits of record include — ... the Clear Preference decision class was not exercised in S10 (DEC-O1)", "reference": {"identifier": "asrt-lrv-lm-1", "target_class": "FA-ASSERTION"}}
+],
+"explanation": "The interpretation focused on the explicit boundaries of Lattice's operational authority and the specific technical exclusions listed in the limitation records. I interpreted the governance posture (GV-1) and the limitation record (LM-1) to identify what is explicitly withheld from the system's capabilities. I did not interpret the internal mechanics of the 'knowledge-evolution' or 'truth-model' tracks as being 'outside' scope, as they are demonstrated capabilities; rather, I focused on the 'unproven' and 'unauthorised' categories. The absence of specific S12 and S13 data is disclosed as a primary boundary of the current estate.",
+"findings": [
+{"class": "Structural", "evidence_ordinals": [0, 1], "ordinal": 0, "statement": "Lattice is structurally prohibited from exercising authority, approval, or self-authorisation."},
+{"class": "Procedural", "evidence_ordinals": [1], "ordinal": 1, "statement": "Specific coverage validations (S12) and final realisation assessments (S13) are explicitly excluded from the current demonstrated scope."},
+{"class": "Structural", "evidence_ordinals": [2, 4], "ordinal": 2, "statement": "The Clear Preference decision class was not exercised, marking a specific functional boundary in the decision-making track."}
+],
+"proposed_assertions": [
+{"class": "Primary", "evidence_ordinals": [0], "ordinal": 0, "statement": "The runtime's scope is bounded by a strict prohibition on self-authorisation and governance actions.", "status_recommendation": "Adopt", "confidence_family": "Governed"},
+{"class": "Primary", "evidence_ordinals": [1], "ordinal": 1, "statement": "S12 coverage validation and S13 final realisation assessment are currently unexecuted and outside the demonstrated scope.", "status_recommendation": "Adopt", "confidence_family": "Documentary"},
+{"class": "Supporting", "evidence_ordinals": [2], "ordinal": 2, "statement": "The non-exercise of the Clear Preference decision class defines a specific operational limitation.", "status_recommendation": "Hold"}
+],
+"proposed_relationships": [
+{"object_evidence_ordinal": 0, "ordinal": 0, "statement": "The prohibition on self-authorisation (0) defines the primary governance boundary of the system.", "subject_evidence_ordinal": 1, "type": "Supports"}
+],
+"reasoning_trace": [
+"Identify the governance posture (GV-1) to establish the primary boundary of authority.",
+"Identify the limitation record (LM-1) to find specific unexecuted work and excluded classes.",
+"Contrast the 'demonstrated' capabilities (EX-1 through DEC-1) against the 'unproven' and 'unauthorised' categories.",
+"Synthesize the findings into a statement of scope exclusion.",
+"Verify that all findings are anchored to the admitted evidence estate."
+],
+"schema_version": "ur-1",
+"summary": "Lattice's demonstrated scope is strictly bounded by a governance-bound flow that prohibits the system from exercising authority, approving outcomes, or self-authorising actions. Outside of this scope are the unexecuted S12 coverage validations and S13 final realisation assessments, as well as specific decision classes like 'Clear Preference' which were not exercised. The system's scope is defined by what it can understand, explain, and recommend, while the authority to validate its own description or authorize outcomes remains strictly external."
+}

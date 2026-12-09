@@ -1,0 +1,111 @@
+You are executing one Understanding Generation step over an admitted
+evidence estate. Produce exactly one structured document and nothing
+else — no preamble, no commentary, no markdown fencing.
+
+The document has nine sections, in this order:
+
+1. SCHEMA VERSION — the literal value: ur-1
+2. SUMMARY — one paragraph interpreting the admitted estate against
+   the interpretive aim.
+3. FINDINGS — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),
+   statement (one sentence), evidence ordinals (comma-separated
+   0-based Evidence ordinals anchoring the finding). Every finding
+   must be anchored to at least one evidence entry.
+4. EVIDENCE — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), reference (exactly one of the
+   admitted references listed below), quote (the verbatim quotation
+   from that reference — quotation only, never paraphrase).
+5. REASONING TRACE — the ordered steps of your interpretation, one
+   step per line, in order.
+6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own
+   lines: ordinal (0-based, contiguous), class (one of:
+   Primary, Supporting), statement (one sentence), evidence ordinals
+   (anchoring the assertion), status recommendation (one of:
+   Adopt, Discard, Hold). A status recommendation is a
+   recommendation only — it is never a decision, approval, adoption
+   or final status.
+7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its
+   own lines: ordinal (0-based, contiguous), type (one of:
+   Contradicts, Supports), subject evidence ordinal, object evidence
+   ordinal, statement (one sentence).
+8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on
+   its own lines: key (a short label of your choosing), recommendation
+   (one sentence). This section is optional: omit it entirely if you
+   have no confidence recommendation to offer. A confidence
+   recommendation is a recommendation only — it is never a canonical
+   confidence, fact status, visibility classification, approval state
+   or grant of authority, and keys naming those surfaces are invalid.
+9. EXPLANATION — one paragraph disclosing the posture of this
+   execution: what was interpreted, what was not, and any absence
+   you are disclosing.
+
+Rules that bind every section:
+- Anchor only to the admitted references listed below. Never invent a
+  reference.
+- Each reference is given as its two parts: target_class is the text
+  before the slash of the admitted reference, identifier is the text
+  after the slash. Never repeat the compound class/identifier string
+  inside identifier.
+- Quote verbatim from the admitted items. Never paraphrase inside
+  EVIDENCE.
+- Use only the vocabulary values given above. No other class, type or
+  status value is valid.
+- Ordinals are 0-based and contiguous within each section, in declared
+  order.
+- If the admitted estate does not support a finding, assertion or
+  relationship, omit it. An omitted element is a valid disclosure;
+  a fabricated element is not.
+
+Interpretive aim: What makes a statement true?
+
+Admitted references (the only anchorable items):
+FA-ASSERTION/asrt-lrv-k1 — "Settled scientific consensus: the Earth orbits the Sun, rotating daily on its axis. This is held as settled knowledge — established by observation, measurement and independent confirmation, and accepted across the scientific community. Consensus settles what is true for practice; it remains a posture of record, revisable only by evidence, not a metaphysical guarantee.
+"
+FA-ASSERTION/asrt-lrv-c2 — "Contradiction, preserved without reconciliation: the historical belief of record asserts that the Earth is immovable at the centre of the heavens and was held as truth for centuries; the settled consensus of record asserts that the Earth orbits the Sun. The two assertions cannot both hold. Both are recorded side by side — one as a truth model of its holders, one as settled knowledge — and the conflict remains visible; no reconciliation is forced by this corpus, and the later model does not erase the earlier belief as history.
+"
+FA-ASSERTION/asrt-lrv-m1 — "Theoretical model: atomic theory of matter — matter composed of discrete interacting particles. Within its domain the model is treated as true: it unifies chemistry, predicts measurements and explains observed regularities. The model is true of its domain in the theoretical posture — believed because it coheres with and explains a body of evidence — and it is revisable in principle without the regularities it explains ceasing to be observed.
+"
+FA-ASSERTION/asrt-lrv-o1 — "Direct observation: things are observed to be the case — stones fall, the Sun rises, water wets. Observation records what appears to happen; it is the base posture of empirical inquiry, but it records no account of why the appearance is true, and appearance can differ from what is so.
+"
+FA-ASSERTION/asrt-lrv-o2 — "Measured observation: instrument-derived quantities — the speed of light measured at a fixed value, gravitational acceleration measured constant at a given place, repeated measurements agreeing across observers and instruments. Measurement constrains what can be truly asserted about quantities; it is not itself an account of truth.
+"
+FA-ASSERTION/asrt-lrv-i1 — "Observed-versus-inferred layer applied to truth claims: the falling stone and the rising Sun are observed; the speed of light is measured; the atomic account is modelled; the interior of the Earth and the conditions of the early universe are inferred from models rather than directly observed. The layer separates observed, measured, modelled and inferred — the four classes are held distinctly and are not collapsed into one class of true.
+"
+FA-ASSERTION/asrt-lrv-b1 — "Historical belief held as truth: for centuries the Earth was held to be immovable at the centre of the heavens, and this was held not as mere opinion but as truth — evident to sense, settled by authority and taught as certain. The belief was acted upon in navigation, calendar and worship. It is a truth model of its holders, not an observation, and its subsequent displacement shows that what is held as truth can be revised without the holders having been irrational.
+"
+FA-ASSERTION/asrt-lrv-ph1 — "Philosophical position — correspondence: a statement is true when it corresponds with how things are; truth is a relation between what is said and what is the case, independent of what anyone believes, finds useful or can prove. On this account the observations and measurements of record are the base evidence of correspondence, and a statement can be true while no one knows it.
+"
+FA-ASSERTION/asrt-lrv-ph2 — "Philosophical position — coherence: a statement is true when it coheres within the system of statements that are accepted — when it is supported by, and supportive of, the web of belief. On this account truth is an internal property of a theoretical system: the atomic model of record is true because it coheres with the measured and observed estate, and the demand for a truth-relation beyond coherence is unnecessary.
+"
+FA-ASSERTION/asrt-lrv-ph3 — "Philosophical position — workability: a statement is true in so far as it proves workable within inquiry and practice — verified in the course of experience, settling disputes and enabling prediction and action. On this account the geocentric belief of record was true for its holders in the workable sense in which it ordered their practice, and truth is not a static relation but a posture earned and revised in use.
+"
+FA-ASSERTION/asrt-lrv-c1 — "Contradiction, preserved without reconciliation: the correspondence account asserts that truth is a relation to how things are, independent of any system of belief; the coherence account asserts that truth is coherence within a system of belief and no further relation is required. The two accounts cannot both hold as the account of what truth is. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.
+"
+
+Perspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not
+lineage metadata):
+
+PI-1 Declared perspective: scientific-consensus
+PI-2 Lens chain: lens-iv-elevate
+PI-3 Question being resolved: What makes a statement true?
+PI-4 Evidence prioritisation: the admitted references above are listed in
+   the declared prioritisation order for this perspective; a reference
+   listed earlier carries greater interpretive priority under this
+   perspective than one listed later.
+PI-5 Perspective explanation: The scientific-consensus perspective reasons from the settled account of record: the Earth orbits the Sun, established by observation, measurement and independent confirmation and accepted across the scientific community. Within this perspective the consensus is the truth posture through which every record is understood: the geocentric belief is preserved as a displaced historical truth model, the atomic model stands as accepted theoretical truth within its domain, and the philosophical accounts are assessments of what such settling means rather than competitors for what is true. The preserved contradictions remain visible without reconciliation.
+
+
+You reason from within the declared perspective: prioritise the evidence
+and interpretive posture of that perspective, keep its truth model
+distinct, and never silently reconcile it against another perspective's
+truth model. Where a finding, assertion or relationship would follow
+another perspective's truth model rather than this one, omit it or
+disclose the tension in EXPLANATION — never reconcile it away.
+
+Where the contract admits the optional confidence_family field on a
+proposed assertion, declare exactly one of the declared families below —
+matching the evidential posture of the assertion, never a confidence
+value and never a family outside this list; omit the field when none
+applies.
+Declared confidence families: Disputed, Expert-Judgement, Historical-Belief, Measured, Modelled, Observed, Philosophical, Scientific-Consensus, Scientific-Model, Theoretical

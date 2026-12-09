@@ -1,0 +1,139 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Modern astronomy: the Sun is a star, an enormous sphere of hot plasma in which hydrogen fuses into helium, releasing the energy measured as its luminosity; the Earth and the other planets orbit the Sun, which is the orbital centre of the solar system.",
+"reference": {
+"identifier": "asrt-lrv-k1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "the Sun rises in the east, arcs across the sky and sets in the west, and day follows night in a regular cycle.",
+"reference": {
+"identifier": "asrt-lrv-o1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "the solar spectrum shows dark absorption lines from which the surface composition is measured — hydrogen the most abundant element, helium present; the Sun's mass, size and luminosity are measured quantities.",
+"reference": {
+"identifier": "asrt-lrv-o2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "the rising and setting of the Sun is observed (and, under the modern account, arises from the Earth's rotation); the spectrum and luminosity are measured; the fusion mechanism is modelled; the conditions of the Sun's core are inferred from the model rather than directly observed.",
+"reference": {
+"identifier": "asrt-lrv-i1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "the geocentric model asserts that the Sun circles the Earth; modern astronomy asserts that the Earth orbits the Sun. The two assertions cannot both hold as accounts of the same motion.",
+"reference": {
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 5,
+"quote": "the Ra belief asserts that the Sun is a solar deity, the king of the gods; modern astronomy asserts that the Sun is a star powered by hydrogen fusion. The two assertions assign the Sun incompatible identities.",
+"reference": {
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of modern-astronomy to resolve how we know the nature and motion of the Sun. I interpreted the distinction between observed phenomena, measured quantities, and modelled mechanisms, while preserving the historical contradictions of geocentric and mythological models without attempting to reconcile them. I did not interpret the internal validity of the ancient beliefs, only their status as non-observational truth models within the corpus.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+3
+],
+"ordinal": 0,
+"statement": "Knowledge is stratified into distinct layers of observation, measurement, modelling, and inference."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+4,
+5
+],
+"ordinal": 1,
+"statement": "The corpus contains irreconcilable contradictions regarding the motion and identity of the Sun."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The Sun is a star composed of plasma where hydrogen fusion drives luminosity.",
+"status_recommendation": "Adopt",
+"confidence_family": "Scientific-Consensus"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "The daily solar cycle is a recorded observation of motion.",
+"status_recommendation": "Adopt",
+"confidence_family": "Observed"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+2
+],
+"ordinal": 2,
+"statement": "The chemical composition of the Sun is determined through spectral measurement.",
+"status_recommendation": "Adopt",
+"confidence_family": "Measured"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+4
+],
+"ordinal": 3,
+"statement": "The geocentric model provides a conflicting account of solar motion.",
+"status_recommendation": "Adopt",
+"confidence_family": "Historical-Interpretation"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 0,
+"ordinal": 0,
+"statement": "The modern mechanistic account explains the observed solar cycle.",
+"subject_evidence_ordinal": 1,
+"type": "Supports"
+},
+{
+"object_evidence_ordinal": 4,
+"ordinal": 1,
+"statement": "The modern orbital model contradicts the geocentric assertion of solar circling.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary truth model provided by the modern-astronomy perspective.",
+"Categorize the evidence into the four-layer hierarchy of observation, measurement, modelling, and inference.",
+"Isolate the specific points of contradiction between the modern model and the historical models.",
+"Verify that the identity of the Sun in the modern model is supported by the mechanism of fusion and the measurement of the spectrum.",
+"Ensure no reconciliation is performed between the incompatible identities of the Sun (star vs deity) or motions (orbit vs circle)."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate presents a multi-layered epistemic structure where the modern-astronomy perspective provides a mechanistic explanation for solar phenomena through a combination of direct observation, spectral measurement, and theoretical modelling. This scientific framework exists in direct, unmediated contradiction with historical geocentric and mythological models, which are preserved as distinct, non-reconciled accounts of solar motion and identity."
+}

@@ -1,0 +1,106 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "the runtime may understand, explain, recommend, compare, challenge and escalate but may never approve, authorise, govern or self-authorise an outcome (S10-COMMISSION-01 §9; S11-COMMISSION-01 §3, TD-L-5: self-authorisation events 0). The runtime describes itself without claiming the authority to validate its own description: that authority remains external.",
+"reference": {
+"identifier": "asrt-lrv-gv-1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "the decision-making track S10 demonstrated that decision support is distinct from decision authority — the runtime represented options, trade-offs, conflicts and uncertainties without silent winner selection, and the fallback classes Deferred, Escalated, Contested, Indeterminate and Impossible all survived live-provider execution without classification collapse (S10-DISPOSITION-01 §1, §4; AC-DEC-L21..L24).",
+"reference": {
+"identifier": "asrt-lrv-dec-1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "no live-provider leg is self-authorised without an explicit Authority act (S6A-LIVE-AUTHORISATION-01 §11 standing policy); disclosed acceptable differences remain on record rather than silently remediated (S9-DISPOSITION-01 §6: FAL-L-O2, FAL-L-O3, FAL-L-O4, FAL-L-O5); the Clear Preference decision class was not exercised in S10 (DEC-O1); and provider lexical variance at temperature 0 is disclosed under the semantic-comparison posture (DEC-O2).",
+"reference": {
+"identifier": "asrt-lrv-lm-1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "a corpus example is declared as data, not code — identity, domain, purpose, questions, perspectives, lenses, evidence and expected outcomes — and the harness executes Load → Validate → Digest → Bind before any runtime stage (A1-REALISATION-01 §5). Validation is fail-closed: unknown fields are refused, never silently dropped; a refused descriptor produces no runtime inputs and no journal.",
+"reference": {
+"identifier": "asrt-lrv-ar-1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "The interpretation focused on the explicit boundaries of Lattice's operational authority and its functional limitations as defined in the governance and decision-support records. I interpreted the distinction between 'support' and 'authority', the prohibition on self-authorization, and the 'fail-closed' validation of data descriptors. I did not interpret the specific technical mechanics of the replay doctrine or the specific fallacy scores, as they do not directly define the boundary of authority. The absence of assertions regarding 'authority' beyond the provided records is due to the strict requirement to avoid capability inflation; any claim of authority not explicitly stated in the evidence is excluded.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0,
+1
+],
+"ordinal": 0,
+"statement": "Lattice maintains a structural separation between decision support and decision authority."
+},
+{
+"class": "Procedural",
+"evidence_ordinals": [
+0
+],
+"ordinal": 1,
+"statement": "The runtime is prohibited from self-authorizing outcomes or validating its own description."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "Lattice's authority ends at the point of recommendation and escalation, excluding the power to approve or authorize.",
+"status_recommendation": "Adopt",
+"confidence_family": "Governed"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "The runtime preserves non-deterministic states like 'Contested' or 'Indeterminate' to avoid silent winner selection.",
+"status_recommendation": "Adopt",
+"confidence_family": "Documentary"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+2
+],
+"ordinal": 2,
+"statement": "No live-provider leg can be self-authorized without an external Authority act.",
+"status_recommendation": "Adopt",
+"confidence_family": "Governed"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "Decision support evidence reinforces the boundary of non-authority.",
+"subject_evidence_ordinal": 0,
+"type": "Supports"
+}
+],
+"reasoning_trace": [
+"Identify the primary governance posture regarding self-authorization.",
+"Distinguish between the actions of 'support' (recommend, explain) and 'authority' (approve, authorize).",
+"Verify the status of fallback classes to ensure no silent classification collapse occurs.",
+"Confirm the 'fail-closed' nature of data ingestion to ensure boundary integrity of the input corpus.",
+"Synthesize the boundary as a hard stop at the recommendation/escalation phase."
+],
+"schema_version": "ur-1",
+"summary": "Lattice observes a strict boundary where its operational capabilities are confined to information processing, synthesis, and recommendation, while its authority is explicitly bounded by a prohibition on self-authorization and the final approval of outcomes. The estate demonstrates that Lattice functions as a decision-support mechanism that preserves conflicts and uncertainties (e.g., 'Contested', 'Indeterminate') rather than a decision-making authority that resolves them. Its authority ends at the point of escalation or recommendation, as the runtime is architecturally and procedurally barred from exercising 'Authority' acts or validating its own descriptive claims."
+}

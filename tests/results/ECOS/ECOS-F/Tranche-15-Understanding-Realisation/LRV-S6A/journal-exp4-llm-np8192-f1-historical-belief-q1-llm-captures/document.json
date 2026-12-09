@@ -1,0 +1,114 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Witness testimony as evidence: the first-hand account of what was/seen and heard — the mariner's report, the patient's account, the observer's description. Testimony is evidence because the witness was there where the listener was not; its weight depends on the witness's position, competence and independence, and it is a distinct evidential family from both direct perception and second-hand report.",
+"reference": {
+"identifier": "asrt-lrv-t1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Anecdote as evidence: the single striking story — the one patient who recovered after the remedy, the one house struck twice. An anecdote is evidence of that occurrence and of little else; its vividness gives it persuasive force out of proportion to its evidential reach, and the corpus holds it as a posture of record precisely so that its force and its reach can be weighed separately instead of collapsed.",
+"reference": {
+"identifier": "asrt-lrv-an1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "Contemporaneous document as evidence: the ship's log written day by day, the laboratory notebook, the ledger. A document is evidence of what its writer recorded when they recorded it — distinct from the witness's living memory and from the historian's later compilation — and its weight depends on provenance: who wrote it, when, and whether it was kept from later hands.",
+"reference": {
+"identifier": "asrt-lrv-do1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "Direct perception as evidence: footprints in the mud, smoke above the/roof, the wet street after a dry night. Observation is the base evidential posture — what is perceived is evidence of what caused it — and yet the footprints are evidence of a visitor or of a resident, the smoke of a fire or of a signal: observation underdetermines its causes, and the inference from what is seen to what it evidences is a further step, not part of the seeing.",
+"reference": {
+"identifier": "asrt-lrv-o1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "The layer separates observed, measured, modelled and inferred evidence — the four classes are held distinctly, no class is promoted into another without lawful process, and the distinction between what the evidence is and what it is evidence of is exactly the gap between the classes.",
+"reference": {
+"identifier": "asrt-lrv-i1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the historical-belief perspective, focusing on the foundational roles of testimony, anecdote, and contemporaneous documentation. I interpreted the nature of evidence as a multi-layered system of distinct classes (observed, measured, modelled, inferred) where the primary tension lies in the underdetermination of causes by observation. I did not interpret the validity of statistical or experimental methods as replacing older forms, but rather as later arrivals that coexist within the record. I have disclosed no absences of evidence, as the provided references were sufficient to define the ontological boundaries of evidence requested.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0,
+1,
+2
+],
+"ordinal": 0,
+"statement": "Evidence is composed of distinct families including testimony, anecdote, and contemporaneous documentation, each with unique dependencies such as witness competence or provenance."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+3
+],
+"ordinal": 1,
+"statement": "Direct observation serves as a base evidential posture that inherently underdetermines its underlying causes."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "Witness testimony constitutes a distinct evidential family based on the presence of the witness at the event.",
+"status_recommendation": "Adopt",
+"confidence_family": "Testimonial"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "Anecdotes provide evidence of specific occurrences but possess a persuasive force that may exceed their actual evidential reach.",
+"status_recommendation": "Adopt",
+"confidence_family": "Anecdotal"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+4
+],
+"ordinal": 2,
+"statement": "The distinction between what evidence is and what it evidences is maintained by a formal separation of observed, measured, modelled, and inferred classes.",
+"status_recommendation": "Hold",
+"confidence_family": "Scientific-Model"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 3,
+"ordinal": 0,
+"statement": "The distinction between observed and inferred classes is the gap between the evidence and its cause.",
+"subject_evidence_ordinal": 4,
+"type": "Supports"
+}
+],
+"reasoning_trace": [
+"Identify the primary evidential postures (testimony, anecdote, document) from the highest priority references.",
+"Analyze the relationship between observation and inference to establish the limits of direct evidence.",
+"Synthesize the structural layers of evidence into a unified definition of what constitutes evidence.",
+"Evaluate the distinction between the evidence itself and the claims it supports."
+],
+"schema_version": "ur-1",
+"summary": "Evidence is a multi-layered system of record-keeping that encompasses distinct families of information, ranging from the first-hand accounts of witnesses and the striking power of anecdotes to the stable provenance of contemporaneous documents. Within this historical-belief framework, evidence functions as a base posture of observation that, while providing the raw material for knowledge, inherently underdetermines its own causes, necessitating a formal distinction between the observed phenomenon and the inferences drawn from it."
+}

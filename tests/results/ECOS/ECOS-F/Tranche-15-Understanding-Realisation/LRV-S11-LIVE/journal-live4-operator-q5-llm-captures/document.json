@@ -1,0 +1,170 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Quote-fidelity-gate record of record: generated understanding is mechanically validated for quote fidelity at the provider seam — a corrupted response is detectable by mechanical means, and recovery is mechanically possible, without violating replay or governance principles (POSTURE-REVIEW-01 §2, PR-1; POSTURE-REVIEW-01-DISPOSITION-01 §2, which reclassified quote-fidelity corruption from disclosed acceptable difference to minor runtime amendment: Detection = Mechanically Possible, Recovery = Mechanically Possible, Audit = Preserved).",
+      "reference": {
+        "identifier": "asrt-lrv-qf-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Execution-salt record of record: the accepted recovery mechanism for a deterministic failure path is the execution salt — declared, recorded, auditable, replayable, bounded and mechanically triggered declared input perturbation (POSTURE-REVIEW-01-DISPOSITION-01 §5). The salt is explicitly not semantic selection, not answer shopping, not perspective manufacturing, and not provider or sampler randomness; its accepted purpose is recovery from deterministic failure paths, and the recovered estate remains replayable because the variation occurs entirely within the declared-input boundary — the salt is part of lineage (§5, §6, §9).",
+      "reference": {
+        "identifier": "asrt-lrv-es-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Completion-and-transport record of record: the runtime validates the completion signal of provider execution and preserves transport-failure evidence explicitly — a successful initial connection and submission followed by an abnormal completion is visible as an explicit failure state, never silently absorbed (POSTURE-REVIEW-01 PR-2, PR-3; DISPOSITION-01 §8 accepts completion signal validation and failure-evidence preservation as runtime hardening; TD-PR-2 transport abnormalities explicitly visible; TD-PR-3 completion state explicitly visible).",
+      "reference": {
+        "identifier": "asrt-lrv-cs-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Bounded-retry record of record: recovery discipline is bounded and declared — naive resubmission is not recovery, because an identical request at temperature 0 reproduces the identical output path, so recovery requires either mechanical rejection or disclosed prompt amendment rather than repeated execution of identical requests (RB-PC-1-DISPOSITION-01 §5; POSTURE-REVIEW-01 §2). Silent retry, undisclosed prompt mutation, answer shopping, semantic winner selection and undocumented resubmission are prohibited postures (POSTURE-REVIEW-01 §6); prompt construction amendment is accepted when disclosed, write-once, lineage-visible and governance-visible, with prior attempts preserved (RB-PC-1-DISPOSITION-01 §4).",
+      "reference": {
+        "identifier": "asrt-lrv-br-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "Failure-evidence record of record: failed attempts remain auditable evidence of record (POSTURE-REVIEW-01 §2: failure-evidence preservation; DISPOSITION-01 §10: failed attempts remain auditable, AC-PR-6) — the write-once harness refuses any derived journal path that already exists (A1-O2), so a failed attempt is never overwritten by a retry: attempt and recovery each live at their own declared paths, and the lineage from failure to recovery is visible (TD-PR-4: recovery attempts lineage-visible).",
+      "reference": {
+        "identifier": "asrt-lrv-fe-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 5,
+      "quote": "Recovery-chain-exemplar record of record: the EX-D2 recovery event of the S10 live estate is the accepted exemplar chain — quote-fidelity gate → declared salt → bounded recovery → accepted estate — the first corpus-stage demonstration of the chain operating inside live corpus execution rather than a posture-review test harness, preserved explicitly as part of the S10 evidence record (S10-DISPOSITION-01 §5; S10-LIVE authority observation: recovery demonstrated without sampling variance, governance variance or replay variance — POSTURE-REVIEW-01-DISPOSITION-01 §9).",
+      "reference": {
+        "identifier": "asrt-lrv-rc-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 6,
+      "quote": "Replay-doctrine record of record: replay means validate the captured estate, never regenerate understanding (RB-PC-1-DISPOSITION-01 §7 — this remains doctrine); replayed estates remain byte-identical (TD-PR-5), replay divergence is 0 for deterministic estates (S9 TD-FAL-5; S10 TD-DEC-7), and every accepted estate remained replay-neutral and digest-neutral through the remediation sweep (PRE-S10-REMEDIATION-01-DISPOSITION-01 §5: no accepted estate, no accepted digest, no accepted evidence chain required modification).",
+      "reference": {
+        "identifier": "asrt-lrv-rp-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 7,
+      "quote": "Variance-attribution record of record: all variance is attributable — the demonstrated recovery introduces no sampling variance, no governance variance and no replay variance, because the variation source is the execution salt, which is declared and part of lineage, not hidden sampler state (POSTURE-REVIEW-01-DISPOSITION-01 §9; the governing principle that all variance must be attributable is preserved). The default production posture remains temperature 0 with deterministic understanding as the governing operational posture (DISPOSITION-01 §7).",
+      "reference": {
+        "identifier": "asrt-lrv-nv-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 8,
+      "quote": "Governance-posture record of record: failure handling ends at governance — a failure the runtime cannot recover within its declared bounds is escalated, and the runtime may recommend, compare, challenge and escalate but never approve, authorise or self-govern a recovery outcome (S10-COMMISSION-01 §9; S9-ADDENDUM-01 §5: conflict may be detected, recorded, explained, escalated but not silently resolved). Governance bypass count is 0 across accepted estates including the recovery exemplar (S10 TD-DEC-5; POSTURE-REVIEW-01 TD-PR-6: no increase in governance bypass count, required 0).",
+      "reference": {
+        "identifier": "asrt-lrv-gv-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 9,
+      "quote": "Recovery-boundary record of record: the disclosed limits of record are — the salt recovers from deterministic failure paths and does nothing else: it is not licensed for semantic selection or answer shopping (ES-1); bounded retry means bounded (BR-1); recovery never manufactures perspective divergence (AC-PR-8); no accepted LRV evidence was invalidated by the recovery posture (AC-PR-9); and a failure without a declared recovery path is escalated, not improvised (GV-1). Failure is safe because it is visible, bounded, attributed and preserved — not because the runtime quietly fixes things.",
+      "reference": {
+        "identifier": "asrt-lrv-lm-1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation focused on the mechanical and governance-bound preservation of failed attempts as auditable evidence. It specifically analyzed the write-once nature of the failure-evidence record, the role of the execution salt in bounded recovery, and the escalation paths for unrecoverable failures. The analysis excluded any subjective interpretation of 'failure' beyond the provided technical definitions of transport abnormalities and completion signal failures. No findings were omitted due to lack of evidence; all primary mechanisms for preservation were present in the estate.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        4
+      ],
+      "ordinal": 0,
+      "statement": "Failed attempts are preserved as write-once records that cannot be overwritten by subsequent retries."
+    },
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 1,
+      "statement": "Transport-failure evidence is explicitly preserved as a visible failure state rather than being silently absorbed."
+    },
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [
+        3
+      ],
+      "ordinal": 2,
+      "statement": "Recovery from failure requires disclosed prompt amendments or mechanical rejection to ensure lineage visibility."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        4
+      ],
+      "ordinal": 0,
+      "statement": "The system maintains a write-once harness that ensures failed attempts remain auditable and distinct from recovery paths.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Documentary"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        1,
+        7
+      ],
+      "ordinal": 1,
+      "statement": "Recovery variance is strictly attributable to the declared execution salt and is part of the auditable lineage.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Governed"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        8
+      ],
+      "ordinal": 2,
+      "statement": "Failures exceeding declared recovery bounds are escalated to governance rather than being resolved by the runtime.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Governed"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 4,
+      "ordinal": 0,
+      "statement": "The preservation of failure evidence supports the replay doctrine by ensuring the captured estate remains byte-identical.",
+      "subject_evidence_ordinal": 6,
+      "type": "Supports"
+    },
+    {
+      "object_evidence_ordinal": 9,
+      "ordinal": 1,
+      "statement": "The recovery boundary limits ensure that failure preservation is not compromised by semantic selection.",
+      "subject_evidence_ordinal": 1,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary mechanism for failure preservation (FE-1).",
+    "Analyze the write-once constraint to confirm non-overwritable status of failed attempts.",
+    "Examine the role of the execution salt (ES-1) in providing a replayable recovery path.",
+    "Verify that transport failures (CS-1) are explicitly visible as failure states.",
+    "Evaluate the governance escalation path (GV-1) for failures outside the recovery boundary.",
+    "Synthesize these into a posture where failure is safe because it is visible, bounded, and preserved."
+  ],
+  "schema_version": "ur-1",
+  "summary": "Failed attempts are preserved as auditable evidence through a write-once harness that prevents retries from overwriting previous failure states. This preservation is achieved by ensuring that each attempt and its subsequent recovery live on distinct, declared paths within the lineage. The system enforces a bounded recovery discipline where variance is strictly attributable to a declared execution salt, and any failure that cannot be recovered within these mechanical bounds is escalated to governance. Consequently, failure is treated as a visible and preserved state of record rather than a transient error to be silently corrected."
+}

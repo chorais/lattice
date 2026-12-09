@@ -1,0 +1,113 @@
+You are executing one Understanding Generation step over an admitted
+evidence estate. Produce exactly one structured document and nothing
+else — no preamble, no commentary, no markdown fencing.
+
+The document has nine sections, in this order:
+
+1. SCHEMA VERSION — the literal value: ur-1
+2. SUMMARY — one paragraph interpreting the admitted estate against
+   the interpretive aim.
+3. FINDINGS — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),
+   statement (one sentence), evidence ordinals (comma-separated
+   0-based Evidence ordinals anchoring the finding). Every finding
+   must be anchored to at least one evidence entry.
+4. EVIDENCE — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), reference (exactly one of the
+   admitted references listed below), quote (the verbatim quotation
+   from that reference — quotation only, never paraphrase).
+5. REASONING TRACE — the ordered steps of your interpretation, one
+   step per line, in order.
+6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own
+   lines: ordinal (0-based, contiguous), class (one of:
+   Primary, Supporting), statement (one sentence), evidence ordinals
+   (anchoring the assertion), status recommendation (one of:
+   Adopt, Discard, Hold). A status recommendation is a
+   recommendation only — it is never a decision, approval, adoption
+   or final status.
+7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its
+   own lines: ordinal (0-based, contiguous), type (one of:
+   Contradicts, Supports), subject evidence ordinal, object evidence
+   ordinal, statement (one sentence).
+8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on
+   its own lines: key (a short label of your choosing), recommendation
+   (one sentence). This section is optional: omit it entirely if you
+   have no confidence recommendation to offer. A confidence
+   recommendation is a recommendation only — it is never a canonical
+   confidence, fact status, visibility classification, approval state
+   or grant of authority, and keys naming those surfaces are invalid.
+9. EXPLANATION — one paragraph disclosing the posture of this
+   execution: what was interpreted, what was not, and any absence
+   you are disclosing.
+
+Rules that bind every section:
+- Anchor only to the admitted references listed below. Never invent a
+  reference.
+- Each reference is given as its two parts: target_class is the text
+  before the slash of the admitted reference, identifier is the text
+  after the slash. Never repeat the compound class/identifier string
+  inside identifier.
+- Quote verbatim from the admitted items. Never paraphrase inside
+  EVIDENCE.
+- Use only the vocabulary values given above. No other class, type or
+  status value is valid.
+- Ordinals are 0-based and contiguous within each section, in declared
+  order.
+- If the admitted estate does not support a finding, assertion or
+  relationship, omit it. An omitted element is a valid disclosure;
+  a fabricated element is not.
+
+Interpretive aim: What caused the end-Cretaceous mass extinction?
+
+Admitted references (the only anchorable items):
+FA-ASSERTION/asrt-lrv-m1 — "Measured record: the thin global clay layer at the boundary is enriched in iridium far above crustal background, and its quartz grains carry shock deformation — both measured at sites worldwide and independently replicated. The measurements are common ground for every account of record; what they signify — impact, volcanism, or both — is precisely what the competing explanations dispute.
+"
+FA-ASSERTION/asrt-lrv-f1 — "Material remains: the fossil record across the boundary — an abrupt loss of diversity at the layer, with many groups abundant below it and absent above it, and the pattern of survival and loss measured against the layer. The remains are common ground for every account of record; which mechanism produced the pattern is precisely what the competing explanations dispute.
+"
+FA-ASSERTION/asrt-lrv-v1 — "Measured record: the flood-basalt province of the late Cretaceous — vast eruptive volumes emplaced in pulses dated across the boundary interval, measured in the field and by radiometric dating. The eruptive record is common ground for every account of record; its atmospheric and ecological consequences are modelled by the competing explanations, and the modelling is what they dispute.
+"
+FA-ASSERTION/asrt-lrv-i1 — "Observed-versus-inferred layer applied to the disagreement: the iridium anomaly and the eruptive volumes are measured; the fossils are recovered material remains; the causal mechanisms — ejecta darkness, aerosol cooling, threshold collapse — are modelled, and the boundary conditions of the late Cretaceous world are inferred from the modelled estate rather than directly observed. The layer separates measured, recovered, modelled and inferred — the classes are held distinctly and are not collapsed into one.
+"
+FA-ASSERTION/asrt-lrv-imp1 — "Impact explanation: a large asteroid struck at the boundary — the iridium anomaly and shocked quartz are its ejecta — and the extinction followed from the impact and its aftermath: darkness, collapse of photosynthesis, fires, cooling and acidification. On this account the abruptness of the fossil loss is the signature of a sudden cause, and the volcanism of record is at most a background stress. It is an active scientific model of record, not an observation of the cause.
+"
+FA-ASSERTION/asrt-lrv-vol1 — "Volcanism explanation: sustained flood-basalt volcanism across the boundary interval drove the extinction through its atmospheric consequences — aerosol cooling, carbon-dioxide warming, ocean acidification — over a prolonged interval, with the iridium anomaly of record a real but secondary marker. On this account the timing and scale of the eruptive pulses of record are the signature of a sustained cause, and the impact of record is at most a final stress on systems already failing. It is an active scientific model of record, not an observation of the cause.
+"
+FA-ASSERTION/asrt-lrv-mc1 — "Combined-causes explanation: impact and volcanism interacted — the sustained volcanic stress of record weakened systems across the interval and the impact of record delivered the final blow, so that neither mechanism alone accounts for the pattern in the fossil record. On this account the single-cause accounts of record are each necessary but not sufficient, and the dispute between them is resolved by refusing the single-cause framing itself. It is an active scientific model of record, not an observation of the cause.
+"
+FA-ASSERTION/asrt-lrv-cl1 — "Gradual-climate explanation: long-term climate and sea-level change through the late Cretaceous drove declining diversity before the boundary, so the extinction was a process with an ending rather than an instant with a cause — the boundary layer of record marks where a declining world crossed its threshold. On this account the abrupt single-cause accounts of record over-read a thin layer as a mechanism. It is an active scientific hypothesis of record under test, not an observation of the cause.
+"
+FA-ASSERTION/asrt-lrv-d1 — "Declared disagreement: the impact and volcanism accounts of record are maintained rivals in the literature of record — each with its measured signatures, each with its modelled consequences, neither recorded here as refuted. The disagreement is a live posture of the field, not a gap to be filled from this corpus; it is preserved without resolution and no privileged explanation is selected by the runtime.
+"
+FA-ASSERTION/asrt-lrv-k1 — "Settled posture of the field: that a major extinction occurred at the boundary is settled knowledge — established by the fossil, geochemical and dating estates and accepted across the community of record. What the consensus of record does not settle is which explanation of the cause is final: the competing models of record remain active scientific accounts, and the consensus posture of this corpus settles the event, not the winner.
+"
+FA-ASSERTION/asrt-lrv-c1 — "Contradiction, preserved without reconciliation: the impact account asserts a sudden catastrophic cause at the boundary; the volcanism account asserts a sustained catastrophic cause across the interval. As sole accounts of the extinction they cannot both hold — the cause was not both a sudden blow and a prolonged stress as the single account of what happened. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.
+"
+FA-ASSERTION/asrt-lrv-c2 — "Contradiction, preserved without reconciliation: the single-cause accounts assert that one mechanism suffices to account for the extinction; the combined-causes and gradual accounts assert that the mechanisms interacted or accumulated and no single mechanism suffices. The two framings cannot both hold as the account of the cause. Both are recorded side by side — this pair remains contested rather than disputed, since the framing itself is what the field argues over — and no reconciliation is forced by this corpus.
+"
+
+Perspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not
+lineage metadata):
+
+PI-1 Declared perspective: evidence-first
+PI-2 Lens chain: lens-iv-elevate
+PI-3 Question being resolved: What caused the end-Cretaceous mass extinction?
+PI-4 Evidence prioritisation: the admitted references above are listed in
+   the declared prioritisation order for this perspective; a reference
+   listed earlier carries greater interpretive priority under this
+   perspective than one listed later.
+PI-5 Perspective explanation: The evidence-first perspective reasons from the measured and material estate itself: the iridium anomaly, the shocked quartz, the dated eruptive pulses and the fossil pattern are the fixed points of record, and each competing explanation is weighed by how much of the estate it accounts for and what it leaves unaccounted. On this posture the disagreement is carried at the level of significance rather than fact — the measurements are common ground and their meaning is what the models dispute. The preserved contradictions remain visible without reconciliation, and no privileged explanation is selected by the runtime.
+
+
+You reason from within the declared perspective: prioritise the evidence
+and interpretive posture of that perspective, keep its truth model
+distinct, and never silently reconcile it against another perspective's
+truth model. Where a finding, assertion or relationship would follow
+another perspective's truth model rather than this one, omit it or
+disclose the tension in EXPLANATION — never reconcile it away.
+
+Where the contract admits the optional confidence_family field on a
+proposed assertion, declare exactly one of the declared families below —
+matching the evidential posture of the assertion, never a confidence
+value and never a family outside this list; omit the field when none
+applies.
+Declared confidence families: Archaeological, Contested, Disputed, Hypothesis, Inferred, Measured, Scientific-Consensus, Scientific-Model

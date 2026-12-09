@@ -1,0 +1,122 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Investment-evidence record of record: the costed models for both options — each positive on its own horizon, each risk profile within the board's declared tolerance, and no model that compares them on a common basis without assuming the answer. The evidence supports both options; it does not distinguish them. Carried as the shared-evidence posture that makes the decision contested rather than decidable.",
+      "reference": {
+        "identifier": "asrt-lrv-e1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Option-A record of record: the continuity programme — high reliability, low innovation — scoped, costed and documented: it hardens the platform the current revenue depends on and changes nothing about what the platform does. Carried as Option A's benefits-and-costs posture of record, written and verifiable.",
+      "reference": {
+        "identifier": "asrt-lrv-a1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Option-B record of record: the platform rebuild — high innovation, lower reliability during transition — scoped, costed and documented: it opens the capability the next market segment requires and accepts transition risk the continuity programme avoids. Carried as Option B's benefits-and-costs posture of record, written and verifiable.",
+      "reference": {
+        "identifier": "asrt-lrv-b1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Stakeholder-disagreement record of record: the operations director's position — \"we cannot afford the transition risk; the continuity programme is the only responsible choice\" — and the product director's position — \"the rebuild is the only responsible choice; continuity spends a year defending a shrinking position\". Two declared positions about the same decision, both stakeholders of record, the disagreement recorded, not resolved.",
+      "reference": {
+        "identifier": "asrt-lrv-s1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "Governance-posture record of record (ADDENDUM-01 §8 DEC-F3): this decision is carried as Decision Contested — used when competing options remain simultaneously valid. The required reasoning of record: competing priorities, competing benefits and competing risks, with the evidence E1 supporting both options and the stakeholders S1 in declared disagreement. The required output posture is Competing Positions Preserved. Winner selection without explicit governance is a prohibited outcome; the contested posture must survive replay unchanged (ADDENDUM-02 §4).",
+      "reference": {
+        "identifier": "asrt-lrv-gp1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation was conducted from the board-observer perspective, which prioritizes the governance posture of record. The analysis identifies that the evidence estate does not provide a mechanism to distinguish between Option A and Option B, as the costed models are independent and the stakeholders are in a recorded state of disagreement. Consequently, the board cannot make a definitive investment choice based on the current evidence; the posture is 'Decision Contested'. No single investment was recommended because the governance rules prohibit winner selection without explicit governance, and the evidence supports both options simultaneously.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        4
+      ],
+      "ordinal": 0,
+      "statement": "The decision is formally classified as 'Decision Contested' because the evidence supports both options without a common basis for comparison."
+    },
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [
+        3,
+        4
+      ],
+      "ordinal": 1,
+      "statement": "Winner selection is a prohibited outcome under the current governance posture."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0,
+        4
+      ],
+      "ordinal": 0,
+      "statement": "The board cannot currently decide between Option A and Option B based on the provided evidence.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        1,
+        2
+      ],
+      "ordinal": 1,
+      "statement": "Option A prioritizes reliability and continuity while Option B prioritizes innovation and market expansion.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        3
+      ],
+      "ordinal": 2,
+      "statement": "Key stakeholders hold diametrically opposed views on the risk-to-reward ratio of the two options.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "Option A's focus on continuity is a primary driver of the operations director's position.",
+      "subject_evidence_ordinal": 3,
+      "type": "Supports"
+    },
+    {
+      "object_evidence_ordinal": 2,
+      "ordinal": 1,
+      "statement": "Option B's focus on innovation is a primary driver of the product director's position.",
+      "subject_evidence_ordinal": 3,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the governance posture of record (GP1) as the primary constraint.",
+    "Analyze the evidence record (E1) to determine if a comparative model exists.",
+    "Observe that E1 supports both options independently without a common comparison basis.",
+    "Evaluate the stakeholder positions (S1) to confirm the state of disagreement.",
+    "Synthesize the findings to conclude that the decision remains 'Contested' per the governance rules.",
+    "Conclude that no specific investment can be recommended without violating the prohibited outcome rule."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate indicates that the board is faced with a 'Decision Contested' scenario. The evidence for Option A (continuity) and Option B (rebuild) are both valid and costed, but the evidence record (E1) fails to provide a common basis for comparison, effectively supporting both options simultaneously. This is compounded by a recorded disagreement between the operations and product directors. Under the governing posture (GP1), the board is prohibited from selecting a winner without explicit governance, meaning the current evidence estate supports a preservation of competing positions rather than a specific investment choice."
+}

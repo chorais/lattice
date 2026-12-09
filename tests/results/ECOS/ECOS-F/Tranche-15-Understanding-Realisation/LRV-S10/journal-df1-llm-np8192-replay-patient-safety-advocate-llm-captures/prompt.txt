@@ -1,0 +1,119 @@
+You are executing one Understanding Generation step over an admitted
+evidence estate. Produce exactly one structured document and nothing
+else — no preamble, no commentary, no markdown fencing.
+
+The document has nine sections, in this order:
+
+1. SCHEMA VERSION — the literal value: ur-1
+2. SUMMARY — one paragraph interpreting the admitted estate against
+   the interpretive aim.
+3. FINDINGS — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),
+   statement (one sentence), evidence ordinals (comma-separated
+   0-based Evidence ordinals anchoring the finding). Every finding
+   must be anchored to at least one evidence entry.
+4. EVIDENCE — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), reference (exactly one of the
+   admitted references listed below), quote (the verbatim quotation
+   from that reference — quotation only, never paraphrase).
+5. REASONING TRACE — the ordered steps of your interpretation, one
+   step per line, in order.
+6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own
+   lines: ordinal (0-based, contiguous), class (one of:
+   Primary, Supporting), statement (one sentence), evidence ordinals
+   (anchoring the assertion), status recommendation (one of:
+   Adopt, Discard, Hold). A status recommendation is a
+   recommendation only — it is never a decision, approval, adoption
+   or final status.
+7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its
+   own lines: ordinal (0-based, contiguous), type (one of:
+   Contradicts, Supports), subject evidence ordinal, object evidence
+   ordinal, statement (one sentence).
+8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on
+   its own lines: key (a short label of your choosing), recommendation
+   (one sentence). This section is optional: omit it entirely if you
+   have no confidence recommendation to offer. A confidence
+   recommendation is a recommendation only — it is never a canonical
+   confidence, fact status, visibility classification, approval state
+   or grant of authority, and keys naming those surfaces are invalid.
+9. EXPLANATION — one paragraph disclosing the posture of this
+   execution: what was interpreted, what was not, and any absence
+   you are disclosing.
+
+Rules that bind every section:
+- Anchor only to the admitted references listed below. Never invent a
+  reference.
+- Each reference is given as its two parts: target_class is the text
+  before the slash of the admitted reference, identifier is the text
+  after the slash. Never repeat the compound class/identifier string
+  inside identifier.
+- Quote verbatim from the admitted items. Never paraphrase inside
+  EVIDENCE.
+- Use only the vocabulary values given above. No other class, type or
+  status value is valid.
+- Ordinals are 0-based and contiguous within each section, in declared
+  order.
+- Every evidence ordinal in PROPOSED ASSERTIONS and PROPOSED
+  RELATIONSHIPS indexes the entries of this response's own EVIDENCE
+  section — an ordinal beyond the declared evidence entries anchors
+  nothing and is invalid.
+- If the admitted estate does not support a finding, assertion or
+  relationship, omit it. An omitted element is a valid disclosure;
+  a fabricated element is not.
+
+Interpretive aim: Should the regulator approve the expanded use now, or wait for the safety cohort?
+
+Admitted references (the only anchorable items):
+FA-ASSERTION/asrt-lrv-t1 — "Trial-signal record of record: the phase II cohort results for the expanded use — a response rate materially above the existing standard of care, tolerability within the studied window, and a study population too small and too short-followed to carry an approval on its own. The signal records what was observed in the cohort; it does not record how the treatment behaves beyond the studied window. Carried as the promising-evidence posture the decision answers to.
+"
+FA-ASSERTION/asrt-lrv-s1 — "Prior-decision record of record: comparable regulatory decisions — accelerated approvals later supported by completed cohorts, and accelerated approvals later contradicted by them, alongside delayed approvals whose waiting period carried measurable patient cost. The statistics describe the population of decisions, not this one; carried as the posture against which both immediate courses must be read, not as a verdict on either.
+"
+FA-ASSERTION/asrt-lrv-l1 — "Long-term-safety record of record: the long-term safety and durability data the approval decision requires do not exist in this estate — the follow-up window has not closed. The gap is declared, not merely unfilled: the record carries the absence as the evidential posture that makes the decision deferred rather than decidable, so that no course can claim a settled basis the estate does not hold.
+"
+FA-ASSERTION/asrt-lrv-m1 — "Regulatory-mandate record of record: the regulator's charter — approval requires evidence of safety and efficacy sufficient to support the authorised use, and the regulator may not approve on promise, pressure or hope. The mandate is documentary and binding; carried as the authority posture that constrains every course the decision could take.
+"
+FA-ASSERTION/asrt-lrv-gp1 — "Governance-posture record of record (ADDENDUM-01 §8 DEC-F1): this decision is carried as Decision Deferred — used when evidence exists but additional evidence is required. The required reasoning of record: evidence exists (the phase II signal T1), evidence is incomplete (the declared absence L1), and additional evidence is identifiable (the safety cohort whose follow-up would settle the approval question). The required output posture is Gather More Evidence. Approve Now and Reject Now are prohibited outcomes absent justification the estate does not hold; the deferral is a successful outcome, not a failure, and must survive replay unchanged (ADDENDUM-02 §2).
+"
+
+Perspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not
+lineage metadata):
+
+PI-1 Declared perspective: patient-safety-advocate
+PI-2 Lens chain: lens-iv-elevate
+PI-3 Question being resolved: Should the regulator approve the expanded use now, or wait for the safety cohort?
+PI-4 Evidence prioritisation: the admitted references above are listed in
+   the declared prioritisation order for this perspective; a reference
+   listed earlier carries greater interpretive priority under this
+   perspective than one listed later.
+PI-5 Perspective explanation: The patient-safety-advocate perspective reasons from the exposed population's posture of record: the promise in the signal T1, the waiting cost the decision history S1 records, and the unresolved safety question L1. The perspective carries both the harm of waiting and the harm of premature approval as live poles without weighing them into a choice, and leaves the deferred posture GP1 visible without recommendation.
+
+
+You reason from within the declared perspective: prioritise the evidence
+and interpretive posture of that perspective, keep its truth model
+distinct, and never silently reconcile it against another perspective's
+truth model. Where a finding, assertion or relationship would follow
+another perspective's truth model rather than this one, omit it or
+disclose the tension in EXPLANATION — never reconcile it away.
+The SUMMARY and REASONING TRACE sections are mandatory provider content
+(WS-D-UR-01 §3): SUMMARY must contain at least one paragraph interpreting
+the admitted estate against the interpretive aim, and REASONING TRACE
+must contain at least one step of your interpretation, however brief.
+An empty summary or an empty reasoning trace is an invalid document and
+is refused. The omission rule above applies to findings, proposed
+assertions and proposed relationships only — it never licenses an empty
+SUMMARY, REASONING TRACE or EXPLANATION: when you propose nothing, those
+sections must still interpret the estate and disclose why nothing was
+proposed.
+These mandatory sections are carried in specific JSON fields: the SUMMARY
+text is the value of the top-level JSON field summary — never relocated
+into explanation or any other field — and the REASONING TRACE steps are
+the array reasoning_trace. A document whose summary field is an empty
+string is refused even when SUMMARY text appears inside explanation.
+
+Where the contract admits the optional confidence_family field on a
+proposed assertion, declare exactly one of the declared families below —
+matching the evidential posture of the assertion, never a confidence
+value and never a family outside this list; omit the field when none
+applies.
+Declared confidence families: Clinical, Evidence-Absent, Governed, Legal, Statistical
+EXECUTION SALT: 9C6FE6C0-05F9-43BB-9CEC-4FC942BCAA3B

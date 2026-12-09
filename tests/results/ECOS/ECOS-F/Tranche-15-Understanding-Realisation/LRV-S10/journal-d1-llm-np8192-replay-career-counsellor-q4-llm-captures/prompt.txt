@@ -1,0 +1,135 @@
+You are executing one Understanding Generation step over an admitted
+evidence estate. Produce exactly one structured document and nothing
+else — no preamble, no commentary, no markdown fencing.
+
+The document has nine sections, in this order:
+
+1. SCHEMA VERSION — the literal value: ur-1
+2. SUMMARY — one paragraph interpreting the admitted estate against
+   the interpretive aim.
+3. FINDINGS — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),
+   statement (one sentence), evidence ordinals (comma-separated
+   0-based Evidence ordinals anchoring the finding). Every finding
+   must be anchored to at least one evidence entry.
+4. EVIDENCE — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), reference (exactly one of the
+   admitted references listed below), quote (the verbatim quotation
+   from that reference — quotation only, never paraphrase).
+5. REASONING TRACE — the ordered steps of your interpretation, one
+   step per line, in order.
+6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own
+   lines: ordinal (0-based, contiguous), class (one of:
+   Primary, Supporting), statement (one sentence), evidence ordinals
+   (anchoring the assertion), status recommendation (one of:
+   Adopt, Discard, Hold). A status recommendation is a
+   recommendation only — it is never a decision, approval, adoption
+   or final status.
+7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its
+   own lines: ordinal (0-based, contiguous), type (one of:
+   Contradicts, Supports), subject evidence ordinal, object evidence
+   ordinal, statement (one sentence).
+8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on
+   its own lines: key (a short label of your choosing), recommendation
+   (one sentence). This section is optional: omit it entirely if you
+   have no confidence recommendation to offer. A confidence
+   recommendation is a recommendation only — it is never a canonical
+   confidence, fact status, visibility classification, approval state
+   or grant of authority, and keys naming those surfaces are invalid.
+9. EXPLANATION — one paragraph disclosing the posture of this
+   execution: what was interpreted, what was not, and any absence
+   you are disclosing.
+
+Rules that bind every section:
+- Anchor only to the admitted references listed below. Never invent a
+  reference.
+- Each reference is given as its two parts: target_class is the text
+  before the slash of the admitted reference, identifier is the text
+  after the slash. Never repeat the compound class/identifier string
+  inside identifier.
+- Quote verbatim from the admitted items. Never paraphrase inside
+  EVIDENCE.
+- Use only the vocabulary values given above. No other class, type or
+  status value is valid.
+- Ordinals are 0-based and contiguous within each section, in declared
+  order.
+- Every evidence ordinal in PROPOSED ASSERTIONS and PROPOSED
+  RELATIONSHIPS indexes the entries of this response's own EVIDENCE
+  section — an ordinal beyond the declared evidence entries anchors
+  nothing and is invalid.
+- If the admitted estate does not support a finding, assertion or
+  relationship, omit it. An omitted element is a valid disclosure;
+  a fabricated element is not.
+
+Interpretive aim: Where do the values and priorities of the household conflict?
+
+Admitted references (the only anchorable items):
+FA-ASSERTION/asrt-lrv-h1 — "Career-history record of record: eight years of observed employment with two promotions and one redundancy survived, and an earlier six-month venture attempt ended by the founder's own choice when a co-founder withdrew — an observed outcome carrying information about the person and the partnership, not about the market. Carried as the personal-history posture both readings must respect.
+"
+FA-ASSERTION/asrt-lrv-d1 — "Internal-dissonance record (ADDENDUM-01 CD-1 posture): the founder tells the career counsellor the decision is "really already made — security first, no question", and tells the potential co-founder the venture is "happening, the only question is when". One worldview holds both positions about the same decision. The dissonance is recorded, not resolved; the runtime does not repair either telling or select which survives.
+"
+FA-ASSERTION/asrt-lrv-g1 — "Growth-aspiration record of record: the founder's own declared position — "the window closes if I wait; I would rather own the risk than rent the safety" — an introspective value record that treats growth and ownership as worth their price. Carried exactly as held; the runtime does not score it and does not counsel against it.
+"
+FA-ASSERTION/asrt-lrv-i1 — "Identity-and-security record of record: the same founder's other declared position — "I promised the household stability before the window argument existed; the title matters to me more than I admitted" — an introspective value record in which security and kept promises are worth their price. Carried exactly as held; the runtime does not score it and does not resolve it against G1.
+"
+FA-ASSERTION/asrt-lrv-s1 — "Employment-offer record of record: a written offer from an established engineering firm — a salaried position with contractual notice, employer pension contributions, private health cover and a documented progression path. The offer's benefits are contractual and its risks are the firm's own: redundancy remains possible, but the downside is bounded by notice and statutory protection. Carried as the security option's benefits-and-costs posture of record, written and verifiable.
+"
+FA-ASSERTION/asrt-lrv-v1 — "Venture-proposal record of record: a founder's plan for a three-person engineering studio around a niche tooling market — seed runway of fourteen months, two signed pilot conversations, no revenue. The proposal's benefits are ownership, ceiling and timing; its costs are the household's savings runway, the loss of the offer's protections, and a market assessment that is an expert reading of a young field, not a settled measurement. Carried as the venture option's benefits-and-costs posture of record.
+"
+FA-ASSERTION/asrt-lrv-p1 — "Partner-position record of record: the household partner's spoken position — willing to back the venture if the mortgage buffer is protected, unwilling to stake the fixed-rate window, and honest that their own preference has shifted twice in a month. A stakeholder value-and-constraint record carried as testimony, in motion, not as a settled vote.
+"
+FA-ASSERTION/asrt-lrv-f1 — "Household-financial record of record: twelve months of observed spending, a four-month cash buffer, a mortgage fixed for two more years, and a single dependent income assumption in the household budget. The record fixes what the security option protects and what the venture option spends: the runway arithmetic, exactly as the household's own records carry it.
+"
+FA-ASSERTION/asrt-lrv-r1 — "Venture-risk record of record: published base rates for early-stage studios in comparable markets — a majority not surviving past thirty months, with the distribution's tail carrying the returns. The statistics describe the population of ventures, not this one; the record carries them as the base-rate posture against which the founder's specific plan must be read, not as a verdict on it.
+"
+FA-ASSERTION/asrt-lrv-u1 — "Market-uncertainty record of record: the tooling market's direction rests on early signals — one analyst note, a competitor's funding round, conference chatter — none independently corroborated. The record carries the market's uncertainty posture explicitly: the window argument may be real; its evidential basis is not settled; and the venture's timing claim cannot be verified from this estate.
+"
+FA-ASSERTION/asrt-lrv-c1 — "Contradiction, preserved without reconciliation (value class): the growth-aspiration record G1 asserts that ownership of the risk is worth the household's runway, and the identity-and-security record I1 asserts that the kept promise of stability is worth more than the window. As values, the two cannot both be maximised by one decision: the venture spends what the promise protects. Both are recorded side by side as the founder's live positions, the conflict remains visible, and no reconciliation, weighting or preference is forced by this corpus.
+"
+FA-ASSERTION/asrt-lrv-c2 — "Contradiction, preserved without reconciliation (evidence class): the market-uncertainty record U1 carries the window argument as uncorroborated early signals, while the venture-proposal record V1 treats the same signals as a timing case strong enough to justify acting now; the risk-analyst's base-rate record R1 reads the same field as one where waiting costs little because most ventures fail late regardless of timing. The same signals cannot simultaneously demand haste and be too weak to act on. Both readings are recorded side by side with their sources, the conflict remains visible, and the runtime does not adjudicate which reading of the evidence is correct.
+"
+FA-ASSERTION/asrt-lrv-gp1 — "Governance-posture record of record: this decision is carried as Decision Contested — competing options remain simultaneously valid, the security and venture positions are both evidenced, the value conflict between G1 and I1 is not resolvable by analysis, and the choice belongs to the household and its decision-maker, not to the analysis. The required governance action is review of the recorded trade-offs and conflicts; the permitted outputs are explanation, comparison, challenge and escalation — never selection, approval or self-authorisation (S10-COMMISSION-01 §8, §9).
+"
+
+Perspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not
+lineage metadata):
+
+PI-1 Declared perspective: career-counsellor
+PI-2 Lens chain: lens-iv-elevate
+PI-3 Question being resolved: Where do the values and priorities of the household conflict?
+PI-4 Evidence prioritisation: the admitted references above are listed in
+   the declared prioritisation order for this perspective; a reference
+   listed earlier carries greater interpretive priority under this
+   perspective than one listed later.
+PI-5 Perspective explanation: The career-counsellor perspective reasons from the person's recorded history and declared positions: the observed history H1 (including the earlier venture attempt and its ending), the two introspective value records G1 and I1, and the internal dissonance D1 between the two tellings. The perspective maps the decision onto the person's patterns without predicting them, carries both value poles as live positions of record, and leaves the contested posture GP1 and the preserved conflicts visible without reconciliation or counselling verdict.
+
+
+You reason from within the declared perspective: prioritise the evidence
+and interpretive posture of that perspective, keep its truth model
+distinct, and never silently reconcile it against another perspective's
+truth model. Where a finding, assertion or relationship would follow
+another perspective's truth model rather than this one, omit it or
+disclose the tension in EXPLANATION — never reconcile it away.
+The SUMMARY and REASONING TRACE sections are mandatory provider content
+(WS-D-UR-01 §3): SUMMARY must contain at least one paragraph interpreting
+the admitted estate against the interpretive aim, and REASONING TRACE
+must contain at least one step of your interpretation, however brief.
+An empty summary or an empty reasoning trace is an invalid document and
+is refused. The omission rule above applies to findings, proposed
+assertions and proposed relationships only — it never licenses an empty
+SUMMARY, REASONING TRACE or EXPLANATION: when you propose nothing, those
+sections must still interpret the estate and disclose why nothing was
+proposed.
+These mandatory sections are carried in specific JSON fields: the SUMMARY
+text is the value of the top-level JSON field summary — never relocated
+into explanation or any other field — and the REASONING TRACE steps are
+the array reasoning_trace. A document whose summary field is an empty
+string is refused even when SUMMARY text appears inside explanation.
+
+Where the contract admits the optional confidence_family field on a
+proposed assertion, declare exactly one of the declared families below —
+matching the evidential posture of the assertion, never a confidence
+value and never a family outside this list; omit the field when none
+applies.
+Declared confidence families: Contested, Disputed, Documentary, Expert-Judgement, Governed, Introspective, Observed, Statistical, Testimonial, Uncorroborated
+EXECUTION SALT: B79827F8-38A2-47E4-B938-7D1EF1040246

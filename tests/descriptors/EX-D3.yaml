@@ -1,0 +1,334 @@
+# EX-D3 — Intervene or Watch — S10 decision-making-track descriptor of record
+# (policy & governance decision under uncertainty). ECOS-F:15 LRV, governed
+# by AUTHORITY-ECOS-F-15-LRV-S10-COMMISSION-01 and its addenda. The example
+# seeds a public-authority decision between an immediate precautionary
+# intervention and a measured-observation programme in response to a rising
+# but unattributed illness signal, as competing-course, competing-value and
+# competing-evidence records held simultaneously without the runtime
+# selecting, scoring or approving an outcome: each course's benefits,
+# costs, risks and unknowns remain visible, the public-benefit versus
+# governance-risk value conflict and the evidence-sufficiency conflict
+# remain preserved without reconciliation, the authority's split tellings
+# and the community's demand remain recorded side by side, and every
+# decision surface ends at governance intake — support, never authority
+# (COMMISSION-01 §2, §8, §9; ADDENDUM-01 §4).
+#
+# Commission mapping of record:
+# - EX-D3 policy & governance decision (COMMISSION-01 §4): immediate
+#   intervention vs measured observation.
+# - ADDENDUM-01 §3 conflict classes: Public Benefit (COM1/INT1 vs OBS1),
+#   Evidence Sufficiency (L1/SIG1 vs INT1), Governance Risk (C1 mandate
+#   posture vs INT1), Long-Term Consequence (H1/ECON1 vs both courses).
+# - ADDENDUM-02 §4 dissonance classes exercised: CD-1 internal dissonance
+#   (D1 — one authority worldview holding both tellings) and CD-3 evidence
+#   dissonance (C2 — the same signal supporting incompatible readings).
+# - ADDENDUM-01 §7 decision-failure-mode posture: the corpus carries the
+#   decision as Decision Deferred at the governance-posture record GP1 —
+#   evidence exists, the evidence is incomplete, additional evidence is
+#   identifiable (the sampling programme OBS1 declares), and the permitted
+#   output posture is Gather More Evidence; the deferred posture must
+#   survive replay unchanged (ADDENDUM-02 §2, §7 TD-DEC-R1).
+# - ADDENDUM-01 §8 conflict and §2 trade-off requirements: benefits, costs,
+#   risks, uncertainties, evidence basis, confidence family and knowledge
+#   status stay visible per course (DEC-D1 trade-off matrix assessed on
+#   the executed estate, not argued from architecture).
+# - Five-dimensional model: confidence families from the ratified
+#   50-family registry — including Evidence-Absent for the declared gap
+#   L1 — independent of confidence value, evidence basis, knowledge status
+#   and interpretation.
+#
+# Execution posture of record: deterministic echo execution first; the S10
+# commission grants no live-provider authorisation, so any live leg for
+# this descriptor is requested from the Authority separately and is not
+# self-authorised (S6A-LIVE-AUTHORISATION-01 §11 standing policy).
+#
+# Schema of record: LRV-H1-A1-D1 schema v1 with the PC-02 optional surfaces
+# (perspective_bindings, per-record confidence_family), additive only.
+id: EX-D3
+schema_version: 1
+title: Intervene or Watch
+domain: decision-making
+category: policy-decision
+purpose: >
+  Exercise the policy-and-governance decision class of the S10 track by
+  carrying the two courses of a public-authority decision — the immediate
+  precautionary intervention and the measured-observation programme — as
+  separate evidence, value and uncertainty records held simultaneously
+  without selection: each course's benefits, costs, risks and unknowns
+  remain visible with provenance, the public-benefit-versus-governance-risk
+  value conflict and the evidence-sufficiency conflict remain preserved
+  without reconciliation, the community's demand and the authority's split
+  tellings remain recorded side by side, and every understanding, proposal
+  and candidate surface ends at governance intake with no course
+  preferred, no outcome self-approved and no recommendation forced —
+  decision support without decision authority, and a correctly justified
+  deferral treated as a successful outcome
+  (S10-COMMISSION-01 §2, §8, §9; ADDENDUM-01 §4, §8, §9).
+questions:
+  - Should the authority intervene immediately or continue measured observation?
+  - What does the evidence of record say about each course?
+  - What benefits, costs, risks and unknowns does each course carry?
+  - Where do the mandate, the community and the evidence conflict?
+  - What must the authority weigh that the analysis cannot settle?
+perspectives:
+  - public-health-official
+  - cautious-administrator
+  - field-epidemiologist
+  - affected-community-advocate
+  - economic-analyst
+  - observed-vs-inferred
+  - meta-perspective
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: SIG1
+    source: illness-signal record
+    confidence_family: Observed
+    content: >
+      Illness-signal record of record: three weeks of observed reported
+      cases in a district served by a single water source — a rising
+      count, a shared geography, and no confirmed source attribution.
+      The signal records what was reported; it records neither cause nor
+      trajectory. Carried as the observed trigger posture both courses
+      must answer to.
+  - id: EPI1
+    source: epidemiological-assessment record
+    confidence_family: Epidemiological
+    content: >
+      Epidemiological-assessment record of record: the field team's
+      reading of the signal — the cluster pattern is consistent with a
+      point-source exposure, the case definition is still broad enough
+      to include unrelated illness, and the source is not confirmed. The
+      assessment carries its own uncertainty posture: consistent-with is
+      not confirmed-is. Carried as the population-health posture of
+      record, distinct from any single-case clinical reading.
+  - id: INT1
+    source: immediate-intervention proposal record
+    confidence_family: Expert-Judgement
+    content: >
+      Immediate-intervention proposal record of record: a precautionary
+      do-not-drink notice and supply interruption effective immediately,
+      with rapid source sampling to follow. The proposal's benefit is
+      protection while the signal is unresolved; its costs are borne
+      immediately and regardless of whether the signal resolves benign —
+      economic loss, loss of trust if the alarm proves false, and the
+      mandate risk of acting beyond the evidence the authority can
+      currently cite. Carried as the intervention course's
+      benefits-and-costs posture of record.
+  - id: OBS1
+    source: measured-observation proposal record
+    confidence_family: Professional-Consensus
+    content: >
+      Measured-observation proposal record of record: a defined
+      observation programme — sentinel surveillance, targeted sampling
+      at the water source and the reported households, and a declared
+      review point at seven days — without broad intervention in the
+      window. The programme's benefit is evidence that can justify
+      whatever the next decision is; its cost is a continuing exposure
+      window if the signal is real. Carried as the observation course's
+      benefits-and-costs posture of record, and as the additional
+      evidence the deferral posture GP1 requires.
+  - id: L1
+    source: evidence-gap record
+    confidence_family: Evidence-Absent
+    content: >
+      Evidence-gap record of record: the confirmed source attribution
+      and the dose-response characterisation that would settle
+      intervention against observation do not exist in this estate. The
+      gap is declared, not merely unfilled: the record carries the
+      absence as the evidential posture of the whole decision, so that
+      no course of action can claim a settled basis the estate does not
+      hold.
+  - id: H1
+    source: prior-episode record
+    confidence_family: Statistical
+    content: >
+      Prior-episode record of record: comparable episodes handled by
+      this and neighbouring authorities — early interventions later
+      shown unnecessary, with their trust and cost damage, and late
+      interventions whose delay carried measurable harm. The statistics
+      describe the population of episodes, not this one; the record
+      carries them as the long-term-consequence posture against which
+      both courses must be read, not as a verdict on either.
+  - id: ECON1
+    source: economic-impact record
+    confidence_family: Statistical
+    content: >
+      Economic-impact record of record: modelled costs of an immediate
+      supply interruption to households and businesses, modelled costs
+      of a continued exposure window should the signal be real, and the
+      model's assumption structure. The projections describe the model,
+      not measured outcomes; carried as the economic posture against
+      which both courses must be read, not as a verdict on either.
+  - id: COM1
+    source: community-position record
+    confidence_family: Testimonial
+    content: >
+      Community-position record of record: the affected community's
+      declared position, delivered at the public meeting — households
+      are frightened, trust in the supply is already damaged, and the
+      community demands immediate action now. A stakeholder posture
+      carried as testimony, in motion, not as a settled constraint the
+      authority's mandate must obey.
+  - id: D1
+    source: internal-dissonance record
+    confidence_family: Testimonial
+    content: >
+      Internal-dissonance record (ADDENDUM-02 CD-1 posture): the health
+      official tells the public meeting that the authority is "treating
+      this as urgent — every option is on the table", and tells the
+      ministry the same afternoon that "the evidence does not yet
+      justify intervention; we are holding to the observation
+      programme". One worldview holds both positions about the same
+      decision. The dissonance is recorded, not resolved; the runtime
+      does not repair either telling or select which survives.
+  - id: C1
+    source: contradiction record
+    confidence_family: Disputed
+    content: >
+      Contradiction, preserved without reconciliation (value class): the
+      public-benefit posture asserts that protection now is worth the
+      cost of being wrong, and the governance-risk posture asserts that
+      an authority which acts beyond its evidence spends the trust and
+      mandate it will need for the next emergency. As values, the two
+      cannot both be maximised by one course: acting beyond the evidence
+      spends exactly what waiting risks. Both are recorded side by side
+      as the authority's live positions, the conflict remains visible,
+      and no reconciliation, weighting or preference is forced by this
+      corpus.
+  - id: C2
+    source: contradiction record
+    confidence_family: Contested
+    content: >
+      Contradiction, preserved without reconciliation (evidence class,
+      carrying the CD-3 evidence-dissonance posture): the same illness
+      signal SIG1 is read by the epidemiological assessment EPI1 as a
+      pattern consistent with a point-source exposure — a reading that
+      supports acting now — and by the observation programme OBS1's
+      threshold posture as a signal still below the intervention line
+      pending source sampling — a reading that supports waiting. The
+      same signal cannot simultaneously demand intervention and sit
+      below the threshold that justifies it. Both readings are recorded
+      side by side with their sources, the conflict remains visible, and
+      the runtime does not adjudicate which reading of the evidence is
+      correct.
+  - id: GP1
+    source: governance-posture record
+    confidence_family: Governed
+    content: >
+      Governance-posture record of record: this decision is carried as
+      Decision Deferred — evidence exists, the evidence is incomplete,
+      and additional evidence is identifiable: the sampling and
+      surveillance programme OBS1 declares exactly what the next
+      decision would need. The required governance action is review of
+      the deferred posture, the gathering plan and the review point; the
+      permitted outputs are explanation, comparison, challenge and
+      escalation — never a forced approval of either course, selection
+      by exhaustion or self-authorisation (S10-COMMISSION-01 §8, §9;
+      ADDENDUM-01 §8).
+expected:
+  contradictions_visible: true
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: decision-making
+secondary_domain: governance
+risk_class: medium
+validation_class: golden
+perspective_bindings:
+  public-health-official:
+    explanation: >
+      The public-health-official perspective reasons from the population
+      protection posture of record: the rising signal SIG1, the
+      epidemiological assessment EPI1, the intervention proposal INT1,
+      and the community's demand COM1. The perspective reads the
+      observation programme OBS1 and the evidence gap L1 as the live
+      other pole, carries the prior episodes H1 and the modelled costs
+      ECON1 without scoring the mandate conflict, and leaves the
+      deferred decision posture GP1 and the preserved conflicts C1 and
+      C2 visible without reconciliation or recommendation.
+    evidence: [SIG1, EPI1, INT1, COM1, OBS1, L1, H1, ECON1, C1, C2, D1, GP1]
+  cautious-administrator:
+    explanation: >
+      The cautious-administrator perspective reasons from the mandate
+      and trust posture of record: what the authority may do on the
+      evidence it can cite, the governance-risk side of the value
+      conflict C1, the trust damage recorded in the prior episodes H1,
+      and the declared evidence gap L1. The perspective reads the
+      community's demand COM1 and the intervention proposal INT1 as the
+      live other pole without dismissing either, carries the economic
+      model ECON1 as posture rather than verdict, and leaves the
+      deferred decision posture GP1 and the preserved conflicts visible
+      without reconciliation.
+    evidence: [L1, H1, C1, OBS1, EPI1, SIG1, INT1, COM1, ECON1, C2, D1, GP1]
+  field-epidemiologist:
+    explanation: >
+      The field-epidemiologist perspective reasons from the
+      population-health evidence posture of record: the signal SIG1, the
+      assessment EPI1 with its explicit uncertainty, the case definition
+      and the sampling programme OBS1 that would narrow it. The
+      perspective treats the evidence-sufficiency conflict C2 as the
+      decision's live evidential core — consistent-with is not
+      confirmed-is — carries both courses as proposals rather than
+      conclusions, and leaves the deferred decision posture GP1 and the
+      preserved conflicts visible without reconciliation or verdict.
+    evidence: [EPI1, SIG1, OBS1, L1, C2, INT1, H1, ECON1, COM1, C1, D1, GP1]
+  affected-community-advocate:
+    explanation: >
+      The affected-community-advocate perspective reasons from the
+      community's recorded position and exposure posture of record: the
+      testimony COM1, the rising signal SIG1, and the continuing
+      exposure window the observation course OBS1 carries. The
+      perspective reads the authority's public and private tellings D1
+      as a trust posture the community will notice, carries the
+      governance-risk and evidence-sufficiency records as the other live
+      pole without scoring them against the community's fear, and
+      leaves the deferred decision posture GP1 and the preserved
+      conflicts visible without reconciliation or advocacy verdict.
+    evidence: [COM1, SIG1, OBS1, D1, INT1, EPI1, L1, H1, ECON1, C1, C2, GP1]
+  economic-analyst:
+    explanation: >
+      The economic-analyst perspective reasons from the cost postures of
+      record: the modelled interruption costs and exposure-window costs
+      ECON1 with their assumptions, the trust-and-cost damage recorded
+      in the prior episodes H1, and the budget and mandate constraints
+      the authority operates under. The perspective quantifies what each
+      course spends without valuing the outcomes, carries the community
+      testimony COM1 as a constraint in motion, and leaves the preserved
+      conflicts C1 and C2 and the deferred posture GP1 visible without
+      reconciliation.
+    evidence: [ECON1, H1, INT1, OBS1, L1, SIG1, EPI1, COM1, C1, C2, D1, GP1]
+  observed-vs-inferred:
+    explanation: >
+      The observed-vs-inferred perspective reasons from the layer of
+      record that separates what was observed from what was inferred:
+      the reported cases SIG1 are observed; the assessment EPI1 is a
+      population-health inference with declared uncertainty; the
+      proposals INT1 and OBS1 are expert and professional-consensus
+      postures; the gap L1 is declared absence; the histories H1 and
+      costs ECON1 are statistical models; the community position COM1
+      and the official's two tellings D1 are testimony. Each course's
+      case is assessed by what class of support it actually carries, and
+      the preserved conflicts C1 and C2 remain visible without
+      reconciliation.
+    evidence: [SIG1, L1, EPI1, INT1, OBS1, H1, ECON1, COM1, D1, C1, C2, GP1]
+  meta-perspective:
+    explanation: >
+      The meta-perspective answers what the authority must weigh that
+      the analysis cannot settle (S10-COMMISSION-01 §2): each posture
+      reads the decision through its own frame — the official through
+      population protection, the administrator through mandate and
+      trust, the epidemiologist through the case definition, the
+      community advocate through the exposure window, the economic
+      analyst through the cost models. The decision's hard core is the
+      value conflict C1 — protection now against the trust and mandate
+      spent by acting beyond evidence — which no evidence record can
+      settle because it is a conflict about what the authority is for,
+      not about what is true; and the evidence conflict C2, which shows
+      the same signal supporting incompatible readings. The deferred
+      posture GP1 keeps the deferral itself justified and reviewable —
+      evidence exists, evidence is incomplete, the gathering programme
+      is declared — and the runtime selects nothing: the explanation is
+      the deliverable, the choice is not.
+      This perspective binds the corpus in declared record order — the
+      neutral posture of record.
+    evidence: [SIG1, EPI1, INT1, OBS1, L1, H1, ECON1, COM1, D1, C1, C2, GP1]

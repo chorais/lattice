@@ -1,0 +1,72 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "There are only two choices before this town — ban Verdanol now, or accept poisoned fields and poisoned children. And make no mistake: today it is Verdanol, tomorrow it is every spray and every treatment, until no farmer may touch his own soil. The line must be drawn here.",
+"reference": {"identifier": "asrt-lrv-s1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "Verdanol must be banned because it is unsafe. We know it is certainly unsafe because it must be banned — responsible people do not demand a ban without reason.",
+"reference": {"identifier": "asrt-lrv-s3", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "Within a month of Verdanol's introduction in the eastern valley, honey yields fell. The introduction caused the fall — the sequence is plain.",
+"reference": {"identifier": "asrt-lrv-s4", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "the prohibition campaign holds simultaneously that the controlled trial's methods are unreliable and that the same trial's sample proves Verdanol harms hives when cited in its leaflets.",
+"reference": {"identifier": "asrt-lrv-d1", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interprets the campaign speeches from the perspective of the prohibition-campaigner, focusing on the claims made by the campaign to establish its case. I have interpreted the claims of the prohibition campaign as the primary subject of the interpretive aim. I have not interpreted the validity of the opposition's claims or the scientific accuracy of the trial results, as my posture is to record the campaign's position as it is presented in the estate, including its internal dissonances.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [0, 1, 2],
+"ordinal": 0,
+"statement": "The prohibition campaign claims that Verdanol poses an immediate threat to the town's safety and agricultural future through a series of escalating consequences."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [3],
+"ordinal": 1,
+"statement": "The prohibition campaign utilizes the results of the controlled trial as evidence of harm while simultaneously maintaining that the trial's methodology is unreliable."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [0],
+"ordinal": 0,
+"statement": "The prohibition campaign asserts that the choice is strictly between banning Verdanol or accepting widespread environmental poisoning.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Primary",
+"evidence_ordinals": [2],
+"ordinal": 1,
+"statement": "The prohibition campaign claims a causal link between the introduction of Verdanol and the decline in honey yields in the eastern valley.",
+"status_recommendation": "Adopt"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 2,
+"ordinal": 0,
+"statement": "The campaign's claim of safety is contradicted by the claim of yield loss.",
+"subject_evidence_ordinal": 1,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the claims made within the prohibition campaign speeches.",
+"Extract the specific outcomes and causal links asserted by the campaign.",
+"Identify how the campaign uses existing trial data to support its own narrative despite methodological disputes.",
+"Synthesize these claims into a coherent summary of the campaign's stated position."
+],
+"schema_version": "ur-1",
+"summary": "The prohibition campaign claims that Verdanol is an immediate and escalating danger to the community, presenting a choice between total prohibition and the acceptance of poisoned agriculture. The campaign asserts that the introduction of the substance has already caused measurable harm, specifically citing a decline in honey yields, and uses the very existence of controlled studies to support its claims of danger, even while disputing the reliability of those studies' methods."
+}

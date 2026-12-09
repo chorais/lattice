@@ -1,0 +1,93 @@
+{
+  "project": "lattice",
+  "audit_commission": "DOCS-AUDIT-01",
+  "audited_at": "2026-12-09",
+  "auditor": "docs-audit",
+  "generator_version": "DOCS-AUDIT-SKILL-01",
+  "evidence_base": {
+    "discovery_pass": "DOCS-DISCOVER-03",
+    "baseline_pass": "DOCS-DISCOVER-02",
+    "lattice_revision": "eceb3014ab9d0892de714928a1c3dc0753571627",
+    "baseline_lattice_revision": "55c975954eb8d2247938973a74c2a40b26cb5e81",
+    "chorais_revision": "611318a8f8cca3e31c86311977f42327e6c70b5f",
+    "website_revision": "e0da87ea314a877a6459a36f1c4201e005c30715",
+    "generated_site_pages": 2314
+  },
+  "overall_health": 58,
+  "health_scores": {
+    "concept_health": 68,
+    "graph_health": 42,
+    "audience_health": 61,
+    "story_health": 30,
+    "truthfulness_health": 88,
+    "overall_health": 58,
+    "qualification": "Advisory 0-100 scores; observations in the domain reports take precedence over scores."
+  },
+  "critical_findings": 0,
+  "high_findings": 2,
+  "medium_findings": 5,
+  "low_findings": 4,
+  "info_findings": 3,
+  "findings_summary": {
+    "high": [
+      "Relationship stagnation: 9 explicit relationships unchanged while nodes grew 103 -> 154; 44 orphans (28.6%) including protected Topology/Tension and core concepts; docs-graph cannot build a meaningful connected graph from current evidence",
+      "Zero complete project narratives: 9 Candidate stories, no concept meets the 3-story minimum; LRV story authority status Unknown (no AUTHORITY record for LRV-S10 in Chorais)"
+    ],
+    "medium": [
+      "Eight Missing definitions (Topology, Cluster, Narrative, Tension, Resolution, Belief, Signal, Consensus), three passes old",
+      "21 d3- interview records unreconciled into candidate programmes",
+      "Audience goals Unknown for all nine audiences; Executive/Team Lead/Individual associations thin",
+      "WS-F/WS-S Not Started (Future Direction) posture must be maintained in every regeneration until programme Authority starts those workstreams",
+      "LRV-S10 authority gap couples story coverage and truthfulness domains"
+    ],
+    "low": [
+      "Unestablished reference categories (incl. Not Started WS-F/WS-S) not surfaced on the reference index",
+      "Invariant line 41 design-concerns/lattice/ residual unresolved",
+      "8 Candidate concepts and 11 Candidate patterns at promotion risk if lifecycle states are not rendered",
+      "15 concepts without any pattern/story/journey participation"
+    ],
+    "info": [
+      "Concepts remain primary over reference content (978 vs 709 average words per page)",
+      "Pattern growth (+42%) tracked concept growth (+53%); no pattern explosion or redundancy",
+      "Evidence corpus dominance (2,144 source pages) is by design under the generation contract"
+    ]
+  },
+  "longitudinal": {
+    "comparison_base": "DOCS-DISCOVER-02 at lattice 55c9759",
+    "concepts": [38, 58],
+    "patterns": [19, 27],
+    "journeys": [11, 17],
+    "stories": [7, 9],
+    "reference_surfaces": [25, 43],
+    "direct_excerpts": [62, 72],
+    "interview_candidates": [72, 93],
+    "explicit_relationships": [9, 9],
+    "graph_orphans": [24, 44],
+    "definition_drift": 0,
+    "diagnosis": "Healthy anchored evidence growth with connective stagnation (relationships, narratives, audience goals unchanged in kind); expected shape of an implementation-heavy programme phase, not decay"
+  },
+  "programme_context_recorded": {
+    "ws_f": "Not Started (Future Direction)",
+    "ws_s": "Not Started (Future Direction)",
+    "posture": "Standalone completeness before mesh and server needs"
+  },
+  "reports": [
+    "concept-stability-audit.md",
+    "graph-health-audit.md",
+    "documentation-debt-report.md",
+    "audience-health-report.md",
+    "story-coverage-report.md",
+    "pattern-coverage-report.md",
+    "reference-pressure-report.md",
+    "truthfulness-audit.md",
+    "interview-debt-report.md",
+    "audit-summary.md"
+  ],
+  "mutations": {
+    "content_modified": false,
+    "definitions_created": false,
+    "authority_acts_performed": false,
+    "skills_executed": false,
+    "runtime_tests_executed": false
+  }
+}

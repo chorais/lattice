@@ -1,0 +1,43 @@
+{
+"evidence": [
+{"ordinal": 0, "quote": "Gambler belief of record: \"Five reds have run in a row. Black is overdue — the table owes me. The wheel cannot keep landing red; the streak has to break, so black is the better bet now.\"", "reference": {"identifier": "asrt-lrv-g1", "target_class": "FA-ASSERTION"}},
+{"ordinal": 1, "quote": "Hot-hand belief of record: \"Marcus has scored five times in a row. He is hot tonight — the touch is on him. Keep feeding him the ball; his next shot is the surest thing on the floor.\"", "reference": {"identifier": "asrt-lrv-h1", "target_class": "FA-ASSERTION"}},
+{"ordinal": 2, "quote": "Conjunction argument of record: participants assessing a profile — Linda, outspoken, philosophy graduate, social-justice campaigner — consistently rank \"Linda is a feminist bank teller\" as more likely than \"Linda is a bank teller\".", "reference": {"identifier": "asrt-lrv-p1", "target_class": "FA-ASSERTION"}},
+{"ordinal": 3, "quote": "\"The laboratory match probability is one in a million. One in a million — therefore the accused is almost certainly the source, and only a fools' court would doubt it.\"", "reference": {"identifier": "asrt-lrv-p2", "target_class": "FA-ASSERTION"}},
+{"ordinal": 4, "quote": "\"The screen detects the condition in ninety-nine of every hundred carriers. You tested positive — therefore there is a ninety-nine per cent chance you carry it.\"", "reference": {"identifier": "asrt-lrv-p3", "target_class": "FA-ASSERTION"}},
+{"ordinal": 5, "quote": "Bookmaker practice of record: the professional prices every event independently, builds the margin into the odds, and expects the return to come from the volume of priced events rather than from any single table's history — no table \"owes\" anything, and no shooter's run changes tomorrow's price.", "reference": {"identifier": "asrt-lrv-b1", "target_class": "FA-ASSERTION"}},
+{"ordinal": 6, "quote": "Probability theorem record of record: successive trials of a fair wheel are independent — no outcome carries information about the next; the law of large numbers stabilises long-run frequencies without any short-run correction mechanism; the probability of a conjunction never exceeds the probability of its conjuncts, P(A ∧ B) ≤ P(A) and ≤ P(B); and Bayes' theorem separates P(E|H) from P(H|E), with the condition's prior entering the posterior.", "reference": {"identifier": "asrt-lrv-t1", "target_class": "FA-ASSERTION"}},
+{"ordinal": 7, "quote": "Internal dissonance record (ADDENDUM-01 CD-1): the gambler explains to a companion, accurately, that \"every spin is independent — the wheel has no memory, the maths is settled\" — and in the same hour stakes heavily on black because black is due.", "reference": {"identifier": "asrt-lrv-d1", "target_class": "FA-ASSERTION"}},
+{"ordinal": 8, "quote": "Behavioural dissonance record (ADDENDUM-01 CD-4): the gambler declares the odds understood — \"I know the wheel doesn't remember; I've read the mathematics\" — while the floor's record shows the stakes rising after every red run, on the \"due\" black, and on the \"hot\" shooter.", "reference": {"identifier": "asrt-lrv-d4", "target_class": "FA-ASSERTION"}},
+{"ordinal": 9, "quote": "Contradiction, preserved without reconciliation (ADDENDUM-01 belief class): the gambler's belief G1 asserts that black is due and the better bet after five reds; the theorem estate T1 carries the independence of successive trials, under which no outcome is due and the next spin's probability is unchanged.", "reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}},
+{"ordinal": 10, "quote": "Contradiction, preserved without reconciliation (ADDENDUM-01 knowledge class): the conjunction argument P1 ranks \"feminist bank teller\" above \"bank teller\" in probability; the theorem estate T1 carries P(A ∧ B) ≤ P(A), under which the conjunction can never exceed its conjunct.", "reference": {"identifier": "asrt-lrv-c2", "target_class": "FA-ASSERTION"}}
+],
+"explanation": "The execution interpreted the conflict between gambler heuristics (gambler's fallacy, hot-hand, conjunction fallacy) and the mathematical theorem estate (independence, P(A ∧ B) ≤ P(A), Bayes' theorem). It specifically identified the dissonance between the gambler's stated knowledge and their observed betting behavior. The execution did not resolve these contradictions, as the estate explicitly preserves them side-by-side. No external data or external adjudications were used.",
+"findings": [
+{"class": "Structural", "evidence_ordinals": [6, 9], "ordinal": 0, "statement": "The theorem estate establishes that successive trials are independent, directly contradicting the gambler's belief that a streak creates a debt."},
+{"class": "Anomaly", "evidence_ordinals": [7, 8], "ordinal": 1, "statement": "The gambler exhibits internal and behavioral dissonance by claiming to understand independence while betting on 'due' outcomes."},
+{"class": "Procedural", "evidence_ordinals": [5], "ordinal": 2, "statement": "The professional bookmaker posture treats every event independently and ignores table history for pricing."}
+],
+"proposed_assertions": [
+{"class": "Primary", "evidence_ordinals": [6], "ordinal": 0, "statement": "The mathematical theorem estate dictates that the probability of the next spin is independent of previous outcomes.", "status_recommendation": "Adopt"},
+{"class": "Primary", "evidence_ordinals": [5], "ordinal": 1, "statement": "The professional posture is to price events independently without regard for short-run streaks.", "status_recommendation": "Adopt"},
+{"class": "Supporting", "evidence_ordinals": [0, 1], "ordinal": 2, "statement": "The gambler's beliefs regarding 'due' outcomes and 'hot' hands are identified as fallacies.", "status_recommendation": "Hold"},
+{"class": "Supporting", "evidence_ordinals": [7, 8], "ordinal": 3, "statement": "The gambler's behavior contradicts their stated understanding of the mathematics.", "status_recommendation": "Hold"}
+],
+"proposed_relationships": [
+{"object_evidence_ordinal": 9, "ordinal": 0, "statement": "The gambler's belief in 'due' outcomes contradicts the independence of trials.", "subject_evidence_ordinal": 0, "type": "Contradicts"},
+{"object_evidence_ordinal": 6, "ordinal": 1, "statement": "The bookmaker's practice supports the mathematical theorem of independence.", "subject_evidence_ordinal": 5, "type": "Supports"}
+],
+"reasoning_trace": [
+"Identify the gambler's belief in 'due' outcomes (asrt-lrv-g1).",
+"Identify the gambler's belief in 'hot' hands (asrt-lrv-h1).",
+"Identify the mathematical theorem estate of independence (asrt-lrv-t1).",
+"Identify the professional bookmaker posture of independent pricing (asrt-lrv-b1).",
+"Observe the recorded dissonance between the gambler's stated knowledge and their betting behavior (asrt-lrv-d1, asrt-lrv-d4).",
+"Compare the gambler's belief (G1) against the theorem estate (T1) to identify the contradiction (asrt-lrv-c1).",
+"Synthesize the interpretive aim: The gambler's beliefs are fallacies, while the theorem and bookmaker practices represent the mathematical and professional reality.",
+"Determine that the gambler's actions are driven by fallacies despite their stated knowledge."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate reveals a fundamental conflict between the gambler's subjective beliefs—specifically the gambler's fallacy and the hot-hand fallacy—and the objective mathematical theorem estate. While the gambler claims to understand that spins are independent, their behavior shows a persistent reliance on the belief that streaks create 'debts' or 'momentum.' The professional bookmaker posture aligns with the mathematical theorem, treating every event independently. Therefore, the gambler's actions at the table are driven by cognitive fallacies that contradict both the mathematics of record and their own stated knowledge."
+}

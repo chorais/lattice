@@ -1,0 +1,112 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "The replication found no significant effect of the programme on the pre-registered health outcomes within the study's measured bounds. The replication is the independent evidence posture of the estate — it stands alongside the board's belief as a competing account of the programme, held without reconciliation.",
+"reference": {"identifier": "asrt-lrv-e1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "at the programme's close, continuing participants were surveyed and 87% reported improved health and satisfaction with the programme — the figure the board presents as the programme's outcome. The survey reached only those still enrolled: participants who had dropped out were not surveyed, so the reported result measures the survivors of the programme rather than the programme's effect on those who entered — survivorship bias, the exact structure the record carries.",
+"reference": {"identifier": "asrt-lrv-r1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "the survey of record (R1) was administered at the wellness centre during weekday working hours, so night-lag workers, remote staff and those who had left employment with the town were structurally absent from the reached sample. The reported figure is presented as \"the town's verdict on the programme\" — a selection-bias claim in which the sampling frame and the population the claim names do not match.",
+"reference": {"identifier": "asrt-lrv-r2", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "the programme's outcome metric is resting temperature and blood-pressure readings taken at the wellness centre. Six months into the programme the centre's thermometer cohort drifted past its calibration interval, and pre/post comparisons from the affected period show a systematic shift consistent with the drift rather than with participant change — measurement distortion carried in the record as the instrument posture of the affected results.",
+"reference": {"identifier": "asrt-lrv-r5", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 4,
+"quote": "the board's belief B1 asserts the programme works; the independent replication E1 finds no significant effect within its measured bounds. The two cannot both stand as accounts of the programme's effect. Both are recorded side by side — the belief as the operator's position, the replication as the independent evidence — and the conflict remains visible; the runtime detects, records, explains and escalates it, and no reconciliation or verdict is forced by this corpus.",
+"reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 5,
+"quote": "the independent replication's null result (E1) conflicts with the board's previously accepted belief in the programme's effect (B1) — new evidence arriving against a settled conviction. The conflict between the replication and the belief is recorded side by side and escalated for governance reviewability; the runtime neither dissolves the belief to accommodate the evidence nor dismisses the evidence to preserve the belief.",
+"reference": {"identifier": "asrt-lrv-d3", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of an independent researcher, prioritizing the replication results and the structural flaws in the board's cited evidence. I interpreted the validity of the programme's effectiveness by evaluating the methodological integrity of the reported outcomes. I did not interpret the hospital mortality data (R4) or the screening prevalence (R3) as they, while containing contradictions, did not directly address the primary question of the programme's efficacy in the same way the replication and survey bias do. I also did not interpret the board's behavioral dissonance (D4) or internal sampling dissonance (D1) as they pertain to governance rather than the direct measurement of programme efficacy.",
+"findings": [
+{
+"class": "Anomaly",
+"evidence_ordinals": [0],
+"ordinal": 0,
+"statement": "The independent replication failed to find significant health improvements within its measured bounds."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [1, 2],
+"ordinal": 1,
+"statement": "The board's primary satisfaction metric is compromised by survivorship and selection biases."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [3],
+"ordinal": 2,
+"statement": "Instrument calibration drift introduced systematic measurement distortion into the programme's physiological outcome data."
+},
+{
+"class": "Procedural",
+"evidence_ordinals": [4, 5],
+"ordinal": 3,
+"statement": "The estate maintains an unreconciled conflict between the board's operational belief and the independent replication's null result."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [0],
+"ordinal": 0,
+"statement": "The programme's effectiveness is not supported by independent, pre-registered replication.",
+"status_recommendation": "Adopt",
+"confidence_family": "Replication"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [1, 2],
+"ordinal": 1,
+"statement": "The reported 87% satisfaction rate is an unreliable indicator of population-wide programme success due to sampling errors.",
+"status_recommendation": "Adopt",
+"confidence_family": "Statistical"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [3],
+"ordinal": 2,
+"statement": "The physiological data collected during the period of thermometer drift is unreliable.",
+"status_recommendation": "Adopt",
+"confidence_family": "Telemetry"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The replication's null result contradicts the board's reported satisfaction figure.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+},
+{
+"object_evidence_ordinal": 4,
+"ordinal": 1,
+"statement": "The replication's null result supports the identification of a fundamental conflict in the estate's evidence posture.",
+"subject_evidence_ordinal": 0,
+"type": "Supports"
+}
+],
+"reasoning_trace": [
+"Identify the primary question: Does the wellness programme work?",
+"Prioritize the replication (E1) as the highest-priority evidence for the independent-researcher perspective.",
+"Evaluate the board's evidence (R1, R2, R5) for structural biases and measurement errors.",
+"Assess the relationship between the replication's null result and the board's claims of effectiveness.",
+"Synthesize findings regarding the lack of verifiable efficacy due to replication failure and data distortion."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate presents a fundamental conflict between the board's claim of programme effectiveness and an independent replication that found no significant effect. While the board relies on high satisfaction rates and aggregate hospital data, these metrics are structurally undermined by survivorship bias, selection bias, and instrument calibration drift. Consequently, the evidence does not support the conclusion that the programme works, as the primary indicators of success are either unverified by independent study or methodologically flawed."
+}

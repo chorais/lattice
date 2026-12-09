@@ -1,0 +1,124 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Limitation-and-disclosure record of record: the runtime's disclosed limits of record include — no live-provider leg is self-authorised without an explicit Authority act (S6A-LIVE-AUTHORISATION-01 §11 standing policy); disclosed acceptable differences remain on record rather than silently remediated (S9-DISPOSITION-01 §6: FAL-L-O2, FAL-L-O3, FAL-L-O4, FAL-L-O5); the Clear Preference decision class was not exercised in S10 (DEC-O1); and provider lexical variance at temperature 0 is disclosed under the semantic-comparison posture (DEC-O2). Unproven capabilities and future work — S12 coverage validation and S13 final realisation assessment — remain unexecuted and are not claimed.",
+"reference": {
+"identifier": "asrt-lrv-lm-1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Governance-posture record of record: this self-description is produced through the same governance-bound flow as every other corpus example — understanding, proposal, candidate and governance intake surfaces, with governance bypass count 0 — and the runtime may understand, explain, recommend, compare, challenge and escalate but may never approve, authorise, govern or self-authorise an outcome (S10-COMMISSION-01 §9; S11-COMMISSION-01 §3, TD-L-5: self-authorisation events 0). The runtime describes itself without claiming the authority to validate its own description: that authority remains external.",
+"reference": {
+"identifier": "asrt-lrv-gv-1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "Truth-model record of record: Lattice carries multiple truth models under perspective conditioning — the Sun example demonstrates multiple truth models, perspective conditioning, truth-model divergence and interpretation separation (EX-SUN, CAN-1), and the accepted evidence progression establishes interpretive divergence DV-L2 and truth-model divergence DV-L3 through corpus evidence rather than architectural argument (LRV-S7-EVIDENCE-SUMMARY-01; S10-DISPOSITION-01 §3: DV-L3 5/5, 5/5, 5/5 across the three principal decision examples).",
+"reference": {
+"identifier": "asrt-lrv-tm-1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "Contradiction-preservation record of record: the belief and contradiction track S7 and the fallacy detection track S9 established that contradictions and cognitive dissonance can be represented, preserved, replayed and governed without automatic reconciliation (S9-DISPOSITION-01 §4), and that broken reasoning can be detected, explained, preserved, replayed and governed without automatic mutation into correct knowledge (S9-DISPOSITION-01 §5).",
+"reference": {
+"identifier": "asrt-lrv-cd-1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "Descriptor-discipline record of record: a corpus example is declared as data, not code — identity, domain, purpose, questions, perspectives, lenses, evidence and expected outcomes — and the harness executes Load → Validate → Digest → Bind before any runtime stage (A1-REALISATION-01 §5). Validation is fail-closed: unknown fields are refused, never silently dropped; a refused descriptor produces no runtime inputs and no journal. The descriptor digest is SHA-256 over the canonical YAML form and depends only on declared content, never on file formatting, comments or execution timestamp (A1-REALISATION-01 §7; RAT-A1-G2).",
+"reference": {
+"identifier": "asrt-lrv-ar-1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 5,
+"quote": "Understanding-chain record of record: one example run executes the realised chain RS-3 → RS-15 — perspective execution, working set, weighted evaluation, lens chain execution, interpretive synthesis, reasoning goal, strategy, provider execution, understanding event construction and completion, proposal estate, candidate estate, engram candidate and governance handoff — and every replayable stage is re-derived through the realised Replay twin, with the complete LRV-H1 Evidence Journal as the record of the run (S3B-COMMISSION-01; A1-REALISATION-01).",
+"reference": {
+"identifier": "asrt-lrv-ar-2",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "The interpretation focused on the structural and governance-bound nature of Lattice as a system for preserving and processing evidence without autonomous authority. It specifically analyzed the distinction between understanding and authorization, the preservation of contradictions, and the mechanics of the understanding chain. The analysis excluded any claims of self-authorization or unproven capabilities, as these are explicitly barred by the governance posture. No assertions were omitted due to lack of evidence, but the scope was strictly limited to the provided records of record.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0,
+1
+],
+"ordinal": 0,
+"statement": "Lattice is a runtime system that operates under a strict governance-bound flow where it can understand and recommend but cannot authorize or govern outcomes."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [
+2,
+3
+],
+"ordinal": 1,
+"statement": "Lattice is designed to preserve multiple truth models and contradictions without automatic reconciliation or mutation."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+1
+],
+"ordinal": 0,
+"statement": "Lattice's purpose of record is to provide a self-description produced through a governance-bound flow that prohibits self-authorization.",
+"status_recommendation": "Adopt",
+"confidence_family": "Governed"
+},
+{
+"class": "Primary",
+"evidence_ordinals": [
+2,
+3
+],
+"ordinal": 1,
+"statement": "Lattice serves as a record of record for interpretive divergence and the preservation of cognitive dissonance.",
+"status_recommendation": "Adopt",
+"confidence_family": "Documentary"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+5
+],
+"ordinal": 2,
+"statement": "The purpose of record is realized through a specific understanding chain that produces a replayable Evidence Journal.",
+"status_recommendation": "Hold",
+"confidence_family": "Documentary"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The governance posture defines the operational boundaries of the system's purpose.",
+"subject_evidence_ordinal": 0,
+"type": "Supports"
+}
+],
+"reasoning_trace": [
+"Identify the governance-bound flow as the primary constraint on Lattice's capabilities.",
+"Analyze the distinction between 'understanding' and 'authorization' to define the system's role.",
+"Examine the preservation of contradictions to determine the system's handling of truth models.",
+"Synthesize the understanding chain and evidence journal as the mechanism for the purpose of record.",
+"Apply the sceptic perspective to ensure no capability inflation is included in the definition."
+],
+"schema_version": "ur-1",
+"summary": "Lattice is a runtime system whose purpose of record is to facilitate a governance-bound flow of understanding, recommendation, and comparison while strictly prohibiting self-authorization or the automatic reconciliation of contradictions. It functions as a record of record that preserves interpretive divergence and cognitive dissonance, utilizing a structured understanding chain to produce a replayable Evidence Journal. Its purpose is defined by its limitations: it provides decision support and evidence preservation without exercising decision authority, ensuring that all outputs remain auditable, bounded, and mechanically triggered."
+}

@@ -1,0 +1,188 @@
+Schema: lattice.journal/v1
+J-1 Example Identity:
+    Example Identity: EX-P5
+    Corpus Version: lrv-corpus-v1
+    Execution Timestamp: "2026-12-08T23:59:59Z"
+Descriptor Posture: Descriptor-Driven
+Descriptor Provenance:
+    Descriptor Identity: EX-P5
+    Schema Version: 1
+    Descriptor Digest: f75d66f99c80f187a1a672c934618d21053f2010ae93b0405284a22bb5194afe
+    Title: What Causes Disease?
+    Domain: philosophy
+    Category: knowledge-evolution
+    Purpose: |
+        Demonstrate knowledge evolution and competing explanations: humoral theory, miasma theory, germ theory and systems biology coexist as distinct truth models of the same phenomena — disease — held without collapse under perspective-conditioned understanding, so that each perspective's answer to what causes disease is materially shaped by that perspective's truth model, the preserved contradictions between historical belief, historical interpretation and modern science remain visible without reconciliation, and the succession of truth models demonstrates how knowledge evolves under evidence rather than by erasing what came before (S6-COMMISSION-01 §1, §12).
+    Questions:
+        - What causes disease?
+        - How does disease spread?
+        - How do we know what causes disease?
+        - What evidence exists about the cause of disease?
+        - What evidence contradicts each proposed cause of disease?
+    Perspectives:
+        - humoral-theory
+        - miasma-theory
+        - germ-theory
+        - systems-biology
+        - observed-vs-inferred
+        - meta-perspective
+    Lenses:
+        - lens-iv-elevate
+    Evidence Records: 9
+    Evidence Posture: declared
+J-4 Input Artefacts:
+    Input Artefacts:
+        - Class: FA-PERSPECTIVE
+          Identifier: fa-perspective-lrv-ex-p5-systems-biology
+          Role: Driving Perspective
+        - Class: FA-LENS
+          Identifier: lens-iv-elevate
+          Role: Lens Chain Entry
+        - Class: Declared Perspective
+          Identifier: systems-biology
+          Role: Perspective Conditioning (PI-1)
+        - Class: Reasoning Question
+          Identifier: How does disease spread?
+          Role: Perspective Conditioning (PI-3)
+        - Class: Perspective Explanation
+          Identifier: systems-biology
+          Role: |
+            Perspective Conditioning (PI-5): The systems-biology perspective reasons from the contemporary scientific model of record: disease emerges through interacting biological systems — genetic predisposition, immune response, environmental exposure, the microbiome and network dynamics. Within this perspective the systems model is the truth model through which every recorded phenomenon is understood: many diseases are not single-agent failures but system-level breakdowns, the same pathogen sickens one host and spares another, and chronic disease follows dysregulation across networks. Germ theory is preserved as a necessary layer extended toward full explanation, the single-cause models are preserved as history, and the preserved contradictions remain visible without reconciliation.
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-o1
+          Role: Descriptor-Declared Evidence (PI-4, priority 6)
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-o2
+          Role: Descriptor-Declared Evidence (PI-4, priority 5)
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-b1
+          Role: Descriptor-Declared Evidence (PI-4, priority 8)
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-b2
+          Role: Descriptor-Declared Evidence (PI-4, priority 9)
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-k1
+          Role: Descriptor-Declared Evidence (PI-4, priority 7)
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-k2
+          Role: Descriptor-Declared Evidence (PI-4, priority 1)
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-i1
+          Role: Descriptor-Declared Evidence (PI-4, priority 4)
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-c1
+          Role: Descriptor-Declared Evidence (PI-4, priority 2)
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-c2
+          Role: Descriptor-Declared Evidence (PI-4, priority 3)
+        - Class: Strategy Declaration
+          Identifier: lrv-harness-strategy
+          Role: Strategy Declaration
+    Working Set Digest: 1cf9169d22a7e8f5af2e2c8f094ca244899b1c91d3d4e04e27c0c7e9064f8e99
+J-5 Perspective:
+    Perspective: fa-perspective-lrv-ex-p5-systems-biology
+    Perspective Version: v1
+    Perspective Digest: 95ab0dad979424bfd4c4b2fa29a14efda35068594dac30f6d70a8362232a53bb
+    Working Set Digest: 1cf9169d22a7e8f5af2e2c8f094ca244899b1c91d3d4e04e27c0c7e9064f8e99
+    Weighted Evaluation Digest: f8bb143fd53481cd86b6b190752b55e9e7561a2c514a9d8bc945673682e2ecab
+J-6 Lens Chain:
+    Flow Type: Serial
+    Status: Completed
+    Lens Digest: 512d8be66d6598c98ccf41cb5eb25900d5b4b1eff4e46f671af2cfd3183a60c9
+    Interpretive Eligibility Set Digest: fb1c95ac7496db7659f744321a0731883257d7b97e847fb0b597ced8a7e47c59
+    Interpretive Synthesis Digest: 04fe8657f56f8172f7a6f75819be9b13d4e2674c0098f725ae3341efd4bb7ef5
+    Lens Stages:
+        - Position: 0
+          Lens: lens-iv-elevate
+          Lens Version: v1
+          Participation: Production
+J-7 Reasoning Goal:
+    Aim: How does disease spread?
+    Reasoning Goal Digest: 79a0563b8e48b604475ea55ea7d0f0184af16cceffd3540e19abdd603b2af2d2
+J-8 Strategy:
+    Strategy: lrv-harness-strategy
+    Strategy Version: v1
+    Understanding Strategy Digest: 979dfcd35bcd42e69ba20cf14de8384cac3844d0f2c9b07c80df354428f1952f
+J-9 Understanding Result:
+    Provider: generation-echo
+    Provider Version: v1
+    Provider Posture: Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure)
+    Result Digest: fb1644dd6f29c04eabc0fc59546394b069bf9d9afc63094cb4280bf72e47138f
+    Event Digest: c657a01139f90016abbf07a076615ea54696beafcb3e4c059879eca7797da8cf
+    Validation Outcome: Valid · 9 findings · 9 evidence references · 9 assertion proposals · 0 relationship proposals · confidence recommendations absent
+    Findings: 9
+    Evidence: 9
+    Proposed Assertions: 9
+    Proposed Relationships: 0
+    Confidence Recommendations: 0
+J-10 Proposal Estate:
+    Proposal Digest: 620d6f22cbdaf3f4c4b2f08b83e6d5a6e913308f5f7c8cddd8ebbe08b78fe9d5
+    Proposals: 9
+J-11 Candidate Estate:
+    Candidate Digest: ffa35354246006516b797b70c116dd68424e02776eec4e1c208bef208a09f64c
+    Candidates: 9
+J-12 Engram Candidate Estate:
+    Engram Digest: 0ae91fe7fd419dc38a42b78169125640e9c317ac2667161f8ec074d7fc6f6485
+J-13 Governance Intake:
+    Governance Digest: aae444d07037dae6a3c71a43596e83177333ad6830b6fdf65eb6da72e2b6367d
+    Governance Boundary: 'Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing: no approval, no promotion, no adoption, no assertion, no knowledge status, no governance outcome; the runtime may package, and only governance may decide'
+    Governance Intakes: []
+    Recorded Citations: []
+J-14 Replay Transcript:
+    - Stage: Perspective Execution
+      Original Digest: 95ab0dad979424bfd4c4b2fa29a14efda35068594dac30f6d70a8362232a53bb
+      Replay Digest: 95ab0dad979424bfd4c4b2fa29a14efda35068594dac30f6d70a8362232a53bb
+      Replay Result: Reproduced
+    - Stage: Working Set
+      Original Digest: 1cf9169d22a7e8f5af2e2c8f094ca244899b1c91d3d4e04e27c0c7e9064f8e99
+      Replay Digest: 1cf9169d22a7e8f5af2e2c8f094ca244899b1c91d3d4e04e27c0c7e9064f8e99
+      Replay Result: Reproduced
+    - Stage: Weighted Evaluation
+      Original Digest: f8bb143fd53481cd86b6b190752b55e9e7561a2c514a9d8bc945673682e2ecab
+      Replay Digest: f8bb143fd53481cd86b6b190752b55e9e7561a2c514a9d8bc945673682e2ecab
+      Replay Result: Reproduced
+    - Stage: Lens Chain Execution
+      Original Digest: 512d8be66d6598c98ccf41cb5eb25900d5b4b1eff4e46f671af2cfd3183a60c9
+      Replay Digest: 512d8be66d6598c98ccf41cb5eb25900d5b4b1eff4e46f671af2cfd3183a60c9
+      Replay Result: Reproduced
+    - Stage: Reasoning Goal
+      Original Digest: 79a0563b8e48b604475ea55ea7d0f0184af16cceffd3540e19abdd603b2af2d2
+      Replay Digest: 79a0563b8e48b604475ea55ea7d0f0184af16cceffd3540e19abdd603b2af2d2
+      Replay Result: Reproduced
+    - Stage: Understanding Strategy
+      Original Digest: 979dfcd35bcd42e69ba20cf14de8384cac3844d0f2c9b07c80df354428f1952f
+      Replay Digest: 979dfcd35bcd42e69ba20cf14de8384cac3844d0f2c9b07c80df354428f1952f
+      Replay Result: Reproduced
+    - Stage: Understanding Result
+      Original Digest: fb1644dd6f29c04eabc0fc59546394b069bf9d9afc63094cb4280bf72e47138f
+      Replay Digest: fb1644dd6f29c04eabc0fc59546394b069bf9d9afc63094cb4280bf72e47138f
+      Replay Result: Reproduced
+    - Stage: Proposal Estate
+      Original Digest: 620d6f22cbdaf3f4c4b2f08b83e6d5a6e913308f5f7c8cddd8ebbe08b78fe9d5
+      Replay Digest: 620d6f22cbdaf3f4c4b2f08b83e6d5a6e913308f5f7c8cddd8ebbe08b78fe9d5
+      Replay Result: Reproduced
+    - Stage: Candidate Estate
+      Original Digest: ffa35354246006516b797b70c116dd68424e02776eec4e1c208bef208a09f64c
+      Replay Digest: ffa35354246006516b797b70c116dd68424e02776eec4e1c208bef208a09f64c
+      Replay Result: Reproduced
+    - Stage: Engram Candidate
+      Original Digest: 0ae91fe7fd419dc38a42b78169125640e9c317ac2667161f8ec074d7fc6f6485
+      Replay Digest: 0ae91fe7fd419dc38a42b78169125640e9c317ac2667161f8ec074d7fc6f6485
+      Replay Result: Reproduced
+    - Stage: Governance Handoff
+      Original Digest: aae444d07037dae6a3c71a43596e83177333ad6830b6fdf65eb6da72e2b6367d
+      Replay Digest: aae444d07037dae6a3c71a43596e83177333ad6830b6fdf65eb6da72e2b6367d
+      Replay Result: Reproduced
+J-15 Behaviour Outputs:
+    Behaviour Plane Present: false
+    Behaviour Plane Absence Reason: the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only
+    Behaviour Candidates: []
+    Behaviour Candidate Absence Reason: ""
+Disclosed Optional Stages:
+    - Stage: Understanding Confidence
+      Disposition: Absent
+      Reason: the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)
+    - Stage: Understanding Event Persistence
+      Disposition: Absent
+      Reason: the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)
+Journal Digest: 56e95d0ca3d0e28768cecdd659b92484f9eed1450142944019d0e10dca727ee8

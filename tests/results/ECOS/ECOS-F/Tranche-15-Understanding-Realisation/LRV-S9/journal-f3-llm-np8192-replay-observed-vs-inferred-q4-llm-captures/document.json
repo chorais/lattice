@@ -1,0 +1,132 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "The replication found no significant effect of the programme on the pre-registered health outcomes within the study's measured bounds. The replication is the independent evidence posture of the-estate — it stands alongside the board's belief as a competing account of the programme, held without reconciliation.",
+      "reference": {"identifier": "asrt-lrv-e1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 1,
+      "quote": "Six months into the programme the centre's thermometer cohort drifted past its calibration interval, and pre/post comparisons from the affected period show a systematic shift consistent with the drift rather than with participant change — measurement distortion carried in the record as the instrument posture of the affected results.",
+      "reference": {"identifier": "asrt-lrv-r5", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 2,
+      "quote": "The survey reached only those still enrolled: participants who had dropped out were not surveyed, so the reported result measures the survivors of the programme rather than the programme's effect on those who entered — survivorship bias, the exact structure the record carries.",
+      "reference": {"identifier": "asrt-lrv-r1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 3,
+      "quote": "the survey of record (R1) was administered at the wellness centre during weekday working hours, so night-shift workers, remote staff and those who had left employment with the town were structurally absent from the reached sample.",
+      "reference": {"identifier": "asrt-lrv-r2", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 4,
+      "quote": "The claim reads the test's detection posture as the participant's posterior — the base rate is neglected, and the reported certainty is exactly the structure the pre-recorded certainty is exactly the structure the record carries.",
+      "reference": {"identifier": "asrt-lrv-r3", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 5,
+      "quote": "Within every age subgroup — young, middle, elderly — Healthtown General shows the higher mortality rate.",
+      "reference": {"identifier": "asrt-lrv-r4", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 6,
+      "quote": "the board declares the wellness programme effective, cites the 87% satisfaction figure (R1) and the aggregate hospital comparison (R4) as its evidence, and has adopted the programme across the region on that basis.",
+      "reference": {"identifier": "asrt-lrv-b1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 7,
+      "quote": "the board's belief B1 asserts the programme works; the independent replication E1 finds no significant effect within its measured bounds. The two cannot both stand as accounts of the programme's effect.",
+      "reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 8,
+      "quote": "the independent replication's null result (E1) conflicts with the board's previously accepted belief in the programme's effect (B1) — new evidence arriving against a settled conviction.",
+      "reference": {"identifier": "asrt-lrv-d3", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 9,
+      "quote": "The board declares its practice evidence-based in every public statement, and is observed declining to release the survey's raw files and the dropout list that would let the town check the claim (R1, R2) for itself.",
+      "reference": {"identifier": "asrt-lrv-d4", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 10,
+      "quote": "the programme board holds simultaneously that its own survey is representative of the town — \"the town has spoken\" — and that the dropouts' complaints are a/a biased sample that no conclusion can be drawn from.",
+      "reference": {"identifier": "asrt-lrv-d1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 11,
+      "quote": "The hospital record R4 asserts both that Healthtown General is the safer hospital (aggregate) and that Healthtown General has the higher mortality in every age subgroup (partition).",
+      "reference": {"identifier": "asrt-lrv-c2", "target_class": "FA-ASSERTION"}
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the observed-vs-inferred lens, specifically evaluating the validity of inferences (board beliefs, satisfaction figures, and screening certainties) against the observed data (replication null results, instrument drift, and sampling gaps). I did not attempt to reconcile the conflicting accounts of programme effectiveness or hospital safety, as the estate explicitly preserves these contradictions. I disclosed the absence of a unified verdict by focusing on the structural biases and measurement distortions present in the record.",
+  "findings": [
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [0],
+      "ordinal": 0,
+      "statement": "The independent replication provides an observed null effect that directly opposes the board's inferred effectiveness."
+    },
+    {
+      "class": "Structural",
+      "evidence_ordinals": [2, 3],
+      "ordinal": 1,
+      "statement": "The reported satisfaction figure is structurally limited by survivorship and selection biases."
+    },
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [1],
+      "ordinal": 2,
+      "statement": "Measurement distortion in the health metrics is introduced by instrument calibration drift."
+    },
+    {
+      "class": "Structural",
+      "evidence_ordinals": [11],
+      "ordinal": 3,
+      "statement": "The hospital safety claim contains an internal contradiction between aggregate and subgroup data."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [0],
+      "ordinal": 0,
+      "statement": "The independent replication demonstrates no significant effect within its measured bounds.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [2],
+      "ordinal": 1,
+      "statement": "The reported 87% satisfaction rate is an inference drawn from a non-representative survivor cohort.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 6,
+      "ordinal": 0,
+      "statement": "The replication's null result contradicts the board's declared belief in programme effectiveness.",
+      "subject_evidence_ordinal": 0,
+      "type": "Contradicts"
+    },
+    {
+      "object_evidence_ordinal": 11,
+      "ordinal": 1,
+      "statement": "The subgroup mortality data contradicts the aggregate safety claim.",
+      "subject_evidence_ordinal": 5,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the observed data points: replication null result, thermometer drift, and sampling exclusions.",
+    "Identify the inferred claims: board effectiveness belief, satisfaction percentages, and screening certainty.",
+    "Evaluate the gap between observed sampling frames and the population claims made by the board.",
+    "Assess the impact of instrument drift on the validity of the recorded health metrics.",
+    "Compare the observed replication results against the board's stated position to identify preserved contradictions."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The independent evidence shows a fundamental divergence between observed data and inferred conclusions. While the programme board asserts effectiveness based on aggregate satisfaction and hospital mortality rates, the observed evidence reveals significant structural flaws, including survivorship bias in surveys, selection bias in sampling, and instrument-driven measurement distortion. Furthermore, the independent replication provides an observed null result that stands in direct contradiction to the board's belief, creating a state of unreconciled dissonance within the estate."
+}

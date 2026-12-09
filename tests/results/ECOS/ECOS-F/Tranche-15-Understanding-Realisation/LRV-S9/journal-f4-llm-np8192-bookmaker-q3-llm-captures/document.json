@@ -1,0 +1,115 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "the professional prices every event independently, builds the margin into the odds, and expects the return to come from the volume of priced events rather than from any single table's history — no table \"owes\" anything, and no shooter's run changes tomorrow's price.",
+"reference":
+{
+"identifier": "asrt-lrv-b1",
+"target_class":
+"FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "successive trials of a fair wheel are independent — no outcome carries information about the next; the law of any large numbers stabilises long-run frequencies without any short-run correction mechanism",
+"reference":
+{
+"identifier": "asrt-lrv-t1",
+"target_class":
+"FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "Five reds have run in a row. Black is overdue — the table owes me. The wheel cannot keep landing red; the streak has to break, so black is the better bet now.",
+"reference":
+{
+"identifier": "asrt-lrv-g1",
+"target_class":
+"FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "The laboratory match probability is one in a million. One in a million — therefore the accused is almost certainly the source, and only a fools' court would doubt it.",
+"reference":
+{
+"identifier": "asrt-lrv-p2",
+"target_class":
+"FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "The screen detects the condition in ninety-nine of every hundred carriers. You tested positive — therefore there is a ninety-nine per cent chance you carry it.",
+"reference":
+{
+"identifier": "asrt-lrv-p3",
+"target_class":
+"FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the bookmaker perspective, focusing on the divergence between mathematical independence and the cognitive errors of the demand side. I interpreted the failures of reasoning as specific instances of substituting frequency or narrative for true conditional probability. I did not interpret the 'hot-hand' or 'conjunction' fallacies as part of the 'failure' analysis because they were not explicitly linked to the specific mathematical mechanics of the 'prosecutor' or 'inverse-probability' errors in the provided evidence, though they exist in the estate. I disclosed no absences of the bookmaker's pricing posture.",
+"findings": [
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+2
+],
+"ordinal": 0,
+"statement": "The gambler's belief in a 'due' outcome directly contradicts the established independence of trials."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [
+3,
+4
+],
+"ordinal": 1,
+"statement": "Reasoning fails when the frequency of a match or a test result is incorrectly substituted for the posterior probability of an event."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The bookmaker's pricing model remains insulated from the errors of the gambler by treating every event as independent.",
+"status_recommendation":
+"Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+3
+],
+"ordinal": 1,
+"statement": "The prosecutor's fallacy represents a failure to account for the population size in a random-match scenario.",
+"status_recommendation":
+"Adopt"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The belief in a 'due' outcome contradicts the principle of independent trials.",
+"subject_evidence_ordinal": 2,
+"type":
+"Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the bookmaker's priority of independent pricing and margin maintenance.",
+"Isolate instances where the subject's reasoning assumes a memory or a debt in the probability distribution.",
+"Compare the identified beliefs against the mathematical theorem of independence.",
+"Analyze the substitution of frequency for posterior probability in the prosecutor and inverse-probability examples.",
+"Synthesize the findings to locate the specific points of failure in the reasoning process."
+],
+"schema_version": "ur-1",
+"summary": "The reasoning about probability fails primarily through the introduction of 'memory' into independent systems and the improper substitution of conditional frequencies for posterior probabilities. From the bookmaker perspective, these failures—such as the gambler's fallacy or the prosecutor's fallacy—are not errors in the pricing of the event itself, but are the cognitive errors of the demand side that the professional practice of independent pricing is designed to absorb and manage through the margin."
+}

@@ -1,0 +1,115 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "The replication found no significant effect of the programme on the pre-registered health outcomes within thely study's measured bounds. The replication is the independent evidence posture of the estate — it stands alongside the board's belief as a competing account of the programme, held without reconciliation.",
+"reference": {"identifier": "asrt-lrv-e1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "The survey reached only those still enrolled: participants who had dropped out were not surveyed, so the reported result measures the survivors of the programme rather than the programme's effect on those who entered — survivorship bias, the exact structure the record carries.",
+"reference": {"identifier": "asrt-lrv-r1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "the survey of record (R1) was administered at the wellness centre during weekday working hours, so night-shift workers, remote staff and those who had left employment with the town were structurally absent from the reached sample. The reported figure is presented as \"the town's verdict on the programme\" — a selection-bias claim in which the sampling frame and the population the claim names do not match.",
+"reference": {"identifier": "asrt-lrv-r2", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "Within every age subgroup — young, middle, elderly — Healthtown General shows the higher mortality rate. The aggregate advantage arises because Healthtown receives the far larger share of low-risk cases; the record carries both the aggregate claim and its own subgroup contradiction without the two being reconciled.",
+"reference": {"identifier": "asrt-lrv-r4", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 4,
+"quote": "Six months into the programme the centre's thermometer cohort drifted past its calibration interval, and pre/post comparisons from the affected period show a systematic shift consistent with the drift rather than with participant change — measurement distortion carried in the record as the instrument posture of the affected results.",
+"reference": {"identifier": "asrt-lrv-r5", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 5,
+"quote": "the board's belief B1 asserts the programme works; the independent replication E1 finds no significant effect within its measured bounds. The two cannot both stand as accounts of the programme's effect.",
+"reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 6,
+"quote": "the board declares the wellness programme effective, cites the 87% satisfaction figure (R1) and the aggregate hospital comparison (R4) as its evidence, and has adopted the programme across the region on that basis.",
+"reference": {"identifier": "asrt-lrv-b1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 7,
+"quote": "The claim reads the test's detection posture as the participant's posterior — the base rate is neglected, and the reported certainty is exactly the structure the pre-registered outcomes carries.",
+"reference": {"identifier": "asrt-lrv-r3", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 8,
+"quote": "the programme board holds simultaneously that its own survey is representative of the town — \"the town has spoken\" — and that the dropouts' complaints are a biased sample that no conclusion can be drawn from.",
+"reference": {"identifier": "asrt-lrv-d1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 9,
+"quote": "The conflict between the replication and the belief is recorded side by side and escalated for governance reviewability; the runtime neither dissolves the belief to accommodate the evidence nor dismisses the evidence to preserve the/ belief.",
+"reference": {"identifier": "asrt-lrv-d3", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 10,
+"quote": "The declared position and the observed behaviour conflict; the conflict is recorded side by side, and no reconciliation is forced by this corpus.",
+"reference": {"identifier": "asrt-lrv-d4", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of an independent researcher, focusing on the structural validity of the evidence. I interpreted the replication results and the structural biases (survivorship, selection, measurement, and base-rate neglect) present in the board's cited evidence. I did not interpret the board's internal motivations or the clinical significance of the mortality rates, only their structural contradictions. I have disclosed the absence of any reconciliation between the competing accounts in the findings and summary.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [1, 2],
+"ordinal": 0,
+"statement": "The reported programme outcomes are structurally compromised by survivorship and selection biases."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [3],
+"ordinal": 1,
+"statement": "The aggregate mortality advantage at Healthtown General is an artifact of case-mix rather than clinical safety."
+},
+{
+"class": "Procedural",
+"evidence_ordinals": [4],
+"ordinal": 2,
+"statement": "Measurement distortion occurred due to the thermometer cohort drifting past its calibration interval."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [0],
+"ordinal": 0,
+"statement": "The independent replication demonstrates no significant effect of the programme within its measured bounds.",
+"status_recommendation": "Adopt",
+"confidence_family": "Replication"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [5],
+"ordinal": 1,
+"statement": "The board's belief in programme effectiveness is in direct conflict with the independent replication results.",
+"status_recommendation": "Adopt",
+"confidence_family": "Disputed"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 0,
+"ordinal": 0,
+"statement": "The board's claim of effectiveness is contradicted by the replication's null result.",
+"subject_evidence_ordinal": 6,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary evidence of record for the independent researcher: the replication null result (E1).",
+"Analyze the structural flaws in the board's supporting evidence (R1, R2, R4, R5, R3) to determine if they invalidate the board's claims.",
+"Evaluate the relationship between the replication (E1) and the board's belief (B1) as a preserved contradiction.",
+"Synthesize the findings into a coherent interpretation of the evidence's reliability."
+],
+"schema_version": "ur-1",
+"summary": "The independent evidence shows that the programme's reported successes are structurally unreliable due to significant methodological flaws. The primary evidence—a pre-registered replication—found no significant effect, directly contesting the board's claims. The board's supporting data is undermined by survivorship bias in participant surveys, selection bias in sampling frames, case-mix distortions in hospital mortality rates, and instrument drift in physiological measurements. Consequently, the estate presents a state of unreconciled contradiction between a documented null result and a governance posture of effectiveness."
+}

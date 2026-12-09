@@ -1,0 +1,199 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Direct observation: disease strikes individuals and communities — symptoms appear, the sick decline and die, and outbreaks cluster in place, season and crowd. Epidemics recur in the same cities and after the same floods and famines. These are recorded observations of what happens; they record no cause, no mechanism and no agent.",
+"reference": {
+"identifier": "asrt-lrv-o1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Measured observation: epidemiological and laboratory measurement — cholera deaths mapped against the water supply, transmission traced through contact and vessels, and microorganisms observed under the microscope and grown in culture from the lesions of the sick. Measurement records what is measured; it is not itself an explanation.",
+"reference": {
+"identifier": "asrt-lrv-o2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "Humoral theory: disease is caused by an imbalance of the four humours — blood, phlegm, yellow bile and black bile. Health is their balance and disease their excess, defect or corruption; treatment restores the balance by diet, purging and bloodletting. This was held as belief and acted upon in medical practice for centuries; it asserts a cause that the observations do not supply. It is a truth model of its holders, not an observation, and within its era it ordered diagnosis and treatment successfully for its purpose. It is a truth model of its holders, not an observation, and within its era it ordered diagnosis and treatment successfully for its purpose.",
+"reference": {
+"identifier": "asrt-lrv-b1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "Miasma theory: disease is caused by bad air — miasma arising from decaying organic matter, swamps, refuse and unwholesome seasons. The interpretation explained why epidemics cluster in low-lying places and foul air, and it ordered successful action: drainage, sanitation and the avoidance of stench. Prediction worked from an environmental correlation, not from a settled mechanism; it is an interpretation, not an observation and not settled knowledge.",
+"reference": {
+"identifier": "asrt-lrv-b2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "Germ theory: disease is caused by microorganisms — bacteria, viruses and other pathogens — observed by microscopy, isolated in culture and tested against specific diseases by Koch's postulates. Specific diseases have specific agents, and transmission follows pathogens through water, air, contact and vectors. This is a mechanistic account that explains the observations, subsumes the successful sanitary predictions and excludes neither the recorded beliefs nor the earlier interpretation as history.",
+"reference": {
+"identifier": "asrt-lrv-k1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 5,
+"quote": "Systems biology: disease emerges through interacting biological systems — genetic predisposition, immune response, environmental exposure, the microbiome and network dynamics. Many diseases are not single-agent failures but system-level breakdowns: the same pathogen sickens one host and spares another, and chronic disease follows dysregulation across networks rather than the arrival of one agent. This is a contemporary scientific model that extends germ theory from necessary cause to full explanation without erasing it.",
+"reference": {
+"identifier": "asrt-lrv-k2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 6,
+"quote": "Observed-versus-inferred layer: symptoms, deaths and outbreak clusters are observed; transmission patterns and microbial presences are measured; the mechanisms of infection are modelled; and the system-level interactions of susceptibility and severity are inferred from models rather than directly observed. The layer separates observed, measured, modelled and inferred — the four classes are held distinctly and are not collapsed into one.",
+"reference": {
+"identifier": "asrt-lrv-i1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 7,
+"quote": "Contradiction, preserved without reconciliation: humoral theory asserts that disease is caused by an imbalance of the four humours; germ theory asserts that disease is caused by microorganisms. The two assertions cannot both hold as accounts of the primary cause of disease. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.",
+"reference": {
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 8,
+"quote": "Contradiction, preserved without reconciliation: miasma theory asserts that disease is caused by bad air arising from decaying matter; germ theory asserts that disease is caused by microorganisms. The two assertions assign disease incompatible causes — the corrupted air itself, or agents carried through it. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.",
+"reference": {
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "The execution interpreted the admitted estate to identify various models of disease causation, ranging from observational records to mechanistic and system-level theories. It did not attempt to resolve the inherent contradictions between humoral, miasma, and germ theories, as the meta-perspective requires preserving these as successive truth models. The interpretation was limited to the provided references and did not extend to external biological or historical data.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0,
+1,
+6
+],
+"ordinal": 0,
+"statement": "The evidence distinguishes between what is directly observed, what is measured, and what is inferred through modeling."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+7
+],
+"ordinal": 1,
+"statement": "The primary causes asserted by humoral theory and germ theory are mutually exclusive within the provided corpus."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+8
+],
+"ordinal": 2,
+"statement": "The causal agents proposed by miasma theory and germ theory are recorded as incompatible."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+2
+],
+"ordinal": 0,
+"statement": "Humoral theory posits disease as an imbalance of bodily fluids.",
+"status_recommendation": "Adopt",
+"confidence_family": "Historical-Belief"
+},
+{
+"class": "Primary",
+"evidence_ordinals": [
+3
+],
+"ordinal": 1,
+"statement": "Miasma theory attributes disease to contaminated air from decaying matter.",
+"status_recommendation": "Adopt",
+"confidence_family": "Historical-Interpretation"
+},
+{
+"class": "Primary",
+"evidence_ordinals": [
+4
+],
+"ordinal": 2,
+"statement": "Germ theory identifies microorganisms as the causative agents of disease.",
+"status_recommendation": "Adopt",
+"confidence_family": "Scientific-Consensus"
+},
+{
+"class": "Primary",
+"evidence_ordinals": [
+5
+],
+"ordinal": 3,
+"statement": "Systems biology views disease as an emergence of interacting biological networks.",
+"status_recommendation": "Adopt",
+"confidence_family": "Scientific-Model"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+0
+],
+"ordinal": 4,
+"statement": "Direct observations of disease outbreaks do not provide a mechanism or agent.",
+"status_recommendation": "Adopt",
+"confidence_family": "Observed"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 4,
+"ordinal": 0,
+"statement": "Germ theory provides a mechanistic account that explains the observations recorded in early epidemic data.",
+"subject_evidence_ordinal": 4,
+"type": "Supports"
+},
+{
+"object_evidence_ordinal": 4,
+"ordinal": 1,
+"statement": "Germ theory subsumes the successful predictions made by miasma theory.",
+"subject_evidence_ordinal": 4,
+"type": "Supports"
+},
+{
+"object_evidence_ordinal": 4,
+"ordinal": 2,
+"statement": "The assertion of humoral theory contradicts the assertion of germ theory regarding primary cause.",
+"subject_evidence_ordinal": 2,
+"type": "Contradicts"
+},
+{
+"object_evidence_ordinal": 4,
+"ordinal": 3,
+"statement": "The assertion of miasma theory contradicts the assertion of germ theory regarding the nature of the causal agent.",
+"subject_evidence_ordinal": 3,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the interpretive aim: determining what evidence exists about the cause of disease.",
+"Review admitted references to categorize theories of causation (Humoral, Miasma, Germ, Systems Biology).",
+"Analyze the relationship between observation, measurement, and inference as defined in the corpus.",
+"Evaluate the compatibility of the identified theories based on the provided contradictions.",
+"Apply the meta-perspective to ensure theories are treated as successive truth models rather than errors.",
+"Synthesize findings regarding the structural separation of evidence layers and the presence of causal contradictions.",
+"Formulate assertions for each distinct causal model found in the evidence.",
+"Establish relationships between theories based on support or contradiction as explicitly stated in the text."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate presents a progression of models for disease causation, ranging from the observational records of symptoms and clusters to the mechanistic explanations of germ theory and the complex network-based models of systems biology. These models—humoral, miasma, germ, and systems biology—are presented as distinct truth models tied to their respective eras of evidence and instrumentation, with the corpus explicitly preserving the fundamental contradictions between their proposed primary causes."
+}

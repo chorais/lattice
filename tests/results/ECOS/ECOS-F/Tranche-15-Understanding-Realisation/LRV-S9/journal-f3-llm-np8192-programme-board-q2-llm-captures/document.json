@@ -1,0 +1,97 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "the board declares the wellness programme effective, cites the 87% satisfaction figure (R1) and the aggregate hospital comparison (R4) as its evidence, and has adopted the programme across the region on that basis.",
+      "reference": {"identifier": "asrt-lrv-b1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 1,
+      "quote": "at the programme's close, continuing participants were surveyed and 87% reported improved health and satisfaction with the programme — the figure the board presents as the programme's outcome.",
+      "reference": {"identifier": "asrt-lrv-r1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 2,
+      "quote": "the survey of record (R1) was administered at the wellness centre during weekday working hours, so night-shift workers, remote staff and those who had left employment with the town were structurally absent from the reached sample.",
+      "reference": {"identifier": "asrt-lrv-r2", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 3,
+      "quote": "the programme's health screen flags a condition with prevalence one in two hundred. The screen's detection rate among carriers is high, and the programme's materials tell a screened-positive participant that a positive result means the condition is \"almost certainly present\".",
+      "reference": {"identifier": "asrt-lrv-r3", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 4,
+      "quote": "across the region's two referral hospitals, Healthtown General shows the lower overall post-operative mortality rate, and the board cites it as the safer hospital.",
+      "reference": {"identifier": "asrt-lrv-r4", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 5,
+      "quote": "the programme's outcome metric is resting temperature and blood-pressure readings taken at the wellness centre. Six months into the programme the centre's thermometer cohort drifted past its calibration interval, and pre/post comparisons from the affected period show a systematic shift consistent with the drift rather than with participant change",
+      "reference": {"identifier": "asrt-lrv-r5", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 6,
+      "quote": "The replication found no significant effect of the programme on the pre-registered health outcomes within the study's measured bounds.",
+      "reference": {"identifier": "asrt-lrv-e1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 7,
+      "quote": "the programme board holds simultaneously that its own survey is representative of the town — \"the town has spoken\" — and that the dropouts' complaints are a biased sample that no conclusion can be drawn from.",
+      "reference": {"identifier": "asrt-lrv-d1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 8,
+      "quote": "the board declares its practice evidence-based in every public statement, and is observed declining to release the survey's raw files and the dropout list that would let the enough the town check the claim (R1, R2) for itself.",
+      "reference": {"identifier": "asrt-lrv-d4", "target_class": "FA-ASSERTION"}
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the programme-board perspective, focusing on what the reported results claim from the operator's position of record. I interpreted the board's claims of effectiveness and safety, but I did not interpret the validity of the independent replication (E1) or the structural biases (survivorship/sampling) as anything other than the board's existing reasoning, as the board's perspective does not name or repair these structures. I have omitted any findings that would require reconciling the board's belief with the replication's null result, as the board's perspective maintains these as competing, un-reconciled accounts.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [1],
+      "ordinal": 0,
+      "statement": "The reported 87% satisfaction figure represents the outcomes of continuing participants at the programme's close."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [4],
+      "ordinal": 1,
+      "statement": "The board identifies Healthtown General as the safer hospital based on its lower overall post-operative mortality rate."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [0],
+      "ordinal": 0,
+      "statement": "The programme board maintains that the wellness programme is effective.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [3],
+      "ordinal": 1,
+      "statement": "The programme's health screening materials communicate a high level of certainty regarding the presence of flagged conditions.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The board's claim of programme effectiveness is supported by the reported 87% satisfaction figure.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary claim of the programme board regarding programme effectiveness.",
+    "Locate the specific evidence cited by the board (R1 and R4) to support this claim.",
+    "Evaluate the reported results (satisfaction and hospital mortality) as they are presented within the board's governance posture.",
+    "Assess the relationship between the board's belief and the reported survey outcomes without applying external bias corrections."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The reported results claim that the wellness programme is effective and has been successfully adopted across the region, supported by an 87% satisfaction rate among continuing participants and the identification of Healthtown General as a safer hospital via aggregate mortality rates. From the programme-board perspective, these results constitute the official evidence of the programme's success, even as the board maintains a distinct, non-reconciled stance regarding the validity of dropout complaints and the findings of external replication studies."
+}

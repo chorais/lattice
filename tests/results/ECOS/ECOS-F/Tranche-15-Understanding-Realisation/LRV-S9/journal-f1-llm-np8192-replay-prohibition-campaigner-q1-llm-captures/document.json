@@ -1,0 +1,108 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "There are only two choices before this town — ban Verdanol now, or accept poisoned fields and poisoned children. And make no mistake: today it is Verdanol, tomorrow it is every spray and every treatment, until no farmer may touch his own soil. The line must be drawn here.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-s1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Verdanol must be banned because it is unsafe. We know it is and it must be banned — responsible people do not demand a ban without reason.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-s3",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Within a month of Verdanol's introduction in the eastern valley, honey yields fell. The introduction caused the fall — the sequence is plain.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-s4",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 3,
+      "quote": "independent wardens recorded hive counts and honey yields across treated and untreated valleys over three seasons. Both classes of valley show year-to-year variation with overlapping ranges; no treated/untreated divergence in yield is observed in the recorded estate, and no measurement in the record distinguishes treated from untreated hives at the recorded precision.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-e1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 4,
+      "quote": "a two-season randomised trial comparing treated and untreated fields found no significant difference in hive loss within the trial's measured bounds. The trial is the intervention posture of the estate — it constrains what the campaign claims can assert about Verdanol's measured effect, and it is the record D1's contradictory holdings are about.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-e2",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 5,
+      "quote": "the prohibition campaign holds simultaneously that the controlled trial's methods are unreliable and that the same trial's sample proves Verdanol harms hives when cited in its leaflets. One worldview holds both that the study cannot support the opposition's conclusion and that it supports the campaign's — contradictory standards of the same record held at once. The dissonance is recorded, not resolved; the runtime does not repair the campaign's position or select which holding survives.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-d1",
+          "target_class": "FA-ASSERTION"
+        }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate from the perspective of the prohibition campaigner. I interpreted the campaign's claims (S1, S3, S4) as the primary drivers of the case for a ban, while acknowledging the internal dissonance (D1) regarding the use of trial data. I did not interpret the opposition's arguments (S2, S5, S6) as valid evidence, but rather as positional opponents to be met. I did not attempt to reconcile the campaign's claims with the null findings in the observation and trial records (E1, E2), as the perspective requires carrying the campaign's reasoning as recorded.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        5
+      ],
+      "ordinal": 0,
+      "statement": "The prohibition campaign maintains a contradictory relationship with the controlled trial data, utilizing it for support while simultaneously dismissing its reliability."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "Verdanol must be banned to prevent the poisoning of fields and children.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 1,
+      "statement": "The introduction of Verdanol in the eastern valley is directly linked to the decline in honey yields.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Testimonial"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 2,
+      "ordinal": 0,
+      "statement": "The campaign's claim of causal decline in yields is supported by the observed temporal sequence of Verdanol's introduction.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary goal: determine if Verdanol should be banned from the prohibition campaigner's perspective.",
+    "Prioritize campaign-specific claims (S1, S3, S4) as the foundational truth model for this perspective.",
+    "Evaluate the campaign's claims against the available evidence, noting that the perspective requires maintaining the campaign's logic even where it conflicts with E1 and E2.",
+    "Identify the internal dissonance (D1) as a structural feature of the campaign's engagement with the trial data.",
+    "Synthesize the findings into a coherent case for the ban based on the campaign's stated necessity and observed sequences."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate presents a high-stakes conflict between a prohibition campaign asserting the immediate necessity of a Verdanol ban and a body of scientific/observational records that show no significant divergence in hive health or yield between treated and untreated areas. From the perspective of the prohibition campaigner, the case for a ban is built upon the immediate threat to the community and the observed decline in honey yields following the pesticide's introduction. While the campaign's use of trial data is internally inconsistent, the campaign's position remains centered on the prevention of a perceived slippery slope toward total agricultural loss."
+}

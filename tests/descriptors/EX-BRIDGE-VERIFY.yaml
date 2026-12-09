@@ -1,0 +1,31 @@
+# Descriptor bridge verification descriptor of record.
+# ECOS-F:15 LRV — AUTHORITY-ECOS-F-15-LRV-A1-REALISATION-01 (Corpus
+# Infrastructure Bridge). Infrastructure verification only, not a corpus
+# example (commission §3: no corpus examples are created under this
+# commission). Schema of record: LRV-H1-A1-D1 schema v1 (governed by
+# AUTHORITY-ECOS-F-15-LRV-A1-ARCHITECTURE-01).
+id: EX-BRIDGE-VERIFY
+schema_version: 1
+title: Descriptor Bridge Verification
+domain: knowledge
+category: infrastructure-verification
+purpose: >
+  Verify that the harness loads, validates, digests and binds a descriptor
+  before any runtime stage executes (A1-REALISATION-01 §5).
+questions:
+  - What does the declared evidence establish about the descriptor bridge?
+perspectives:
+  - observational
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: E1
+    source: verification record
+    content: A declared verification record binding the working set.
+  - id: E2
+    source: verification record
+    content: A second declared verification record.
+expected:
+  contradictions_visible: true
+  governance_bypass_count: 0
+  lineage_required: true

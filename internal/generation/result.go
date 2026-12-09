@@ -126,6 +126,13 @@ type ProviderAssertionProposal struct {
 	// ProducerConfidenceRecommendation is optional-means-optional
 	// (DP-DA-G/ACM-4 posture): absent remains absent, never defaulted.
 	ProducerConfidenceRecommendation *string
+	// ConfidenceFamily is the PC-02 confidence-family classification of the
+	// proposal (EXECUTION-01 §7; ADDENDUM-02 §6): a declared evidential
+	// posture — never a confidence value, never a governance surface, and
+	// independent of any recommendation (CFV-1..3). Optional-means-optional:
+	// present means a non-empty member of the confidence-family vocabulary of
+	// record (RAT-PCX-F3); absent remains absent, never defaulted.
+	ConfidenceFamily string
 }
 
 // ProviderRelationshipProposal is one §Proposed Relationships entry.
@@ -361,6 +368,17 @@ func ValidateUnderstandingResult(out ProviderOutput, strategy *ResolvedStrategy,
 			return nil, store.ET1("understanding-result", "", "Proposed Assertions",
 				"assertion proposal "+strconv.Itoa(i)+" carries a blank producer confidence recommendation — optional-means-optional: present means non-empty, absent remains absent (DP-DA-G/ACM-4 posture)")
 		}
+		// PC-02 confidence-family floor (RAT-PCX-F3): a present family must be
+		// a non-empty member of the confidence-family vocabulary of record —
+		// an unknown family is refused, never coerced. The family is a
+		// classification, never a governance-decision surface and never a
+		// confidence value (ADDENDUM-02 §6).
+		if p.ConfidenceFamily != "" {
+			if !trimNonEmpty(p.ConfidenceFamily) || !ConfidenceFamilyVocabularyMember(p.ConfidenceFamily) {
+				return nil, store.ET1("understanding-result", "", "Proposed Assertions",
+					"assertion proposal "+strconv.Itoa(i)+" declares confidence family "+p.ConfidenceFamily+" outside the confidence-family vocabulary of record — an unknown family is refused, never coerced (CONFIDENCE FAILURE; RAT-PCX-F3; PC-02 EXECUTION-01 §7)")
+			}
+		}
 	}
 
 	// §Proposed Relationships — relationship vocabulary, anchored endpoints,
@@ -545,6 +563,12 @@ func resultDigest(r *UnderstandingResult) string {
 			writeDigestLine(h, "assertion-producer-confidence", *p.ProducerConfidenceRecommendation)
 		} else {
 			writeDigestLine(h, "assertion-producer-confidence", "absent")
+		}
+		// PC-02: the confidence family enters the digest only when present —
+		// the unconditioned posture of record digests byte-identically to every
+		// recorded run (no invariant shift).
+		if p.ConfidenceFamily != "" {
+			writeDigestLine(h, "assertion-confidence-family", p.ConfidenceFamily)
 		}
 	}
 	for _, p := range r.Output.ProposedRelationships {

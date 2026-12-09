@@ -8,7 +8,7 @@ set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 LOG="$HERE/ECOS-F-14-DS-scenarios.log"
 L=/tmp/ws14ds/lattice
-REPO=/Users/calum.shaw-mackay/dev/lattice
+REPO=~/dev/lattice
 E=/tmp/ws14ds/ls0
 CFG="$E/.lattice/config.yaml"
 
@@ -138,7 +138,7 @@ run "$L discover -id ls6-chorais-request -provider filesystem -location $E"
 run "$L perspective create ls6-persp-support -purpose \"Support view: correlate support-volume and defect-cluster signals.\" -confidence 0.78 -config $CFG"
 run "$L lens create ls6-lens-support-health -purpose \"Support-health lens over the correlating perspective.\" -confidence 0.71 -config $CFG"
 note "Understanding realisation demonstrator: the in-tree echo demonstrator executes the Understanding Artefact lifecycle over a fresh root."
-run "cd $REPO && go run ./cmd/understanding -root /tmp/ws14ds/understanding-ls6 -evidence-out /tmp/ws14ds/understanding-ls6-evidence && cd /Users/calum.shaw-mackay/dev/lattice"
+run "cd $REPO && go run ./cmd/understanding -root /tmp/ws14ds/understanding-ls6 -evidence-out /tmp/ws14ds/understanding-ls6-evidence && cd ~/dev/lattice"
 note "SP-8 disclosure: engram creation is operator craft through the understanding-event placeholder (fa-understanding-event-000); no re-evaluation machinery exists."
 run "$L engram create ls6-engram-support-health -perspective ls6-persp-support -knowledge ls6-signal-support-volume -confidence 0.77 -config $CFG"
 run "$L trace engram://ls6-engram-support-health -config $CFG"

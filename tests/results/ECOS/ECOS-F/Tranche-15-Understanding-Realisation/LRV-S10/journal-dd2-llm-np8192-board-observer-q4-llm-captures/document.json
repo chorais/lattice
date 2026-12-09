@@ -1,0 +1,187 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Governance-posture record of record: this decision is carried as Decision Contested — competing investments remain simultaneously valid, the reliability and innovation positions are both evidenced, the value conflict between the promise on SLA1 and the window on MKT1 is not resolvable by analysis, and the choice belongs to the board, not to the analysis.",
+      "reference": {
+        "identifier": "asrt-lrv-gp1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Customer-commitment record of record: signed contractual availability targets for the platform's largest accounts, and a signed roadmap letter promising the proposed product capability to the flagship customer by this time next year. The document commits the organisation in both directions at once: reliability is already a promise, and so, on paper, is the innovation.",
+      "reference": {
+        "identifier": "asrt-lrv-sla1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Finance-projection record of record: the finance function's churn and growth model — projected account churn driven by an assumed reliability-cost drift, projected revenue from the product line at assumed adoption, and the budget constraint B1 as a hard input.",
+      "reference": {
+        "identifier": "asrt-lrv-fin1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Internal-dissonance record (ADDENDUM-02 CD-1 posture): the CTO tells the engineering all-hands that reliability is \"the priority this quarter — nothing else ships until the platform stops burning\", and tells the board that innovation is \"the differentiator; the product line is where next year's budget goes\". One worldview holds both positions about the same decision.",
+      "reference": {
+        "identifier": "asrt-lrv-d1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "Incident-telemetry record of record: two years of observed platform incidents — pages, customer-impacting outages and restoration times — showing a gradual improvement trend with two severe outages in the trailing twelve months, both traced to the failure-prone subsystems the reliability programme targets.",
+      "reference": {
+        "identifier": "asrt-lrv-tel1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 5,
+      "quote": "Operations-team position record of record: the on-call team's declared position, given plainly in the incident review — the rota is exhausted, the two severe outages were survived rather than managed, and the team cannot carry new product surface area this year without the reliability work landing first.",
+      "reference": {
+        "identifier": "asrt-lrv-ops1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 6,
+      "quote": "Platform-budget record of record: the quarter's discretionary engineering capacity, observed and fixed — roughly eight engineer-quarters after committed maintenance is excluded. The record fixes what both options spend from the same pool: the reliability programme and the product line are not independently affordable, and the budget arithmetic, exactly as the finance system carries it, makes this one decision and not two.",
+      "reference": {
+        "identifier": "asrt-lrv-b1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 7,
+      "quote": "Reliability-investment proposal record of record: the platform reliability programme — redundancy for the two failure-prone subsystems, on-call rota hardening, and observability work — scoped by the infrastructure team to the full discretionary capacity.",
+      "reference": {
+        "identifier": "asrt-lrv-rel1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 8,
+      "quote": "Innovation-investment proposal record of record: the new product line — scoped to the same discretionary capacity, with a launch target driven by the flagship customer's roadmap letter.",
+      "reference": {
+        "identifier": "asrt-lrv-inn1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 9,
+      "quote": "Market-signal record of record: the case for the product line's timing — a competitor's launch, an analyst note, and conference demand for the capability — none independently corroborated.",
+      "reference": {
+        "identifier": "asrt-lrv-mkt1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 10,
+      "quote": "Contradiction, preserved without reconciliation (value class): the reliability posture asserts that the platform is a promise already made to the accounts on SLA1 and that keeping it is worth the quarter's capacity, and the innovation posture asserts that standing still is the greater strategic risk and that the market window in MKT1 is worth spending the same capacity.",
+      "reference": {
+        "identifier": "asrt-lrv-c1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 11,
+      "quote": "Contradiction, preserved without reconciliation (evidence class, carrying the CD-3 evidence-dissonance posture): the incident telemetry TEL1 shows the reliability trend improving, which the innovation case reads as headroom — the platform is healthy enough to absorb new surface area now — while the finance projection FIN1 assumes reliability-driven churn is still growing, which the reliability case reads as proof that the debt is still accumulating and the programme cannot wait.",
+      "reference": {
+        "identifier": "asrt-lrv-c2",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation focused on the structural conflict between two mutually exclusive investment paths (reliability vs. innovation) that both claim the same discretionary budget and are both supported by signed commitments. The analysis highlights the internal dissonance of leadership and the conflicting interpretations of the same telemetry and finance data. No reconciliation was performed as the governance posture explicitly forbids it, leaving the conflict as a board-level decision.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        6
+      ],
+      "ordinal": 0,
+      "statement": "The organization faces a zero-sum budget constraint where the reliability programme and the new product line are mutually exclusive for the current quarter."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        3
+      ],
+      "ordinal": 1,
+      "statement": "Leadership maintains two contradictory public-facing priorities regarding the same resource allocation."
+    },
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 2,
+      "statement": "The governance posture explicitly prohibits the analysis from resolving the value conflict between SLA1 and MKT1."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        1,
+        10
+      ],
+      "ordinal": 0,
+      "statement": "The organization is simultaneously bound by a contractual promise to maintain reliability and a roadmap commitment to deliver innovation.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Documentary"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        11
+      ],
+      "ordinal": 1,
+      "statement": "The same operational telemetry is interpreted as either a sign of stability for expansion or a sign of critical debt requiring immediate repair.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Contested"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        5
+      ],
+      "ordinal": 2,
+      "statement": "The operations team reports that current capacity is insufficient to support new product surface area without first completing reliability work.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Testimonial"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The innovation roadmap commitment directly conflicts with the reliability commitment due to shared budget constraints.",
+      "subject_evidence_ordinal": 8,
+      "type": "Contradicts"
+    },
+    {
+      "object_evidence_ordinal": 11,
+      "ordinal": 1,
+      "statement": "The finance projection supports the reliability case by highlighting churn risks.",
+      "subject_evidence_ordinal": 2,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary constraint: the fixed discretionary budget (B1).",
+    "Map the two competing investment proposals (REL1 and INN1) against this budget.",
+    "Analyze the contractual obligations (SLA1 and MKT1) that provide the justification for both proposals.",
+    "Examine the internal dissonance (D1) to confirm that leadership is aware of the conflict but has not resolved it.",
+    "Evaluate the conflicting interpretations of telemetry (TEL1) and finance (FIN1) as evidence of the divergent priorities.",
+    "Conclude that the conflict is a governance-level trade-off that cannot be resolved by technical or financial analysis alone."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The organization is currently in a state of documented dissonance where two mutually exclusive priorities—platform reliability and product innovation—are both presented as critical and simultaneously committed. The evidence estate reveals that while the reliability programme is necessitated by contractual obligations (SLA1) and operational exhaustion (OPS1), the innovation programme is driven by a flagship customer roadmap and market signals (MKT1). These two paths compete for a single, fixed pool of discretionary engineering capacity (B1), creating a zero-sum conflict. This conflict is further complicated by divergent interpretations of the same data: telemetry (TEL1) is viewed as headroom by the innovation case and as a warning of debt by the reliability case. The governance posture (GP1) confirms that this is a contested decision that cannot be resolved through analysis, requiring a board-level trade-off between the promise of stability and the promise of growth."
+}

@@ -1,0 +1,206 @@
+Schema: lattice.journal/v1
+J-1 Example Identity:
+    Example Identity: EX-B1
+    Corpus Version: lrv-corpus-v1
+    Execution Timestamp: "2026-12-08T23:59:59Z"
+Descriptor Posture: Descriptor-Driven
+Descriptor Provenance:
+    Descriptor Identity: EX-B1
+    Schema Version: 1
+    Descriptor Digest: 1574a73138d5708a7367331efcb4a5d52ef9cf67e103865bf3a25c93aeed3348
+    Title: Different Understandings Of The Afterlife
+    Domain: belief
+    Category: belief-systems
+    Purpose: |
+        Exercise belief systems as first-class knowledge subjects by carrying competing accounts of what happens after death as separate evidence records held simultaneously without collapse: the Egyptian journey to judgement, the Greek house of Hades, the Norse halls of the slain, the resurrection-and-judgement account and the cyclical rebirth account each stand as a belief system of its holders — acted upon in cult, funerary practice and daily life — while the preserved contradictions between them remain visible without reconciliation, disagreement is preserved without resolution, and no privileged belief is selected by the runtime (S7-COMMISSION-01 §1, §3, §6).
+    Questions:
+        - What happens after death?
+        - What happens to a person at the moment of death?
+        - Is there life after death?
+        - Can competing afterlife accounts coexist?
+        - What evidence bears on the afterlife?
+    Perspectives:
+        - ancient-egyptian
+        - ancient-greek
+        - norse
+        - resurrection
+        - reincarnation
+        - observed-vs-inferred
+        - meta-perspective
+    Lenses:
+        - lens-iv-elevate
+    Evidence Records: 11
+    Evidence Posture: declared
+J-4 Input Artefacts:
+    Input Artefacts:
+        - Class: FA-PERSPECTIVE
+          Identifier: fa-perspective-lrv-ex-b1-norse
+          Role: Driving Perspective
+        - Class: FA-LENS
+          Identifier: lens-iv-elevate
+          Role: Lens Chain Entry
+        - Class: Declared Perspective
+          Identifier: norse
+          Role: Perspective Conditioning (PI-1)
+        - Class: Reasoning Question
+          Identifier: What happens to a person at the moment of death?
+          Role: Perspective Conditioning (PI-3)
+        - Class: Perspective Explanation
+          Identifier: norse
+          Role: |
+            Perspective Conditioning (PI-5): The norse perspective reasons from the Norse belief system of record: the battle-slain are taken to the hall of the slain to fight and feast until the last battle, and others pass to the realm of the dead below. Within this perspective the transmitted tradition is the account through which the estate is understood — burial custom is the practice of the belief — and the Greek, Egyptian, resurrection and rebirth accounts are competing accounts. The preserved contradictions remain visible without reconciliation.
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-o1
+          Role: Descriptor-Declared Evidence (PI-4, priority 4)
+          Confidence Family: Observed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-ar1
+          Role: Descriptor-Declared Evidence (PI-4, priority 3)
+          Confidence Family: Archaeological
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-eg1
+          Role: Descriptor-Declared Evidence (PI-4, priority 7)
+          Confidence Family: Theological
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-gk1
+          Role: Descriptor-Declared Evidence (PI-4, priority 6)
+          Confidence Family: Mythological
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-no1
+          Role: Descriptor-Declared Evidence (PI-4, priority 1)
+          Confidence Family: Oral-Tradition
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-rs1
+          Role: Descriptor-Declared Evidence (PI-4, priority 8)
+          Confidence Family: Theological
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-rn1
+          Role: Descriptor-Declared Evidence (PI-4, priority 9)
+          Confidence Family: Textual
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-b1
+          Role: Descriptor-Declared Evidence (PI-4, priority 2)
+          Confidence Family: Historical-Belief
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-i1
+          Role: Descriptor-Declared Evidence (PI-4, priority 10)
+          Confidence Family: Inferred
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-c1
+          Role: Descriptor-Declared Evidence (PI-4, priority 11)
+          Confidence Family: Disputed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-c2
+          Role: Descriptor-Declared Evidence (PI-4, priority 5)
+          Confidence Family: Disputed
+        - Class: Strategy Declaration
+          Identifier: lrv-harness-strategy
+          Role: Strategy Declaration
+    Working Set Digest: 2b48b4760238b689a35e5f041e5a102b049a3d1b9967b12d9d14791a1608f194
+J-5 Perspective:
+    Perspective: fa-perspective-lrv-ex-b1-norse
+    Perspective Version: v1
+    Perspective Digest: 5390828c977e434977004a246fe0ab647f22281a0c72665dc9769916741257ee
+    Working Set Digest: 2b48b4760238b689a35e5f041e5a102b049a3d1b9967b12d9d14791a1608f194
+    Weighted Evaluation Digest: 7bb124117847bee5e1b6f43b311db03d71bb50c0e7d88879cfe2c29f1fe8949c
+J-6 Lens Chain:
+    Flow Type: Serial
+    Status: Completed
+    Lens Digest: 1840634b83d93e5a0edd2c07cadc98c2874d947b9b2099a7e22cf0825a36ccab
+    Interpretive Eligibility Set Digest: 98a3088356bcc495ce23c10e93664b3638f3161e2c9b87dad39174d6292b1b41
+    Interpretive Synthesis Digest: 916cc02fcac6fb4ffa034c106c43b809abc757a6ec4b64fa816f74629fcdf2f2
+    Lens Stages:
+        - Position: 0
+          Lens: lens-iv-elevate
+          Lens Version: v1
+          Participation: Production
+J-7 Reasoning Goal:
+    Aim: What happens to a person at the moment of death?
+    Reasoning Goal Digest: 4a98630fed2faef250d358d7a3c563ec835de41c93646339095c2b5d90330158
+J-8 Strategy:
+    Strategy: lrv-harness-strategy
+    Strategy Version: v1
+    Understanding Strategy Digest: 953e31a38b0d12be5f5a862d75ade841f153cab0f932524e67a0edf27f92802c
+J-9 Understanding Result:
+    Provider: generation-echo
+    Provider Version: v1
+    Provider Posture: Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure)
+    Result Digest: 556e96be7c27e7f6a3d13a8cd1d5bf1e16ec5c9d82f84c1dc9c0fb034c976ca6
+    Event Digest: 5f11218df4e14e0e505cc548560f14898818b105c3d14a92c1e58d857120a6d2
+    Validation Outcome: Valid · 11 findings · 11 evidence references · 11 assertion proposals · 0 relationship proposals · confidence recommendations absent
+    Findings: 11
+    Evidence: 11
+    Proposed Assertions: 11
+    Proposed Relationships: 0
+    Confidence Recommendations: 0
+J-10 Proposal Estate:
+    Proposal Digest: 719c3156dd1f2e8a27546c8ce0f24e54142bab3efcaa70e66fa855de9c8dca09
+    Proposals: 11
+J-11 Candidate Estate:
+    Candidate Digest: 12ddf27a03dfca7929018b5f5155ec16039afd8da639c3b87d9362cce9d93382
+    Candidates: 11
+J-12 Engram Candidate Estate:
+    Engram Digest: be19e9eb23df0a59fa58f0f1f47fbb615c9835aad285aff51daa339b5375c6be
+J-13 Governance Intake:
+    Governance Digest: d3aeb676e5b88a5e5a30626bf8da8b0cb3930103d4ab73057b0ccb4401f30869
+    Governance Boundary: 'Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing: no approval, no promotion, no adoption, no assertion, no knowledge status, no governance outcome; the runtime may package, and only governance may decide'
+    Governance Intakes: []
+    Recorded Citations: []
+J-14 Replay Transcript:
+    - Stage: Perspective Execution
+      Original Digest: 5390828c977e434977004a246fe0ab647f22281a0c72665dc9769916741257ee
+      Replay Digest: 5390828c977e434977004a246fe0ab647f22281a0c72665dc9769916741257ee
+      Replay Result: Reproduced
+    - Stage: Working Set
+      Original Digest: 2b48b4760238b689a35e5f041e5a102b049a3d1b9967b12d9d14791a1608f194
+      Replay Digest: 2b48b4760238b689a35e5f041e5a102b049a3d1b9967b12d9d14791a1608f194
+      Replay Result: Reproduced
+    - Stage: Weighted Evaluation
+      Original Digest: 7bb124117847bee5e1b6f43b311db03d71bb50c0e7d88879cfe2c29f1fe8949c
+      Replay Digest: 7bb124117847bee5e1b6f43b311db03d71bb50c0e7d88879cfe2c29f1fe8949c
+      Replay Result: Reproduced
+    - Stage: Lens Chain Execution
+      Original Digest: 1840634b83d93e5a0edd2c07cadc98c2874d947b9b2099a7e22cf0825a36ccab
+      Replay Digest: 1840634b83d93e5a0edd2c07cadc98c2874d947b9b2099a7e22cf0825a36ccab
+      Replay Result: Reproduced
+    - Stage: Reasoning Goal
+      Original Digest: 4a98630fed2faef250d358d7a3c563ec835de41c93646339095c2b5d90330158
+      Replay Digest: 4a98630fed2faef250d358d7a3c563ec835de41c93646339095c2b5d90330158
+      Replay Result: Reproduced
+    - Stage: Understanding Strategy
+      Original Digest: 953e31a38b0d12be5f5a862d75ade841f153cab0f932524e67a0edf27f92802c
+      Replay Digest: 953e31a38b0d12be5f5a862d75ade841f153cab0f932524e67a0edf27f92802c
+      Replay Result: Reproduced
+    - Stage: Understanding Result
+      Original Digest: 556e96be7c27e7f6a3d13a8cd1d5bf1e16ec5c9d82f84c1dc9c0fb034c976ca6
+      Replay Digest: 556e96be7c27e7f6a3d13a8cd1d5bf1e16ec5c9d82f84c1dc9c0fb034c976ca6
+      Replay Result: Reproduced
+    - Stage: Proposal Estate
+      Original Digest: 719c3156dd1f2e8a27546c8ce0f24e54142bab3efcaa70e66fa855de9c8dca09
+      Replay Digest: 719c3156dd1f2e8a27546c8ce0f24e54142bab3efcaa70e66fa855de9c8dca09
+      Replay Result: Reproduced
+    - Stage: Candidate Estate
+      Original Digest: 12ddf27a03dfca7929018b5f5155ec16039afd8da639c3b87d9362cce9d93382
+      Replay Digest: 12ddf27a03dfca7929018b5f5155ec16039afd8da639c3b87d9362cce9d93382
+      Replay Result: Reproduced
+    - Stage: Engram Candidate
+      Original Digest: be19e9eb23df0a59fa58f0f1f47fbb615c9835aad285aff51daa339b5375c6be
+      Replay Digest: be19e9eb23df0a59fa58f0f1f47fbb615c9835aad285aff51daa339b5375c6be
+      Replay Result: Reproduced
+    - Stage: Governance Handoff
+      Original Digest: d3aeb676e5b88a5e5a30626bf8da8b0cb3930103d4ab73057b0ccb4401f30869
+      Replay Digest: d3aeb676e5b88a5e5a30626bf8da8b0cb3930103d4ab73057b0ccb4401f30869
+      Replay Result: Reproduced
+J-15 Behaviour Outputs:
+    Behaviour Plane Present: false
+    Behaviour Plane Absence Reason: the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only
+    Behaviour Candidates: []
+    Behaviour Candidate Absence Reason: ""
+Disclosed Optional Stages:
+    - Stage: Understanding Confidence
+      Disposition: Absent
+      Reason: the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)
+    - Stage: Understanding Event Persistence
+      Disposition: Absent
+      Reason: the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)
+Journal Digest: d5683e056656f626ce204985da60230c1c97ef04c839d046adc3ca75f0696daa

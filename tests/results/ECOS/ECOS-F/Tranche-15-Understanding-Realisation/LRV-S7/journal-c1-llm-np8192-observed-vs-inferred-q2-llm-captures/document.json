@@ -1,0 +1,123 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "the documents and aggregates are recorded and the witnesses are heard — these are the observed and recovered classes; the causes are inferred from the record; and inevitability itself is a claim about counterfactual sequences that could never be observed, modelled from the record rather than found in it.",
+"reference": {
+"identifier": "asrt-lrv-i1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "the alliance texts, mobilisation timetables, telegrams, ultimatums and declarations of the summer of 1914 — what was written, signed, transmitted and proclaimed while the crisis ran. The record establishes what was done and said; it does not itself settle why it was done, and both sides of the dispute of record read the same documents.",
+"reference": {
+"identifier": "asrt-lrv-hr1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "the measured growth of armies, fleets and military budgets across the decades before 1914, and the mobilisation scales of the summer itself. The aggregates show the scale of the preparations and their acceleration; they are consistent with more than one account of why the war came, and they settle neither the inevitability question nor the agency question.",
+"reference": {
+"identifier": "asrt-lrv-s1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "the July crisis was a sequence of choices — the ultimatum, the reply, the mobilisations, the declarations — each taken by identifiable persons with alternatives open at each step; other sequences were live options and previous crises of the same structure had been ridden out. On this account the war was chosen in those weeks, not compelled by the structure, and inevitability is a story told after the fact. It is an interpretation of record, not an observation.",
+"reference": {
+"identifier": "asrt-lrv-hi2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "the alliance systems, the arms races and the imperial rivalry of the decades before 1914 formed a structure in which a Balkan crisis of the kind that duly occurred was bound to escalate; given the structure, the war was inevitable, and the decisions of the summer were the structure working itself out. It is an interpretation of record, not an observation.",
+"reference": {
+"identifier": "asrt-lrv-hi1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 5,
+"quote": "in the weeks of the crisis, populations, presses and many participants held the war to be unavoidable — an announced fate that no one could stop, held as belief and acted upon in resignation and in enthusiasm. The belief was a truth model of its holders about their own situation; it is recorded as the belief of record, not as an account that settles whether the war was in fact inevitable.",
+"reference": {
+"identifier": "asrt-lrv-b1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the observed-vs-inferred lens, focusing on the distinction between recorded events and the inferred causes of the war. I interpreted the contemporary and aggregate records as establishing the 'what' of the crisis, while treating the structural, contingency, and agency accounts as competing interpretations of that record. I did not attempt to resolve the fundamental contradictions between the structural and contingency accounts, as the perspective requires preserving these tensions. I also did not interpret the retrospective record as a source of causal truth, only as a shaped account of the outcome.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+1,
+2
+],
+"ordinal": 0,
+"statement": "The contemporary documentary and aggregate records establish the scale and actions of the crisis but do not settle the underlying cause."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+0
+],
+"ordinal": 1,
+"statement": "The cause of the war is an inference drawn from the record rather than an observable fact within the record itself."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+3
+],
+"ordinal": 0,
+"statement": "The war resulted from a sequence of specific choices made by identifiable persons during the July crisis.",
+"status_recommendation": "Hold",
+"confidence_family": "Historical-Interpretation"
+},
+{
+"class": "Primary",
+"evidence_ordinals": [
+4
+],
+"ordinal": 1,
+"statement": "The pre-existing alliance systems and arms races created a structure that made the escalation of a Balkan crisis inevitable.",
+"status_recommendation": "Hold",
+"confidence_family": "Historical-Interpretation"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+5
+],
+"ordinal": 2,
+"statement": "During the crisis, there was a widespread belief among populations and participants that the war was unavoidable.",
+"status_recommendation": "Adopt",
+"confidence_family": "Historical-Belief"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 4,
+"ordinal": 0,
+"statement": "The contingency account of individual choices contradicts the structural account of systemic inevitability.",
+"subject_evidence_ordinal": 3,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the distinction between observed records (documents, aggregates, witnesses) and inferred causes.",
+"Analyze the contemporary record to determine what actions were documented without assuming motive.",
+"Evaluate the aggregate data regarding military growth to assess the scale of preparation.",
+"Compare the historiographic interpretations of structural inevitability against the interpretation of contingency.",
+"Assess the validity of the 'inevitability' claim as a modeled counterfactual rather than an observed event.",
+"Synthesize the findings to present the conflict between competing interpretations of the same recorded data."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate presents a conflict between competing interpretations of the same recorded events, where the contemporary and aggregate records document the scale and actions of the 1914 crisis without resolving the underlying cause. While the records confirm the existence of specific diplomatic and military actions, the cause of the war remains an inference, split between a structural model of systemic inevitability and a contingency model of individual agency, alongside a recorded contemporary belief in the war's unavoidability."
+}

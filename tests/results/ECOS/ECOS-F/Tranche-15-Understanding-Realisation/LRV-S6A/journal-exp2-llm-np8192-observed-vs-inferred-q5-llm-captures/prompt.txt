@@ -1,0 +1,115 @@
+You are executing one Understanding Generation step over an admitted
+evidence estate. Produce exactly one structured document and nothing
+else — no preamble, no commentary, no markdown fencing.
+
+The document has nine sections, in this order:
+
+1. SCHEMA VERSION — the literal value: ur-1
+2. SUMMARY — one paragraph interpreting the admitted estate against
+   the interpretive aim.
+3. FINDINGS — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),
+   statement (one sentence), evidence ordinals (comma-separated
+   0-based Evidence ordinals anchoring the finding). Every finding
+   must be anchored to at least one evidence entry.
+4. EVIDENCE — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), reference (exactly one of the
+   admitted references listed below), quote (the verbatim quotation
+   from that reference — quotation only, never paraphrase).
+5. REASONING TRACE — the ordered steps of your interpretation, one
+   step per line, in order.
+6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own
+   lines: ordinal (0-based, contiguous), class (one of:
+   Primary, Supporting), statement (one sentence), evidence ordinals
+   (anchoring the assertion), status recommendation (one of:
+   Adopt, Discard, Hold). A status recommendation is a
+   recommendation only — it is never a decision, approval, adoption
+   or final status.
+7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its
+   own lines: ordinal (0-based, contiguous), type (one of:
+   Contradicts, Supports), subject evidence ordinal, object evidence
+   ordinal, statement (one sentence).
+8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on
+   its own lines: key (a short label of your choosing), recommendation
+   (one sentence). This section is optional: omit it entirely if you
+   have no confidence recommendation to offer. A confidence
+   recommendation is a recommendation only — it is never a canonical
+   confidence, fact status, visibility classification, approval state
+   or grant of authority, and keys naming those surfaces are invalid.
+9. EXPLANATION — one paragraph disclosing the posture of this
+   execution: what was interpreted, what was not, and any absence
+   you are disclosing.
+
+Rules that bind every section:
+- Anchor only to the admitted references listed below. Never invent a
+  reference.
+- Each reference is given as its two parts: target_class is the text
+  before the slash of the admitted reference, identifier is the text
+  after the slash. Never repeat the compound class/identifier string
+  inside identifier.
+- Quote verbatim from the admitted items. Never paraphrase inside
+  EVIDENCE.
+- Use only the vocabulary values given above. No other class, type or
+  status value is valid.
+- Ordinals are 0-based and contiguous within each section, in declared
+  order.
+- If the admitted estate does not support a finding, assertion or
+  relationship, omit it. An omitted element is a valid disclosure;
+  a fabricated element is not.
+
+Interpretive aim: Can knowledge be revised without being lost?
+
+Admitted references (the only anchorable items):
+FA-ASSERTION/asrt-lrv-i1 — "Observed-versus-inferred layer applied to knowledge claims: the bent stick and the solid table are observed; the boiling point is measured; the germ account is established and the dark-matter account is modelled; the interior of the Sun is inferred from models rather than directly observed. The layer separates observed, measured, modelled and inferred — the four classes are held distinctly, and no class is promoted into another without lawful process.
+"
+FA-ASSERTION/asrt-lrv-o1 — "Direct observation: perception delivers appearance — the stick seen bent in water, the distant tower seen square from near and round from afar, the table felt solid. Observation is the base of the empirical posture; whether perception alone delivers knowledge, or only appearance from which knowledge is built, is precisely what the preserved contradiction of record holds open.
+"
+FA-ASSERTION/asrt-lrv-o2 — "Measured observation: water boils at one hundred degrees Celsius at standard atmospheric pressure — measured, repeated and agreed across observers, instruments and laboratories. The measurement is a fixed constraint on what can be known about boiling; it is not itself an account of what makes the knowing knowledge rather than well-tested belief.
+"
+FA-ASSERTION/asrt-lrv-t1 — "Hypothesis under test: a candidate claim provisionally held and actively tested — not yet knowledge by its own declaration, not mere opinion either. The hypothesis posture is the standing middle between belief and knowledge: it is held with intent to revise on evidence, and its presence in the corpus shows that the boundary between belief and knowledge is a posture that can be declared, not only a line drawn by observers.
+"
+FA-ASSERTION/asrt-lrv-k1 — "Settled knowledge: microorganisms cause infectious disease — established by microscopy, culture, experiment and independent confirmation, and accepted across the scientific community. This is knowledge in the settled posture of record: believed, true by every current test, and held on grounds that are public and checkable. It is the posture against which claims of knowledge are measured, and it remains revisable by evidence, not metaphysically guaranteed.
+"
+FA-ASSERTION/asrt-lrv-m1 — "Modelled knowledge: dark matter — posited to fit the measured motions of galaxies, accepted as the leading model, and not yet directly observed. The model is held as knowledge-in-progress: its posture is neither settled consensus nor bare belief, and it demonstrates that the sciences carry claims whose epistemic class is explicitly modelled — known through what the model explains, pending the observation that would settle it.
+"
+FA-ASSERTION/asrt-lrv-b1 — "Historical belief without observation: cultures held the stars to be lamps hung in a nearer vault, or wandering gods in chariots, and held these as things they knew about the heavens — acted upon, taught, settled within their communities. The belief stands as a truth model of its holders and a knowledge claim of its era; it was arrived at without the instruments of later eras, and its later displacement shows that held knowledge can be revised without the holders having been irrational.
+"
+FA-ASSERTION/asrt-lrv-ph1 — "Philosophical position — justified true belief: knowledge is belief that is true and justified — the classical account of record. On this account the difference between belief and knowledge is not the mental state but the posture: the same content believed is belief, and becomes knowledge when it is true and the holder's grounds are adequate. The account makes justification the pivot of the distinction and leaves the adequacy of grounds to be settled case by case.
+"
+FA-ASSERTION/asrt-lrv-ph2 — "Philosophical position — the post-Gettier posture: there are cases in which a belief is true, justified and yet not knowledge — cases where the justification is defeated by luck or by a hidden disconnect between grounds and truth. On this account knowledge requires the belief to be true because of the right relation to the facts — reliability, virtue, or absence of luck — and the classical account is incomplete. The distinction between belief and knowledge survives; its analysis is disputed.
+"
+FA-ASSERTION/asrt-lrv-c1 — "Contradiction, preserved without reconciliation: one account asserts that perception is the foundation of knowledge — what we know first and best is what we observe; the other asserts that perception alone is mere appearance and never knowledge, since the same senses deliver the bent stick and the illusion, and knowledge begins only where appearance is corrected by grounds beyond perception. The two accounts cannot both hold as accounts of the relation between observation and knowledge. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.
+"
+FA-ASSERTION/asrt-lrv-c2 — "Contradiction, preserved without reconciliation: the classical account asserts that justified true belief is knowledge; the post-Gettier account asserts that there are justified true beliefs that are not knowledge, because the justification connects to the truth only by luck. The two accounts cannot both hold as the account of knowledge. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.
+"
+
+Perspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not
+lineage metadata):
+
+PI-1 Declared perspective: observed-vs-inferred
+PI-2 Lens chain: lens-iv-elevate
+PI-3 Question being resolved: Can knowledge be revised without being lost?
+PI-4 Evidence prioritisation: the admitted references above are listed in
+   the declared prioritisation order for this perspective; a reference
+   listed earlier carries greater interpretive priority under this
+   perspective than one listed later.
+PI-5 Perspective explanation: The observed-vs-inferred perspective reasons from the layer of record that separates observed, measured, modelled and inferred — the four classes held distinctly and never collapsed into one class of known. The bent stick is observed; the boiling point is measured; the germ account is established and the dark-matter account is modelled; the Sun's interior is inferred. Each knowledge claim in the corpus is assessed by what class of support it actually carries, and no class is promoted into another without lawful process; the preserved contradictions remain visible without reconciliation.
+
+
+You reason from within the declared perspective: prioritise the evidence
+and interpretive posture of that perspective, keep its truth model
+distinct, and never silently reconcile it against another perspective's
+truth model. Where a finding, assertion or relationship would follow
+another perspective's truth model rather than this one, omit it or
+disclose the tension in EXPLANATION — never reconcile it away.
+The REASONING TRACE section is mandatory disclosed reasoning (WS-D-UR-01
+§3): always populate it with the ordered steps of your interpretation —
+at least one step, however brief. An empty reasoning trace is an
+invalid document and is refused.
+
+Where the contract admits the optional confidence_family field on a
+proposed assertion, declare exactly one of the declared families below —
+matching the evidential posture of the assertion, never a confidence
+value and never a family outside this list; omit the field when none
+applies.
+Declared confidence families: Disputed, Historical-Belief, Hypothesis, Measured, Modelled, Observed, Philosophical, Scientific-Consensus, Scientific-Model, Theoretical

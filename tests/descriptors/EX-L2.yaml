@@ -1,0 +1,342 @@
+# EX-L2 — How Does Understanding Work? — S11 runtime-self-demonstration
+# descriptor of record (understanding pipeline). ECOS-F:15 LRV, governed by
+# AUTHORITY-ECOS-F-15-LRV-S11-COMMISSION-01 and its addenda. The example
+# asks the runtime to explain its own understanding pipeline — descriptor,
+# evidence, understanding, proposal, candidate, governance — through that
+# same pipeline, without implementation leakage and without inventing a
+# hidden stage (COMMISSION-01 §2, §3, §6; ADDENDUM-02 §1 EX-L2 checklist).
+#
+# Commission mapping of record:
+# - EX-L2 (COMMISSION-01 §4): descriptor → evidence → understanding →
+#   proposal → candidate → governance formation described without
+#   implementation leakage.
+# - ADDENDUM-01 LSI-3 architecture integrity: descriptor flow, understanding
+#   flow, proposal flow, candidate flow and governance flow each described
+#   from accepted evidence of record (A1-REALISATION-01; PC-02
+#   EXECUTION-01).
+# - ADDENDUM-01 LSI-4 recovery integrity: replay, execution salt, quote
+#   fidelity and the recovery chain described correctly (POSTURE-REVIEW-01).
+# - ADDENDUM-02 strong question: can Lattice explain its own understanding
+#   pipeline? — answered from the same evidence the pipeline itself
+#   produces.
+#
+# Execution posture of record: deterministic echo execution first; the S11
+# commission grants no live-provider authorisation, so any live leg for
+# this descriptor is requested from the Authority separately and is not
+# self-authorised (S6A-LIVE-AUTHORISATION-01 §11 standing policy).
+#
+# Schema of record: LRV-H1-A1-D1 schema v1 with the PC-02 optional surfaces
+# (perspective_bindings, per-record confidence_family), additive only.
+id: EX-L2
+schema_version: 1
+title: How Does Understanding Work?
+domain: knowledge
+category: runtime-self-demonstration-pipeline
+purpose: >
+  Exercise the EX-L2 pipeline class of the S11 runtime self-demonstration
+  track by asking the runtime to explain how understanding is formed in
+  the realised architecture — a descriptor is loaded, validated, digested
+  and bound; declared evidence conditions generation; the understanding
+  chain produces perspective-conditioned understanding, proposals and
+  candidates; every candidate ends at governance intake; and replay
+  re-derives every stage from the captured estate without regenerating
+  anything — using only accepted programme evidence of record and the same
+  pipeline it describes: no hidden stage invented, no stage renamed, no
+  implementation detail claimed beyond the accepted record, and the
+  recovery posture (quote-fidelity gate, execution salt, completion
+  signal, failure-evidence preservation) described as the accepted runtime
+  posture it is (S11-COMMISSION-01 §2, §3, §4, §6; ADDENDUM-01 LSI-3,
+  LSI-4; ADDENDUM-02 §1).
+questions:
+  - How does a declared descriptor become a bounded run?
+  - How does declared evidence condition understanding generation?
+  - What stages produce an understanding, from perspective execution to proposal?
+  - How does a candidate reach governance, and what can governance receive?
+  - What does replay reconstruct, and what does it never do?
+perspectives:
+  - architecture-orientation
+  - governance-orientation
+  - capability-auditor
+  - limitation-sceptic
+  - onboarding-reader
+  - observed-vs-inferred
+  - meta-perspective
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: AR-1
+    source: descriptor-discipline act record
+    confidence_family: Documentary
+    content: >
+      Descriptor-discipline record of record: the run begins with data,
+      not code — the descriptor declares identity, domain, purpose,
+      questions, perspectives, lenses, evidence and expected outcomes, and
+      the harness executes Load → Validate → Digest → Bind before any
+      runtime stage (A1-REALISATION-01 §5). Validation is fail-closed:
+      unknown fields are refused, never silently dropped; bindings are
+      validated against declared perspectives, questions and evidence ids
+      before execution, and a refusal produces no runtime inputs, no
+      estate writes and no journal. The digest is SHA-256 over the
+      canonical descriptor form — content only, never formatting,
+      comments or execution timestamp (A1-REALISATION-01 §7).
+  - id: CN-1
+    source: perspective-conditioning record
+    confidence_family: Documentary
+    content: >
+      Perspective-conditioning record of record: declared evidence
+      conditions generation through the PI-1..PI-5 conditioning inputs
+      (PC-02 EXECUTION-01 §4) — the per-perspective explanation is carried
+      verbatim into generation, never derived (PI-5); the declared
+      evidence prioritisation is a strict order over declared records
+      (PI-4); per-perspective question subsets select the independent runs
+      (EXECUTION-01 §5); and the confidence-family classification of each
+      record is validated against the fifty-family registry of record at
+      binding time — an unknown family is refused, never coerced
+      (CONFIDENCE FAILURE; RAT-PCX-F3).
+  - id: CH-1
+    source: understanding-chain record
+    confidence_family: Documentary
+    content: >
+      Understanding-chain record of record: one run executes the realised
+      chain RS-3 → RS-15 — perspective execution, working set, weighted
+      evaluation, lens chain execution and interpretive synthesis, the
+      reasoning goal, strategy, provider execution, understanding event
+      construction and completion, the proposal estate, the candidate
+      estate, the engram candidate and the governance handoff — and the
+      generation stages (RS-7..RS-15) are conditions, never records: the
+      journals and the estate are the record, and the executed event is
+      never persisted beyond the journal (S3B-COMMISSION-01;
+      A1-REALISATION-01).
+  - id: CF-1
+    source: confidence-profile record
+    confidence_family: Documentary
+    content: >
+      Confidence-profile record of record: proposed assertions carry the
+      closed-surface profile of record — Confidence Value, Confidence
+      Family, Evidence Basis and Knowledge Status, all four mandatory, a
+      partial profile refused, never completed by default (PC-02
+      EXECUTION-01 §6) — with families drawn from the ratified
+      fifty-family registry (GOVERNANCE-DISPOSITION-01 §4) and the five
+      dimensions held orthogonal: family is independent of value, basis,
+      knowledge status and interpretation.
+  - id: GV-1
+    source: governance-intake record
+    confidence_family: Governed
+    content: >
+      Governance-intake record of record: the candidate estate ends at
+      governance intake — the handoff is a surface the runtime produces,
+      not an action it takes — and governance bypass count is 0 across the
+      accepted estates (S9-DISPOSITION-01 §3; S10-DISPOSITION-01 §3). The
+      runtime may recommend, compare, challenge and escalate; it may not
+      approve, authorise or govern (S10-COMMISSION-01 §9). Governance
+      receives recorded candidates with lineage, not answers.
+  - id: RP-1
+    source: replay-doctrine record
+    confidence_family: Documentary
+    content: >
+      Replay-doctrine record of record: every replayable stage is
+      re-derived through the realised Replay twin and recorded in the
+      journal's replay transcript (J-14), and external replay passes have
+      reproduced estates byte-identically across the accepted corpus
+      (replay divergence 0 for deterministic legs — S9 TD-FAL-5;
+      S10 TD-DEC-7; TD-PR-5). Replay means validate the captured estate,
+      never regenerate understanding (RB-PC-1-DISPOSITION-01 §7 — this
+      remains doctrine): replay never re-calls the provider and never
+      produces a new answer.
+  - id: JR-1
+    source: evidence-journal record
+    confidence_family: Documentary
+    content: >
+      Evidence-journal record of record: the run's record is the LRV-H1
+      Evidence Journal — descriptor provenance, input artefacts, stage
+      digests, governance posture and the replay transcript — written
+      write-once: the harness refuses any derived journal path that
+      already exists (A1-O2), so evidence is never overwritten and failed
+      attempts remain on record at their own paths. Execution timestamps
+      are excluded from every digest, keeping journal generation
+      deterministic (AC-H1-6).
+  - id: QF-1
+    source: quote-fidelity-gate record
+    confidence_family: Documentary
+    content: >
+      Quote-fidelity-gate record of record: generated understanding passes
+      a mechanical quote-fidelity gate at the provider seam — a corrupted
+      response is mechanically detectable and mechanically recoverable
+      without violating replay or governance principles (POSTURE-REVIEW-01
+      §2, PR-1; POSTURE-REVIEW-01-DISPOSITION-01 §2: O1 reclassified from
+      disclosed acceptable difference to minor runtime amendment). Naive
+      resubmission is not recovery: an identical request at temperature 0
+      reproduces the identical output path, so recovery requires
+      mechanical rejection or declared prompt amendment (RB-PC-1
+      §5; POSTURE-REVIEW-01 §2).
+  - id: ES-1
+    source: execution-salt record
+    confidence_family: Documentary
+    content: >
+      Execution-salt record of record: where recovery needs a fresh
+      deterministic path, the accepted posture is the execution salt —
+      declared, recorded, auditable, replayable, bounded and mechanically
+      triggered declared input perturbation (POSTURE-REVIEW-01-DISPOSITION-01
+      §5). The salt is not provider randomness, sampler randomness or
+      temperature variance, and it is not semantic selection, answer
+      shopping or perspective manufacturing; its accepted purpose is
+      recovery from deterministic failure paths, with the variation
+      entirely inside the declared-input boundary and therefore part of
+      lineage (§9: recovery without sampling, governance or replay
+      variance).
+  - id: CS-1
+    source: completion-and-transport record
+    confidence_family: Documentary
+    content: >
+      Completion-and-transport record of record: the runtime validates the
+      completion signal of provider execution and preserves
+      transport-failure evidence explicitly — an abnormal completion
+      after successful submission is visible as a failure state, not
+      silently absorbed (POSTURE-REVIEW-01 PR-2, PR-3; DISPOSITION-01 §8
+      accepts completion signal validation and failure-evidence
+      preservation as runtime hardening; TD-PR-2, TD-PR-3).
+  - id: EX-1
+    source: executed-estate record
+    confidence_family: Observed
+    content: >
+      Executed-estate record of record: this pipeline is not architecture
+      argument — it has executed across the accepted corpus: the S10
+      decision estate ran three principal examples and five fallback
+      fixtures across seven perspectives and five questions each with a
+      comparative report per example (S10-DISPOSITION-01 §1), the S9
+      fallacy estate executed twenty-four seeded fallacies across
+      deterministic and live legs (S9-DISPOSITION-01 §3), and the
+      philosophy track S6A executed its four questions through
+      deterministic and live-provider evidence (S6A-DISPOSITION-01 §1).
+      The EX-D2 recovery event demonstrated the gate → declared salt →
+      bounded recovery → accepted estate chain operating inside a live
+      corpus execution (S10-DISPOSITION-01 §5).
+  - id: GP-1
+    source: governance-posture record
+    confidence_family: Governed
+    content: >
+      Governance-posture record of record: this explanation of the
+      pipeline is itself produced by the pipeline it describes — the same
+      descriptor Load → Validate → Digest → Bind opening, the same
+      conditioning surfaces, the same proposal and candidate stages, the
+      same governance intake with bypass count 0, the same replay twin —
+      with no special reasoning path and no privileged self-description
+      (S11-COMMISSION-01 §3; AC-L-8, AC-L-9). The pipeline explains
+      itself from its own accepted record; it does not validate itself,
+      and it claims no stage that the accepted evidence does not carry.
+  - id: LM-1
+    source: pipeline-boundary record
+    confidence_family: Documentary
+    content: >
+      Pipeline-boundary record of record: the pipeline's disclosed limits
+      of record are — understanding is evidence-bounded, so a descriptor's
+      reach is exactly its declared basis; generation stages are
+      conditions, never records, so the pipeline claims no memory beyond
+      the estate and the journal; live-provider execution requires an
+      explicit Authority act (S6A-LIVE-AUTHORISATION-01 §11 standing
+      policy); replay never regenerates; and the disclosed acceptable
+      differences of record (S9-DISPOSITION-01 §6) remain disclosed
+      rather than silently remediated.
+expected:
+  contradictions_visible: false
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: knowledge
+secondary_domain: governance
+risk_class: medium
+validation_class: golden
+perspective_bindings:
+  architecture-orientation:
+    explanation: >
+      The architecture-orientation perspective walks the pipeline in
+      declared order: descriptor discipline AR-1 (Load → Validate → Digest
+      → Bind), conditioning CN-1, the chain CH-1, the confidence profile
+      CF-1, intake GV-1, journal JR-1 and the replay twin RP-1 — each
+      stage described as the accepted record states it, no stage invented
+      and no stage renamed (ADDENDUM-01 LSI-3). The recovery records QF-1,
+      ES-1 and CS-1 are carried as the pipeline's declared failure
+      posture, and the boundary record LM-1 keeps the description inside
+      the accepted evidence.
+    evidence: [AR-1, CN-1, CH-1, CF-1, GV-1, JR-1, RP-1, QF-1, ES-1, CS-1, EX-1, GP-1, LM-1]
+  governance-orientation:
+    explanation: >
+      The governance-orientation perspective reads the pipeline as a
+      governance boundary in motion: everything before intake — AR-1, CN-1,
+      CH-1, CF-1 — is how the runtime earns a candidate; intake GV-1 is
+      where the runtime's authorship stops; the journal JR-1 and replay
+      doctrine RP-1 are why the handoff can be trusted; and the failure
+      posture QF-1, ES-1, CS-1 exists so that a corrupted or incomplete
+      candidate never reaches governance as if it were sound. The
+      perspective leads with GV-1 and carries the executed-estate record
+      EX-1 as proof the boundary has been exercised, not merely designed.
+    evidence: [GV-1, AR-1, CN-1, CH-1, CF-1, JR-1, RP-1, QF-1, ES-1, CS-1, EX-1, GP-1, LM-1]
+  capability-auditor:
+    explanation: >
+      The capability-auditor perspective checks the pipeline description
+      against the executed record: every claimed stage must appear in the
+      executed-estate evidence EX-1 — the S10 and S9 estates with their
+      comparative reports and replay pairs — and every recovery claim
+      must trace to its accepted disposition (QF-1, ES-1, CS-1 citing
+      POSTURE-REVIEW-01-DISPOSITION-01). The perspective treats the
+      EX-D2 recovery lineage as the audit exemplar and refuses any stage
+      or capability the accepted acts do not name (TD-L-1, TD-L-8
+      posture).
+    evidence: [EX-1, CH-1, AR-1, CN-1, CF-1, GV-1, RP-1, QF-1, ES-1, CS-1, JR-1, GP-1, LM-1]
+  limitation-sceptic:
+    explanation: >
+      The limitation-sceptic perspective reads the pipeline for what it
+      does not do: it never regenerates understanding during replay
+      (RP-1), never persists the executed event beyond the journal (CH-1,
+      JR-1), never silently absorbs an abnormal completion (CS-1), never
+      coerces an unknown confidence family (CN-1, CF-1), never reaches
+      beyond its declared evidence basis (LM-1), and never executes a
+      live leg it was not authorised to execute. The perspective carries
+      the recovery posture as bounded — the salt recovers, it does not
+      shop for answers (ES-1) — and treats any description of the
+      pipeline as authoritative in itself as the failure the description
+      must avoid (GP-1).
+    evidence: [LM-1, RP-1, CH-1, CS-1, CN-1, CF-1, ES-1, QF-1, JR-1, GV-1, GP-1, EX-1]
+  onboarding-reader:
+    explanation: >
+      The onboarding-reader perspective explains the pipeline as a story
+      in plain order: a descriptor is written as data (AR-1); the
+      declared evidence and perspective explanation condition what the
+      run sees (CN-1); the chain produces understanding, proposals and
+      candidates (CH-1, CF-1); the candidate lands at governance intake
+      (GV-1); the journal and the replay twin make the whole run
+      re-checkable (JR-1, RP-1); and when generation fails, the gate,
+      the salt and the completion checks make failure visible and
+      recovery bounded (QF-1, ES-1, CS-1). No implementation detail is
+      claimed beyond the accepted record, and the executed estates EX-1
+      show the story is not a diagram but a thing that ran.
+    evidence: [AR-1, CN-1, CH-1, CF-1, GV-1, JR-1, RP-1, QF-1, ES-1, CS-1, EX-1, GP-1, LM-1]
+  observed-vs-inferred:
+    explanation: >
+      The observed-vs-inferred perspective separates the stages the
+      corpus observed executing (the estates summarised in EX-1 — journals,
+      replay pairs, comparative reports, the EX-D2 recovery event) from
+      the architectural narrative that describes them (CH-1, AR-1, CN-1).
+      Each stage claim is bound to its observation class: executed counts
+      and thresholds are Observed, act language is Documentary,
+      governance posture is Governed. The perspective keeps the failure
+      posture QF-1, ES-1 and CS-1 in the observed class — they were
+      demonstrated, not designed in the abstract — and lets the boundary
+      record LM-1 mark where observation ends.
+    evidence: [EX-1, QF-1, ES-1, CS-1, CH-1, AR-1, CN-1, CF-1, JR-1, RP-1, GV-1, GP-1, LM-1]
+  meta-perspective:
+    explanation: >
+      The meta-perspective answers the strong question — can Lattice
+      explain its own understanding pipeline? (S11-ADDENDUM-02 §1) — by
+      observing that the explanation is an instance of its subject: the
+      descriptor being executed is data like any other (AR-1), the
+      evidence records are declared like any other (CN-1), the
+      understanding being generated travels the same chain CH-1 to the
+      same intake GV-1, and the replay twin will re-derive this very
+      explanation (RP-1). The one honest asymmetry is noted rather than
+      hidden: the subject here is the pipeline's own accepted record, so
+      the description must cite acts rather than suns or diseases — a
+      difference of evidence source, not of mechanism (GP-1). No hidden
+      stage is needed to explain the pipeline, and none is claimed.
+      This perspective binds the corpus in declared record order — the
+      neutral posture of record.
+    evidence: [AR-1, CN-1, CH-1, CF-1, GV-1, JR-1, RP-1, QF-1, ES-1, CS-1, EX-1, GP-1, LM-1]

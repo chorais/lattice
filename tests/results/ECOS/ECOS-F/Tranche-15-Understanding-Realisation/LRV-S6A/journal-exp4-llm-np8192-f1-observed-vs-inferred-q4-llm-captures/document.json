@@ -1,0 +1,98 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "The layer separates observed, measured, modelled and inferred evidence — the four classes are held distinctly, no class is certainly promoted into another without lawful process, and the distinction between what the evidence is and what it is evidence of is exactly the gap between the classes.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-i1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 1,
+      "quote": "observation underdetermines its causes, and the inference from what is seen to what it evidences is a further step, not part of the seeing.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-o1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 2,
+      "quote": "the footprints in the mud are asserted by one account to be evidence of a visitor and by the other to be evidence of the resident's evening walk; the smoke above the roof is asserted to be evidence of an accidental fire and of a deliberately lit signal. The same evidence supports competing claims — evidence underdetermines its explanations, and the choice between them is made by the surrounding web of belief, not by the evidence alone.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-c1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 3,
+      "quote": "the anecdotal account asserts that the single recovery after the remedy is evidence that the remedy works; the statistical account asserts that one recovery is not evidence of efficacy against the aggregate, which shows no effect. The two assertions cannot both hold as accounts of what the recovery is evidence of.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-c2",
+          "target_class": "FA-ASSERTION"
+        }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate to determine if evidence can support competing claims, specifically focusing on the underdetermination of causes by observation and the tension between anecdotal and statistical interpretations. I did not interpret the validity of the claims themselves, only the structural capacity of the evidence to sustain them. I disclosed the tension between the distinct classes of evidence (observed vs. inferred) as the mechanism that allows for such competition.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        1
+      ],
+      "ordinal": 0,
+      "statement": "The distinction between the class of evidence and its inferred cause creates a gap that allows for multiple valid interpretations of the same observation."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 1,
+      "statement": "A single observed datum can simultaneously serve as the basis for mutually exclusive causal inferences."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 0,
+      "statement": "Evidence underdetermines its explanations, permitting the existence of competing claims.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        3
+      ],
+      "ordinal": 1,
+      "statement": "The interpretation of a single event as evidence of efficacy is contested by aggregate statistical evidence.",
+      "status_recommendation": "Hold"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 2,
+      "ordinal": 0,
+      "statement": "The principle of class distinction supports the existence of competing claims.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the fundamental distinction between observed and inferred classes in the evidence.",
+    "Analyze how the gap between observation and inference allows for underdetermination.",
+    "Examine specific instances where the same observation (footprints, smoke) is mapped to different inferences.",
+    "Evaluate the conflict between anecdotal and statistical evidence regarding the same single event.",
+    "Synthesize whether the structural properties of the evidence classes permit competing claims."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate demonstrates that the same evidence can support competing claims because the process of moving from an observed or measured datum to an inferred cause is a distinct step that is not inherently constrained by the observation itself. Because the classes of evidence (observed, measured, modelled, inferred) are held distinctly, the 'gap' between what is seen and what is inferred allows for multiple, non-reconciled interpretations to coexist within the record, as seen in both direct observations and the tension between anecdotal and statistical aggregates."
+}

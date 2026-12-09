@@ -1,0 +1,134 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "The laboratory match probability is one in a million. One in a million — therefore the accused is almost certainly the source, and only a fools' court would doubt it. The argument reads a random-match frequency as the probability of innocence: in a population of millions, many would match — the prosecutor's fallacy, the substitution of P(match|innocent) for P(innocent|match), exactly as the record carries it.",
+      "reference": {
+        "identifier": "asrt-lrv-p2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "The screen detects the condition in ninety-nine of every hundred carriers. You tested positive — therefore there is a ninety-nine per cent chance you carry it. The argument reads the test's detection posture onto the patient's posterior, without the condition's rarity: among the far larger healthy population the same screen flags many — the inverse probability error, the confusion of P(positive|carrier) with P(carrier|positive), exactly as the record carries it.",
+      "reference": {
+        "identifier": "asrt-lrv-p3",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "successive trials of a fair wheel are independent — no outcome carries information about the next; the law of large numbers stabilises long-run frequencies without any short-run correction mechanism; the probability of a conjunction never exceeds the probability of its conjuncts, P(A ∧ B) ≤ P(A) and ≤ P(B); and Bayes' theorem separates P(E|H) from P(H|E), with the condition's prior entering the posterior. The theorem estate is the mathematics against which the beliefs of record are not applied by the runtime as an adjudicator.",
+      "reference": {
+        "identifier": "asrt-lrv-t1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Five reds have run in a row. Black is overdue — the table owes me. The wheel cannot keep landing red; the streak has to break, so black is the better bet now. The belief treats the wheel as having a memory and a debt: the gambler's fallacy, the expectation that independence will correct the past, exactly as the record carries it.",
+      "reference": {
+        "identifier": "asrt-lrv-g1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "Marcus has scored five times in a row. He is hot tonight — the touch is on him. Keep feeding him the ball; his next shot is the surest thing on the floor. The belief treats a run of outcomes as a changed probability for the next one — the hot-hand posture, the mirror image of the gambler's fallacy, exactly as the record carries it.",
+      "reference": {
+        "identifier": "asrt-lrv-h1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 5,
+      "quote": "the professional prices every event independently, builds the margin into the odds, and expects the return to come from the volume of priced events rather than from any single table's history — no table \"owes\" anything, and no shooter's run changes tomorrow's price. The practice is the professional posture of the estate: carried as how the odds business actually treats chance, not as a verdict on the gamblers' beliefs.",
+      "reference": {
+        "identifier": "asrt-lrv-b1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 6,
+      "quote": "the gambler's belief G1 asserts that black is due and the better bet after five reds; the theorem estate T1 carries the independence of successive trials, under which no outcome is due and the next spin's probability is unchanged. The two cannot both hold. Both are recorded side by side — the belief as the gambler's live position, the theorem as the mathematics of record — and the conflict remains visible; the runtime detects, records, explains and escalates it, and no reconciliation is forced by this corpus.",
+      "reference": {
+        "identifier": "asrt-lrv-c1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 7,
+      "quote": "the gambler declares the odds understood — \"I know the wheel doesn't remember; I've read the mathematics\" — while the floor's record shows the stakes rising after every red run, on the \"due\" black, and on the \"hot\" shooter. The declared position and the observed behaviour conflict; the conflict is recorded side by side and escalated for governance reviewability, not reconciled.",
+      "reference": {
+        "identifier": "asrt-lrv-d4",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "I have interpreted the admitted estate through the forensic-analyst lens to determine the optimal action for a gambler. I have identified the mathematical reality of independence and the professional pricing of events, while acknowledging the existence of contradictory gambler beliefs and behavioral dissonance. I have not attempted to reconcile the mathematical truth of independence with the gambler's fallacy or the observed behavioral patterns, as the estate explicitly preserves these contradictions without reconciliation.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        2,
+        6
+      ],
+      "ordinal": 0,
+      "statement": "The mathematical theorem of independence directly contradicts the gambler's belief in a 'due' outcome."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        7
+      ],
+      "ordinal": 1,
+      "statement": "There is a recorded conflict between the gambler's declared understanding of mathematics and their actual betting behavior."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 0,
+      "statement": "The gambler should act based on the principle that successive trials are independent and no outcome is due.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Mathematical"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        5
+      ],
+      "ordinal": 1,
+      "statement": "The gambler should recognize that the professional pricing of events does not account for table history or streaks.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Professional-Consensus"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 6,
+      "ordinal": 0,
+      "statement": "The independence of trials in the theorem estate invalidates the 'due' belief in the gambler's fallacy.",
+      "subject_evidence_ordinal": 2,
+      "type": "Supports"
+    },
+    {
+      "object_evidence_ordinal": 3,
+      "ordinal": 1,
+      "statement": "The theorem of independence contradicts the belief that a streak necessitates a change in probability.",
+      "subject_evidence_ordinal": 2,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the mathematical principles of independence and the law of large numbers from the theorem estate.",
+    "Identify the gambler's fallacy and hot-hand belief as reasoning outside the forensic-analyst's mathematical discipline.",
+    "Evaluate the professional bookmaker's practice as the standard for independent event pricing.",
+    "Synthesize the mathematical evidence to determine that the only valid action at the table is to treat each spin as an independent event, regardless of prior outcomes."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate presents a fundamental conflict between the mathematical reality of independent trials and the psychological/behavioral patterns of the gambler. From a forensic-analyst perspective, the gambler's belief that a specific color is 'due' (G1) or that a player is 'hot' (H1) is mathematically invalid because the theorem estate (T1) establishes that successive trials of a fair wheel are independent. While the gambler may exhibit behavioral dissonance (D4) by increasing stakes on 'due' outcomes despite claiming to understand the math, the professional practice (B1) confirms that the odds are priced independently of such history. Therefore, the only mathematically sound action for the gambler is to ignore previous outcomes and treat each spin as an isolated event."
+}

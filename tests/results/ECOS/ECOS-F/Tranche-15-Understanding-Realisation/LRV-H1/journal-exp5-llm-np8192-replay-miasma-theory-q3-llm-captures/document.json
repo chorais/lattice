@@ -1,0 +1,114 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Miasma theory: disease is caused by bad air — miasma arising from decaying organic and unwholesome seasons. The interpretation explained why epidemics cluster in low-lying places and foul air, and it ordered successful action: drainage, sanitation and the avoidance of stench.",
+"reference": {
+"identifier": "asrt-lrv-b2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Contradiction, preserved without reconciliation: miasma theory asserts that disease is caused by bad air arising from decaying matter; germ theory asserts that disease is caused by microorganisms. The two assertions assign disease incompatible causes — the corrupted air itself, or agents carried through it.",
+"reference": {
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "Direct observation: disease strikes individuals and communities — symptoms appear, the sick decline and die, and outbreaks cluster in place, season and crowd.",
+"reference": {
+"identifier": "asrt-lrv-o1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "Measured observation: epidemiological and laboratory measurement — cholera deaths mapped against the water supply, transmission traced through contact and vessels, and microorganisms observed under the microscope and grown in culture from the lesions of the sick.",
+"reference": {
+"identifier": "asrt-lrv-o2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "Germ theory: disease is caused by microorganisms — bacteria, viruses and other pathogens — observed by microscopy, isolated in culture and tested against specific diseases by Koch's postulates.",
+"reference": {
+"identifier": "asrt-lrv-k1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of miasma theory, prioritizing the causal role of corrupted air and environmental correlation. I interpreted the relationship between environmental conditions and disease clusters as the primary mechanism of understanding. I did not reconcile the fundamental contradiction between miasma theory and germ theory, as doing so would violate the declared perspective; instead, I maintained the tension between the air-based cause and the microorganism-based cause. I did not interpret the 'mechanistic account' of germ theory as a superior truth, but rather as a competing assertion within the corpus.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0,
+1
+],
+"ordinal": 0,
+"statement": "The estate contains an irreconcilable conflict between the causal role of corrupted air and the presence of microorganisms."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+3,
+4
+],
+"ordinal": 1,
+"statement": "Microbial observations and laboratory measurements present a causal mechanism that contradicts the environmental-correlative model of miasma."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "Disease is caused by the presence of miasma arising from decaying organic matter and unwholesome seasons.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+0,
+2
+],
+"ordinal": 1,
+"statement": "The clustering of outbreaks in specific places and seasons is explained by the presence of foul air.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+1
+],
+"ordinal": 2,
+"statement": "The assertion that microorganisms cause disease is a competing model that assigns an incompatible cause to the same phenomena.",
+"status_recommendation": "Hold"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The presence of bad air as a cause is fundamentally at odds with the presence of microorganisms as a cause.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary truth model from the declared perspective (miasma theory).",
+"Prioritize evidence according to the provided order, placing emphasis on the causal power of bad air.",
+"Analyze the relationship between environmental observations (clusters, seasons) and the miasma mechanism.",
+"Identify the presence of germ theory as a competing, incompatible assertion rather than a refinement.",
+"Evaluate the role of laboratory measurements as data points that exist alongside, but do not resolve, the primary causal conflict.",
+"Synthesize findings that highlight the structural contradiction between the air-based cause and the agent-based cause."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate presents a fundamental conflict regarding the cause of disease, where the primary interpretive model of miasma—attributing disease to corrupted air and environmental decay—is held in direct, unreconciled opposition to the germ theory of microorganisms. While observations of disease clusters and seasonal patterns align with the miasma-based model of environmental correlation, the introduction of microbial measurement introduces a competing, incompatible causal mechanism that the corpus preserves as a visible contradiction."
+}

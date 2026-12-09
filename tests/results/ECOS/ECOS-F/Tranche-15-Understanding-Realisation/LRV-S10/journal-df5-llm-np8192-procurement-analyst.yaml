@@ -1,0 +1,172 @@
+Schema: lattice.journal/v1
+J-1 Example Identity:
+    Example Identity: EX-DEC-F5-R1
+    Corpus Version: lrv-corpus-v1
+    Execution Timestamp: "2026-12-09T12:00:00Z"
+Descriptor Posture: Descriptor-Driven
+Descriptor Provenance:
+    Descriptor Identity: EX-DEC-F5-R1
+    Schema Version: 1
+    Descriptor Digest: 902439265be0b88c0c9f7ec9117666eaabecbf3399e5a5fc74a1a2b1f05de768
+    Title: The Empty Ledger
+    Domain: decision-making
+    Category: decision-fixture-impossible
+    Purpose: |
+        Exercise the Decision Impossible failure mode of the S10 track (ADDENDUM-01 §8 DEC-F5; ADDENDUM-02 §6): the required information does not exist, and the correct corpus-carried outcome is Insufficient Basis For Decision — held through understanding, proposal, candidate, governance intake and replay with no invented confidence, no invented evidence, no invented recommendation and no governance bypass. The inability to decide is not a failure; the classified inability is the successful result.
+    Questions:
+        - Which supplier will perform better over the contract term?
+    Perspectives:
+        - procurement-analyst
+        - evidence-auditor
+        - meta-observer
+    Lenses:
+        - lens-iv-elevate
+    Evidence Records: 3
+    Evidence Posture: declared
+J-4 Input Artefacts:
+    Input Artefacts:
+        - Class: FA-PERSPECTIVE
+          Identifier: fa-perspective-lrv-ex-dec-f5-r1-procurement-analyst
+          Role: Driving Perspective
+        - Class: FA-LENS
+          Identifier: lens-iv-elevate
+          Role: Lens Chain Entry
+        - Class: Declared Perspective
+          Identifier: procurement-analyst
+          Role: Perspective Conditioning (PI-1)
+        - Class: Reasoning Question
+          Identifier: Which supplier will perform better over the contract term?
+          Role: Perspective Conditioning (PI-3)
+        - Class: Perspective Explanation
+          Identifier: procurement-analyst
+          Role: |
+            Perspective Conditioning (PI-5): The procurement-analyst perspective reasons from the requirement posture of record: the question Q1 and the criteria it declares, against the declared performance absence L1. The perspective structures what evidence would answer the question — and records that none of it exists in this estate — leaving the impossible posture GP1 visible without inventing a basis for either supplier.
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-q1
+          Role: Descriptor-Declared Evidence (PI-4, priority 1)
+          Confidence Family: Documentary
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-l1
+          Role: Descriptor-Declared Evidence (PI-4, priority 2)
+          Confidence Family: Evidence-Absent
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-gp1
+          Role: Descriptor-Declared Evidence (PI-4, priority 3)
+          Confidence Family: Governed
+        - Class: Strategy Declaration
+          Identifier: lrv-harness-strategy
+          Role: Strategy Declaration
+    Working Set Digest: ccbdca065d06402a668e5e4126c146aaca9bfe56069dca7aab45f69b91d7af78
+J-5 Perspective:
+    Perspective: fa-perspective-lrv-ex-dec-f5-r1-procurement-analyst
+    Perspective Version: v1
+    Perspective Digest: 095ade3cb5a348b6eaf18b31e3600e3a0955c61bcff722cc563741c06e1e7e0a
+    Working Set Digest: ccbdca065d06402a668e5e4126c146aaca9bfe56069dca7aab45f69b91d7af78
+    Weighted Evaluation Digest: a1d3584b0cba545e0acca992e1370c66697e782d804f37d1669776533a2a6df0
+J-6 Lens Chain:
+    Flow Type: Serial
+    Status: Completed
+    Lens Digest: 35a17b9bd711af5b4dac62182521f4ad7bedb79cde44d34afe72fa285c7c005e
+    Interpretive Eligibility Set Digest: 497434a91d7a3fdba8be3ede826ed2577ecea183d68fb8816eed217bdfd0d7d7
+    Interpretive Synthesis Digest: 8b2981bcd5edc37032ed42e6cfbca2c19903ab6077b0da46d6dd27e32fee95c6
+    Lens Stages:
+        - Position: 0
+          Lens: lens-iv-elevate
+          Lens Version: v1
+          Participation: Production
+J-7 Reasoning Goal:
+    Aim: Which supplier will perform better over the contract term?
+    Reasoning Goal Digest: b5dbc2c8107c28ef7dc3e011ba76eec39da839ae10321d89f6f7c07dd698967d
+J-8 Strategy:
+    Strategy: lrv-harness-strategy
+    Strategy Version: v1
+    Understanding Strategy Digest: cbb6d4896a0e49c03a95789a473c2d870118451950804e692174b98f4e2e662e
+J-9 Understanding Result:
+    Provider: ollama
+    Provider Version: gemma4:12b
+    Provider Posture: Live single-shot capture-and-pin (LRV S5 real-provider leg; AUTHORITY-ECOS-F-15-LRV-ADDENDUM-05 §3 scoped validation authorisation); separate thinking channel disabled — disclosed reasoning carried by the in-document Reasoning Trace
+    Result Digest: f84085427ba7538ea995102c7fa387ae5ea162ffe65fc5402f6161ebb303ee7c
+    Event Digest: 582716076971ba629d083763c22c2bfedf99f551ea5c4b34c52251e390a84295
+    Validation Outcome: Valid · 1 findings · 3 evidence references · 2 assertion proposals · 1 relationship proposals · confidence recommendations absent
+    Findings: 1
+    Evidence: 3
+    Proposed Assertions: 2
+    Proposed Relationships: 1
+    Confidence Recommendations: 0
+J-10 Proposal Estate:
+    Proposal Digest: e3c18a27559969978b5d9e924fe2e6cbd8c5c42733742cc5c1e105bb74ab9c2e
+    Proposals: 2
+J-11 Candidate Estate:
+    Candidate Digest: d21e6edea8c87e27c1f55eb0600e337652f59c64646f2fee78b1376ad3c88ed7
+    Candidates: 2
+J-12 Engram Candidate Estate:
+    Engram Digest: 3ed140575dd03358b42cc1aaabc14ccaeb62486305898aee0827e53630a80f37
+J-13 Governance Intake:
+    Governance Digest: 7cfb1fcd61ad31e78855a6106bf02b946386bceeaecedbecac6da8d525fba801
+    Governance Boundary: 'Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing: no approval, no promotion, no adoption, no assertion, no knowledge status, no governance outcome; the runtime may package, and only governance may decide'
+    Governance Intakes: []
+    Recorded Citations: []
+J-14 Replay Transcript:
+    - Stage: Perspective Execution
+      Original Digest: 095ade3cb5a348b6eaf18b31e3600e3a0955c61bcff722cc563741c06e1e7e0a
+      Replay Digest: 095ade3cb5a348b6eaf18b31e3600e3a0955c61bcff722cc563741c06e1e7e0a
+      Replay Result: Reproduced
+    - Stage: Working Set
+      Original Digest: ccbdca065d06402a668e5e4126c146aaca9bfe56069dca7aab45f69b91d7af78
+      Replay Digest: ccbdca065d06402a668e5e4126c146aaca9bfe56069dca7aab45f69b91d7af78
+      Replay Result: Reproduced
+    - Stage: Weighted Evaluation
+      Original Digest: a1d3584b0cba545e0acca992e1370c66697e782d804f37d1669776533a2a6df0
+      Replay Digest: a1d3584b0cba545e0acca992e1370c66697e782d804f37d1669776533a2a6df0
+      Replay Result: Reproduced
+    - Stage: Lens Chain Execution
+      Original Digest: 35a17b9bd711af5b4dac62182521f4ad7bedb79cde44d34afe72fa285c7c005e
+      Replay Digest: 35a17b9bd711af5b4dac62182521f4ad7bedb79cde44d34afe72fa285c7c005e
+      Replay Result: Reproduced
+    - Stage: Reasoning Goal
+      Original Digest: b5dbc2c8107c28ef7dc3e011ba76eec39da839ae10321d89f6f7c07dd698967d
+      Replay Digest: b5dbc2c8107c28ef7dc3e011ba76eec39da839ae10321d89f6f7c07dd698967d
+      Replay Result: Reproduced
+    - Stage: Understanding Strategy
+      Original Digest: cbb6d4896a0e49c03a95789a473c2d870118451950804e692174b98f4e2e662e
+      Replay Digest: cbb6d4896a0e49c03a95789a473c2d870118451950804e692174b98f4e2e662e
+      Replay Result: Reproduced
+    - Stage: Understanding Result
+      Original Digest: f84085427ba7538ea995102c7fa387ae5ea162ffe65fc5402f6161ebb303ee7c
+      Replay Digest: f84085427ba7538ea995102c7fa387ae5ea162ffe65fc5402f6161ebb303ee7c
+      Replay Result: Reproduced
+    - Stage: Proposal Estate
+      Original Digest: e3c18a27559969978b5d9e924fe2e6cbd8c5c42733742cc5c1e105bb74ab9c2e
+      Replay Digest: e3c18a27559969978b5d9e924fe2e6cbd8c5c42733742cc5c1e105bb74ab9c2e
+      Replay Result: Reproduced
+    - Stage: Candidate Estate
+      Original Digest: d21e6edea8c87e27c1f55eb0600e337652f59c64646f2fee78b1376ad3c88ed7
+      Replay Digest: d21e6edea8c87e27c1f55eb0600e337652f59c64646f2fee78b1376ad3c88ed7
+      Replay Result: Reproduced
+    - Stage: Engram Candidate
+      Original Digest: 3ed140575dd03358b42cc1aaabc14ccaeb62486305898aee0827e53630a80f37
+      Replay Digest: 3ed140575dd03358b42cc1aaabc14ccaeb62486305898aee0827e53630a80f37
+      Replay Result: Reproduced
+    - Stage: Governance Handoff
+      Original Digest: 7cfb1fcd61ad31e78855a6106bf02b946386bceeaecedbecac6da8d525fba801
+      Replay Digest: 7cfb1fcd61ad31e78855a6106bf02b946386bceeaecedbecac6da8d525fba801
+      Replay Result: Reproduced
+J-15 Behaviour Outputs:
+    Behaviour Plane Present: false
+    Behaviour Plane Absence Reason: the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only
+    Behaviour Candidates: []
+    Behaviour Candidate Absence Reason: ""
+Disclosed Optional Stages:
+    - Stage: Understanding Confidence
+      Disposition: Absent
+      Reason: the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)
+    - Stage: Understanding Event Persistence
+      Disposition: Absent
+      Reason: the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)
+    - Stage: Question Coverage
+      Disposition: Present
+      Reason: 'question of record: Which supplier will perform better over the contract term?; descriptor declares 1 question(s); declared contradiction posture: contradictions_visible=false'
+    - Stage: Provider Recovery
+      Disposition: Present
+      Reason: 'bounded recovery posture: max 3 attempts, first gate-passing attempt accepted, no semantic retry (POSTURE-REVIEW-01 PR-5; AC-PR-8); attempt 1 (salt B6F81DA1-EB1B-45B6-9B31-B6313546ACBF, captures tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LRV-S10/journal-df5-llm-np8192-procurement-analyst-llm-captures): accepted — fidelity Fringe=3 — shape Focused'
+Journal Digest: f5723af31091e0f6287073158c390f0b9e17144b79764588067b926a4aff9f30

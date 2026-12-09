@@ -1,0 +1,113 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Healthtown General shows the lower overall post-operative mortality rate, and the board cites it as the safer hospital. Within every age subgroup — young, middle, elderly — Healthtown General shows the higher mortality rate.",
+"reference": {"identifier": "asrt-lrv-r4", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "the hospital record R4 asserts both that Healthtown General is the safer hospital (aggregate) and that Healthtown General has the higher mortality in every age subgroup (partition).",
+"reference": {"identifier": "asrt-lrv-c2", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "the programme's health screen flags a condition with prevalence one in two hundred. The screen's detection rate among carriers is high, and the programme's materials tell a screened-positive participant that a positive result means the condition is \"almost certainly present\".",
+"reference": {"identifier": "asrt-lrv-r3", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "the board declares the wellness programme effective, cites the 87% satisfaction figure (R1) and the aggregate hospital comparison (R4) as its evidence, and has adopted the programme across the region on that basis.",
+"reference": {"identifier": "asrt-lrv-b1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 4,
+"quote": "at the programme's close, continuing participants were surveyed and 87% reported improved health and satisfaction with the programme",
+"reference": {"identifier": "asrt-lrv-r1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 5,
+"quote": "the survey of record (R1) was administered at the wellness centre during weekday working hours, so night-shift workers, remote staff and those who had left employment with the town were structurally absent from the reached sample.",
+"reference": {"identifier": "asrt-lrv-r2", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 6,
+"quote": "the programme's outcome metric is resting temperature and blood-pressure readings taken at the wellness centre. Six months into the programme the centre's thermometer cohort drifted past its calibration interval, and pre/post comparisons from the affected period show a systematic shift consistent with the drift rather than with participant change",
+"reference": {"identifier": "asrt-lrv-r5", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 7,
+"quote": "The replication found no significant effect of the programme on the pre-registered health outcomes within the study's measured bounds.",
+"reference": {"identifier": "asrt-lrv-e1", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of a referral-physician, focusing on the claims made by reported results regarding patient safety, diagnostic certainty, and programme efficacy. I interpreted the internal contradictions in hospital mortality data and the diagnostic implications of screening results. I did not interpret the board's internal governance dissonance or the specific behavioral refusal to release files, as these pertain more to administrative transparency than the direct clinical claims of the results themselves.",
+"findings": [
+{
+"class": "Anomaly",
+"evidence_ordinals": [0, 1],
+"ordinal": 0,
+"statement": "The hospital mortality record contains an internal contradiction where the aggregate safety claim is negated by the subgroup mortality rates."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [2],
+"ordinal": 1,
+"statement": "The screening result claims a high degree of certainty for a positive result while neglecting the low base rate of the condition."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [4, 5],
+"ordinal": 2,
+"statement": "The reported programme satisfaction figure is subject to survivorship bias due to the exclusion of dropouts from the survey sample."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [0],
+"ordinal": 0,
+"statement": "Healthtown General is claimed to be the safer hospital in aggregate despite higher mortality in all specific age subgroups.",
+"status_recommendation": "Hold"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [3],
+"ordinal": 1,
+"statement": "The board's adoption of the wellness programme is predicated on the reported 87% satisfaction and the hospital comparison.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Primary",
+"evidence_ordinals": [7],
+"ordinal": 2,
+"statement": "Independent replication fails to find a significant effect of the programme on pre-registered health outcomes.",
+"status_recommendation": "Adopt"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The aggregate mortality claim in evidence 0 is contradicted by the subgroup data described in evidence 1.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+},
+{
+"object_evidence_ordinal": 3,
+"ordinal": 1,
+"statement": "The board's belief in the programme's effectiveness is supported by the reported satisfaction figures.",
+"subject_evidence_ordinal": 4,
+"type": "Supports"
+}
+],
+"reasoning_trace": [
+"Identified the primary clinical decision problem: the conflicting mortality rates in hospital records.",
+"Evaluated the diagnostic claim of the screening programme against the provided prevalence and detection rate data.",
+"Analyzed the validity of the programme satisfaction results by examining the sampling frame and potential for bias.",
+"Compared the board's stated belief in programme efficacy against the results of the independent replication.",
+"Synthesized the findings to determine what the reported results claim regarding safety, certainty, and effectiveness."
+],
+"schema_version": "ur-1",
+"summary": "The reported results claim that Healthtown General is the safer hospital based on aggregate mortality rates, even though subgroup data indicates higher mortality for all age groups. Additionally, the results claim high certainty for positive screening results despite a low prevalence, and assert high programme satisfaction (87%) based on a survey that excludes participants who dropped out of the programme. These claims are further complicated by an independent replication that finds no significant effect of the programme on health outcomes, creating a direct conflict between the board's adoption of the programme and the available independent evidence."
+}

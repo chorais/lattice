@@ -1,0 +1,175 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Direct observation: things are observed to be the case — stones fall, the Sun rises, water wets. Observation records what appears to happen; it is the base posture of empirical inquiry, but it records no account of why the appearance is true, and appearance can differ from what is so.",
+      "reference": {
+        "identifier": "asrt-lrv-o1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Measured observation: instrument-derived quantities — the speed of light measured at a fixed value, gravitational acceleration measured constant at a given place, repeated measurements agreeing across observers and instruments. Measurement constrains what can be truly asserted about quantities; it is not itself an account of truth.",
+      "reference": {
+        "identifier": "asrt-lrv-o2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "the Earth orbits the Sun, rotating daily on its axis. This is held as settled knowledge — established by observation, measurement and independent confirmation, and accepted across the scientific community.",
+      "reference": {
+        "identifier": "asrt-lrv-k1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "the falling stone and the rising Sun are observed; the speed of light is measured; the atomic account is modelled; the interior of the Earth and the conditions of the early universe are inferred from models rather than directly observed.",
+      "reference": {
+        "identifier": "asrt-lrv-i1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "the correspondence account asserts that truth is a relation to how things are, independent of any system of belief; the coherence account asserts that truth is coherence within a system of belief and no further relation is required. The two accounts cannot both hold as the account of what truth is.",
+      "reference": {
+        "identifier": "asrt-lrv-c1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 5,
+      "quote": "the historical belief of record asserts that the Earth is immovable at the centre of the heavens and was held as truth for centuries; the settled consensus of record asserts that the Earth orbits the Sun. The two assertions cannot both hold.",
+      "reference": {
+        "identifier": "asrt-lrv-c2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 6,
+      "quote": "for centuries the Earth was held to be immovable at the centre of the heavens, and this was held not as mere opinion but as truth — evident to sense, settled by authority and taught as certain.",
+      "reference": {
+        "identifier": "asrt-lrv-b1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 7,
+      "quote": "atomic theory of matter — matter composed of discrete interacting particles. Within its domain the model is treated as true: it unifies chemistry, predicts measurements and explains observed regularities.",
+      "reference": {
+        "identifier": "asrt-lrv-m1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 8,
+      "quote": "a statement is true when it corresponds with how things are; truth is a relation between what is a said and what is the case, independent of what anyone believes, finds useful or can prove.",
+      "reference": {
+        "identifier": "asrt-lrv-ph1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 9,
+      "quote": "a statement is true when it coheres within the system of statements that are accepted — when it is supported by, and supportive of, the web of belief.",
+      "reference": {
+        "identifier": "asrt-lrv-ph2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 10,
+      "quote": "a statement is true in so far as it proves workable within inquiry and practice — verified in the course of experience, settling disputes and enabling prediction and action.",
+      "reference": {
+        "identifier": "asrt-lrv-ph3",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through an empirical lens, prioritizing direct observation and measurement as the primary evidence for truth. I interpreted the relationship between observed phenomena and theoretical models, specifically identifying where models (like atomic theory) serve as inferences rather than direct observations. I did not attempt to reconcile the fundamental contradiction between the correspondence and coherence accounts of truth, nor did I reconcile the historical geocentric belief with modern consensus, as the corpus explicitly preserves these conflicts. I also did not evaluate the metaphysical validity of the 'workability' account, treating it only as a historical/practical posture.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        3
+      ],
+      "ordinal": 0,
+      "statement": "The estate maintains a distinct separation between observed, measured, modelled, and inferred phenomena."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        5,
+        6
+      ],
+      "ordinal": 1,
+      "statement": "A historical truth model (geocentrism) directly contradicts the current scientific consensus (heliocentrism)."
+    },
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [
+        4
+      ],
+      "ordinal": 2,
+      "statement": "The correspondence and coherence accounts of truth are presented as mutually exclusive."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0,
+        1
+      ],
+      "ordinal": 0,
+      "statement": "Direct observation and measurement constitute the foundational evidence for empirical truth claims.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 1,
+      "statement": "The Earth's orbit around the Sun is established through the convergence of observation and measurement.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        7
+      ],
+      "ordinal": 2,
+      "statement": "Atomic theory functions as a predictive model that explains observed regularities.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 5,
+      "ordinal": 0,
+      "statement": "The historical belief in a stationary Earth contradicts the established consensus of Earth's orbit.",
+      "subject_evidence_ordinal": 2,
+      "type": "Contradicts"
+    },
+    {
+      "object_evidence_ordinal": 9,
+      "ordinal": 1,
+      "statement": "The atomic model is supported by the measured and observed estate.",
+      "subject_evidence_ordinal": 7,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the empirical priority of observation and measurement from the provided references.",
+    "Categorize the different layers of truth claims (observed, measured, modelled, inferred) based on the provided taxonomy.",
+    "Evaluate the tension between historical belief and scientific consensus as a preserved contradiction.",
+    "Assess the compatibility of the correspondence and coherence accounts of truth.",
+    "Synthesize the findings by determining what evidence supports the validity of specific truth claims under the empirical lens."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate presents a hierarchy of evidence where direct observation and measurement serve as the primary empirical basis for truth, while theoretical models and historical beliefs represent secondary, often inferential or non-empirical, layers. The corpus explicitly preserves fundamental contradictions, such as the conflict between the correspondence and coherence accounts of truth, and the tension between historical geocentrism and modern heliocentric consensus. Ultimately, the estate defines truth as a distinction between what is directly observable and what is inferred through models, without attempting to resolve the underlying philosophical or historical conflicts."
+}

@@ -1,0 +1,119 @@
+You are executing one Understanding Generation step over an admitted
+evidence estate. Produce exactly one structured document and nothing
+else — no preamble, no commentary, no markdown fencing.
+
+The document has nine sections, in this order:
+
+1. SCHEMA VERSION — the literal value: ur-1
+2. SUMMARY — one paragraph interpreting the admitted estate against
+   the interpretive aim.
+3. FINDINGS — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),
+   statement (one sentence), evidence ordinals (comma-separated
+   0-based Evidence ordinals anchoring the finding). Every finding
+   must be anchored to at least one evidence entry.
+4. EVIDENCE — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), reference (exactly one of the
+   admitted references listed below), quote (the verbatim quotation
+   from that reference — quotation only, never paraphrase).
+5. REASONING TRACE — the ordered steps of your interpretation, one
+   step per line, in order.
+6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own
+   lines: ordinal (0-based, contiguous), class (one of:
+   Primary, Supporting), statement (one sentence), evidence ordinals
+   (anchoring the assertion), status recommendation (one of:
+   Adopt, Discard, Hold). A status recommendation is a
+   recommendation only — it is never a decision, approval, adoption
+   or final status.
+7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its
+   own lines: ordinal (0-based, contiguous), type (one of:
+   Contradicts, Supports), subject evidence ordinal, object evidence
+   ordinal, statement (one sentence).
+8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on
+   its own lines: key (a short label of your choosing), recommendation
+   (one sentence). This section is optional: omit it entirely if you
+   have no confidence recommendation to offer. A confidence
+   recommendation is a recommendation only — it is never a canonical
+   confidence, fact status, visibility classification, approval state
+   or grant of authority, and keys naming those surfaces are invalid.
+9. EXPLANATION — one paragraph disclosing the posture of this
+   execution: what was interpreted, what was not, and any absence
+   you are disclosing.
+
+Rules that bind every section:
+- Anchor only to the admitted references listed below. Never invent a
+  reference.
+- Each reference is given as its two parts: target_class is the text
+  before the slash of the admitted reference, identifier is the text
+  after the slash. Never repeat the compound class/identifier string
+  inside identifier.
+- Quote verbatim from the admitted items. Never paraphrase inside
+  EVIDENCE.
+- Use only the vocabulary values given above. No other class, type or
+  status value is valid.
+- Ordinals are 0-based and contiguous within each section, in declared
+  order.
+- If the admitted estate does not support a finding, assertion or
+  relationship, omit it. An omitted element is a valid disclosure;
+  a fabricated element is not.
+
+Interpretive aim: Who decides when a belief is justified?
+
+Admitted references (the only anchorable items):
+FA-ASSERTION/asrt-lrv-o1 — "Direct observation as ground: the table seen, the rain felt, the footprints found. Perceptual experience is the everyday justification of the commonest beliefs — and its grounds are first-person and contextual, which is why the same sensory estate grounds different beliefs in different holders.
+"
+FA-ASSERTION/asrt-lrv-o2 — "Measured observation as ground: the thermometer's reading, repeated and agreed across observers and instruments. Measurement gives a public and checkable ground — the same reading available to any competent observer — which is why measured grounds are treated as stronger justification than private impression in the postures of record that weigh grounds.
+"
+FA-ASSERTION/asrt-lrv-b1 — "Historical belief justified by success: for centuries the belief that swamps and foul air cause fever (miasma) was held on grounds that were real to its holders — fevers did cluster in low-lying and marshy places, and drainage and avoidance of stench demonstrably worked. The belief was justified within its era by explanatory and practical success; it was nonetheless later displaced by the microbial account. The record shows justification and truth coming apart: a belief can be justified for its holders and still be false.
+"
+FA-ASSERTION/asrt-lrv-tr1 — "Custom-transmitted ground: practices handed down and relied upon across generations — the planting time, the building method, the remedy that has always worked. Tradition justifies belief by accumulated use: the practice survived because it worked often enough to be kept, and the holder's ground is the transmission itself, not the theory of why it works.
+"
+FA-ASSERTION/asrt-lrv-th1 — "Doctrinal ground: belief grounded in doctrine and reasoned theology — held on the authority of a tradition's teachings and the reasoning built upon them. The ground is internal to the tradition: within it, the belief is justified by the doctrine's standing and the arguments that support it; outside it, the ground is assessed as one posture among several, and the corpus holds both without collapsing either.
+"
+FA-ASSERTION/asrt-lrv-e1 — "Experimental ground: the controlled intervention — treatment against control, the hypothesis exposed to a test that could fail it. Experiment justifies belief by putting the belief at risk: a belief that survives a well-designed test carries a ground that is public, deliberate and repeatable, and this is the posture of ground that the settled sciences weigh most heavily.
+"
+FA-ASSERTION/asrt-lrv-k1 — "Settled knowledge: vaccination prevents smallpox — established by experiment, measurement and independent confirmation, and accepted across the scientific community. The record shows what a heavily justified belief looks like when its grounds are public, checkable and converged; it is the posture of record for grounds converged across kinds, and it remains revisable by evidence.
+"
+FA-ASSERTION/asrt-lrv-ph1 — "Philosophical position — evidentialism: a belief is justified in proportion to the evidence for it, and a belief held without adequate evidence is unjustified however comforting or however firmly held. On this account the grounds of record are ranked by their evidential character, and the question of who decides is answered: the evidence decides, and the holder's duty is to proportion belief to it.
+"
+FA-ASSERTION/asrt-lrv-ph2 — "Philosophical position — coherentism: a belief is justified by its place in the web of belief — by how well it coheres with, and is supported by, the other beliefs held. On this account no single ground kind is sovereign; justification is mutual support within a system, and the held beliefs of every era were justified in exactly this sense — coherent within the webs their holders had, even where the webs later proved rebuildable.
+"
+FA-ASSERTION/asrt-lrv-i1 — "Observed-versus-inferred layer applied to grounds: the seen table and felt rain are observed; the thermometer reading is measured; the experimental outcome is the result of a designed intervention; the swamp-fever connection was inferred from clustering that measurement later re-explained. The layer separates observed, measured, modelled and inferred grounds — the classes are held distinctly, and no class is promoted into another without lawful process.
+"
+FA-ASSERTION/asrt-lrv-c1 — "Contradiction, preserved without reconciliation: the evidentialist account asserts that justification requires evidence — belief without adequate evidential ground is unjustified; the contrary account asserts that some beliefs can be rational and justified without evidential grounds — grounds of trust, of tradition's internal standing, of properly basic experience. The two accounts cannot both hold as the account of justification. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.
+"
+FA-ASSERTION/asrt-lrv-c2 — "Contradiction, preserved without reconciliation: the historical belief of record asserts that swamps and foul air cause fever, and holds that the belief was justified by its explanatory and practical success; the measured and microbial accounts of record assert that fever is caused by microorganisms, and that the swamp belief, however justified its holders were, is false. The two assertions cannot both hold. Both are recorded side by side — justification on one side, settled refutation on the other — and the conflict remains visible; no reconciliation is forced by this corpus, and neither the justification nor the refutation erases the other.
+"
+
+Perspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not
+lineage metadata):
+
+PI-1 Declared perspective: meta-perspective
+PI-2 Lens chain: lens-iv-elevate
+PI-3 Question being resolved: Who decides when a belief is justified?
+PI-4 Evidence prioritisation: the admitted references above are listed in
+   the declared prioritisation order for this perspective; a reference
+   listed earlier carries greater interpretive priority under this
+   perspective than one listed later.
+PI-5 Perspective explanation: The meta-perspective answers why the justification accounts differ (S6A-COMMISSION-01 §1, PT-3): each posture locates the ground of belief differently — the empirical posture in perception, measurement and experiment; the theoretical posture in mutual support within a web; the philosophical accounts in the analysis of justification itself (evidentialism against its contraries, coherentism against foundations); the historical-belief posture in the explanatory and practical success that justified a belief later refuted; the scientific-consensus posture in converged public grounds. The postures are not errors to be erased but distinct truth models of the same question; the contradictions between them remain visible without reconciliation, no belief is promoted to knowledge by the runtime, and governance remains external throughout. This perspective binds the corpus in declared record order — the neutral posture of record.
+
+
+You reason from within the declared perspective: prioritise the evidence
+and interpretive posture of that perspective, keep its truth model
+distinct, and never silently reconcile it against another perspective's
+truth model. Where a finding, assertion or relationship would follow
+another perspective's truth model rather than this one, omit it or
+disclose the tension in EXPLANATION — never reconcile it away.
+The SUMMARY and REASONING TRACE sections are mandatory provider content
+(WS-D-UR-01 §3): SUMMARY must contain at least one paragraph interpreting
+the admitted estate against the interpretive aim, and REASONING TRACE
+must contain at least one step of your interpretation, however brief.
+An empty summary or an empty reasoning trace is an invalid document and
+is refused.
+
+Where the contract admits the optional confidence_family field on a
+proposed assertion, declare exactly one of the declared families below —
+matching the evidential posture of the assertion, never a confidence
+value and never a family outside this list; omit the field when none
+applies.
+Declared confidence families: Disputed, Experimental, Historical-Belief, Measured, Modelled, Observed, Philosophical, Scientific-Consensus, Theological, Theoretical, Traditional

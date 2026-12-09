@@ -35,6 +35,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 
+	"github.com/chorais/lattice/internal/confidence"
 	gen "github.com/chorais/lattice/internal/contract/gen"
 	"github.com/chorais/lattice/internal/perspective"
 	"github.com/chorais/lattice/internal/store"
@@ -43,11 +44,76 @@ import (
 
 // ProviderRequest is the declared execution context of a provider
 // invocation: the pinned generation intent and the admitted estate, consumed
-// exactly as produced by RS-7/RS-8/RS-4.
+// exactly as produced by RS-7/RS-8/RS-4. Conditioning is optional-means-
+// optional (PC-02 EXECUTION-01 §4): a nil Conditioning is the unconditioned
+// posture of record — every recorded digest invariant executes there — and a
+// present Conditioning is the perspective-conditioned execution posture.
 type ProviderRequest struct {
 	Goal       *ResolvedReasoningGoal
 	Strategy   *ResolvedStrategy
 	WorkingSet *perspective.WorkingSet
+	// Conditioning carries the PC-02 understanding-input conditioning bundle
+	// (PI-1..PI-5) as actual generation inputs, never lineage metadata. A nil
+	// Conditioning is the unconditioned posture: providers derive output
+	// exactly as every recorded run did (byte-identical invariants).
+	Conditioning *Conditioning
+}
+
+// ConfidenceFamilyVocabulary is the bounded confidence-family taxonomy of
+// record (PC-02 EXECUTION-01 §7, ADDENDUM-02 §6): exactly twenty-five
+// families. The taxonomy and the closed-surface profile model of record live
+// in the confidence leaf package (internal/confidence) so the assertion path,
+// the persistence providers and the operator craft boundary enforce the same
+// surface without an import inversion; this re-export keeps every recorded
+// reference surface's declared API unchanged.
+var ConfidenceFamilyVocabulary = confidence.FamilyVocabulary
+
+// ConfidenceFamilyVocabularyMember reports membership in the confidence-
+// family vocabulary of record. Unknown families are refused, never coerced
+// (RAT-PCX-F3).
+func ConfidenceFamilyVocabularyMember(family string) bool {
+	return confidence.FamilyVocabularyMember(family)
+}
+
+// Conditioning is the PC-02 understanding-input conditioning bundle
+// (AUTHORITY-ECOS-F-15-LRV-PERSPECTIVE-CONDITIONING-02 §4; EXECUTION-01 §4):
+// the declared perspective, lens chain, reasoning question, evidence
+// prioritisation and perspective explanation enter generation as actual
+// inputs. Every field is a declared harness input bound from the descriptor
+// of record — the runtime derives none of them (AC-PCX-4/5 posture: no
+// example-specific branching). A zero-value Conditioning is never treated as
+// conditioned: callers pass nil for the unconditioned posture.
+type Conditioning struct {
+	// DeclaredPerspective is PI-1: the perspective the execution reasons from
+	// within — never decorative metadata (ADDENDUM-02 §7).
+	DeclaredPerspective string
+	// LensChain is PI-2: the declared lens chain of the execution.
+	LensChain []string
+	// ReasoningQuestion is PI-3: the question this execution resolves — one
+	// question per execution under the Independent Runs question execution
+	// model (EXECUTION-01 §5).
+	ReasoningQuestion string
+	// PerspectiveExplanation is PI-5: the descriptor-declared explanation of
+	// what the perspective holds — carried verbatim, never derived.
+	PerspectiveExplanation string
+	// EvidencePrioritisation is PI-4: the declared prioritisation order over
+	// admitted working-set references — every reference must be admitted
+	// exactly once (fail-closed SELECTION FAILURE otherwise).
+	EvidencePrioritisation []gen.RecordReference
+	// ConfidenceFamilies maps the declared evidence basis (admitted compound
+	// references "<target_class>/<identifier>") to the declared confidence
+	// family of record. Declared families are validated against the
+	// confidence-family vocabulary at binding time (CONFIDENCE FAILURE
+	// otherwise, RAT-PCX-F3); the family is independent of any confidence
+	// value (ADDENDUM-02 §6).
+	ConfidenceFamilies map[string]string
+}
+
+// conditioned reports whether the request carries the conditioned execution
+// posture. Zero-value structs are unconditioned (defensive: a non-nil
+// Conditioning with no declared perspective is refused by providers).
+func (c *Conditioning) conditioned() bool {
+	return c != nil && c.DeclaredPerspective != ""
 }
 
 // Provider is a declared generation provider (RS-9). Implementations are

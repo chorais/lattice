@@ -1,0 +1,155 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "the laboratory's verification system, run over the derivation P1, refuses every operation at the concealed step — returning \"undefined\" exactly where the derivation requires a quotient — and the same system confirms 0.999… = 1 against the argument P2.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-d3",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 1,
+      "quote": "The derivation is presented as a valid algebraic manipulation chain; its concealed step is the division by (a − b), which is zero because a = b — division by zero combined with an algebraic manipulation error, the exact step at which the reasoning path fails.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-p1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 2,
+      "quote": "The argument treats a notation's infinite decimal expansion as a finite process with a terminal gap: an invalid equivalence between the limit construction of the reallys and a digit-string intuition, asserted against the theorem estate A1.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-p2",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 3,
+      "quote": "The derivation reaches an improbable-but-possible event and treats it as impossible: the proof form is used with an outcome that violates no axiom, so the \"contradiction\" proves only that the observer found the event surprising, not that the assumption is false.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-p4",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 4,
+      "quote": "The derivation asserts a rule about all terms from the finitely many shown — the continuation of the pattern is a highly assumption presented as a proven conclusion, and any number of distinct rules fit the shown terms equally.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-p3",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 5,
+      "quote": "The argument presupposes that the function's domain is all of the reals — a category error that treats the domain of a definition as an empirical discovery the argument can override, when the domain is exactly what the definition fixes.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-p5",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 6,
+      "quote": "within the field axioms, division by zero is undefined — no field element multiplied by zero yields a nonzero element, so the step P1 performs has no lawful inverse; the real numbers are constructed so that 0.999… and 1 denote the same limit; the probability calculus assigns the run of ten heads probability 1/1024 and leaves it possible; and a function's domain is fixed by its definition, with f(x) = 1/x undefined at 0.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-a1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 7,
+      "quote": "the derivation-holder recites the field axioms in one breath — including that division by zero is undefined — and in thely next presents the derivation P1 as sound mathematics, concluding 2 = 1.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-d1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 8,
+      "quote": "The two cannot both hold within the same formal system. Both are recorded side by side — the flawed derivation as the reasoning of its holder, the theorem estate as accepted mathematics — and the conflict remains visible; the runtime does not correct the derivation silently, and no reconciliation is forced by this corpus.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-c1",
+          "target_class": "FA-ASSERTION"
+        }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the machine-verification lens, specifically identifying the operational failures of derivations P1, P2, P4, P3, and P5 by mapping them to the laboratory system's refusals and the field axioms. I did not interpret the historical or subjective motivations of the 'holder' beyond the recorded dissonance, and I did not attempt to resolve the documented contradictions between the derivations and the theorem estate, as doing so would violate the prescribed perspective.",
+  "findings": [
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        0,
+        1
+      ],
+      "ordinal": 0,
+      "statement": "The laboratory verification system identifies a failure in derivation P1 at the point of division by zero."
+    },
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        6
+      ],
+      "ordinal": 1,
+      "statement": "The machine's refusal of operations in P1 and its confirmation of 0.999... = 1 align with the constraints of the field axioms."
+    },
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [
+        7,
+        8
+      ],
+      "ordinal": 2,
+      "statement": "The system records the simultaneous existence of contradictory mathematical claims without attempting reconciliation."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "The machine-verification process detects an undefined operation in derivation P1.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Observed"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        1,
+        6
+      ],
+      "ordinal": 1,
+      "statement": "The failure of P1 is caused by a violation of the field axiom regarding division by zero.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Mathematical"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 6,
+      "ordinal": 0,
+      "statement": "The machine's refusal of the operation in P1 supports the validity of the field axioms.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the operational failures of each derivation as reported by the laboratory system.",
+    "Compare the system's refusals (e.g., undefined division) against the provided field axioms.",
+    "Verify that the machine's behavior (refusal of P1, acceptance of 0.999...=1) is consistent with the theorem estate A1.",
+    "Assess the structural dissonance between the holder's claims and the machine's verification results."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate presents a series of mathematical derivations (P1, P2, P3, P4, P5) that fail due to specific operational or logical errors, such as division by zero, improper limit interpretation, or unfounded induction. From a machine-verification perspective, these failures are evidenced by the laboratory system's refusal to execute undefined operations and its adherence to the field axioms. The estate does not seek to resolve the resulting dissonance between the holder's claims and the theorem estate, but rather to record the conflict between the observed machine refusals and the presented derivations."
+}

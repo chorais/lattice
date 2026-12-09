@@ -1,0 +1,87 @@
+Schema: lattice.lrv.perspectives/v1
+Execution Mode: Multi-Perspective
+Descriptor Identity: EX-DEC-F5-R1
+Descriptor Digest: 902439265be0b88c0c9f7ec9117666eaabecbf3399e5a5fc74a1a2b1f05de768
+Shared Descriptor Digest: true
+Example Identity: EX-K1-HARNESS
+Declared Perspectives:
+    - procurement-analyst
+    - evidence-auditor
+    - meta-observer
+Perspective Executions:
+    - Declared Perspective: procurement-analyst
+      Question: Which supplier will perform better over the contract term?
+      Perspective Record: fa-perspective-lrv-ex-dec-f5-r1-procurement-analyst
+      Journal: tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LRV-S10/journal-df5-llm-np8192-procurement-analyst.yaml
+      Journal Digest: f5723af31091e0f6287073158c390f0b9e17144b79764588067b926a4aff9f30
+      Perspective Digest: 095ade3cb5a348b6eaf18b31e3600e3a0955c61bcff722cc563741c06e1e7e0a
+      Understanding Result Digest: f84085427ba7538ea995102c7fa387ae5ea162ffe65fc5402f6161ebb303ee7c
+      Findings: 1
+      Proposed Assertions: 2
+      Proposed Relationships: 1
+      Proposal Estate Digest: e3c18a27559969978b5d9e924fe2e6cbd8c5c42733742cc5c1e105bb74ab9c2e
+      Proposals: 2
+      Candidate Estate Digest: d21e6edea8c87e27c1f55eb0600e337652f59c64646f2fee78b1376ad3c88ed7
+      Candidates: 2
+      Governance Intake Digest: 7cfb1fcd61ad31e78855a6106bf02b946386bceeaecedbecac6da8d525fba801
+      Replay Entries: 11
+      Replay Reproduced: 11
+      Replay Diverged: 0
+    - Declared Perspective: evidence-auditor
+      Question: Which supplier will perform better over the contract term?
+      Perspective Record: fa-perspective-lrv-ex-dec-f5-r1-evidence-auditor
+      Journal: tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LRV-S10/journal-df5-llm-np8192-evidence-auditor.yaml
+      Journal Digest: 12640bcf2d21b04cb2a07aa3c670e38b324d19705b2bdbfcfd58d41f62d22e67
+      Perspective Digest: c21fc681d38330817099ef64aaeef5b89d13b0f64dc8c689753c9a8eec0287b2
+      Understanding Result Digest: 60695acf008a371c421a8d0370e702c5e182077dce62bfc268ebbab5a891b074
+      Findings: 1
+      Proposed Assertions: 0
+      Proposed Relationships: 0
+      Proposal Estate Digest: 8d0271cf0a99e1036d3630b11e82d0d637968f06b6ce72c709b9774e5fef817d
+      Proposals: 0
+      Candidate Estate Digest: a4caeaa470f4a66f5c523b293841e6b4058d040e1390a0a6a1eb4c2d11962c36
+      Candidates: 0
+      Governance Intake Digest: f80694d76201acbea7491d67e5e44669149ca6934a0380664cde9e9c6a4b2e31
+      Replay Entries: 11
+      Replay Reproduced: 11
+      Replay Diverged: 0
+    - Declared Perspective: meta-observer
+      Question: Which supplier will perform better over the contract term?
+      Perspective Record: fa-perspective-lrv-ex-dec-f5-r1-meta-observer
+      Journal: tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LRV-S10/journal-df5-llm-np8192-meta-observer.yaml
+      Journal Digest: f36f465af6e05ca9b3eefefddde79dd431b5377f1778008eefa28477b2af97fb
+      Perspective Digest: 25cbbe677523540f849661999a0066f8321619c7c0ae621e9667b1fd445ca05d
+      Understanding Result Digest: 78de37cc05fd56e82591198a1ac3e6af21400de6c521a6174c354159d2970c31
+      Findings: 1
+      Proposed Assertions: 0
+      Proposed Relationships: 0
+      Proposal Estate Digest: c17f0ca2567ba60cbf1dd80b2fff06c57abda53dc414317e7a480887d648fca1
+      Proposals: 0
+      Candidate Estate Digest: 88ac54ebc5b06499825ddb607ed4da481a04dffc1280be75e94e27e06fd84259
+      Candidates: 0
+      Governance Intake Digest: 622c91e2960230a3e6bd8d3e24975fcaaaa37dd63c87a582b4b5fdb74696f0ed
+      Replay Entries: 11
+      Replay Reproduced: 11
+      Replay Diverged: 0
+Comparative Outcomes:
+    - Compared Estate: Perspective Execution
+      Verdict: Different
+      Basis: digest equality over 3 perspective executions
+    - Compared Estate: Understanding Result
+      Verdict: Different
+      Basis: digest equality over 3 perspective executions
+    - Compared Estate: Proposal Estate
+      Verdict: Different
+      Basis: digest equality over 3 perspective executions
+    - Compared Estate: Candidate Estate
+      Verdict: Different
+      Basis: digest equality over 3 perspective executions
+    - Compared Estate: Governance Intake
+      Verdict: Different
+      Basis: digest equality over 3 perspective executions
+Disclosures:
+    - 'Comparative verdicts are derived from recorded journal digests only (AC-PE-9 / RAT-PE-F4): no divergence is narrated into existence.'
+    - 'The Contradictory verdict is reserved: it requires a recorded contradiction surface, and the journal of record exposes relationship counts only (no classes); a Different verdict therefore stands unless a contradiction surface is recorded — the limitation is disclosed, never fabricated.'
+    - Per-perspective journals share the descriptor digest of record (PERSPECTIVE-EXECUTION-01 §7); each carries its own independent replay transcript (§7).
+    - 'Execution-path selection only (PERSPECTIVE-EXECUTION-01 §4): candidate logic, governance, replay semantics, discovery behaviour and understanding generation are unchanged.'
+    - 'Question execution model: Independent Runs (PC-02 EXECUTION-01 §5) — every executed question ran as an independent run under its declared perspective, and the PC-02 conditioning bundle (PI-1..PI-5) entered generation input on every execution.'

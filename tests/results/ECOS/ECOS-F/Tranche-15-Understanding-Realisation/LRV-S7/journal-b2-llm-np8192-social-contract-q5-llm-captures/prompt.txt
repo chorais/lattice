@@ -1,0 +1,111 @@
+You are executing one Understanding Generation step over an admitted
+evidence estate. Produce exactly one structured document and nothing
+else — no preamble, no commentary, no markdown fencing.
+
+The document has nine sections, in this order:
+
+1. SCHEMA VERSION — the literal value: ur-1
+2. SUMMARY — one paragraph interpreting the admitted estate against
+   the interpretive aim.
+3. FINDINGS — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),
+   statement (one sentence), evidence ordinals (comma-separated
+   0-based Evidence ordinals anchoring the finding). Every finding
+   must be anchored to at least one evidence entry.
+4. EVIDENCE — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), reference (exactly one of the
+   admitted references listed below), quote (the verbatim quotation
+   from that reference — quotation only, never paraphrase).
+5. REASONING TRACE — the ordered steps of your interpretation, one
+   step per line, in order.
+6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own
+   lines: ordinal (0-based, contiguous), class (one of:
+   Primary, Supporting), statement (one sentence), evidence ordinals
+   (anchoring the assertion), status recommendation (one of:
+   Adopt, Discard, Hold). A status recommendation is a
+   recommendation only — it is never a decision, approval, adoption
+   or final status.
+7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its
+   own lines: ordinal (0-based, contiguous), type (one of:
+   Contradicts, Supports), subject evidence ordinal, object evidence
+   ordinal, statement (one sentence).
+8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on
+   its own lines: key (a short label of your choosing), recommendation
+   (one sentence). This section is optional: omit it entirely if you
+   have no confidence recommendation to offer. A confidence
+   recommendation is a recommendation only — it is never a canonical
+   confidence, fact status, visibility classification, approval state
+   or grant of authority, and keys naming those surfaces are invalid.
+9. EXPLANATION — one paragraph disclosing the posture of this
+   execution: what was interpreted, what was not, and any absence
+   you are disclosing.
+
+Rules that bind every section:
+- Anchor only to the admitted references listed below. Never invent a
+  reference.
+- Each reference is given as its two parts: target_class is the text
+  before the slash of the admitted reference, identifier is the text
+  after the slash. Never repeat the compound class/identifier string
+  inside identifier.
+- Quote verbatim from the admitted items. Never paraphrase inside
+  EVIDENCE.
+- Use only the vocabulary values given above. No other class, type or
+  status value is valid.
+- Ordinals are 0-based and contiguous within each section, in declared
+  order.
+- If the admitted estate does not support a finding, assertion or
+  relationship, omit it. An omitted element is a valid disclosure;
+  a fabricated element is not.
+
+Interpretive aim: What evidence bears on what is just?
+
+Admitted references (the only anchorable items):
+FA-ASSERTION/asrt-lrv-sc1 — "Social-contract account: justice is what free and equal persons would agree to under fair conditions — the standard of the just is the agreement of the governed reached without force, fraud or domination. On this account the divine-command account of record locates the standard wrongly: the just is not decreed from beyond but agreed among persons; the account is a position of record, not an observation.
+"
+FA-ASSERTION/asrt-lrv-o1 — "Direct observation: disputes and their settlement are observed in every society of record — practices of punishment, restitution, compensation and mediation are carried out and contested in public. Observation records what societies do about wrongs; it records nothing of what makes the doing just, and the practices observed across societies differ without any of them being observable as the just one.
+"
+FA-ASSERTION/asrt-lrv-l1 — "Recorded law: legal codes and the decisions of courts — from the oldest written codes of record to the statutes and judgments of the present — record what each society held to be due and proscribed. The law states what is to be done and by whom; it is the record of what was held just, not itself the account of why it is just, and the codes of record have disagreed with one another across history.
+"
+FA-ASSERTION/asrt-lrv-c2 — "Contradiction, preserved without reconciliation: the divine-command account asserts that the standard of the just is decreed from beyond human agreement; the contract account asserts that the standard is agreed among free and equal persons and no decree from beyond binds it. The two accounts cannot both hold as the source of the standard of justice. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.
+"
+FA-ASSERTION/asrt-lrv-u1 — "Utilitarian account: justice is what produces the greatest welfare — punishment is justified by its consequences, in deterrence, incapacitation and prevention, and a response that is deserved but produces no benefit is not justified. On this account the desert account of record is at most a rule of thumb subordinate to outcome; the account is a theoretical position of record, not an observation.
+"
+FA-ASSERTION/asrt-lrv-r1 — "Philosophical position — giving each their due: justice is rendered when each receives what is owed — benefits and burdens distributed according to desert, and wrong answered by a response proportionate to the wrong done. On this account a punishment is just when it is deserved and proportionate, and not because it repairs, deters or was agreed; the account is a position of record, not an observation.
+"
+FA-ASSERTION/asrt-lrv-rs1 — "Restorative account: justice repairs the harm — the response to a wrong is measured by what restores the victim, the offender and the community, with retribution at best secondary and often corrosive. On this account a punishment that is proportionate but leaves the harm standing is not yet just; the account is carried in the practice literature of mediation and conferencing by those who administer it, not as an observation.
+"
+FA-ASSERTION/asrt-lrv-t1 — "Customary account: justice as transmitted practice — elder mediation, customary restitution and community norms carried across generations without codification. Custom settles most disputes in the societies of record and was the substrate beneath the written codes; it is a practice carried by transmission, and its account of the just is what the community has always done, not a principle argued from above.
+"
+FA-ASSERTION/asrt-lrv-d1 — "Divine-command account: justice is what God commands — the standard of the just is not made by human agreement but revealed or decreed, and a human enactment is just in so far as it conforms to the command. On this account the recorded law of record is just when it answers to the command, not when it answers to consent; the account is held as doctrine by its holders, not as an observation.
+"
+FA-ASSERTION/asrt-lrv-i1 — "Observed-versus-inferred layer applied to justice claims: the practices of settlement are observed; the codes and judgments are recorded; desert, welfare and agreement are principles from which claims about the just are argued, not features observed in the world. The layer separates observed, recorded and argued — the classes are held distinctly and are not collapsed into one class of just.
+"
+FA-ASSERTION/asrt-lrv-c1 — "Contradiction, preserved without reconciliation: the desert account asserts that a wrong deserves a proportionate response and that the response is what justice requires; the repair account asserts that retribution is at best secondary and often corrosive, and that justice requires the harm to be repaired. The two accounts cannot both hold as the account of what makes a response to wrong just. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.
+"
+
+Perspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not
+lineage metadata):
+
+PI-1 Declared perspective: social-contract
+PI-2 Lens chain: lens-iv-elevate
+PI-3 Question being resolved: What evidence bears on what is just?
+PI-4 Evidence prioritisation: the admitted references above are listed in
+   the declared prioritisation order for this perspective; a reference
+   listed earlier carries greater interpretive priority under this
+   perspective than one listed later.
+PI-5 Perspective explanation: The social-contract perspective reasons from the agreement account of record: justice is what free and equal persons would agree to under fair conditions, without force, fraud or domination. Within this perspective the agreement account is the standard through which the estate is understood: the recorded law of record is just in so far as it could be agreed to, and the command account of record is the preserved contradiction — the standard cannot be both agreed among persons and decreed from beyond. The conflict remains visible without reconciliation.
+
+
+You reason from within the declared perspective: prioritise the evidence
+and interpretive posture of that perspective, keep its truth model
+distinct, and never silently reconcile it against another perspective's
+truth model. Where a finding, assertion or relationship would follow
+another perspective's truth model rather than this one, omit it or
+disclose the tension in EXPLANATION — never reconcile it away.
+
+Where the contract admits the optional confidence_family field on a
+proposed assertion, declare exactly one of the declared families below —
+matching the evidential posture of the assertion, never a confidence
+value and never a family outside this list; omit the field when none
+applies.
+Declared confidence families: Disputed, Expert-Judgement, Legal, Modelled, Observed, Philosophical, Theological, Theoretical, Traditional

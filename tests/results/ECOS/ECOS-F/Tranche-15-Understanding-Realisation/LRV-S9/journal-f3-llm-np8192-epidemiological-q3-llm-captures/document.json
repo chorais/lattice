@@ -1,0 +1,143 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "The claim reads the test's detection posture as the participant's posterior — the base rate is neglected, and the reported certainty is exactly the structure the record carries.",
+"reference":
+{
+"identifier": "asrt-lrv-r3",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "The survey reached only those still enrolled: participants who had dropped out were not surveyed, so the reported result measures the survivors of the programme rather than the programme's effect on those who entered — survivorship bias, the exact structure the record carries.",
+"reference":
+{
+"identifier": "asrt-lrv-r1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "The reported figure is presented as \"the town's verdict on the programme\" — a selection-bias claim in which the sampling frame and the population the claim names do not match.",
+"reference":
+{
+"identifier": "asrt-lrv-r2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "The replication found no significant effect of the programme on the pre-registered health outcomes within the study's measured bounds.",
+"reference":
+{
+"identifier": "asrt-lrv-e1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "The aggregate advantage arises because Healthtown receives the far larger share of low-risk cases; the record carries both the aggregate claim and its own subgroup contradiction without the two being reconciled.",
+"reference":
+{
+"identifier": "asrt-lrv-r4",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 5,
+"quote": "Six months into the programme the centre's thermometer cohort drifted past its calibration interval, and pre/post comparisons from the affected period show a systematic shift consistent with the drift rather than with participant change — measurement distortion carried in the record as the instrument posture of the affected results.",
+"reference":
+{
+"identifier": "asrt-lrv-r5",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through an epidemiological lens, focusing on failures in denominator discipline, base-rate neglect, and sampling frame integrity. I interpreted the provided evidence to identify specific statistical reasoning failures (base-rate neglect, survivorship bias, selection bias, Simpson's paradox/case-mix confounding, and measurement error). I did not interpret the governance-level contradictions (e.g., the board's refusal to release data) as statistical reasoning failures themselves, but rather as behavioral or procedural consequences of the underlying statistical errors.",
+"findings": [
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The screening programme fails to account for base rate prevalence, incorrectly equating detection sensitivity with posterior probability."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "The reported satisfaction metrics are compromised by survivorship bias due to the exclusion of dropouts from the survey sample."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [
+2
+],
+"ordinal": 2,
+"statement": "The sampling frame for the town-wide verdict is unrepresentative of the target population due to temporal and occupational exclusion."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+4
+],
+"ordinal": 3,
+"statement": "Aggregate mortality comparisons are invalidated by unadjusted differences in case-mix risk profiles between hospitals."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+5
+],
+"ordinal": 4,
+"statement": "The longitudinal outcome data is corrupted by systematic measurement drift in the primary physiological instruments."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The screening result interpretation fails the fundamental epidemiological requirement of base-rate integration.",
+"status_recommendation": "Adopt",
+"confidence_family": "Statistical"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+1,
+2
+],
+"ordinal": 1,
+"statement": "The programme's outcome claims are subject to significant selection and survivorship biases.",
+"status_recommendation": "Adopt",
+"confidence_family": "Epidemiological"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The selection bias in the sampling frame (2) directly enables the survivorship bias in the reported satisfaction (1).",
+"subject_evidence_ordinal": 2,
+"type": "Supports"
+}
+],
+"reasoning_trace": [
+"Identify the core epidemiological failures within the provided evidence entries.",
+"Evaluate the screening claim (R3) for base-rate neglect.",
+"Evaluate the survey claims (R1, R2) for sampling frame and survivorship errors.",
+"Evaluate the hospital comparison (R4) for case-mix confounding.",
+"Evaluate the measurement record (R5) for instrument-driven systematic error.",
+"Synthesize findings into a coherent assessment of statistical reasoning failure."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate reveals a systemic failure in statistical reasoning characterized by the neglect of denominator discipline and the misapplication of probability. Specifically, the programme's claims are undermined by the failure to adjust for base rates in screening, the presence of survivorship and selection biases in participant surveys, the presence of confounding case-mix variables in hospital mortality comparisons, and the introduction of systematic error through uncalibrated measurement instruments."
+}

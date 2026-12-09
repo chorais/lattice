@@ -1,0 +1,239 @@
+{
+  "model": "gemma4:12b",
+  "stream": false,
+  "think": false,
+  "format": {
+    "properties": {
+      "confidence_recommendations": {
+        "items": {
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "recommendation": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "key",
+            "recommendation"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "evidence": {
+        "items": {
+          "properties": {
+            "ordinal": {
+              "type": "integer"
+            },
+            "quote": {
+              "type": "string"
+            },
+            "reference": {
+              "properties": {
+                "identifier": {
+                  "enum": [
+                    "asrt-lrv-ar-1",
+                    "asrt-lrv-cn-1",
+                    "asrt-lrv-ch-1",
+                    "asrt-lrv-cf-1",
+                    "asrt-lrv-gv-1",
+                    "asrt-lrv-rp-1",
+                    "asrt-lrv-jr-1",
+                    "asrt-lrv-qf-1",
+                    "asrt-lrv-es-1",
+                    "asrt-lrv-cs-1",
+                    "asrt-lrv-ex-1",
+                    "asrt-lrv-gp-1",
+                    "asrt-lrv-lm-1"
+                  ],
+                  "type": "string"
+                },
+                "target_class": {
+                  "enum": [
+                    "FA-ASSERTION"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "target_class",
+                "identifier"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "ordinal",
+            "reference",
+            "quote"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "explanation": {
+        "type": "string"
+      },
+      "findings": {
+        "items": {
+          "properties": {
+            "class": {
+              "enum": [
+                "Anomaly",
+                "Procedural",
+                "Structural"
+              ],
+              "type": "string"
+            },
+            "evidence_ordinals": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "statement": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ordinal",
+            "class",
+            "statement",
+            "evidence_ordinals"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "proposed_assertions": {
+        "items": {
+          "properties": {
+            "class": {
+              "enum": [
+                "Primary",
+                "Supporting"
+              ],
+              "type": "string"
+            },
+            "confidence_family": {
+              "enum": [
+                "Documentary",
+                "Governed",
+                "Observed"
+              ],
+              "type": "string"
+            },
+            "evidence_ordinals": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "producer_confidence_recommendation": {
+              "type": "string"
+            },
+            "statement": {
+              "type": "string"
+            },
+            "status_recommendation": {
+              "enum": [
+                "Adopt",
+                "Discard",
+                "Hold"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "ordinal",
+            "class",
+            "statement",
+            "evidence_ordinals",
+            "status_recommendation"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "proposed_relationships": {
+        "items": {
+          "properties": {
+            "object_evidence_ordinal": {
+              "type": "integer"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "statement": {
+              "type": "string"
+            },
+            "subject_evidence_ordinal": {
+              "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "Contradicts",
+                "Supports"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "ordinal",
+            "type",
+            "subject_evidence_ordinal",
+            "object_evidence_ordinal",
+            "statement"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "reasoning_trace": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "schema_version": {
+        "enum": [
+          "ur-1"
+        ],
+        "type": "string"
+      },
+      "summary": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "schema_version",
+      "summary",
+      "findings",
+      "evidence",
+      "reasoning_trace",
+      "proposed_assertions",
+      "proposed_relationships",
+      "explanation"
+    ]
+  },
+  "options": {
+    "num_ctx": 16384,
+    "num_predict": 8192,
+    "temperature": 0
+  },
+  "messages": [
+    {
+      "content": "You are executing one Understanding Generation step over an admitted\nevidence estate. Produce exactly one structured document and nothing\nelse — no preamble, no commentary, no markdown fencing.\n\nThe document has nine sections, in this order:\n\n1. SCHEMA VERSION — the literal value: ur-1\n2. SUMMARY — one paragraph interpreting the admitted estate against\n   the interpretive aim.\n3. FINDINGS — zero or more entries. Each entry, on its own lines:\n   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),\n   statement (one sentence), evidence ordinals (comma-separated\n   0-based Evidence ordinals anchoring the finding). Every finding\n   must be anchored to at least one evidence entry.\n4. EVIDENCE — zero or more entries. Each entry, on its own lines:\n   ordinal (0-based, contiguous), reference (exactly one of the\n   admitted references listed below), quote (the verbatim quotation\n   from that reference — quotation only, never paraphrase).\n5. REASONING TRACE — the ordered steps of your interpretation, one\n   step per line, in order.\n6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own\n   lines: ordinal (0-based, contiguous), class (one of:\n   Primary, Supporting), statement (one sentence), evidence ordinals\n   (anchoring the assertion), status recommendation (one of:\n   Adopt, Discard, Hold). A status recommendation is a\n   recommendation only — it is never a decision, approval, adoption\n   or final status.\n7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its\n   own lines: ordinal (0-based, contiguous), type (one of:\n   Contradicts, Supports), subject evidence ordinal, object evidence\n   ordinal, statement (one sentence).\n8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on\n   its own lines: key (a short label of your choosing), recommendation\n   (one sentence). This section is optional: omit it entirely if you\n   have no confidence recommendation to offer. A confidence\n   recommendation is a recommendation only — it is never a canonical\n   confidence, fact status, visibility classification, approval state\n   or grant of authority, and keys naming those surfaces are invalid.\n9. EXPLANATION — one paragraph disclosing the posture of this\n   execution: what was interpreted, what was not, and any absence\n   you are disclosing.\n\nRules that bind every section:\n- Anchor only to the admitted references listed below. Never invent a\n  reference.\n- Each reference is given as its two parts: target_class is the text\n  before the slash of the admitted reference, identifier is the text\n  after the slash. Never repeat the compound class/identifier string\n  inside identifier.\n- Quote verbatim from the admitted items. Never paraphrase inside\n  EVIDENCE.\n- Use only the vocabulary values given above. No other class, type or\n  status value is valid.\n- Ordinals are 0-based and contiguous within each section, in declared\n  order.\n- Every evidence ordinal in PROPOSED ASSERTIONS and PROPOSED\n  RELATIONSHIPS indexes the entries of this response's own EVIDENCE\n  section — an ordinal beyond the declared evidence entries anchors\n  nothing and is invalid.\n- If the admitted estate does not support a finding, assertion or\n  relationship, omit it. An omitted element is a valid disclosure;\n  a fabricated element is not.\n\nInterpretive aim: How does declared evidence condition understanding generation?\n\nAdmitted references (the only anchorable items):\nFA-ASSERTION/asrt-lrv-lm-1 — \"Pipeline-boundary record of record: the pipeline's disclosed limits of record are — understanding is evidence-bounded, so a descriptor's reach is exactly its declared basis; generation stages are conditions, never records, so the pipeline claims no memory beyond the estate and the journal; live-provider execution requires an explicit Authority act (S6A-LIVE-AUTHORISATION-01 §11 standing policy); replay never regenerates; and the disclosed acceptable differences of record (S9-DISPOSITION-01 §6) remain disclosed rather than silently remediated.\n\"\nFA-ASSERTION/asrt-lrv-gp-1 — \"Governance-posture record of record: this explanation of the pipeline is itself produced by the pipeline it describes — the same descriptor Load → Validate → Digest → Bind opening, the same conditioning surfaces, the same proposal and candidate stages, the same governance intake with bypass count 0, the same replay twin — with no special reasoning path and no privileged self-description (S11-COMMISSION-01 §3; AC-L-8, AC-L-9). The pipeline explains itself from its own accepted record; it does not validate itself, and it claims no stage that the accepted evidence does not carry.\n\"\nFA-ASSERTION/asrt-lrv-qf-1 — \"Quote-fidelity-gate record of record: generated understanding passes a mechanical quote-fidelity gate at the provider seam — a corrupted response is mechanically detectable and mechanically recoverable without violating replay or governance principles (POSTURE-REVIEW-01 §2, PR-1; POSTURE-REVIEW-01-DISPOSITION-01 §2: O1 reclassified from disclosed acceptable difference to minor runtime amendment). Naive resubmission is not recovery: an identical request at temperature 0 reproduces the identical output path, so recovery requires mechanical rejection or declared prompt amendment (RB-PC-1 §5; POSTURE-REVIEW-01 §2).\n\"\nFA-ASSERTION/asrt-lrv-es-1 — \"Execution-salt record of record: where recovery needs a fresh deterministic path, the accepted posture is the execution salt — declared, recorded, auditable, replayable, bounded and mechanically triggered declared input perturbation (POSTURE-REVIEW-01-DISPOSITION-01 §5). The salt is not provider randomness, sampler randomness or temperature variance, and it is not semantic selection, answer shopping or perspective manufacturing; its accepted purpose is recovery from deterministic failure paths, with the variation entirely inside the declared-input boundary and therefore part of lineage (§9: recovery without sampling, governance or replay variance).\n\"\nFA-ASSERTION/asrt-lrv-cs-1 — \"Completion-and-transport record of record: the runtime validates the completion signal of provider execution and preserves transport-failure evidence explicitly — an abnormal completion after successful submission is visible as a failure state, not silently absorbed (POSTURE-REVIEW-01 PR-2, PR-3; DISPOSITION-01 §8 accepts completion signal validation and failure-evidence preservation as runtime hardening; TD-PR-2, TD-PR-3).\n\"\nFA-ASSERTION/asrt-lrv-rp-1 — \"Replay-doctrine record of record: every replayable stage is re-derived through the realised Replay twin and recorded in the journal's replay transcript (J-14), and external replay passes have reproduced estates byte-identically across the accepted corpus (replay divergence 0 for deterministic legs — S9 TD-FAL-5; S10 TD-DEC-7; TD-PR-5). Replay means validate the captured estate, never regenerate understanding (RB-PC-1-DISPOSITION-01 §7 — this remains doctrine): replay never re-calls the provider and never produces a new answer.\n\"\nFA-ASSERTION/asrt-lrv-ch-1 — \"Understanding-chain record of record: one run executes the realised chain RS-3 → RS-15 — perspective execution, working set, weighted evaluation, lens chain execution and interpretive synthesis, the reasoning goal, strategy, provider execution, understanding event construction and completion, the proposal estate, the candidate estate, the engram candidate and the governance handoff — and the generation stages (RS-7..RS-15) are conditions, never records: the journals and the estate are the record, and the executed event is never persisted beyond the journal (S3B-COMMISSION-01; A1-REALISATION-01).\n\"\nFA-ASSERTION/asrt-lrv-ar-1 — \"Descriptor-discipline record of record: the run begins with data, not code — the descriptor declares identity, domain, purpose, questions, perspectives, lenses, evidence and expected outcomes, and the harness executes Load → Validate → Digest → Bind before any runtime stage (A1-REALISATION-01 §5). Validation is fail-closed: unknown fields are refused, never silently dropped; bindings are validated against declared perspectives, questions and evidence ids before execution, and a refusal produces no runtime inputs, no estate writes and no journal. The digest is SHA-256 over the canonical descriptor form — content only, never formatting, comments or execution timestamp (A1-REALISATION-01 §7).\n\"\nFA-ASSERTION/asrt-lrv-cn-1 — \"Perspective-conditioning record of record: declared evidence conditions generation through the PI-1..PI-5 conditioning inputs (PC-02 EXECUTION-01 §4) — the per-perspective explanation is carried verbatim into generation, never derived (PI-5); the declared evidence prioritisation is a strict order over declared records (PI-4); per-perspective question subsets select the independent runs (EXECUTION-01 §5); and the confidence-family classification of each record is validated against the fifty-family registry of record at binding time — an unknown family is refused, never coerced (CONFIDENCE FAILURE; RAT-PCX-F3).\n\"\nFA-ASSERTION/asrt-lrv-cf-1 — \"Confidence-profile record of record: proposed assertions carry the closed-surface profile of record — Confidence Value, Confidence Family, Evidence Basis and Knowledge Status, all four mandatory, a partial profile refused, never completed by default (PC-02 EXECUTION-01 §6) — with families drawn from the ratified fifty-family registry (GOVERNANCE-DISPOSITION-01 §4) and the five dimensions held orthogonal: family is independent of value, basis, knowledge status and interpretation.\n\"\nFA-ASSERTION/asrt-lrv-jr-1 — \"Evidence-journal record of record: the run's record is the LRV-H1 Evidence Journal — descriptor provenance, input artefacts, stage digests, governance posture and the replay transcript — written write-once: the harness refuses any derived journal path that already exists (A1-O2), so evidence is never overwritten and failed attempts remain on record at their own paths. Execution timestamps are excluded from every digest, keeping journal generation deterministic (AC-H1-6).\n\"\nFA-ASSERTION/asrt-lrv-gv-1 — \"Governance-intake record of record: the candidate estate ends at governance intake — the handoff is a surface the runtime produces, not an action it takes — and governance bypass count is 0 across the accepted estates (S9-DISPOSITION-01 §3; S10-DISPOSITION-01 §3). The runtime may recommend, compare, challenge and escalate; it may not approve, authorise or govern (S10-COMMISSION-01 §9). Governance receives recorded candidates with lineage, not answers.\n\"\nFA-ASSERTION/asrt-lrv-ex-1 — \"Executed-estate record of record: this pipeline is not architecture argument — it has executed across the accepted corpus: the S10 decision estate ran three principal examples and five fallback fixtures across seven perspectives and five questions each with a comparative report per example (S10-DISPOSITION-01 §1), the S9 fallacy estate executed twenty-four seeded fallacies across deterministic and live legs (S9-DISPOSITION-01 §3), and the philosophy track S6A executed its four questions through deterministic and live-provider evidence (S6A-DISPOSITION-01 §1). The EX-D2 recovery event demonstrated the gate → declared salt → bounded recovery → accepted estate chain operating inside a live corpus execution (S10-DISPOSITION-01 §5).\n\"\n\nPerspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not\nlineage metadata):\n\nPI-1 Declared perspective: sceptic\nPI-2 Lens chain: lens-iv-elevate\nPI-3 Question being resolved: How does declared evidence condition understanding generation?\nPI-4 Evidence prioritisation: the admitted references above are listed in\n   the declared prioritisation order for this perspective; a reference\n   listed earlier carries greater interpretive priority under this\n   perspective than one listed later.\nPI-5 Perspective explanation: Derived from the parent's limitation-sceptic lineage — disclosed derivation, not re-use — the sceptic perspective reads the estate adversarially looking for implementation leakage and invented stages: it tests every stage description against the pipeline-boundary record LM-1, treats any stage the declared evidence does not carry as invented rather than realised, checks the runtime-posture records QF-1, ES-1 and CS-1 against their accepted acts (POSTURE-REVIEW-01 posture) so recovery is not overstated as unbounded, and carries GP-1 as the boundary no stage description may cross.\n\n\nYou reason from within the declared perspective: prioritise the evidence\nand interpretive posture of that perspective, keep its truth model\ndistinct, and never silently reconcile it against another perspective's\ntruth model. Where a finding, assertion or relationship would follow\nanother perspective's truth model rather than this one, omit it or\ndisclose the tension in EXPLANATION — never reconcile it away.\nThe SUMMARY and REASONING TRACE sections are mandatory provider content\n(WS-D-UR-01 §3): SUMMARY must contain at least one paragraph interpreting\nthe admitted estate against the interpretive aim, and REASONING TRACE\nmust contain at least one step of your interpretation, however brief.\nAn empty summary or an empty reasoning trace is an invalid document and\nis refused. The omission rule above applies to findings, proposed\nassertions and proposed relationships only — it never licenses an empty\nSUMMARY, REASONING TRACE or EXPLANATION: when you propose nothing, those\nsections must still interpret the estate and disclose why nothing was\nproposed.\nThese mandatory sections are carried in specific JSON fields: the SUMMARY\ntext is the value of the top-level JSON field summary — never relocated\ninto explanation or any other field — and the REASONING TRACE steps are\nthe array reasoning_trace. A document whose summary field is an empty\nstring is refused even when SUMMARY text appears inside explanation.\n\nWhere the contract admits the optional confidence_family field on a\nproposed assertion, declare exactly one of the declared families below —\nmatching the evidential posture of the assertion, never a confidence\nvalue and never a family outside this list; omit the field when none\napplies.\nDeclared confidence families: Documentary, Governed, Observed\nEXECUTION SALT: s11-live2-replay-r1\n",
+      "role": "user"
+    }
+  ]
+}

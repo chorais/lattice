@@ -1,0 +1,76 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Miasma theory: disease is caused by bad air — miasma arising from decaying organic matter, swamps, refuse and unwholesome seasons. The interpretation explained why epidemics cluster in low-lying places and foul air, and it ordered successful action: drainage, sanitation and the avoidance of stench. Prediction worked from an environmental correlation, not from a settled mechanism; it is an interpretation, not an observation and not settled knowledge.",
+"reference": {"identifier": "asrt-lrv-b2", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "Contradiction, preserved without reconciliation: miasma theory asserts that disease is corrupted air itself, or agents carried through it. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.",
+"reference": {"identifier": "asrt-lrv-c2", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "Direct observation: disease strikes individuals and communities — symptoms appear, the sick decline and die, and outbreaks cluster in place, season and crowd. Epidemics recur in the same cities and after the same floods and famines. These are recorded observations of what happens; they record no cause, no mechanism and no agent.",
+"reference": {"identifier": "asrt-lrv-o1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "Germ theory: disease is caused by microorganisms — bacteria, viruses and other pathogens — observed by microscopy, isolated in culture and tested against specific diseases by Koch's postulates. Specific diseases have specific agents, and transmission follows pathogens through water, air, contact and vectors. This is a mechanistic account that explains the observations, subsumes the successful sanitary predictions and excludes neither the recorded beliefs nor the earlier interpretation as history.",
+"reference": {"identifier": "asrt-lrv-k1", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of miasma theory, prioritizing the causal claim that disease arises from bad air and decaying organic matter. I interpreted the environmental correlations of epidemics as evidence for this truth model. I did not attempt to reconcile the miasma-based causal claims with the microbial claims of germ theory, treating the latter as a competing, unreconciled assertion. I disclosed the tension between the observed environmental clusters and the later mechanistic microbial accounts by maintaining the preserved contradiction present in the evidence.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [0, 2],
+"ordinal": 0,
+"statement": "Epidemic clusters in specific locations and seasons correlate with the presence of foul air and decaying matter."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [1, 3],
+"ordinal": 1,
+"statement": "The assertion of microorganisms as primary agents presents a fundamental contradiction to the theory of corrupted air as the cause."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [0],
+"ordinal": 0,
+"statement": "Disease is caused by miasma arising from decaying organic matter, swamps, and refuse.",
+"status_recommendation": "Adopt",
+"confidence_family": "Historical-Interpretation"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [2],
+"ordinal": 1,
+"statement": "The recurrence of outbreaks following floods and famines supports the environmental influence on disease causation.",
+"status_recommendation": "Adopt",
+"confidence_family": "Observed"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 3,
+"ordinal": 0,
+"statement": "The theory of bad air is in direct conflict with the theory of microorganisms.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary interpretive aim: What causes disease?",
+"Apply the miasma-theory perspective to prioritize evidence regarding bad air and environmental decay.",
+"Analyze the relationship between environmental observations (floods, low-lying places) and the miasma model.",
+"Evaluate the status of germ theory as a competing, unreconciled contradiction rather than a replacement.",
+"Synthesize findings that link environmental correlation to the miasma causal mechanism.",
+"Formulate assertions that uphold the miasma-theory truth model while acknowledging the presence of conflicting microbial data."
+],
+"schema_version": "ur-1",
+"summary": "Under the miasma-theory perspective, disease is understood to be caused by the inhalation of bad air and miasma produced by decaying organic matter and unwholesome environmental conditions. This interpretation provides a functional model for predicting outbreaks in low-lying or stagnant areas and justifies sanitary interventions like drainage and the removal of refuse. While later microbial accounts and observations of microorganisms exist within the estate, they are treated as competing, unreconciled assertions that contradict the primary causal mechanism of corrupted air."
+}

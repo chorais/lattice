@@ -1,0 +1,108 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "the professional prices every event independently, builds the margin into the odds, and expects the return to come from the volume of priced events rather than from any single table's history — no table \"owes\" anything, and no shooter's run changes tomorrow's price.",
+"reference":
+{
+"identifier": "asrt-lrv-b1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "successive trials of a fair wheel are independent — no outcome carries information about the next; the law of any large numbers stabilises long-run frequencies without any short-run correction mechanism; the probability of a conjunction never exceeds the probability of its conjuncts, P(A ∧ B) ≤ P(A) and ≤ P(B); and Bayes' theorem separates P(E|H) from P(H|E), with the condition's prior entering the posterior.",
+"reference":
+{
+"identifier": "asrt-lrv-t1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "\"Five reds have run in a row. Black is overdue — the table owes me. The wheel cannot keep landing red; the streak has to break, so black is the better bet now.\"",
+"reference":
+{
+"identifier": "asrt-lrv-g1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "the gambler's belief G1 asserts that black is due and the better bet after five reds; the theorem estate T1 carries the independence of successive trials, under which no outcome is due and the next spin's probability is unchanged. The two cannot both hold.",
+"reference":
+{
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "the gambler explains to a companion, accurately, that \"every spin is independent — the wheel has no memory, the maths is settled\" — and in the same hour stakes heavily on black because black is due.",
+"reference":
+{
+"identifier": "asrt-lrv-d1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the bookmaker perspective, focusing on what probability theory establishes as a mathematical framework (T1) versus how it is applied or ignored in belief systems (G1, D1). I interpreted the estate as a record of mathematical independence and the resulting market-driven pricing of errors, rather than an adjudication of truth. I did not include the prosecutor's or conjunction fallacies in the findings because, while they represent errors, the primary tension regarding the 'establishment' of probability theory is most clearly anchored in the conflict between independence (T1) and the belief in 'due' outcomes (G1/C1).",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0,
+1
+],
+"ordinal": 0,
+"statement": "Probability theory establishes a mathematical framework of independence and long-run stability that serves as the foundation for professional pricing, regardless of individual belief."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+3
+],
+"ordinal": 1,
+"statement": "A fundamental contradiction exists between the mathematical theorem of independence and the gambler's belief in corrective streaks."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The professional practice of pricing relies on the mathematical independence of events to ensure the margin is maintained through volume.",
+"status_recommendation": "Adopt",
+"confidence_family": "Professional-Consensus"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+4
+],
+"ordinal": 1,
+"statement": "The estate records instances where individuals acknowledge the mathematical reality of independence while simultaneously acting upon the belief in 'due' outcomes.",
+"status_recommendation": "Adopt",
+"confidence_family": "Observed"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The belief in 'due' outcomes directly contradicts the mathematical principle of trial independence.",
+"subject_evidence_ordinal": 2,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the core mathematical principles of probability theory from the theorem estate (T1).",
+"Identify the professional practice of pricing as the operational application of these principles (B1).",
+"Identify the conflicting belief systems (G1) and the recorded dissonance (D1/C1) within the estate.",
+"Synthesize these elements to determine what the theory 'establishes' (the mathematical rules) versus what it 'does not' (reconcile human belief or change the math)."
+],
+"schema_version": "ur-1",
+"summary": "Probability theory establishes a mathematical record of independence, long-run stability, and the bounds of conjunction, providing a fixed framework of truth. Within the bookmaker perspective, this theory does not function to correct human error or belief, but rather serves as the immutable basis for pricing events independently. The estate demonstrates that while the mathematics of independence are established, they exist in a state of unreconciled tension with the 'due' and 'hot-hand' beliefs that drive the demand side of the market."
+}

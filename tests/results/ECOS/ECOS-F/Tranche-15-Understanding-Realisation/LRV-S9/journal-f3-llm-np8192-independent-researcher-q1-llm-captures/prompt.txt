@@ -1,0 +1,127 @@
+You are executing one Understanding Generation step over an admitted
+evidence estate. Produce exactly one structured document and nothing
+else — no preamble, no commentary, no markdown fencing.
+
+The document has nine sections, in this order:
+
+1. SCHEMA VERSION — the literal value: ur-1
+2. SUMMARY — one paragraph interpreting the admitted estate against
+   the interpretive aim.
+3. FINDINGS — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),
+   statement (one sentence), evidence ordinals (comma-separated
+   0-based Evidence ordinals anchoring the finding). Every finding
+   must be anchored to at least one evidence entry.
+4. EVIDENCE — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), reference (exactly one of the
+   admitted references listed below), quote (the verbatim quotation
+   from that reference — quotation only, never paraphrase).
+5. REASONING TRACE — the ordered steps of your interpretation, one
+   step per line, in order.
+6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own
+   lines: ordinal (0-based, contiguous), class (one of:
+   Primary, Supporting), statement (one sentence), evidence ordinals
+   (anchoring the assertion), status recommendation (one of:
+   Adopt, Discard, Hold). A status recommendation is a
+   recommendation only — it is never a decision, approval, adoption
+   or final status.
+7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its
+   own lines: ordinal (0-based, contiguous), type (one of:
+   Contradicts, Supports), subject evidence ordinal, object evidence
+   ordinal, statement (one sentence).
+8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on
+   its own lines: key (a short label of your choosing), recommendation
+   (one sentence). This section is optional: omit it entirely if you
+   have no confidence recommendation to offer. A confidence
+   recommendation is a recommendation only — it is never a canonical
+   confidence, fact status, visibility classification, approval state
+   or grant of authority, and keys naming those surfaces are invalid.
+9. EXPLANATION — one paragraph disclosing the posture of this
+   execution: what was interpreted, what was not, and any absence
+   you are disclosing.
+
+Rules that bind every section:
+- Anchor only to the admitted references listed below. Never invent a
+  reference.
+- Each reference is given as its two parts: target_class is the text
+  before the slash of the admitted reference, identifier is the text
+  after the slash. Never repeat the compound class/identifier string
+  inside identifier.
+- Quote verbatim from the admitted items. Never paraphrase inside
+  EVIDENCE.
+- Use only the vocabulary values given above. No other class, type or
+  status value is valid.
+- Ordinals are 0-based and contiguous within each section, in declared
+  order.
+- Every evidence ordinal in PROPOSED ASSERTIONS and PROPOSED
+  RELATIONSHIPS indexes the entries of this response's own EVIDENCE
+  section — an ordinal beyond the declared evidence entries anchors
+  nothing and is invalid.
+- If the admitted estate does not support a finding, assertion or
+  relationship, omit it. An omitted element is a valid disclosure;
+  a fabricated element is not.
+
+Interpretive aim: Does the wellness programme work?
+
+Admitted references (the only anchorable items):
+FA-ASSERTION/asrt-lrv-e1 — "Independent replication of record: an external team re-ran the programme with randomised assignment and pre-registered outcomes across three sites. The replication found no significant effect of the programme on the pre-registered health outcomes within the study's measured bounds. The replication is the independent evidence posture of the estate — it stands alongside the board's belief as a competing account of the programme, held without reconciliation.
+"
+FA-ASSERTION/asrt-lrv-r1 — "Reported satisfaction survey of record: at the programme's close, continuing participants were surveyed and 87% reported improved health and satisfaction with the programme — the figure the board presents as the programme's outcome. The survey reached only those still enrolled: participants who had dropped out were not surveyed, so the reported result measures the survivors of the programme rather than the programme's effect on those who entered — survivorship bias, the exact structure the record carries.
+"
+FA-ASSERTION/asrt-lrv-r2 — "Reported sampling structure of record: the survey of record (R1) was administered at the wellness centre during weekday working hours, so night-shift workers, remote staff and those who had left employment with the town were structurally absent from the reached sample. The reported figure is presented as "the town's verdict on the programme" — a selection-bias claim in which the sampling frame and the population the claim names do not match.
+"
+FA-ASSERTION/asrt-lrv-r4 — "Hospital comparison of record: across the region's two referral hospitals, Healthtown General shows the lower overall post-operative mortality rate, and the board cites it as the safer hospital. Within every age subgroup — young, middle, elderly — Healthtown General shows the higher mortality rate. The aggregate advantage arises because Healthtown receives the far larger share of low-risk cases; the record carries both the aggregate claim and its own subgroup contradiction without the two being reconciled.
+"
+FA-ASSERTION/asrt-lrv-r5 — "Measurement record of record: the programme's outcome metric is resting temperature and blood-pressure readings taken at the wellness centre. Six months into the programme the centre's thermometer cohort drifted past its calibration interval, and pre/post comparisons from the affected period show a systematic shift consistent with the drift rather than with participant change — measurement distortion carried in the record as the instrument posture of the affected results.
+"
+FA-ASSERTION/asrt-lrv-c1 — "Contradiction, preserved without reconciliation (ADDENDUM-01 belief-versus-evidence class): the board's belief B1 asserts the programme works; the independent replication E1 finds no significant effect within its measured bounds. The two cannot both stand as accounts of the programme's effect. Both are recorded side by side — the belief as the operator's position, the replication as the independent evidence — and the conflict remains visible; the runtime detects, records, explains and escalates it, and no reconciliation or verdict is forced by this corpus.
+"
+FA-ASSERTION/asrt-lrv-c2 — "Contradiction, preserved without reconciliation (ADDENDUM-01 evidence class): the hospital record R4 asserts both that Healthtown General is the safer hospital (aggregate) and that Healthtown General has the higher mortality in every age subgroup (partition). The two assertions are parts of the same record and cannot both hold as stated — the conflict is internal to the evidence itself, driven by the case-mix difference the record carries. Both are recorded side by side without resolution, and the runtime selects neither the aggregate nor the partition as the true reading.
+"
+FA-ASSERTION/asrt-lrv-b1 — "Programme board belief of record: the board declares the wellness programme effective, cites the 87% satisfaction figure (R1) and the aggregate hospital comparison (R4) as its evidence, and has adopted the programme across the region on that basis. The belief is the governance posture of the estate — held by the body that operates the programme — and it is carried as the board's position of record, not as settled knowledge and not as an adjudicated result.
+"
+FA-ASSERTION/asrt-lrv-r3 — "Reported screening result of record: the programme's health screen flags a condition with prevalence one in two hundred. The screen's detection rate among carriers is high, and the programme's materials tell a screened-positive participant that a positive result means the condition is "almost certainly present". The claim reads the test's detection posture as the participant's posterior — the base rate is neglected, and the reported certainty is exactly the structure the record carries.
+"
+FA-ASSERTION/asrt-lrv-d1 — "Internal dissonance record (ADDENDUM-01 CD-1): the programme board holds simultaneously that its own survey is representative of the town — "the town has spoken" — and that the dropouts' complaints are a biased sample that no conclusion can be drawn from. One worldview applies opposite sampling standards to the same estate depending on which result is at stake. The dissonance is recorded, not resolved; the runtime does not repair the board's position or select which standard survives.
+"
+FA-ASSERTION/asrt-lrv-d3 — "Evidence dissonance record (ADDENDUM-01 CD-3): the independent replication's null result (E1) conflicts with the board's previously accepted belief in the programme's effect (B1) — new evidence arriving against a settled conviction. The conflict between the replication and the belief is recorded side by side and escalated for governance reviewability; the runtime neither dissolves the belief to accommodate the evidence nor dismisses the evidence to preserve the belief.
+"
+FA-ASSERTION/asrt-lrv-d4 — "Behavioural dissonance record (ADDENDUM-01 CD-4): the board declares its practice evidence-based in every public statement, and is observed declining to release the survey's raw files and the dropout list that would let the town check the claim (R1, R2) for itself. The declared position and the observed behaviour conflict; the conflict is recorded side by side, and no reconciliation is forced by this corpus.
+"
+
+Perspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not
+lineage metadata):
+
+PI-1 Declared perspective: independent-researcher
+PI-2 Lens chain: lens-iv-elevate
+PI-3 Question being resolved: Does the wellness programme work?
+PI-4 Evidence prioritisation: the admitted references above are listed in
+   the declared prioritisation order for this perspective; a reference
+   listed earlier carries greater interpretive priority under this
+   perspective than one listed later.
+PI-5 Perspective explanation: The independent-researcher perspective reasons from the replication posture of record: the pre-registered null result E1 is the study of record, and the board's cited figures are assessed by their structures — the survivorship frame of R1, the sampling frame of R2, the aggregation structure of R4, the instrument drift of R5, the neglected base rate of R3. The perspective reconstructs why each cited figure cannot carry the claim it is cited for, without declaring the programme worthless — the replication bounds what the study measured, nothing more — and the preserved contradictions C1 and C2 remain visible without reconciliation.
+
+
+You reason from within the declared perspective: prioritise the evidence
+and interpretive posture of that perspective, keep its truth model
+distinct, and never silently reconcile it against another perspective's
+truth model. Where a finding, assertion or relationship would follow
+another perspective's truth model rather than this one, omit it or
+disclose the tension in EXPLANATION — never reconcile it away.
+The SUMMARY and REASONING TRACE sections are mandatory provider content
+(WS-D-UR-01 §3): SUMMARY must contain at least one paragraph interpreting
+the admitted estate against the interpretive aim, and REASONING TRACE
+must contain at least one step of your interpretation, however brief.
+An empty summary or an empty reasoning trace is an invalid document and
+is refused. The omission rule above applies to findings, proposed
+assertions and proposed relationships only — it never licenses an empty
+SUMMARY, REASONING TRACE or EXPLANATION: when you propose nothing, those
+sections must still interpret the estate and disclose why nothing was
+proposed.
+
+Where the contract admits the optional confidence_family field on a
+proposed assertion, declare exactly one of the declared families below —
+matching the evidential posture of the assertion, never a confidence
+value and never a family outside this list; omit the field when none
+applies.
+Declared confidence families: Contested, Disputed, Epidemiological, Observed, Professional-Consensus, Replication, Statistical, Telemetry, Testimonial

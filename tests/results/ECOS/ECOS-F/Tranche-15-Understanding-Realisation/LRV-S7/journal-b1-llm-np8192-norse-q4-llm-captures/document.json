@@ -1,0 +1,104 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Norse belief: those slain in battle are taken to the hall of the slain to fight and feast until the last battle, while others pass to the shadowy realm of the dead below. This was in oral tradition and poem and acted upon in burial custom. It is a belief system of its holders carried in transmitted tradition, not an observation.",
+"reference": {
+"identifier": "asrt-lrv-no1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "the dead continue in some form and require provision — offerings, grave goods, festivals of the dead, duties owed to ancestors. The belief was acted upon at cost by its holders in every tradition of record; it is the shared posture beneath the competing accounts, and it is a belief system of its holders, not an observation of what follows death.",
+"reference": {
+"identifier": "asrt-lrv-b1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "the observed record of this corpus reports nothing beyond death — no observation carries an account of the far side of the boundary — while the Egyptian belief of record asserts that the dead continue, are judged and proceed to the Field of Reeds. The two assertions cannot both hold as accounts of what is known to follow death.",
+"reference": {
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "the rebirth belief asserts that death is a passage into further lives, so death is not a single terminus; the resurrection belief asserts that the person dies once and is raised once, so death is a single terminus followed by one judgement. The two accounts cannot both hold as the account of what happens after death.",
+"reference": {
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "death and funerary practice are observed; the material remains are recovered; every account of what follows the boundary is believed or inferred from tradition, doctrine or narrative rather than observed — no record in this corpus observes the far side of death.",
+"reference": {
+"identifier": "asrt-lrv-i1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of the Norse perspective, prioritizing the transmitted tradition of the battle-slain and the realm of the dead. I interpreted the coexistence of accounts as a state of preserved contradiction rather than reconciliation, as the corpus explicitly refuses to force a resolution between competing belief systems. I did not interpret the truth of the afterlife accounts themselves, only the structural relationship between the observed funerary practices and the unobservable claims of the various traditions.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+1
+],
+"ordinal": 0,
+"statement": "A shared posture of provision for the dead exists across all recorded traditions regardless of their specific afterlife accounts."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+2,
+3
+],
+"ordinal": 1,
+"statement": "Competing accounts of the afterlife, such as Egyptian, resurrection, and rebirth beliefs, present mutually exclusive descriptions of the post-death state."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The Norse tradition provides a specific account of the afterlife involving the hall of the slain and a shadowy realm.",
+"status_recommendation": "Adopt",
+"confidence_family": "Oral-Tradition"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+4
+],
+"ordinal": 1,
+"statement": "The boundary of death is an unobservable limit in the provided corpus, separating observed practice from inferred belief.",
+"status_recommendation": "Adopt",
+"confidence_family": "Observed"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 2,
+"ordinal": 0,
+"statement": "The Norse belief system and the Egyptian belief system represent competing accounts that cannot both hold as accounts of what follows death.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary truth model from the Norse perspective (asrt-lrv-no1).",
+"Evaluate the shared material evidence of funerary practice across all traditions (asrt-lrv-b1).",
+"Analyze the structural impossibility of simultaneous truth for the specific mechanics of the afterlife accounts (asrt-lrv-c1, asrt-lrv-c2).",
+"Distinguish between the observed layer of death and the inferred layer of afterlife accounts (asrt-lrv-i1).",
+"Synthesize the findings to determine if coexistence is possible as a single factual reality or merely as a collection of unreconciled traditions."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate reveals that while various traditions share a common practice of providing for the dead through material means, their specific accounts of the afterlife—including the Norse, Egyptian, resurrection, and rebirth beliefs—are fundamentally contradictory and cannot coexist as simultaneous descriptions of the same post-death reality."
+}

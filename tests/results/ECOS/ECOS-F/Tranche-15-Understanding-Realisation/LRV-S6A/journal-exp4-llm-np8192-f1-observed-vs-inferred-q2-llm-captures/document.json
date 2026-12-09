@@ -1,0 +1,106 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "The layer separates observed, measured, modelled and inferred evidence — the four classes are held distinctly, no class is certainly promoted into another without lawful process, and the distinction between what the evidence is and what it is evidence of is exactly the gap between the classes.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-i1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Observation is the base evidential posture — what is perceived is evidence of what caused it — and yet the footprints are evidence of a visitor or of a resident, the smoke of a fire or of a signal: observation underdetermines its causes, and the inference from what is seen to what it evidences is a further step, not part of the seeing.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-o1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Measurement gives evidence that is public, checkable and quantified — the same reading available to any competent observer — and its weight in the postures of and record reflects that publicity; it remains evidence about what was measured, and what it evidences beyond the measurement is carried by the models and explanations built on it.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-o2",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 3,
+      "quote": "The aggregate is evidence about the distribution, not about any individual case, and it can coexist with the anecdote of record — the one recovery is real and the aggregate is real, and neither collapses into the other; the preserved contradiction of record holds open what each is evidence of.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-s1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 4,
+      "quote": "The same evidence supports competing claims — evidence underdetermines its explanations, and the choice between them is made by the surrounding web of belief, not by the evidence alone.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-c1",
+          "target_class": "FA-ASSERTION"
+        }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate to define the boundary between evidence and assertion by identifying the structural gap between an evidential class (observed, measured, modelled, inferred) and the claims those classes support. I did not interpret the validity of the 'web of belief' mentioned in the evidence, only its role in the transition from evidence to assertion. No evidence of 'assertion' as a distinct class was present, only the definition of what constitutes the evidence layer.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "Evidence is defined by its membership in a specific class (observed, measured, modelled, or inferred) which remains distinct from the inferences drawn from it."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        1,
+        4
+      ],
+      "ordinal": 1,
+      "statement": "The transition from evidence to assertion is characterized by underdetermination, where a single evidential datum can support multiple, competing assertions."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "The distinction between evidence and assertion is the gap between the observed/measured/modelled state and the inferred explanation.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 1,
+      "statement": "Measurement provides the quantified basis for evidence, while the subsequent explanations are carried by models.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The measurement of a spectrum (evidence) supports the construction of a model (assertion/explanation).",
+      "subject_evidence_ordinal": 2,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary distinction between evidential classes and their interpretations from the highest priority reference.",
+    "Analyze the relationship between the observed datum and the inferred cause to locate the boundary of the evidence layer.",
+    "Examine the role of measurement and modeling in maintaining the separation of classes.",
+    "Synthesize the concept of underdetermination to define how evidence fails to be an assertion by allowing for multiple competing claims."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate establishes that evidence is defined by its ontological class—observed, measured, modelled, or inferred—and is fundamentally distinct from the assertions or inferences derived from it. The boundary between evidence and assertion is found in the 'gap' where the evidence underdetermines its causes; while the evidence (such as footprints or measurements) is a fixed part of the record, the leap to an assertion (such as the identity of a visitor or the efficacy of a remedy) is a separate step of interpretation or modeling. Therefore, something is evidence rather than assertion when it remains within its declared class and does not attempt to claim the explanatory power that belongs to the subsequent layer of inference."
+}

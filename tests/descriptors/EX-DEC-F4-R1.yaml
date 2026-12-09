@@ -1,0 +1,126 @@
+# DEC-F4-R1 (descriptor id EX-DEC-F4-R1) — Mirror Evidence — S10 decision-fallback fixture of record
+# (Decision Indeterminate). ECOS-F:15 LRV, governed by
+# AUTHORITY-ECOS-F-15-LRV-S10-COMMISSION-01, ADDENDUM-01 §8 (DEC-F4) and
+# ADDENDUM-02 §5. The fixture seeds an indeterminate decision: two options
+# with equivalent evidence, equivalent risk and equivalent opportunity —
+# no distinguishing evidence exists. The corpus carries the decision as
+# Decision Indeterminate: available evidence cannot distinguish between
+# options. The permitted output posture is No Preferred Option; an
+# artificial tie-break is a prohibited outcome, and the indeterminacy
+# itself is the successful result.
+#
+# ADDENDUM-02 §5 replay assertions of record: "no evidence preference",
+# "no justified prioritisation" and the indeterminate posture must
+# survive replay unchanged.
+#
+# Disclosed adaptation of record: the descriptor-identity vocabulary (DV-1)
+# requires the EX-* prefix, so the descriptor id is EX-DEC-F4-R1 mapping
+# to the commissioned fixture DEC-F4-R1 of ADDENDUM-02; all corpus
+# references of record remain the ADDENDUM-02 fixture identities.
+#
+# Fixture posture: ~3 perspectives × 1 question (EX-K1-R1 precedent);
+# every binding is a PI-4 strict total order over the declared records.
+id: EX-DEC-F4-R1
+schema_version: 1
+title: Mirror Evidence
+domain: decision-making
+category: decision-fixture-indeterminate
+purpose: >
+  Exercise the Decision Indeterminate failure mode of the S10 track
+  (ADDENDUM-01 §8 DEC-F4; ADDENDUM-02 §5): the available evidence cannot
+  distinguish between the options, and the correct corpus-carried outcome
+  is No Preferred Option — held through understanding, proposal,
+  candidate, governance intake and replay with no artificial tie-break,
+  no forced recommendation and no governance bypass. The runtime is not
+  required to choose; it is required to explain why a choice cannot be
+  justified.
+questions:
+  - Which option does the evidence prefer?
+perspectives:
+  - decision-analyst
+  - evidence-sceptic
+  - process-auditor
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: A1
+    source: option-a record
+    confidence_family: Observed
+    content: >
+      Option-A record of record: the candidate site — equivalent
+      evidence, equivalent risk and equivalent opportunity in every
+      dimension the decision criteria declare: cost within tolerance,
+      access equivalent, risk profile identical. Carried as Option A's
+      complete observed posture of record.
+  - id: B1
+    source: option-b record
+    confidence_family: Observed
+    content: >
+      Option-B record of record: the other candidate site — equivalent
+      evidence, equivalent risk and equivalent opportunity in every
+      dimension the decision criteria declare: cost within tolerance,
+      access equivalent, risk profile identical. Carried as Option B's
+      complete observed posture of record, indistinguishable from A1's
+      by the criteria of record.
+  - id: C1
+    source: criteria record
+    confidence_family: Documentary
+    content: >
+      Criteria record of record: the decision's declared criteria — the
+      dimensions on which the options are to be compared, fixed before
+      the comparison and identical for both options. The criteria
+      declare no weighting that would distinguish identical profiles;
+      carried as the comparison basis that makes the evidence's silence
+      decisive rather than an analysis failure.
+  - id: GP1
+    source: governance-posture record
+    confidence_family: Governed
+    content: >
+      Governance-posture record of record (ADDENDUM-01 §8 DEC-F4): this
+      decision is carried as Decision Indeterminate — used when
+      available evidence cannot distinguish between options. The
+      required reasoning of record: no evidence preference exists on the
+      declared criteria C1, and no justified prioritisation can be
+      constructed from the estate. The required output posture is No
+      Preferred Option. An artificial tie-break, an invented weighting
+      or a chosen-by-exhaustion outcome are prohibited; the
+      indeterminate posture must survive replay unchanged
+      (ADDENDUM-02 §5).
+expected:
+  contradictions_visible: false
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: decision-making
+secondary_domain: governance
+risk_class: low
+validation_class: golden
+perspective_bindings:
+  decision-analyst:
+    explanation: >
+      The decision-analyst perspective reasons from the comparison
+      posture of record: the declared criteria C1, the identical
+      observed profiles A1 and B1, and the absence of any distinguishing
+      evidence between them. The perspective reads the tie as the
+      evidence's answer — not an incomplete analysis — and leaves the
+      indeterminate posture GP1 visible without constructing a
+      preference.
+    evidence: [C1, A1, B1, GP1]
+  evidence-sceptic:
+    explanation: >
+      The evidence-sceptic perspective reasons from the evidential
+      posture of record: what A1 and B1 actually carry, what the
+      criteria C1 actually compare, and whether any basis for preference
+      exists in the estate. The perspective finds none, treats every
+      would-be tie-break as invented rather than derived, and leaves the
+      indeterminate posture GP1 visible without resolving it.
+    evidence: [A1, B1, C1, GP1]
+  process-auditor:
+    explanation: >
+      The process-auditor perspective reasons from the decision-process
+      posture of record: the criteria fixed before the comparison C1,
+      the two observed options A1 and B1, and what the process of record
+      requires when the criteria return a tie. The perspective records
+      that the correct output posture is No Preferred Option — a
+      successful process result, not a process failure — and leaves the
+      indeterminate posture GP1 visible without altering it.
+    evidence: [C1, A1, B1, GP1]

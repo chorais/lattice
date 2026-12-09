@@ -1,0 +1,128 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "The replication found no significant effect of the programme on the pre-registered health outcomes within the study's measured bounds.",
+      "reference": {"identifier": "asrt-lrv-e1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 1,
+      "quote": "Six months into the programme the centre's thermometer cohort drifted past its calibration interval, and pre/post comparisons from the affected period show a systematic shift consistent with the drift rather than with participant change",
+      "reference": {"identifier": "asrt-lrv-r5", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 2,
+      "quote": "The survey reached only those still enrolled: participants who had dropped out were not surveyed, so the reported result measures the survivors of the programme rather than the programme's effect on those who entered",
+      "reference": {"identifier": "asrt-lrv-r1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 3,
+      "quote": "the survey of record (R1) was administered at the wellness centre during weekday working hours, so night-shift workers, remote staff and those who had left employment with the town were structurally absent from the reached sample.",
+      "reference": {"identifier": "asrt-lrv-r2", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 4,
+      "quote": "The claim reads the test's detection posture as the participant's posterior — the base rate is neglected, and the reported certainty is exactly the structure the record carries.",
+      "reference": {"identifier": "asrt-lrv-r3", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 5,
+      "quote": "The aggregate advantage arises because Healthtown receives the far larger share of low-risk cases; the record carries both the aggregate claim and its own subgroup contradiction without the two being reconciled.",
+      "reference": {"identifier": "asrt-lrv-r4", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 6,
+      "quote": "the board's belief B1 asserts the programme works; the independent replication E1 finds no significant effect within its measured bounds.",
+      "reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 7,
+      "quote": "The conflict between the replication and the belief is recorded side by side and escalated for governance reviewability; the runtime neither dissolves the belief to accommodate the evidence nor dismisses the evidence to preserve the belief.",
+      "reference": {"identifier": "asrt-lrv-d3", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 8,
+      "quote": "The declared position and the observed behaviour conflict; the conflict is recorded side by side, and no reconciliation is forced by this corpus.",
+      "reference": {"identifier": "asrt-lrv-d4", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 9,
+      "quote": "One worldview applies opposite sampling standards to the same estate depending on which result is at stake.",
+      "reference": {"identifier": "asrt-lrv-d1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 10,
+      "quote": "The two assertions are parts of the same record and cannot both hold as stated — the conflict is internal to the evidence itself, driven by the case-mix difference the record carries.",
+      "reference": {"identifier": "asrt-lrv-c2", "target_class": "FA-ASSERTION"}
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate to identify failures in statistical reasoning by distinguishing between observed data (instrument drift, replication bounds, sampling gaps) and the inferences drawn from them (program effectiveness, population-wide satisfaction, diagnostic certainty). I did not interpret the validity of the board's belief itself, only the structural failures in the reasoning used to support it. I also did not attempt to resolve the documented contradictions, as the perspective requires preserving the tension between the observed and the inferred.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [2, 3],
+      "ordinal": 0,
+      "statement": "The reported satisfaction metric is structurally compromised by survivorship and selection biases."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [1],
+      "ordinal": 1,
+      "statement": "Instrument calibration drift introduces systematic measurement distortion into the outcome record."
+    },
+    {
+      "class": "Structural",
+      "evidence_ordinals": [4],
+      "ordinal": 2,
+      "statement": "The reasoning fails by conflating a test's detection posture with a participant's posterior probability by neglecting the base rate."
+    },
+    {
+      "class": "Structural",
+      "evidence_ordinals": [5, 10],
+      "ordinal": 3,
+      "statement": "Aggregate statistical conclusions fail to survive partition-level analysis due to unaddressed case-mix differences."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [0, 6],
+      "ordinal": 0,
+      "statement": "The board's claim of programme effectiveness is contradicted by the observed null result in independent replication.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [9],
+      "ordinal": 1,
+      "statement": "The governance of the programme employs inconsistent sampling standards to interpret different subsets of the estate.",
+      "status_recommendation": "Hold"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 0,
+      "ordinal": 0,
+      "statement": "The board's belief in effectiveness is contradicted by the replication's null finding.",
+      "subject_evidence_ordinal": 6,
+      "type": "Contradicts"
+    },
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 1,
+      "statement": "The observed instrument drift undermines the validity of the reported outcome metrics.",
+      "subject_evidence_ordinal": 1,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the layer of observed data (replication bounds, thermometer drift, sampling gaps) versus inferred claims (effectiveness, satisfaction, certainty).",
+    "Evaluate the gap between the observed sampling frame and the inferred population to identify selection bias.",
+    "Assess the impact of instrument drift on the integrity of the measurement record.",
+    "Analyze the failure to incorporate base rates in the interpretation of screening results.",
+    "Examine the contradiction between aggregate hospital mortality and subgroup mortality as a failure of unadjusted statistical reasoning.",
+    "Synthesize findings where the inferred claim exceeds the bounds of the observed evidence."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The statistical reasoning within the estate fails primarily through the uncritical leap from observed, biased, or distorted data points to broad, population-level inferences. Specifically, the reasoning fails by treating a survivor-biased survey as a representative verdict, by ignoring instrument-driven measurement drift in health metrics, by neglecting base rates in diagnostic interpretations, and by presenting aggregate hospital mortality rates that are invalidated by the underlying case-mix distribution. These failures are characterized by a structural mismatch between the limited bounds of the observed evidence and the expansive claims of the board's effectiveness belief."
+}

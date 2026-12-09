@@ -1,0 +1,80 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Humoral theory: disease is caused by an imbalance of the four humours — blood, phlegm, yellow bile and black bile. Health is their balance and disease their excess, defect or corruption; treatment restores the balance by diet, purging and bloodletting. This was held as belief and acted upon in medical practice for centuries; it asserts a cause that the observations do not supply. It is a truth model of its holders, not an observation, and within its era it ordered diagnosis and treatment successfully for its purpose.",
+"reference": {"identifier": "asrt-lrv-b1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "Contradiction, preserved without reconciliation: humoral theory asserts that disease is caused by an imbalance of the four humours; germ theory asserts that disease is caused by microorganisms. The two assertions cannot both hold as accounts of the primary cause of disease. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.",
+"reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "Direct observation: disease strikes individuals and communities — symptoms appear, the sick decline and die, and outbreaks cluster in place, season and crowd. Epidemics recur in the same cities and after the same floods and famines. These are recorded observations of what happens; they record no cause, no mechanism and no agent.",
+"reference": {"identifier": "asrt-lrv-o1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "Measured observation: epidemiological and laboratory measurement — cholera deaths mapped against the water supply, transmission traced through contact and vessels, and microorganisms observed under the microscope and grown in culture from the lesions of the sick. Measurement records what is measured; it is not itself an explanation.",
+"reference": {"identifier": "asrt-lrv-o2", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 4,
+"quote": "Germ theory: disease is caused by microorganisms — bacteria, viruses and other pathogens — observed by microscopy, isolated in enough culture and tested against specific diseases by Koch's postulates. Specific diseases have specific agents, and transmission follows pathogens through water, air, contact and vectors. This is a mechanistic account that explains the observations, subsumes the successful sanitary predictions and excludes neither the recorded beliefs nor the earlier interpretation as history.",
+"reference": {"identifier": "asrt-lrv-k1", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interprets the admitted estate through the lens of the humoral-theory perspective, prioritizing the truth model of humoral imbalance as the primary cause of disease. I have interpreted the relationship between observed phenomena (symptoms, clusters) and the humoral cause, treating later microbial accounts as recorded history that does not displace the primary causal claim of the perspective. I have not attempted to reconcile the fundamental contradiction between humoral and germ theories, as doing so would violate the perspective's requirement to maintain the conflict. I have omitted any interpretation that treats germ theory or systems biology as a superior or replacement cause, treating them instead as secondary or historical records.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [0, 2],
+"ordinal": 0,
+"statement": "The primary cause of disease is identified as an imbalance of the four humours, while recorded observations only document the resulting symptoms and patterns of decline."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [1, 4],
+"ordinal": 1,
+"statement": "The assertion of germ theory introduces a competing cause of disease that cannot be reconciled with the humoral model within this corpus."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [0],
+"ordinal": 0,
+"statement": "Disease is caused by the excess, defect, or corruption of blood, phlegm, yellow bile, and black bile.",
+"status_recommendation": "Adopt",
+"confidence_family": "Historical-Belief"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [2],
+"ordinal": 1,
+"statement": "The appearance of symptoms and the clustering of outbreaks are manifestations of humoral imbalance in individuals and communities.",
+"status_recommendation": "Adopt",
+"confidence_family": "Observed"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The humoral theory of imbalance contradicts the germ theory of microorganisms.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary truth model from the highest priority evidence (asrt-lrv-b1).",
+"Evaluate the role of observations (asrt-lrv-o1, asrt-lrv-o2) as secondary data that lacks its own causal mechanism.",
+"Assess the impact of germ theory (asrt-lrv-k1) as a recorded contradiction that must remain unreconciled.",
+"Synthesize the relationship between the humoral cause and the observed effects of disease.",
+"Formulate assertions that uphold the humoral-theory perspective as the definitive explanation for disease causation."
+],
+"schema_version": "ur-1",
+"summary": "Under the humoral-theory perspective, disease is known to be caused by the imbalance, excess, or corruption of the four humors—blood, phlegm, yellow bile, and black bile. While external observations record the symptoms, deaths, and seasonal clusters of disease, these phenomena are understood as the outward manifestations of internal humoral dysregulation rather than the result of external agents or microorganisms."
+}

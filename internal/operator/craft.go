@@ -5,6 +5,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/chorais/lattice/internal/confidence"
 	gen "github.com/chorais/lattice/internal/contract/gen"
 	"github.com/chorais/lattice/internal/identity"
 	"github.com/chorais/lattice/internal/store"
@@ -109,6 +110,30 @@ type CreateRequest struct {
 	// Confidence overrides the canonical confidence (assertion) or engram
 	// confidence; empty uses the corpus default 0.86.
 	Confidence string
+	// PC-02 assertion-level perspective confidence profiles (EXECUTION-01
+	// §6; ADDENDUM-01 §2/§4): perspective-keyed profiles carrying the four
+	// independent dimensions of record (Confidence Value, Confidence Family,
+	// Evidence Basis, Knowledge Status) — declared, never derived, never
+	// collapsed (ADDENDUM-02 §6; CFV-1..3). Optional-means-optional: nil
+	// leaves the generated contract surface as the recorded empty map
+	// (every recorded digest unchanged); a declared mapping is validated
+	// fail-closed against the closed surface of record at craft
+	// (confidence.NormaliseProfiles — CONFIDENCE FAILURE otherwise) and
+	// materialises as typed profile structs inside the contract map.
+	PerspectiveConfidenceProfiles map[string]confidence.Profile
+	// PIR-D5 assertion-level perspective interpretations (PIR-D5 typed
+	// contract; ratified by AUTHORITY-ECOS-F-15-LRV-GOVERNANCE-DISPOSITION-01
+	// §2/§7): perspective interpretations carrying the four closed fields of
+	// record (Perspective, Class, Rationale, Evidence Basis) with the class
+	// drawn from the ratified eight-class vocabulary (Literal, Allegorical,
+	// Instrumental, Narrative, Doctrinal, Empirical, Theoretical, Contested).
+	// Optional-means-optional: nil leaves the generated contract surface as
+	// the recorded empty slice (every recorded digest unchanged); a declared
+	// slice is validated fail-closed against the closed surface of record at
+	// craft (confidence.NormaliseInterpretations — CONFIDENCE FAILURE
+	// otherwise) and materialises as validated canonical StructuredRecords in
+	// the contract slice.
+	PerspectiveInterpretations []confidence.Interpretation
 	// DP-ID-E attribution capture (WS-B-2 M-B2-2). Mandatory in full on
 	// engram craft (the understanding artefact): RequestedBy/ExecutedBy/
 	// ReviewedBy/ApprovedBy are the attribution roles; ProviderIdentity and
@@ -958,10 +983,63 @@ type operationPermissionObject struct {
 // declared field is present (the generated validator enforces the declared
 // field set); declared-set fields that the operator does not supply carry
 // the certified corpus defaults.
+// declaredProfiles lifts the typed declared profiles into the any-typed
+// contract surface, preserving the undeclared empty-map posture of record
+// (every recorded digest unchanged — optional-means-optional).
+func declaredProfiles(profiles map[string]confidence.Profile) map[string]any {
+	if len(profiles) == 0 {
+		return map[string]any{}
+	}
+	out := make(map[string]any, len(profiles))
+	for perspective, profile := range profiles {
+		out[perspective] = profile
+	}
+	return out
+}
+
+// declaredInterpretations lifts the typed declared interpretations into the
+// StructuredRecord posture the generated contract slice carries, preserving
+// the undeclared empty-slice posture of record (every recorded digest
+// unchanged — optional-means-optional).
+func declaredInterpretations(interpretations []confidence.Interpretation) []map[string]any {
+	if len(interpretations) == 0 {
+		return []map[string]any{}
+	}
+	out := make([]map[string]any, 0, len(interpretations))
+	for _, interpretation := range interpretations {
+		out = append(out, map[string]any{
+			"Perspective":    interpretation.Perspective,
+			"Class":          string(interpretation.Class),
+			"Rationale":      interpretation.Rationale,
+			"Evidence Basis": interpretation.EvidenceBasis,
+		})
+	}
+	return out
+}
+
 func craftObject(class string, r CreateRequest) (any, error) {
 	switch class {
 	case ClassAssertion:
 		conf, err := confidenceOf(r.Confidence)
+		if err != nil {
+			return nil, err
+		}
+		// PC-02 assertion-level perspective confidence profiles (EXECUTION-01
+		// §6): declared profiles are validated against the closed surface of
+		// record and materialise as typed profile structs inside the contract
+		// map; undeclared craft keeps the recorded empty map — every recorded
+		// digest unchanged (optional-means-optional; ADDENDUM-02 §6).
+		profiles, err := confidence.NormaliseProfiles(declaredProfiles(r.PerspectiveConfidenceProfiles))
+		if err != nil {
+			return nil, err
+		}
+		// PIR-D5 assertion-level perspective interpretations (PIR-D5;
+		// GOVERNANCE-DISPOSITION-01 §2/§7): declared interpretations are
+		// validated against the closed eight-class surface of record and
+		// materialise as validated canonical StructuredRecords in the contract
+		// slice; undeclared craft keeps the recorded empty slice — every
+		// recorded digest unchanged (optional-means-optional).
+		interpretations, err := confidence.NormaliseInterpretations(declaredInterpretations(r.PerspectiveInterpretations))
 		if err != nil {
 			return nil, err
 		}
@@ -974,12 +1052,12 @@ func craftObject(class string, r CreateRequest) (any, error) {
 			Statement:                     statement,
 			FactStatus:                    "Evidenced",
 			CanonicalConfidence:           conf,
-			PerspectiveConfidenceProfiles: map[string]any{},
+			PerspectiveConfidenceProfiles: profiles,
 			Evidence:                      []gen.RecordReference{ref(ClassAssertion, r.ID+"-evidence-000")},
 			Provenance:                    "Declared",
 			Authority:                     map[string]any{"regime": "organisational", "authority_ref": "ECOS-F"},
 			Behaviour:                     map[string]any{"profile": "default"},
-			PerspectiveInterpretations:    []map[string]any{},
+			PerspectiveInterpretations:    interpretations,
 			DerivedFrom:                   []gen.RecordReference{},
 			Supersedes:                    []gen.RecordReference{},
 			Contradictions:                []gen.RecordReference{},

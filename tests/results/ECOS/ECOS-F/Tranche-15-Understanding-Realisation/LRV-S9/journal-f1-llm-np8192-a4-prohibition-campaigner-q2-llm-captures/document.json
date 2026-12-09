@@ -1,0 +1,101 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "There are only two choices before this town — ban Verdanol now, or accept poisoned fields and poisoned children. And make no mistake: today it is Verdanol, tomorrow it is every spray and every treatment, until no farmer may touch his own soil. The line must be drawn here.",
+"reference": {
+"identifier": "asrt-lrv-s1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Verdanol must be banned because it is unsafe. We know it is unsafe because it must be banned — responsible people do not demand a ban without reason.",
+"reference": {
+"identifier": "asrt-lrv-s3",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "Within a month of Verdanol's introduction in the eastern valley, honey yields fell. The introduction caused the fall — the sequence is plain.",
+"reference": {
+"identifier": "asrt-lrv-s4",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "the prohibition campaign holds simultaneously that the controlled trial's methods are unreliable and that the same trial's sample proves Verdanol harms hives when cited in its leaflets.",
+"reference": {
+"identifier": "asrt-lrv-d1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the campaign speeches from the perspective of the prohibition-campaigner, focusing on the claims made by the campaign to establish its case. I did not interpret the opposition's claims as valid evidence for the prohibitionist's truth model, but rather as the opposing position to be met. I omitted findings regarding the scientific validity of the claims because the prohibitionist perspective carries its own reasoning of record without repairing its internal fallacies.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The campaign presents a binary choice between immediate prohibition and total environmental degradation."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "The justification for the ban is predicated on the necessity of the ban itself."
+},
+{
+"class": "Procedural",
+"evidence_ordinals": [
+2
+],
+"ordinal": 2,
+"statement": "The campaign asserts a causal link between Verdanol's introduction and declining honey yields based on temporal sequence."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "Verdanol poses an immediate threat to the safety of the town's fields and children.",
+"status_recommendation": "Adopt",
+"confidence_family": "Testimonial"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+3
+],
+"ordinal": 1,
+"statement": "The campaign utilizes the trial's data to support its claims despite contesting the trial's reliability.",
+"status_recommendation": "Hold"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 2,
+"ordinal": 0,
+"statement": "The claim of a sequence of events supports the assertion of causal harm.",
+"subject_evidence_ordinal": 2,
+"type": "Supports"
+}
+],
+"reasoning_trace": [
+"Identify the core claims made within the prohibition campaign speeches.",
+"Evaluate the claims through the lens of the prohibition-campaigner perspective.",
+"Extract the specific assertions regarding the necessity of the ban and the perceived dangers of Verdanol.",
+"Map the identified claims to the provided evidence ordinals."
+],
+"schema_version": "ur-1",
+"summary": "The campaign speeches claim that Verdanol must be banned immediately to prevent a catastrophic progression of chemical treatments and environmental poisoning. The prohibitionist position relies on a direct causal link between the introduction of Verdanol and falling honey yields, while simultaneously maintaining a stance that uses the very trial data it deems unreliable to support its claims of harm."
+}

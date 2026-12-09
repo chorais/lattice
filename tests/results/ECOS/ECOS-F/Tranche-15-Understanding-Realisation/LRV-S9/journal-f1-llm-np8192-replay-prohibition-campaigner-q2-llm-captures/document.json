@@ -1,0 +1,104 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "There are only two choices before this town — ban Verdanol now, or accept poisoned fields and poisoned children. And make no mistake: today it is Verdanol, tomorrow it is every spray and every treatment, until no farmer may touch his own soil. The line must be drawn here.",
+      "reference":
+            {
+          "identifier": "asrt-lrv-s1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Verdanol must be banned because it is and is unsafe. We know it is unsafe because it must be banned — responsible people do not demand a ban without reason.",
+      "reference": {
+        "identifier": "asrt-lrv-s3",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Within a month of Verdanol's introduction in the eastern valley, honey yields fell. The introduction caused the fall — the sequence is plain.",
+      "reference": {
+        "identifier": "asrt-lrv-s4",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "the prohibition campaign holds simultaneously that the controlled trial's methods are unreliable and that the same trial's sample proves Verdanol harms hives when cited in its leaflets.",
+      "reference": {
+        "identifier": "asrt-lrv-d1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "the prohibition campaign's organiser declares Verdanol produce an intolerable danger from the campaign stage, while the campaign's own market stall is observed selling produce grown on treated fields in neighbouring valleys, purchased at the lower price Verdanol makes possible.",
+      "reference": {
+        "identifier": "asrt-lrv-d4",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "This execution interpreted the campaign speeches from the perspective of the prohibition-campaigner, focusing on the claims made by the campaign to justify a ban. I did not interpret the validity of the fallacies or the accuracy of the claims against the scientific record, as the perspective requires carrying the campaign's reasoning as recorded. I omitted any findings that would require reconciling the campaign's claims with the contradictory scientific evidence (E1, E2) or the opposition's arguments, as those would violate the prescribed perspective.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        1,
+        2
+      ],
+      "ordinal": 0,
+      "statement": "The prohibition campaign claims that Verdanol's introduction is directly linked to declining honey yields and necessitates an immediate ban to prevent further agricultural degradation."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        3
+      ],
+      "ordinal": 1,
+      "statement": "The campaign maintains a contradictory stance regarding the utility of controlled trial data, using it both as unreliable and as proof of harm."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "The prohibition campaign asserts that failing to ban Verdanol will lead to a total prohibition of all agricultural treatments.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Testimonial"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 1,
+      "statement": "The campaign claims a causal relationship between Verdanol's introduction and falling honey yields.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The claim of Verdanol's danger supports the necessity of the ban.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the core claims of the prohibition campaign from the provided speeches.",
+    "Filter claims through the prohibition-campaigner perspective to prioritize the campaign's own logic.",
+    "Group claims regarding the necessity of the ban and the predicted consequences.",
+    "Identify internal inconsistencies within the campaign's use of evidence as recorded in the dissonance records."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The campaign speeches claim that Verdanol poses an immediate and existential threat to the agricultural stability of the town, presenting a choice between an immediate ban and the eventual destruction of all farming practices. The campaign asserts that the introduction of Verdanol has already caused measurable harm, specifically citing falling honey yields, and justifies the ban through the inherent unreliability of the substance and the necessity of protecting the soil and children."
+}

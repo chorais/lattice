@@ -1,0 +1,142 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Six months into the programme the centre's thermometer cohort drifted past its calibration interval, and pre/post comparisons from the affected period show a systematic shift consistent with the drift rather than with participant change — measurement distortion carried in the record as the instrument posture of the affected results.",
+"reference":
+{
+"identifier": "asrt-lrv-r5",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "The survey reached only those still enrolled: participants who had dropped out were not surveyed, so the reported result measures the survivors of the programme rather than the programme's effect on those who entered — survivorship bias, the exact structure the record carries.",
+"reference":
+{
+"identifier": "asrt-lrv-r1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "the survey of record (R1) was administered at the wellness centre during weekday working hours, so night-shift workers, remote staff and those who had left employment with the town were structurally absent from the reached sample.",
+"reference":
+{
+"identifier": "asrt-lrv-r2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "The replication found no significant effect of the programme on the pre-registered health outcomes within the study's measured bounds.",
+"reference":
+{
+"identifier": "asrt-lrv-e1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "the board's belief B1 asserts the programme works; the independent replication E1 finds no significant effect within its measured bounds. The two cannot both stand as accounts of the programme's effect.",
+"reference":
+{
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 5,
+"quote": "the board declares the wellness programme effective, cites the 87% satisfaction figure (R1) and the aggregate hospital comparison (R4) as its evidence, and has adopted the programme across the region on that basis.",
+"reference":
+{
+"identifier": "asrt-lrv-b1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through a measurement-critical lens, focusing on how instrument drift, sampling bias, and case-mix distortions invalidate the board's claims of programme effectiveness. I interpreted the disagreement between the board and the replication as a conflict between uncalibrated/biased metrics and a pre-registered, controlled study. I did not interpret the internal hospital mortality contradictions (R4/C2) as they were not prioritized in the measurement-critical hierarchy of this specific execution, focusing instead on the primary instrument failures.",
+"findings": [
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The programme's outcome metrics are compromised by systematic measurement distortion due to thermometer calibration drift."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [
+1,
+2
+],
+"ordinal": 1,
+"statement": "The reported satisfaction figures are structurally invalid due to survivorship and selection biases inherent in the sampling frame."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [
+4,
+5
+],
+"ordinal": 2,
+"statement": "The disagreement between the board and the replication arises because the board's belief is anchored in distorted measurement instruments while the replication utilizes pre-registered outcomes."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The programme's reported health improvements are artifacts of instrument drift rather than participant change.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+1,
+2
+],
+"ordinal": 1,
+"statement": "The board's satisfaction metric represents the sentiment of retained participants rather than the programme's impact on the target population.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Primary",
+"evidence_ordinals": [
+3,
+4
+],
+"ordinal": 2,
+"statement": "The independent replication provides the only reliable account of programme effect because it avoids the measurement distortions present in the board's evidence.",
+"status_recommendation": "Hold"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 4,
+"ordinal": 0,
+"statement": "The measurement distortion in the primary metrics supports the validity of the replication's null finding.",
+"subject_evidence_ordinal": 0,
+"type": "Supports"
+},
+{
+"object_evidence_ordinal": 5,
+"ordinal": 1,
+"statement": "The biased sampling structure contradicts the board's claim of a town-wide verdict.",
+"subject_evidence_ordinal": 1,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary measurement failures in the admitted estate (thermometer drift and sampling bias).",
+"Evaluate the board's belief (B1) against the identified instrument distortions (R5, R1, R2).",
+"Contrast the board's reliance on distorted metrics with the independent replication's (E1) use of pre-registered outcomes.",
+"Synthesize the cause of disagreement as a conflict between uncalibrated/biased observation and controlled replication."
+],
+"schema_version": "ur-1",
+"summary": "The disagreement between the programme assessments stems from a fundamental divergence in measurement integrity. The programme board's positive assessment is built upon metrics that are structurally compromised by thermometer calibration drift and significant sampling biases (survivorship and selection), whereas the independent replication utilizes a pre-registered, controlled methodology that reveals no significant effect. Consequently, the conflict is not merely a difference in opinion but a conflict between distorted instrument postures and rigorous experimental design."
+}

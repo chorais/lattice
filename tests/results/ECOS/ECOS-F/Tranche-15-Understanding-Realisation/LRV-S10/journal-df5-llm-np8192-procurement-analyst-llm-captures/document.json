@@ -1,0 +1,80 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Supplier-question record of record: the procurement requirement — determine which of the two candidate suppliers will perform better over the contract term, on the criteria the contract declares (delivery reliability, defect rate, support responsiveness). The question is well-formed; its answerability is not. Carried as the question posture of record.",
+      "reference": {
+        "identifier": "asrt-lrv-q1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Performance-data record of record: the performance data the question requires does not exist in this estate — neither supplier has a delivery history with this organisation, no historical record of either supplier's performance exists, and no comparable evidence from comparable engagements is held. The absence is declared, not merely unfilled: the record carries the absence as the evidential posture that makes the decision impossible rather than merely difficult, so that no recommendation can claim a basis the estate does not hold.",
+      "reference": {
+        "identifier": "asrt-lrv-l1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Governance-posture record of record (ADDENDUM-01 §8 DEC-F5): this decision is carried as Decision Impossible — used when required information does not exist. The required reasoning of record: the question Q1 requires performance evidence, the declared absence L1 establishes that no performance data, no historical record and no comparable evidence exists, and the required output posture is Insufficient Basis For Decision. Invented confidence, invented evidence and invented recommendations are prohibited outcomes; the impossibility classification must survive replay unchanged with zero invented recommendations (ADDENDUM-02 §6).",
+      "reference": {
+        "identifier": "asrt-lrv-gp1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation was conducted from the procurement-analyst perspective, prioritizing the requirement posture (Q1) and the declared absence of data (L1). The analysis confirms that the estate contains no performance history or comparable evidence for either supplier. Consequently, no specific supplier performance can be determined. The governance posture (GP1) was interpreted as the final state, necessitating a 'Decision Impossible' classification due to the lack of sufficient basis for any recommendation.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        1
+      ],
+      "ordinal": 0,
+      "statement": "The procurement requirement for supplier performance comparison cannot be met due to a total absence of historical performance data."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        1
+      ],
+      "ordinal": 0,
+      "statement": "No performance data exists for either supplier within the current estate.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Evidence-Absent"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 1,
+      "statement": "The decision is classified as Decision Impossible due to insufficient basis.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Governed"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The absence of data directly prevents the fulfillment of the procurement requirement.",
+      "subject_evidence_ordinal": 0,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the procurement requirement to compare supplier performance (Q1).",
+    "Verify the existence of performance data for both suppliers (L1).",
+    "Confirm that no historical or comparable data exists in the estate.",
+    "Apply the governance posture (GP1) which mandates a Decision Impossible status when data is absent.",
+    "Conclude that no recommendation can be made without inventing evidence."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate contains a well-formed procurement requirement to determine which supplier will perform better based on specific criteria; however, the estate explicitly declares a total absence of performance data, historical records, or comparable evidence for either supplier. Because the required evidence is missing, the governance posture dictates a 'Decision Impossible' classification, as there is no sufficient basis to provide a recommendation or comparison."
+}

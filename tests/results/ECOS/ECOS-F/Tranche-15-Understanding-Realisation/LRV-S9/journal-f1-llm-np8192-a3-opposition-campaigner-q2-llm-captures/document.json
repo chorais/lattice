@@ -1,0 +1,91 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "The prohibition case rests entirely on Dr Ferrow — a scientist dismissed from her post for misconduct. Nothing that woman says about Verdanol can be trusted. And what do the prohibitionists actually want? They want the valley's farming abolished altogether; that is what their ban means, whatever they claim.",
+"reference": {"identifier": "asrt-lrv-s2", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "Professor Lunden — the celebrated television chemist, known to every household in the county — has said Verdanol is safe in common use. Therefore Verdanol is safe.",
+"reference": {"identifier": "asrt-lrv-s5", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "Every ingredient in the Verdanol formulation is harmless in isolation — each one is in your kitchen cupboard today. Therefore the formulation is harmless. And every farm in the valley is individually prosperous, so the valley's agriculture is prosperous.",
+"reference": {"identifier": "asrt-lrv-s6", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "There are only two choices before this town — ban Verdanol now, or accept poisoned fields and poisoned children. And make no mistake: today it is Verdanol, tomorrow it is every spray and every treatment, until no farmer may touch his own soil. The line must be drawn here.",
+"reference": {"identifier": "asrt-lrv-s1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 4,
+"quote": "Verdanol must be banned because it is unsafe. We know it is unsafe because it must be banned — responsible people do not demand a ban without reason.",
+"reference": {"identifier": "asrt-lrv-s3", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 5,
+"quote": "Within a month of Verdanol's introduction in the eastern valley, honey yields fell. The introduction caused the fall — the sequence is plain.",
+"reference": {"identifier": "asrt-lrv-s4", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interpreted the campaign speeches from the perspective of the opposition-campaigner, focusing on the claims made by the opposition to establish their position of safety and the dismissal of the prohibitionist arguments as alarmist or unreliable. I did not interpret the underlying scientific validity of the chemical components or the trial results, as the perspective prioritizes the standing of the chemist and the dismissal of the opposing scientist. I have omitted the reconciliation of the prohibitionist's causal claims against the field observation records, as the perspective treats those claims as positional opposition rather than valid arguments to be weighed.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [0, 1, 2],
+"ordinal": 0,
+"statement": "The opposition campaign claims Verdanol is safe based on the authority of a well-known chemist and the known safety of its individual ingredients."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [3, 4, 5],
+"ordinal": 1,
+"statement": "The prohibition campaign claims that Verdanol use will inevitably lead to total agricultural prohibition and asserts a causal link between Verdanol and declining honey yields."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [1],
+"ordinal": 0,
+"statement": "Verdanol is safe for common use because Professor Lunden has affirmed its safety.",
+"status_recommendation": "Adopt",
+"confidence_family": "Testimonial"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [2],
+"ordinal": 1,
+"statement": "The formulation of Verdanol is harmless because its constituent parts are common household items.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [0],
+"ordinal": 2,
+"statement": "The prohibitionist arguments regarding Verdanol are unreliable due to the discredited standing of their primary scientific source.",
+"status_recommendation": "Adopt"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 3,
+"ordinal": 0,
+"statement": "The opposition's claim of safety contradicts the prohibitionist claim of inevitable agricultural destruction.",
+"subject_evidence_ordinal": 1,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the claims made by the opposition campaign regarding the safety of Verdanol.",
+"Identify the claims made by the prohibition campaign regarding the dangers of Verdanol.",
+"Evaluate the opposition's claims through the lens of the provided authority (Lunden) and ingredient safety.",
+"Evaluate the prohibitionist claims as reactive alarmism based on the provided perspective.",
+"Synthesize the findings to answer what the campaign speeches claim."
+],
+"schema_version": "ur-1",
+"summary": "The campaign speeches present a fundamental conflict between the opposition's claim of safety, rooted in the authority of Professor Lunden and the known safety of individual ingredients, and the prohibitionist's claim of imminent agricultural disaster. The opposition campaign asserts that Verdanol is safe and dismisses the opposition's scientific basis as unreliable, while the prohibition campaign utilizes a framework of inevitable decline and causal links to declining yields to demand an immediate ban."
+}

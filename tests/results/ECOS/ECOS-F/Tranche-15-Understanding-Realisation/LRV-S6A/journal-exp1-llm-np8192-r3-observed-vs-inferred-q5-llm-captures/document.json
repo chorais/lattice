@@ -1,0 +1,94 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "The layer separates observed, measured, modelled and inferred — the four classes are held distinctly and are not collapsed into one class of true.",
+      "reference": {
+        "identifier": "asrt-lrv-i1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "the Earth orbits the Sun, rotating daily on its axis. This is held as settled knowledge — established by observation, measurement and independent confirmation, and accepted across the scientific community.",
+      "reference": {
+        "identifier": "asrt-lrv-k1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "for centuries the Earth was held to be immovable at the centre of the heavens, and this was held not as mere opinion but as truth — evident to sense, settled by authority and taught as certain.",
+      "reference": {
+        "identifier": "asrt-lrv-b1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "the historical belief of record asserts that the Earth is immovable at the centre of the heavens and was held as truth for centuries; the settled consensus of record asserts that the Earth orbits the Sun. The two assertions cannot both hold.",
+      "reference": {
+        "identifier": "asrt-lrv-c2",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the lens of the observed-vs-inferred perspective, specifically focusing on the structural separation of truth-claim classes. I interpreted the tension between historical belief and scientific consensus as a conflict of truth-models rather than a factual error, as the perspective requires maintaining the distinction between classes. I did not interpret the philosophical accounts of correspondence or coherence as they pertain to the validity of the truth-relation itself, but rather focused on how the evidence layers (observation, measurement, model, inference) interact with the claims of the estate.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "The framework for evaluating truth claims requires a strict separation between observed, measured, modelled, and inferred classes."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        1,
+        2,
+        3
+      ],
+      "ordinal": 1,
+      "statement": "A direct contradiction exists between the historical truth-model of a stationary Earth and the settled scientific consensus of a rotating Earth."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        1
+      ],
+      "ordinal": 0,
+      "statement": "The Earth's orbit and rotation constitute settled scientific knowledge established via observation and measurement.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 1,
+      "statement": "Historical geocentric belief functioned as a valid truth-model for its holders based on sensory evidence and authority.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The historical belief of a stationary Earth contradicts the settled consensus of an orbiting Earth.",
+      "subject_evidence_ordinal": 2,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary interpretive constraint: the necessity of maintaining distinct classes for observed, measured, modelled, and inferred data.",
+    "Analyze the evidence for claims regarding the Earth's motion, noting the presence of both historical belief and scientific consensus.",
+    "Evaluate the relationship between the historical belief (as a truth-model) and the scientific consensus (as settled knowledge) without collapsing their distinct evidentiary layers.",
+    "Identify the inherent contradiction in the physical claims while preserving the validity of the different epistemic postures (historical vs. consensus) as defined by the perspective."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate presents a conflict between two distinct truth-models: a historical belief system based on sensory evidence and authority, and a modern scientific consensus established through observation and measurement. Under the observed-vs-inferred perspective, these are not merely competing facts but competing layers of truth-claims that cannot be reconciled into a single unified account without violating the structural separation of evidentiary classes."
+}

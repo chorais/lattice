@@ -2,10 +2,11 @@
   "schema_version": 1,
   "project": "lattice",
   "generated_by": "docs-discover",
-  "generated_at": "2026-11-29T00:00:52.138Z",
-  "source_revision": "55c975954eb8d2247938973a74c2a40b26cb5e81",
+  "generated_at": "2026-12-09",
+  "source_revision": "eceb3014ab9d0892de714928a1c3dc0753571627",
+  "discovery_pass": "DOCS-DISCOVER-03",
   "metadata_file": "design-concerns-summary.json",
-  "policy": "Inspiration labels are Candidate journeys with unspecified adoption/maturity/outcome. Recorded technical workflows are discovered sequences, not invented user narratives or full journey pages.",
+  "policy": "Inspiration labels are Candidate journeys with unspecified adoption/maturity/outcome. Recorded technical workflows are discovered sequences, not invented user narratives or full journey pages. DOCS-DISCOVER-03 refresh: all 11 baseline journeys preserved; 6 new technical-workflow journeys appended only where implementation and evidence artefacts were found. Audience adoption/maturity stages remain Unknown everywhere.",
   "journeys": [
     {
       "id": "journey-research-mapping",
@@ -440,7 +441,7 @@
         "Assemble re-evaluation foundation inputs and persist a trigger-event record"
       ],
       "observed_output": "Read-only assessment proposal/digest, persisted candidate, clerical governance record or foundation trigger artefact.",
-      "boundary": "This is a discovered related surface sequence, not automatic orchestration. Foundation records re_evaluation_executed: false; lifecycle engine/scheduling deferred. Denials persist nothing on proposal/determination paths.",
+      "boundary": "This is a discovered related surface sequence, not automatic orchestration. Foundation records re_evaluation_executed: false. The RE-EVALUATE engine and lifecycle machinery are now separately realised demonstration CLIs (ECOS-F:9:4, ECOS-F:9:5; see journey-reeval-execution and journey-lifecycle-progression); this journey's foundation step still persists trigger-event records without executing re-evaluation. Denials persist nothing on proposal/determination paths.",
       "related": [
         "evidence",
         "fact-status",
@@ -452,7 +453,11 @@
         "pattern-trust-at-use-visibility-at-access",
         "reference-assessment-runtime",
         "reference-determination-runtime",
-        "reference-foundation-runtime"
+        "reference-foundation-runtime",
+        "reference-reeval-cli",
+        "reference-lifecycle-cli",
+        "journey-reeval-execution",
+        "journey-lifecycle-progression"
       ],
       "sources": [
         "internal/assessment/assessment.go#L1",
@@ -518,7 +523,8 @@
         "pattern-pinned-replay",
         "pattern-reference-never-embed",
         "pattern-trust-at-use-visibility-at-access",
-        "reference-understanding-cli"
+        "reference-understanding-cli",
+        "journey-lrv-validation"
       ],
       "sources": [
         "cmd/understanding/main.go#L1",
@@ -546,12 +552,382 @@
       "narrative_state": "Missing",
       "downstream_state": "Candidate: no complete audience journey; technical steps and response shape are not adoption outcomes.",
       "audience_mapping_state": "Candidate: technical-reader association, not recorded adoption evidence."
+    },
+    {
+      "id": "journey-operator-craft-session",
+      "title": "Operator Craft Session",
+      "type": "Journey",
+      "found": "Found",
+      "status": "Recorded",
+      "kind": "technical-workflow",
+      "audience": [
+        "audience-engineer",
+        "audience-integrator"
+      ],
+      "goal": "Craft, inspect, verify, trace, validate and retire objects through the operator session estate.",
+      "steps": [
+        "Open an operator session over a certified provider",
+        "Create assertion/perspective/lens/engram objects with declared identity",
+        "List, show and query crafted objects",
+        "Update and retire lifecycle state",
+        "Verify object structure and addressability",
+        "Export and import objects (ADDENDUM-05)",
+        "Discover, lookup, trace and explain resolution (BL-X-6/BL-X-8)",
+        "Validate topology, audit fidelity, run diagnostics, doctor, status and explain (BL-X-7/BL-X-8)"
+      ],
+      "observed_output": "Operator session outcomes over both path-rooted certified providers, with the cross-provider behavioural-equivalence digest and the registry/addressability integration gate (created objects become registered, discoverable, addressable and resolvable).",
+      "boundary": "An operator session composes the certified provider store, the repository layer in Registry Mode and the resolution engine; no Store semantics are added or altered (RC-11 posture). Operator CLI commands are discovered usage strings and test sequences, not commands executed by discovery.",
+      "related": [
+        "identity",
+        "addressing",
+        "resolution",
+        "canonical-contract-register",
+        "topology",
+        "pattern-fail-closed-explicit-degradation",
+        "reference-operator-estate",
+        "reference-object-lifecycle-cli",
+        "reference-topology-surface",
+        "reference-addressing-surface",
+        "journey-discovery-query"
+      ],
+      "sources": [
+        "cmd/lattice/lifecycle.go#L89",
+        "cmd/lattice/operator.go#L84",
+        "cmd/lattice/main.go#L342",
+        "internal/operator/config.go#L1",
+        "internal/operator/session.go#L21",
+        "tests/lifecycle_integration_test.go#L1"
+      ],
+      "gap": "ECOS-F-14-DS Mode B CLI transcripts and integration tests are recorded; no audience adoption/maturity narrative.",
+      "canonical_id": "journey:operator-craft-session",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "problem": null,
+      "discovery": null,
+      "adoption": null,
+      "expansion": null,
+      "outcome": null,
+      "stage_states": {
+        "problem": "Missing",
+        "discovery": "Missing",
+        "adoption": "Missing",
+        "expansion": "Missing",
+        "outcome": "Missing",
+        "maturity": "Missing"
+      },
+      "narrative_state": "Missing",
+      "downstream_state": "Candidate: no complete audience journey; technical steps and response shape are not adoption outcomes.",
+      "audience_mapping_state": "Candidate: technical-reader association, not recorded adoption evidence."
+    },
+    {
+      "id": "journey-stimulus-behaviour-execution",
+      "title": "Stimulus Dispatch and Behaviour Execution",
+      "type": "Journey",
+      "found": "Found",
+      "status": "Recorded",
+      "kind": "technical-workflow",
+      "audience": [
+        "audience-engineer",
+        "audience-governance"
+      ],
+      "goal": "Dispatch stimulus envelopes and execute or replay governed behaviour layers without runtime grants.",
+      "steps": [
+        "Construct a stimulus envelope",
+        "Dispatch to the stimulus runtime",
+        "Execute the governed behaviour layer (execution, replay, maturity, re-evaluation, discovery, ledger)",
+        "Replay by digest",
+        "Persist behaviour outcomes through the certified admission pipeline only"
+      ],
+      "observed_output": "Behaviour outcomes carrying rule identity, disposition and authority lineage, with digest-matched replay evidence in the EV-9 evidence packages.",
+      "boundary": "Behaviour outcomes are proposals/observations, never grants. The lifecycle and re-evaluation demonstrations persist no trust state, never invoke a governance act and never self-authorise; routing payloads are descriptive data carried in admitted records (SR-1; REQ-9-05 zero grant paths).",
+      "related": [
+        "evidence",
+        "provenance",
+        "trust",
+        "fact-status",
+        "pattern-engines-propose-governance-decides",
+        "reference-stimulus-behaviour",
+        "journey-lifecycle-progression",
+        "journey-reeval-execution"
+      ],
+      "sources": [
+        "internal/stimulus/dispatch.go#L1",
+        "internal/stimulus/envelope.go#L1",
+        "cmd/lifecycle/main.go#L1",
+        "cmd/reeval/main.go#L1"
+      ],
+      "gap": "Behaviour machinery demonstrated over deterministic seeds; no audience adoption/maturity narrative and no production scheduler surface claimed.",
+      "canonical_id": "journey:stimulus-behaviour-execution",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "problem": null,
+      "discovery": null,
+      "adoption": null,
+      "expansion": null,
+      "outcome": null,
+      "stage_states": {
+        "problem": "Missing",
+        "discovery": "Missing",
+        "adoption": "Missing",
+        "expansion": "Missing",
+        "outcome": "Missing",
+        "maturity": "Missing"
+      },
+      "narrative_state": "Missing",
+      "downstream_state": "Candidate: no complete audience journey; technical steps and response shape are not adoption outcomes.",
+      "audience_mapping_state": "Candidate: technical-reader association, not recorded adoption evidence."
+    },
+    {
+      "id": "journey-reeval-execution",
+      "title": "Governed Re-evaluation Execution",
+      "type": "Journey",
+      "found": "Found",
+      "status": "Recorded",
+      "kind": "technical-workflow",
+      "audience": [
+        "audience-governance",
+        "audience-engineer",
+        "audience-ai-builder"
+      ],
+      "goal": "Run the governed re-evaluation lifecycle on live artefacts over the certified estate — seed, trust-refuse, evaluate, replay, evidence.",
+      "steps": [
+        "Seed accepted Understanding Artefacts through the certified admission pipeline (prior, successor, independent)",
+        "Exercise the trust-refusal path (RO-1)",
+        "Evaluate RO-1/RO-4/RO-3/RO-5 over the seeded estate",
+        "Replay the evaluation by digest",
+        "Emit the EV-9-B-1..B-3, EV-9-X-4, EV-9-C-2 evidence package"
+      ],
+      "observed_output": "REEVAL: PASS transcript and reproducible evidence package YAML; every artefact identity deterministic (AC-9-4-16).",
+      "boundary": "ECOS-F:9:4 realisation demonstration (AUTHORITY-ECOS-F-9-4-COMMISSION-01 D-8). Persists re-evaluation records through the certified admission pipeline only; persists no trust state, no routing state and no governance act; the routing record is descriptive data carried in the admitted record (SR-1; REQ-9-05 zero grant paths).",
+      "related": [
+        "evolution",
+        "evidence",
+        "provenance",
+        "trust",
+        "understanding-artefact",
+        "pattern-engines-propose-governance-decides",
+        "pattern-pinned-replay",
+        "reference-reeval-cli",
+        "journey-proposal-determination"
+      ],
+      "sources": [
+        "cmd/reeval/main.go#L1",
+        "cmd/reeval/main.go#L36",
+        "internal/reeval/engine.go#L1",
+        "internal/reeval/replay.go#L1"
+      ],
+      "gap": "Demonstration over deterministic seeds; no production re-evaluation service, scheduler or adoption narrative claimed.",
+      "canonical_id": "journey:reeval-execution",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "problem": null,
+      "discovery": null,
+      "adoption": null,
+      "expansion": null,
+      "outcome": null,
+      "stage_states": {
+        "problem": "Missing",
+        "discovery": "Missing",
+        "adoption": "Missing",
+        "expansion": "Missing",
+        "outcome": "Missing",
+        "maturity": "Missing"
+      },
+      "narrative_state": "Missing",
+      "downstream_state": "Candidate: no complete audience journey; technical steps and response shape are not adoption outcomes.",
+      "audience_mapping_state": "Candidate: technical-reader association, not recorded adoption evidence."
+    },
+    {
+      "id": "journey-lifecycle-progression",
+      "title": "Lifecycle Machinery and Progression",
+      "type": "Journey",
+      "found": "Found",
+      "status": "Recorded",
+      "kind": "technical-workflow",
+      "audience": [
+        "audience-governance",
+        "audience-engineer"
+      ],
+      "goal": "Run the governed lifecycle machinery over the certified estate — trigger, schedule, stimulus consumption, review, projection, progression audit, replay.",
+      "steps": [
+        "Trigger a lifecycle event",
+        "Schedule through the closed machinery-kind vocabulary",
+        "Consume stimuli",
+        "Review",
+        "Project",
+        "Progression audit",
+        "Replay by digest",
+        "Emit the EV-9-B-4, EV-9-B-5, EV-9-X-1..X-3, EV-9-C-2, EV-9-C-3 evidence package"
+      ],
+      "observed_output": "LIFECYCLE: PASS transcript and reproducible evidence package YAML; every artefact identity deterministic.",
+      "boundary": "ECOS-F:9:5 realisation demonstration (AUTHORITY-ECOS-F-9-5-COMMISSION-01 D-8). Persists lifecycle records through the certified admission pipeline only; never invokes a governance act and never self-authorises — every routing payload routes to the certified governance path as descriptive data (SR-1; REQ-9-05 zero grant paths; SCR-9-6).",
+      "related": [
+        "evolution",
+        "evidence",
+        "provenance",
+        "lifecycle",
+        "pattern-engines-propose-governance-decides",
+        "reference-lifecycle-cli",
+        "reference-stimulus-behaviour",
+        "journey-reeval-execution"
+      ],
+      "sources": [
+        "cmd/lifecycle/main.go#L1",
+        "internal/lifecycle/kinds.go#L1",
+        "internal/lifecycle/progression.go#L1",
+        "docs/contracts/generated/ECOS-LIFECYCLE.md#L1"
+      ],
+      "gap": "Demonstration over deterministic seeds; no production deployment, scheduler or adoption narrative claimed.",
+      "canonical_id": "journey:lifecycle-progression",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "problem": null,
+      "discovery": null,
+      "adoption": null,
+      "expansion": null,
+      "outcome": null,
+      "stage_states": {
+        "problem": "Missing",
+        "discovery": "Missing",
+        "adoption": "Missing",
+        "expansion": "Missing",
+        "outcome": "Missing",
+        "maturity": "Missing"
+      },
+      "narrative_state": "Missing",
+      "downstream_state": "Candidate: no complete audience journey; technical steps and response shape are not adoption outcomes.",
+      "audience_mapping_state": "Candidate: technical-reader association, not recorded adoption evidence."
+    },
+    {
+      "id": "journey-lrv-validation",
+      "title": "Lattice Realisation Validation (LRV) Corpus Run",
+      "type": "Journey",
+      "found": "Found",
+      "status": "Recorded",
+      "kind": "technical-workflow",
+      "audience": [
+        "audience-engineer",
+        "audience-governance",
+        "audience-ai-builder"
+      ],
+      "goal": "Execute one example run through the realised understanding chain (RS-3 to RS-15) exactly as produced by the runtime packages, reviewable by an independent reviewer from the journal alone.",
+      "steps": [
+        "Load, validate and digest the descriptor of record (Load → Validate → Digest before any runtime stage)",
+        "Execute perspective runtime, working set and weighted evaluation (RS-3/RS-4)",
+        "Execute lens chain and initial interpretive synthesis (RS-5/RS-6)",
+        "Derive reasoning goal and strategy, execute the provider (echo or live capture-and-pin LLM) and construct the understanding event (RS-7..RS-12)",
+        "Build proposal estate, candidate estate, engram candidate and governance handoff (RS-11..RS-15)",
+        "Re-derive every replayable stage through its realised Replay twin",
+        "Emit the complete LRV-H1 Evidence Journal (J-1..J-15), refusing incomplete, undigested or replay-uncovered journals"
+      ],
+      "observed_output": "journal.yaml plus digest and replay coverage; multi-perspective runs emit per-perspective journals, each with its own digest and replay evidence, plus the PE-D5 comparative difference report. Corpus journals recorded under tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LRV-*.",
+      "boundary": "Write-once journals (refuses any derived journal or report path that already exists). The harness writes nothing to the preserved WS-A..WS-E estates beyond the perspective and lens records it crafts into its own storage root; the executed event is never persisted; RS-7..RS-15 are conditions, never records. Governing rule: an independent reviewer must be able to assess the run from the journal alone (ADDENDUM-03 §2).",
+      "related": [
+        "understanding-artefact",
+        "perspective",
+        "lens",
+        "engram",
+        "confidence",
+        "provenance",
+        "trust",
+        "pattern-pinned-replay",
+        "reference-lrv-harness",
+        "reference-lrv-journal",
+        "reference-generation-runtime",
+        "reference-perspective-lens-runtime",
+        "journey-understanding-lifecycle"
+      ],
+      "sources": [
+        "cmd/lrv/main.go#L1",
+        "internal/journal/doc.go#L1",
+        "internal/descriptor/descriptor.go#L1",
+        "tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LRV-H1/journal-exk1-harness.yaml#L1",
+        "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-LRV-A1-REALISATION-01.md#L1"
+      ],
+      "gap": "Corpus execution evidence recorded (echo and live LLM phases); no human/organisation adoption account.",
+      "canonical_id": "journey:lrv-validation",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "problem": null,
+      "discovery": null,
+      "adoption": null,
+      "expansion": null,
+      "outcome": null,
+      "stage_states": {
+        "problem": "Missing",
+        "discovery": "Missing",
+        "adoption": "Missing",
+        "expansion": "Missing",
+        "outcome": "Missing",
+        "maturity": "Missing"
+      },
+      "narrative_state": "Missing",
+      "downstream_state": "Candidate: no complete audience journey; technical steps and response shape are not adoption outcomes.",
+      "audience_mapping_state": "Candidate: technical-reader association, not recorded adoption evidence."
+    },
+    {
+      "id": "journey-fidelity-absence-assurance",
+      "title": "Fidelity and Structural-Absence Assurance",
+      "type": "Journey",
+      "found": "Found",
+      "status": "Recorded",
+      "kind": "technical-workflow",
+      "audience": [
+        "audience-governance",
+        "audience-engineer"
+      ],
+      "goal": "Machine-check the C-12 implementation-grade fidelity contract over an estate and prove the structural absence of the planes excluded from Lattice 1.0.",
+      "steps": [
+        "Run the fidelity walk against a provider root (fidelitycheck)",
+        "Check evidence-path resolution, provenance presence where declared, no trust carriage and closed walk scope",
+        "Run the absence gate against the repository estate (absencecheck)",
+        "Write or read the machine-readable reports"
+      ],
+      "observed_output": "FIDELITY: PASS/FAIL and ABSENCE: PASS/FAIL check lists with per-check detail, plus optional YAML reports.",
+      "boundary": "Implementation-grade checks over the declared estate. Absence proves the structural absence of Federation, Cross-Estate Collaboration and Cross-Boundary Exchange constructs (ADR-0150 LD-3.1; GAP-1/HR-1) — it is not a security posture or certification claim. FID-2 designation references are informational and not existence-checked.",
+      "related": [
+        "evidence",
+        "provenance",
+        "trust",
+        "canonical-contract-register",
+        "pattern-fail-closed-explicit-degradation",
+        "reference-fidelity-absence",
+        "reference-schema"
+      ],
+      "sources": [
+        "cmd/fidelitycheck/main.go#L1",
+        "cmd/absencecheck/main.go#L1",
+        "internal/fidelity/fidelity.go#L1",
+        "internal/absence/absence.go#L1",
+        "docs/fidelity/c12-fidelity-contract.md#L1"
+      ],
+      "gap": "Machine-checkable gates over the declared estate; no certification act performed and no adoption narrative.",
+      "canonical_id": "journey:fidelity-absence-assurance",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "problem": null,
+      "discovery": null,
+      "adoption": null,
+      "expansion": null,
+      "outcome": null,
+      "stage_states": {
+        "problem": "Missing",
+        "discovery": "Missing",
+        "adoption": "Missing",
+        "expansion": "Missing",
+        "outcome": "Missing",
+        "maturity": "Missing"
+      },
+      "narrative_state": "Missing",
+      "downstream_state": "Candidate: no complete audience journey; technical steps and response shape are not adoption outcomes.",
+      "audience_mapping_state": "Candidate: technical-reader association, not recorded adoption evidence."
     }
   ],
   "coverage_notes": [
-    "6 inspiration candidates; 5 technical workflows.",
+    "6 inspiration candidates; 11 technical workflows (5 carried forward, 6 added by DOCS-DISCOVER-03).",
     "No journey is claimed to pass full five-concept/three-pattern/two-story narrative gates.",
-    "Unknown stages are deliberately empty/null; no adoption outcomes were invented."
+    "Unknown stages are deliberately empty/null; no adoption outcomes were invented.",
+    "DOCS-DISCOVER-03: re-evaluation and lifecycle execution are now realised demonstration CLIs (ECOS-F:9:4, ECOS-F:9:5); journey-proposal-determination's foundation step still records triggers without executing re-evaluation."
   ],
   "generator_revision": "e96ef5b40dad28914324f1980bfb4b34f6460d29",
   "readiness_report": "discovery-readiness-report.md",

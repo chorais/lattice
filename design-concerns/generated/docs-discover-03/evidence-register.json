@@ -1,0 +1,586 @@
+{
+  "commission": "DOCS-DISCOVER-03",
+  "generated_by": "docs-discover",
+  "generated_at": "2026-12-09",
+  "project_root": "/Users/calum.shaw-mackay/dev/lattice",
+  "path_base": "project_root",
+  "policy": "Excerpts are source evidence, not adopted definitions. Authority labels preserve source scope. Generated and interview material cannot ratify meaning or appoint authority. Each entry names the concept(s) or pattern(s) it evidences in `purpose`; excerpts were line-verified against lattice HEAD eceb3014ab9d0892de714928a1c3dc0753571627 at discovery time.",
+  "sources": [
+    {
+      "id": "E01",
+      "path": "internal/addressing/addressing.go",
+      "line": 8,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// AM-1/AM-7 — an address is opaque and location-independent; it never",
+      "purpose": "concept:addressing — address opacity and location independence (AM-1/AM-7)"
+    },
+    {
+      "id": "E02",
+      "path": "internal/addressing/chain.go",
+      "line": 8,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// decomposed into six traced, non-reorderable stages (ADR-0133 Det.7):",
+      "purpose": "concept:addressing-chain — the resolution chain as six traced non-reorderable stages"
+    },
+    {
+      "id": "E03",
+      "path": "internal/addressing/chain.go",
+      "line": 27,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Monotonic narrowing is a checked property: stage counts never increase",
+      "purpose": "pattern:pattern-monotonic-narrowing — narrowing checked as a property, never allowed to widen"
+    },
+    {
+      "id": "E04",
+      "path": "internal/repository/layer.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package repository implements the additive repository-capability layer of",
+      "purpose": "concept:repository-layer — the repository as an additive capability layer"
+    },
+    {
+      "id": "E05",
+      "path": "internal/repository/layer.go",
+      "line": 6,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// (internal/store) and adds no provider behaviour. The store remains the",
+      "purpose": "concept:repository-layer boundary — additive over internal/store, no provider behaviour added"
+    },
+    {
+      "id": "E06",
+      "path": "internal/repository/pagination.go",
+      "line": 11,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Pagination (PAG): deterministic, stateless, cursor-based paging over the",
+      "purpose": "concept:repository-layer — pagination surface (PAG) properties"
+    },
+    {
+      "id": "E07",
+      "path": "internal/repository/pagination.go",
+      "line": 14,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// never carrying truth. Page-size discipline is declared and enforced",
+      "purpose": "concept:repository-layer boundary — pagination carries no truth"
+    },
+    {
+      "id": "E08",
+      "path": "internal/registry/registry.go",
+      "line": 6,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// The registry is a meaning arbiter, admission-governed, locator-holding and",
+      "purpose": "concept:registry — registry role as meaning arbiter, admission-governed, locator-holding"
+    },
+    {
+      "id": "E09",
+      "path": "internal/registry/registry.go",
+      "line": 10,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// operation leaves the estate byte-identical. Registry posture constrains;",
+      "purpose": "concept:registry — registry posture constrains; idempotent operations leave the estate byte-identical"
+    },
+    {
+      "id": "E10",
+      "path": "internal/registry/family.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Registry Families (ADR-0147 REG-6..REG-8, F14-1 backlog BL-R-2..BL-R-6):",
+      "purpose": "concept:registry — registry families realising ADR-0147 REG-6..REG-8"
+    },
+    {
+      "id": "E11",
+      "path": "internal/lifecycle/identity.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package lifecycle realises the S-2 Lifecycle Machinery and S-3",
+      "purpose": "concept:lifecycle-machinery — S-2/S-3 lifecycle machinery realisation"
+    },
+    {
+      "id": "E12",
+      "path": "internal/reeval/engine.go",
+      "line": 15,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// The RE-EVALUATE engine (S-1; ECOS-F:9:2 D-1; AUTHORITY-ECOS-F-9-4-COMMISSION-01",
+      "purpose": "concept:reevaluation — the RE-EVALUATE engine and its authority commissioning"
+    },
+    {
+      "id": "E13",
+      "path": "internal/reeval/engine.go",
+      "line": 17,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// resolves it to exactly one outcome in the closed outcome space (INV-9-11),",
+      "purpose": "concept:reevaluation — closed outcome space, exactly one resolution (INV-9-11)"
+    },
+    {
+      "id": "E14",
+      "path": "internal/reeval/engine.go",
+      "line": 21,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Evaluation order (each stage fails closed typed before the next runs;",
+      "purpose": "pattern:pattern-conditions-never-records — staged fail-closed evaluation order"
+    },
+    {
+      "id": "E15",
+      "path": "internal/reeval/engine.go",
+      "line": 24,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\t1. trust gate — Layer-B use-time trust through the certified",
+      "purpose": "concept:reevaluation; pattern:pattern-trust-at-use-visibility-at-access — trust gate as first evaluation stage"
+    },
+    {
+      "id": "E16",
+      "path": "internal/operator/config.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package operator realises the WS-14-C operator estate (ECOS-F:14:3,",
+      "purpose": "concept:operator-estate — WS-14-C operator estate realisation"
+    },
+    {
+      "id": "E17",
+      "path": "internal/operator/session.go",
+      "line": 21,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Session is one opened operator session: a certified provider store, the",
+      "purpose": "concept:operator-estate — operator session composition"
+    },
+    {
+      "id": "E18",
+      "path": "internal/stimulus/envelope.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package stimulus is the Stimulus Surface of Lattice (ECOS-F:15 WS-B-4",
+      "purpose": "concept:stimulus-surface — stimulus as the WS-B-4 Stimulus Surface"
+    },
+    {
+      "id": "E19",
+      "path": "internal/stimulus/envelope.go",
+      "line": 13,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tStimulus records observation.",
+      "purpose": "concept:stimulus-surface — stimulus records observation (does not interpret)"
+    },
+    {
+      "id": "E20",
+      "path": "internal/stimulus/envelope.go",
+      "line": 19,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tSignals are observed, carried and replayed; they do not directly",
+      "purpose": "concept:signal boundary — signals observed/carried/replayed, never directly acting"
+    },
+    {
+      "id": "E21",
+      "path": "internal/stimulus/behaviour/ledger.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package behaviour is the Handler Framework & Registration layer of the",
+      "purpose": "concept:behaviour-handler-framework — handler framework and registration layer"
+    },
+    {
+      "id": "E22",
+      "path": "internal/stimulus/behaviour/ledger.go",
+      "line": 7,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// makes them executable. The package owns, and nothing more:",
+      "purpose": "concept:behaviour-handler-framework boundary — the package owns registration and nothing more"
+    },
+    {
+      "id": "E23",
+      "path": "internal/stimulus/behaviour/execution.go",
+      "line": 3,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// WS-E-6 Governance Decision Execution (commission",
+      "purpose": "concept:governance-decision-execution — WS-E-6 realisation and commissioning"
+    },
+    {
+      "id": "E24",
+      "path": "internal/stimulus/behaviour/execution.go",
+      "line": 13,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tRuntime ≠ Governance   — the runtime records decisions made by the",
+      "purpose": "concept:governance-decision-execution — runtime records, never decides"
+    },
+    {
+      "id": "E25",
+      "path": "internal/stimulus/behaviour/execution.go",
+      "line": 22,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tUnderstanding Proposes · Governance Decides · Execution Realises",
+      "purpose": "pattern:pattern-candidate-decision-execution-separation — the three-stage separation stated in code"
+    },
+    {
+      "id": "E26",
+      "path": "internal/stimulus/behaviour/execution.go",
+      "line": 29,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Only GD-1 Accepted decisions execute (WS-E6-E1); every class is recorded —",
+      "purpose": "concept:governance-decision-execution — only GD-1 Accepted executes; every class recorded"
+    },
+    {
+      "id": "E27",
+      "path": "internal/generation/doc.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package generation realises the deterministic generation stages of the",
+      "purpose": "concept:understanding-generation — deterministic generation stages"
+    },
+    {
+      "id": "E28",
+      "path": "internal/generation/doc.go",
+      "line": 17,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tRS-7  Reasoning Goal Resolution          (goal.go)",
+      "purpose": "concept:understanding-generation — RS-7 reasoning goal resolution stage"
+    },
+    {
+      "id": "E29",
+      "path": "internal/generation/doc.go",
+      "line": 27,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tRS-15 Governance Handoff                 (handoff.go)",
+      "purpose": "pattern:pattern-candidate-decision-execution-separation — RS-15 governance handoff terminates generation"
+    },
+    {
+      "id": "E30",
+      "path": "internal/perspective/confidence.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Perspective Confidence Application — the M-C1-3 stage of the perspective",
+      "purpose": "concept:perspective-execution — confidence application as the M-C1-3 perspective stage"
+    },
+    {
+      "id": "E31",
+      "path": "internal/perspective/confidence.go",
+      "line": 10,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tConfidence participates. Confidence influences. Confidence proposes.",
+      "purpose": "concept:confidence boundary — confidence participates/influences/proposes, never decides"
+    },
+    {
+      "id": "E32",
+      "path": "internal/lens/carriage.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Lens carriage — the declared interpretive vocabulary of FA-LENS records",
+      "purpose": "concept:lens-chain-execution — lens carriage as declared interpretive vocabulary of FA-LENS"
+    },
+    {
+      "id": "E33",
+      "path": "internal/lens/carriage.go",
+      "line": 8,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// refusal (\"the runtime reads, never invents\"), never a default.",
+      "purpose": "concept:lens-chain-execution boundary — missing vocabulary is a refusal, never a default"
+    },
+    {
+      "id": "E34",
+      "path": "internal/lens/conflict.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Conflict execution — the ratified ADR-0123 D5 conflict machinery of the",
+      "purpose": "concept:lens-chain-execution — ADR-0123 D5 conflict machinery in the lens chain"
+    },
+    {
+      "id": "E35",
+      "path": "internal/understandingevent/event.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package understandingevent realises the FA-UNDERSTANDING-EVENT contract —",
+      "purpose": "concept:understanding-event — FA-UNDERSTANDING-EVENT contract realisation"
+    },
+    {
+      "id": "E36",
+      "path": "internal/understandingevent/event.go",
+      "line": 18,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tDG-08 (DP-ID-A..H) fixes attribution: identity by declaration; the",
+      "purpose": "pattern:pattern-declared-never-inferred — DG-08 attribution identity by declaration"
+    },
+    {
+      "id": "E37",
+      "path": "internal/understandingevent/event.go",
+      "line": 21,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tDG-07 (DP-L5, D5.2) fixes the flow-type vocabulary: the closed",
+      "purpose": "pattern:pattern-declared-never-inferred — DG-07 closed flow-type vocabulary fixed by declaration"
+    },
+    {
+      "id": "E38",
+      "path": "internal/journal/doc.go",
+      "line": 5,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Governing principle of record: \"Trust is placed in evidence, not in",
+      "purpose": "pattern:pattern-evidence-journal-trust-surface; concept:lrv — trust placed in evidence, not in output"
+    },
+    {
+      "id": "E39",
+      "path": "internal/journal/doc.go",
+      "line": 14,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// (LRV-H1-D3), replay recording (original digest + replay digest + replay",
+      "purpose": "concept:lrv — replay recording with original/replay digests (LRV-H1-D3)"
+    },
+    {
+      "id": "E40",
+      "path": "internal/descriptor/descriptor.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package descriptor realises the LRV corpus descriptor infrastructure",
+      "purpose": "concept:lrv — LRV corpus descriptor infrastructure"
+    },
+    {
+      "id": "E41",
+      "path": "internal/descriptor/descriptor.go",
+      "line": 8,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// A descriptor is data, not code: it declares an example's identity, domain,",
+      "purpose": "concept:lrv — descriptors are data, not code; declared identity and domain"
+    },
+    {
+      "id": "E42",
+      "path": "internal/descriptor/descriptor.go",
+      "line": 20,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//   - SE-1..SE-4   versioned evolution; unknown schema versions are refused,",
+      "purpose": "pattern:pattern-fail-closed-explicit-degradation; concept:lrv — unknown schema versions refused"
+    },
+    {
+      "id": "E43",
+      "path": "internal/confidence/confidence.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package confidence is the PC-02 confidence-surface leaf: the bounded",
+      "purpose": "concept:confidence-family-registry — PC-02 confidence-surface leaf"
+    },
+    {
+      "id": "E44",
+      "path": "internal/confidence/confidence.go",
+      "line": 18,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// The orthogonality rule (ADDENDUM-02 §6; CFV-1..CFV-3) binds everything",
+      "purpose": "concept:confidence boundary — confidence orthogonality rule (CFV-1..CFV-3)"
+    },
+    {
+      "id": "E45",
+      "path": "cmd/lrv/main.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Command lrv is the Lattice Realisation Validation corpus harness",
+      "purpose": "concept:lrv — the LRV corpus harness command"
+    },
+    {
+      "id": "E46",
+      "path": "cmd/lrv/main.go",
+      "line": 4,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// It executes one example run through the realised understanding chain",
+      "purpose": "concept:lrv — one example run through the realised understanding chain"
+    },
+    {
+      "id": "E47",
+      "path": "cmd/lrv/main.go",
+      "line": 14,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Governing rule of record (ADDENDUM-03 §2; S3B-COMMISSION-01 §2): an",
+      "purpose": "concept:lrv — governing rule of record under ADDENDUM-03 §2"
+    },
+    {
+      "id": "E48",
+      "path": "cmd/lrv/main.go",
+      "line": 25,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// conditions, never records).",
+      "purpose": "pattern:pattern-conditions-never-records — LRV emits conditions, never records"
+    },
+    {
+      "id": "E49",
+      "path": "internal/fidelity/fidelity.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package fidelity implements the C-12 implementation-grade fidelity",
+      "purpose": "concept:fidelity-check — C-12 implementation-grade fidelity machinery"
+    },
+    {
+      "id": "E50",
+      "path": "internal/fidelity/fidelity.go",
+      "line": 23,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//   - fail-closed. A failed check is a typed finding naming the record and",
+      "purpose": "concept:fidelity-check; pattern:pattern-fail-closed-explicit-degradation — failed checks are typed findings"
+    },
+    {
+      "id": "E51",
+      "path": "internal/fidelity/fidelity.go",
+      "line": 25,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//   - designation references are counted, never existence-checked (FID-2):",
+      "purpose": "pattern:pattern-addressability-not-authority — designations counted, never existence-checked (FID-2)"
+    },
+    {
+      "id": "E52",
+      "path": "docs/fidelity/c12-fidelity-contract.md",
+      "line": 1,
+      "authority": "Contract document, not a lexicon definition",
+      "excerpt": "# C-12 Implementation-Grade Fidelity Contract",
+      "purpose": "concept:fidelity-check — the C-12 fidelity contract document"
+    },
+    {
+      "id": "E53",
+      "path": "docs/fidelity/c12-fidelity-contract.md",
+      "line": 12,
+      "authority": "Contract document, not a lexicon definition",
+      "excerpt": "## 1. Purpose",
+      "purpose": "concept:fidelity-check — purpose section of the C-12 contract"
+    },
+    {
+      "id": "E54",
+      "path": "internal/absence/absence.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package absence implements the ECOS-F:13:2 structural-absence observability",
+      "purpose": "concept:structural-absence — structural-absence observability realisation"
+    },
+    {
+      "id": "E55",
+      "path": "../chorais/docs/adr/ADR-0150-lattice-1.0-definition.md",
+      "line": 195,
+      "authority": "Ratified architectural decision (authority repo)",
+      "excerpt": "      LD-3.1  STRUCTURAL-ABSENCE OBSERVABILITY. The SP-4",
+      "purpose": "concept:structural-absence — LD-3.1 authority requirement for structural-absence observability"
+    },
+    {
+      "id": "E56",
+      "path": "internal/platform/doc.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package platform implements the ECOS-F:10 Platform Surfaces",
+      "purpose": "concept:platform-surface — ECOS-F:10 platform surfaces realisation"
+    },
+    {
+      "id": "E57",
+      "path": "internal/platform/doc.go",
+      "line": 13,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tsecrets never create trust (PB-2, SEC-1: \"Secrets protect operation.",
+      "purpose": "concept:platform-surface boundary — secrets protect operation, never create trust (PB-2/SEC-1)"
+    },
+    {
+      "id": "E58",
+      "path": "internal/platform/doc.go",
+      "line": 27,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tzero grant propagation (PB-9/M8-11): no path in this package",
+      "purpose": "pattern:pattern-zero-grant-path — zero grant propagation across every platform path (PB-9/M8-11)"
+    },
+    {
+      "id": "E59",
+      "path": "internal/platform/doc.go",
+      "line": 30,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tfail-closed operations (PB-10): every refusal in this package is a",
+      "purpose": "pattern:pattern-fail-closed-explicit-degradation — every platform refusal is typed (PB-10)"
+    },
+    {
+      "id": "E60",
+      "path": "internal/determination/doc.go",
+      "line": 6,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Two executable runtime kinds are hosted under the Scoped Runtime Invocation",
+      "purpose": "concept:determination-record — executable runtime kinds hosted under Scoped Runtime Invocation"
+    },
+    {
+      "id": "E61",
+      "path": "internal/determination/doc.go",
+      "line": 21,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\t             governance space; it never re-runs the act, never mutates",
+      "purpose": "concept:determination-record; pattern:pattern-clerical-record — determination never re-runs the act"
+    },
+    {
+      "id": "E62",
+      "path": "internal/evolution/doc.go",
+      "line": 17,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tEngines Propose, Governance Decides — the runtime assembles inputs and",
+      "purpose": "pattern:pattern-zero-grant-path; pattern:pattern-engines-propose-governance-decides — engines propose, governance decides, stated in evolution runtime"
+    },
+    {
+      "id": "E63",
+      "path": "internal/operator/attribution.go",
+      "line": 10,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Attribution capture (WS-B-2 M-B2-2, DG-08 DP-ID-E): the engram is an",
+      "purpose": "concept:engram — engram as identity-bearing, interpretation-capable artefact with attribution capture"
+    },
+    {
+      "id": "E64",
+      "path": "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-LRV-ADDENDUM-03.md",
+      "line": 3,
+      "authority": "Ratified authority act (Chorais governance record)",
+      "excerpt": "ADDENDUM-03 binds the P4 corpus harness and every LRV example; the journal it defines is the authoritative evidence artefact of the LRV workstream.",
+      "purpose": "concept:lrv; pattern:pattern-evidence-journal-trust-surface — the LRV journal is the authoritative evidence artefact"
+    },
+    {
+      "id": "E65",
+      "path": "topology-evidence-report.md",
+      "line": 1,
+      "authority": "Evidence report, not a lexicon entry or definition",
+      "excerpt": "# Topology evidence report",
+      "purpose": "concept:topology — existence of the topology evidence report (definition remains Unknown)"
+    },
+    {
+      "id": "E66",
+      "path": "topology-evidence-report.md",
+      "line": 7,
+      "authority": "Evidence report, not a lexicon entry or definition",
+      "excerpt": "This is an evidence report, not a lexicon entry, definition, proposal or",
+      "purpose": "concept:topology — report self-declares it is not a definition; topology definition stays Unknown"
+    },
+    {
+      "id": "E67",
+      "path": "topology-relationship-evidence-report.md",
+      "line": 10,
+      "authority": "Evidence report, not a lexicon entry or definition",
+      "excerpt": "**Result:** No relationship involving the **protected concept Topology** is",
+      "purpose": "concept:topology — no confirmed relationships involving Topology (pass-03 posture preserved)"
+    },
+    {
+      "id": "E68",
+      "path": "docs/contracts/generated/FB-GOVERNANCE-ROLE.md",
+      "line": 6,
+      "authority": "Generated contract, subordinate to owning records",
+      "excerpt": "the closed declared governance role taxonomy; commissioned for realisation by AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 (WS-B-3 M-B3-1 Declared Role Records, deliverable WS-B3-D1) under the Option C foundation-only scope: roles are declared, never issued, never credential-bearing (BP-1)",
+      "purpose": "concept:governance-role — closed declared role taxonomy; roles declared, never issued (BP-1)"
+    },
+    {
+      "id": "E69",
+      "path": "docs/contracts/generated/FB-GOVERNANCE-AUTHORITY-BINDING.md",
+      "line": 6,
+      "authority": "Generated contract, subordinate to owning records",
+      "excerpt": "the binding of Declared Governance Roles and Attributed Role Assignment Records to governing operational authority — which role may perform which operation, and nothing more, answered through replayable governance records (Authority = Governance Constraint, never Credential Possession)",
+      "purpose": "concept:governance-role; pattern:pattern-trust-at-use-visibility-at-access — authority as governance constraint, never credential possession"
+    },
+    {
+      "id": "E70",
+      "path": "docs/contracts/generated/FB-GOVERNANCE-OPERATION-PERMISSION.md",
+      "line": 6,
+      "authority": "Generated contract, subordinate to owning records",
+      "excerpt": "the final foundational element of the Option-C chain Role → Role Assignment → Authority Binding → Operation Permission — a permission answers May this assigned role participate in this governance operation? and nothing more, answered through replayable governance records (permissions attach to operations, never meaning)",
+      "purpose": "concept:governance-role — Option-C chain and permissions attaching to operations, never meaning"
+    },
+    {
+      "id": "E71",
+      "path": "docs/contracts/generated/FB-GOVERNANCE-ROLE-ASSIGNMENT.md",
+      "line": 6,
+      "authority": "Generated contract, subordinate to owning records",
+      "excerpt": "the transformation of Declared Governance Roles into Attributed Governance Facts — who holds a role, who assigned it, why it was assigned and when it was assigned, through replayable governance records (BP-2, BP-2A, BP-2B)",
+      "purpose": "concept:governance-role — role assignments as attributed governance facts through replayable records"
+    },
+    {
+      "id": "E72",
+      "path": "docs/contracts/generated/FB-GOVERNANCE-ROLE.md",
+      "line": 3,
+      "authority": "Generated contract, subordinate to owning records",
+      "excerpt": "Generated by lattice-registergen v1.0.0 from Canonical Contract Register revision 18 (2026-12-04). DO NOT EDIT.",
+      "purpose": "concept:canonical-contract-register — register revision 18 as generation source (was 14 at pass 02)"
+    }
+  ]
+}

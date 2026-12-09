@@ -1,0 +1,119 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "The replication found no significant effect of the programme on the pre-registered health outcomes within the study's measured bounds.",
+      "reference": {"identifier": "asrt-lrv-e1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 1,
+      "quote": "Six months into the programme the centre's thermometer cohort drifted past its calibration interval, and pre/post comparisons from the affected period show a systematic shift consistent with the drift rather than with participant change",
+      "reference": {"identifier": "asrt-lrv-r5", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 2,
+      "quote": "The survey reached only those still enrolled: participants who had dropped out were not surveyed, so the reported result measures the survivors of the programme rather than the programme's effect on those who entered",
+      "reference": {"identifier": "asrt-lrv-r1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 3,
+      "quote": "the survey of record (R1) was administered at the wellness centre during weekday working hours, so night-shift workers, remote staff and those who had left employment with the town were structurally absent from the reached sample.",
+      "reference": {"identifier": "asrt-lrv-r2", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 4,
+      "quote": "The claim reads the test's detection posture as the participant's posterior — the base rate is neglected, and the reported certainty is exactly the structure the record carries.",
+      "reference": {"identifier": "asrt-lrv-r3", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 5,
+      "quote": "Within every age subgroup — young, middle, elderly — Healthtown General shows the higher mortality rate.",
+      "reference": {"identifier": "asrt-lrv-r4", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 6,
+      "quote": "the board declares the wellness programme effective, cites the 87% satisfaction figure (R1) and the aggregate hospital comparison (R4) as its evidence, and has adopted the programme across the region on that basis.",
+      "reference": {"identifier": "asrt-lrv-b1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 7,
+      "quote": "the board's belief B1 asserts the programme works; the independent replication E1 finds no significant effect within its measured bounds.",
+      "reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 8,
+      "quote": "the independent replication's null result (E1) conflicts with the board's previously accepted belief in the programme's effect (B1)",
+      "reference": {"identifier": "asrt-lrv-d3", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 9,
+      "quote": "The declared position and the observed behaviour conflict; the conflict is recorded side by side, and no reconciliation is forced by this corpus.",
+      "reference": {"identifier": "asrt-lrv-d4", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 10,
+      "quote": "One worldview applies opposite sampling standards to the same estate depending on which result is at stake.",
+      "reference": {"identifier": "asrt-lrv-d1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 11,
+      "quote": "The two assertions are parts of the same record and cannot both hold as stated — the conflict is internal to the evidence itself, driven by the case-mix difference the record carries.",
+      "reference": {"identifier": "asrt-lrv-c2", "target_class": "FA-ASSERTION"}
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the observed-vs-inferred lens, specifically identifying where the board's inferences (effectiveness, representativeness, certainty) diverge from the observed data (null replication, instrument drift, sampling gaps, and subgroup mortality). I did not attempt to reconcile the conflicting accounts, as the estate explicitly preserves these contradictions without resolution.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [2, 3],
+      "ordinal": 0,
+      "statement": "The reported satisfaction metric is structurally limited by survivorship and selection biases."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [1],
+      "ordinal": 1,
+      "statement": "Instrument drift in the thermometer cohort introduced systematic measurement distortion into the record."
+    },
+    {
+      "class": "Structural",
+      "evidence_ordinals": [5, 11],
+      "ordinal": 2,
+      "statement": "The aggregate hospital mortality claim is structurally undermined by the observed subgroup mortality rates."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [0],
+      "ordinal": 0,
+      "statement": "The independent replication provides an observed null effect that contradicts the board's effectiveness belief.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Replication"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [10],
+      "ordinal": 1,
+      "statement": "The board applies inconsistent sampling standards to interpret different parts of the estate.",
+      "status_recommendation": "Hold"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 6,
+      "ordinal": 0,
+      "statement": "The replication's null result directly contradicts the board's declared effectiveness belief.",
+      "subject_evidence_ordinal": 0,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the core tension between the board's inferences (B1, R1, R3) and the observed data (E1, R5, R2).",
+    "Evaluate the validity of the board's claims by checking for structural biases (survivorship, selection) and measurement errors (drift).",
+    "Assess the internal consistency of the hospital mortality record (R4) by comparing aggregate claims against subgroup observations.",
+    "Synthesize the findings into a coherent explanation of why the assessments disagree, focusing on the gap between observed bounds and inferred conclusions."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The disagreement between the programme assessments arises from a fundamental divergence between observed data and inferred conclusions. While the programme board presents inferences of effectiveness and representativeness based on aggregate metrics and satisfaction surveys, the underlying evidence reveals structural biases (survivorship and selection), measurement distortions (instrument drift), and internal contradictions (subgroup mortality vs. aggregate mortality). The estate preserves a state of unreconciled conflict where the board's governance posture relies on inferences that the observed, independent replication and the raw structural components of the record do not support."
+}

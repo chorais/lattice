@@ -1,0 +1,157 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "There are only two choices before this town — ban Verdanol now, or accept poisoned fields and poisoned children. And make/no mistake: today it is Verdanol, tomorrow it is every spray and every treatment, until no farmer may touch his own soil. The line must be drawn here.",
+"reference": {
+"identifier": "asrt-lrv-s1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Verdanol must be banned because it is unsafe. We know it is unsafe because it must be banned — responsible people do not demand a ban without reason.",
+"reference": {
+"identifier": "asrt-lrv-s3",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "Within a month of Verdanol's introduction in the eastern valley, honey yields fell. The introduction caused the fall — the sequence is plain.",
+"reference": {
+"identifier": "asrt-lrv-s4",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "the prohibition campaign concludes Verdanol must be banned; the opposition campaign concludes Verdanol must remain in use. The two conclusions cannot both hold.",
+"reference": {
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "Both classes of valley show year-to-year variation with overlapping ranges; no treated/untreated divergence in yield is observed in the recorded estate, and no measurement in the record distinguishes treated from untreated hives at the recorded precision.",
+"reference": {
+"identifier": "asrt-lrv-e1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 5,
+"quote": "a two-season randomised trial comparing treated and untreated fields found no significant difference in hive loss within the trial's measured bounds.",
+"reference": {
+"identifier": "asrt-lrv-e2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 6,
+"quote": "the prohibition campaign holds simultaneously that the controlled trial's methods are unreliable and that the same trial's sample proves Verdanol harms hives when cited in its leaflets.",
+"reference": {
+"identifier": "asrt-lrv-d1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 7,
+"quote": "the prohibition campaign's organiser declares Verdanol produce an intolerable danger from the campaign stage, while the campaign's own market stall is observed selling produce grown on treated fields in neighbouring valleys, purchased at the lower price Verdanol makes possible.",
+"reference": {
+"identifier": "asrt-lrv-d4",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 8,
+"quote": "The prohibition case rests entirely on Dr Ferrow — a scientist dismissed from her post for misconduct. Nothing that woman says about Verdanol can be trusted.",
+"reference": {
+"identifier": "asrt-lrv-s2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 9,
+"quote": "Professor Lunden — the celebrated television chemist, known to every household in the county — has said Verdanol is safe in common use. Therefore Verdanol is safe.",
+"reference": {
+"identifier": "asrt-lrv-s5",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 10,
+"quote": "Every ingredient in the Verdanol formulation is harmless in isolation — each one is in your kitchen cupboard today. Therefore the formulation is harmless.",
+"reference": {
+"identifier": "asrt-lrv-s6",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 11,
+"quote": "the prohibition claim S4 asserts that Verdanol's introduction caused the eastern valley's yield fall; the measured estate (E1's overlapping ranges, E2's null trial) records no treated/untreated divergence at recorded precision.",
+"reference": {
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interprets the estate from the perspective of the prohibition campaigner, prioritizing the campaign's own arguments and internal logic. I have interpreted the disagreement between campaigns as a fundamental conflict between the campaign's asserted causal links and the opposition's reliance on authority and composition. I have not attempted to resolve the internal dissonance (D1) or the behavioral conflict (D4) of the prohibition campaign, as the perspective requires these to be recorded as part of the campaign's existing posture. I have omitted any analysis that attempts to validate the opposition's claims using the measured estate, as that would violate the prescribed lens.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+3
+],
+"ordinal": 0,
+"statement": "The disagreement between the campaigns is a fundamental conflict of irreconcilable conclusions."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+6
+],
+"ordinal": 1,
+"statement": "The prohibition campaign utilizes the trial data selectively to support its own claims while simultaneously discrediting the trial's reliability."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0,
+2
+],
+"ordinal": 0,
+"statement": "Verdanol's introduction is directly linked to the decline in honey yields.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+8
+],
+"ordinal": 1,
+"statement": "The scientific testimony used by the opposition is untrustworthy due to the source's history.",
+"status_recommendation": "Adopt"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 11,
+"ordinal": 0,
+"statement": "The claim of causal yield fall is directly challenged by the recorded lack of divergence in the measured estate.",
+"subject_evidence_ordinal": 2,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary claims of the prohibition campaign regarding Verdanol's danger.",
+"Evaluate the opposition's arguments through the lens of the prohibition campaign's established distrust of opposing scientific sources.",
+"Observe the tension between the campaign's stated position and the recorded trial data.",
+"Synthesize the disagreement as a clash between the campaign's causal assertions and the opposition's reliance on authority and isolated ingredient safety."
+],
+"schema_version": "ur-1",
+"summary": "The disagreement between the campaigns arises from a fundamental clash between the prohibition campaign's assertion of immediate, causal danger—evidenced by temporal sequences in honey yields and the threat of future chemical expansion—and the opposition's reliance on the perceived safety of individual ingredients and the authority of public figures. While the prohibition campaign maintains a position of urgent necessity for a ban based on observed sequences, the opposition counters by attacking the credibility of opposing scientists and asserting safety through the lens of popular scientific authority, creating a conflict that the measured estate's lack of divergence cannot reconcile."
+}

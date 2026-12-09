@@ -1,0 +1,88 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Divine-command account: justice is what God commands — the standard of the just is not made by human agreement but revealed or decreed, and a human enactment is just in so far as it conforms to the command.",
+"reference": {
+"identifier": "asrt-lrv-d1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "the divine-command account asserts that the standard of the just is decreed from beyond human agreement; the contract account asserts that the standard is agreed among persons and no decree from beyond binds it. The two accounts cannot both hold as the source of the standard of justice.",
+"reference": {
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "the recorded law of record is just when it answers to the command, not when it answers to consent",
+"reference": {
+"identifier": "asrt-lrv-d1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of the divine-command perspective, prioritizing the claim that justice is a revealed decree. I interpreted the tension between the divine-command and social-contract accounts as a preserved contradiction rather than a conflict to be resolved. I did not interpret the validity of the social-contract account, only its role as a contradictory claim within the estate.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0,
+1
+],
+"ordinal": 0,
+"statement": "The estate contains an irreconcilable conflict between the source of justice as a divine decree and the source of justice as human agreement."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "The social-contract account functions as a direct contradiction to the primary divine-command standard."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "Justice is defined by conformity to divine command.",
+"status_recommendation": "Adopt",
+"confidence_family": "Theological"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+2
+],
+"ordinal": 1,
+"statement": "The legitimacy of recorded law depends on its alignment with the command rather than human consent.",
+"status_recommendation": "Adopt",
+"confidence_family": "Legal"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The divine-command account's claim of external decree is negated by the contract account's claim of internal agreement.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary interpretive standard from the divine-command account (asrt-lrv-d1).",
+"Evaluate the status of recorded law based on its conformity to the command (asrt-lrv-d1).",
+"Identify the presence of the social-contract account as a competing claim (asrt-lrv-c2).",
+"Recognize the structural contradiction between divine decree and human agreement (asrt-lrv-c2).",
+"Determine that the conflict is preserved without reconciliation per the estate's properties."
+],
+"schema_version": "ur-1",
+"summary": "Under the divine-command perspective, justice is understood as a standard revealed by divine decree, rendering any human-centric or agreement-based standard, such as the social-contract account, as a fundamental contradiction to the true source of justice."
+}

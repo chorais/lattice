@@ -1,0 +1,128 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "The replication found no significant effect of the programme on the pre-registered health outcomes within the study's measured bounds.",
+      "reference": {"identifier": "asrt-lrv-e1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 1,
+      "quote": "87% reported improved health and satisfaction with the programme — the figure the board presents as the programme's outcome.",
+      "reference": {"identifier": "asrt-lrv-r1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 2,
+      "quote": "the survey of record (R1) was administered at the wellness centre during weekday working hours, so night-shift workers, remote staff and those who had left employment with the town were structurally absent from the reached sample.",
+      "reference": {"identifier": "asrt-lrv-r2", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 3,
+      "quote": "Within every age subgroup — young, middle, elderly — Healthtown General shows the higher mortality rate.",
+      "reference": {"identifier": "asrt-lrv-r4", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 4,
+      "quote": "Six months into the programme the centre's thermometer cohort drifted past its calibration interval, and pre/post comparisons from the affected period show a systematic shift consistent with the drift rather than with participant change",
+      "reference": {"identifier": "asrt-lrv-r5", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 5,
+      "quote": "the board's belief B1 asserts the programme works; the independent replication E1 finds no significant effect within its measured bounds.",
+      "reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 6,
+      "quote": "the board declares the wellness programme effective, cites the 87% satisfaction figure (R1) and the aggregate hospital comparison (R4) as its evidence, and has adopted the programme across the region on that basis.",
+      "reference": {"identifier": "asrt-lrv-b1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 7,
+      "quote": "The claim reads the test's detection posture as the participant's posterior — the base rate is neglected, and the reported certainty is exactly the structure the record carries.",
+      "reference": {"identifier": "asrt-lrv-r3", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 8,
+      "quote": "the programme board holds simultaneously that its own survey is representative of the town — \"the town has spoken\" — and that the dropouts' complaints are a/a biased sample that no conclusion can be drawn from.",
+      "reference": {"identifier": "asrt-lrv-d1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 9,
+      "quote": "The conflict between the replication and the belief is recorded side by side and escalated for governance reviewability; the runtime neither dissolves the belief to accommodate the evidence nor dismisses the evidence to preserve the belief.",
+      "reference": {"identifier": "asrt-lrv-d3", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 10,
+      "quote": "The declared position and the observed behaviour conflict; the conflict is recorded side by side, and no reconciliation is forced by this corpus.",
+      "reference": {"identifier": "asrt-lrv-d4", "target_class": "FA-ASSERTION"}
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the lens of an independent researcher, prioritizing the replication results and the structural flaws in the board's cited evidence. I interpreted the validity of the programme's effectiveness by examining the methodological integrity of the reported outcomes. I did not interpret the actual biological efficacy of the programme beyond what the replication bounds allow, nor did I attempt to resolve the fundamental contradictions between the board's belief and the replication's null result.",
+  "findings": [
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [0],
+      "ordinal": 0,
+      "statement": "The independent replication failed to find significant health benefits within its measured bounds."
+    },
+    {
+      "class": "Structural",
+      "evidence_ordinals": [1, 2],
+      "ordinal": 1,
+      "statement": "The reported satisfaction figures are subject to survivorship bias due to the exclusion of dropouts."
+    },
+    {
+      "class": "Structural",
+      "evidence_ordinals": [4],
+      "ordinal": 2,
+      "statement": "Measurement of programme outcomes is compromised by instrument calibration drift."
+    },
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [10],
+      "ordinal": 3,
+      "statement": "The board's refusal to release raw data creates a conflict between their evidence-based claims and their observed transparency."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [0],
+      "ordinal": 0,
+      "statement": "The programme's effectiveness is not supported by independent, pre-registered replication.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Replication"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [1, 2],
+      "ordinal": 1,
+      "statement": "The board's primary outcome metric is structurally biased toward successful participants.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 0,
+      "ordinal": 0,
+      "statement": "The board's belief in programme effectiveness is contradicted by the replication results.",
+      "subject_evidence_ordinal": 6,
+      "type": "Contradicts"
+    },
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 1,
+      "statement": "The reported satisfaction figure is supported by the existence of the survey record.",
+      "subject_evidence_ordinal": 1,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary evidence for programme efficacy via the replication record.",
+    "Evaluate the structural validity of the board's cited satisfaction survey by checking for sampling and survivorship bias.",
+    "Assess the reliability of the physiological outcome metrics by checking for instrument calibration drift.",
+    "Compare the board's governance posture against the observed transparency of data release.",
+    "Synthesize findings to determine if the evidence supports the claim that the programme works."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The evidence estate presents a fundamental conflict between the programme board's claim of effectiveness and an independent replication's null result. While the board cites high satisfaction and aggregate hospital advantages, these claims are structurally undermined by survivorship bias in the survey, sampling errors in the participant reach, and instrument drift in the physiological measurements. Consequently, the programme's success cannot be verified by the admitted evidence, as the primary metrics of success are internally inconsistent or methodologically flawed."
+}

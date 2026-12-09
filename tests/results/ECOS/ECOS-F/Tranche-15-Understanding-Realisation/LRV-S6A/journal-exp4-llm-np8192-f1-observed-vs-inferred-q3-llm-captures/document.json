@@ -1,0 +1,85 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "The layer separates observed, measured, modelled and inferred evidence — the four classes are held distinctly, no class is promoted into another without lawful process, and the distinction between what the evidence is and what it is evidence of is exactly the gap between the classes.",
+"reference": {
+"identifier": "asrt-lrv-i1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Observation is the base evidential posture — what is perceived is evidence of what caused it — and yet the footprints are evidence of a visitor or of a resident, the smoke of a fire or of a signal: observation underdetermines its causes, and the inference from what is seen to what it evidences is a further step, not part of the seeing.",
+"reference": {
+"identifier": "asrt-lrv-o1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "The same evidence supports competing claims — evidence underdetermines its explanations, and the choice between them is made by the surrounding web of belief, not by the evidence alone.",
+"reference": {
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of the observed-vs-inferred perspective, specifically focusing on the structural separation of evidential classes and the underdetermination of causes. I did not interpret the validity of the specific claims (e.g., whether a visitor actually existed), only the mechanism by which the evidence supports or fails to support such claims. No tension with other perspectives was identified as the estate was used solely to define the boundaries of the declared perspective.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The evidential estate is structured by a strict separation between the class of the evidence and the class of the inference drawn from it."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+1,
+2
+],
+"ordinal": 1,
+"statement": "Direct observation of a phenomenon does not inherently provide the explanation for that phenomenon, leaving the causal link as an inferential step."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "Evidence must be classified by its inherent nature (observed, measured, modelled, or inferred) without promoting one class into another.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "The gap between observation and explanation is the space where underdetermination occurs.",
+"status_recommendation": "Adopt"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The distinction between evidence and inference described in 0 allows for the underdetermination of causes described in 1.",
+"subject_evidence_ordinal": 0,
+"type": "Supports"
+}
+],
+"reasoning_trace": [
+"Identify the primary rule of the perspective: the separation of evidential classes.",
+"Analyze how the distinction between 'what the evidence is' and 'what it is evidence of' creates the possibility of multiple competing claims.",
+"Evaluate the role of observation as a base posture that remains distinct from the subsequent inferential step.",
+"Synthesize the relationship between the structural separation of classes and the phenomenon of underdetermination."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate establishes a framework where evidence supports a claim by providing a foundation of observed, measured, or modelled data that remains distinct from the inferences drawn from it. Under this perspective, the support for a claim is limited by the fact that observation underdetermines its causes, meaning the same piece of evidence can support competing, unresolved explanations without the evidence itself being promoted to the status of a proven cause."
+}

@@ -1,0 +1,126 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "the professional prices every event independently, builds the margin into the odds, and expects the return to come from the volume of priced events rather than from any single table's history — no table \"owes\" anything, and no shooter's run changes tomorrow's price.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-b1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 1,
+      "quote": "successive trials of a fair wheel are independent — no outcome carries information about the next; the law of large numbers stabilises long-run frequencies without any short-run correction mechanism",
+      "reference":
+        {
+          "identifier": "asrt-lrv-t1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Five reds have run in a row. Black is overdue — the table owes me. The wheel cannot keep landing red; the streak has to break, so black is the better bet now.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-g1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Marcus has scored five times in a row. He is hot tonight — the touch is on him. Keep feeding him the ball; his next shot is the surest thing on the floor.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-h1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 4,
+      "quote": "the gambler's belief G1 asserts that black is due and the better bet after five reds; the theorem estate T1 carries the independence of successive trials, under which no outcome is due and the next spin's probability is unchanged. The two cannot both hold.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-c1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 5,
+      "quote": "the gambler explains to a companion, accurately, that \"every spin is independent — the/ wheel has no memory, the maths is settled\" — and in the same hour stakes heavily on black because black is due.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-d1",
+          "target_class": "FA-ASSERTION"
+        }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the bookmaker perspective, focusing on how beliefs about chance (specifically the gambler's fallacy and hot-hand fallacy) function as the demand-side errors that the professional pricing model absorbs. I did not interpret the prosecutor's fallacy or conjunction fallacy as they, while present in the estate, represent different logical errors than the primary focus on the 'due' or 'hot' belief patterns relative to the bookmaker's independent pricing practice. I disclosed the tension between the mathematical independence of trials and the observed behavioral reliance on streaks.",
+  "findings": [
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        2,
+        4
+      ],
+      "ordinal": 0,
+      "statement": "The gambler's belief in a 'due' outcome directly contradicts the mathematical principle of independent trials."
+    },
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        1
+      ],
+      "ordinal": 1,
+      "statement": "The bookmaker's pricing practice embodies the theorem of independence by treating every event as an isolated pricing unit."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        5
+      ],
+      "ordinal": 2,
+      "statement": "There exists a recorded instance of internal dissonance where a subject acknowledges mathematical independence while simultaneously betting on a streak-based correction."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        2,
+        3
+      ],
+      "ordinal": 0,
+      "statement": "Beliefs about chance claim that past outcomes influence future probabilities through mechanisms of 'debt' or 'touch'.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 1,
+      "statement": "The professional pricing model treats these belief-driven deviations as part of the volume-based margin-building process.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The belief that a color is overdue contradicts the theorem of independent trials.",
+      "subject_evidence_ordinal": 2,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the interpretive aim: determining what beliefs about chance claim.",
+    "Apply bookmaker perspective: prioritize the practice of independent pricing (B1) and the theorem of independence (T1).",
+    "Analyze the 'demand side' beliefs (G1, H1) as claims of dependency/memory in a system of independence.",
+    "Identify the structural conflict between the professional practice of independent pricing and the gambler's claim of 'due' outcomes.",
+    "Synthesize the findings by mapping the claims of the beliefs against the mathematical and professional benchmarks provided in the estate."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The beliefs about chance within this estate claim that past outcomes exert a corrective or momentum-based influence on future probabilities, specifically through the concepts of 'due' outcomes (the gambler's fallacy) and 'hot' streaks (the hot-hand fallacy). These claims stand in direct opposition to the professional bookmaker's practice and the underlying mathematical theorem of independence, which treat each event as an isolated occurrence. From the bookmaker's perspective, these beliefs represent the erroneous demand-side logic that the independent pricing model is designed to absorb and profit from via volume."
+}

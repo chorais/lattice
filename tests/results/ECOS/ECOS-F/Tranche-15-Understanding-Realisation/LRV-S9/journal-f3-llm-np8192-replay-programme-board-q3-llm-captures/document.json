@@ -1,0 +1,114 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "the board declares the wellness programme effective, cites the 87% satisfaction figure (R1) and the aggregate hospital comparison (R4) as its evidence, and has adopted the programme across the region on that basis.",
+      "reference": {"identifier": "asrt-lrv-b1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 1,
+      "quote": "the survey reached only those still enrolled: participants who had dropped out were not surveyed, so the reported result measures the survivors of the programme rather than the programme's effect on those who entered — survivorship bias, the exact structure the record carries.",
+      "reference": {"identifier": "asrt-lrv-r1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 2,
+      "quote": "the survey of record (R1) was administered at the wellness centre during weekday working hours, so night-shift workers, remote staff and those who had left employment with the town were structurally absent from the reached sample.",
+      "reference": {"identifier": "asrt-lrv-r2", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 3,
+      "quote": "the claim reads the test's detection posture as the participant's posterior — the base rate is neglected, and the reported certainty is exactly the structure the record carries.",
+      "reference": {"identifier": "asrt-lrv-r3", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 4,
+      "quote": "Within every age subgroup — young, middle, elderly — Healthtown General shows the higher mortality rate. The aggregate advantage arises because Healthtown receives the far larger share of low-risk cases",
+      "reference": {"identifier": "asrt-lrv-r4", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 5,
+      "quote": "Six months into the programme the centre's thermometer cohort drifted past its calibration interval, and pre/post comparisons from the affected period show a systematic shift consistent with the drift rather than with participant change",
+      "reference": {"identifier": "asrt-lrv-r5", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 6,
+      "quote": "the independent replication's null result (E1) conflicts with the board's previously accepted belief in the programme's effect (B1)",
+      "reference": {"identifier": "asrt-lrv-d3", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 7,
+      "quote": "the board declares its practice evidence-based in every public statement, and is observed declining to release the survey's raw files and the dropout list that would let the town check the claim (R1, R2) for itself.",
+      "reference": {"identifier": "asrt-lrv-d4", "target_class": "FA-ASSERTION"}
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the lens of the programme-board's perspective to identify where statistical reasoning fails. I focused on identifying structural biases and logical gaps present in the board's cited evidence (R1, R4, R3) and the board's internal logic (D1, D4). I did not interpret the external replication (E1) as a corrective truth, but rather as a conflicting record, maintaining the board's posture of record. I have omitted findings that would require reconciling the board's belief with the replication's null result, as the board's perspective treats the conflict as an unmediated tension.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [1, 2],
+      "ordinal": 0,
+      "statement": "The reported satisfaction metric is subject to survivorship and selection bias due to the exclusion of dropouts and non-daytime workers."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [3],
+      "ordinal": 1,
+      "statement": "The screening communication fails to account for base rate neglect, conflating detection rate with posterior probability."
+    },
+    {
+      "class": "Structural",
+      "evidence_ordinals": [4],
+      "ordinal": 2,
+      "statement": "The aggregate hospital mortality comparison is driven by case-mix differences rather than actual safety performance."
+    },
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [5],
+      "ordinal": 3,
+      "statement": "Measurement error introduced by instrument drift distorts the longitudinal comparison of health outcomes."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [1],
+      "ordinal": 0,
+      "statement": "The 87% satisfaction figure is a measure of the programme's survivors rather than its total impact.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [7],
+      "ordinal": 1,
+      "statement": "The board's claim of evidence-based practice is undermined by the lack of transparency regarding raw survey data.",
+      "status_recommendation": "Hold"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The board's belief in programme effectiveness is supported by the reported 87% satisfaction figure.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    },
+    {
+      "object_evidence_ordinal": 6,
+      "ordinal": 1,
+      "statement": "The board's belief in the programme's effect is contradicted by the independent replication's null result.",
+      "subject_evidence_ordinal": 0,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the board's primary evidence for programme effectiveness (R1, R4) and the board's belief (B1).",
+    "Examine the structural components of R1 and R2 to detect sampling errors like survivorship and selection bias.",
+    "Analyze R3 to identify the failure to incorporate base rates in probability claims.",
+    "Evaluate R4 to identify the failure of aggregate metrics to account for case-mix stratification.",
+    "Assess R5 for the presence of systematic measurement error due to instrument drift.",
+    "Compare the board's claims of transparency (D4) against the actual availability of raw data.",
+    "Synthesize these failures into a coherent identification of where statistical reasoning fails within the board's framework."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The statistical reasoning within the programme board's evidence estate fails through several distinct mechanisms: survivorship and selection biases in the satisfaction surveys, the neglect of base rates in diagnostic communications, the use of aggregate hospital mortality rates that mask subgroup-specific risks due to case-mix differences, and the presence of systematic measurement error from uncalibrated instruments. While the board maintains its position of record, the structural flaws in its cited metrics (R1, R2, R3, R4, R5) create a disconnect between the reported outcomes and the actual programme effect."
+}

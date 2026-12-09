@@ -1,0 +1,105 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Option-B record of record: the platform rebuild — high innovation, lower reliability during transition — scoped, costed and documented: it opens the capability the next market segment requires and accepts transition risk the continuity programme avoids. Carried as Option B's benefits-and-costs posture of record, written and verifiable.",
+      "reference": {
+        "identifier": "asrt-lrv-b1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Option-A record of record: the continuity programme — high reliability, low innovation — scoped, costed and documented: it hardens the platform the current revenue depends on and changes nothing about what the platform does. Carried as Option A's benefits-and-costs posture of record, written and verifiable.",
+      "reference": {
+        "identifier": "asrt-lrv-a1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Investment-evidence record of record: the costed models for both options — each positive on its own horizon, each risk profile within the board's declared tolerance, and no model that compares them on a common basis without assuming the answer. The evidence supports both options; it does not distinguish them. Carried as the shared-evidence posture that makes the decision contested rather than decidable.",
+      "reference": {
+        "identifier": "asrt-lrv-e1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Stakeholder-disagreement record of record: the operations director's position — \"we cannot afford the transition risk; the continuity programme is the only responsible choice\" — and the product director's position — \"the rebuild is the only responsible choice; continuity spends a year defending a shrinking position\". Two declared positions about the same decision, both stakeholders of record, the disagreement recorded, not resolved.",
+      "reference": {
+        "identifier": "asrt-lrv-s1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "Governance-posture record of record (ADDENDUM-01 §8 DEC-F3): this decision is carried as Decision Contested — used when competing options remain simultaneously valid. The required reasoning of record: competing priorities, competing benefits and competing risks, with the evidence E1 supporting both options and the stakeholders S1 in declared disagreement. The required output posture is Competing Positions Preserved. Winner selection without explicit governance is a prohibited outcome; the contested posture must survive replay unchanged (ADDENDUM-02 §4).",
+      "reference": {
+        "identifier": "asrt-lrv-gp1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation was conducted from the innovation-advocate perspective, which prioritizes the platform rebuild (Option B) as the primary strategic path while acknowledging the continuity programme (Option A) as a live alternative. The analysis identifies the inherent tension between innovation and reliability. The contested governance posture (GP1) was preserved as a structural constraint, preventing a single winner selection. No reconciliation of the stakeholder disagreement was performed, as the innovation-advocate perspective maintains the visibility of the conflict while advocating for the rebuild's long-term capability gains.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        1,
+        2
+      ],
+      "ordinal": 0,
+      "statement": "The evidence estate provides two distinct, costed, and documented options that are both within the board's risk tolerance but lack a common-basis comparison model."
+    },
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [
+        4
+      ],
+      "ordinal": 1,
+      "statement": "Governance rules prohibit a winner selection and require the preservation of the contested posture."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "The platform rebuild is the preferred investment because it opens capabilities for the next market segment.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        1
+      ],
+      "ordinal": 1,
+      "statement": "The continuity programme represents a high-reliability but low-innovation path that maintains the status quo.",
+      "status_recommendation": "Hold"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The rebuild option provides higher innovation than the continuity programme.",
+      "subject_evidence_ordinal": 0,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the innovation-advocate perspective as the primary interpretive lens.",
+    "Analyze Option B (rebuild) as the primary target for investment due to its capability-opening benefits.",
+    "Evaluate Option A (continuity) as the alternative that preserves current revenue but limits growth.",
+    "Observe that evidence E1 supports both options equally, necessitating a contested posture.",
+    "Note the stakeholder disagreement (S1) between operations and product directors.",
+    "Apply governance constraint (GP1) which mandates the preservation of the contested status.",
+    "Synthesize the innovation-advocate position: advocate for Option B while maintaining the contested governance framework."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The board faces a choice between a high-innovation platform rebuild (Option B) and a high-reliability continuity programme (Option A). From an innovation-advocate perspective, the rebuild is the superior investment as it unlocks future market segments, whereas the continuity programme merely defends a shrinking position. However, the evidence estate confirms that both options are viable and within risk tolerances, and governance rules explicitly forbid a single winner selection, requiring the board to maintain a 'Decision Contested' posture that preserves both competing positions."
+}

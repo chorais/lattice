@@ -1,0 +1,102 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "the practices of settlement are observed; the codes and judgments are upon recorded; desert, welfare and agreement are principles from which claims about the just are argued, not features observed in the world.",
+"reference": {"identifier": "asrt-lrv-i1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "Observation records what societies do about wrongs; it records nothing of what makes the doing just, and the practices observed across societies differ without any of them being observable as the just one.",
+"reference": {"identifier": "asrt-lrv-o1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "The law states what is to be done and by whom; it is the record of what was held just, not itself the account of why it is just, and the codes of record have disagreed with one another across history.",
+"reference": {"identifier": "asrt-lrv-l1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "the desert account asserts that a wrong deserves a proportionate response and that the response is what justice requires; the repair account asserts that retribution is at best secondary and often corrosive, and that justice requires the harm to be repaired. The two accounts cannot both hold as the account of what makes a response to wrong just.",
+"reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 4,
+"quote": "the divine-command account asserts that the standard of the just is decreed from beyond human agreement; the contract account asserts that the standard is agreed among free and equal persons and no decree from beyond binds it. The two accounts cannot both hold as the source of the standard of justice.",
+"reference": {"identifier": "asrt-lrv-c2", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of the observed-versus-inferred layer, specifically assessing which claims to justice are grounded in observation, which in record, and which in argument. I interpreted the structural contradictions between the desert/repair and divine/contract accounts as preserved features of the record rather than errors to be resolved. I did not interpret the substantive truth of any specific account (e.g., whether the divine-command account is true), only the class of evidence they represent within the established framework.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [0, 1],
+"ordinal": 0,
+"statement": "The class of observed practices is distinct from the class of principles used to argue for justice."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [2],
+"ordinal": 1,
+"statement": "The recorded law contains historical disagreements that prevent it from serving as a unified account of why a practice is just."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [3, 4],
+"ordinal": 2,
+"statement": "The corpus contains irreconcilable contradictions between different recorded accounts of justice."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [0],
+"ordinal": 0,
+"statement": "Justice claims are categorized by whether they are observed, recorded, or argued.",
+"status_recommendation": "Adopt",
+"confidence_family": "Modelled"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [1],
+"ordinal": 1,
+"statement": "Observation of social practices provides no evidence for the justice of those practices.",
+"status_recommendation": "Adopt",
+"confidence_family": "Observed"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [3],
+"ordinal": 2,
+"statement": "The desert account and the repair account represent conflicting recorded positions.",
+"status_recommendation": "Adopt",
+"confidence_family": "Theoretical"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 3,
+"ordinal": 0,
+"statement": "The desert account and the repair account are in direct conflict within the record.",
+"subject_evidence_ordinal": 3,
+"type": "Contradicts"
+},
+{
+"object_evidence_ordinal": 4,
+"ordinal": 1,
+"statement": "The divine-command account and the social-contract account are in direct conflict within the record.",
+"subject_evidence_ordinal": 4,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary interpretive layer: the separation of observed, recorded, and argued elements.",
+"Analyze the evidence to determine which elements belong to the 'observed' class (practices of settlement).",
+"Analyze the evidence to determine which elements belong to the 'recorded' class (codes, judgments, and conflicting accounts).",
+"Analyze the evidence to determine which elements belong to the 'argued' class (principles like desert, welfare, and agreement).",
+"Evaluate the presence of contradictions within the 'recorded' class to identify structural anomalies.",
+"Synthesize findings to determine what evidence bears on what is just based on the distinction between observation and argument."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate establishes a tripartite framework for evaluating justice claims, distinguishing between observable social practices, recorded legal codes, and theoretical arguments. The evidence demonstrates that while social practices and legal codes are observable or recorded, the underlying principles of justice—such as desert, welfare, and agreement—are purely argumentative and cannot be observed in the world. Furthermore, the estate reveals that the recorded accounts of justice are characterized by fundamental, unreconciled contradictions between competing doctrines, such as divine command versus social contract."
+}

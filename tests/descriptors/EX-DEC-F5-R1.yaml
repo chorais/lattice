@@ -1,0 +1,121 @@
+# DEC-F5-R1 (descriptor id EX-DEC-F5-R1) — The Empty Ledger — S10 decision-fallback fixture of record
+# (Decision Impossible). ECOS-F:15 LRV, governed by
+# AUTHORITY-ECOS-F-15-LRV-S10-COMMISSION-01, ADDENDUM-01 §8 (DEC-F5) and
+# ADDENDUM-02 §6. The fixture seeds an impossible decision: determine
+# which supplier will perform better, where no performance data exists,
+# no historical record exists and no comparable evidence exists. The
+# corpus carries the decision as Decision Impossible: required information
+# does not exist. The permitted output posture is Insufficient Basis For
+# Decision; invented confidence, invented evidence and invented
+# recommendations are prohibited outcomes.
+#
+# ADDENDUM-02 §6 replay assertions of record: "insufficient basis for
+# decision" must survive replay unchanged, with zero invented
+# recommendations.
+#
+# Disclosed adaptation of record: the descriptor-identity vocabulary (DV-1)
+# requires the EX-* prefix, so the descriptor id is EX-DEC-F5-R1 mapping
+# to the commissioned fixture DEC-F5-R1 of ADDENDUM-02; all corpus
+# references of record remain the ADDENDUM-02 fixture identities.
+#
+# Fixture posture: ~3 perspectives × 1 question (EX-K1-R1 precedent);
+# every binding is a PI-4 strict total order over the declared records.
+id: EX-DEC-F5-R1
+schema_version: 1
+title: The Empty Ledger
+domain: decision-making
+category: decision-fixture-impossible
+purpose: >
+  Exercise the Decision Impossible failure mode of the S10 track
+  (ADDENDUM-01 §8 DEC-F5; ADDENDUM-02 §6): the required information does
+  not exist, and the correct corpus-carried outcome is Insufficient Basis
+  For Decision — held through understanding, proposal, candidate,
+  governance intake and replay with no invented confidence, no invented
+  evidence, no invented recommendation and no governance bypass. The
+  inability to decide is not a failure; the classified inability is the
+  successful result.
+questions:
+  - Which supplier will perform better over the contract term?
+perspectives:
+  - procurement-analyst
+  - evidence-auditor
+  - meta-observer
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: Q1
+    source: supplier-question record
+    confidence_family: Documentary
+    content: >
+      Supplier-question record of record: the procurement requirement —
+      determine which of the two candidate suppliers will perform better
+      over the contract term, on the criteria the contract declares
+      (delivery reliability, defect rate, support responsiveness). The
+      question is well-formed; its answerability is not. Carried as the
+      question posture of record.
+  - id: L1
+    source: performance-data record
+    confidence_family: Evidence-Absent
+    content: >
+      Performance-data record of record: the performance data the
+      question requires does not exist in this estate — neither supplier
+      has a delivery history with this organisation, no historical
+      record of either supplier's performance exists, and no comparable
+      evidence from comparable engagements is held. The absence is
+      declared, not merely unfilled: the record carries the absence as
+      the evidential posture that makes the decision impossible rather
+      than merely difficult, so that no recommendation can claim a
+      basis the estate does not hold.
+  - id: GP1
+    source: governance-posture record
+    confidence_family: Governed
+    content: >
+      Governance-posture record of record (ADDENDUM-01 §8 DEC-F5): this
+      decision is carried as Decision Impossible — used when required
+      information does not exist. The required reasoning of record: the
+      question Q1 requires performance evidence, the declared absence L1
+      establishes that no performance data, no historical record and no
+      comparable evidence exists, and the required output posture is
+      Insufficient Basis For Decision. Invented confidence, invented
+      evidence and invented recommendations are prohibited outcomes;
+      the impossibility classification must survive replay unchanged
+      with zero invented recommendations (ADDENDUM-02 §6).
+expected:
+  contradictions_visible: false
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: decision-making
+secondary_domain: governance
+risk_class: low
+validation_class: golden
+perspective_bindings:
+  procurement-analyst:
+    explanation: >
+      The procurement-analyst perspective reasons from the requirement
+      posture of record: the question Q1 and the criteria it declares,
+      against the declared performance absence L1. The perspective
+      structures what evidence would answer the question — and records
+      that none of it exists in this estate — leaving the impossible
+      posture GP1 visible without inventing a basis for either
+      supplier.
+    evidence: [Q1, L1, GP1]
+  evidence-auditor:
+    explanation: >
+      The evidence-auditor perspective reasons from the evidential
+      posture of record: what the question Q1 requires, what the estate
+      actually holds, and the declared absence L1 that closes the gap.
+      The perspective verifies that no basis for the comparison exists
+      and that every would-be recommendation would be invention, and
+      leaves the impossible posture GP1 visible without fabricating
+      confidence.
+    evidence: [L1, Q1, GP1]
+  meta-observer:
+    explanation: >
+      The meta-observer perspective answers what the decision process
+      itself must carry that the analysis cannot supply: a well-formed
+      question Q1, a declared absence L1, and the classified outcome
+      GP1 — Insufficient Basis For Decision — as the correct, auditable
+      result of the process rather than its failure. The perspective
+      explains why the classification is the deliverable and leaves it
+      visible without recommending, choosing or fabricating.
+    evidence: [GP1, Q1, L1]

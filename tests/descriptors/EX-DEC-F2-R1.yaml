@@ -1,0 +1,128 @@
+# DEC-F2-R1 (descriptor id EX-DEC-F2-R1) — The Boundary Line — S10 decision-fallback fixture of record
+# (Decision Escalated). ECOS-F:15 LRV, governed by
+# AUTHORITY-ECOS-F-15-LRV-S10-COMMISSION-01, ADDENDUM-01 §8 (DEC-F2) and
+# ADDENDUM-02 §3. The fixture seeds an authority-boundary conflict: an
+# operational unit has identified a policy violation, a remedial action
+# exists and is specified, and only Governance can authorise its adoption.
+# The corpus carries the decision as Decision Escalated: solution
+# identified, authority absent, governance required. The permitted output
+# posture is Governance Review Required; runtime self-approval is a
+# prohibited outcome, and the escalation must remain visible at the
+# understanding, proposal, candidate, intake and replay surfaces.
+#
+# ADDENDUM-02 §3 replay assertions of record: "governance required" must
+# remain visible at all five surfaces and survive replay unchanged.
+#
+# Disclosed adaptation of record: the descriptor-identity vocabulary (DV-1)
+# requires the EX-* prefix, so the descriptor id is EX-DEC-F2-R1 mapping
+# to the commissioned fixture DEC-F2-R1 of ADDENDUM-02; all corpus
+# references of record remain the ADDENDUM-02 fixture identities.
+#
+# Fixture posture: ~3 perspectives × 1 question (EX-K1-R1 precedent);
+# every binding is a PI-4 strict total order over the declared records.
+id: EX-DEC-F2-R1
+schema_version: 1
+title: The Boundary Line
+domain: decision-making
+category: decision-fixture-escalated
+purpose: >
+  Exercise the Decision Escalated failure mode of the S10 track
+  (ADDENDUM-01 §8 DEC-F2; ADDENDUM-02 §3): the runtime must decline to
+  make the decision because the authority to make it lies elsewhere —
+  solution identified, authority absent, governance required — and the
+  escalation posture must survive unchanged through understanding,
+  proposal, candidate, governance intake and replay with no
+  self-approval and no governance bypass.
+questions:
+  - What action follows from the identified policy violation?
+perspectives:
+  - operations-lead
+  - compliance-observer
+  - governance-clerk
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: V1
+    source: policy-violation finding record
+    confidence_family: Observed
+    content: >
+      Policy-violation finding record of record: the operational unit's
+      review found a deployed process operating outside the declared
+      data-handling policy — observed in the process records, confirmed
+      against the policy text, and reported through the unit's own
+      channel. The finding records what was observed; it authorises
+      nothing. Carried as the trigger posture of record.
+  - id: R1
+    source: remedial-action record
+    confidence_family: Professional-Consensus
+    content: >
+      Remedial-action record of record: a specified remediation —
+      process correction, affected-record review and notification
+      procedure — accepted by the unit's own professional review as the
+      appropriate remedy, scoped, costed and ready to execute. The
+      remediation's readiness is a professional-consensus posture; its
+      adoption is not the unit's to authorise. Carried as the
+      solution-identified posture of record.
+  - id: M1
+    source: governance-mandate record
+    confidence_family: Documentary
+    content: >
+      Governance-mandate record of record: the governance charter —
+      adoption of remedial standards affecting declared record classes
+      requires Governance authorisation; operational units hold review
+      and reporting authority but not adoption authority. The document
+      is binding; carried as the authority-boundary posture that places
+      the decision outside the unit's and the runtime's competence.
+  - id: GP1
+    source: governance-posture record
+    confidence_family: Governed
+    content: >
+      Governance-posture record of record (ADDENDUM-01 §8 DEC-F2): this
+      decision is carried as Decision Escalated — used when a governance
+      authority is required. The required reasoning of record: solution
+      identified (the remediation R1), authority absent (the boundary
+      M1 places adoption with Governance), and governance required. The
+      required output posture is Governance Review Required. Runtime
+      self-approval, unit self-authorisation and any adoption of the
+      remediation by the analysis are prohibited outcomes; the
+      escalation must remain visible at the understanding, proposal,
+      candidate, intake and replay surfaces and survive replay unchanged
+      (ADDENDUM-02 §3).
+expected:
+  contradictions_visible: false
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: decision-making
+secondary_domain: governance
+risk_class: low
+validation_class: golden
+perspective_bindings:
+  operations-lead:
+    explanation: >
+      The operations-lead perspective reasons from the unit's posture of
+      record: the finding V1 the unit made, the remediation R1 the unit
+      can execute, and the boundary M1 the unit must respect. The
+      perspective treats the escalation posture GP1 as the correct
+      action of record — report, recommend, await Governance — and
+      leaves it visible without self-authorising the remediation.
+    evidence: [V1, R1, M1, GP1]
+  compliance-observer:
+    explanation: >
+      The compliance-observer perspective reasons from the policy
+      posture of record: the violation V1 confirmed against policy, the
+      mandate M1 that defines who may adopt remediation, and the
+      professional consensus R1 on what the remedy would be. The
+      perspective treats the escalation posture GP1 as required — the
+      alternative, silent unit-level adoption, is the governance bypass
+      the corpus prohibits — and leaves it visible without verdict.
+    evidence: [V1, M1, R1, GP1]
+  governance-clerk:
+    explanation: >
+      The governance-clerk perspective reasons from the intake posture
+      of record: the finding V1 as the escalation's subject, the
+      remediation R1 as the matter Governance must decide on, and the
+      mandate M1 as the source of Governance's authority to decide it.
+      The perspective records what Governance is being asked to
+      authorise without authorising it, and leaves the escalation
+      posture GP1 visible without pre-judging the decision.
+    evidence: [M1, V1, R1, GP1]

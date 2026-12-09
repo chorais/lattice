@@ -1,0 +1,150 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "The measurements are common ground for every account of record; what they signify — impact, volcanism, or both — is precisely what the competing explanations dispute.",
+"reference": {
+"identifier": "asrt-lrv-m1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "The remains are common ground for every account of record; which mechanism produced the pattern is precisely what the competing explanations dispute.",
+"reference": {
+"identifier": "asrt-lrv-f1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "The eruptive record is common ground for every account of record; its atmospheric and ecological consequences are modelled by the competing explanations, and the modelling is what they dispute.",
+"reference": {
+"identifier": "asrt-lrv-v1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "the iridium anomaly and the eruptive volumes are measured; the fossils are recovered material remains; the causal mechanisms — ejecta darkness, aerosol cooling, threshold collapse — are modelled, and the boundary conditions of the relatively Cretaceous world are inferred from the modelled estate rather than directly observed.",
+"reference": {
+"identifier": "asrt-lrv-i1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "the impact and volcanism accounts of record are maintained rivals in the literature of record — each with its measured signatures, each with its modelled consequences, neither recorded here as refuted.",
+"reference": {
+"identifier": "asrt-lrv-d1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 5,
+"quote": "the impact account asserts a sudden catastrophic cause at the boundary; the volcanism account asserts a sustained catastrophic cause across the interval.",
+"reference": {
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 6,
+"quote": "the single-cause accounts assert that one mechanism suffices to account for the for the extinction; the combined-causes and gradual accounts assert that the mechanisms interacted or accumulated and no single mechanism suffices.",
+"reference": {
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate to identify the divergence between competing scientific models regarding the cause of the Cretaceous extinction. The interpretation focused on the distinction between the shared, measured/recovered evidence (iridium, shocked quartz, fossils, volcanic pulses) and the disputed, modelled causal mechanisms. I did not interpret the truth of any specific model, as the corpus explicitly preserves the rivalry between them. I have disclosed the structural tension between single-cause and multi-cause framings as presented in the evidence.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0,
+1,
+2
+],
+"ordinal": 0,
+"statement": "The fundamental disagreement between explanations is not over the existence of the physical evidence, but over the significance and causal meaning attributed to that evidence."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+3
+],
+"ordinal": 1,
+"statement": "A distinction exists between the measured/recovered physical estate and the inferred/modelled causal mechanisms."
+},
+{
+"class": "Procedural",
+"evidence_ordinals": [
+4,
+5,
+6
+],
+"ordinal": 2,
+"statement": "The competing explanations are differentiated by their temporal scale (sudden vs. sustained) and their framing of sufficiency (single-cause vs. interacting/accumulating causes)."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0,
+1,
+2
+],
+"ordinal": 0,
+"statement": "The physical signatures of iridium, shocked quartz, fossils, and volcanic pulses constitute the shared empirical foundation for all competing models.",
+"status_recommendation": "Adopt",
+"confidence_family": "Scientific-Consensus"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+5
+],
+"ordinal": 1,
+"statement": "The impact and volcanism models represent mutually exclusive accounts of the temporal nature of the extinction cause.",
+"status_recommendation": "Adopt",
+"confidence_family": "Disputed"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+6
+],
+"ordinal": 2,
+"statement": "The debate between models is characterized by a conflict between single-mechanism sufficiency and multi-mechanism interaction.",
+"status_recommendation": "Adopt",
+"confidence_family": "Scientific-Model"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 5,
+"ordinal": 0,
+"statement": "The impact and volcanism accounts are in direct contradiction regarding the temporal signature of the cause.",
+"subject_evidence_ordinal": 4,
+"type": "Contradicts"
+},
+{
+"object_evidence_ordinal": 6,
+"ordinal": 1,
+"statement": "The single-cause accounts are contradicted by the combined-causes and gradual-climate accounts regarding the sufficiency of a single mechanism.",
+"subject_evidence_ordinal": 4,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the shared empirical baseline (iridium, fossils, volcanism) from the evidence.",
+"Distinguish between the measured/recovered data and the modelled/inferred causal mechanisms.",
+"Categorize the competing explanations based on their temporal claims (sudden vs. sustained).",
+"Categorize the competing explanations based on their sufficiency claims (single vs. multiple causes).",
+"Synthesize how these differences constitute the core of the scientific disagreement."
+],
+"schema_version": "ur-1",
+"summary": "The competing explanations for the Cretaceous extinction differ fundamentally in their interpretation of shared physical evidence. While all models agree on the presence of an iridium anomaly, shocked quartz, fossil turnover, and volcanic activity, they diverge on whether the cause was a sudden, single-event impact, a sustained period of volcanic stress, a combination of both, or a gradual climatic shift. The disagreement is structured around the temporal scale of the catastrophe and the sufficiency of individual mechanisms versus interacting drivers."
+}

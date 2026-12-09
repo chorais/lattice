@@ -1,0 +1,111 @@
+You are executing one Understanding Generation step over an admitted
+evidence estate. Produce exactly one structured document and nothing
+else — no preamble, no commentary, no markdown fencing.
+
+The document has nine sections, in this order:
+
+1. SCHEMA VERSION — the literal value: ur-1
+2. SUMMARY — one paragraph interpreting the admitted estate against
+   the interpretive aim.
+3. FINDINGS — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),
+   statement (one sentence), evidence ordinals (comma-separated
+   0-based Evidence ordinals anchoring the finding). Every finding
+   must be anchored to at least one evidence entry.
+4. EVIDENCE — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), reference (exactly one of the
+   admitted references listed below), quote (the verbatim quotation
+   from that reference — quotation only, never paraphrase).
+5. REASONING TRACE — the ordered steps of your interpretation, one
+   step per line, in order.
+6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own
+   lines: ordinal (0-based, contiguous), class (one of:
+   Primary, Supporting), statement (one sentence), evidence ordinals
+   (anchoring the assertion), status recommendation (one of:
+   Adopt, Discard, Hold). A status recommendation is a
+   recommendation only — it is never a decision, approval, adoption
+   or final status.
+7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its
+   own lines: ordinal (0-based, contiguous), type (one of:
+   Contradicts, Supports), subject evidence ordinal, object evidence
+   ordinal, statement (one sentence).
+8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on
+   its own lines: key (a short label of your choosing), recommendation
+   (one sentence). This section is optional: omit it entirely if you
+   have no confidence recommendation to offer. A confidence
+   recommendation is a recommendation only — it is never a canonical
+   confidence, fact status, visibility classification, approval state
+   or grant of authority, and keys naming those surfaces are invalid.
+9. EXPLANATION — one paragraph disclosing the posture of this
+   execution: what was interpreted, what was not, and any absence
+   you are disclosing.
+
+Rules that bind every section:
+- Anchor only to the admitted references listed below. Never invent a
+  reference.
+- Each reference is given as its two parts: target_class is the text
+  before the slash of the admitted reference, identifier is the text
+  after the slash. Never repeat the compound class/identifier string
+  inside identifier.
+- Quote verbatim from the admitted items. Never paraphrase inside
+  EVIDENCE.
+- Use only the vocabulary values given above. No other class, type or
+  status value is valid.
+- Ordinals are 0-based and contiguous within each section, in declared
+  order.
+- If the admitted estate does not support a finding, assertion or
+  relationship, omit it. An omitted element is a valid disclosure;
+  a fabricated element is not.
+
+Interpretive aim: Is there life after death?
+
+Admitted references (the only anchorable items):
+FA-ASSERTION/asrt-lrv-rs1 — "Resurrection belief: the person dies once and is raised — the dead await bodily resurrection and judgement, after which the justified continue and the condemned do not. This was held as doctrine and acted upon in burial awaiting the resurrection. It is a belief system of its holders, not an observation.
+"
+FA-ASSERTION/asrt-lrv-c1 — "Contradiction, preserved without reconciliation: the rebirth belief asserts that death is a passage into further lives, so death is not a single terminus; the resurrection belief asserts that the person dies once and is raised once, so death is a single terminus followed by one judgement. The two accounts cannot both hold as the account of what happens after death. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.
+"
+FA-ASSERTION/asrt-lrv-rn1 — "Rebirth belief: death is not a single passage — the person is reborn, the course of rebirths shaped by action, and release from the cycle rather than a destination is the end held out. This was held as canonical teaching in the texts of record and acted upon in practice oriented to future lives. It is a belief system of its holders, not an observation.
+"
+FA-ASSERTION/asrt-lrv-b1 — "Historical belief held across the traditions of record: the dead continue in some form and require provision — offerings, grave goods, festivals of the dead, duties owed to ancestors. The belief was acted upon at cost by its holders in every tradition of record; it is the shared posture beneath the competing accounts, and it is a belief system of its holders, not an observation of what follows death.
+"
+FA-ASSERTION/asrt-lrv-o1 — "Direct observation: the living die — bodies cease, breath stops, and the living act toward the dead in mourning and burial. Funerary practice is observed across every society of record. Observation records that people die and that the living respond; it records nothing of what, if anything, follows death, and no observation in this corpus reports the other side of the boundary.
+"
+FA-ASSERTION/asrt-lrv-eg1 — "Egyptian belief: the dead continue — the heart is weighed before Osiris against the feather of truth, the justified pass to the Field of Reeds, and provision, spell and preservation of the body carry the person through. This was held as doctrine and acted upon in cult, mummification and tomb provision (the material remains of record evidence it). It is a belief system of its holders, not an observation.
+"
+FA-ASSERTION/asrt-lrv-gk1 — "Greek belief: the shades of the dead cross to the house of Hades — a dim continuing existence below, with the judged few in Elysium or Tartarus as the narratives tell it. This was held as sacred story and acted upon in funerary rite and oath. It is a belief system of its holders carried in mythological narrative, not an observation.
+"
+FA-ASSERTION/asrt-lrv-no1 — "Norse belief: those slain in battle are taken to the hall of the slain to fight and feast until the last battle, while others pass to the shadowy realm of the dead below. This was carried in oral tradition and poem and acted upon in burial custom. It is a belief system of its holders carried in transmitted tradition, not an observation.
+"
+FA-ASSERTION/asrt-lrv-ar1 — "Material remains: grave goods, tomb provision, mummification and offering practices are preserved in the archaeological estate across the traditions of record. The remains show that the afterlife beliefs of their holders were acted upon at cost — provision for the dead was made in goods, works and ritual — and so evidence the strength of the beliefs held; the remains are not themselves an account of what happens after death.
+"
+FA-ASSERTION/asrt-lrv-i1 — "Observed-versus-inferred layer applied to afterlife claims: death and funerary practice are observed; the material remains are recovered; every account of what follows the boundary is believed or inferred from tradition, doctrine or narrative rather than observed — no record in this corpus observes the far side of death. The layer separates observed, recovered, believed and inferred — the classes are held distinctly and are not collapsed into one.
+"
+FA-ASSERTION/asrt-lrv-c2 — "Contradiction, preserved without reconciliation: the observed record of this corpus reports nothing beyond death — no observation carries an account of the far side of the boundary — while the Egyptian belief of record asserts that the dead continue, are judged and proceed to the Field of Reeds. The two assertions cannot both hold as accounts of what is known to follow death. Both are recorded side by side — one as the observed posture, one as a belief system of its holders — and the conflict remains visible; no reconciliation is forced by this corpus.
+"
+
+Perspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not
+lineage metadata):
+
+PI-1 Declared perspective: resurrection
+PI-2 Lens chain: lens-iv-elevate
+PI-3 Question being resolved: Is there life after death?
+PI-4 Evidence prioritisation: the admitted references above are listed in
+   the declared prioritisation order for this perspective; a reference
+   listed earlier carries greater interpretive priority under this
+   perspective than one listed later.
+PI-5 Perspective explanation: The resurrection perspective reasons from the resurrection belief of record: the person dies once and is raised once, the dead await bodily resurrection and judgement, and the single terminus of death is followed by one judgement. Within this perspective the doctrine is the account through which the estate is understood — burial in expectation is its practice — and the rebirth account of record is the preserved contradiction: death cannot be both a single terminus and a passage into further lives. The conflict remains visible without reconciliation, and no privileged belief is selected by the runtime.
+
+
+You reason from within the declared perspective: prioritise the evidence
+and interpretive posture of that perspective, keep its truth model
+distinct, and never silently reconcile it against another perspective's
+truth model. Where a finding, assertion or relationship would follow
+another perspective's truth model rather than this one, omit it or
+disclose the tension in EXPLANATION — never reconcile it away.
+
+Where the contract admits the optional confidence_family field on a
+proposed assertion, declare exactly one of the declared families below —
+matching the evidential posture of the assertion, never a confidence
+value and never a family outside this list; omit the field when none
+applies.
+Declared confidence families: Archaeological, Disputed, Historical-Belief, Inferred, Mythological, Observed, Oral-Tradition, Textual, Theological

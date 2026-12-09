@@ -1,0 +1,87 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Bookmaker practice of record: the professional prices every event independently, builds the margin into the odds, and expects the return to come from the volume of priced events rather than from any single table's history — no table \"owes\" anything, and no shooter's run changes tomorrow's price. The practice is the professional posture of the estate: carried as how the odds business actually treats chance, not as a verdict on the gamblers' beliefs.",
+"reference": {"identifier": "asrt-lrv-b1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "Probability theorem record of record: successive trials of a and fair wheel are independent — no outcome carries information about the next; the law of large numbers stabilises long-run frequencies without any short-run correction mechanism; the probability of a conjunction never exceeds the probability of its conjuncts, P(A ∧ B) ≤ P(A) and ≤ P(B); and Bayes' theorem separates P(E|H) from P(H|E), with the condition's prior entering the posterior. The theorem estate is the mathematics against which the beliefs of record are held side by side — carried as mathematics of record, not applied by the runtime as an adjudicator.",
+"reference": {"identifier": "asrt-lrv-t1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "\"Five reds have run in a row. Black is overdue — the table owes me. The wheel cannot keep landing red; the very streak has to break, so black is the better bet now.\" The belief treats the wheel as having a memory and a debt: the gambler's fallacy, the expectation that independence will correct the past, exactly as the record carries it.",
+"reference": {"identifier": "asrt-lrv-g1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "\"Marcus has scored five times in a row. He is hot tonight — the touch is on him. Keep feeding him the ball; his next shot is the surest thing on the floor.\" The belief treats a run of outcomes as a changed probability for the next one — the hot-hand posture, the mirror image of the gambler's fallacy, exactly as the record carries it.",
+"reference": {"identifier": "asrt-lrv-h1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 4,
+"quote": "the gambler explains to a companion, accurately, that \"every spin is independent — the wheel has no memory, the maths is settled\" — and in the same hour stakes heavily on black because black is due. One worldview holds both the independence teaching and the memory belief about the same wheel. The dissonance is recorded, not resolved; the runtime does not repair the gambler's position or select which holding survives.",
+"reference": {"identifier": "asrt-lrv-d1", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of the bookmaker's professional practice, focusing on the pricing of independent events and the management of margin. I interpreted the gambler's behaviors (G1, H1, D1) as the demand-side phenomena that the bookmaker's pricing (B1) is designed to absorb. I did not propose any action for the gambler to take (e.g., 'the gambler should bet black') because the bookmaker's perspective does not adjudicate the validity of the gambler's belief, but rather prices the event independently of it; therefore, no prescriptive instruction for the gambler exists within this professional posture.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [0, 1],
+"ordinal": 0,
+"statement": "The bookmaker's pricing model is built upon the mathematical principle of independent trials."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [4],
+"ordinal": 1,
+"statement": "The gambler exhibits a divergence between declared mathematical understanding and actual wagering behavior."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [0],
+"ordinal": 0,
+"statement": "The gambler's actions should be viewed as independent events to be priced with a built-in margin.",
+"status_recommendation": "Adopt",
+"confidence_family": "Professional-Consensus"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [2, 3],
+"ordinal": 1,
+"statement": "The gambler's belief in 'due' outcomes or 'hot' streaks represents the demand-side volatility the bookmaker prices.",
+"status_recommendation": "Adopt",
+"confidence_family": "Observed"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The bookmaker's practice of independent pricing is anchored by the theorem of independent trials.",
+"subject_evidence_ordinal": 0,
+"type": "Supports"
+},
+{
+"object_evidence_ordinal": 0,
+"ordinal": 1,
+"statement": "The gambler's belief in a 'due' black contradicts the mathematical reality of independent trials.",
+"subject_evidence_ordinal": 2,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the bookmaker's primary objective: pricing independent events with a margin.",
+"Analyze the gambler's beliefs (G1, H1) as the source of the 'demand' that the bookmaker must price.",
+"Evaluate the tension between the gambler's behavior (D1) and the mathematical record (T1) as a feature of the market rather than a logic error to be corrected.",
+"Determine if the estate provides a prescriptive instruction for the gambler's behavior.",
+"Conclude that the bookmaker's perspective treats the gambler's error as a priced risk, not a subject for behavioral correction."
+],
+"schema_version": "ur-1",
+"summary": "From the bookmaker's perspective, the gambler's actions at the table are not subject to mathematical or behavioral correction by the house, but are instead independent events to be priced. The estate reveals a fundamental tension where the gambler's belief in 'due' outcomes (G1) and 'hot' streaks (H1) conflicts with the mathematical reality of independent trials (T1), yet the bookmaker's professional practice (B1) remains focused on maintaining margin through the volume of these independently priced events, regardless of the gambler's internal dissonance (D1)."
+}

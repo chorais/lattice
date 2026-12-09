@@ -20,6 +20,7 @@ import (
 	"strings"
 
 	"github.com/chorais/lattice/internal/authoritytrust"
+	"github.com/chorais/lattice/internal/confidence"
 	gen "github.com/chorais/lattice/internal/contract/gen"
 	"github.com/chorais/lattice/internal/store"
 	"github.com/chorais/lattice/internal/store/admission"
@@ -149,6 +150,30 @@ func (p *Provider) arbitrate(ref store.RecordRef) error {
 // coerceCanonicalForm; "present at admission, may be empty" — ADR-0116
 // D-3); this produces a conformant document and never injects content.
 func (p *Provider) PersistAssertion(assertion gen.Assertion, revision int) (store.RecordRef, error) {
+	// PC-02 closed-surface gate (EXECUTION-01 §6; ADDENDUM-02 §6): declared
+	// perspective confidence profiles are validated against the closed
+	// surface of record before rendering — accepting the typed profile at
+	// write and the yaml-roundtrip decoded map at read, refusing unknown
+	// keys, incomplete profiles, out-of-vocabulary families and out-of-range
+	// values fail-closed (CONFIDENCE FAILURE; RAT-PCX-F3). The empty-map
+	// posture of record is returned unchanged, so every recorded digest
+	// stays byte-identical.
+	profiles, err := confidence.NormaliseProfiles(assertion.PerspectiveConfidenceProfiles)
+	if err != nil {
+		return store.RecordRef{}, err
+	}
+	assertion.PerspectiveConfidenceProfiles = profiles
+	// PIR-D5 closed-surface gate (GOVERNANCE-DISPOSITION-01 §2/§7): declared
+	// perspective interpretations are validated against the closed eight-class
+	// surface of record before rendering, refusing unknown keys, incomplete
+	// interpretations and out-of-vocabulary classes fail-closed (CONFIDENCE
+	// FAILURE). The empty-slice posture of record is returned unchanged, so
+	// every recorded digest stays byte-identical.
+	interpretations, err := confidence.NormaliseInterpretations(assertion.PerspectiveInterpretations)
+	if err != nil {
+		return store.RecordRef{}, err
+	}
+	assertion.PerspectiveInterpretations = interpretations
 	assertion = p.coerceCanonicalForm(assertion)
 	doc := envelopeDocument{
 		Revision: revision,

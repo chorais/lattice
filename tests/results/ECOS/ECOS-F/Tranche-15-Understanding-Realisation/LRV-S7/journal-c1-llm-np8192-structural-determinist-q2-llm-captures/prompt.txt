@@ -1,0 +1,111 @@
+You are executing one Understanding Generation step over an admitted
+evidence estate. Produce exactly one structured document and nothing
+else — no preamble, no commentary, no markdown fencing.
+
+The document has nine sections, in this order:
+
+1. SCHEMA VERSION — the literal value: ur-1
+2. SUMMARY — one paragraph interpreting the admitted estate against
+   the interpretive aim.
+3. FINDINGS — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),
+   statement (one sentence), evidence ordinals (comma-separated
+   0-based Evidence ordinals anchoring the finding). Every finding
+   must be anchored to at least one evidence entry.
+4. EVIDENCE — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), reference (exactly one of the
+   admitted references listed below), quote (the verbatim quotation
+   from that reference — quotation only, never paraphrase).
+5. REASONING TRACE — the ordered steps of your interpretation, one
+   step per line, in order.
+6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own
+   lines: ordinal (0-based, contiguous), class (one of:
+   Primary, Supporting), statement (one sentence), evidence ordinals
+   (anchoring the assertion), status recommendation (one of:
+   Adopt, Discard, Hold). A status recommendation is a
+   recommendation only — it is never a decision, approval, adoption
+   or final status.
+7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its
+   own lines: ordinal (0-based, contiguous), type (one of:
+   Contradicts, Supports), subject evidence ordinal, object evidence
+   ordinal, statement (one sentence).
+8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on
+   its own lines: key (a short label of your choosing), recommendation
+   (one sentence). This section is optional: omit it entirely if you
+   have no confidence recommendation to offer. A confidence
+   recommendation is a recommendation only — it is never a canonical
+   confidence, fact status, visibility classification, approval state
+   or grant of authority, and keys naming those surfaces are invalid.
+9. EXPLANATION — one paragraph disclosing the posture of this
+   execution: what was interpreted, what was not, and any absence
+   you are disclosing.
+
+Rules that bind every section:
+- Anchor only to the admitted references listed below. Never invent a
+  reference.
+- Each reference is given as its two parts: target_class is the text
+  before the slash of the admitted reference, identifier is the text
+  after the slash. Never repeat the compound class/identifier string
+  inside identifier.
+- Quote verbatim from the admitted items. Never paraphrase inside
+  EVIDENCE.
+- Use only the vocabulary values given above. No other class, type or
+  status value is valid.
+- Ordinals are 0-based and contiguous within each section, in declared
+  order.
+- If the admitted estate does not support a finding, assertion or
+  relationship, omit it. An omitted element is a valid disclosure;
+  a fabricated element is not.
+
+Interpretive aim: What caused the war?
+
+Admitted references (the only anchorable items):
+FA-ASSERTION/asrt-lrv-hi1 — "Historiographic interpretation — structural inevitability: the alliance systems, the arms races and the imperial rivalry of the decades before 1914 formed a structure in which a Balkan crisis of the kind that duly occurred was bound to escalate; given the structure, the war was inevitable, and the decisions of the summer were the structure working itself out. On this account the choices recorded in the documents were constrained to the outcome observed. It is an interpretation of record, not an observation.
+"
+FA-ASSERTION/asrt-lrv-s1 — "Aggregate record: the measured growth of armies, fleets and military budgets across the decades before 1914, and the mobilisation scales of the summer itself. The aggregates show the scale of the preparations and their acceleration; they are consistent with more than one account of why the war came, and they settle neither the inevitability question nor the agency question.
+"
+FA-ASSERTION/asrt-lrv-hr1 — "Contemporary documentary record: the alliance texts, mobilisation timetables, telegrams, ultimatums and declarations of the summer of 1914 — what was written, signed, transmitted and proclaimed while the crisis ran. The record establishes what was done and said; it does not itself settle why it was done, and both sides of the dispute of record read the same documents.
+"
+FA-ASSERTION/asrt-lrv-c1 — "Contradiction, preserved without reconciliation: the structural account asserts that given the structure the war was inevitable — the outcome was compelled; the contingency account asserts that each step of the crisis had live alternatives and the war was chosen, not compelled. The two assertions cannot both hold as the account of the outbreak. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.
+"
+FA-ASSERTION/asrt-lrv-hi2 — "Historiographic interpretation — contingency: the July crisis was a sequence of choices — the ultimatum, the reply, the mobilisations, the declarations — each taken by identifiable persons with alternatives open at each step; other sequences were live options and previous crises of the same structure had been ridden out. On this account the war was chosen in those weeks, not compelled by the structure, and inevitability is a story told after the fact. It is an interpretation of record, not an observation.
+"
+FA-ASSERTION/asrt-lrv-a1 — "Historiographic interpretation — agency: individual decision-makers bore the decisive weight — the kaisers, chancellors, ambassadors and chiefs of staff whose temperament, authority and choices determined which of the live options was taken. On this account replace or redirect the persons and the events diverge, whatever the structure; the structural account of record mistakes the stage for the play. It is an interpretation of record, not an observation.
+"
+FA-ASSERTION/asrt-lrv-b1 — "Contemporary belief: in the weeks of the crisis, populations, presses and many participants held the war to be unavoidable — an announced fate that no one could stop, held as belief and acted upon in resignation and in enthusiasm. The belief was a truth model of its holders about their own situation; it is recorded as the belief of record, not as an account that settles whether the war was in fact inevitable.
+"
+FA-ASSERTION/asrt-lrv-t1 — "First-hand witness record: diaries, letters and memoirs of the decision-makers and observers of the crisis — what those in the chancelleries and general staffs recorded at the time and recalled after. First-hand witness carries the closest view of the choices, and it is also contested, self-serving and revised in hindsight; the witness estate is evidence for every side of the dispute of record.
+"
+FA-ASSERTION/asrt-lrv-d1 — "Retrospective documentary record: the post-war treaties, the war-guilt clauses and commissions, and the memoir literature through which the participants later assigned responsibility. The retrospective record shaped every later account and was shaped by the positions its authors defended; it is distinguished from the contemporary record of record precisely because it was made after the outcome was known.
+"
+FA-ASSERTION/asrt-lrv-i1 — "Observed-versus-inferred layer applied to the dispute: the documents and aggregates are recorded and the witnesses are heard — these are the observed and recovered classes; the causes are inferred from the record; and inevitability itself is a claim about counterfactual sequences that could never be observed, modelled from the record rather than found in it. The layer separates recorded, witnessed, inferred and modelled — the classes are held distinctly and are not collapsed into one.
+"
+FA-ASSERTION/asrt-lrv-c2 — "Contradiction, preserved without reconciliation: the structural account asserts that the system of alliances, arms and rivalry, not the persons, was decisive; the agency account asserts that the persons, not the system, were decisive — replace the persons and the events diverge. The two assertions cannot both hold as the primary account of why the war came. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.
+"
+
+Perspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not
+lineage metadata):
+
+PI-1 Declared perspective: structural-determinist
+PI-2 Lens chain: lens-iv-elevate
+PI-3 Question being resolved: What caused the war?
+PI-4 Evidence prioritisation: the admitted references above are listed in
+   the declared prioritisation order for this perspective; a reference
+   listed earlier carries greater interpretive priority under this
+   perspective than one listed later.
+PI-5 Perspective explanation: The structural-determinist perspective reasons from the structural interpretation of record: given the alliance systems, the arms races and the imperial rivalry, a Balkan crisis of the kind that occurred was bound to escalate — the war was inevitable and the decisions of the summer were the structure working itself out. Within this perspective the aggregates and the mobilisation scales of record are the signature of the structure, and the contingency and agency accounts are the preserved contradictions. The conflict remains visible without reconciliation, and no privileged account is selected by the runtime.
+
+
+You reason from within the declared perspective: prioritise the evidence
+and interpretive posture of that perspective, keep its truth model
+distinct, and never silently reconcile it against another perspective's
+truth model. Where a finding, assertion or relationship would follow
+another perspective's truth model rather than this one, omit it or
+disclose the tension in EXPLANATION — never reconcile it away.
+
+Where the contract admits the optional confidence_family field on a
+proposed assertion, declare exactly one of the declared families below —
+matching the evidential posture of the assertion, never a confidence
+value and never a family outside this list; omit the field when none
+applies.
+Declared confidence families: Disputed, Documentary, Historical-Belief, Historical-Interpretation, Historical-Record, Inferred, Statistical, Testimonial

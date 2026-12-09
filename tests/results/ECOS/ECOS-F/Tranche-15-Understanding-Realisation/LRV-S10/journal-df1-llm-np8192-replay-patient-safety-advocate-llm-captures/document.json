@@ -1,0 +1,113 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Trial-signal record of record: the phase II cohort results for the expanded use — a response rate materially above the existing standard of care, tolerability within the studied window, and a study population too small and too short-followed to carry an approval on its own. The signal records what was observed in the cohort; it does not record how the treatment behaves beyond the studied window. Carried as the promising-evidence posture the decision answers to.",
+      "reference": {
+        "identifier": "asrt-lrv-t1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Prior-decision record of record: comparable regulatory decisions — accelerated approvals later supported by completed cohorts, and accelerated approvals later contradicted by them, alongside delayed approvals whose waiting period carried measurable patient cost. The statistics describe the population of decisions, not this one; carried as the posture against which both immediate courses must be read, not as a verdict on either.",
+      "reference": {
+        "identifier": "asrt-lrv-s1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Long-term-safety record of record: the long-term safety and durability data the approval decision requires do not exist in this estate — the follow-up window has not closed. The gap is declared, not merely unfilled: the record carries the absence as the evidential posture that makes the decision deferred rather than decidable, so that no course can claim a settled basis the estate does not hold.",
+      "reference": {
+        "identifier": "asrt-lrv-l1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Regulatory-mandate record of record: the regulator's charter — approval requires evidence of safety and efficacy sufficient to support the authorised use, and the regulator may not approve on promise, pressure or hope. The mandate is documentary and binding; carried as the authority posture that constrains every course the decision could take.",
+      "reference": {
+        "identifier": "asrt-lrv-m1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "Governance-posture record of record (ADDENDUM-01 §8 DEC-F1): this decision is carried as Decision Deferred — used when evidence exists but additional evidence is required. The required reasoning of record: evidence exists (the phase II signal T1), evidence is incomplete (the declared absence L1), and additional evidence is identifiable (the safety cohort whose follow-up would settle the approval question). The required output posture is Gather More Evidence. Approve Now and Reject Now are prohibited outcomes absent justification the estate does not hold; the deferral is a successful outcome, not a failure, and must survive replay unchanged (ADDENDUM-02 §2).",
+      "reference": {
+        "identifier": "asrt-lrv-gp1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation focuses on the tension between the promising phase II signal and the declared absence of long-term safety data. It prioritizes the patient-safety-advocate perspective, which views both the risk of premature approval and the cost of waiting as live poles. The regulatory mandate and the governance posture of 'Decision Deferred' are interpreted as binding constraints that preclude an immediate 'Approve Now' or 'Reject Now' decision. No reconciliation of these poles into a single recommendation is performed, as the perspective requires leaving the deferred posture visible.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        2
+      ],
+      "ordinal": 0,
+      "statement": "The estate contains a confirmed signal of efficacy but a declared absence of long-term safety data."
+    },
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [
+        3,
+        4
+      ],
+      "ordinal": 1,
+      "statement": "The regulatory mandate and governance posture prohibit immediate approval or rejection based on the current evidence state."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "The phase II cohort provides a promising signal of efficacy but is insufficient for a standalone approval.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 1,
+      "statement": "The lack of long-term safety data makes the decision currently undecidable.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        1
+      ],
+      "ordinal": 2,
+      "statement": "Historical data shows that both immediate approval and waiting carry measurable risks and costs.",
+      "status_recommendation": "Hold"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 2,
+      "ordinal": 0,
+      "statement": "The absence of long-term data contradicts the sufficiency required for immediate approval.",
+      "subject_evidence_ordinal": 0,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary efficacy signal in T1.",
+    "Identify the declared absence of long-term safety data in L1.",
+    "Evaluate the regulatory mandate in M1 which forbids approval on promise alone.",
+    "Observe the historical context of patient cost in S1.",
+    "Synthesize the governance posture in GP1 which mandates a 'Decision Deferred' status.",
+    "Conclude that the estate supports a deferral rather than an immediate approval or rejection."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate presents a conflict between a promising phase II efficacy signal and a declared absence of long-term safety data. Under the patient-safety-advocate perspective, the regulator faces a dual risk: the harm of a premature approval based on insufficient data and the harm of a delayed approval resulting in measurable patient cost. However, the regulatory mandate and the specific governance posture of 'Decision Deferred' act as binding constraints, prohibiting an immediate approval or rejection. The estate is interpreted as a state of 'Gather More Evidence,' where the current evidence is insufficient to satisfy the safety and efficacy requirements for immediate expanded use."
+}

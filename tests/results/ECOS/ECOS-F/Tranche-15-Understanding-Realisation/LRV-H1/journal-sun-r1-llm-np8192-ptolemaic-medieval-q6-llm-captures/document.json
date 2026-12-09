@@ -1,0 +1,79 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Ptolemaic and medieval interpretive model: the Sun circles the Earth. Geocentric cosmology placed the Earth at the centre and the Sun among the wandering bodies that circle it; the model predicted positions successfully for its purpose, but prediction worked from a model, not from settled mechanism. It is an interpretation, not an observation and not settled knowledge.",
+"reference": {
+"identifier": "asrt-lrv-m1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Contradiction, preserved without reconciliation: the geocentric model asserts that the Sun circles the Earth; modern astronomy asserts that the Earth orbits the Sun. The two assertions cannot both hold as accounts of the same motion. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.",
+"reference": {
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "Modern astronomy: the Sun is a star, an enormous sphere of hot plasma in which hydrogen fuses into helium, releasing the energy measured as its luminosity; the Earth and the other planets orbit the Sun, which is the orbital centre of the solar system.",
+"reference": {
+"identifier": "asrt-lrv-k1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate to identify evidence that contradicts the ptolemaic-medieval perspective, specifically focusing on the competing motion of the Earth and Sun. It did not interpret the validity of the mythological or measured layers as contradictions to the primary model, but rather as distinct layers of belief or measurement. The absence of a reconciliation between the geocentric and heliocentric models is a deliberate feature of the analysis, reflecting the preserved contradiction present in the corpus.",
+"findings": [
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+1,
+2
+],
+"ordinal": 0,
+"statement": "The modern astronomical assertion of the Earth orbiting the Sun directly contradicts the geocentric model's assertion that the Sun circles the Earth."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+1
+],
+"ordinal": 0,
+"statement": "The geocentric model and modern astronomy represent irreconcilable accounts of solar motion.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+2
+],
+"ordinal": 1,
+"statement": "Modern astronomy proposes a solar system structure that is incompatible with the Earth-centered model.",
+"status_recommendation": "Hold"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 2,
+"ordinal": 0,
+"statement": "The motion described in the geocentric model is contradicted by the motion described in modern astronomy.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary truth model of the ptolemaic-medieval perspective as the Sun circling the Earth.",
+"Scan admitted evidence for any claims that assert a different motion for the Earth or Sun.",
+"Locate the assertion in asrt-lrv-c1 that explicitly identifies a contradiction between the geocentric and modern models.",
+"Locate the assertion in asrt-lrv-k1 that describes the Earth orbiting the Sun.",
+"Determine if the identified modern account contradicts the primary model's motion.",
+"Verify that the contradiction is preserved without reconciliation as per the corpus instructions."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate contains a direct contradiction to the ptolemaic-medieval perspective, specifically regarding the orbital motion of the Earth and Sun, as modern astronomy asserts a heliocentric motion that cannot coexist with the geocentric model."
+}

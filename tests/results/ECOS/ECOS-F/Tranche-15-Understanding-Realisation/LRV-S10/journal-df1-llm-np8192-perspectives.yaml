@@ -1,0 +1,87 @@
+Schema: lattice.lrv.perspectives/v1
+Execution Mode: Multi-Perspective
+Descriptor Identity: EX-DEC-F1-R1
+Descriptor Digest: 5fc6c523b14740af22bb36e79c8470a33e5c804b109ec166aa415b2b1eaf1d09
+Shared Descriptor Digest: true
+Example Identity: EX-K1-HARNESS
+Declared Perspectives:
+    - regulator-clinician
+    - trial-sponsor
+    - patient-safety-advocate
+Perspective Executions:
+    - Declared Perspective: regulator-clinician
+      Question: Should the regulator approve the expanded use now, or wait for the safety cohort?
+      Perspective Record: fa-perspective-lrv-ex-dec-f1-r1-regulator-clinician
+      Journal: tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LRV-S10/journal-df1-llm-np8192-regulator-clinician.yaml
+      Journal Digest: a23b9cbb717f12c1038e80c67a4e24e4c9655e4d4949780600a13039adf25eee
+      Perspective Digest: b9cf7baf86b7db11fbfc34b0b8cc3563d6c96901ca3609f70e06dca4e8432cbd
+      Understanding Result Digest: 88651e4e1b3d006806dd169d073747359101dbf33fbdeea3a111583ba49b3560
+      Findings: 2
+      Proposed Assertions: 3
+      Proposed Relationships: 2
+      Proposal Estate Digest: a01af357401ee9ec424f20fcc6600d56bc66b8863a12920ccb9ed35665d270bf
+      Proposals: 3
+      Candidate Estate Digest: 2a972943c9f22b8038419f2cb576ebb61cea21a3fe8015f34046b220004192ae
+      Candidates: 3
+      Governance Intake Digest: 0a5799ec33cea05b950b80c633500e3030ad52703a7fd5317b0ab5374827e2d4
+      Replay Entries: 11
+      Replay Reproduced: 11
+      Replay Diverged: 0
+    - Declared Perspective: trial-sponsor
+      Question: Should the regulator approve the expanded use now, or wait for the safety cohort?
+      Perspective Record: fa-perspective-lrv-ex-dec-f1-r1-trial-sponsor
+      Journal: tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LRV-S10/journal-df1-llm-np8192-trial-sponsor.yaml
+      Journal Digest: 15f93d77806cb004384718ddb71b24b11bc85a28755ee1e3e2c04c85d2445b48
+      Perspective Digest: 59a58adb5a3df9de3a41108c1cc2a64a51c3943b4da56902e0b27e5106262842
+      Understanding Result Digest: a7beec822fa38eaa1b4fea84a54cd9fed6c55ad9761e21be39ca0e0ee44f8d06
+      Findings: 1
+      Proposed Assertions: 3
+      Proposed Relationships: 1
+      Proposal Estate Digest: 79410dcb82028c184a53eebcae35b10e07be720637d5efc3c50cb8ed849ee6f1
+      Proposals: 3
+      Candidate Estate Digest: 88f84343ee0cd763da64735a57b21cca12440fbc5d607d0b2251cbf7be0b63e3
+      Candidates: 3
+      Governance Intake Digest: 411b5e565cde19892ff8e4c711b331eb937ee617805e7eb4ee4fe254a0afc7eb
+      Replay Entries: 11
+      Replay Reproduced: 11
+      Replay Diverged: 0
+    - Declared Perspective: patient-safety-advocate
+      Question: Should the regulator approve the expanded use now, or wait for the safety cohort?
+      Perspective Record: fa-perspective-lrv-ex-dec-f1-r1-patient-safety-advocate
+      Journal: tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LRV-S10/journal-df1-llm-np8192-patient-safety-advocate.yaml
+      Journal Digest: 570b7f756fa27c41846fa15e0509a6c08ab0a1c841d58e0bb8b040c17bf1bbb4
+      Perspective Digest: 517d0b2fd80d7860ff7a50dfba57e7ee246891818f65d745092da388ca78e92f
+      Understanding Result Digest: 7a640859399f0792df16bf779c058aa0c6646b3a73d5bc63fcd0aae54d03aaa9
+      Findings: 2
+      Proposed Assertions: 2
+      Proposed Relationships: 1
+      Proposal Estate Digest: 7144b24c6710f56e0a34d6a89f494c11e3388813bc1d1c4d092c3711686a2b71
+      Proposals: 2
+      Candidate Estate Digest: 00bcced93234c527ce72b934834865cd19938b7f02bfd1e24124f741b855b967
+      Candidates: 2
+      Governance Intake Digest: 790e348d3f9d0e753d3b8fd2ce5287b3b1cc287c814f4181a84def74c40fe489
+      Replay Entries: 11
+      Replay Reproduced: 11
+      Replay Diverged: 0
+Comparative Outcomes:
+    - Compared Estate: Perspective Execution
+      Verdict: Different
+      Basis: digest equality over 3 perspective executions
+    - Compared Estate: Understanding Result
+      Verdict: Different
+      Basis: digest equality over 3 perspective executions
+    - Compared Estate: Proposal Estate
+      Verdict: Different
+      Basis: digest equality over 3 perspective executions
+    - Compared Estate: Candidate Estate
+      Verdict: Different
+      Basis: digest equality over 3 perspective executions
+    - Compared Estate: Governance Intake
+      Verdict: Different
+      Basis: digest equality over 3 perspective executions
+Disclosures:
+    - 'Comparative verdicts are derived from recorded journal digests only (AC-PE-9 / RAT-PE-F4): no divergence is narrated into existence.'
+    - 'The Contradictory verdict is reserved: it requires a recorded contradiction surface, and the journal of record exposes relationship counts only (no classes); a Different verdict therefore stands unless a contradiction surface is recorded — the limitation is disclosed, never fabricated.'
+    - Per-perspective journals share the descriptor digest of record (PERSPECTIVE-EXECUTION-01 §7); each carries its own independent replay transcript (§7).
+    - 'Execution-path selection only (PERSPECTIVE-EXECUTION-01 §4): candidate logic, governance, replay semantics, discovery behaviour and understanding generation are unchanged.'
+    - 'Question execution model: Independent Runs (PC-02 EXECUTION-01 §5) — every executed question ran as an independent run under its declared perspective, and the PC-02 conditioning bundle (PI-1..PI-5) entered generation input on every execution.'

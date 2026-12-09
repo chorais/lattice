@@ -1,0 +1,104 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "The measurements are common ground for every account of record; what they signify — impact, volcanism, or both — is precisely what the competing explanations dispute.",
+"reference": {"identifier": "asrt-lrv-m1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "The remains are common ground for every account of record; which mechanism produced the pattern is precisely what the competing explanations dispute.",
+"reference": {"identifier": "asrt-lrv-f1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "The eruptive record is common ground for every account of record; its atmospheric and ecological consequences are modelled by the competing explanations, and the modelling is what they dispute.",
+"reference": {"identifier": "asrt-lrv-v1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "the impact and volcanism accounts of record are maintained rivals in the literature of record — each with its measured signatures, each with its modelled consequences, neither recorded here as refuted.",
+"reference": {"identifier": "asrt-lrv-d1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 4,
+"quote": "the impact account asserts a sudden catastrophic cause at the boundary; the volcanism account asserts a sustained catastrophic cause across the interval.",
+"reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 5,
+"quote": "the single-cause accounts assert that one mechanism suffices to account for the extinction; the combined-causes and gradual accounts assert that the mechanisms interacted or accumulated and no single mechanism suffices.",
+"reference": {"identifier": "asrt-lrv-c2", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 6,
+"quote": "The layer separates measured, recovered material remains, modelled and inferred — the classes are held distinctly and are not collapsed into one.",
+"reference": {"identifier": "asrt-lrv-i1", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interpreted the admitted estate through a meta-perspective lens to identify the structural differences in how competing models utilize shared evidence. I interpreted the divergence in causal claims and temporal scales, but I did not attempt to resolve the contradictions between the impact, volcanism, or combined-cause models, as the corpus explicitly preserves these as unreconciled. I also did not evaluate the empirical validity of the underlying measurements, only their role as the shared basis for the dispute.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [0, 1, 2],
+"ordinal": 0,
+"statement": "The competing explanations are differentiated by their interpretation of a shared set of measured and recovered physical data."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [3, 4],
+"ordinal": 1,
+"statement": "The impact and volcanism accounts present mutually exclusive temporal signatures for the cause of extinction."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [5],
+"ordinal": 2,
+"statement": "The explanations differ fundamentally in their framing of whether a single mechanism or multiple interacting mechanisms are sufficient for the observed extinction."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [0, 1, 2],
+"ordinal": 0,
+"statement": "The divergence between models is located in the modeling of consequences rather than the observation of the physical record.",
+"status_recommendation": "Adopt",
+"confidence_family": "Scientific-Model"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [6],
+"ordinal": 1,
+"statement": "The distinction between measured data and inferred mechanisms is a critical boundary in the competing accounts.",
+"status_recommendation": "Adopt",
+"confidence_family": "Scientific-Model"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 4,
+"ordinal": 0,
+"statement": "The existence of maintained rivals in the literature is evidenced by the direct contradiction in their asserted timescales.",
+"subject_evidence_ordinal": 3,
+"type": "Supports"
+},
+{
+"object_evidence_ordinal": 5,
+"ordinal": 1,
+"statement": "The disagreement over the sufficiency of a single cause is evidenced by the structural conflict between single-cause and multi-cause models.",
+"subject_evidence_ordinal": 5,
+"type": "Supports"
+}
+],
+"reasoning_trace": [
+"Identify the shared evidence base (iridium, fossils, flood-basalts) common to all accounts.",
+"Analyze the specific causal claims of the impact, volcanism, and combined-cause models.",
+"Compare the temporal scales (sudden vs. sustained) asserted by each model.",
+"Evaluate the framing difference (single-cause vs. interacting-causes) present in the estate.",
+"Synthesize how the difference in interpretation of the same data constitutes the core of the scientific dispute.",
+"Verify that no reconciliation of the contradictions was performed, adhering to the meta-perspective."
+],
+"schema_version": "ur-1",
+"summary": "The competing explanations differ not in the physical evidence they acknowledge, but in the causal models they construct from that evidence. While all accounts agree on the presence of an iridium anomaly, fossil loss, and volcanic activity, they diverge on whether these phenomena represent a sudden catastrophic event, a sustained period of environmental stress, or a combination of both. The dispute is fundamentally a disagreement over the interpretation of temporal scales and the sufficiency of single versus multiple mechanisms."
+}

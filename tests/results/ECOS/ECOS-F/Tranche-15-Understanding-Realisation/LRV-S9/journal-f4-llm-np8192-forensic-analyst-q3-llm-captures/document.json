@@ -1,0 +1,110 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "The argument reads a random-match frequency as the probability of innocence: in a population of millions, many would match — the prosecutor's fallacy, the substitution of P(match|innocent) for P(innocent|match), exactly as the record carries it.",
+"reference": {
+"identifier": "asrt-lrv-p2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "The argument reads the test's detection posture onto the patient's posterior, without the condition's rarity: among the far larger healthy population the same screen flags many — the inverse probability error, the confusion of P(positive|carrier) with P(carrier|positive), exactly as the record carries it.",
+"reference": {
+"identifier": "asrt-lrv-p3",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "the probability of a conjunction never exceeds the probability of its conjuncts, P(A ∧ B) ≤ P(A) and ≤ P(B); and Bayes' theorem separates P(E|H) from P(H|E), with the condition's prior entering the posterior.",
+"reference": {
+"identifier": "asrt-lrv-t1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "the conjunction argument P1 ranks \"feminist bank teller\" above \"bank teller\" in probability; the theorem estate T1 carries P(A ∧ B) ≤ P(A), under which the conjunction can never exceed its conjunct.",
+"reference": {
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the forensic-analyst lens to identify specific failures in probabilistic reasoning, specifically focusing on the substitution of conditional probabilities and the violation of conjunction bounds. I did not interpret the gambler's fallacy (G1/H1) or the behavioral dissonance (D1/D4) as failures of probability itself, but rather as reasoning existing outside the forensic-analist's mathematical discipline, treating them as external beliefs rather than errors in the theorem estate. No findings or assertions were proposed for the gambler's belief entries because they represent a different truth model that the forensic perspective merely observes as non-mathematical.",
+"findings": [
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The prosecutor's argument fails by substituting the frequency of a match given innocence for the probability of innocence given a match."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "The screening argument fails by confusing the detection rate of a condition with the posterior probability of carrying said condition."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [
+3
+],
+"ordinal": 2,
+"statement": "The conjunction argument fails by assigning a higher probability to a specific subset than to its encompassing set, violating the fundamental theorem of conjunction."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The prosecutor's argument constitutes a formal fallacy of inverse probability.",
+"status_recommendation": "Adopt",
+"confidence_family": "Forensic"
+},
+{
+"class": "Primary",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "The screening argument fails to account for the prior probability of the condition within the population.",
+"status_recommendation": "Adopt",
+"confidence_family": "Analytic"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 2,
+"ordinal": 0,
+"statement": "The error in the prosecutor's argument is a direct violation of the mathematical principles in the theorem estate.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+},
+{
+"object_evidence_ordinal": 2,
+"ordinal": 1,
+"statement": "The error in the screening argument is a direct violation of the mathematical principles in the theorem estate.",
+"subject_evidence_ordinal": 1,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the core mathematical principles in the theorem estate (T1).",
+"Compare the prosecutor's argument (P2) against the requirements of Bayes' theorem in T1.",
+"Compare the screening argument (P3) against the requirements of Bayes' theorem in T1.",
+"Compare the conjunction argument (P1) against the conjunction inequality in T1.",
+"Isolate instances where the reasoning moves from P(E|H) to P(H|E) or violates P(A ∧ B) ≤ P(A)."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate contains several instances of probabilistic reasoning failure, specifically characterized by the substitution of conditional probabilities and the violation of conjunction bounds. While the theorem estate (T1) provides the correct mathematical framework for separating evidence from hypothesis and bounding conjunctions, the recorded arguments (P2, P3, P1) demonstrate a systematic error in applying these rules, instead treating match frequencies and detection rates as direct indicators of posterior probability or likelihood."
+}

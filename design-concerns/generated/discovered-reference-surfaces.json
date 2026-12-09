@@ -2,8 +2,9 @@
   "schema_version": 1,
   "project": "lattice",
   "generated_by": "docs-discover",
-  "generated_at": "2026-11-29T00:00:52.138Z",
-  "source_revision": "55c975954eb8d2247938973a74c2a40b26cb5e81",
+  "generated_at": "2026-12-09",
+  "source_revision": "eceb3014ab9d0892de714928a1c3dc0753571627",
+  "discovery_pass": "DOCS-DISCOVER-03",
   "metadata_file": "design-concerns-summary.json",
   "policy": "Implemented means source implementation found, not fresh runtime certification. Commands are discovered usage examples, not commands executed by discovery. Internal packages are non-exported module implementation, not a public SDK.",
   "surfaces": [
@@ -50,15 +51,20 @@
         "audience-engineer",
         "audience-integrator"
       ],
-      "summary": "Subcommands: discovery, query, assess, propose, determine, foundation, enumerate, persist, fabric, capabilities.",
-      "request_surface": "Provider flags: -provider filesystem|sqlite|postgres; -location root-or-DSN. Behaviour/persist payload: -file or -payload, mutually exclusive. Enumerate requires -class; fabric accepts repeatable -class.",
-      "output_surface": "Behaviour: LATTICE: <kind> and rendered payload. Enumerate: class/id references and ENUMERATION count. Persist: record reference. Fabric: DOT. Capabilities: provider and enumeration/transactions/optimistic-concurrency booleans.",
+      "summary": "B-8/B-9/B-11 executor subcommands unchanged: discovery, query, assess, propose, determine, foundation, enumerate, persist, fabric, capabilities. ECOS-F:14 subcommands added: registry, topology, address, node, provider, lifecycle object families (assertion|perspective|lens|engram) and top-level export/import. Operator-craft subcommands (BL-X-6..8): discover, lookup, trace, verify, validate, audit, diagnostics, doctor, status, inspect, explain. Query accepts an object fast path <scheme://id> (AC-CLI-14) alongside the B-9 -file/-payload executor form.",
+      "request_surface": "Provider flags: -provider filesystem|sqlite|postgres; -location root-or-DSN. Behaviour/persist payload: -file or -payload, mutually exclusive. Enumerate requires -class; fabric accepts repeatable -class. Registry/topology/address/node/provider/lifecycle/operator surfaces take -provider P -location L plus operation-specific flags.",
+      "output_surface": "Behaviour: LATTICE: <kind> and rendered payload. Enumerate: class/id references and ENUMERATION count. Persist: record reference. Fabric: DOT. Capabilities: provider and enumeration/transactions/optimistic-concurrency booleans. Registry/topology/address/operator surfaces print their own typed result/refusal lines.",
       "errors": "Usage exit 2; operational/refusal exit 1; NOT REALISED for an unregistered executor.",
       "commands": [
         "go run ./cmd/lattice capabilities -provider filesystem -location <root>",
         "go run ./cmd/lattice persist -provider filesystem -location <root> -file <document.yaml>",
         "go run ./cmd/lattice enumerate -provider filesystem -location <root> -class FA-ASSERTION",
-        "go run ./cmd/lattice fabric -provider filesystem -location <root>"
+        "go run ./cmd/lattice fabric -provider filesystem -location <root>",
+        "go run ./cmd/lattice registry -provider P -location L OPERATION [...]",
+        "go run ./cmd/lattice topology -provider P -location L OPERATION",
+        "go run ./cmd/lattice provider list|use|show|verify [...]",
+        "go run ./cmd/lattice export <scheme://id> --out PATH",
+        "go run ./cmd/lattice import <scheme> PATH"
       ],
       "related": [
         "query",
@@ -66,14 +72,24 @@
         "identity",
         "knowledge-fabric",
         "reference-discovery-runtime",
-        "reference-query-runtime"
+        "reference-query-runtime",
+        "reference-registry-surface",
+        "reference-topology-surface",
+        "reference-addressing-surface",
+        "reference-operator-estate",
+        "reference-object-lifecycle-cli"
       ],
       "sources": [
-        "cmd/lattice/main.go#L44",
-        "cmd/lattice/main.go#L70",
-        "cmd/lattice/main.go#L191",
-        "cmd/lattice/main.go#L240",
-        "cmd/lattice/main.go#L302"
+        "cmd/lattice/main.go#L43",
+        "cmd/lattice/main.go#L59",
+        "cmd/lattice/main.go#L89",
+        "cmd/lattice/main.go#L342",
+        "cmd/lattice/registry.go#L33",
+        "cmd/lattice/topology.go#L26",
+        "cmd/lattice/address.go#L29",
+        "cmd/lattice/provider.go#L1",
+        "cmd/lattice/lifecycle.go#L89",
+        "cmd/lattice/operator.go#L84"
       ],
       "canonical_id": "reference:lattice-cli",
       "association_state": "Candidate",
@@ -438,7 +454,7 @@
         "audience-integrator",
         "audience-governance"
       ],
-      "summary": "Register revision 14 supports document revisions 1..14. Envelope revision/type/object is closed; IR reference typing, required fields, cardinality, value shapes and closed-set membership are structural validation.",
+      "summary": "Register revision 18 (2026-12-04; standing rule — no new contract classes). Envelope revision/type/object is closed; IR reference typing, required fields, cardinality, value shapes and closed-set membership are structural validation.",
       "families": [
         "F-A Knowledge Artefacts",
         "F-B Governance/Trust/Bridge",
@@ -492,7 +508,8 @@
         "FF-DISSONANCE-CANDIDATE",
         "FABRIC-FF-B",
         "FABRIC-FF-C",
-        "ECOS-UNDERSTANDING"
+        "ECOS-UNDERSTANDING",
+        "ECOS-REEVAL"
       ],
       "excluded_class": {
         "id": "FABRIC-FF-A",
@@ -500,22 +517,25 @@
         "generation": "deferred",
         "boundary": "Do not invent a field contract or current runtime."
       },
-      "boundary": "Active field-level class generation does not certify every semantic lifecycle or distributed service. Some generated deliberate-deferral paragraphs are stale even at revision 14.",
+      "boundary": "Active field-level class generation does not certify every semantic lifecycle or distributed service. Some generated deliberate-deferral paragraphs are stale even at revision 14. ECOS-LIFECYCLE generated contract documentation is Found (docs/contracts/generated/ECOS-LIFECYCLE.md); its class identifier was not verified by discovery and is therefore not listed. Generated FB-GOVERNANCE role-family classes are documented separately under reference-governance-role-contracts.",
       "related": [
         "canonical-contract-register",
         "assertion",
         "relationship",
         "engram",
         "understanding-artefact",
-        "identity"
+        "identity",
+        "reference-governance-role-contracts"
       ],
       "sources": [
         "contracts/register.yaml#L22",
-        "contracts/register.yaml#L153",
+        "contracts/register.yaml#L29",
         "contracts/families/fa-knowledge.yaml#L33",
         "contracts/families/post-ratification-fabric.yaml#L30",
         "contracts/families/f-ecos-understanding.yaml#L56",
-        "docs/contracts/generated/manifest.md#L1"
+        "docs/contracts/generated/manifest.md#L1",
+        "docs/contracts/generated/ECOS-LIFECYCLE.md#L1",
+        "docs/contracts/generated/ECOS-REEVAL.md#L1"
       ],
       "canonical_id": "reference:schema",
       "association_state": "Candidate",
@@ -763,17 +783,20 @@
       ],
       "summary": "Request id/foundation.candidate/trigger/record; candidate must be FF-EVOLUTION-CANDIDATE; trigger enum register-derived. Resolves linkage, integrates assessment and persists FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS.",
       "output_surface": "Trigger-event record/outcome with re_evaluation_executed: false.",
-      "boundary": "No re-evaluation execution engine, background scheduler, stimulus or lifecycle orchestration inferred.",
+      "boundary": "No re-evaluation execution engine, background scheduler, stimulus or lifecycle orchestration inferred from this surface. ECOS-F:9:4: re-evaluation execution is now separately realised (internal/reeval, cmd/reeval — see reference-reeval-cli); this foundation surface itself still persists trigger-event records with re_evaluation_executed: false and does not execute re-evaluation.",
       "related": [
         "evolution",
         "evidence",
         "provenance",
-        "journey-proposal-determination"
+        "journey-proposal-determination",
+        "journey-reeval-execution",
+        "reference-reeval-cli"
       ],
       "sources": [
         "internal/evolution/request.go#L1",
         "internal/evolution/doc.go#L1",
-        "tests/fixtures/foundation/fnd-positive-assertion.yaml#L8"
+        "tests/fixtures/foundation/fnd-positive-assertion.yaml#L8",
+        "cmd/reeval/main.go#L1"
       ],
       "canonical_id": "reference:foundation-runtime",
       "association_state": "Candidate",
@@ -799,7 +822,8 @@
         "provenance",
         "trust",
         "resolution",
-        "canonical-contract-register"
+        "canonical-contract-register",
+        "reference-registry-surface"
       ],
       "sources": [
         "contracts/register.yaml#L43",
@@ -825,14 +849,15 @@
         "audience-engineer",
         "audience-governance"
       ],
-      "summary": "Generated structural/behaviour fixture corpus; discovery/query/assessment/determination/foundation scenario directories; provider equivalence/restart tests; identity/addressability/admission/trust/seam tests; Understanding replay/boundary/evidence tests.",
+      "summary": "Generated structural/behaviour fixture corpus; discovery/query/assessment/determination/foundation scenario directories; provider equivalence/restart tests; identity/addressability/admission/trust/seam tests; Understanding replay/boundary/evidence tests. ECOS-F:14 additions: canonical scenario corpus (tests/scenarios_test.go, LS-1..LS-7), provider-shake topology/addressing integration, operator-session lifecycle integration and registry estate integration suites, plus the tests/descriptors EX-*.yaml corpus.",
       "boundary": "Source tests discovered, not executed. Fixture comments may pin historical register revisions while current records remain supported; do not equate an old comment with current executor revision.",
       "related": [
         "identity",
         "evidence",
         "trust",
         "understanding-artefact",
-        "canonical-contract-register"
+        "canonical-contract-register",
+        "journey-lrv-validation"
       ],
       "sources": [
         "tests/contracts_test.go#L1",
@@ -840,7 +865,12 @@
         "tests/registry_seam_validation_test.go#L129",
         "internal/query/query_test.go#L836",
         "internal/understanding/understanding_test.go#L409",
-        "internal/understanding/understanding_test.go#L597"
+        "internal/understanding/understanding_test.go#L597",
+        "tests/scenarios_test.go#L1",
+        "tests/topology_addressing_integration_test.go#L1",
+        "tests/lifecycle_integration_test.go#L1",
+        "tests/registry_integration_test.go#L1",
+        "tests/descriptors/EX-B1.yaml#L1"
       ],
       "canonical_id": "reference:tests",
       "association_state": "Candidate",
@@ -903,6 +933,606 @@
       "association_state": "Candidate",
       "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
       "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-registry-surface",
+      "title": "Registry Estate Surface",
+      "type": "Reference",
+      "category": "API",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-integrator",
+        "audience-governance"
+      ],
+      "summary": "Registry meaning-arbiter surface (ECOS-F:14:1, WS-14-A, ADR-0147 REG-1): admission-governed, locator-holding estate operations — create, update, remove, enumerate, search, query, validate, reconcile, export, audit — exposed through lattice registry; families BL-R-2..BL-R-6. Estate atomicity on refusal (INV-11-5) is asserted in tests/registry_integration_test.go.",
+      "commands": [
+        "go run ./cmd/lattice registry -provider P -location L create|update|remove|enumerate|search|query|validate|reconcile|export|audit"
+      ],
+      "boundary": "Internal Go package plus CLI subcommand, not a public SDK; registry estate authority is local-meaning arbitration, not remote registry consultation. Discovery has not executed registry operations.",
+      "related": [
+        "identity",
+        "provenance",
+        "canonical-contract-register",
+        "reference-registry-seam",
+        "reference-lattice-cli"
+      ],
+      "sources": [
+        "internal/registry/registry.go#L1",
+        "cmd/lattice/registry.go#L33",
+        "tests/registry_integration_test.go#L1"
+      ],
+      "canonical_id": "reference:registry-surface",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-topology-surface",
+      "title": "Topology Surface",
+      "type": "Reference",
+      "category": "API",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-integrator"
+      ],
+      "summary": "Topology surface (ECOS-F:14:2, WS-14-B, F14-2-D1, ADR-0145 single-estate posture): topology state is DERIVED from the persisted estate, never invented. Operations list, show, validate, graph, verify; node-test surface (internal/topology/nodetest.go) behind lattice node.",
+      "commands": [
+        "go run ./cmd/lattice topology -provider P -location L list|show|validate|graph|verify"
+      ],
+      "boundary": "Derived read-only posture: topology renders persisted estate state and does not invent or mutate relationships. Discovery has not executed topology operations.",
+      "related": [
+        "relationship",
+        "identity",
+        "knowledge-fabric",
+        "reference-addressing-surface",
+        "reference-lattice-cli"
+      ],
+      "sources": [
+        "internal/topology/topology.go#L1",
+        "internal/topology/nodetest.go#L1",
+        "cmd/lattice/topology.go#L26",
+        "tests/topology_addressing_integration_test.go#L1"
+      ],
+      "canonical_id": "reference:topology-surface",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-addressing-surface",
+      "title": "Addressing Surface",
+      "type": "Reference",
+      "category": "API",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-integrator"
+      ],
+      "summary": "Addressing surface (F14-2-D2/F14-2B-D1, ADR-0146 AM-6): declared implementation rendering of addresses, chain resolution and object model (internal/addressing: address.go, chain.go, resolution.go, objectmodel.go). Operations list, show, resolve, verify, trace; AA-3 — no scheme maps to authority by syntax.",
+      "commands": [
+        "go run ./cmd/lattice address -provider P -location L list|show|resolve|verify|trace"
+      ],
+      "boundary": "Addressing is a declared implementation rendering; syntactic address parsing never confers authority or trust. Discovery has not executed addressing operations.",
+      "related": [
+        "identity",
+        "resolution",
+        "reference-topology-surface",
+        "reference-lattice-cli"
+      ],
+      "sources": [
+        "internal/addressing/address.go#L1",
+        "internal/addressing/chain.go#L1",
+        "internal/addressing/resolution.go#L1",
+        "internal/addressing/objectmodel.go#L1",
+        "cmd/lattice/address.go#L29"
+      ],
+      "canonical_id": "reference:addressing-surface",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-operator-estate",
+      "title": "Operator Estate and Craft Surface",
+      "type": "Reference",
+      "category": "API",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-ai-builder",
+        "audience-integrator"
+      ],
+      "summary": "Operator estate (ECOS-F:14:3, WS-14-C): internal/operator packages config, session, authority, permission, attribution and craft. Session composes a Store with the repository layer in Registry Mode plus the resolution engine without altering Store semantics (RC-11); attribution realises WS-B-2 M-B2-2 DP-ID-E. Craft commands (BL-X-6..8) via lattice operator: discover, lookup, trace, verify, inspect, validate, audit, diagnostics, doctor, status, explain.",
+      "commands": [
+        "go run ./cmd/lattice operator craft -provider P -location L discover|lookup|trace|verify|inspect|validate|audit|diagnostics|doctor|status|explain"
+      ],
+      "boundary": "Operator session composes existing realised surfaces; no new Store semantics, authority grants or permission issuance are claimed. Discovery has not executed operator craft commands.",
+      "related": [
+        "identity",
+        "provenance",
+        "trust",
+        "reference-repository-layer",
+        "reference-registry-surface",
+        "journey-operator-craft-session"
+      ],
+      "sources": [
+        "internal/operator/config.go#L1",
+        "internal/operator/session.go#L21",
+        "internal/operator/session.go#L39",
+        "internal/operator/attribution.go#L10",
+        "cmd/lattice/operator.go#L84",
+        "tests/lifecycle_integration_test.go#L1"
+      ],
+      "canonical_id": "reference:operator-estate",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-object-lifecycle-cli",
+      "title": "Object Lifecycle CLI",
+      "type": "Reference",
+      "category": "CLI",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-integrator"
+      ],
+      "summary": "Object lifecycle subcommands (ECOS-F:14:3, ADDENDUM-05): assertion|perspective|lens|engram create/show/query/list/update/retire/verify/export/import, plus top-level export <scheme://id> --out PATH and import <scheme> PATH; object query fast path through the certified engine.",
+      "commands": [
+        "go run ./cmd/lattice assertion create|show|query|list|update|retire|verify|export|import [...]",
+        "go run ./cmd/lattice export <scheme://id> --out PATH",
+        "go run ./cmd/lattice import <scheme> PATH"
+      ],
+      "boundary": "Object lifecycle commands operate through existing admission/governance surfaces; no new admission policy or authority grant. Discovery has not executed object lifecycle commands.",
+      "related": [
+        "assertion",
+        "identity",
+        "provenance",
+        "reference-lattice-cli",
+        "journey-understanding-lifecycle"
+      ],
+      "sources": [
+        "cmd/lattice/lifecycle.go#L89",
+        "cmd/lattice/lifecycle.go#L317",
+        "cmd/lattice/lifecycle.go#L359",
+        "cmd/lattice/lifecycle.go#L411",
+        "cmd/lattice/main.go#L89"
+      ],
+      "canonical_id": "reference:object-lifecycle-cli",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-repository-layer",
+      "title": "Repository Layer",
+      "type": "Reference",
+      "category": "API",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-integrator"
+      ],
+      "summary": "Repository layer (ECOS-F:11, AUTHORITY-ECOS-F-11-3-COMMISSION-01): composes over any Store and adds index, enumeration, chains, document and pagination capabilities (internal/repository: layer.go, index.go, enumeration.go, chains.go, document.go, pagination.go); SSI-1 — adds no provider behaviour and alters no Store semantics.",
+      "boundary": "Composition layer, not a provider: pagination/enumeration here are repository-layer capabilities, not Store interface changes. Discovery has not executed repository-layer operations.",
+      "related": [
+        "identity",
+        "canonical-contract-register",
+        "reference-provider-interface",
+        "reference-operator-estate"
+      ],
+      "sources": [
+        "internal/repository/layer.go#L1",
+        "internal/repository/pagination.go#L1",
+        "internal/repository/index.go#L1"
+      ],
+      "canonical_id": "reference:repository-layer",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-reeval-cli",
+      "title": "Re-evaluation Engine CLI",
+      "type": "Reference",
+      "category": "CLI",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-governance",
+        "audience-engineer"
+      ],
+      "summary": "Re-evaluation engine demonstration CLI (ECOS-F:9:4, AUTHORITY-ECOS-F-9-4-COMMISSION-01 D-8): seed, trust-refuse, evaluate (RO-1/RO-4/RO-3/RO-5) and replay; deterministic identities (AC-9-4-16); zero grant paths (REQ-9-05/SR-1); produces the ratified F:9 evidence corpus EV-9-B-1..B-3, EV-9-X-4, EV-9-C-2. Flags: -root, -evidence-out.",
+      "commands": [
+        "go run ./cmd/reeval",
+        "go run ./cmd/reeval -root <root> -evidence-out <directory>"
+      ],
+      "boundary": "Demonstration CLI over the realised re-evaluation engine (internal/reeval); no standalone production deployment, scheduler or service surface. Discovery has not executed the CLI.",
+      "related": [
+        "evolution",
+        "evidence",
+        "provenance",
+        "journey-reeval-execution",
+        "journey-proposal-determination",
+        "reference-foundation-runtime"
+      ],
+      "sources": [
+        "cmd/reeval/main.go#L1",
+        "cmd/reeval/main.go#L6",
+        "internal/reeval/engine.go#L1"
+      ],
+      "canonical_id": "reference:reeval-cli",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-lifecycle-cli",
+      "title": "Lifecycle Engine CLI",
+      "type": "Reference",
+      "category": "CLI",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-governance",
+        "audience-engineer"
+      ],
+      "summary": "Lifecycle engine demonstration CLI (ECOS-F:9:5): trigger, schedule, stimulus consumption, review, projection, progression audit and replay over a closed machinery-kind space (internal/lifecycle/kinds.go, INV-9-L2); produces the ratified F:9 evidence corpus EV-9-B-4, EV-9-B-5, EV-9-X-1..X-3, EV-9-C-2, EV-9-C-3 (SCR-9-6). Generated contract documentation: docs/contracts/generated/ECOS-LIFECYCLE.md.",
+      "commands": [
+        "go run ./cmd/lifecycle",
+        "go run ./cmd/lifecycle -root <root> -evidence-out <directory>"
+      ],
+      "boundary": "Demonstration CLI over the realised lifecycle engine (internal/lifecycle); no standalone production deployment, daemon or service surface. Discovery has not executed the CLI.",
+      "related": [
+        "evolution",
+        "evidence",
+        "provenance",
+        "journey-lifecycle-progression",
+        "journey-proposal-determination",
+        "reference-lrv-journal"
+      ],
+      "sources": [
+        "cmd/lifecycle/main.go#L1",
+        "cmd/lifecycle/main.go#L6",
+        "internal/lifecycle/kinds.go#L1",
+        "internal/lifecycle/progression.go#L1",
+        "docs/contracts/generated/ECOS-LIFECYCLE.md#L1"
+      ],
+      "canonical_id": "reference:lifecycle-cli",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-stimulus-behaviour",
+      "title": "Stimulus Dispatch and Behaviour Runtime",
+      "type": "Reference",
+      "category": "API",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-governance"
+      ],
+      "summary": "Stimulus dispatch and envelope surface (WS-B-4) with a behaviour runtime (internal/stimulus/behaviour) covering execution, replay, maturity, reevaluation, discovery and ledger behaviours, plus candidate, deadletter, policy, runtime and verify modules.",
+      "boundary": "Behaviour outcomes remain proposals/observations under the engines-propose-governance-decides pattern; no autonomous authority or grant is claimed. Discovery has not executed stimulus behaviours.",
+      "related": [
+        "evolution",
+        "evidence",
+        "provenance",
+        "reference-understandingevent",
+        "journey-stimulus-behaviour-execution"
+      ],
+      "sources": [
+        "internal/stimulus/dispatch.go#L1",
+        "internal/stimulus/envelope.go#L1",
+        "internal/stimulus/behaviour/execution.go#L1",
+        "internal/stimulus/behaviour/ledger.go#L1"
+      ],
+      "canonical_id": "reference:stimulus-behaviour",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-understandingevent",
+      "title": "FA-UNDERSTANDING-EVENT Runtime",
+      "type": "Reference",
+      "category": "API",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-ai-builder",
+        "audience-engineer"
+      ],
+      "summary": "FA-UNDERSTANDING-EVENT contract implementation (ECOS-F:15, WS-B-4 M-B4-1): internal/understandingevent packages event, construct, completion, signals, persistence, replay, confidence, identity and attribution.",
+      "boundary": "Event runtime persists and replays understanding events; it does not certify understanding quality or grant trust. Discovery has not executed event operations.",
+      "related": [
+        "understanding-artefact",
+        "evidence",
+        "provenance",
+        "confidence",
+        "journey-understanding-lifecycle"
+      ],
+      "sources": [
+        "internal/understandingevent/event.go#L1",
+        "internal/understandingevent/completion.go#L1",
+        "internal/understandingevent/signals.go#L1",
+        "internal/understandingevent/persistence.go#L1",
+        "internal/understandingevent/replay.go#L1",
+        "internal/understandingevent/confidence.go#L1"
+      ],
+      "canonical_id": "reference:understandingevent",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-generation-runtime",
+      "title": "Understanding Generation Runtime",
+      "type": "Reference",
+      "category": "API",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-ai-builder",
+        "audience-engineer"
+      ],
+      "summary": "Understanding Generation runtime (WS-D, DG-10): the RS-7..RS-15 chain — goal, strategy, proposal, candidate, engram candidate and governance handoff — with echo and LLM provider modes (provider.go, echo.go) and phase1/phase2/phase3 LLM test coverage (llm_phase1_test.go, llm_phase2_test.go, llm_phase3_test.go).",
+      "boundary": "Generation produces candidate understanding artefacts under runtime floors (RS-9/RS-10); it never self-certifies or grants trust. LLM modes are capture-and-pin transport, not an always-live service. Discovery has not executed generation.",
+      "related": [
+        "understanding-artefact",
+        "engram",
+        "evidence",
+        "provenance",
+        "journey-lrv-validation"
+      ],
+      "sources": [
+        "internal/generation/doc.go#L1",
+        "internal/generation/provider.go#L1",
+        "internal/generation/goal.go#L1",
+        "internal/generation/handoff.go#L1"
+      ],
+      "canonical_id": "reference:generation-runtime",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-perspective-lens-runtime",
+      "title": "Perspective and Lens Execution Runtime",
+      "type": "Reference",
+      "category": "API",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-ai-builder",
+        "audience-engineer"
+      ],
+      "summary": "Perspective runtime (WS-C M-C1-1, RS-3 Perspective Execution): internal/perspective runtime.go, workingset.go, confidence.go, invoke.go. Lens chain execution (WS-C-2, RS-5/RS-6): internal/lens lens.go, stages.go, conflict.go, flows.go, synthesis.go — including Initial Interpretive Synthesis and the interpretive eligibility set.",
+      "boundary": "Perspective/lens execution derives interpretive artefacts; conflict and confidence surfaces are recorded observations, never authority or consensus. Discovery has not executed perspective or lens chains.",
+      "related": [
+        "perspective",
+        "confidence",
+        "understanding-artefact",
+        "journey-operator-craft-session"
+      ],
+      "sources": [
+        "internal/perspective/runtime.go#L1",
+        "internal/perspective/confidence.go#L1",
+        "internal/lens/lens.go#L1",
+        "internal/lens/synthesis.go#L1"
+      ],
+      "canonical_id": "reference:perspective-lens-runtime",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-lrv-harness",
+      "title": "LRV Validation Harness CLI",
+      "type": "Reference",
+      "category": "CLI",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-ai-builder",
+        "audience-engineer"
+      ],
+      "summary": "Lattice Realisation Validation (LRV) corpus harness (ECOS-F:15, LRV S3b/P4, AUTHORITY-ECOS-F-15-LRV-S3B-COMMISSION-01): executes the RS-3→RS-15 understanding chain over corpus descriptors with echo (deterministic provider of record) or llm (live capture-and-pin transport, ADDENDUM-05) providers; write-once evidence journals; refusal rules per RAT-A1-R-F4. Flags: -root, -journal-out, -descriptor, -multi-perspective, -example, -corpus-version, -executed-at, -lenses, -question, -confidence, -provider echo|llm, -llm-salt.",
+      "commands": [
+        "go run ./cmd/lrv -root <root> -journal-out <journal.yaml>",
+        "go run ./cmd/lrv -root <root> -descriptor <descriptor.yaml> -provider llm -journal-out <journal.yaml>"
+      ],
+      "boundary": "Validation harness, not a production service; LLM mode is capture-and-pin with disclosed harness posture, not an always-live transport. Discovery has not executed the harness.",
+      "related": [
+        "understanding-artefact",
+        "evidence",
+        "provenance",
+        "journey-lrv-validation",
+        "reference-lrv-journal",
+        "reference-lrv-descriptor",
+        "reference-generation-runtime"
+      ],
+      "sources": [
+        "cmd/lrv/main.go#L102",
+        "cmd/lrv/main.go#L104",
+        "cmd/lrv/main.go#L116",
+        "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-LRV-S3B-COMMISSION-01.md#L1"
+      ],
+      "canonical_id": "reference:lrv-harness",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-lrv-journal",
+      "title": "LRV Evidence Journal",
+      "type": "Reference",
+      "category": "API",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-ai-builder",
+        "audience-engineer",
+        "audience-governance"
+      ],
+      "summary": "LRV-H1 Evidence Journal (ADDENDUM-03, AUTHORITY-ECOS-F-15-LRV-ADDENDUM-03) as a first-class runtime artefact: write-once journals with builder and rendering (internal/journal builder.go, render.go); every section J-1..J-15 present or explicitly disclosed absent; governing principle of record — \"Trust is placed in evidence, not in execution\"; deterministic journal digest (AC-H1-6) and independent review via Verify (IR-1..IR-10, RAT-H1-G5).",
+      "boundary": "Journal is a trust surface for recorded runs; it does not certify Lattice capability beyond what the pinned evidence shows. A corpus of 461 recorded journals exists under tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LRV-H1/.",
+      "related": [
+        "evidence",
+        "provenance",
+        "trust",
+        "journey-lrv-validation",
+        "reference-lrv-harness"
+      ],
+      "sources": [
+        "internal/journal/doc.go#L1",
+        "internal/journal/builder.go#L1",
+        "internal/journal/render.go#L1",
+        "tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LRV-H1/journal-exk1-harness.yaml#L1"
+      ],
+      "canonical_id": "reference:lrv-journal",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-lrv-descriptor",
+      "title": "LRV Corpus Descriptor and Confidence Surface",
+      "type": "Reference",
+      "category": "Schema",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-ai-builder",
+        "audience-engineer"
+      ],
+      "summary": "LRV corpus descriptor runtime (internal/descriptor/descriptor.go, A1-REALISATION-01 §5): Descriptor-Driven runs Load → Validate → Digest → Bind before any runtime stage. Companion confidence surface (internal/confidence/confidence.go, PC-02): bounded confidence-family taxonomy and closed-surface perspective confidence profile model.",
+      "boundary": "Descriptor binding pins run inputs; the confidence surface records bounded confidence profiles, never truth claims or authority. Discovery has not executed descriptor-driven runs.",
+      "related": [
+        "confidence",
+        "evidence",
+        "perspective",
+        "journey-lrv-validation",
+        "reference-lrv-harness"
+      ],
+      "sources": [
+        "internal/descriptor/descriptor.go#L1",
+        "internal/confidence/confidence.go#L1",
+        "tests/descriptors/EX-B1.yaml#L1"
+      ],
+      "canonical_id": "reference:lrv-descriptor",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-fidelity-absence",
+      "title": "Fidelity and Absence Assurance CLIs",
+      "type": "Reference",
+      "category": "CLI",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-governance"
+      ],
+      "summary": "Assurance CLIs: fidelitycheck executes the C-12 fidelity contract (GAP-5/HR-5; flags -store, -report) over internal/fidelity; absencecheck is the structural-absence gate (GAP-1/HR-1) over internal/absence, with ADR-0150 LD-3.1 excluding Federation, Cross-Estate Collaboration and Cross-Boundary Exchange from structural absence. Contract documentation: docs/fidelity/c12-fidelity-contract.md.",
+      "commands": [
+        "go run ./cmd/fidelitycheck -store <root> -report <report.yaml>",
+        "go run ./cmd/absencecheck"
+      ],
+      "boundary": "Assurance gates over recorded estate state; they detect structural gaps, they do not repair or grant capability. Discovery has not executed either CLI.",
+      "related": [
+        "evidence",
+        "trust",
+        "knowledge-fabric",
+        "journey-fidelity-absence-assurance",
+        "reference-tests"
+      ],
+      "sources": [
+        "cmd/fidelitycheck/main.go#L1",
+        "cmd/absencecheck/main.go#L1",
+        "internal/fidelity/fidelity.go#L1",
+        "internal/absence/absence.go#L1",
+        "docs/fidelity/c12-fidelity-contract.md#L1"
+      ],
+      "canonical_id": "reference:fidelity-absence",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-platform-surfaces",
+      "title": "Platform Surfaces (Configuration, Packaging, Distribution)",
+      "type": "Reference",
+      "category": "API",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-engineer",
+        "audience-integrator"
+      ],
+      "summary": "Platform surfaces (ECOS-F:10): internal/platform packages config (PS-2 Configuration CFG-1..18), package, deploy, operations (PS-5/PS-6 Packaging & Distribution PKG/RT/DST), authsecrets and refusal.",
+      "boundary": "Code exists as internal platform surfaces only. WS-F (Services & Surfaces) and WS-S (Security / Identity / Trust) are NOT STARTED per programme authority: no service, mesh, server or security integration is current capability, and authsecrets code is not WS-S realisation. Treat service/mesh/server/security integration as Future Direction.",
+      "related": [
+        "identity",
+        "canonical-contract-register",
+        "reference-build"
+      ],
+      "sources": [
+        "internal/platform/doc.go#L1",
+        "internal/platform/config.go#L1",
+        "internal/platform/package.go#L1",
+        "internal/platform/authsecrets.go#L1"
+      ],
+      "canonical_id": "reference:platform-surfaces",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
+    },
+    {
+      "id": "reference-governance-role-contracts",
+      "title": "Generated Governance Role Contracts",
+      "type": "Reference",
+      "category": "Schema",
+      "found": "Found",
+      "status": "Implemented",
+      "audience": [
+        "audience-governance",
+        "audience-engineer"
+      ],
+      "summary": "Generated governance role contracts (WS-B-3 M-B3-1..4, Option C chain): FB-GOVERNANCE-ROLE, FB-GOVERNANCE-ROLE-ASSIGNMENT, FB-GOVERNANCE-AUTHORITY-BINDING, FB-GOVERNANCE-OPERATION-PERMISSION — Role → Role Assignment → Authority Binding → Operation Permission. Roles are declared, never issued, never credential-bearing (BP-1); permissions attach to operations, never meaning (BP-3); roles never decide meaning (BP-4). Generated by lattice-registergen v1.0.0 from Canonical Contract Register revision 18 (2026-12-04).",
+      "boundary": "Generated contract documentation and types, not issued roles or credentials; no runtime role issuance or authority grant is claimed. Discovery has not executed permission verification.",
+      "related": [
+        "identity",
+        "provenance",
+        "trust",
+        "canonical-contract-register",
+        "reference-schema",
+        "reference-registergen-cli"
+      ],
+      "sources": [
+        "docs/contracts/generated/FB-GOVERNANCE-ROLE.md#L1",
+        "docs/contracts/generated/FB-GOVERNANCE-ROLE-ASSIGNMENT.md#L1",
+        "docs/contracts/generated/FB-GOVERNANCE-AUTHORITY-BINDING.md#L1",
+        "docs/contracts/generated/FB-GOVERNANCE-OPERATION-PERMISSION.md#L1",
+        "contracts/register.yaml#L29"
+      ],
+      "canonical_id": "reference:governance-role-contracts",
+      "association_state": "Candidate",
+      "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
+      "evidence_scope": "Implementation/document source found; no fresh execution, certification or public API promotion."
     }
   ],
   "unestablished_surfaces": [
@@ -954,20 +1584,24 @@
     },
     {
       "title": "Full re-evaluation/lifecycle execution",
-      "found": "Not Found",
-      "status": "Deferred",
-      "reason": "Foundation explicitly records triggers without executing re-evaluation.",
+      "found": "Found",
+      "status": "Implemented (demonstration CLIs)",
+      "reason": "Re-evaluation and lifecycle engines are realised in ECOS-F:9:4/9:5 (internal/reeval with cmd/reeval; internal/lifecycle with cmd/lifecycle) with ratified evidence corpora EV-9-B-1..B-5, EV-9-X-1..X-4 and EV-9-C-2/C-3; no standalone production deployment, scheduler or service surface found.",
       "sources": [
-        "internal/evolution/doc.go#L9"
+        "cmd/reeval/main.go#L1",
+        "cmd/lifecycle/main.go#L1",
+        "internal/reeval/engine.go#L1",
+        "internal/lifecycle/kinds.go#L1",
+        "docs/contracts/generated/ECOS-REEVAL.md#L1"
       ],
-      "evidence_state": "Missing",
-      "capability_state": "Deferred"
+      "evidence_state": "Found (source)",
+      "capability_state": "Implemented"
     },
     {
       "title": "Remote registry, federation and distributed mesh runtime",
       "found": "Not Found",
       "status": "Unknown",
-      "reason": "Architectural records and contracts exist; local seam explicitly has no remote registry runtime. Field-class realisation is not distributed implementation evidence.",
+      "reason": "Architectural records and contracts exist; local seam explicitly has no remote registry runtime. Field-class realisation is not distributed implementation evidence. Future Direction per programme authority: WS-F (Services & Surfaces) is not started and standalone completeness precedes mesh/server needs.",
       "sources": [
         "internal/registryseam/seam.go#L9",
         "contracts/register.yaml#L43"
@@ -986,9 +1620,31 @@
       ],
       "evidence_state": "Missing",
       "capability_state": "Unknown"
+    },
+    {
+      "title": "Services & Surfaces (WS-F) runtime",
+      "found": "Not Found",
+      "status": "Not Started (Future Direction)",
+      "reason": "Programme authority records WS-F as not started; the system is moving towards standalone completeness before mesh and server needs are addressed. No service/surface runtime implementation discovered.",
+      "sources": [
+        "internal/registryseam/seam.go#L9"
+      ],
+      "evidence_state": "Missing",
+      "capability_state": "Not Started"
+    },
+    {
+      "title": "Security / Identity / Trust (WS-S) integration",
+      "found": "Not Found",
+      "status": "Not Started (Future Direction)",
+      "reason": "Programme authority records WS-S as not started. internal/platform/authsecrets.go exists as platform code but is not WS-S realisation; no security/identity/trust integration surface is current capability.",
+      "sources": [
+        "internal/platform/authsecrets.go#L1"
+      ],
+      "evidence_state": "Missing",
+      "capability_state": "Not Started"
     }
   ],
   "generator_revision": "e96ef5b40dad28914324f1980bfb4b34f6460d29",
   "readiness_report": "discovery-readiness-report.md",
-  "readiness_scope": "HIGH for bounded current CLI, internal API, provider configuration and local integration reference; not COMPLETE for deployment or unestablished public/distributed surfaces."
+  "readiness_scope": "HIGH for bounded current CLI, internal API, provider configuration and local integration reference (extended by DOCS-DISCOVER-03 with registry, topology, addressing, operator estate, object lifecycle, repository layer, re-evaluation, lifecycle, stimulus/behaviour, understanding-event, generation, perspective/lens, LRV harness/journal/descriptor, fidelity/absence, platform and governance-role surfaces); not COMPLETE for deployment, WS-F/WS-S or unestablished public/distributed surfaces."
 }

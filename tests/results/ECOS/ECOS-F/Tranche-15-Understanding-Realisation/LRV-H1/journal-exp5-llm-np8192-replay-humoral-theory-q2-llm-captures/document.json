@@ -1,0 +1,97 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Humoral theory: disease is caused by an imbalance of the four humours — blood, phlegms, yellow bile and black bile. Health is their balance and disease their excess, defect or corruption; treatment restores the balance by diet, purging and bloodletting.",
+"reference": {
+"identifier": "asrt-lrv-b1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Direct observation: disease strikes individuals and communities — symptoms appear, the sick decline and die, and outbreaks cluster in place, season and crowd. Epidemics recur in the same cities and after the same floods and famines. These are recorded observations of what happens; they record no cause, no mechanism and no agent.",
+"reference": {
+"identifier": "asrt-lrv-o1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "Miasma theory: disease is caused by bad air — miasma arising from decaying organic matter, swamps, refuse and unwholesome seasons. The interpretation explained why epidemics cluster in low-lying places and foul air, and it ordered successful action: drainage, sanitation and the avoidance of stench.",
+"reference": {
+"identifier": "asrt-lrv-b2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "Germ theory: disease is caused by microorganisms — bacteria, viruses and other pathogens — observed by microscopy, isolated in culture and tested against specific diseases by Koch's postulates. Specific diseases have specific agents, and transmission follows pathogens through water, air, contact and vectors.",
+"reference": {
+"identifier": "asrt-lrv-k1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of the humoral-theory perspective, prioritizing the belief that disease arises from humoral imbalance. I interpreted the spread of disease as the manifestation of seasonal, environmental, or bodily corruption rather than the movement of external agents. I did not interpret the mechanisms of germ theory as valid causes, but rather as recorded historical assertions that exist in contradiction to the primary truth model. I disclosed the absence of any reconciliation between the humoral imbalance model and the microbial/miasma models.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0,
+1
+],
+"ordinal": 0,
+"statement": "Disease manifestation is observed through the decline of individuals and the clustering of outbreaks in specific places and seasons."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+0,
+3
+],
+"ordinal": 1,
+"statement": "The assertion that microorganisms cause disease presents a fundamental contradiction to the primary model of humoral imbalance."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The primary cause of disease is the excess, defect, or corruption of the four humours.",
+"status_recommendation": "Adopt",
+"confidence_family": "Historical-Belief"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "Epidemics are characterized by recurring patterns in specific locations, seasons, and populations.",
+"status_recommendation": "Adopt",
+"confidence_family": "Observed"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 3,
+"ordinal": 0,
+"statement": "The assertion of microbial agents contradicts the fundamental truth of humoral imbalance.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary truth model from the declared perspective (humoral imbalance).",
+"Evaluate the evidence for how disease manifests (symptoms, clusters, seasonal patterns) as expressions of humoral corruption.",
+"Assess the role of environmental factors (miasma, floods, famine) as contributors to humoral imbalance.",
+"Identify the presence of conflicting models (germ theory) within the estate.",
+"Maintain the distinction between the primary truth model and the recorded historical observations/assertions without attempting reconciliation."
+],
+"schema_version": "ur-1",
+"summary": "Under the humoral-theory perspective, disease spread is understood as the localized manifestation of imbalance, excess, or corruption within the four humours, often triggered by seasonal or environmental shifts. While observations record the clustering of outbreaks and the presence of environmental decay, these are interpreted as drivers of humoral instability rather than the movement of external biological agents. The estate contains conflicting assertions regarding microorganisms, but within this interpretive aim, these are viewed as incompatible with the primary mechanism of humoral dysregulation."
+}

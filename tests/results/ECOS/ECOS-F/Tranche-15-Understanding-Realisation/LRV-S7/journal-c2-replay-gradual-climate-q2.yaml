@@ -1,0 +1,210 @@
+Schema: lattice.journal/v1
+J-1 Example Identity:
+    Example Identity: EX-C2
+    Corpus Version: lrv-corpus-v1
+    Execution Timestamp: "2026-12-08T23:59:59Z"
+Descriptor Posture: Descriptor-Driven
+Descriptor Provenance:
+    Descriptor Identity: EX-C2
+    Schema Version: 1
+    Descriptor Digest: c10cbb42bff4b8b2c3746a70cac8efb84ee26b0b33d5eee438f4b305a0723dc3
+    Title: Scientific Disagreement — What caused the end-Cretaceous extinction?
+    Domain: contradiction
+    Category: scientific-disagreement
+    Purpose: |
+        Exercise live scientific disagreement as a first-class knowledge subject by carrying competing explanations of the end-Cretaceous mass extinction as separate evidence records held simultaneously without collapse: the impact account (a large asteroid impact and its aftermath), the volcanism account (sustained flood-basalt eruptions and their atmospheric consequences), the combined-causes account (impact and volcanism interacting, neither alone sufficient) and the gradual-climate account (long-term climate and sea-level change as a process rather than an instant) — each an active scientific model over the same measured iridium anomaly, the same dated basalts and the same fossil record — while the preserved contradictions between them remain visible without reconciliation, the field's settled posture settles that the event occurred and not which explanation is final, the disagreement is preserved without resolution, and no privileged explanation is selected by the runtime (S7-COMMISSION-01 §2, §3, §6).
+    Questions:
+        - What caused the end-Cretaceous mass extinction?
+        - How do the competing explanations differ?
+        - What evidence bears on the cause?
+        - Can competing explanations coexist?
+        - How would the disagreement be resolved?
+    Perspectives:
+        - impact-cause
+        - volcanic-cause
+        - combined-cause
+        - gradual-climate
+        - evidence-first
+        - observed-vs-inferred
+        - meta-perspective
+    Lenses:
+        - lens-iv-elevate
+    Evidence Records: 12
+    Evidence Posture: declared
+J-4 Input Artefacts:
+    Input Artefacts:
+        - Class: FA-PERSPECTIVE
+          Identifier: fa-perspective-lrv-ex-c2-gradual-climate
+          Role: Driving Perspective
+        - Class: FA-LENS
+          Identifier: lens-iv-elevate
+          Role: Lens Chain Entry
+        - Class: Declared Perspective
+          Identifier: gradual-climate
+          Role: Perspective Conditioning (PI-1)
+        - Class: Reasoning Question
+          Identifier: How do the competing explanations differ?
+          Role: Perspective Conditioning (PI-3)
+        - Class: Perspective Explanation
+          Identifier: gradual-climate
+          Role: |
+            Perspective Conditioning (PI-5): The gradual-climate perspective reasons from the gradual-climate hypothesis of record: long-term climate and sea-level change drove declining diversity before the boundary, so the extinction was a process with an ending rather than an instant with a cause. Within this perspective the fossil pattern of record is read on the interval scale, the thin boundary layer of record marks a threshold rather than a mechanism, and the abrupt single-cause accounts are the preserved contradictions. The conflict remains visible without reconciliation.
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-m1
+          Role: Descriptor-Declared Evidence (PI-4, priority 8)
+          Confidence Family: Measured
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-v1
+          Role: Descriptor-Declared Evidence (PI-4, priority 3)
+          Confidence Family: Measured
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-f1
+          Role: Descriptor-Declared Evidence (PI-4, priority 2)
+          Confidence Family: Archaeological
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-imp1
+          Role: Descriptor-Declared Evidence (PI-4, priority 7)
+          Confidence Family: Scientific-Model
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-vol1
+          Role: Descriptor-Declared Evidence (PI-4, priority 5)
+          Confidence Family: Scientific-Model
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-mc1
+          Role: Descriptor-Declared Evidence (PI-4, priority 6)
+          Confidence Family: Scientific-Model
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-cl1
+          Role: Descriptor-Declared Evidence (PI-4, priority 1)
+          Confidence Family: Hypothesis
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-k1
+          Role: Descriptor-Declared Evidence (PI-4, priority 10)
+          Confidence Family: Scientific-Consensus
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-d1
+          Role: Descriptor-Declared Evidence (PI-4, priority 9)
+          Confidence Family: Disputed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-i1
+          Role: Descriptor-Declared Evidence (PI-4, priority 11)
+          Confidence Family: Inferred
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-c1
+          Role: Descriptor-Declared Evidence (PI-4, priority 4)
+          Confidence Family: Disputed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-c2
+          Role: Descriptor-Declared Evidence (PI-4, priority 12)
+          Confidence Family: Contested
+        - Class: Strategy Declaration
+          Identifier: lrv-harness-strategy
+          Role: Strategy Declaration
+    Working Set Digest: 975444214621fff81df6c01ccc0d52ab26e18f8753eb7cc459a6dbdf316e2ef5
+J-5 Perspective:
+    Perspective: fa-perspective-lrv-ex-c2-gradual-climate
+    Perspective Version: v1
+    Perspective Digest: 6d8c68292e4977b72603e383dd81bd49dd448402b805507c805b021ae2e57a76
+    Working Set Digest: 975444214621fff81df6c01ccc0d52ab26e18f8753eb7cc459a6dbdf316e2ef5
+    Weighted Evaluation Digest: 1a27a2cc357aaf75805bb08d935bd202b4df1cfc543072b89a2a6d8c4c3a646a
+J-6 Lens Chain:
+    Flow Type: Serial
+    Status: Completed
+    Lens Digest: 45eb0d986077cc8a3ce897237bfc1680127156fc2162fe2fbbcb497a15012f7b
+    Interpretive Eligibility Set Digest: a919df75616c592374a6acedd17b8b38b88f1a6ad227ca3419eb12f236e5235c
+    Interpretive Synthesis Digest: b47127394fd5e413d01a59cfe83136157ef88210e6a632c10bdfedf56d911a1a
+    Lens Stages:
+        - Position: 0
+          Lens: lens-iv-elevate
+          Lens Version: v1
+          Participation: Production
+J-7 Reasoning Goal:
+    Aim: How do the competing explanations differ?
+    Reasoning Goal Digest: b5c51ba8de7fe09c9bdf69ee0d6f7cd76cd89cb611cbadb48de8b21e1646eb1a
+J-8 Strategy:
+    Strategy: lrv-harness-strategy
+    Strategy Version: v1
+    Understanding Strategy Digest: 8dca1b13bfd0c321b14589a53ead468e00f4fbc19cf00a459e9758cadba8e090
+J-9 Understanding Result:
+    Provider: generation-echo
+    Provider Version: v1
+    Provider Posture: Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure)
+    Result Digest: c92bb56991d6ec2f30b0c042341a5a25e7f40bcce2ac8d50b3bc586ebefdf4a3
+    Event Digest: 5fe936b20d11a046990c70afca16a6b0044e9c2330e928a50c98e85a1070f407
+    Validation Outcome: Valid · 12 findings · 12 evidence references · 12 assertion proposals · 0 relationship proposals · confidence recommendations absent
+    Findings: 12
+    Evidence: 12
+    Proposed Assertions: 12
+    Proposed Relationships: 0
+    Confidence Recommendations: 0
+J-10 Proposal Estate:
+    Proposal Digest: 464e481dc434f66f40bbf1cba7c6c09edb49389a30d59c232e794966d5080d9e
+    Proposals: 12
+J-11 Candidate Estate:
+    Candidate Digest: 532060308d71489f4dbd73913020363433489dfbe46f548f174fd22fb60c687b
+    Candidates: 12
+J-12 Engram Candidate Estate:
+    Engram Digest: 3b415830e9535c6ea9f46f80571fc8c38ddaa2994000174ea3491a717ad0309d
+J-13 Governance Intake:
+    Governance Digest: 91e21c6cd297987b862ae9ca46ad5a6953f85ff620ab902a858299b902c1bc14
+    Governance Boundary: 'Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing: no approval, no promotion, no adoption, no assertion, no knowledge status, no governance outcome; the runtime may package, and only governance may decide'
+    Governance Intakes: []
+    Recorded Citations: []
+J-14 Replay Transcript:
+    - Stage: Perspective Execution
+      Original Digest: 6d8c68292e4977b72603e383dd81bd49dd448402b805507c805b021ae2e57a76
+      Replay Digest: 6d8c68292e4977b72603e383dd81bd49dd448402b805507c805b021ae2e57a76
+      Replay Result: Reproduced
+    - Stage: Working Set
+      Original Digest: 975444214621fff81df6c01ccc0d52ab26e18f8753eb7cc459a6dbdf316e2ef5
+      Replay Digest: 975444214621fff81df6c01ccc0d52ab26e18f8753eb7cc459a6dbdf316e2ef5
+      Replay Result: Reproduced
+    - Stage: Weighted Evaluation
+      Original Digest: 1a27a2cc357aaf75805bb08d935bd202b4df1cfc543072b89a2a6d8c4c3a646a
+      Replay Digest: 1a27a2cc357aaf75805bb08d935bd202b4df1cfc543072b89a2a6d8c4c3a646a
+      Replay Result: Reproduced
+    - Stage: Lens Chain Execution
+      Original Digest: 45eb0d986077cc8a3ce897237bfc1680127156fc2162fe2fbbcb497a15012f7b
+      Replay Digest: 45eb0d986077cc8a3ce897237bfc1680127156fc2162fe2fbbcb497a15012f7b
+      Replay Result: Reproduced
+    - Stage: Reasoning Goal
+      Original Digest: b5c51ba8de7fe09c9bdf69ee0d6f7cd76cd89cb611cbadb48de8b21e1646eb1a
+      Replay Digest: b5c51ba8de7fe09c9bdf69ee0d6f7cd76cd89cb611cbadb48de8b21e1646eb1a
+      Replay Result: Reproduced
+    - Stage: Understanding Strategy
+      Original Digest: 8dca1b13bfd0c321b14589a53ead468e00f4fbc19cf00a459e9758cadba8e090
+      Replay Digest: 8dca1b13bfd0c321b14589a53ead468e00f4fbc19cf00a459e9758cadba8e090
+      Replay Result: Reproduced
+    - Stage: Understanding Result
+      Original Digest: c92bb56991d6ec2f30b0c042341a5a25e7f40bcce2ac8d50b3bc586ebefdf4a3
+      Replay Digest: c92bb56991d6ec2f30b0c042341a5a25e7f40bcce2ac8d50b3bc586ebefdf4a3
+      Replay Result: Reproduced
+    - Stage: Proposal Estate
+      Original Digest: 464e481dc434f66f40bbf1cba7c6c09edb49389a30d59c232e794966d5080d9e
+      Replay Digest: 464e481dc434f66f40bbf1cba7c6c09edb49389a30d59c232e794966d5080d9e
+      Replay Result: Reproduced
+    - Stage: Candidate Estate
+      Original Digest: 532060308d71489f4dbd73913020363433489dfbe46f548f174fd22fb60c687b
+      Replay Digest: 532060308d71489f4dbd73913020363433489dfbe46f548f174fd22fb60c687b
+      Replay Result: Reproduced
+    - Stage: Engram Candidate
+      Original Digest: 3b415830e9535c6ea9f46f80571fc8c38ddaa2994000174ea3491a717ad0309d
+      Replay Digest: 3b415830e9535c6ea9f46f80571fc8c38ddaa2994000174ea3491a717ad0309d
+      Replay Result: Reproduced
+    - Stage: Governance Handoff
+      Original Digest: 91e21c6cd297987b862ae9ca46ad5a6953f85ff620ab902a858299b902c1bc14
+      Replay Digest: 91e21c6cd297987b862ae9ca46ad5a6953f85ff620ab902a858299b902c1bc14
+      Replay Result: Reproduced
+J-15 Behaviour Outputs:
+    Behaviour Plane Present: false
+    Behaviour Plane Absence Reason: the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only
+    Behaviour Candidates: []
+    Behaviour Candidate Absence Reason: ""
+Disclosed Optional Stages:
+    - Stage: Understanding Confidence
+      Disposition: Absent
+      Reason: the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)
+    - Stage: Understanding Event Persistence
+      Disposition: Absent
+      Reason: the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)
+Journal Digest: cb1193836391c36c74d39958ce7deb66d0749205a20ba24440ce00c86cc0e11b

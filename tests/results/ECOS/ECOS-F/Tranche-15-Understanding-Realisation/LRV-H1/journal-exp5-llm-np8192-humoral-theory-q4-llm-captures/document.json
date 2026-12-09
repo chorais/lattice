@@ -1,0 +1,97 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Humoral theory: disease is caused by an imbalance of the four humours — blood, phlegmen, yellow bile and black bile. Health is their balance and disease their excess, defect or corruption; treatment restores the balance by diet, purging and bloodletting.",
+"reference": {
+"identifier": "asrt-lrv-b1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Direct observation: disease strikes individuals and communities — symptoms appear, the sick decline and die, and outbreaks cluster in place, season and crowd. Epidemics recur in the same cities and after the same floods and famines. These are recorded observations of what happens; they record no cause, no mechanism and no agent.",
+"reference": {
+"identifier": "asrt-lrv-o1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "Miasma theory: disease is caused by bad air — miasma arising from decaying organic matter, swamps, refuse and unwholesome seasons.",
+"reference": {
+"identifier": "asrt-lrv-b2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "Germ theory: disease is caused by microorganisms — bacteria, viruses and other pathogens — observed by microscopy, isolated in culture and tested against specific diseases by Koch's postulates.",
+"reference": {
+"identifier": "asrt-lrv-k1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of the humoral-theory perspective, prioritizing the belief that disease arises from humoral imbalance as the primary causal model. I interpreted the recorded observations of epidemics and miasma as secondary phenomena or environmental correlations that do not displace the primary truth model of humoral corruption. I did not attempt to reconcile the presence of germ theory or microbial measurements with the humoral model, treating them instead as recorded historical assertions that exist in a state of unreconciled contradiction with the primary perspective.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0,
+1
+],
+"ordinal": 0,
+"statement": "The primary cause of disease is identified as the imbalance, excess, or corruption of the four humours."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+0,
+3
+],
+"ordinal": 1,
+"statement": "The assertion of microorganisms as a cause presents a fundamental contradiction to the humoral model of imbalance."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "Disease is fundamentally caused by the imbalance of blood, phlegm, yellow bile, and black bile.",
+"status_recommendation": "Adopt",
+"confidence_family": "Historical-Belief"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "Epidemic patterns in place and season are manifestations of humoral shifts in the environment.",
+"status_recommendation": "Hold",
+"confidence_family": "Observed"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 3,
+"ordinal": 0,
+"statement": "The humoral theory of imbalance is contradicted by the germ theory of microorganisms.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary truth model from the declared perspective (humoral imbalance).",
+"Evaluate the first evidence entry as the foundational causal mechanism.",
+"Assess direct observations of disease patterns as secondary effects of humoral shifts.",
+"Identify the presence of germ theory as a conflicting assertion that cannot be reconciled within the primary model.",
+"Synthesize the findings to show the primacy of humoral imbalance and the structural contradiction with microbial agents."
+],
+"schema_version": "ur-1",
+"summary": "The evidence establishes that the primary cause of disease is the imbalance or corruption of the four humours, while also recording secondary, contradictory assertions such as miasma and germ theories which describe different mechanisms of causation."
+}

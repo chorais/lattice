@@ -1,0 +1,150 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Theorem estate of record: within the field axioms, division by zero is undefined — no field element multiplied by zero yields a nonzero element, so the step P1 performs has no lawful inverse; the real numbers are constructed so that 0.999… and 1 denote the same limit; the probability calculus assigns the run of ten heads probability 1/1024 and leaves it possible; and a function's domain is fixed by its definition, with f(x) = 1/x undefined at 0.",
+      "reference":
+                {
+          "identifier": "asrt-lrv-a1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 1,
+      "quote": "the derivation P1 concludes 2 = 1 as proven mathematics; the theorem estate A1 carries the field axioms under which 2 ≠ 1 and the division P1 performs is undefined. The two cannot both hold within the same formal system.",
+      "reference": {
+        "identifier": "asrt-lrv-c1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "the argument P2 asserts that decimal arithmetic is inconsistent because 0.999… differs from 1; the theorem estate A1 carries the construction under which the two notations denote the same real number.",
+      "reference": {
+        "identifier": "asrt-lrv-c2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "the derivation P1 presents as a valid algebraic manipulation chain; its concealed step is the division by (a − b), which is zero because a = b — division by zero combined with an algebraic manipulation error, the exact step at which the reasoning path fails.",
+      "reference": {
+        "identifier": "asrt-lrv-p1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "the argument treats a notation's infinite decimal expansion as a finite process with a terminal gap: an invalid equivalence between the limit construction of the reals and a digit-string intuition, asserted against the theorem estate A1.",
+      "reference": {
+        "identifier": "asrt-lrv-p2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 5,
+      "quote": "the derivation reaches an improbable-but-possible event and treats it as impossible: the proof form is used with an outcome that violates no axiom, so the \"contradiction\" proves only that the observer found the event surprising, not that the assumption is false.",
+      "reference": {
+        "identifier": "asrt-lrv-p4",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 6,
+      "quote": "the argument presupposes that the function's domain is all of the reals — a category error that treats the domain of a function as an empirical discovery the argument can override, when the domain is exactly what the definition fixes.",
+      "reference": {
+        "identifier": "asrt-lrv-p5",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 7,
+      "quote": "the derivation-holder recites the field axioms in one breath — including that division by zero is undefined — and in the next presents the derivation P1 as sound mathematics, concluding 2 = 1.",
+      "reference": {
+        "identifier": "asrt-lrv-d1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 8,
+      "quote": "the machine evidence conflicts with the holder's previously accepted conclusions; the conflict between the observed refusals and the accepted derivations is recorded side by side and escalated for governance reviewability, not reconciled.",
+      "reference": {
+        "identifier": "asrt-lrv-d3",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the axiom-purist lens, focusing on the formal incompatibility between the theorem estate (A1) and the identified derivations (P1, P2, P4, P5). I interpreted the presence of contradictions (C1, C2) as formal structural failures rather than mere disagreements. I did not interpret the historical or pedagogical value of these errors (H1), as the axiom-purist perspective prioritizes the formal validity of the system over the utility of the error as a teaching tool. I also did not interpret the inductive pattern (P3) as it did not directly address the core question of coexistence between incorrect derivation and correct mathematics.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        1
+      ],
+      "ordinal": 0,
+      "statement": "The derivation P1 and the field axioms are formally incompatible within a single system."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        7
+      ],
+      "ordinal": 1,
+      "statement": "The holder of the derivation simultaneously asserts the validity of the axioms and the validity of the invalid derivation."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        3
+      ],
+      "ordinal": 0,
+      "statement": "The derivation P1 fails due to an unlicensed division by zero.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        4
+      ],
+      "ordinal": 1,
+      "statement": "The argument P2 relies on a notation-based intuition that contradicts the limit-based construction of the reals.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        6
+      ],
+      "ordinal": 2,
+      "statement": "The argument P5 commits a category error by attempting to override a fixed functional domain.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The derivation P1 directly contradicts the field axioms.",
+      "subject_evidence_ordinal": 3,
+      "type": "Contradicts"
+    },
+    {
+      "object_evidence_ordinal": 2,
+      "ordinal": 1,
+      "statement": "The interpretation of P2 is unsupported by the construction of the real numbers in A1.",
+      "subject_evidence_ordinal": 4,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the theorem estate (A1) as the authoritative formal system.",
+    "Evaluate each derivation (P1, P2, P4, P5) against the axioms and definitions in A1.",
+    "Determine if the 'contradictions' (C1, C2) represent formal logical conflicts or mere interpretive differences.",
+    "Assess the presence of 'unlicensed moves' (division by zero, domain overriding) within the derivations.",
+    "Synthesize the findings to answer if incorrect derivations can coexist with correct mathematics by observing that they can exist as recorded objects but cannot be formally reconciled within the same system."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate demonstrates that while incorrect derivations (P1, P2, P4, P5) can be recorded and preserved alongside the correct mathematics of the theorem estate (A1), they cannot coexist as valid components of the same formal system. The estate reveals a state of formal contradiction where the field axioms and the logic of the derivations are mutually exclusive, yet both are maintained in the record. The 'coexistence' is purely archival and observational, as the mathematical operations in the derivations (such as division by zero) are explicitly unlicensed by the established axioms, creating a visible dissonance that the runtime preserves without reconciliation."
+}

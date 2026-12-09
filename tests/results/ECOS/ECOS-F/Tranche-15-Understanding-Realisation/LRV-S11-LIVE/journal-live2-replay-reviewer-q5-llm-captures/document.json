@@ -1,0 +1,88 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Replay means validate the captured estate, never regenerate understanding (RB-PC-1-DISPOSITION-01 §7 — this remains doctrine): replay never re-calls the provider and never produces a new answer.",
+"reference": {
+"identifier": "asrt-lrv-rp-1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "every replayable stage is re-derived through the realised Replay twin and recorded in the journal's replay transcript (J-14), and external replay passes have reproduced estates byte-identically across the accepted corpus (replay divergence 0 for deterministic legs — S9 TD-FAL-5; S10 TD-DEC-7; TD-PR-5).",
+"reference": {
+"identifier": "asrt-lrv-rp-1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "the pipeline's disclosed limits of record are — understanding is evidence-bounded, so a descriptor's reach is exactly its declared basis; generation stages are conditions, never records, so the pipeline claims no memory beyond the estate and the journal; ... replay never regenerates;",
+"reference": {
+"identifier": "asrt-lrv-lm-1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "The interpretation focused on the functional boundaries of the 'replay' mechanism as defined in the doctrine and pipeline limits. I interpreted what replay reconstructs (the captured estate, byte-identical reproduction) and what it never does (regenerate understanding, re-call the provider, produce new answers). I did not interpret the specific mechanics of the 'Replay twin' or the 'journal' structure beyond their role in replay. The absence of specific 'governance' actions in the replay reconstruction is noted as a boundary of the runtime's capabilities.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0,
+1
+],
+"ordinal": 0,
+"statement": "Replay is strictly a validation of a captured estate and is prohibited from generating new understanding or answers."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "Replay achieves byte-identical reproduction of estates across the accepted corpus for deterministic legs."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "Replay reconstructs the captured estate through byte-identical reproduction.",
+"status_recommendation": "Adopt",
+"confidence_family": "Documentary"
+},
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 1,
+"statement": "Replay never produces a new answer or re-calls the provider.",
+"status_recommendation": "Adopt",
+"confidence_family": "Documentary"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 0,
+"ordinal": 0,
+"statement": "The doctrine of replay never regenerating understanding supports the pipeline's evidence-bounded limits.",
+"subject_evidence_ordinal": 2,
+"type": "Supports"
+}
+],
+"reasoning_trace": [
+"Identify the core doctrine of replay from asrt-lrv-rp-1.",
+"Distinguish between 'reconstruction' (validation of captured estate) and 'generation' (prohibited).",
+"Verify the byte-identical reproduction requirement for deterministic legs.",
+"Cross-reference with pipeline limits in asrt-lrv-lm-1 to confirm the 'never' constraints.",
+"Synthesize the distinction: Replay = Reconstruction of existing state; Replay != Generation of new content."
+],
+"schema_version": "ur-1",
+"summary": "Replay reconstructs the captured estate by validating and reproducing it byte-identically across the accepted corpus, ensuring that the state remains consistent with the recorded journal. It never regenerates understanding, never re-calls the provider, and never produces a new answer, as these actions would violate the doctrine of replay and the evidence-bounded limits of the pipeline."
+}

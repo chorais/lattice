@@ -1,209 +1,219 @@
 # Lattice discovery readiness report
 
-- Operation: `DOCS-DISCOVER-SKILL-01`, discovery only.
-- Request timestamp: `2026-11-29T00:00:52.138Z`.
-- Project root: `/home/calum/dev/lattice`.
-- Website root: `/home/calum/dev/website`.
+- Operation: `DOCS-DISCOVER-SKILL-01`, discovery only; pass 03 (`DOCS-DISCOVER-03`).
+- Request timestamp: `2026-12-09`.
+- Project root: `/Users/calum.shaw-mackay/dev/lattice`.
+- Website root: `/Users/calum.shaw-mackay/dev/website`.
 - Provenance: [design-concerns summary](./design-concerns-summary.json).
 - Inventory and method: [discovery report](./discovery-report.md).
 
 Readiness is an evidence-based assessment, not approval or a lifecycle
 transition. Ratings are exclusively **NONE, LOW, MEDIUM, HIGH, COMPLETE**.
 Unknown evidence is described in findings rather than used as a rating.
-Successful discovery does not imply readiness for a full graph, generation
-or publication.
+This report is a delta refresh of the pass-02 readiness assessment against
+the WS-B..WS-E implementation evidence and the LRV tooling.
 
 ## Readiness summary
 
 | Category | Rating | Basis and principal blockers |
 |---|---|---|
-| Lexicon Readiness | MEDIUM | 38 concepts/30 source descriptions; 8 definitions Missing, dedicated lexicon Missing |
-| Pattern Readiness | LOW | 19 names/structures; no complete project topology/diagram/example packages |
-| Journey Readiness | LOW | 6 inspiration candidates and 5 technical workflows; no complete audience adoption journeys |
-| Story Readiness | NONE | 7 project titles, 0 complete project narratives; shared illustrative story is separate |
-| Reference Readiness | HIGH | 25 bounded surfaces and 43 record classes; public/distributed/deployment gaps remain |
-| Graph Readiness | LOW | 9 explicit relationships; semantics, content coverage and degree gates are not established |
-| Documentation Generation Readiness | LOW | Substantial reference evidence, but accepted graph and required complete content are Missing |
-| Publication Readiness | NONE | No Lattice site subtree, generated content, validated graph/navigation or publication evidence |
+| Lexicon Readiness | MEDIUM | 58 concepts / 50 Recorded with definitions; 30 anchored source descriptions; same 8 definitions Missing; dedicated lexicon Missing |
+| Pattern Readiness | MEDIUM | 27 patterns, 16 Recorded repeated structures (up from 8); topology/diagram/example packages still incomplete |
+| Journey Readiness | MEDIUM | 11 Recorded technical workflows (up from 5); no audience adoption journeys or complete staged coverage |
+| Story Readiness | LOW | 9 Candidate titles including 2 evidence-backed LRV observed cases; 0 complete project narratives; LRV-S10 authority Unknown |
+| Interview Readiness | MEDIUM | 93 candidates; TOP retired, TEN closed, AUTH hold, SIG active, D-WSFS gate added; no interviews executed this pass |
+| Reference Readiness | HIGH | 43 bounded surfaces, 39 Implemented; re-evaluation/lifecycle execution flipped to Implemented (demonstration CLIs); WS-F/WS-S Not Started |
+| Graph Readiness | LOW | 9 explicit relationships unchanged; missing definitions and coverage/degree gates still block |
+| Documentation Generation Readiness | MEDIUM | Bounded evidence-backed generation possible via the DOCS-V1 pipeline; complete standalone documentation generation is not established |
+| Publication Readiness | LOW | Generated Lattice site subtree exists from earlier passes; refreshed regeneration, validation and publication evidence pending |
 
 ## Lexicon Readiness: MEDIUM
 
 Evidence: [concept inventory](./discovered-concepts.json). All 24 required
-initial terms and all ten protected terms are inventoried. Sixteen initial
-terms and eight protected terms have anchored source descriptions. Overall,
-30 of 38 concepts have source descriptions; eight definitions remain
-Missing: Topology, Cluster, Narrative, Tension, Resolution, Belief, Signal
-and Consensus.
+initial terms and all ten protected terms remain inventoried. Twenty concepts
+were added from WS-B..WS-E and LRV evidence, bringing the inventory to 58
+concepts: 50 Recorded with definitions or explicitly scoped discovery
+summaries, 8 Candidate name-only records. Thirty concepts carry anchored
+source descriptions; overall source-description count is unchanged at 30
+because the new records are largely implementation-scoped summaries.
 
-Canonical Assertion/Confidence/Perspective/Lens/Understanding/Engram boundaries
-are supported by Architecture Decision Records and the controlled ontology
-amendment. Some inventory descriptions are explicitly scoped implementation
-summaries, not universal definitions.
+The eight definitions Missing since pass 02 remain: Topology, Cluster,
+Narrative, Tension, Resolution, Belief, Signal and Consensus. Topology's
+definition is still null and no confirmed relationships are recorded for it.
 
-Safe use: retain source excerpts and scope/boundary evidence for later review.
-Blocked: claiming a complete canonical lexicon, replacing ratified meanings
-with shared examples, or promoting entries with Unknown meaning. Dedicated
-lexicon entries, project diagrams and complete paired human/organisation
-examples remain Missing. The amended theme is visual guidance, not
-definition authority.
+Safe use: retain source excerpts and scope/boundary evidence for later review;
+use the new Recorded concepts as evidence-backed nodes for behaviour,
+understanding-generation, governance-decision-execution, re-evaluation and LRV
+content, keeping their implementation scope explicit.
+Blocked: claiming a complete canonical lexicon, promoting Candidate records,
+inventing definitions for the eight Missing terms, or treating
+implementation-scoped summaries as universal meanings. The dedicated lexicon
+entry directory remains Not Found.
 
-## Pattern Readiness: LOW
+## Pattern Readiness: MEDIUM
 
-Evidence: [pattern inventory](./discovered-patterns.json). Eleven records are
-name/example candidates; eight are recorded repeated structures/behaviours.
-Repeated admission/retrieval, immutable supersession, reference boundaries,
-proposal/governance separation, trust/visibility and replay structures are
-supported by architecture or implementation evidence.
+Evidence: [pattern inventory](./discovered-patterns.json). Sixteen patterns
+are Recorded repeated structures/behaviours, up from eight. The eight new
+patterns (Zero Grant Paths; Declared, Never Inferred; The Record Records,
+Never Exercises; The Journal Is The Trust Surface; Candidate, Decision,
+Execution Held Apart; Conditions Never Records; Addressability Is Not
+Authority; Monotonic Narrowing) are supported by WS-D..WS-E implementation
+evidence and strengthen the governance/behaviour narrative.
 
-Safe use: carry found names and source structures as evidence.
-Blocked: complete pattern pages or canonical topology promotion. Topology
-fields remain null/Missing rather than invented. Complete project diagrams,
-indicators and narrative example packages are not established. Shared
-illustrations do not settle project pattern meanings or aliases.
+Safe use: carry found names and source structures as evidence; generate
+pattern pages for Recorded patterns with their excerpts and boundaries.
+Blocked: complete canonical pattern packages (topology, indicators, examples)
+are still not established; name/example candidates must not be promoted;
+shared illustrations do not settle project pattern meanings.
 
-## Journey Readiness: LOW
+## Journey Readiness: MEDIUM
 
-Evidence: [journey inventory](./discovered-journeys.json). Six layout
-inspiration candidates and five technical workflows are Found. The
-technical workflows expose steps, observable outputs and limitations.
-They do not supply documented human adoption, expansion, maturity or
-organisational outcomes.
+Evidence: [journey inventory](./discovered-journeys.json). Eleven Recorded
+technical workflows (five preserved, two updated, six new) now expose steps,
+observable outputs and limitations across behaviour dispatch, understanding
+generation, governed re-evaluation, lifecycle progression, operator craft,
+LRV corpus runs and fidelity/structural-absence assurance. The six inspiration
+candidates remain Candidate with no audience mapping.
 
-Safe use: preserve technical sequences and distinguish request/response
-behaviour from adoption claims.
-Blocked: full audience journeys. The six inspiration items have no explicit
-audience mapping, and unsupported mappings have been removed. No journey
-has evidenced complete stages plus the required five-concept,
-three-pattern and two-story coverage. The shared Researcher Journey is
-an illustrative format example, not observed Lattice adoption.
+Safe use: generate technical workflow journeys from the recorded sequences;
+preserve request/response behaviour and limitations.
+Blocked: full audience adoption journeys. No journey has evidenced explicit
+audience mapping, complete discovery/adoption/expansion/outcome stages, or
+the required five-concept, three-pattern and two-story coverage. The shared
+Researcher Journey remains an illustrative format example.
 
-## Story Readiness: NONE
+## Story Readiness: LOW
 
-Evidence: [story inventory](./discovered-stories.json). Seven project story
-titles are Found, but zero complete project narratives were discovered.
-Scenario/conflict/evolution/resolution fields remain null/Missing.
-Eight project architectural/test/demonstration examples are separately
-classified.
+Evidence: [story inventory](./discovered-stories.json). Nine project story
+titles are Candidate. Two new observed-case candidates
+(`story-lrv-golden-refusals`, `story-lrv-adversarial-inducement`) are grounded
+in captured LRV test evidence and are materially stronger than the seven
+preserved title-only records. Sixteen separate example-evidence records (eight
+preserved, eight new) support them. No complete project narrative exists:
+scenario/conflict/evolution/resolution fields remain null or Missing.
 
-A complete Two Architects Disagree narrative is Found in shared examples.
-It is a format demonstration; project adoption and authority are Unresolved.
-It is not counted as a completed Lattice story.
+The LRV-S10 results directory exists under
+`tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/`, but no
+corresponding AUTHORITY record was found in Chorais; the governance outcome of
+that run is **Unknown**. The stories are recorded as observed-case Candidates,
+not complete narratives or ratified case studies.
 
-Safe use: retain title evidence, fixtures and illustrative examples with their
-provenance. Blocked: claiming project narrative readiness, adopting the shared
-story as canonical without source-owner evidence, or fabricating participant
-outcomes/lessons. Required story concept coverage and three stories per
-significant concept are not established.
+Safe use: retain title and example evidence with provenance; reference the LRV
+candidates as evidence-backed draft narratives.
+Blocked: claiming project narrative readiness, fabricating participant
+outcomes or lessons, or promoting stories without recorded authority.
+
+## Interview Readiness: MEDIUM
+
+Evidence: [interview candidates](./interview-candidates.json). Ninety-three
+records: the 72-record pass-02 baseline is preserved (no reclassifications;
+seven rationale updates) and 21 new `d3-` records cover WS-B..WS-E and LRV
+evidence. Gate D-WSFS holds WS-F/WS-S interview work until programme Authority
+starts those workstreams. Lifecycle gates: TOP capture complete (retired per
+D-TOP), TEN closed at Level 2 (retired per D-TEN), AUTH Open - Active Hold
+(D-HOLD), SIG Active (D-SIG).
+
+Safe use: docs-interview can operate over the prioritised, gate-respecting
+candidate set.
+Blocked: no interviews were executed this pass; the `d3-` records have not
+been reconciled into candidate programmes; the eight Missing definitions
+still require source-owner decisions, most critically protected Topology and
+Tension.
 
 ## Reference Readiness: HIGH
 
 Evidence: [reference inventory](./discovered-reference-surfaces.json).
-Twenty-five bounded surfaces include build/module context, CLIs, provider
-configuration, internal APIs, schema/register families, local integration,
-tests and architecture lineage. Forty-three generated record classes are
-inventoried; FABRIC-FF-A remains excluded/deferred.
+Forty-three bounded surfaces (25 preserved, 4 updated, 18 new): 39 Implemented
+and 4 Recorded. Re-evaluation/lifecycle execution flipped from Unknown to
+**Implemented (demonstration CLIs)**. New surfaces cover behaviour dispatch,
+understanding generation, evolution/lifecycle machinery, governance decision
+execution, confidence family registry, fidelity checks, structural absence,
+operator craft and LRV.
 
-Safe use: evidence-grounded current command/internal API/provider reference
-planning, preserving documented errors and capability boundaries. Internal
-Go APIs must not be described as a public SDK. Implementation found does
-not mean freshly tested or certified.
-
-Not COMPLETE: seven categories remain unestablished or Deferred, including
-public REST/SDK/event delivery, complete production deployment,
-re-evaluation execution, remote/distributed runtime and provider
-update/delete/index/pagination. Live PostgreSQL certification was not run.
-No standalone shared Reference schema was supplied.
+Not COMPLETE: nine categories remain unestablished — seven Unknown or
+Deferred (public REST/HTTP API, public SDK, webhooks/public event API,
+production deployment guide, remote/distributed/mesh runtime,
+provider update/delete/index/pagination/multi-record transactions, and
+related deferred items) plus **WS-F (Services & Surfaces) and WS-S
+(Security / Identity / Trust), recorded Not Started (Future Direction)** per
+programme Authority. Live PostgreSQL certification was not run. Internal Go
+APIs are not a public SDK, and Implemented is not fresh certification.
 
 ## Graph Readiness: LOW
 
 Evidence: [explicit relationships and concepts](./discovered-concepts.json),
-[constraints/model distinctions](./design-concerns-summary.json).
-Nine explicit source statements have source/target/type/confidence/evidence.
-These can be preserved without reinterpreting source meaning.
+[constraints](./design-concerns-summary.json). The nine explicit
+source-backed relationships are unchanged. The larger concept inventory
+improves potential node coverage but does not add confirmed typed edges.
 
-Inventory `related`/audience associations are not confirmed typed edges.
-Stable discovery IDs and shared-format `canonical_id` equivalents are
-provided without creating nodes or promoting lifecycle status. The shared
-contract's required categories and the enum's additional audience category
-are recorded distinctly; no graph-model reconciliation is claimed.
+Safe use: retain the bounded evidence subset and its explicit relationships;
+prepare node material for the 58 concepts.
+Blocked: calling a full graph complete or valid. Missing definitions, journey
+adoption/stage coverage, story completeness, degree >= 3 and absence of
+orphans are not established. Inventory `related` associations are not typed
+edges. No graph validation was performed by discovery.
 
-Safe use: retain a bounded evidence subset and its explicit relationships.
-Blocked: calling a full graph complete or valid. Missing definitions,
-pattern structure, journey/story coverage, degree >= 3 and absence of
-orphans are not established. Single-node schemas do not make incomplete
-discovery records complete content. No graph/navigation/coverage artifact
-was produced, and no graph validation was performed.
+## Documentation Generation Readiness: MEDIUM
 
-## Documentation Generation Readiness: LOW
+Evidence: the seven inventories plus the evidence register provide
+substantially more complete material than pass 02: 50 Recorded concepts with
+definitions, 16 Recorded patterns, 11 technical journeys, 43 reference
+surfaces (39 Implemented) and 72 direct excerpts. The existing DOCS-V1
+generation pipeline can produce bounded, evidence-backed pages from this
+material with explicit Candidate/Partial/pending states.
 
-Evidence: the seven inventories provide useful source material, especially
-for bounded technical reference. They do not provide an accepted semantic
-graph, complete canonical concept packages, complete patterns, audience
-journeys or project story coverage.
+Blocked: full standalone documentation generation. The eight Missing
+definitions, zero complete narratives, absent adoption journeys and nine
+explicitly unestablished reference categories mean a complete documentation
+set would still be placeholder-heavy. Generated content must remain a
+projection of evidence, not authority, and must not claim WS-F, WS-S, mesh or
+server capability.
 
-Safe use: generation preparation and gap triage only.
-Blocked: full documentation generation, schema-shaped placeholder content,
-new meanings/outcomes or automatic adoption of illustrative examples.
-Resolve the remaining source-root reference and preserve generated/custom/
-root ownership before a later, separately authorised generation operation.
+## Publication Readiness: LOW
 
-## Publication Readiness: NONE
+Evidence: `website/lattice/generated/` exists from earlier generation passes;
+the pipeline is reproducible and owned-paths-only. Refreshed regeneration with
+the pass-03 overlay, validation, navigation checks and publication evidence
+are pending and are separate operations.
 
-Evidence: the requested website root exists as a Chorais-labelled Just the
-Docs site; no Lattice subtree exists. Appendix E defines future generated
-and human-owned custom roots, not proof of published pages.
-
-Blocked: publication. Generated content, graph/navigation validity,
-semantic truthfulness validation, useful audience coverage, meaningful
-relationships, story/journey coverage and publication artifacts are Missing
-or unverified. No website build, downstream validation or deployment was
-performed. Theme completeness is not publication readiness.
+Blocked: publication approval. Content must be regenerated from the refreshed
+inventories, validated for truthfulness (especially the WS-F/WS-S Future
+Direction posture and the Candidate story states), and accompanied by
+generation artifacts before any publication claim.
 
 ## Recommended Next Activity
 
-Perform a targeted **source-owner documentation audit**, using this evidence
-package to:
-
-1. Resolve the residual `design-concerns/lattice/` reference at invariant
-   line 41 without silently rewriting authority.
-2. Confirm how shared graph metadata, IDs/types and schema requirements are
-   applied to project content; keep illustrative examples non-authoritative.
-3. Resolve the eight Missing definitions, especially protected Topology and
-   Tension, through recorded source decisions rather than discovery inference.
-4. Record missing canonical concept packages, pattern topology/examples,
-   audience goals/mappings, adoption journeys and project story narratives
-   in authoritative source material.
-5. Resolve stale capability prose by milestone scope and retain precise
-   current implementation limits.
-
-After new source evidence or decisions are recorded, re-run discovery.
-Only then undertake full graph construction once the missing semantic,
-narrative and connectivity evidence permits it. A separately requested
-scoped evidence graph must retain all exclusions and must not be presented
-as full documentation readiness.
+1. Run the commissioned **source-owner documentation audit** (`DOCS-AUDIT-01`)
+   over this evidence package, including the longitudinal pass-02 -> pass-03
+   comparison.
+2. Regenerate the Lattice site from the refreshed inventories via the DOCS-V1
+   pipeline, with generated content in `website/lattice/generated/` only.
+3. Keep WS-F and WS-S recorded as **Not Started (Future Direction)** in all
+   generated content until programme Authority starts those workstreams.
+4. Route the eight Missing definitions (especially protected Topology and
+   Tension) and the LRV-S10 authority gap to docs-interview / recorded
+   source-owner decisions rather than discovery inference.
 
 ## Recommended Next Skill
 
-**`docs-audit`** for targeted evidence/authority gap assessment.
-This is a recommendation only; it was not executed.
-
-Subsequent conditional skills: `docs-discover` after source amendments,
-then `docs-graph` when sufficient evidence exists. Later generation,
-validation and publication remain separate operations.
+**`docs-audit`** (commissioned this cycle), then `docs-graph`/`docs-generate`
+within the separately authorised DOCS-V1 pipeline. These are recommendations;
+audit and generation were not executed by discovery.
 
 ## Blocked Activities
 
-- Full contract-compliant graph promotion while definitions, narratives
-  and meaningful degree/coverage evidence are Missing.
-- `docs-generate` before sufficient content and an accepted semantic graph.
-- `docs-validate` as a substitute for absent evidence or invented content.
-- `docs-publish` before validated content/navigation, audience usefulness
-  and publication evidence.
-- Source, governance or human-owned website mutation during discovery.
+- Full contract-compliant graph promotion while definitions, narratives and
+  meaningful degree/coverage evidence are Missing.
+- Claiming WS-F, WS-S, mesh, server, SDK or event-delivery capability in any
+  generated or published content.
+- `docs-publish` before validated regenerated content and publication
+  evidence.
+- Source, governance or human-owned website mutation during discovery (the
+  SIG evidence re-anchor is the sole recorded exception and is documented).
 
 ## Assessment limitations
 
-Found means source evidence exists, not fresh runtime verification.
-Unknown/Missing/Unresolved states are explicit, and Candidate records are
-not canonical lifecycle acts. This report reports readiness; it does not
-perform any authority act or execute another documentation skill.
+Found means source evidence exists, not fresh runtime verification. Unknown/
+Missing/Unresolved states are explicit, and Candidate records are not
+canonical lifecycle acts. This report reports readiness; it does not perform
+any authority act or execute another documentation skill.

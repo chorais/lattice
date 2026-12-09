@@ -1,0 +1,102 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Hospital comparison of record: across the region's two referral hospitals, Healthtown General shows the lower overall post-operative mortality rate, and the and the board cites it as the safer hospital. Within every age subgroup — young, middle, elderly — Healthtown General shows the higher mortality rate. The aggregate advantage arises because Healthtown receives the far larger share of low-risk cases; the record carries both the aggregate claim and its own subgroup contradiction without the two being reconciled.",
+"reference": {
+"identifier": "asrt-lrv-r4",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Contradiction, preserved without reconciliation (ADDENDUM-01 evidence class): the hospital record R4 asserts both that Healthtown General is the safer hospital (aggregate) and that Healthtown General has the higher mortality in every age subgroup (partition). The two assertions are parts of the same record and cannot both hold as stated — the conflict is internal to the evidence itself, driven by the case-mix difference the record carries. Both are recorded side by side without resolution, and the runtime selects neither the aggregate nor the partition as the true reading.",
+"reference": {
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "the board's belief B1 asserts the programme works; the independent replication E1 finds no significant effect within its measured bounds. The two cannot both stand as accounts of the programme's effect. Both are recorded side by side — the belief as the operator's position, the replication as the independent evidence — and the conflict remains visible; the runtime detects, records, explains and escalates it, and no reconciliation or verdict is forced by this corpus.",
+"reference": {
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "the board's previously accepted belief in the programme's effect (B1) — new evidence arriving against a settled conviction. The conflict between the replication and the belief is recorded side by side and escalated for governance reviewability; the runtime neither dissolves the belief to accommodate the evidence nor dismisses the evidence to preserve the belief.",
+"reference": {
+"identifier": "asrt-lrv-d3",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of a referral-physician, focusing on the decision-making conflicts inherent in hospital selection and programme efficacy. I interpreted the internal contradictions in hospital mortality data and the external conflict between board belief and independent replication. I did not interpret the survey bias or measurement drift (R1, R2, R5) as they, while contributing to the programme's overall disagreement, do not directly drive the physician's primary decision problem regarding patient referral safety or the immediate clinical tension of the hospital record.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0,
+1
+],
+"ordinal": 0,
+"statement": "The hospital record contains an unresolvable internal conflict between aggregate mortality rates and subgroup mortality rates due to case-mix differences."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+2,
+3
+],
+"ordinal": 1,
+"statement": "The programme's effectiveness is contested by a direct conflict between the board's established belief and independent replication results."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The hospital record presents a decision-making paradox where Healthtown General appears safer in aggregate but riskier in every specific age subgroup.",
+"status_recommendation": "Hold"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+2
+],
+"ordinal": 1,
+"statement": "The validity of the programme's impact is undermined by the lack of reconciliation between operator belief and independent evidence.",
+"status_recommendation": "Adopt"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The internal contradiction in the hospital record is explicitly identified as a conflict between aggregate and partition claims.",
+"subject_evidence_ordinal": 0,
+"type": "Supports"
+},
+{
+"object_evidence_ordinal": 3,
+"ordinal": 1,
+"statement": "The conflict between the board's belief and the replication is characterized as new evidence arriving against a settled conviction.",
+"subject_evidence_ordinal": 2,
+"type": "Supports"
+}
+],
+"reasoning_trace": [
+"Identified the physician's decision problem as the primary interpretive driver.",
+"Analyzed the hospital mortality record (R4) for its impact on referral safety decisions.",
+"Evaluated the tension between aggregate and subgroup data as a structural contradiction in the evidence.",
+"Examined the conflict between the board's belief (B1) and the replication (E1) as a secondary driver of disagreement.",
+"Synthesized the findings to explain the disagreement as a product of unreconciled, competing evidence streams."
+],
+"schema_version": "ur-1",
+"summary": "The disagreement in programme assessments arises from two distinct, unreconciled conflicts: first, an internal structural contradiction in hospital mortality data where aggregate safety claims are negated by subgroup-specific risks, complicating referral decisions; and second, a fundamental clash between the programme board's established belief in efficacy and the null results provided by independent replication. These conflicts are preserved within the estate without resolution, leaving the physician with competing, equally documented accounts of both hospital safety and programme utility."
+}

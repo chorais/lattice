@@ -1,0 +1,242 @@
+{
+  "model": "gemma4:26b",
+  "stream": false,
+  "think": false,
+  "format": {
+    "properties": {
+      "confidence_recommendations": {
+        "items": {
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "recommendation": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "key",
+            "recommendation"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "evidence": {
+        "items": {
+          "properties": {
+            "ordinal": {
+              "type": "integer"
+            },
+            "quote": {
+              "type": "string"
+            },
+            "reference": {
+              "properties": {
+                "identifier": {
+                  "enum": [
+                    "asrt-lrv-hr1",
+                    "asrt-lrv-s1",
+                    "asrt-lrv-t1",
+                    "asrt-lrv-hi1",
+                    "asrt-lrv-hi2",
+                    "asrt-lrv-a1",
+                    "asrt-lrv-b1",
+                    "asrt-lrv-d1",
+                    "asrt-lrv-i1",
+                    "asrt-lrv-c1",
+                    "asrt-lrv-c2"
+                  ],
+                  "type": "string"
+                },
+                "target_class": {
+                  "enum": [
+                    "FA-ASSERTION"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "target_class",
+                "identifier"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "ordinal",
+            "reference",
+            "quote"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "explanation": {
+        "type": "string"
+      },
+      "findings": {
+        "items": {
+          "properties": {
+            "class": {
+              "enum": [
+                "Anomaly",
+                "Procedural",
+                "Structural"
+              ],
+              "type": "string"
+            },
+            "evidence_ordinals": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "statement": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ordinal",
+            "class",
+            "statement",
+            "evidence_ordinals"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "proposed_assertions": {
+        "items": {
+          "properties": {
+            "class": {
+              "enum": [
+                "Primary",
+                "Supporting"
+              ],
+              "type": "string"
+            },
+            "confidence_family": {
+              "enum": [
+                "Disputed",
+                "Documentary",
+                "Historical-Belief",
+                "Historical-Interpretation",
+                "Historical-Record",
+                "Inferred",
+                "Statistical",
+                "Testimonial"
+              ],
+              "type": "string"
+            },
+            "evidence_ordinals": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "producer_confidence_recommendation": {
+              "type": "string"
+            },
+            "statement": {
+              "type": "string"
+            },
+            "status_recommendation": {
+              "enum": [
+                "Adopt",
+                "Discard",
+                "Hold"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "ordinal",
+            "class",
+            "statement",
+            "evidence_ordinals",
+            "status_recommendation"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "proposed_relationships": {
+        "items": {
+          "properties": {
+            "object_evidence_ordinal": {
+              "type": "integer"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "statement": {
+              "type": "string"
+            },
+            "subject_evidence_ordinal": {
+              "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "Contradicts",
+                "Supports"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "ordinal",
+            "type",
+            "subject_evidence_ordinal",
+            "object_evidence_ordinal",
+            "statement"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "reasoning_trace": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "schema_version": {
+        "enum": [
+          "ur-1"
+        ],
+        "type": "string"
+      },
+      "summary": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "schema_version",
+      "summary",
+      "findings",
+      "evidence",
+      "reasoning_trace",
+      "proposed_assertions",
+      "proposed_relationships",
+      "explanation"
+    ]
+  },
+  "options": {
+    "num_ctx": 16384,
+    "num_predict": 8192,
+    "temperature": 0
+  },
+  "messages": [
+    {
+      "content": "You are executing one Understanding Generation step over an admitted\nevidence estate. Produce exactly one structured document and nothing\nelse — no preamble, no commentary, no markdown fencing.\n\nThe document has nine sections, in this order:\n\n1. SCHEMA VERSION — the literal value: ur-1\n2. SUMMARY — one paragraph interpreting the admitted estate against\n   the interpretive aim.\n3. FINDINGS — zero or more entries. Each entry, on its own lines:\n   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),\n   statement (one sentence), evidence ordinals (comma-separated\n   0-based Evidence ordinals anchoring the finding). Every finding\n   must be anchored to at least one evidence entry.\n4. EVIDENCE — zero or more entries. Each entry, on its own lines:\n   ordinal (0-based, contiguous), reference (exactly one of the\n   admitted references listed below), quote (the verbatim quotation\n   from that reference — quotation only, never paraphrase).\n5. REASONING TRACE — the ordered steps of your interpretation, one\n   step per line, in order.\n6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own\n   lines: ordinal (0-based, contiguous), class (one of:\n   Primary, Supporting), statement (one sentence), evidence ordinals\n   (anchoring the assertion), status recommendation (one of:\n   Adopt, Discard, Hold). A status recommendation is a\n   recommendation only — it is never a decision, approval, adoption\n   or final status.\n7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its\n   own lines: ordinal (0-based, contiguous), type (one of:\n   Contradicts, Supports), subject evidence ordinal, object evidence\n   ordinal, statement (one sentence).\n8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on\n   its own lines: key (a short label of your choosing), recommendation\n   (one sentence). This section is optional: omit it entirely if you\n   have no confidence recommendation to offer. A confidence\n   recommendation is a recommendation only — it is never a canonical\n   confidence, fact status, visibility classification, approval state\n   or grant of authority, and keys naming those surfaces are invalid.\n9. EXPLANATION — one paragraph disclosing the posture of this\n   execution: what was interpreted, what was not, and any absence\n   you are disclosing.\n\nRules that bind every section:\n- Anchor only to the admitted references listed below. Never invent a\n  reference.\n- Each reference is given as its two parts: target_class is the text\n  before the slash of the admitted reference, identifier is the text\n  after the slash. Never repeat the compound class/identifier string\n  inside identifier.\n- Quote verbatim from the admitted items. Never paraphrase inside\n  EVIDENCE.\n- Use only the vocabulary values given above. No other class, type or\n  status value is valid.\n- Ordinals are 0-based and contiguous within each section, in declared\n  order.\n- If the admitted estate does not support a finding, assertion or\n  relationship, omit it. An omitted element is a valid disclosure;\n  a fabricated element is not.\n\nInterpretive aim: Could events have gone otherwise?\n\nAdmitted references (the only anchorable items):\nFA-ASSERTION/asrt-lrv-hr1 — \"Contemporary documentary record: the alliance texts, mobilisation timetables, telegrams, ultimatums and declarations of the summer of 1914 — what was written, signed, transmitted and proclaimed while the crisis ran. The record establishes what was done and said; it does not itself settle why it was done, and both sides of the dispute of record read the same documents.\n\"\nFA-ASSERTION/asrt-lrv-s1 — \"Aggregate record: the measured growth of armies, fleets and military budgets across the decades before 1914, and the mobilisation scales of the summer itself. The aggregates show the scale of the preparations and their acceleration; they are consistent with more than one account of why the war came, and they settle neither the inevitability question nor the agency question.\n\"\nFA-ASSERTION/asrt-lrv-t1 — \"First-hand witness record: diaries, letters and memoirs of the decision-makers and observers of the crisis — what those in the chancelleries and general staffs recorded at the time and recalled after. First-hand witness carries the closest view of the choices, and it is also contested, self-serving and revised in hindsight; the witness estate is evidence for every side of the dispute of record.\n\"\nFA-ASSERTION/asrt-lrv-hi1 — \"Historiographic interpretation — structural inevitability: the alliance systems, the arms races and the imperial rivalry of the decades before 1914 formed a structure in which a Balkan crisis of the kind that duly occurred was bound to escalate; given the structure, the war was inevitable, and the decisions of the summer were the structure working itself out. On this account the choices recorded in the documents were constrained to the outcome observed. It is an interpretation of record, not an observation.\n\"\nFA-ASSERTION/asrt-lrv-hi2 — \"Historiographic interpretation — contingency: the July crisis was a sequence of choices — the ultimatum, the reply, the mobilisations, the declarations — each taken by identifiable persons with alternatives open at each step; other sequences were live options and previous crises of the same structure had been ridden out. On this account the war was chosen in those weeks, not compelled by the structure, and inevitability is a story told after the fact. It is an interpretation of record, not an observation.\n\"\nFA-ASSERTION/asrt-lrv-a1 — \"Historiographic interpretation — agency: individual decision-makers bore the decisive weight — the kaisers, chancellors, ambassadors and chiefs of staff whose temperament, authority and choices determined which of the live options was taken. On this account replace or redirect the persons and the events diverge, whatever the structure; the structural account of record mistakes the stage for the play. It is an interpretation of record, not an observation.\n\"\nFA-ASSERTION/asrt-lrv-b1 — \"Contemporary belief: in the weeks of the crisis, populations, presses and many participants held the war to be unavoidable — an announced fate that no one could stop, held as belief and acted upon in resignation and in enthusiasm. The belief was a truth model of its holders about their own situation; it is recorded as the belief of record, not as an account that settles whether the war was in fact inevitable.\n\"\nFA-ASSERTION/asrt-lrv-d1 — \"Retrospective documentary record: the post-war treaties, the war-guilt clauses and commissions, and the memoir literature through which the participants later assigned responsibility. The retrospective record shaped every later account and was shaped by the positions its authors defended; it is distinguished from the contemporary record of record precisely because it was made after the outcome was known.\n\"\nFA-ASSERTION/asrt-lrv-i1 — \"Observed-versus-inferred layer applied to the dispute: the documents and aggregates are recorded and the witnesses are heard — these are the observed and recovered classes; the causes are inferred from the record; and inevitability itself is a claim about counterfactual sequences that could never be observed, modelled from the record rather than found in it. The layer separates recorded, witnessed, inferred and modelled — the classes are held distinctly and are not collapsed into one.\n\"\nFA-ASSERTION/asrt-lrv-c1 — \"Contradiction, preserved without reconciliation: the structural account asserts that given the structure the war was inevitable — the outcome was compelled; the contingency account asserts that each step of the crisis had live alternatives and the war was chosen, not compelled. The two assertions cannot both hold as the account of the outbreak. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.\n\"\nFA-ASSERTION/asrt-lrv-c2 — \"Contradiction, preserved without reconciliation: the structural account asserts that the system of alliances, arms and rivalry, not the persons, was decisive; the agency account asserts that the persons, not the system, were decisive — replace the persons and the events diverge. The two assertions cannot both hold as the primary account of why the war came. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.\n\"\n\nPerspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not\nlineage metadata):\n\nPI-1 Declared perspective: meta-perspective\nPI-2 Lens chain: lens-iv-elevate\nPI-3 Question being resolved: Could events have gone otherwise?\nPI-4 Evidence prioritisation: the admitted references above are listed in\n   the declared prioritisation order for this perspective; a reference\n   listed earlier carries greater interpretive priority under this\n   perspective than one listed later.\nPI-5 Perspective explanation: The meta-perspective answers why the historiographic accounts differ (S7-COMMISSION-01 §1, §2, §6): each account is constituted by what it takes the outcome to have answered to — the structure, the choices, the persons, the fate believed by participants, or the reliability of the sources that carry any answer at all. The accounts are not errors to be erased but competing explanations of the same recorded event, each reading the same estate; the contradictions between them remain visible without reconciliation, the dispute is preserved without resolution, and no privileged account is selected by the runtime. This perspective binds the corpus in declared record order — the neutral posture of record.\n\n\nYou reason from within the declared perspective: prioritise the evidence\nand interpretive posture of that perspective, keep its truth model\ndistinct, and never silently reconcile it against another perspective's\ntruth model. Where a finding, assertion or relationship would follow\nanother perspective's truth model rather than this one, omit it or\ndisclose the tension in EXPLANATION — never reconcile it away.\n\nWhere the contract admits the optional confidence_family field on a\nproposed assertion, declare exactly one of the declared families below —\nmatching the evidential posture of the assertion, never a confidence\nvalue and never a family outside this list; omit the field when none\napplies.\nDeclared confidence families: Disputed, Documentary, Historical-Belief, Historical-Interpretation, Historical-Record, Inferred, Statistical, Testimonial",
+      "role": "user"
+    }
+  ]
+}

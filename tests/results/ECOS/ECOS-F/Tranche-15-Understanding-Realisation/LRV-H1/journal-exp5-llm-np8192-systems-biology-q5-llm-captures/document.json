@@ -1,0 +1,108 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Humoral theory asserts that disease is caused by an imbalance of the four humours; germ theory asserts that disease is caused by microorganisms. The two assertions cannot both hold as accounts of the primary cause of disease.",
+"reference": {
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Miasma theory asserts that disease is caused by bad air arising from decaying matter; germ theory asserts that disease is caused by microorganisms. The two assertions assign disease incompatible causes — the corrupted air itself, or agents carried through it.",
+"reference": {
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "Germ theory: disease is caused by microorganisms — bacteria, viruses and other pathogens — observed by microscopy, isolated in culture and tested against specific diseases by Koch's postulates.",
+"reference": {
+"identifier": "asrt-lrv-k1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "Humoral theory: disease is caused by an imbalance of the four humours — blood, phlegm, yellow bile and black bile.",
+"reference": {
+"identifier": "asrt-lrv-b1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "Miasma theory: disease is caused by bad air — miasma arising from decaying organic matter, swamps, refuse and unwholesome seasons.",
+"reference": {
+"identifier": "asrt-lrv-b2",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate to identify direct contradictions between the proposed causes of disease (Germ Theory, Humoral Theory, and Miasma Theory) as requested by the interpretive aim. I did not interpret the validity of the historical theories themselves, only the documented contradictions between them. I did not address the systems-biology model as a contradiction to the others, but rather as the lens through which the contradictions are observed as preserved historical conflicts.",
+"findings": [
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The primary cause of disease asserted by humoral theory is incompatible with the primary cause asserted by germ theory."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "The primary cause of disease asserted by miasma theory is incompatible with the primary cause asserted by germ theory."
+}
+],
+"proposed_assertions": [
+{
+"class": "Supporting",
+"evidence_ordinals": [
+3
+],
+"ordinal": 0,
+"statement": "Humoral theory identifies disease as an imbalance of specific bodily fluids.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+4
+],
+"ordinal": 1,
+"statement": "Miasma theory identifies disease as arising from environmental decay and bad air.",
+"status_recommendation": "Adopt"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 2,
+"ordinal": 0,
+"statement": "The cause of disease in humoral theory contradicts the cause of disease in germ theory.",
+"subject_evidence_ordinal": 3,
+"type": "Contradicts"
+},
+{
+"object_evidence_ordinal": 2,
+"ordinal": 1,
+"statement": "The cause of disease in miasma theory contradicts the cause of disease in germ theory.",
+"subject_evidence_ordinal": 4,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the proposed causes of disease within the evidence: Germ Theory (microorganisms), Humoral Theory (humoral imbalance), and Miasma Theory (bad air).",
+"Compare the mechanism of Germ Theory against Humoral Theory to identify direct contradictions in primary cause.",
+"Compare the mechanism of Germ Theory against Miasma Theory to identify direct contradictions in primary cause.",
+"Verify that all findings and relationships are anchored to the provided evidence ordinals.",
+"Ensure the systems-biology perspective is maintained by treating historical theories as recorded conflicts rather than reconciled truths."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate contains explicit evidence of fundamental contradictions between the primary causes of disease proposed by germ theory, humoral theory, and miasma theory. While germ theory identifies microorganisms as the causative agent, humoral theory attributes disease to bodily imbalances, and miasma theory attributes it to environmental corruption; the evidence confirms these assertions are mutually exclusive as accounts of primary causation."
+}

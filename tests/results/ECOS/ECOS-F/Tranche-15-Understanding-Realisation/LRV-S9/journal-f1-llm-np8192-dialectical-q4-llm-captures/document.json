@@ -1,0 +1,72 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Both classes of valley show year-to-year variation with overlapping ranges; no treated/untreated divergence in yield is observed in the recorded estate, and no measurement in the record distinguishes treated from untreated hives at the recorded precision.",
+"reference": {
+"identifier": "asrt-lrv-e1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "a two-season randomised trial comparing treated and untreated fields found no significant difference in hive loss within the trial's measured bounds.",
+"reference": {
+"identifier": "asrt-lrv-e2",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through a dialectical lens, focusing on the tension between the campaign claims (theses/antitheses) and the measured estate (the material record). I interpreted the lack of divergence in the measured estate (E1, E2) against the causal claims (S4) and the contradictory stances of the campaigns (C2, D1). I did not interpret the truth of the fallacious arguments themselves, only their presence and their relationship to the recorded measurements. I did not attempt to reconcile the contradictions (C1, C2) as per the dialectical instruction to preserve the exchange without forced synthesis.",
+"findings": [
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+0,
+1
+],
+"ordinal": 0,
+"statement": "The measured estate shows no statistically significant divergence or distinction between treated and untreated populations regarding yield or hive loss."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0,
+1
+],
+"ordinal": 0,
+"statement": "The measured evidence fails to support the causal claim that Verdanol introduction led to a fall in honey yields.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+0,
+1
+],
+"ordinal": 1,
+"statement": "The recorded data in the trial and field observations lacks the precision to distinguish the effects of Verdanol from natural variation.",
+"status_recommendation": "Hold"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The claim of causal impact in S4 is contradicted by the null findings in the controlled trial.",
+"subject_evidence_ordinal": 2,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the measured estate (E1, E2) as the material baseline for the controversy.",
+"Compare the claims of the prohibition campaign (S1, S3, S4) against the recorded observations in E1 and E2.",
+"Identify the contradiction between the causal claim in S4 and the lack of divergence in E1/E2.",
+"Evaluate the tension between the campaign's rhetorical moves and the empirical constraints of the trial record.",
+"Assess the structural contradictions (C1, C2, D1) as preserved elements of the dialectical exchange."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate presents a live dialectical conflict where the prohibition and opposition campaigns advance competing, fallacy-laden theses that are fundamentally unmoored from the measured evidence. While the campaigns utilize ad hominem, strawman, and false cause fallacies to drive their respective agendas, the measured estate (E1, E2) provides a neutral, null-result baseline that shows no significant difference between treated and untreated environments. The estate does not resolve the ideological clash between the campaigns but instead preserves the structural contradictions and the tension between rhetorical assertion and empirical observation."
+}

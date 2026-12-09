@@ -1,0 +1,73 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "A model generates evidence about what cannot be directly observed by representing what can — the evidence is modelled, and its class is solely declared rather than passed off as observation; the layer of record keeps modelled evidence distinct from observed and measured",
+"reference": {"identifier": "asrt-lrv-m1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "The layer separates observed, measured, modelled and inferred evidence — the four classes are held distinctly, no class is promoted into another without lawful process, and the distinction between what the evidence is and what it is evidence of is exactly the gap between the classes.",
+"reference": {"identifier": "asrt-lrv-i1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "observation underdetermines its causes, and the inference from what is seen to what it evidences is a further step, not part of the seeing.",
+"reference": {"identifier": "asrt-lrv-o1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "The same evidence supports competing claims — evidence underdetermines its explanations, and the choice between them is made by the surrounding web of belief, not by the evidence alone.",
+"reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interprets the admitted estate through the theoretical perspective (PI-1), focusing on the structural gap between evidence and the claims it supports. I have interpreted the mechanics of evidence classification and the principle of underdetermination. I have not interpreted the specific truth-value of any individual claim, only the structural relationship between evidence and explanation. No tension with other perspectives was identified as the evidence provided is inherently structural/theoretical.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [1],
+"ordinal": 0,
+"statement": "The evidential architecture maintains a strict separation between the nature of the evidence and the claims it supports."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [2, 3],
+"ordinal": 1,
+"statement": "Evidence possesses an inherent capacity to support multiple, mutually exclusive explanations due to the principle of underdetermination."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [0],
+"ordinal": 0,
+"statement": "Modelled evidence serves as a proxy for unobservable phenomena by representing observable data.",
+"status_recommendation": "Adopt",
+"confidence_family": "Modelled"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [1],
+"ordinal": 1,
+"statement": "The classification of evidence into observed, measured, modelled, and inferred is a necessary boundary for maintaining the integrity of the record.",
+"status_recommendation": "Adopt"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 3,
+"ordinal": 0,
+"statement": "The gap between evidence and its cause is bridged by the web of belief rather than the evidence itself.",
+"subject_evidence_ordinal": 2,
+"type": "Supports"
+}
+],
+"reasoning_trace": [
+"Identify the primary interpretive aim: determining how evidence supports a claim.",
+"Apply the theoretical perspective (PI-5) to prioritize the distinction between evidence classes and the concept of underdetermination.",
+"Analyze the relationship between the observed/measured/modelled classes and the inferential step.",
+"Synthesize the finding that evidence underdetermines its causes, necessitating an explanatory web of belief."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate establishes that evidence supports a claim through a structured, multi-layered process where the evidence itself is distinct from the explanation it provides. Under a theoretical lens, the strength of a claim is not found in the 'vividness' of the evidence, but in the integrity of the classes (observed, measured, modelled, inferred) and the stability of the explanatory web that resolves the inherent underdetermination of the evidence. Support is achieved when the transition from evidence to inference follows established, lawful processes that preserve the distinction between what is recorded and what is inferred."
+}

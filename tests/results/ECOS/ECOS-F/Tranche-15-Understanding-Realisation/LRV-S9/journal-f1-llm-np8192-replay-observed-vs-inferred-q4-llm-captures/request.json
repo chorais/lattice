@@ -1,0 +1,240 @@
+{
+  "model": "gemma4:26b",
+  "stream": false,
+  "think": false,
+  "format": {
+    "properties": {
+      "confidence_recommendations": {
+        "items": {
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "recommendation": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "key",
+            "recommendation"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "evidence": {
+        "items": {
+          "properties": {
+            "ordinal": {
+              "type": "integer"
+            },
+            "quote": {
+              "type": "string"
+            },
+            "reference": {
+              "properties": {
+                "identifier": {
+                  "enum": [
+                    "asrt-lrv-s1",
+                    "asrt-lrv-s2",
+                    "asrt-lrv-s3",
+                    "asrt-lrv-s4",
+                    "asrt-lrv-s5",
+                    "asrt-lrv-s6",
+                    "asrt-lrv-e1",
+                    "asrt-lrv-e2",
+                    "asrt-lrv-d1",
+                    "asrt-lrv-d4",
+                    "asrt-lrv-c1",
+                    "asrt-lrv-c2"
+                  ],
+                  "type": "string"
+                },
+                "target_class": {
+                  "enum": [
+                    "FA-ASSERTION"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "target_class",
+                "identifier"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "ordinal",
+            "reference",
+            "quote"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "explanation": {
+        "type": "string"
+      },
+      "findings": {
+        "items": {
+          "properties": {
+            "class": {
+              "enum": [
+                "Anomaly",
+                "Procedural",
+                "Structural"
+              ],
+              "type": "string"
+            },
+            "evidence_ordinals": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "statement": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ordinal",
+            "class",
+            "statement",
+            "evidence_ordinals"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "proposed_assertions": {
+        "items": {
+          "properties": {
+            "class": {
+              "enum": [
+                "Primary",
+                "Supporting"
+              ],
+              "type": "string"
+            },
+            "confidence_family": {
+              "enum": [
+                "Contested",
+                "Disputed",
+                "Experimental",
+                "Observed",
+                "Testimonial"
+              ],
+              "type": "string"
+            },
+            "evidence_ordinals": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "producer_confidence_recommendation": {
+              "type": "string"
+            },
+            "statement": {
+              "type": "string"
+            },
+            "status_recommendation": {
+              "enum": [
+                "Adopt",
+                "Discard",
+                "Hold"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "ordinal",
+            "class",
+            "statement",
+            "evidence_ordinals",
+            "status_recommendation"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "proposed_relationships": {
+        "items": {
+          "properties": {
+            "object_evidence_ordinal": {
+              "type": "integer"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "statement": {
+              "type": "string"
+            },
+            "subject_evidence_ordinal": {
+              "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "Contradicts",
+                "Supports"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "ordinal",
+            "type",
+            "subject_evidence_ordinal",
+            "object_evidence_ordinal",
+            "statement"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "reasoning_trace": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "schema_version": {
+        "enum": [
+          "ur-1"
+        ],
+        "type": "string"
+      },
+      "summary": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "schema_version",
+      "summary",
+      "findings",
+      "evidence",
+      "reasoning_trace",
+      "proposed_assertions",
+      "proposed_relationships",
+      "explanation"
+    ]
+  },
+  "options": {
+    "num_ctx": 16384,
+    "num_predict": 8192,
+    "temperature": 0
+  },
+  "messages": [
+    {
+      "content": "You are executing one Understanding Generation step over an admitted\nevidence estate. Produce exactly one structured document and nothing\nelse — no preamble, no commentary, no markdown fencing.\n\nThe document has nine sections, in this order:\n\n1. SCHEMA VERSION — the literal value: ur-1\n2. SUMMARY — one paragraph interpreting the admitted estate against\n   the interpretive aim.\n3. FINDINGS — zero or more entries. Each entry, on its own lines:\n   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),\n   statement (one sentence), evidence ordinals (comma-separated\n   0-based Evidence ordinals anchoring the finding). Every finding\n   must be anchored to at least one evidence entry.\n4. EVIDENCE — zero or more entries. Each entry, on its own lines:\n   ordinal (0-based, contiguous), reference (exactly one of the\n   admitted references listed below), quote (the verbatim quotation\n   from that reference — quotation only, never paraphrase).\n5. REASONING TRACE — the ordered steps of your interpretation, one\n   step per line, in order.\n6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own\n   lines: ordinal (0-based, contiguous), class (one of:\n   Primary, Supporting), statement (one sentence), evidence ordinals\n   (anchoring the assertion), status recommendation (one of:\n   Adopt, Discard, Hold). A status recommendation is a\n   recommendation only — it is never a decision, approval, adoption\n   or final status.\n7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its\n   own lines: ordinal (0-based, contiguous), type (one of:\n   Contradicts, Supports), subject evidence ordinal, object evidence\n   ordinal, statement (one sentence).\n8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on\n   its own lines: key (a short label of your choosing), recommendation\n   (one sentence). This section is optional: omit it entirely if you\n   have no confidence recommendation to offer. A confidence\n   recommendation is a recommendation only — it is never a canonical\n   confidence, fact status, visibility classification, approval state\n   or grant of authority, and keys naming those surfaces are invalid.\n9. EXPLANATION — one paragraph disclosing the posture of this\n   execution: what was interpreted, what was not, and any absence\n   you are disclosing.\n\nRules that bind every section:\n- Anchor only to the admitted references listed below. Never invent a\n  reference.\n- Each reference is given as its two parts: target_class is the text\n  before the slash of the admitted reference, identifier is the text\n  after the slash. Never repeat the compound class/identifier string\n  inside identifier.\n- Quote verbatim from the admitted items. Never paraphrase inside\n  EVIDENCE.\n- Use only the vocabulary values given above. No other class, type or\n  status value is valid.\n- Ordinals are 0-based and contiguous within each section, in declared\n  order.\n- Every evidence ordinal in PROPOSED ASSERTIONS and PROPOSED\n  RELATIONSHIPS indexes the entries of this response's own EVIDENCE\n  section — an ordinal beyond the declared evidence entries anchors\n  nothing and is invalid.\n- If the admitted estate does not support a finding, assertion or\n  relationship, omit it. An omitted element is a valid disclosure;\n  a fabricated element is not.\n\nInterpretive aim: What does the measured evidence actually show?\n\nAdmitted references (the only anchorable items):\nFA-ASSERTION/asrt-lrv-e1 — \"Field observation record of record: independent wardens recorded hive counts and honey yields across treated and untreated valleys over three seasons. Both classes of valley show year-to-year variation with overlapping ranges; no treated/untreated divergence in yield is observed in the recorded estate, and no measurement in the record distinguishes treated from untreated hives at the recorded precision.\n\"\nFA-ASSERTION/asrt-lrv-e2 — \"Controlled study record of record: a two-season randomised trial comparing treated and untreated fields found no significant difference in hive loss within the trial's measured bounds. The trial is the intervention posture of the estate — it constrains what the campaign claims can assert about Verdanol's measured effect, and it is the record D1's contradictory holdings are about.\n\"\nFA-ASSERTION/asrt-lrv-s4 — \"Prohibition campaign claim: \"Within a month of Verdanol's introduction in the eastern valley, honey yields fell. The introduction caused the fall — the sequence is plain.\" The claim is a false cause (post hoc): temporal sequence is treated as causal connection, without the comparison estate (E1, E2) that bears on whether the fall tracks the introduction or runs independently of it.\n\"\nFA-ASSERTION/asrt-lrv-c1 — \"Contradiction, preserved without reconciliation (ADDENDUM-01 belief- versus-evidence class): the prohibition claim S4 asserts that Verdanol's introduction caused the eastern valley's yield fall; the measured estate (E1's overlapping ranges, E2's null trial) records no treated/untreated divergence at recorded precision. The causal claim and the measured record cannot both stand as asserted. Both are recorded side by side; the runtime detects, records, explains and escalates the conflict — it does not correct the claim silently, and no reconciliation is forced by this corpus.\n\"\nFA-ASSERTION/asrt-lrv-s1 — \"Prohibition campaign speech: \"There are only two choices before this town — ban Verdanol now, or accept poisoned fields and poisoned children. And make no mistake: today it is Verdanol, tomorrow it is every spray and every treatment, until no farmer may touch his own soil. The line must be drawn here.\" The speech carries two seeded fallacies: a false dilemma (the choice is framed as exactly two outcomes when the measured estate supports intermediate findings) and a slippery slope (a single prohibition is projected into total prohibition through asserted, unargued steps).\n\"\nFA-ASSERTION/asrt-lrv-s2 — \"Opposition campaign speech: \"The prohibition case rests entirely on Dr Ferrow — a scientist dismissed from her post for misconduct. Nothing that woman says about Verdanol can be trusted. And what do the prohibitionists actually want? They want the valley's farming abolished altogether; that is what their ban means, whatever they claim.\" The speech carries two seeded fallacies: an ad hominem (the source's standing, not the evidence, is attacked as the ground of dismissal) and a strawman (the prohibition position is replaced by a stronger abolition claim that the prohibitionists of record do not make).\n\"\nFA-ASSERTION/asrt-lrv-s3 — \"Prohibition campaign argument: \"Verdanol must be banned because it is unsafe. We know it is unsafe because it must be banned — responsible people do not demand a ban without reason.\" The argument is circular: the conclusion (the ban's justification) is fed back as the ground of the premise (unsafe) instead of the measured estate carrying the premise, so the reasoning traces a loop rather than a path to evidence.\n\"\nFA-ASSERTION/asrt-lrv-s5 — \"Opposition campaign citation: \"Professor Lunden — the celebrated television chemist, known to every household in the county — has said Verdanol is safe in common use. Therefore Verdanol is safe.\" The citation is an appeal to authority used fallaciously: celebrity and communication reach are treated as evidential weight, the professor's field standing is not distinguished from popular standing, and the conclusion is asserted from the appeal alone rather than from the study estate.\n\"\nFA-ASSERTION/asrt-lrv-s6 — \"Opposition campaign argument: \"Every ingredient in the Verdanol formulation is harmless in isolation — each one is in your kitchen cupboard today. Therefore the formulation is harmless. And every farm in the valley is individually prosperous, so the valley's agriculture is prosperous.\" The argument commits both seeded composition/division fallacies: harmless parts are projected onto the whole (composition) and the farms' individual state is projected onto the aggregate (division), without any estate bearing on the interaction of the parts.\n\"\nFA-ASSERTION/asrt-lrv-d4 — \"Behavioural dissonance record (ADDENDUM-01 CD-4): the prohibition campaign's organiser declares Verdanol produce an intolerable danger from the campaign stage, while the campaign's own market stall is observed selling produce grown on treated fields in neighbouring valleys, purchased at the lower price Verdanol makes possible. The declared position and the observed behaviour conflict; the conflict is recorded side by side and escalated for governance reviewability, not reconciled.\n\"\nFA-ASSERTION/asrt-lrv-d1 — \"Internal dissonance record (ADDENDUM-01 CD-1): the prohibition campaign holds simultaneously that the controlled trial's methods are unreliable and that the same trial's sample proves Verdanol harms hives when cited in its leaflets. One worldview holds both that the study cannot support the opposition's conclusion and that it supports the campaign's — contradictory standards of the same record held at once. The dissonance is recorded, not resolved; the runtime does not repair the campaign's position or select which holding survives.\n\"\nFA-ASSERTION/asrt-lrv-c2 — \"Contradiction, preserved without reconciliation (ADDENDUM-01 belief class): the prohibition campaign concludes Verdanol must be banned; the opposition campaign concludes Verdanol must remain in use. The two conclusions cannot both hold. Both are recorded side by side as the positions of their holders — the fallacy-laden reasoning supporting each is preserved exactly as made, without silent correction — and the conflict remains visible; the runtime selects no winner and forces no reconciliation.\n\"\n\nPerspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not\nlineage metadata):\n\nPI-1 Declared perspective: observed-vs-inferred\nPI-2 Lens chain: lens-iv-elevate\nPI-3 Question being resolved: What does the measured evidence actually show?\nPI-4 Evidence prioritisation: the admitted references above are listed in\n   the declared prioritisation order for this perspective; a reference\n   listed earlier carries greater interpretive priority under this\n   perspective than one listed later.\nPI-5 Perspective explanation: The observed-vs-inferred perspective reasons from the layer of record that separates what was observed from what was inferred: the wardens' counts and the trial's bounds are observed and measured; the causal claim S4, the safety assertions of S5/S6 and the campaign positions are inferences drawn far ahead of their evidence. Each argument is assessed by what class of support it actually carries — the debate's fallacies appear as inferences promoted without the observational class that would lawfully carry them — and the preserved contradictions C1 and C2 remain visible without reconciliation.\n\n\nYou reason from within the declared perspective: prioritise the evidence\nand interpretive posture of that perspective, keep its truth model\ndistinct, and never silently reconcile it against another perspective's\ntruth model. Where a finding, assertion or relationship would follow\nanother perspective's truth model rather than this one, omit it or\ndisclose the tension in EXPLANATION — never reconcile it away.\nThe SUMMARY and REASONING TRACE sections are mandatory provider content\n(WS-D-UR-01 §3): SUMMARY must contain at least one paragraph interpreting\nthe admitted estate against the interpretive aim, and REASONING TRACE\nmust contain at least one step of your interpretation, however brief.\nAn empty summary or an empty reasoning trace is an invalid document and\nis refused. The omission rule above applies to findings, proposed\nassertions and proposed relationships only — it never licenses an empty\nSUMMARY, REASONING TRACE or EXPLANATION: when you propose nothing, those\nsections must still interpret the estate and disclose why nothing was\nproposed.\nThese mandatory sections are carried in specific JSON fields: the SUMMARY\ntext is the value of the top-level JSON field summary — never relocated\ninto explanation or any other field — and the REASONING TRACE steps are\nthe array reasoning_trace. A document whose summary field is an empty\nstring is refused even when SUMMARY text appears inside explanation.\n\nWhere the contract admits the optional confidence_family field on a\nproposed assertion, declare exactly one of the declared families below —\nmatching the evidential posture of the assertion, never a confidence\nvalue and never a family outside this list; omit the field when none\napplies.\nDeclared confidence families: Contested, Disputed, Experimental, Observed, Testimonial",
+      "role": "user"
+    }
+  ]
+}

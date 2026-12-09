@@ -2,10 +2,11 @@
   "schema_version": 1,
   "project": "lattice",
   "generated_by": "docs-discover",
-  "generated_at": "2026-11-29T00:00:52.138Z",
-  "source_revision": "55c975954eb8d2247938973a74c2a40b26cb5e81",
+  "generated_at": "2026-12-09",
+  "source_revision": "eceb3014ab9d0892de714928a1c3dc0753571627",
+  "discovery_pass": "DOCS-DISCOVER-03",
   "metadata_file": "design-concerns-summary.json",
-  "policy": "Audiences and questions are recorded design intent, not evidence of adoption or realised product benefits. Associations use the named inspiration examples and actual builder workflows. Entry groups are sourced from repository-layout-spec.md; the amended theme repeats all nine audience names but does not prescribe those groups.",
+  "policy": "Audiences and questions are recorded design intent, not evidence of adoption or realised product benefits. Associations use the named inspiration examples and actual builder workflows. Entry groups are sourced from repository-layout-spec.md; the amended theme repeats all nine audience names but does not prescribe those groups. DOCS-DISCOVER-03 refresh: all nine audiences preserved; implementation-evidenced practitioner goals and new surface mappings appended where source evidence exists. No tenth audience was added: lattice-theme.md is the audience authority and names exactly nine.",
   "audiences": [
     {
       "id": "audience-individual",
@@ -34,7 +35,7 @@
       "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
       "description": "The Individual audience explicitly required by Lattice documentation policy.",
       "goals": [],
-      "goals_state": "Unknown: questions recorded, no separate adopted goal statement."
+      "goals_state": "Unknown: questions recorded, no separate adopted goal statement. DOCS-DISCOVER-03: no new audience-specific evidence found."
     },
     {
       "id": "audience-researcher",
@@ -63,7 +64,7 @@
       "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
       "description": "The Researcher audience explicitly required by Lattice documentation policy.",
       "goals": [],
-      "goals_state": "Unknown: questions recorded, no separate adopted goal statement."
+      "goals_state": "Unknown: questions recorded, no separate adopted goal statement. DOCS-DISCOVER-03: no new audience-specific evidence found."
     },
     {
       "id": "audience-engineer",
@@ -80,20 +81,28 @@
         "provenance",
         "journey-architecture-reasoning",
         "journey-assertion-persistence",
-        "journey-provider-conformance"
+        "journey-provider-conformance",
+        "journey-operator-craft-session",
+        "journey-lrv-validation",
+        "reference-operator-estate",
+        "reference-object-lifecycle-cli"
       ],
       "sources": [
         "design-concerns/semantic-docs-generation.md#L296",
         "design-concerns/repository-layout-spec.md#L494",
         "docs/assertion-path.md#L9",
-        "design-concerns/lattice-theme.md#L550"
+        "design-concerns/lattice-theme.md#L550",
+        "internal/operator/config.go#L1",
+        "cmd/lattice/operator.go#L84"
       ],
       "canonical_id": "audience:engineer",
       "association_state": "Candidate",
       "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
       "description": "The Engineer audience explicitly required by Lattice documentation policy.",
-      "goals": [],
-      "goals_state": "Unknown: questions recorded, no separate adopted goal statement."
+      "goals": [
+        "Operate the estate through the operator session: craft, inspect, verify, trace, validate, audit and diagnose objects (WS-14-C operator estate, ECOS-F:14:3)."
+      ],
+      "goals_state": "Partial: question set unchanged; DOCS-DISCOVER-03 adds one implementation-evidenced practitioner goal sourced from the operator estate and its integration tests. Not an adopted product-goal statement."
     },
     {
       "id": "audience-architect",
@@ -121,7 +130,7 @@
       "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
       "description": "The Architect audience explicitly required by Lattice documentation policy.",
       "goals": [],
-      "goals_state": "Unknown: questions recorded, no separate adopted goal statement."
+      "goals_state": "Unknown: questions recorded, no separate adopted goal statement. DOCS-DISCOVER-03: no new audience-specific evidence found."
     },
     {
       "id": "audience-team-lead",
@@ -148,7 +157,7 @@
       "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
       "description": "The Team Lead audience explicitly required by Lattice documentation policy.",
       "goals": [],
-      "goals_state": "Unknown: questions recorded, no separate adopted goal statement."
+      "goals_state": "Unknown: questions recorded, no separate adopted goal statement. DOCS-DISCOVER-03: no new audience-specific evidence found."
     },
     {
       "id": "audience-executive",
@@ -175,7 +184,7 @@
       "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
       "description": "The Executive audience explicitly required by Lattice documentation policy.",
       "goals": [],
-      "goals_state": "Unknown: questions recorded, no separate adopted goal statement."
+      "goals_state": "Unknown: questions recorded, no separate adopted goal statement. DOCS-DISCOVER-03: no new audience-specific evidence found."
     },
     {
       "id": "audience-governance",
@@ -191,20 +200,27 @@
         "provenance",
         "trust",
         "journey-proposal-determination",
-        "journey-risk-understanding"
+        "journey-risk-understanding",
+        "journey-reeval-execution",
+        "journey-lifecycle-progression",
+        "reference-governance-role-contracts"
       ],
       "sources": [
         "design-concerns/semantic-docs-generation.md#L324",
         "design-concerns/repository-layout-spec.md#L407",
         "internal/determination/doc.go#L16",
-        "design-concerns/lattice-theme.md#L550"
+        "design-concerns/lattice-theme.md#L550",
+        "docs/contracts/generated/FB-GOVERNANCE-ROLE.md#L4",
+        "docs/contracts/generated/FB-GOVERNANCE-AUTHORITY-BINDING.md#L4"
       ],
       "canonical_id": "audience:governance",
       "association_state": "Candidate",
       "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
       "description": "The Governance audience explicitly required by Lattice documentation policy.",
-      "goals": [],
-      "goals_state": "Unknown: questions recorded, no separate adopted goal statement."
+      "goals": [
+        "Bind declared roles to authority and operation permissions through replayable governance records (FB-GOVERNANCE Role, Role Assignment, Authority Binding, Operation Permission; WS-B-3 Option-C chain)."
+      ],
+      "goals_state": "Partial: question set unchanged; DOCS-DISCOVER-03 adds one implementation-evidenced practitioner goal sourced from the generated FB-GOVERNANCE contract documentation. Not an adopted product-goal statement."
     },
     {
       "id": "audience-ai-builder",
@@ -220,20 +236,30 @@
         "memory",
         "provenance",
         "journey-ai-memory",
-        "journey-understanding-lifecycle"
+        "journey-understanding-lifecycle",
+        "journey-lrv-validation",
+        "journey-reeval-execution",
+        "reference-generation-runtime",
+        "reference-perspective-lens-runtime",
+        "reference-understandingevent",
+        "reference-lrv-harness"
       ],
       "sources": [
         "design-concerns/semantic-docs-generation.md#L330",
         "design-concerns/repository-layout-spec.md#L469",
         "cmd/understanding/main.go#L1",
-        "design-concerns/lattice-theme.md#L550"
+        "design-concerns/lattice-theme.md#L550",
+        "cmd/lrv/main.go#L1",
+        "internal/generation/doc.go#L1"
       ],
       "canonical_id": "audience:ai-builder",
       "association_state": "Candidate",
       "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
       "description": "The AI Builder audience explicitly required by Lattice documentation policy.",
-      "goals": [],
-      "goals_state": "Unknown: questions recorded, no separate adopted goal statement."
+      "goals": [
+        "Execute descriptor-driven understanding-generation runs over deterministic echo or live capture-and-pin LLM providers, reviewed from the evidence journal alone (LRV harness; ECOS-F:15)."
+      ],
+      "goals_state": "Partial: question set unchanged; DOCS-DISCOVER-03 adds one implementation-evidenced practitioner goal sourced from the LRV harness and generation runtime. Not an adopted product-goal statement."
     },
     {
       "id": "audience-integrator",
@@ -249,20 +275,29 @@
         "canonical-contract-register",
         "reference-provider-interface",
         "journey-provider-conformance",
-        "journey-discovery-query"
+        "journey-discovery-query",
+        "journey-operator-craft-session",
+        "reference-registry-surface",
+        "reference-addressing-surface",
+        "reference-topology-surface",
+        "reference-repository-layer"
       ],
       "sources": [
         "design-concerns/semantic-docs-generation.md#L336",
         "design-concerns/repository-layout-spec.md#L524",
         "internal/invocation/invocation.go#L42",
-        "design-concerns/lattice-theme.md#L550"
+        "design-concerns/lattice-theme.md#L550",
+        "internal/registry/registry.go#L1",
+        "internal/addressing/address.go#L1"
       ],
       "canonical_id": "audience:integrator",
       "association_state": "Candidate",
       "association_boundary": "Related/audience associations are not confirmed semantic edges; no density credit without explicit relationship evidence.",
       "description": "The Integrator audience explicitly required by Lattice documentation policy.",
-      "goals": [],
-      "goals_state": "Unknown: questions recorded, no separate adopted goal statement."
+      "goals": [
+        "Address, resolve, register and traverse objects through the addressing, registry, topology and repository-capability layers (ECOS-F:14:1, ECOS-F:14:2, ECOS-F:11)."
+      ],
+      "goals_state": "Partial: question set unchanged; DOCS-DISCOVER-03 adds one implementation-evidenced practitioner goal sourced from the registry, addressing, topology and repository packages. Not an adopted product-goal statement."
     }
   ],
   "group_evidence": [
@@ -320,7 +355,9 @@
   "gaps": [
     "No adoption study or realised audience outcome was found.",
     "Operator View is a visual lens example, not a fully specified additional audience journey.",
-    "Thematic entry groups are not generated navigation."
+    "Thematic entry groups are not generated navigation.",
+    "DOCS-DISCOVER-03: operator-craft and LRV-validation practitioner roles are evidenced in code, tests and authority records, but they map onto the nine theme audiences (primarily Engineer, Integrator, Governance, AI Builder); no tenth audience was created.",
+    "DOCS-DISCOVER-03: all added goals are implementation-evidenced practitioner goals, not adopted audience outcome statements; audience adoption state remains Unknown."
   ],
   "generator_revision": "e96ef5b40dad28914324f1980bfb4b34f6460d29",
   "readiness_report": "discovery-readiness-report.md"

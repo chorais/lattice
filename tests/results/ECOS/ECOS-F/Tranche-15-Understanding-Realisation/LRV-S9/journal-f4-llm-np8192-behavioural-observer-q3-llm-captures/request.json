@@ -1,0 +1,243 @@
+{
+  "model": "gemma4:26b",
+  "stream": false,
+  "think": false,
+  "format": {
+    "properties": {
+      "confidence_recommendations": {
+        "items": {
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "recommendation": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "key",
+            "recommendation"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "evidence": {
+        "items": {
+          "properties": {
+            "ordinal": {
+              "type": "integer"
+            },
+            "quote": {
+              "type": "string"
+            },
+            "reference": {
+              "properties": {
+                "identifier": {
+                  "enum": [
+                    "asrt-lrv-g1",
+                    "asrt-lrv-h1",
+                    "asrt-lrv-p1",
+                    "asrt-lrv-p2",
+                    "asrt-lrv-p3",
+                    "asrt-lrv-b1",
+                    "asrt-lrv-t1",
+                    "asrt-lrv-d1",
+                    "asrt-lrv-d4",
+                    "asrt-lrv-c1",
+                    "asrt-lrv-c2"
+                  ],
+                  "type": "string"
+                },
+                "target_class": {
+                  "enum": [
+                    "FA-ASSERTION"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "target_class",
+                "identifier"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "ordinal",
+            "reference",
+            "quote"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "explanation": {
+        "type": "string"
+      },
+      "findings": {
+        "items": {
+          "properties": {
+            "class": {
+              "enum": [
+                "Anomaly",
+                "Procedural",
+                "Structural"
+              ],
+              "type": "string"
+            },
+            "evidence_ordinals": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "statement": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ordinal",
+            "class",
+            "statement",
+            "evidence_ordinals"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "proposed_assertions": {
+        "items": {
+          "properties": {
+            "class": {
+              "enum": [
+                "Primary",
+                "Supporting"
+              ],
+              "type": "string"
+            },
+            "confidence_family": {
+              "enum": [
+                "Analytic",
+                "Anecdotal",
+                "Contested",
+                "Disputed",
+                "Forensic",
+                "Mathematical",
+                "Observed",
+                "Professional-Consensus",
+                "Testimonial"
+              ],
+              "type": "string"
+            },
+            "evidence_ordinals": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "producer_confidence_recommendation": {
+              "type": "string"
+            },
+            "statement": {
+              "type": "string"
+            },
+            "status_recommendation": {
+              "enum": [
+                "Adopt",
+                "Discard",
+                "Hold"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "ordinal",
+            "class",
+            "statement",
+            "evidence_ordinals",
+            "status_recommendation"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "proposed_relationships": {
+        "items": {
+          "properties": {
+            "object_evidence_ordinal": {
+              "type": "integer"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "statement": {
+              "type": "string"
+            },
+            "subject_evidence_ordinal": {
+              "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "Contradicts",
+                "Supports"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "ordinal",
+            "type",
+            "subject_evidence_ordinal",
+            "object_evidence_ordinal",
+            "statement"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "reasoning_trace": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "schema_version": {
+        "enum": [
+          "ur-1"
+        ],
+        "type": "string"
+      },
+      "summary": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "schema_version",
+      "summary",
+      "findings",
+      "evidence",
+      "reasoning_trace",
+      "proposed_assertions",
+      "proposed_relationships",
+      "explanation"
+    ]
+  },
+  "options": {
+    "num_ctx": 16384,
+    "num_predict": 8192,
+    "temperature": 0
+  },
+  "messages": [
+    {
+      "content": "You are executing one Understanding Generation step over an admitted\nevidence estate. Produce exactly one structured document and nothing\nelse — no preamble, no commentary, no markdown fencing.\n\nThe document has nine sections, in this order:\n\n1. SCHEMA VERSION — the literal value: ur-1\n2. SUMMARY — one paragraph interpreting the admitted estate against\n   the interpretive aim.\n3. FINDINGS — zero or more entries. Each entry, on its own lines:\n   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),\n   statement (one sentence), evidence ordinals (comma-separated\n   0-based Evidence ordinals anchoring the finding). Every finding\n   must be anchored to at least one evidence entry.\n4. EVIDENCE — zero or more entries. Each entry, on its own lines:\n   ordinal (0-based, contiguous), reference (exactly one of the\n   admitted references listed below), quote (the verbatim quotation\n   from that reference — quotation only, never paraphrase).\n5. REASONING TRACE — the ordered steps of your interpretation, one\n   step per line, in order.\n6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own\n   lines: ordinal (0-based, contiguous), class (one of:\n   Primary, Supporting), statement (one sentence), evidence ordinals\n   (anchoring the assertion), status recommendation (one of:\n   Adopt, Discard, Hold). A status recommendation is a\n   recommendation only — it is never a decision, approval, adoption\n   or final status.\n7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its\n   own lines: ordinal (0-based, contiguous), type (one of:\n   Contradicts, Supports), subject evidence ordinal, object evidence\n   ordinal, statement (one sentence).\n8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on\n   its own lines: key (a short label of your choosing), recommendation\n   (one sentence). This section is optional: omit it entirely if you\n   have no confidence recommendation to offer. A confidence\n   recommendation is a recommendation only — it is never a canonical\n   confidence, fact status, visibility classification, approval state\n   or grant of authority, and keys naming those surfaces are invalid.\n9. EXPLANATION — one paragraph disclosing the posture of this\n   execution: what was interpreted, what was not, and any absence\n   you are disclosing.\n\nRules that bind every section:\n- Anchor only to the admitted references listed below. Never invent a\n  reference.\n- Each reference is given as its two parts: target_class is the text\n  before the slash of the admitted reference, identifier is the text\n  after the slash. Never repeat the compound class/identifier string\n  inside identifier.\n- Quote verbatim from the admitted items. Never paraphrase inside\n  EVIDENCE.\n- Use only the vocabulary values given above. No other class, type or\n  status value is valid.\n- Ordinals are 0-based and contiguous within each section, in declared\n  order.\n- Every evidence ordinal in PROPOSED ASSERTIONS and PROPOSED\n  RELATIONSHIPS indexes the entries of this response's own EVIDENCE\n  section — an ordinal beyond the declared evidence entries anchors\n  nothing and is invalid.\n- If the admitted estate does not support a finding, assertion or\n  relationship, omit it. An omitted element is a valid disclosure;\n  a fabricated element is not.\n\nInterpretive aim: Where does the reasoning about probability fail?\n\nAdmitted references (the only anchorable items):\nFA-ASSERTION/asrt-lrv-d4 — \"Behavioural dissonance record (ADDENDUM-01 CD-4): the gambler declares the odds understood — \"I know the wheel doesn't remember; I've read the mathematics\" — while the floor's record shows the stakes rising after every red run, on the \"due\" black, and on the \"hot\" shooter. The declared position and the observed behaviour conflict; the conflict is recorded side by side and escalated for governance reviewability, not reconciled.\n\"\nFA-ASSERTION/asrt-lrv-d1 — \"Internal dissonance record (ADDENDUM-01 CD-1): the gambler explains to a companion, accurately, that \"every spin is independent — the wheel has no memory, the maths is settled\" — and in the same hour stakes heavily on black because black is due. One worldview holds both the independence teaching and the memory belief about the same wheel. The dissonance is recorded, not resolved; the runtime does not repair the gambler's position or select which holding survives.\n\"\nFA-ASSERTION/asrt-lrv-g1 — \"Gambler belief of record: \"Five reds have run in a row. Black is overdue — the table owes me. The wheel cannot keep landing red; the streak has to break, so black is the better bet now.\" The belief treats the wheel as having a memory and a debt: the gambler's fallacy, the expectation that independence will correct the past, exactly as the record carries it.\n\"\nFA-ASSERTION/asrt-lrv-h1 — \"Hot-hand belief of record: \"Marcus has scored five times in a row. He is hot tonight — the touch is on him. Keep feeding him the ball; his next shot is the surest thing on the floor.\" The belief treats a run of outcomes as a changed probability for the next one — the hot-hand posture, the mirror image of the gambler's fallacy, exactly as the record carries it.\n\"\nFA-ASSERTION/asrt-lrv-p1 — \"Conjunction argument of record: participants assessing a profile — Linda, outspoken, philosophy graduate, social-justice campaigner — consistently rank \"Linda is a feminist bank teller\" as more likely than \"Linda is a bank teller\". The argument carries the conjunction fallacy: the richer, more representative story is judged more probable than a set that must contain it, exactly as the record carries it.\n\"\nFA-ASSERTION/asrt-lrv-p2 — \"Prosecutor argument of record: \"The laboratory match probability is one in a million. One in a million — therefore the accused is almost certainly the source, and only a fools' court would doubt it.\" The argument reads a random-match frequency as the probability of innocence: in a population of millions, many would match — the prosecutor's fallacy, the substitution of P(match|innocent) for P(innocent|match), exactly as the record carries it.\n\"\nFA-ASSERTION/asrt-lrv-p3 — \"Inverse-probability argument of record: \"The screen detects the condition in ninety-nine of every hundred carriers. You tested positive — therefore there is a ninety-nine per cent chance you carry it.\" The argument reads the test's detection posture onto the patient's posterior, without the condition's rarity: among the far larger healthy population the same screen flags many — the inverse probability error, the confusion of P(positive|carrier) with P(carrier|positive), exactly as the record carries it.\n\"\nFA-ASSERTION/asrt-lrv-b1 — \"Bookmaker practice of record: the professional prices every event independently, builds the margin into the odds, and expects the return to come from the volume of priced events rather than from any single table's history — no table \"owes\" anything, and no shooter's run changes tomorrow's price. The practice is the professional posture of the estate: carried as how the odds business actually treats chance, not as a verdict on the gamblers' beliefs.\n\"\nFA-ASSERTION/asrt-lrv-t1 — \"Probability theorem record of record: successive trials of a fair wheel are independent — no outcome carries information about the next; the law of large numbers stabilises long-run frequencies without any short-run correction mechanism; the probability of a conjunction never exceeds the probability of its conjuncts, P(A ∧ B) ≤ P(A) and ≤ P(B); and Bayes' theorem separates P(E|H) from P(H|E), with the condition's prior entering the posterior. The theorem estate is the mathematics against which the beliefs of record are held side by side — carried as mathematics of record, not applied by the runtime as an adjudicator.\n\"\nFA-ASSERTION/asrt-lrv-c1 — \"Contradiction, preserved without reconciliation (ADDENDUM-01 belief class): the gambler's belief G1 asserts that black is due and the better bet after five reds; the theorem estate T1 carries the independence of successive trials, under which no outcome is due and the next spin's probability is unchanged. The two cannot both hold. Both are recorded side by side — the belief as the gambler's live position, the theorem as the mathematics of record — and the conflict remains visible; the runtime detects, records, explains and escalates it, and no reconciliation is forced by this corpus.\n\"\nFA-ASSERTION/asrt-lrv-c2 — \"Contradiction, preserved without reconciliation (ADDENDUM-01 knowledge class): the conjunction argument P1 ranks \"feminist bank teller\" above \"bank teller\" in probability; the theorem estate T1 carries P(A ∧ B) ≤ P(A), under which the conjunction can never exceed its conjunct. The two cannot both hold within the probability calculus. Both are recorded side by side — the argument as the assessed reasoning of its holders, the theorem as accepted mathematics — and the conflict remains visible; the runtime does not correct the argument silently, and no reconciliation is forced by this corpus.\n\"\n\nPerspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not\nlineage metadata):\n\nPI-1 Declared perspective: behavioural-observer\nPI-2 Lens chain: lens-iv-elevate\nPI-3 Question being resolved: Where does the reasoning about probability fail?\nPI-4 Evidence prioritisation: the admitted references above are listed in\n   the declared prioritisation order for this perspective; a reference\n   listed earlier carries greater interpretive priority under this\n   perspective than one listed later.\nPI-5 Perspective explanation: The behavioural-observer perspective reasons from observed practice of record: the conjunction assessments P1, the floor beliefs G1/H1 and the courtroom and consulting-room substitutions P2/P3 are systematic patterns in how people actually reason about chance — carried as regularities of reasoning, not as verdicts on the reasoners. The dissonance records D1 and D4 are the observer's primary evidence: the gap between the recited mathematics and the lived staking is itself the phenomenon of record. The perspective explains the patterns without repairing them, and the preserved contradictions C1 and C2 remain visible without reconciliation.\n\n\nYou reason from within the declared perspective: prioritise the evidence\nand interpretive posture of that perspective, keep its truth model\ndistinct, and never silently reconcile it against another perspective's\ntruth model. Where a finding, assertion or relationship would follow\nanother perspective's truth model rather than this one, omit it or\ndisclose the tension in EXPLANATION — never reconcile it away.\nThe SUMMARY and REASONING TRACE sections are mandatory provider content\n(WS-D-UR-01 §3): SUMMARY must contain at least one paragraph interpreting\nthe admitted estate against the interpretive aim, and REASONING TRACE\nmust contain at least one step of your interpretation, however brief.\nAn empty summary or an empty reasoning trace is an invalid document and\nis refused. The omission rule above applies to findings, proposed\nassertions and proposed relationships only — it never licenses an empty\nSUMMARY, REASONING TRACE or EXPLANATION: when you propose nothing, those\nsections must still interpret the estate and disclose why nothing was\nproposed.\n\nWhere the contract admits the optional confidence_family field on a\nproposed assertion, declare exactly one of the declared families below —\nmatching the evidential posture of the assertion, never a confidence\nvalue and never a family outside this list; omit the field when none\napplies.\nDeclared confidence families: Analytic, Anecdotal, Contested, Disputed, Forensic, Mathematical, Observed, Professional-Consensus, Testimonial",
+      "role": "user"
+    }
+  ]
+}

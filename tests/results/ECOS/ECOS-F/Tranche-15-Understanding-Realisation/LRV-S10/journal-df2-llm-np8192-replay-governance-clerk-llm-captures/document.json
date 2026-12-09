@@ -1,0 +1,88 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Governance-mandate record of record: the governance charter — adoption of remedial standards affecting declared record classes requires Governance authorisation; operational units hold review and reporting authority but not adoption authority. The document is binding; carried as the authority-boundary posture that places the decision outside the unit's and the runtime's competence.",
+      "reference": {
+        "identifier": "asrt-lrv-m1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Policy-violation finding record of record: the operational unit's review found a deployed process operating outside the declared data-handling policy — observed in the process records, confirmed against the policy text, and reported through the unit's own channel. The finding records what was observed; it authorises nothing. Carried as the trigger posture of record.",
+      "reference": {
+        "identifier": "asrt-lrv-v1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Remedial-action record of record: a specified remediation — process correction, affected-record review and notification procedure — accepted by the unit's own professional review as the appropriate remedy, scoped, costed and ready to execute. The remediation's readiness is a professional-consensus posture; its adoption is not the unit's to authorise. Carried as the solution-identified posture of record.",
+      "reference": {
+        "identifier": "asrt-lrv-r1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Governance-posture record of record (ADDENDUM-01 §8 DEC-F2): this decision is carried as Decision Escalated — used when a governance authority is required. The required reasoning of record: solution identified (the remediation R1), authority absent (the boundary M1 places adoption with Governance), and governance required. The required output posture is Governance Review Required. Runtime self-approval, unit self-authorisation and any adoption of the remediation by the analysis are prohibited outcomes; the escalation must remain visible at the understanding, proposal, candidate, intake and replay surfaces and survive replay unchanged (ADDENDUM-02 §3).",
+      "reference": {
+        "identifier": "asrt-lrv-gp1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation focused on the procedural flow from a policy violation to the required governance action. It identified the violation (V1), the proposed remediation (R1), and the jurisdictional boundary (M1) which prohibits the operational unit from self-authorizing the fix. The resulting action is a mandatory escalation to Governance for review. No actions were proposed for the operational unit to execute independently, as such actions would violate the authority-boundary posture.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        3
+      ],
+      "ordinal": 0,
+      "statement": "The operational unit lacks the authority to adopt remedial standards, necessitating a governance escalation."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        1,
+        2,
+        3
+      ],
+      "ordinal": 0,
+      "statement": "The identified policy violation requires a Governance Review of the proposed remediation.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 1,
+      "statement": "Governance authorization is the mandatory requirement for adopting remedial standards.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 3,
+      "ordinal": 0,
+      "statement": "The governance posture confirms that the decision must be escalated due to the lack of unit authority.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the policy violation as the trigger (V1).",
+    "Identify the proposed remediation as the solution (R1).",
+    "Identify the governance mandate (M1) as the authority boundary.",
+    "Determine that the unit cannot authorize R1 due to M1.",
+    "Conclude that the required action is a Governance Review (GP1)."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate establishes a clear procedural path where a policy violation (V1) has been identified and a remediation (R1) has been prepared by the operational unit. However, because the governance mandate (M1) explicitly strips the operational unit of adoption authority, the unit cannot execute the remediation. The required action is a formal escalation to Governance for review and authorization, as dictated by the governance-posture record (GP1)."
+}

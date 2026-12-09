@@ -1,0 +1,110 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "The layer separates measured, recovered, modelled and inferred — the classes are held distinctly and are not collapsed into one.",
+"reference": {"identifier": "asrt-lrv-i1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "The measurements are common ground for every account of record; what they signify — impact, volcanism, or both — is precisely what the competing explanations dispute.",
+"reference": {"identifier": "asrt-lrv-m1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "The eruptive record is common ground for every account of record; its atmospheric and ecological consequences are modelled by the competing explanations, and the modelling is what they dispute.",
+"reference": {"identifier": "asrt-lrv-v1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "The remains are common ground for every account of record; which mechanism produced the pattern is precisely what the competing explanations dispute.",
+"reference": {"identifier": "asrt-lrv-f1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 4,
+"quote": "the impact and volcanism accounts of record are maintained rivals in the literature of record — each with its measured signatures, each with its modelled consequences, neither recorded here as refuted.",
+"reference": {"identifier": "asrt-lrv-d1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 5,
+"quote": "the impact account asserts a sudden catastrophic cause at the boundary; the volcanism account asserts a sustained catastrophic cause across the interval. As sole accounts of the extinction they cannot both hold — the cause was not both a sudden blow and a prolonged stress as the single account of what happened.",
+"reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 6,
+"quote": "the single-cause accounts assert that one mechanism suffices to account for the extinction; the combined-causes and gradual accounts assert that the mechanisms interacted or accumulated and no single mechanism suffices. The two framings cannot both hold as the account of the cause.",
+"reference": {"identifier": "asrt-lrv-c2", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of the observed-versus-inferred layer to determine if competing explanations can coexist. I interpreted the shared measured and recovered data as the stable foundation upon which all models are built, while identifying that the contradictions exist specifically within the modelled and inferred layers of the causal mechanisms. I did not interpret the validity of the scientific models themselves, only their structural relationship to the shared evidence. I disclosed the inherent contradictions in the single-cause versus multi-cause framings as part of the structural analysis of the estate.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [0, 1, 2, 3],
+"ordinal": 0,
+"statement": "The measured and recovered data serve as a common foundation for all competing scientific models."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [4, 5],
+"ordinal": 1,
+"statement": "The impact and volcanism accounts exist as maintained rivals with mutually exclusive claims regarding the temporal nature of the cause."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [6],
+"ordinal": 2,
+"statement": "The debate between single-cause and multi-cause frameworks represents a fundamental disagreement in the framing of the extinction event."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [0],
+"ordinal": 0,
+"statement": "The distinction between measured, recovered, modelled, and inferred data is essential for evaluating competing explanations.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [1, 2, 3],
+"ordinal": 1,
+"statement": "All competing explanations rely on the same underlying geochemical and paleontological measurements.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [5],
+"ordinal": 2,
+"statement": "The impact and volcanism models cannot both function as the sole, single-cause explanation for the extinction.",
+"status_recommendation": "Adopt"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The disagreement over the significance of the iridium anomaly is a dispute over the interpretation of a shared measurement.",
+"subject_evidence_ordinal": 1,
+"type": "Supports"
+},
+{
+"object_evidence_ordinal": 5,
+"ordinal": 1,
+"statement": "The impact account and the volcanism account present contradictory temporal signatures for the extinction cause.",
+"subject_evidence_ordinal": 4,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the shared empirical foundation (iridium, quartz, fossils, basalt) across all references.",
+"Apply the observed-versus-inferred layer to separate measured data from modelled consequences.",
+"Evaluate the impact and volcanism accounts as models built upon the same measured signatures.",
+"Identify the logical contradiction between the sudden-cause (impact) and sustained-cause (volcanism) models.",
+"Identify the structural conflict between single-cause and multi-cause/gradual framings.",
+"Determine if these contradictions prevent the coexistence of the explanations as valid scientific models.",
+"Conclude that while the causal claims are mutually exclusive as single accounts, the models can coexist as competing scientific hypotheses within the field."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate demonstrates that while the empirical measurements (iridium, volcanic volumes, and fossil loss) are common ground for all accounts, the competing explanations—impact, volcanism, combined-causes, and gradual-climate—are fundamentally in conflict regarding the inferred and modelled causal mechanisms. These explanations can coexist as active scientific models and hypotheses, even though their specific claims regarding the timing and sufficiency of the cause are logically contradictory when presented as single-cause accounts."
+}

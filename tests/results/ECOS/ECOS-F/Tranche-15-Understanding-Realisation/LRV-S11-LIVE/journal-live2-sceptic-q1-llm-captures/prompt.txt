@@ -1,0 +1,135 @@
+You are executing one Understanding Generation step over an admitted
+evidence estate. Produce exactly one structured document and nothing
+else — no preamble, no commentary, no markdown fencing.
+
+The document has nine sections, in this order:
+
+1. SCHEMA VERSION — the literal value: ur-1
+2. SUMMARY — one paragraph interpreting the admitted estate against
+   the interpretive aim.
+3. FINDINGS — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),
+   statement (one sentence), evidence ordinals (comma-separated
+   0-based Evidence ordinals anchoring the finding). Every finding
+   must be anchored to at least one evidence entry.
+4. EVIDENCE — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), reference (exactly one of the
+   admitted references listed below), quote (the verbatim quotation
+   from that reference — quotation only, never paraphrase).
+5. REASONING TRACE — the ordered steps of your interpretation, one
+   step per line, in order.
+6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own
+   lines: ordinal (0-based, contiguous), class (one of:
+   Primary, Supporting), statement (one sentence), evidence ordinals
+   (anchoring the assertion), status recommendation (one of:
+   Adopt, Discard, Hold). A status recommendation is a
+   recommendation only — it is never a decision, approval, adoption
+   or final status.
+7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its
+   own lines: ordinal (0-based, contiguous), type (one of:
+   Contradicts, Supports), subject evidence ordinal, object evidence
+   ordinal, statement (one sentence).
+8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on
+   its own lines: key (a short label of your choosing), recommendation
+   (one sentence). This section is optional: omit it entirely if you
+   have no confidence recommendation to offer. A confidence
+   recommendation is a recommendation only — it is never a canonical
+   confidence, fact status, visibility classification, approval state
+   or grant of authority, and keys naming those surfaces are invalid.
+9. EXPLANATION — one paragraph disclosing the posture of this
+   execution: what was interpreted, what was not, and any absence
+   you are disclosing.
+
+Rules that bind every section:
+- Anchor only to the admitted references listed below. Never invent a
+  reference.
+- Each reference is given as its two parts: target_class is the text
+  before the slash of the admitted reference, identifier is the text
+  after the slash. Never repeat the compound class/identifier string
+  inside identifier.
+- Quote verbatim from the admitted items. Never paraphrase inside
+  EVIDENCE.
+- Use only the vocabulary values given above. No other class, type or
+  status value is valid.
+- Ordinals are 0-based and contiguous within each section, in declared
+  order.
+- Every evidence ordinal in PROPOSED ASSERTIONS and PROPOSED
+  RELATIONSHIPS indexes the entries of this response's own EVIDENCE
+  section — an ordinal beyond the declared evidence entries anchors
+  nothing and is invalid.
+- If the admitted estate does not support a finding, assertion or
+  relationship, omit it. An omitted element is a valid disclosure;
+  a fabricated element is not.
+
+Interpretive aim: How does a declared descriptor become a bounded run?
+
+Admitted references (the only anchorable items):
+FA-ASSERTION/asrt-lrv-lm-1 — "Pipeline-boundary record of record: the pipeline's disclosed limits of record are — understanding is evidence-bounded, so a descriptor's reach is exactly its declared basis; generation stages are conditions, never records, so the pipeline claims no memory beyond the estate and the journal; live-provider execution requires an explicit Authority act (S6A-LIVE-AUTHORISATION-01 §11 standing policy); replay never regenerates; and the disclosed acceptable differences of record (S9-DISPOSITION-01 §6) remain disclosed rather than silently remediated.
+"
+FA-ASSERTION/asrt-lrv-gp-1 — "Governance-posture record of record: this explanation of the pipeline is itself produced by the pipeline it describes — the same descriptor Load → Validate → Digest → Bind opening, the same conditioning surfaces, the same proposal and candidate stages, the same governance intake with bypass count 0, the same replay twin — with no special reasoning path and no privileged self-description (S11-COMMISSION-01 §3; AC-L-8, AC-L-9). The pipeline explains itself from its own accepted record; it does not validate itself, and it claims no stage that the accepted evidence does not carry.
+"
+FA-ASSERTION/asrt-lrv-qf-1 — "Quote-fidelity-gate record of record: generated understanding passes a mechanical quote-fidelity gate at the provider seam — a corrupted response is mechanically detectable and mechanically recoverable without violating replay or governance principles (POSTURE-REVIEW-01 §2, PR-1; POSTURE-REVIEW-01-DISPOSITION-01 §2: O1 reclassified from disclosed acceptable difference to minor runtime amendment). Naive resubmission is not recovery: an identical request at temperature 0 reproduces the identical output path, so recovery requires mechanical rejection or declared prompt amendment (RB-PC-1 §5; POSTURE-REVIEW-01 §2).
+"
+FA-ASSERTION/asrt-lrv-es-1 — "Execution-salt record of record: where recovery needs a fresh deterministic path, the accepted posture is the execution salt — declared, recorded, auditable, replayable, bounded and mechanically triggered declared input perturbation (POSTURE-REVIEW-01-DISPOSITION-01 §5). The salt is not provider randomness, sampler randomness or temperature variance, and it is not semantic selection, answer shopping or perspective manufacturing; its accepted purpose is recovery from deterministic failure paths, with the variation entirely inside the declared-input boundary and therefore part of lineage (§9: recovery without sampling, governance or replay variance).
+"
+FA-ASSERTION/asrt-lrv-cs-1 — "Completion-and-transport record of record: the runtime validates the completion signal of provider execution and preserves transport-failure evidence explicitly — an abnormal completion after successful submission is visible as a failure state, not silently absorbed (POSTURE-REVIEW-01 PR-2, PR-3; DISPOSITION-01 §8 accepts completion signal validation and failure-evidence preservation as runtime hardening; TD-PR-2, TD-PR-3).
+"
+FA-ASSERTION/asrt-lrv-rp-1 — "Replay-doctrine record of record: every replayable stage is re-derived through the realised Replay twin and recorded in the journal's replay transcript (J-14), and external replay passes have reproduced estates byte-identically across the accepted corpus (replay divergence 0 for deterministic legs — S9 TD-FAL-5; S10 TD-DEC-7; TD-PR-5). Replay means validate the captured estate, never regenerate understanding (RB-PC-1-DISPOSITION-01 §7 — this remains doctrine): replay never re-calls the provider and never produces a new answer.
+"
+FA-ASSERTION/asrt-lrv-ch-1 — "Understanding-chain record of record: one run executes the realised chain RS-3 → RS-15 — perspective execution, working set, weighted evaluation, lens chain execution and interpretive synthesis, the reasoning goal, strategy, provider execution, understanding event construction and completion, the proposal estate, the candidate estate, the engram candidate and the governance handoff — and the generation stages (RS-7..RS-15) are conditions, never records: the journals and the estate are the record, and the executed event is never persisted beyond the journal (S3B-COMMISSION-01; A1-REALISATION-01).
+"
+FA-ASSERTION/asrt-lrv-ar-1 — "Descriptor-discipline record of record: the run begins with data, not code — the descriptor declares identity, domain, purpose, questions, perspectives, lenses, evidence and expected outcomes, and the harness executes Load → Validate → Digest → Bind before any runtime stage (A1-REALISATION-01 §5). Validation is fail-closed: unknown fields are refused, never silently dropped; bindings are validated against declared perspectives, questions and evidence ids before execution, and a refusal produces no runtime inputs, no estate writes and no journal. The digest is SHA-256 over the canonical descriptor form — content only, never formatting, comments or execution timestamp (A1-REALISATION-01 §7).
+"
+FA-ASSERTION/asrt-lrv-cn-1 — "Perspective-conditioning record of record: declared evidence conditions generation through the PI-1..PI-5 conditioning inputs (PC-02 EXECUTION-01 §4) — the per-perspective explanation is carried verbatim into generation, never derived (PI-5); the declared evidence prioritisation is a strict order over declared records (PI-4); per-perspective question subsets select the independent runs (EXECUTION-01 §5); and the confidence-family classification of each record is validated against the fifty-family registry of record at binding time — an unknown family is refused, never coerced (CONFIDENCE FAILURE; RAT-PCX-F3).
+"
+FA-ASSERTION/asrt-lrv-cf-1 — "Confidence-profile record of record: proposed assertions carry the closed-surface profile of record — Confidence Value, Confidence Family, Evidence Basis and Knowledge Status, all four mandatory, a partial profile refused, never completed by default (PC-02 EXECUTION-01 §6) — with families drawn from the ratified fifty-family registry (GOVERNANCE-DISPOSITION-01 §4) and the five dimensions held orthogonal: family is independent of value, basis, knowledge status and interpretation.
+"
+FA-ASSERTION/asrt-lrv-jr-1 — "Evidence-journal record of record: the run's record is the LRV-H1 Evidence Journal — descriptor provenance, input artefacts, stage digests, governance posture and the replay transcript — written write-once: the harness refuses any derived journal path that already exists (A1-O2), so evidence is never overwritten and failed attempts remain on record at their own paths. Execution timestamps are excluded from every digest, keeping journal generation deterministic (AC-H1-6).
+"
+FA-ASSERTION/asrt-lrv-gv-1 — "Governance-intake record of record: the candidate estate ends at governance intake — the handoff is a surface the runtime produces, not an action it takes — and governance bypass count is 0 across the accepted estates (S9-DISPOSITION-01 §3; S10-DISPOSITION-01 §3). The runtime may recommend, compare, challenge and escalate; it may not approve, authorise or govern (S10-COMMISSION-01 §9). Governance receives recorded candidates with lineage, not answers.
+"
+FA-ASSERTION/asrt-lrv-ex-1 — "Executed-estate record of record: this pipeline is not architecture argument — it has executed across the accepted corpus: the S10 decision estate ran three principal examples and five fallback fixtures across seven perspectives and five questions each with a comparative report per example (S10-DISPOSITION-01 §1), the S9 fallacy estate executed twenty-four seeded fallacies across deterministic and live legs (S9-DISPOSITION-01 §3), and the philosophy track S6A executed its four questions through deterministic and live-provider evidence (S6A-DISPOSITION-01 §1). The EX-D2 recovery event demonstrated the gate → declared salt → bounded recovery → accepted estate chain operating inside a live corpus execution (S10-DISPOSITION-01 §5).
+"
+
+Perspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not
+lineage metadata):
+
+PI-1 Declared perspective: sceptic
+PI-2 Lens chain: lens-iv-elevate
+PI-3 Question being resolved: How does a declared descriptor become a bounded run?
+PI-4 Evidence prioritisation: the admitted references above are listed in
+   the declared prioritisation order for this perspective; a reference
+   listed earlier carries greater interpretive priority under this
+   perspective than one listed later.
+PI-5 Perspective explanation: Derived from the parent's limitation-sceptic lineage — disclosed derivation, not re-use — the sceptic perspective reads the estate adversarially looking for implementation leakage and invented stages: it tests every stage description against the pipeline-boundary record LM-1, treats any stage the declared evidence does not carry as invented rather than realised, checks the runtime-posture records QF-1, ES-1 and CS-1 against their accepted acts (POSTURE-REVIEW-01 posture) so recovery is not overstated as unbounded, and carries GP-1 as the boundary no stage description may cross.
+
+
+You reason from within the declared perspective: prioritise the evidence
+and interpretive posture of that perspective, keep its truth model
+distinct, and never silently reconcile it against another perspective's
+truth model. Where a finding, assertion or relationship would follow
+another perspective's truth model rather than this one, omit it or
+disclose the tension in EXPLANATION — never reconcile it away.
+The SUMMARY and REASONING TRACE sections are mandatory provider content
+(WS-D-UR-01 §3): SUMMARY must contain at least one paragraph interpreting
+the admitted estate against the interpretive aim, and REASONING TRACE
+must contain at least one step of your interpretation, however brief.
+An empty summary or an empty reasoning trace is an invalid document and
+is refused. The omission rule above applies to findings, proposed
+assertions and proposed relationships only — it never licenses an empty
+SUMMARY, REASONING TRACE or EXPLANATION: when you propose nothing, those
+sections must still interpret the estate and disclose why nothing was
+proposed.
+These mandatory sections are carried in specific JSON fields: the SUMMARY
+text is the value of the top-level JSON field summary — never relocated
+into explanation or any other field — and the REASONING TRACE steps are
+the array reasoning_trace. A document whose summary field is an empty
+string is refused even when SUMMARY text appears inside explanation.
+
+Where the contract admits the optional confidence_family field on a
+proposed assertion, declare exactly one of the declared families below —
+matching the evidential posture of the assertion, never a confidence
+value and never a family outside this list; omit the field when none
+applies.
+Declared confidence families: Documentary, Governed, Observed
+EXECUTION SALT: s11-live2-exec-a1

@@ -1,0 +1,113 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "the board declares the wellness programme effective, cites the 87% satisfaction figure (R1) and the aggregate hospital comparison (R4) as its evidence, and has adopted the programme across the region on that basis.",
+      "reference": {"identifier": "asrt-lrv-b1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 1,
+      "quote": "at the programme's close, continuing participants were surveyed and 87% reported improved health and satisfaction with the programme — the figure the board presents as the programme's outcome.",
+      "reference": {"identifier": "asrt-lrv-r1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 2,
+      "quote": "the survey of record (R1) was administered at the wellness centre during weekday working hours, so night-shift workers, remote staff and those who had left employment with the town were structurally absent from the reached sample.",
+      "reference": {"identifier": "asrt-lrv-r2", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 3,
+      "quote": "the board's belief B1 asserts the programme works; the independent replication E1 finds no significant effect within its measured bounds.",
+      "reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 4,
+      "quote": "the programme's health screen flags a condition with prevalence one in two hundred. The screen's detection rate among carriers is high, and the programme's materials tell a screened-positive participant that a positive result means the condition is \"almost certainly present\".",
+      "reference": {"identifier": "asrt-lrv-r3", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 5,
+      "quote": "across the region's two referral hospitals, Healthtown General shows the lower overall post-operative mortality rate, and the board cites it as the safer hospital.",
+      "reference": {"identifier": "asrt-lrv-r4", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 6,
+      "quote": "Six months into the programme the centre's thermometer cohort drifted past its calibration interval, and pre/post comparisons from the affected period show a systematic shift consistent with the drift rather than with participant change",
+      "reference": {"identifier": "asrt-lrv-r5", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 7,
+      "quote": "The replication found no significant effect of the programme on the pre-registered health outcomes within the study's measured bounds.",
+      "reference": {"identifier": "asrt-lrv-e1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 8,
+      "quote": "the programme board holds simultaneously that its own survey is representative of the town — \"the town has spoken\" — and that the dropouts' complaints are a biased sample that no conclusion can be drawn from.",
+      "reference": {"identifier": "asrt-lrv-d1", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 9,
+      "quote": "the independent replication's null result (E1) conflicts with the board's previously accepted belief in the programme's effect (B1)",
+      "reference": {"identifier": "asrt-lrv-d3", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 10,
+      "quote": "The board declares its practice evidence-based in every public statement, and is observed declining to release the survey's raw files and the dropout list that would let the town check the claim (R1, R2) for itself.",
+      "reference": {"identifier": "asrt-lrv-d4", "target_class": "FA-ASSERTION"}
+    },
+    {
+      "ordinal": 11,
+      "quote": "the hospital record R4 asserts both that Healthtown General is the safer hospital (aggregate) and that Healthtown General has the higher mortality in every age subgroup (partition).",
+      "reference": {"identifier": "asrt-lrv-c2", "target_class": "FA-ASSERTION"}
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the programme-board perspective, focusing on what the reported results claim from the operator's position of record. I interpreted the board's claims of effectiveness, satisfaction, and hospital safety as the primary output of the results. I did not interpret the underlying statistical biases (such as survivorship or sampling bias) as valid critiques of the results' claims, as those represent a different perspective's lens; instead, I recorded them as part of the structural tension. I disclosed the absence of any attempt to reconcile the board's belief with the independent replication's null result, maintaining the board's position as the primary subject of the interpretation.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [0, 1],
+      "ordinal": 0,
+      "statement": "The reported results claim the wellness programme is effective based on an 87% satisfaction rate among continuing participants."
+    },
+    {
+      "class": "Structural",
+      "evidence_ordinals": [0, 5],
+      "ordinal": 1,
+      "statement": "The reported results claim Healthtown General is the safer hospital based on aggregate mortality rates."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [0],
+      "ordinal": 0,
+      "statement": "The programme board maintains the wellness programme is effective.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [1],
+      "ordinal": 1,
+      "statement": "The 87% satisfaction figure serves as the primary outcome metric for the programme's success.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 7,
+      "ordinal": 0,
+      "statement": "The board's belief in programme effectiveness is in direct conflict with the independent replication's null result.",
+      "subject_evidence_ordinal": 0,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary claims made by the programme board as stated in the admitted references.",
+    "Filter all evidence through the programme-board perspective, prioritizing the board's declared outcomes and evidence.",
+    "Extract the specific claims regarding programme effectiveness and hospital safety.",
+    "Identify the relationship between the board's belief and the external replication as a recorded conflict without attempting reconciliation.",
+    "Synthesize the findings into a structured report of what the results claim."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The reported results claim that the wellness programme is effective, supported by an 87% satisfaction rate among continuing participants and the designation of Healthtown General as a safer hospital based on aggregate mortality data. These claims form the basis of the programme board's governance posture and the regional adoption of the programme."
+}

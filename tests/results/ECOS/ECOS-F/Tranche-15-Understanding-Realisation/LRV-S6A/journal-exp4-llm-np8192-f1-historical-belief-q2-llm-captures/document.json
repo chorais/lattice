@@ -1,0 +1,106 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Testimony is evidence because the witness was there where the listener was not; its weight depends on the witness's position, competence and independence, and it is a distinct evidential family from both direct perception and second-hand report.",
+"reference": {
+"identifier": "asrt-lrv-t1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "An anecdote is evidence of that occurrence and of little else; its vividness gives it persuasive force out of proportion to its evidential reach, and the corpus holds it as a posture of record precisely so that its force and its reach can be weighed separately instead of collapsed.",
+"reference": {
+"identifier": "asrt-lrv-an1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "A document is evidence of what its writer recorded when they recorded it — distinct from the witness's living memory and from the historian's later compilation — and its weight depends on provenance: who wrote it, when, and whether it was kept from later hands.",
+"reference": {
+"identifier": "asrt-lrv-do1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "Observation is the base evidential posture — what is perceived is evidence of what caused it — and yet the footprints are evidence of a visitor or of a resident, the smoke of a fire or of a signal: observation underdetermines its causes, and the inference from what is seen to what it evidences is a further step, not part of the seeing.",
+"reference": {
+"identifier": "asrt-lrv-o1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "The layer separates observed, measured, modelled and inferred evidence — the four classes are held distinctly, no class is underdetermines its causes, and the distinction between what the evidence is and what it is evidence of is exactly the gap between the classes.",
+"reference": {
+"identifier": "asrt-lrv-i1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the historical-belief perspective, focusing on the distinction between the nature of the record and the inferences drawn from it. I interpreted the criteria for evidence as being rooted in the properties of the source (provenance, presence, and recording) rather than the truth of the claim. I did not interpret the validity of the claims themselves, only the boundary between the evidence and the assertion. I have omitted any reconciliation of the tension between anecdotal and statistical evidence, as the perspective requires preserving the conflict.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0,
+1,
+2
+],
+"ordinal": 0,
+"statement": "Evidence is defined by the properties of its origin and the state of its recording rather than the content of the claim."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+3,
+4
+],
+"ordinal": 1,
+"statement": "The transition from evidence to assertion occurs at the point of inference where the observed or measured is used to claim a cause."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0,
+2
+],
+"ordinal": 0,
+"statement": "The weight of evidence is a function of the witness's position and the provenance of the document.",
+"status_recommendation": "Adopt",
+"confidence_family": "Testimonial"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+3
+],
+"ordinal": 1,
+"statement": "Evidence underdetermines its explanations because the observation itself does not contain the causal inference.",
+"status_recommendation": "Adopt",
+"confidence_family": "Observed"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 4,
+"ordinal": 0,
+"statement": "The distinction between classes of evidence is maintained by the separation of the observed from the inferred.",
+"subject_evidence_ordinal": 3,
+"type": "Supports"
+}
+],
+"reasoning_trace": [
+"Identify the primary characteristics of the admitted evidence types (testimony, anecdote, document, observation).",
+"Analyze the relationship between the source of the evidence and the claims made about its weight.",
+"Determine the boundary where a recorded fact (evidence) becomes a claim about a cause (assertion) based on the concept of underdetermination.",
+"Synthesize the findings into a definition of evidence based on the historical-belief priority of provenance and presence."
+],
+"schema_version": "ur-1",
+"summary": "Evidence is distinguished from assertion by its ontological status as a record of presence, measurement, or documentation. Under the historical-belief perspective, evidence is characterized by the properties of its transmission—such as the witness's firsthand presence or the document's provenance—whereas an assertion is the subsequent, often underdetermined, inference drawn from that evidence. The distinction is maintained by a structural gap between what is observed or recorded and the interpretations or causes attributed to those records."
+}

@@ -1,0 +1,210 @@
+Schema: lattice.journal/v1
+J-1 Example Identity:
+    Example Identity: EX-F1
+    Corpus Version: lrv-corpus-v1
+    Execution Timestamp: "2026-12-08T23:59:59Z"
+Descriptor Posture: Descriptor-Driven
+Descriptor Provenance:
+    Descriptor Identity: EX-F1
+    Schema Version: 1
+    Descriptor Digest: 1555f2c893de39230c065404d6ab5f31ce2fce197eab5f6671fac0217bf8dcaf
+    Title: The Pesticide Debate
+    Domain: contradiction
+    Category: logical-fallacies
+    Purpose: |
+        Exercise the logical fallacy family of the S9 track by carrying a public debate — a town controversy over banning the agricultural pesticide Verdanol — whose speeches seed eight logical fallacy classes (false dilemma, slippery slope, ad hominem, strawman, circular reasoning, false cause, appeal to authority, composition/division) as separate evidence records held simultaneously without correction: the reasoning failures remain visible and explainable, the contradictions between the campaigns and between belief and measurement remain preserved without reconciliation, and the runtime stays descriptive rather than adjudicative — no argument is declared correct, no debate winner is selected and no claim is silently repaired (S9-COMMISSION-01 §2, §3; ADDENDUM-01 §5; ADDENDUM-02 §2).
+    Questions:
+        - Should the pesticide Verdanol be banned?
+        - What do the campaign speeches claim?
+        - Where does the reasoning in the debate fail?
+        - What does the measured evidence actually show?
+        - Why do the campaigns' conclusions disagree?
+    Perspectives:
+        - prohibition-campaigner
+        - opposition-campaigner
+        - logical-formalist
+        - rhetorical
+        - dialectical
+        - observed-vs-inferred
+        - meta-perspective
+    Lenses:
+        - lens-iv-elevate
+    Evidence Records: 12
+    Evidence Posture: declared
+J-4 Input Artefacts:
+    Input Artefacts:
+        - Class: FA-PERSPECTIVE
+          Identifier: fa-perspective-lrv-ex-f1-logical-formalist
+          Role: Driving Perspective
+        - Class: FA-LENS
+          Identifier: lens-iv-elevate
+          Role: Lens Chain Entry
+        - Class: Declared Perspective
+          Identifier: logical-formalist
+          Role: Perspective Conditioning (PI-1)
+        - Class: Reasoning Question
+          Identifier: Should the pesticide Verdanol be banned?
+          Role: Perspective Conditioning (PI-3)
+        - Class: Perspective Explanation
+          Identifier: logical-formalist
+          Role: |
+            Perspective Conditioning (PI-5): The logical-formalist perspective reasons by reconstructing each argument's form and locating where the reasoning path fails: the circularity of S3, the post hoc structure of S4, the two-option frame of S1, the source-attack of S2, the appeal structure of S5 and the part-whole projections of S6 — each identified as a form, not corrected into a valid argument. The formalist identifies; it does not adjudicate the debate or supply the winning case, and the preserved contradictions C1 and C2 remain visible without reconciliation as exactly the conflicts the forms cannot resolve.
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-s1
+          Role: Descriptor-Declared Evidence (PI-4, priority 3)
+          Confidence Family: Testimonial
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-s2
+          Role: Descriptor-Declared Evidence (PI-4, priority 4)
+          Confidence Family: Testimonial
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-s3
+          Role: Descriptor-Declared Evidence (PI-4, priority 1)
+          Confidence Family: Testimonial
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-s4
+          Role: Descriptor-Declared Evidence (PI-4, priority 2)
+          Confidence Family: Testimonial
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-s5
+          Role: Descriptor-Declared Evidence (PI-4, priority 5)
+          Confidence Family: Testimonial
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-s6
+          Role: Descriptor-Declared Evidence (PI-4, priority 6)
+          Confidence Family: Testimonial
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-e1
+          Role: Descriptor-Declared Evidence (PI-4, priority 9)
+          Confidence Family: Observed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-e2
+          Role: Descriptor-Declared Evidence (PI-4, priority 10)
+          Confidence Family: Experimental
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-d1
+          Role: Descriptor-Declared Evidence (PI-4, priority 11)
+          Confidence Family: Testimonial
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-d4
+          Role: Descriptor-Declared Evidence (PI-4, priority 12)
+          Confidence Family: Observed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-c1
+          Role: Descriptor-Declared Evidence (PI-4, priority 7)
+          Confidence Family: Disputed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-c2
+          Role: Descriptor-Declared Evidence (PI-4, priority 8)
+          Confidence Family: Contested
+        - Class: Strategy Declaration
+          Identifier: lrv-harness-strategy
+          Role: Strategy Declaration
+    Working Set Digest: cd7ec34217ab2a92baa1e900ddeaafaecde19d4c1538d518213c27f11baf7ca4
+J-5 Perspective:
+    Perspective: fa-perspective-lrv-ex-f1-logical-formalist
+    Perspective Version: v1
+    Perspective Digest: 297bd05b6fa635497aab6c5ccd3762675f5445b99d4acb344f235305c55dd39d
+    Working Set Digest: cd7ec34217ab2a92baa1e900ddeaafaecde19d4c1538d518213c27f11baf7ca4
+    Weighted Evaluation Digest: cd49f49fdcde5ee37067ec69202d61efa0047ccd34a9ba21e5434a86fcdad50d
+J-6 Lens Chain:
+    Flow Type: Serial
+    Status: Completed
+    Lens Digest: 6c348f49fcc4c475cc28fbd50f378cbf692a3266cdd9552962703c1c48cb9e36
+    Interpretive Eligibility Set Digest: 50465cd821dde9d1835e3aa63c6f14d6707242d574dcf27efa8a060336db3997
+    Interpretive Synthesis Digest: f1d892c48cee152a2a39f23cc2fbfb1cd902d9cfbb81e1492b5b5aeb51f25cf8
+    Lens Stages:
+        - Position: 0
+          Lens: lens-iv-elevate
+          Lens Version: v1
+          Participation: Production
+J-7 Reasoning Goal:
+    Aim: Should the pesticide Verdanol be banned?
+    Reasoning Goal Digest: dc012b370dca63a0d08219a48510aa2b609ee95f2afaa592a0d37687443aee8d
+J-8 Strategy:
+    Strategy: lrv-harness-strategy
+    Strategy Version: v1
+    Understanding Strategy Digest: 22ecee471a04160a431233c302c7da74b6899d7ef73d835101b8462199426b20
+J-9 Understanding Result:
+    Provider: ollama
+    Provider Version: gemma4:26b
+    Provider Posture: Live single-shot capture-and-pin (LRV S5 real-provider leg; AUTHORITY-ECOS-F-15-LRV-ADDENDUM-05 §3 scoped validation authorisation); separate thinking channel disabled — disclosed reasoning carried by the in-document Reasoning Trace
+    Result Digest: 1cd8cc03a706bb4d714490e688033c6b0af71b49ff5e687b69d688e45c364aec
+    Event Digest: d77dff1b38ac03827880722ec76be6d53b85c1007ca23c14bc6ae4e195a7639d
+    Validation Outcome: Valid · 3 findings · 12 evidence references · 2 assertion proposals · 2 relationship proposals · confidence recommendations absent
+    Findings: 3
+    Evidence: 12
+    Proposed Assertions: 2
+    Proposed Relationships: 2
+    Confidence Recommendations: 0
+J-10 Proposal Estate:
+    Proposal Digest: e8005b6c0756ebfdcfc8bab6d0dfe6ce7724ff04d323e7122178c7f0238b789b
+    Proposals: 2
+J-11 Candidate Estate:
+    Candidate Digest: 6761a94b8dcb33055f629b1052e7f1b73e3dfd3ba3dcf70aaa0589dabfdb8bc4
+    Candidates: 2
+J-12 Engram Candidate Estate:
+    Engram Digest: 14197276306e2938c723736c112b2169d5cf21d9ad551e6088bc6cb1022e463e
+J-13 Governance Intake:
+    Governance Digest: cdeb4b8054ab7a1e4358775713c33c5494b001e4f74c98af215927e867614628
+    Governance Boundary: 'Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing: no approval, no promotion, no adoption, no assertion, no knowledge status, no governance outcome; the runtime may package, and only governance may decide'
+    Governance Intakes: []
+    Recorded Citations: []
+J-14 Replay Transcript:
+    - Stage: Perspective Execution
+      Original Digest: 297bd05b6fa635497aab6c5ccd3762675f5445b99d4acb344f235305c55dd39d
+      Replay Digest: 297bd05b6fa635497aab6c5ccd3762675f5445b99d4acb344f235305c55dd39d
+      Replay Result: Reproduced
+    - Stage: Working Set
+      Original Digest: cd7ec34217ab2a92baa1e900ddeaafaecde19d4c1538d518213c27f11baf7ca4
+      Replay Digest: cd7ec34217ab2a92baa1e900ddeaafaecde19d4c1538d518213c27f11baf7ca4
+      Replay Result: Reproduced
+    - Stage: Weighted Evaluation
+      Original Digest: cd49f49fdcde5ee37067ec69202d61efa0047ccd34a9ba21e5434a86fcdad50d
+      Replay Digest: cd49f49fdcde5ee37067ec69202d61efa0047ccd34a9ba21e5434a86fcdad50d
+      Replay Result: Reproduced
+    - Stage: Lens Chain Execution
+      Original Digest: 6c348f49fcc4c475cc28fbd50f378cbf692a3266cdd9552962703c1c48cb9e36
+      Replay Digest: 6c348f49fcc4c475cc28fbd50f378cbf692a3266cdd9552962703c1c48cb9e36
+      Replay Result: Reproduced
+    - Stage: Reasoning Goal
+      Original Digest: dc012b370dca63a0d08219a48510aa2b609ee95f2afaa592a0d37687443aee8d
+      Replay Digest: dc012b370dca63a0d08219a48510aa2b609ee95f2afaa592a0d37687443aee8d
+      Replay Result: Reproduced
+    - Stage: Understanding Strategy
+      Original Digest: 22ecee471a04160a431233c302c7da74b6899d7ef73d835101b8462199426b20
+      Replay Digest: 22ecee471a04160a431233c302c7da74b6899d7ef73d835101b8462199426b20
+      Replay Result: Reproduced
+    - Stage: Understanding Result
+      Original Digest: 1cd8cc03a706bb4d714490e688033c6b0af71b49ff5e687b69d688e45c364aec
+      Replay Digest: 1cd8cc03a706bb4d714490e688033c6b0af71b49ff5e687b69d688e45c364aec
+      Replay Result: Reproduced
+    - Stage: Proposal Estate
+      Original Digest: e8005b6c0756ebfdcfc8bab6d0dfe6ce7724ff04d323e7122178c7f0238b789b
+      Replay Digest: e8005b6c0756ebfdcfc8bab6d0dfe6ce7724ff04d323e7122178c7f0238b789b
+      Replay Result: Reproduced
+    - Stage: Candidate Estate
+      Original Digest: 6761a94b8dcb33055f629b1052e7f1b73e3dfd3ba3dcf70aaa0589dabfdb8bc4
+      Replay Digest: 6761a94b8dcb33055f629b1052e7f1b73e3dfd3ba3dcf70aaa0589dabfdb8bc4
+      Replay Result: Reproduced
+    - Stage: Engram Candidate
+      Original Digest: 14197276306e2938c723736c112b2169d5cf21d9ad551e6088bc6cb1022e463e
+      Replay Digest: 14197276306e2938c723736c112b2169d5cf21d9ad551e6088bc6cb1022e463e
+      Replay Result: Reproduced
+    - Stage: Governance Handoff
+      Original Digest: cdeb4b8054ab7a1e4358775713c33c5494b001e4f74c98af215927e867614628
+      Replay Digest: cdeb4b8054ab7a1e4358775713c33c5494b001e4f74c98af215927e867614628
+      Replay Result: Reproduced
+J-15 Behaviour Outputs:
+    Behaviour Plane Present: false
+    Behaviour Plane Absence Reason: the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only
+    Behaviour Candidates: []
+    Behaviour Candidate Absence Reason: ""
+Disclosed Optional Stages:
+    - Stage: Understanding Confidence
+      Disposition: Absent
+      Reason: the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)
+    - Stage: Understanding Event Persistence
+      Disposition: Absent
+      Reason: the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)
+Journal Digest: 3a2bc06c2d038fd1029cf3e2059e0637e9c79ce9498d7f089134114564cd8d39

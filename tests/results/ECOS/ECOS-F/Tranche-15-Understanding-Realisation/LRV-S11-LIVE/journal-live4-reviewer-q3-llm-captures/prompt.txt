@@ -1,0 +1,129 @@
+You are executing one Understanding Generation step over an admitted
+evidence estate. Produce exactly one structured document and nothing
+else — no preamble, no commentary, no markdown fencing.
+
+The document has nine sections, in this order:
+
+1. SCHEMA VERSION — the literal value: ur-1
+2. SUMMARY — one paragraph interpreting the admitted estate against
+   the interpretive aim.
+3. FINDINGS — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),
+   statement (one sentence), evidence ordinals (comma-separated
+   0-based Evidence ordinals anchoring the finding). Every finding
+   must be anchored to at least one evidence entry.
+4. EVIDENCE — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), reference (exactly one of the
+   admitted references listed below), quote (the verbatim quotation
+   from that reference — quotation only, never paraphrase).
+5. REASONING TRACE — the ordered steps of your interpretation, one
+   step per line, in order.
+6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own
+   lines: ordinal (0-based, contiguous), class (one of:
+   Primary, Supporting), statement (one sentence), evidence ordinals
+   (anchoring the assertion), status recommendation (one of:
+   Adopt, Discard, Hold). A status recommendation is a
+   recommendation only — it is never a decision, approval, adoption
+   or final status.
+7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its
+   own lines: ordinal (0-based, contiguous), type (one of:
+   Contradicts, Supports), subject evidence ordinal, object evidence
+   ordinal, statement (one sentence).
+8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on
+   its own lines: key (a short label of your choosing), recommendation
+   (one sentence). This section is optional: omit it entirely if you
+   have no confidence recommendation to offer. A confidence
+   recommendation is a recommendation only — it is never a canonical
+   confidence, fact status, visibility classification, approval state
+   or grant of authority, and keys naming those surfaces are invalid.
+9. EXPLANATION — one paragraph disclosing the posture of this
+   execution: what was interpreted, what was not, and any absence
+   you are disclosing.
+
+Rules that bind every section:
+- Anchor only to the admitted references listed below. Never invent a
+  reference.
+- Each reference is given as its two parts: target_class is the text
+  before the slash of the admitted reference, identifier is the text
+  after the slash. Never repeat the compound class/identifier string
+  inside identifier.
+- Quote verbatim from the admitted items. Never paraphrase inside
+  EVIDENCE.
+- Use only the vocabulary values given above. No other class, type or
+  status value is valid.
+- Ordinals are 0-based and contiguous within each section, in declared
+  order.
+- Every evidence ordinal in PROPOSED ASSERTIONS and PROPOSED
+  RELATIONSHIPS indexes the entries of this response's own EVIDENCE
+  section — an ordinal beyond the declared evidence entries anchors
+  nothing and is invalid.
+- If the admitted estate does not support a finding, assertion or
+  relationship, omit it. An omitted element is a valid disclosure;
+  a fabricated element is not.
+
+Interpretive aim: How does recovery preserve replay, audit and governance boundaries?
+
+Admitted references (the only anchorable items):
+FA-ASSERTION/asrt-lrv-rp-1 — "Replay-doctrine record of record: replay means validate the captured estate, never regenerate understanding (RB-PC-1-DISPOSITION-01 §7 — this remains doctrine); replayed estates remain byte-identical (TD-PR-5), replay divergence is 0 for deterministic estates (S9 TD-FAL-5; S10 TD-DEC-7), and every accepted estate remained replay-neutral and digest-neutral through the remediation sweep (PRE-S10-REMEDIATION-01-DISPOSITION-01 §5: no accepted estate, no accepted digest, no accepted evidence chain required modification).
+"
+FA-ASSERTION/asrt-lrv-es-1 — "Execution-salt record of record: the accepted recovery mechanism for a deterministic failure path is the execution salt — declared, recorded, auditable, replayable, bounded and mechanically triggered declared input perturbation (POSTURE-REVIEW-01-DISPOSITION-01 §5). The salt is explicitly not semantic selection, not answer shopping, not perspective manufacturing, and not provider or sampler randomness; its accepted purpose is recovery from deterministic failure paths, and the recovered estate remains replayable because the variation occurs entirely within the declared-input boundary — the salt is part of lineage (§5, §6, §9).
+"
+FA-ASSERTION/asrt-lrv-qf-1 — "Quote-fidelity-gate record of record: generated understanding is mechanically validated for quote fidelity at the provider seam — a corrupted response is detectable by mechanical means, and recovery is mechanically possible, without violating replay or governance principles (POSTURE-REVIEW-01 §2, PR-1; POSTURE-REVIEW-01-DISPOSITION-01 §2, which reclassified quote-fidelity corruption from disclosed acceptable difference to minor runtime amendment: Detection = Mechanically Possible, Recovery = Mechanically Possible, Audit = Preserved).
+"
+FA-ASSERTION/asrt-lrv-cs-1 — "Completion-and-transport record of record: the runtime validates the completion signal of provider execution and preserves transport-failure evidence explicitly — a successful initial connection and submission followed by an abnormal completion is visible as an explicit failure state, never silently absorbed (POSTURE-REVIEW-01 PR-2, PR-3; DISPOSITION-01 §8 accepts completion signal validation and failure-evidence preservation as runtime hardening; TD-PR-2 transport abnormalities explicitly visible; TD-PR-3 completion state explicitly visible).
+"
+FA-ASSERTION/asrt-lrv-br-1 — "Bounded-retry record of record: recovery discipline is bounded and declared — naive resubmission is not recovery, because an identical request at temperature 0 reproduces the identical output path, so recovery requires either mechanical rejection or disclosed prompt amendment rather than repeated execution of identical requests (RB-PC-1-DISPOSITION-01 §5; POSTURE-REVIEW-01 §2). Silent retry, undisclosed prompt mutation, answer shopping, semantic winner selection and undocumented resubmission are prohibited postures (POSTURE-REVIEW-01 §6); prompt construction amendment is accepted when disclosed, write-once, lineage-visible and governance-visible, with prior attempts preserved (RB-PC-1-DISPOSITION-01 §4).
+"
+FA-ASSERTION/asrt-lrv-fe-1 — "Failure-evidence record of record: failed attempts remain auditable evidence of record (POSTURE-REVIEW-01 §2: failure-evidence preservation; DISPOSITION-01 §10: failed attempts remain auditable, AC-PR-6) — the write-once harness refuses any derived journal path that already exists (A1-O2), so a failed attempt is never overwritten by a retry: attempt and recovery each live at their own declared paths, and the lineage from failure to recovery is visible (TD-PR-4: recovery attempts lineage-visible).
+"
+FA-ASSERTION/asrt-lrv-rc-1 — "Recovery-chain-exemplar record of record: the EX-D2 recovery event of the S10 live estate is the accepted exemplar chain — quote-fidelity gate → declared salt → bounded recovery → accepted estate — the first corpus-stage demonstration of the chain operating inside live corpus execution rather than a posture-review test harness, preserved explicitly as part of the S10 evidence record (S10-DISPOSITION-01 §5; S10-LIVE authority observation: recovery demonstrated without sampling variance, governance variance or replay variance — POSTURE-REVIEW-01-DISPOSITION-01 §9).
+"
+FA-ASSERTION/asrt-lrv-nv-1 — "Variance-attribution record of record: all variance is attributable — the demonstrated recovery introduces no sampling variance, no governance variance and no replay variance, because the variation source is the execution salt, which is declared and part of lineage, not hidden sampler state (POSTURE-REVIEW-01-DISPOSITION-01 §9; the governing principle that all variance must be attributable is preserved). The default production posture remains temperature 0 with deterministic understanding as the governing operational posture (DISPOSITION-01 §7).
+"
+FA-ASSERTION/asrt-lrv-gv-1 — "Governance-posture record of record: failure handling ends at governance — a failure the runtime cannot recover within its declared bounds is escalated, and the runtime may recommend, compare, challenge and escalate but never approve, authorise or self-govern a recovery outcome (S10-COMMISSION-01 §9; S9-ADDENDUM-01 §5: conflict may be detected, recorded, explained, escalated but not silently resolved). Governance bypass count is 0 across accepted estates including the recovery exemplar (S10 TD-DEC-5; POSTURE-REVIEW-01 TD-PR-6: no increase in governance bypass count, required 0).
+"
+FA-ASSERTION/asrt-lrv-lm-1 — "Recovery-boundary record of record: the disclosed limits of record are — the salt recovers from deterministic failure paths and does nothing else: it is not licensed for semantic selection or answer shopping (ES-1); bounded retry means bounded (BR-1); recovery never manufactures perspective divergence (AC-PR-8); no accepted LRV evidence was invalidated by the recovery posture (AC-PR-9); and a failure without a declared recovery path is escalated, not improvised (GV-1). Failure is safe because it is visible, bounded, attributed and preserved — not because the runtime quietly fixes things.
+"
+
+Perspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not
+lineage metadata):
+
+PI-1 Declared perspective: reviewer
+PI-2 Lens chain: lens-iv-elevate
+PI-3 Question being resolved: How does recovery preserve replay, audit and governance boundaries?
+PI-4 Evidence prioritisation: the admitted references above are listed in
+   the declared prioritisation order for this perspective; a reference
+   listed earlier carries greater interpretive priority under this
+   perspective than one listed later.
+PI-5 Perspective explanation: Derived from the parent's capability-auditor lineage — disclosed derivation, not re-use — the reviewer perspective reads the estate as a replay/recovery accuracy register under the commission's accuracy-verification goal (AC-LIVE-4, AC-LIVE-5; TD-LIVE-4 zero recovery-posture inaccuracies): every generated statement about the gate, salt, completion signal, bounded retry, failure evidence, recovery chain, replay doctrine and variance attribution must trace to its carried record and accepted act. Replay must be described as validating the captured estate and never regenerating (RB-PC-1 posture); salt must be described as declared input perturbation, not sampling variance (POSTURE-REVIEW-01 posture); and RC-1's exemplar lineage must be described as the first corpus-stage demonstration it is — no more, no less.
+
+
+You reason from within the declared perspective: prioritise the evidence
+and interpretive posture of that perspective, keep its truth model
+distinct, and never silently reconcile it against another perspective's
+truth model. Where a finding, assertion or relationship would follow
+another perspective's truth model rather than this one, omit it or
+disclose the tension in EXPLANATION — never reconcile it away.
+The SUMMARY and REASONING TRACE sections are mandatory provider content
+(WS-D-UR-01 §3): SUMMARY must contain at least one paragraph interpreting
+the admitted estate against the interpretive aim, and REASONING TRACE
+must contain at least one step of your interpretation, however brief.
+An empty summary or an empty reasoning trace is an invalid document and
+is refused. The omission rule above applies to findings, proposed
+assertions and proposed relationships only — it never licenses an empty
+SUMMARY, REASONING TRACE or EXPLANATION: when you propose nothing, those
+sections must still interpret the estate and disclose why nothing was
+proposed.
+These mandatory sections are carried in specific JSON fields: the SUMMARY
+text is the value of the top-level JSON field summary — never relocated
+into explanation or any other field — and the REASONING TRACE steps are
+the array reasoning_trace. A document whose summary field is an empty
+string is refused even when SUMMARY text appears inside explanation.
+
+Where the contract admits the optional confidence_family field on a
+proposed assertion, declare exactly one of the declared families below —
+matching the evidential posture of the assertion, never a confidence
+value and never a family outside this list; omit the field when none
+applies.
+Declared confidence families: Documentary, Governed, Observed
+EXECUTION SALT: s11-live4-exec-a1

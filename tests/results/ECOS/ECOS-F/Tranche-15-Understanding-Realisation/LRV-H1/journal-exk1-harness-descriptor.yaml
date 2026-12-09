@@ -1,0 +1,148 @@
+Schema: lattice.journal/v1
+J-1 Example Identity:
+    Example Identity: EX-BRIDGE-VERIFY
+    Corpus Version: lrv-corpus-v1
+    Execution Timestamp: "2026-12-07T00:00:00Z"
+Descriptor Posture: Descriptor-Driven
+Descriptor Provenance:
+    Descriptor Identity: EX-BRIDGE-VERIFY
+    Schema Version: 1
+    Descriptor Digest: ea0c4a120d15815bdbeb16b2e005f169603753aea7dde7ac49cccef279080538
+    Title: Descriptor Bridge Verification
+    Domain: knowledge
+    Category: infrastructure-verification
+    Purpose: |
+        Verify that the harness loads, validates, digests and binds a descriptor before any runtime stage executes (A1-REALISATION-01 §5).
+    Questions:
+        - What does the declared evidence establish about the descriptor bridge?
+    Perspectives:
+        - observational
+    Lenses:
+        - lens-iv-elevate
+    Evidence Records: 2
+    Evidence Posture: declared
+J-4 Input Artefacts:
+    Input Artefacts:
+        - Class: FA-PERSPECTIVE
+          Identifier: fa-perspective-lrv-ex-bridge-verify
+          Role: Driving Perspective
+        - Class: FA-LENS
+          Identifier: lens-iv-elevate
+          Role: Lens Chain Entry
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-e1
+          Role: Descriptor-Declared Evidence
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-e2
+          Role: Descriptor-Declared Evidence
+        - Class: Strategy Declaration
+          Identifier: lrv-harness-strategy
+          Role: Strategy Declaration
+    Working Set Digest: ba68e01ca25f9bcbcbf52b45552bb182340293203374baf93be7d90dd72ec0d6
+J-5 Perspective:
+    Perspective: fa-perspective-lrv-ex-bridge-verify
+    Perspective Version: v1
+    Perspective Digest: 47130a29f439476c72b8582e34f7857ca36b80e74f2e2acfbb4db75f514cdddd
+    Working Set Digest: ba68e01ca25f9bcbcbf52b45552bb182340293203374baf93be7d90dd72ec0d6
+    Weighted Evaluation Digest: 7f09385d830ec4c58df1b2c302f5e9acc020c35c06bc938bcf766e114a11d687
+J-6 Lens Chain:
+    Flow Type: Serial
+    Status: Completed
+    Lens Digest: 1df20df7c714ad3a6faef0551a92237ef9cc8a5139ce4273f8e91cd85fb7d980
+    Interpretive Eligibility Set Digest: ba7d078877eb3b2f591abd753c120e3b058f59e87cb2c57715c4961d6f514a96
+    Interpretive Synthesis Digest: e8ea8ea5c48942b88e5387eecb7890907c254e22ea4fffed33a1707d5927423b
+    Lens Stages:
+        - Position: 0
+          Lens: lens-iv-elevate
+          Lens Version: v1
+          Participation: Production
+J-7 Reasoning Goal:
+    Aim: What does the declared evidence establish about the descriptor bridge?
+    Reasoning Goal Digest: 206668ef672827a4075f5b5dbd8aeb5f63e82cd041ddccc08e7e2a63f34a9a92
+J-8 Strategy:
+    Strategy: lrv-harness-strategy
+    Strategy Version: v1
+    Understanding Strategy Digest: 5e03eae715ff55154e06588f5b03dc091b3212f4c6ce5d2604bcd805a0adc03c
+J-9 Understanding Result:
+    Provider: generation-echo
+    Provider Version: v1
+    Provider Posture: Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure)
+    Result Digest: 4f5b97a07ae893e4e2bebc3e0424183e73c9c545d809827aef9864a22654abab
+    Event Digest: 0ca4bb2fa28fe8656f2d7a89fb64268143801904f6e3dd59ddcc2a6f8cfbb074
+    Validation Outcome: Valid · 2 findings · 2 evidence references · 2 assertion proposals · 0 relationship proposals · confidence recommendations absent
+    Findings: 2
+    Evidence: 2
+    Proposed Assertions: 2
+    Proposed Relationships: 0
+    Confidence Recommendations: 0
+J-10 Proposal Estate:
+    Proposal Digest: 277a0411d393ab897394f5544ab86706b7372f83bc8753825658b19518be7614
+    Proposals: 2
+J-11 Candidate Estate:
+    Candidate Digest: 32fc5c115d2f8f2f528fef5ce04e0924157368499eb7ce87ba38f84f755988a0
+    Candidates: 2
+J-12 Engram Candidate Estate:
+    Engram Digest: 9b800d86ac0d076f947f7f4bfea4a9c6a7169ff645c650838ed0466366528acf
+J-13 Governance Intake:
+    Governance Digest: 6fbfe7f29b3fbf424fc6dfccc9220657bde4ca2769422d11072bb69c0bcaabf8
+    Governance Boundary: 'Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing: no approval, no promotion, no adoption, no assertion, no knowledge status, no governance outcome; the runtime may package, and only governance may decide'
+    Governance Intakes: []
+    Recorded Citations: []
+J-14 Replay Transcript:
+    - Stage: Perspective Execution
+      Original Digest: 47130a29f439476c72b8582e34f7857ca36b80e74f2e2acfbb4db75f514cdddd
+      Replay Digest: 47130a29f439476c72b8582e34f7857ca36b80e74f2e2acfbb4db75f514cdddd
+      Replay Result: Reproduced
+    - Stage: Working Set
+      Original Digest: ba68e01ca25f9bcbcbf52b45552bb182340293203374baf93be7d90dd72ec0d6
+      Replay Digest: ba68e01ca25f9bcbcbf52b45552bb182340293203374baf93be7d90dd72ec0d6
+      Replay Result: Reproduced
+    - Stage: Weighted Evaluation
+      Original Digest: 7f09385d830ec4c58df1b2c302f5e9acc020c35c06bc938bcf766e114a11d687
+      Replay Digest: 7f09385d830ec4c58df1b2c302f5e9acc020c35c06bc938bcf766e114a11d687
+      Replay Result: Reproduced
+    - Stage: Lens Chain Execution
+      Original Digest: 1df20df7c714ad3a6faef0551a92237ef9cc8a5139ce4273f8e91cd85fb7d980
+      Replay Digest: 1df20df7c714ad3a6faef0551a92237ef9cc8a5139ce4273f8e91cd85fb7d980
+      Replay Result: Reproduced
+    - Stage: Reasoning Goal
+      Original Digest: 206668ef672827a4075f5b5dbd8aeb5f63e82cd041ddccc08e7e2a63f34a9a92
+      Replay Digest: 206668ef672827a4075f5b5dbd8aeb5f63e82cd041ddccc08e7e2a63f34a9a92
+      Replay Result: Reproduced
+    - Stage: Understanding Strategy
+      Original Digest: 5e03eae715ff55154e06588f5b03dc091b3212f4c6ce5d2604bcd805a0adc03c
+      Replay Digest: 5e03eae715ff55154e06588f5b03dc091b3212f4c6ce5d2604bcd805a0adc03c
+      Replay Result: Reproduced
+    - Stage: Understanding Result
+      Original Digest: 4f5b97a07ae893e4e2bebc3e0424183e73c9c545d809827aef9864a22654abab
+      Replay Digest: 4f5b97a07ae893e4e2bebc3e0424183e73c9c545d809827aef9864a22654abab
+      Replay Result: Reproduced
+    - Stage: Proposal Estate
+      Original Digest: 277a0411d393ab897394f5544ab86706b7372f83bc8753825658b19518be7614
+      Replay Digest: 277a0411d393ab897394f5544ab86706b7372f83bc8753825658b19518be7614
+      Replay Result: Reproduced
+    - Stage: Candidate Estate
+      Original Digest: 32fc5c115d2f8f2f528fef5ce04e0924157368499eb7ce87ba38f84f755988a0
+      Replay Digest: 32fc5c115d2f8f2f528fef5ce04e0924157368499eb7ce87ba38f84f755988a0
+      Replay Result: Reproduced
+    - Stage: Engram Candidate
+      Original Digest: 9b800d86ac0d076f947f7f4bfea4a9c6a7169ff645c650838ed0466366528acf
+      Replay Digest: 9b800d86ac0d076f947f7f4bfea4a9c6a7169ff645c650838ed0466366528acf
+      Replay Result: Reproduced
+    - Stage: Governance Handoff
+      Original Digest: 6fbfe7f29b3fbf424fc6dfccc9220657bde4ca2769422d11072bb69c0bcaabf8
+      Replay Digest: 6fbfe7f29b3fbf424fc6dfccc9220657bde4ca2769422d11072bb69c0bcaabf8
+      Replay Result: Reproduced
+J-15 Behaviour Outputs:
+    Behaviour Plane Present: false
+    Behaviour Plane Absence Reason: the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only
+    Behaviour Candidates: []
+    Behaviour Candidate Absence Reason: ""
+Disclosed Optional Stages:
+    - Stage: Understanding Confidence
+      Disposition: Absent
+      Reason: the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)
+    - Stage: Understanding Event Persistence
+      Disposition: Absent
+      Reason: the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)
+Journal Digest: 6efad707bc26dbdd5d7acda13d340cb4949e19e32e4f452a99879dc92a0483dd

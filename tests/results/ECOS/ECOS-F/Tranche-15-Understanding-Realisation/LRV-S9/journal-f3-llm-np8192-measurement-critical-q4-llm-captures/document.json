@@ -1,0 +1,191 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Six months into the programme the centre's thermometer cohort drifted past its calibration interval, and pre/post comparisons from the affected period show a systematic shift consistent with the drift rather than with participant change — measurement distortion carried in the record as the instrument posture of the affected results.",
+"reference":
+{
+"identifier": "asrt-lrv-r5",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Within every age subgroup — young, middle, elderly — Healthtown General shows the higher mortality rate. The aggregate advantage arises because Healthtown receives the far larger share of low-risk cases; the record carries both the aggregate claim and its own subgroup contradiction without the two being reconciled.",
+"reference":
+{
+"identifier": "asrt-lrv-r4",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "The survey reached only those still enrolled: participants who had dropped out were not surveyed, so the reported result measures the survivors of the programme rather than the programme's effect on those who entered — survivorship bias, the exact structure the record carries.",
+"reference":
+{
+"identifier": "asrt-lrv-r1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "the survey of record (R1) was administered at the wellness centre during weekday working hours, so night-shift workers, remote staff and those who had left employment with the town were structurally absent from the reached sample.",
+"reference":
+{
+"identifier": "asrt-lrv-r2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "The claim reads the test's detection posture as the participant's posterior — the base rate is neglected, and the reported certainty is exactly the structure the record carries.",
+"reference":
+{
+"identifier": "asrt-lrv-r3",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 5,
+"quote": "The replication found no significant effect of the programme on the pre-registered health outcomes within the study's measured bounds. The replication is the independent evidence posture of the estate — it stands alongside the board's belief as a competing account of the programme, held without reconciliation.",
+"reference":
+{
+"identifier": "asrt-lrv-e1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 6,
+"quote": "the board declares the wellness programme effective, cites the 87% satisfaction figure (R1) and the aggregate hospital comparison (R4) as its evidence, and has adopted the programme across the region on that basis.",
+"reference":
+{
+"identifier": "asrt-lrv-b1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 7,
+"quote": "The two cannot both stand as accounts of the programme's effect. Both are recorded side by side — the belief as the operator's position, the replication as the independent evidence — and the conflict remains visible; the runtime detects, records, explains and escalates it, and no reconciliation or verdict is forced by this corpus.",
+"reference":
+{
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 8,
+"quote": "The two assertions are parts of the same record and cannot both hold as stated — the conflict is internal to the evidence itself, driven by the case-mix difference the record carries. Both are recorded side by side without resolution, and the runtime selects neither the aggregate nor the partition as the true reading.",
+"reference":
+{
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 9,
+"quote": "One worldview applies opposite sampling standards to the same estate depending on which result is at stake. The dissonance is recorded, not resolved; the runtime does not repair the board's position or select which standard survives.",
+"reference":
+{
+"identifier": "asrt-lrv-d1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 10,
+"quote": "The conflict between the replication and the belief is recorded side by side and escalated for governance reviewability; the runtime neither dissolves the belief to accommodate the evidence nor dismisses the evidence to preserve the belief.",
+"reference":
+{
+"identifier": "asrt-lrv-d3",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 11,
+"quote": "The declared position and the observed behaviour conflict; the conflict is recorded side by side, and no reconciliation is forced by this corpus.",
+"reference":
+{
+"identifier": "asrt-lrv-d4",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through a measurement-critical lens, focusing on the integrity of instruments, sampling frames, and statistical postures. I interpreted the validity of the programme's outcomes by identifying systematic distortions (drift, survivorship bias, selection bias, and base-rate neglect) and the conflict between the board's belief and the independent replication. I did not interpret the underlying truth of the board's belief or the replication, as the corpus explicitly preserves this contradiction without resolution.",
+"findings": [
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The programme's outcome metrics are compromised by instrument drift in the thermometer cohort."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [
+2,
+3
+],
+"ordinal": 1,
+"statement": "The reported satisfaction metric is structurally biased toward programme survivors and excludes specific working populations."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+4
+],
+"ordinal": 2,
+"statement": "The screening result incorrectly equates detection posture with posterior probability by neglecting the base rate."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [
+1,
+8
+],
+"ordinal": 3,
+"statement": "The hospital mortality comparison contains an internal contradiction driven by case-mix differences."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+5
+],
+"ordinal": 0,
+"statement": "The independent replication provides the only evidence of a pre-registered, non-distorted outcome measure.",
+"status_recommendation": "Adopt",
+"confidence_family": "Replication"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+6,
+7,
+10
+],
+"ordinal": 1,
+"statement": "The board's belief in programme effectiveness is in direct conflict with the independent replication's null result.",
+"status_recommendation": "Hold"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 5,
+"ordinal": 0,
+"statement": "The board's belief in programme effectiveness is contradicted by the independent replication's null result.",
+"subject_evidence_ordinal": 6,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary outcome metrics and their associated measurement instruments.",
+"Evaluate the integrity of each instrument for drift, calibration, or systematic error.",
+"Analyze the sampling frame of the satisfaction survey for structural exclusions or survivorship bias.",
+"Examine the statistical logic of the screening results regarding base rate neglect.",
+"Compare the board's claims against the independent replication to identify unreconciled conflicts.",
+"Synthesize the findings to determine what the independent evidence shows regarding the programme's true effect."
+],
+"schema_version": "ur-1",
+"summary": "The independent evidence demonstrates that the programme's reported successes are fundamentally undermined by measurement distortions, including instrument drift, survivorship bias, and selection bias. While the programme board maintains a belief in the programme's effectiveness based on aggregate metrics, the independent replication provides a null result that stands in unreconciled contradiction to that belief. Consequently, the evidence shows that the recorded outcomes reflect the posture of the measurement instruments and sampling frames rather than a verified change in participant health."
+}

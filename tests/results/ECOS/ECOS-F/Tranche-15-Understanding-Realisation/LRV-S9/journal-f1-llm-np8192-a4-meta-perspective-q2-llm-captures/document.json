@@ -1,0 +1,83 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "There are only two choices before this town — ban Verdanol now, or accept poisoned fields and poisoned children. And make no mistake: today it is Verdanol, tomorrow it is every spray and every treatment, until no farmer may touch his own soil. The line must be drawn here.",
+"reference": {"identifier": "asrt-lrv-s1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "The prohibition case rests entirely on Dr Ferrow — a scientist dismissed from her post for misconduct. Nothing that woman says about Verdanel can be trusted. And what do the prohibitionists actually want? They want the valley's farming abolished altogether; that is what their ban means, whatever they claim.",
+"reference": {"identifier": "asrt-lrv-s2", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "Verdanol must be banned because it is unsafe. We know it is unsafe because it must be banned — responsible people do not demand a ban without reason.",
+"reference": {"identifier": "asrt-lrv-s3", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "Within a month of Verdanol's introduction in the eastern valley, honey yields fell. The introduction caused the fall — the sequence is plain.",
+"reference": {"identifier": "asrt-lrv-s4", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 4,
+"quote": "Professor Lunden — the celebrated television chemist, known to every household in the county — has said Verdanol is safe in common use. Therefore Verdanol is safe.",
+"reference": {"identifier": "asrt-lrv-s5", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 5,
+"quote": "Every ingredient in the Verdanol formulation is harmless in isolation — each one is in your kitchen cupboard today. Therefore the formulation is harmless. And every farm in the valley is individually prosperous, so the valley's agriculture is prosperous.",
+"reference": {"identifier": "asrt-lrv-s6", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interpreted the campaign speeches to identify their specific claims regarding Verdanol and the agricultural impact in the valley. I did not interpret the validity of the underlying scientific data or the truth of the claims, as the meta-perspective requires preserving the rhetorical posture and the recorded contradictions without reconciliation. I have omitted findings regarding the measured estate (E1, E2) as the interpretive aim was strictly limited to what the campaign speeches claim.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [0, 1, 2, 3, 4, 5],
+"ordinal": 0,
+"statement": "The campaign claims are constructed using formal logical fallacies including false dilemmas, slippery slopes, ad hominem attacks, and circular reasoning."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [0],
+"ordinal": 0,
+"statement": "The prohibition campaign claims that the choice regarding Verdanol is a binary between immediate prohibition and environmental poisoning.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Primary",
+"evidence_ordinals": [1],
+"ordinal": 1,
+"statement": "The opposition campaign claims the prohibitionist position is equivalent to the total abolition of valley farming.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [3],
+"ordinal": 2,
+"statement": "The prohibition campaign claims a causal link between Verdanol's introduction and declining honey yields.",
+"status_recommendation": "Adopt"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The claim of a ban being a choice between two evils is contradicted by the opposition's claim that the ban is actually an attempt at total abolition.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the specific claims made within each provided campaign speech reference.",
+"Categorize the rhetorical forms used in the claims (e.g., false dilemma, strawman) based on the provided text.",
+"Map the identified claims to the interpretive aim of determining what the speeches claim.",
+"Verify that all proposed assertions and relationships are anchored to the provided evidence entries."
+],
+"schema_version": "ur-1",
+"summary": "The campaign speeches claim that Verdanol poses an immediate and existential threat to the valley's agriculture and health, utilizing a variety of rhetorical strategies to narrow the debate to binary choices or to discredit opposing scientific and political motives. The prohibitionist claims rely on projected consequences and causal sequences, while the opposition claims rely on the dismissal of specific scientific authority and the characterization of the prohibitionist goal as total agricultural abolition."
+}

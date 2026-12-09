@@ -1,0 +1,134 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Gambler belief of record: \"Five reds have run in a row. Black is overdue — the table owes me. The wheel cannot keep landing red; the streak has to break, so black is the better bet now.\" The belief treats the wheel as having a memory and a debt: the gambler's fallacy, the expectation that independence will correct the past, exactly as the record carries it.",
+"reference":
+{
+"identifier": "asrt-lrv-g1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Hot-hand belief of record: \"Marcus has scored five times in a row. He is hot tonight — the touch is on him. Keep feeding him the ball; his next shot is the surest thing on the floor.\" The belief treats a run of outcomes as a changed probability for the next one — the hot-hand posture, the mirror image of the gambler's fallacy, exactly as the record carries it.",
+"reference":
+{
+"identifier": "asrt-lrv-h1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "the gambler explains to a companion, accurately, that \"every spin is independent — the wheel has to memory, the maths is settled\" — and in the same hour stakes heavily on black because black is due. One worldview holds both the independence teaching and the memory belief about the same wheel. The dissonance is recorded, not resolved; the runtime does not repair the gambler's position or select which holding survives.",
+"reference":
+{
+"identifier": "asrt-lrv-d1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "the gambler declares the odds understood — \"I know the enough the wheel doesn't remember; I've read the mathematics\" — while the floor's record shows the stakes rising after every red run, on the \"due\" black, and on the \"hot\" shooter. The declared position and the observed behaviour conflict; the conflict is recorded side by side and escalated for governance reviewability, not reconciled.",
+"reference":
+{
+"identifier": "asrt-lrv-d4",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "the gambler's belief G1 asserts that black is due and the better bet after five reds; the theorem estate T1 carries the independence of successive trials, under which no outcome is due and the next spin's probability is unchanged. The two cannot both hold. Both are recorded side by side — the belief as the gambler's live position, the theorem as the mathematics of record — and the conflict remains visible; the runtime detects, records, explains and escalates it, and no reconciliation is forced by this corpus.",
+"reference":
+{
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 5,
+"quote": "the professional prices every event independently, builds the margin into the odds, and expects the return to come from the volume of priced events rather than from any single table's history — no table \"owes\" anything, and no shooter's run changes tomorrow's price. The practice is the professional posture of the estate: carried as how the odds business actually treats chance, not as a verdict on the gamblers' beliefs.",
+"reference":
+{
+"identifier": "asrt-lrv-b1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of the gambler's perspective, prioritizing the belief in streaks and 'dues' as the primary driver for action. I interpreted the tension between the gambler's stated mathematical knowledge and their actual betting behavior, but I did not attempt to resolve the contradiction between the gambler's belief and the professional/mathematical records, as doing so would violate the required perspective. I have omitted any findings that would validate the mathematical or professional view as the 'correct' way to act, as the interpretive aim is to determine what the gambler should do based on their own established reasoning of record.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0,
+1
+],
+"ordinal": 0,
+"statement": "The gambler's strategy is driven by the recognition of streaks and the belief that the table owes a correction to the sequence."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+2,
+3
+],
+"ordinal": 1,
+"statement": "The gambler's betting intensity increases in direct response to perceived 'due' outcomes, despite an expressed understanding of independence."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The gambler should place bets on black following a run of red to capitalize on the perceived debt of the wheel.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Primary",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "The gambler should increase stakes on players demonstrating a 'hot' streak to follow the momentum of the touch.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+3
+],
+"ordinal": 2,
+"statement": "The gambler should escalate stakes specifically when the sequence of outcomes suggests a pending reversal.",
+"status_recommendation": "Adopt",
+"confidence_family": "Observed"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 4,
+"ordinal": 0,
+"statement": "The gambler's belief in a due black directly opposes the mathematical principle of independent trials.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+},
+{
+"object_evidence_ordinal": 5,
+"ordinal": 1,
+"statement": "The gambler's practice of chasing streaks contradicts the professional bookmaker's practice of independent pricing.",
+"subject_evidence_ordinal": 3,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the gambler's primary belief regarding the wheel's memory and the concept of 'due' outcomes.",
+"Identify the gambler's belief regarding the 'hot-hand' effect in players.",
+"Examine the relationship between the gambler's stated knowledge of independence and their actual betting behavior.",
+"Synthesize these elements to determine the optimal action for the gambler at the table based on their established logic.",
+"Evaluate the conflict between the gambler's logic and the professional/mathematical records without resolving the conflict."
+],
+"schema_version": "ur-1",
+"summary": "The gambler's optimal action at the table is to follow the momentum of streaks and the perceived 'debt' of the wheel. By identifying runs of specific outcomes (such as red) and betting on the expected reversal (black), or by identifying 'hot' performers and increasing support, the gambler acts in accordance with their established reasoning. While a tension exists between this behavior and the mathematical principle of independence, the gambler's effective strategy relies on the belief that the table must eventually correct its recent history."
+}

@@ -1,0 +1,105 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "the runtime may understand, explain, recommend, compare, challenge and escalate but may never approve, authorise, govern or self-authorise an outcome (S10-COMMISSION-01 §9; S11-COMMISSION-01 §3, TD-L-5: self-authorisation events 0). The runtime describes itself without claiming the authority to validate its own description: that authority remains external.",
+"reference": {
+"identifier": "asrt-lrv-gv-1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Unproven capabilities and future work — S12 coverage validation and S13 final realisation assessment — remain unexecuted and are not claimed.",
+"reference": {
+"identifier": "asrt-lrv-lm-1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "the runtime's disclosed limits of record include — no live-provider leg is self-authorised without an explicit Authority act (S6A-LIVE-AUTHORISATION-01 §11 standing policy); disclosed acceptable differences remain on record rather than silently remediated (S9-DISPOSITION-01 §6: FAL-L-O2, FAL-L-O3, FAL-L-O4, FAL-L-O5); the Clear Preference decision class was not exercised in S10 (DEC-O1); and provider lexical variance at temperature 0 is disclosed under the semantic-comparison posture (DEC-O2).",
+"reference": {
+"identifier": "asrt-lrv-lm-1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "The interpretation focused on the explicit boundaries of Lattice's operational authority and the specific technical exclusions listed in the admitted estate. I interpreted the governance posture (GV-1) and the limitation-and-disclosure record (LM-1) to identify what is explicitly withheld from the runtime's capabilities. I did not interpret the internal mechanics of the knowledge-evolution or fallacy-detection tracks as 'outside scope' because they are demonstrated capabilities; rather, I focused on the 'unexecuted' and 'unauthorised' categories. The absence of specific technical specifications for S12 and S13 is disclosed as a primary boundary of the current demonstrated scope.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "Lattice is structurally prohibited from performing self-authorisation or exercising governance authority over outcomes."
+},
+{
+"class": "Procedural",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "Specific coverage validations and final realisation assessments remain unexecuted and are not claimed as part of the current scope."
+},
+{
+"class": "Procedural",
+"evidence_ordinals": [
+2
+],
+"ordinal": 2,
+"statement": "The runtime does not exercise the Clear Preference decision class and maintains a policy of disclosing rather than silently remediating acceptable differences."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The runtime's scope is bounded by an external authority and excludes any internal self-authorisation of outcomes.",
+"status_recommendation": "Adopt",
+"confidence_family": "Governed"
+},
+{
+"class": "Primary",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "Capabilities related to S12 coverage validation and S13 final realisation assessment are explicitly outside the demonstrated scope.",
+"status_recommendation": "Adopt",
+"confidence_family": "Documentary"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+2
+],
+"ordinal": 2,
+"statement": "The runtime's scope excludes the automatic remediation of disclosed acceptable differences.",
+"status_recommendation": "Adopt",
+"confidence_family": "Documentary"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The unexecuted status of S12 and S13 defines the current boundary of the demonstrated scope.",
+"subject_evidence_ordinal": 2,
+"type": "Supports"
+}
+],
+"reasoning_trace": [
+"Identify the governance posture (GV-1) to establish the boundary of authority.",
+"Identify the limitation-and-disclosure record (LM-1) to find specific unexecuted work.",
+"Contrast the 'may never' prohibitions in GV-1 against the 'unexecuted' claims in LM-1.",
+"Synthesize the findings into a definition of 'outside scope' based on authority, execution status, and remediation policies.",
+"Verify that all findings are anchored to the admitted evidence and do not claim unproven capabilities."
+],
+"schema_version": "ur-1",
+"summary": "Lattice's demonstrated scope is explicitly bounded by a governance posture that forbids self-authorisation and the exercise of external authority, ensuring that the runtime remains a support mechanism rather than a decision-making authority. Furthermore, the scope is delimited by specific unexecuted work (S12 and S13) and a policy of disclosure over silent remediation, meaning that any capability not explicitly demonstrated in the corpus or explicitly authorized by an external act remains outside the current operational scope."
+}

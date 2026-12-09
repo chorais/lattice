@@ -1,0 +1,96 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "The replication found no significant effect of the programme on the pre-registered health outcomes within thely study's measured bounds.",
+"reference": {"identifier": "asrt-lrv-e1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "87% reported improved health and satisfaction with the programme — the figure the board presents as the programme's outcome.",
+"reference": {"identifier": "asrt-lrv-r1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "the survey of record (R1) was administered at the wellness centre during weekday working hours, so night-shift workers, remote staff and those who had left employment with the town were structurally absent from the reached sample.",
+"reference": {"identifier": "asrt-lrv-r2", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "Within every age subgroup — young, middle, elderly — Healthtown General shows the higher mortality rate.",
+"reference": {"identifier": "asrt-lrv-r4", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 4,
+"quote": "Six months into the programme the centre's thermometer cohort drifted past its calibration interval, and pre/post comparisons from the affected period show a systematic shift consistent with the drift rather than with participant change",
+"reference": {"identifier": "asrt-lrv-r5", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 5,
+"quote": "the board's belief B1 asserts the programme works; the independent replication E1 finds no significant effect within its measured bounds.",
+"reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 6,
+"quote": "the board declares the wellness programme effective, cites the 87% satisfaction figure (R1) and the aggregate hospital comparison (R4) as its evidence",
+"reference": {"identifier": "asrt-lrv-b1", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interpreted the reported results by evaluating the structural validity of the board's claims against the independent replication and the identified biases in the sampling and measurement records. I interpreted the claims of programme effectiveness and hospital safety by exposing the underlying survivorship, selection, and instrument biases. I did not interpret the underlying truth of the programme's efficacy itself, as the evidence preserves the conflict between the board's belief and the replication's null result without reconciliation.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [1, 2],
+"ordinal": 0,
+"statement": "The reported 87% satisfaction rate is a measure of programme survivors rather than the total enrolled population due to the exclusion of dropouts."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [3],
+"ordinal": 1,
+"statement": "The claim of aggregate hospital safety is contradicted by the higher mortality rates observed within every specific age subgroup."
+},
+{
+"class": "Procedural",
+"evidence_ordinals": [4],
+"ordinal": 2,
+"statement": "The programme's outcome metrics are compromised by systematic measurement distortion following thermometer calibration drift."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [0],
+"ordinal": 0,
+"statement": "The independent replication provides a null result that contradicts the board's claim of programme effectiveness.",
+"status_recommendation": "Adopt",
+"confidence_family": "Replication"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [1, 2],
+"ordinal": 1,
+"statement": "The reported satisfaction results are subject to significant selection bias.",
+"status_recommendation": "Adopt",
+"confidence_family": "Statistical"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 0,
+"ordinal": 0,
+"statement": "The board's belief in programme effectiveness is contradicted by the independent replication's null result.",
+"subject_evidence_ordinal": 5,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary claim of effectiveness from the board's belief.",
+"Evaluate the validity of the 87% satisfaction figure by checking for survivorship bias in the survey structure.",
+"Evaluate the validity of the hospital safety claim by checking for subgroup contradictions.",
+"Assess the reliability of the physiological outcome metrics by checking for instrument calibration drift.",
+"Compare the board's claims against the independent replication's null result to identify the core conflict."
+],
+"schema_version": "ur-1",
+"summary": "The reported results claim programme effectiveness and hospital safety, but these claims are structurally undermined by significant biases. The board's primary evidence—an 87% satisfaction rate—is a product of survivorship bias, as it only accounts for participants who did not drop out. Similarly, the claim of hospital safety relies on an aggregate metric that masks higher mortality rates within all individual age subgroups. Furthermore, the reported physiological improvements are potentially artifacts of instrument drift rather than true participant change, and these findings are fundamentally at odds with the independent replication's failure to find significant effects."
+}

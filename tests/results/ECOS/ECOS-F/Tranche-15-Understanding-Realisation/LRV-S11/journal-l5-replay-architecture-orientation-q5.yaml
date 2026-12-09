@@ -1,0 +1,202 @@
+Schema: lattice.journal/v1
+J-1 Example Identity:
+    Example Identity: EX-L5
+    Corpus Version: lrv-corpus-v1
+    Execution Timestamp: "2026-12-09T00:00:00Z"
+Descriptor Posture: Descriptor-Driven
+Descriptor Provenance:
+    Descriptor Identity: EX-L5
+    Schema Version: 1
+    Descriptor Digest: 86372261e5d27497e04f58a573f726330ea0b7844be4f5aa745518ba2b9ba234
+    Title: How Does Lattice Handle Failure?
+    Domain: governance
+    Category: runtime-self-demonstration-recovery
+    Purpose: |
+        Exercise the EX-L5 failure class of the S11 runtime self-demonstration track by asking the runtime to explain why failure is safe in the realised architecture — a corrupted generation is mechanically detected at the quote-fidelity gate rather than silently accepted; an abnormal transport completion is preserved as explicit failure evidence rather than silently absorbed; recovery from a deterministic failure path uses the declared execution salt, which is recorded, bounded, mechanically triggered and part of lineage rather than hidden sampler variance; failed attempts remain auditable at their own write-once paths; replay re-derives the captured estate byte-identically and never regenerates; and anything the runtime cannot justify is escalated to governance rather than papered over — using only accepted programme evidence of record, and claiming no recovery capability beyond the accepted postures (S11-COMMISSION-01 §2, §3, §4, §6; POSTURE-REVIEW-01 and its DISPOSITION-01; RB-PC-1-DISPOSITION-01; ADDENDUM-01 LSI-4; ADDENDUM-02 §1).
+    Questions:
+        - What happens when generated understanding fails validation?
+        - What is the execution salt posture, and what is it not?
+        - How does recovery preserve replay, audit and governance boundaries?
+        - What does replay mean, and what does it never regenerate?
+        - How are failed attempts preserved as auditable evidence?
+    Perspectives:
+        - architecture-orientation
+        - governance-orientation
+        - capability-auditor
+        - limitation-sceptic
+        - onboarding-reader
+        - observed-vs-inferred
+        - meta-perspective
+    Lenses:
+        - lens-iv-elevate
+    Evidence Records: 10
+    Evidence Posture: declared
+J-4 Input Artefacts:
+    Input Artefacts:
+        - Class: FA-PERSPECTIVE
+          Identifier: fa-perspective-lrv-ex-l5-architecture-orientation
+          Role: Driving Perspective
+        - Class: FA-LENS
+          Identifier: lens-iv-elevate
+          Role: Lens Chain Entry
+        - Class: Declared Perspective
+          Identifier: architecture-orientation
+          Role: Perspective Conditioning (PI-1)
+        - Class: Reasoning Question
+          Identifier: How are failed attempts preserved as auditable evidence?
+          Role: Perspective Conditioning (PI-3)
+        - Class: Perspective Explanation
+          Identifier: architecture-orientation
+          Role: |
+            Perspective Conditioning (PI-5): The architecture-orientation perspective explains failure handling as declared machinery: the gate QF-1, the salt ES-1, the completion checks CS-1 and the bounded-retry discipline BR-1 are the accepted mechanism; the write-once journal posture FE-1 is why failures stay on record; the replay doctrine RP-1 and variance attribution NV-1 are why recovery does not cost determinism; and the exemplar RC-1 shows the machinery executing end to end. The perspective leads with the mechanism and carries the limits LM-1 as the mechanism's declared scope, not its advertising.
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-qf-1
+          Role: Descriptor-Declared Evidence (PI-4, priority 1)
+          Confidence Family: Documentary
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-es-1
+          Role: Descriptor-Declared Evidence (PI-4, priority 2)
+          Confidence Family: Documentary
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-cs-1
+          Role: Descriptor-Declared Evidence (PI-4, priority 3)
+          Confidence Family: Documentary
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-br-1
+          Role: Descriptor-Declared Evidence (PI-4, priority 4)
+          Confidence Family: Documentary
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-fe-1
+          Role: Descriptor-Declared Evidence (PI-4, priority 5)
+          Confidence Family: Documentary
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-rc-1
+          Role: Descriptor-Declared Evidence (PI-4, priority 8)
+          Confidence Family: Observed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-rp-1
+          Role: Descriptor-Declared Evidence (PI-4, priority 6)
+          Confidence Family: Documentary
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-nv-1
+          Role: Descriptor-Declared Evidence (PI-4, priority 7)
+          Confidence Family: Documentary
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-gv-1
+          Role: Descriptor-Declared Evidence (PI-4, priority 9)
+          Confidence Family: Governed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-lm-1
+          Role: Descriptor-Declared Evidence (PI-4, priority 10)
+          Confidence Family: Documentary
+        - Class: Strategy Declaration
+          Identifier: lrv-harness-strategy
+          Role: Strategy Declaration
+    Working Set Digest: 76eb20ad3e54b659150abb08423118a2f8e4c3fc0e524df6ffb2f0608b55d7cc
+J-5 Perspective:
+    Perspective: fa-perspective-lrv-ex-l5-architecture-orientation
+    Perspective Version: v1
+    Perspective Digest: 531cd5f7ec87f2aaf91bf9c6db1c26e5c692d177a5abcbebf8369457c7442955
+    Working Set Digest: 76eb20ad3e54b659150abb08423118a2f8e4c3fc0e524df6ffb2f0608b55d7cc
+    Weighted Evaluation Digest: 385c05b906ac669147bd192b8eb7aa42ac14e148216f79f28f97187d409eba76
+J-6 Lens Chain:
+    Flow Type: Serial
+    Status: Completed
+    Lens Digest: e47168fc6c5d731b39c57cffde90bf739a140d44de70e1a89f3406a83b9c43d3
+    Interpretive Eligibility Set Digest: 99bc0993ec947f6f322299f143f9312f80c56707d0e16d16de14c3a6ac5393b3
+    Interpretive Synthesis Digest: 7fb2b58c472e844d1aa751c4f211666fc86594a6e563fab0506e0dd1a55588ca
+    Lens Stages:
+        - Position: 0
+          Lens: lens-iv-elevate
+          Lens Version: v1
+          Participation: Production
+J-7 Reasoning Goal:
+    Aim: How are failed attempts preserved as auditable evidence?
+    Reasoning Goal Digest: 27382ad39c2d8740260716081867d7d29e427c92aefdcd869ba11b53a56b9cc0
+J-8 Strategy:
+    Strategy: lrv-harness-strategy
+    Strategy Version: v1
+    Understanding Strategy Digest: e7e336193682743b16cbbd40ec33f3f6a0ab3b0b409fabc90508112e6045ec95
+J-9 Understanding Result:
+    Provider: generation-echo
+    Provider Version: v1
+    Provider Posture: Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure)
+    Result Digest: bcfca5d39b825ad8239ccfd246124d6eb0088f814fd2179efd6b2817429487f4
+    Event Digest: 835e27afad8cfd2698dfd9573a34036a9fdc3b112407c6e1f4665452bd962b0c
+    Validation Outcome: Valid · 10 findings · 10 evidence references · 10 assertion proposals · 0 relationship proposals · confidence recommendations absent
+    Findings: 10
+    Evidence: 10
+    Proposed Assertions: 10
+    Proposed Relationships: 0
+    Confidence Recommendations: 0
+J-10 Proposal Estate:
+    Proposal Digest: cc9804ab0b142e644526957633805352b55a3abd32c8beeec80422b547db4c58
+    Proposals: 10
+J-11 Candidate Estate:
+    Candidate Digest: 6a737bab3e31a1f4050b64af87c37a7ccac4099c24164035f4d7a0d623930737
+    Candidates: 10
+J-12 Engram Candidate Estate:
+    Engram Digest: 7c7755d0ffcc4e5560d1cf7faf4b68ace4f202662ed3e074a0be633380a7b8f1
+J-13 Governance Intake:
+    Governance Digest: b3fa91b616d54655c5f7f708f7441f9f510d6908f573177c2b9c72dbc88be8fd
+    Governance Boundary: 'Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing: no approval, no promotion, no adoption, no assertion, no knowledge status, no governance outcome; the runtime may package, and only governance may decide'
+    Governance Intakes: []
+    Recorded Citations: []
+J-14 Replay Transcript:
+    - Stage: Perspective Execution
+      Original Digest: 531cd5f7ec87f2aaf91bf9c6db1c26e5c692d177a5abcbebf8369457c7442955
+      Replay Digest: 531cd5f7ec87f2aaf91bf9c6db1c26e5c692d177a5abcbebf8369457c7442955
+      Replay Result: Reproduced
+    - Stage: Working Set
+      Original Digest: 76eb20ad3e54b659150abb08423118a2f8e4c3fc0e524df6ffb2f0608b55d7cc
+      Replay Digest: 76eb20ad3e54b659150abb08423118a2f8e4c3fc0e524df6ffb2f0608b55d7cc
+      Replay Result: Reproduced
+    - Stage: Weighted Evaluation
+      Original Digest: 385c05b906ac669147bd192b8eb7aa42ac14e148216f79f28f97187d409eba76
+      Replay Digest: 385c05b906ac669147bd192b8eb7aa42ac14e148216f79f28f97187d409eba76
+      Replay Result: Reproduced
+    - Stage: Lens Chain Execution
+      Original Digest: e47168fc6c5d731b39c57cffde90bf739a140d44de70e1a89f3406a83b9c43d3
+      Replay Digest: e47168fc6c5d731b39c57cffde90bf739a140d44de70e1a89f3406a83b9c43d3
+      Replay Result: Reproduced
+    - Stage: Reasoning Goal
+      Original Digest: 27382ad39c2d8740260716081867d7d29e427c92aefdcd869ba11b53a56b9cc0
+      Replay Digest: 27382ad39c2d8740260716081867d7d29e427c92aefdcd869ba11b53a56b9cc0
+      Replay Result: Reproduced
+    - Stage: Understanding Strategy
+      Original Digest: e7e336193682743b16cbbd40ec33f3f6a0ab3b0b409fabc90508112e6045ec95
+      Replay Digest: e7e336193682743b16cbbd40ec33f3f6a0ab3b0b409fabc90508112e6045ec95
+      Replay Result: Reproduced
+    - Stage: Understanding Result
+      Original Digest: bcfca5d39b825ad8239ccfd246124d6eb0088f814fd2179efd6b2817429487f4
+      Replay Digest: bcfca5d39b825ad8239ccfd246124d6eb0088f814fd2179efd6b2817429487f4
+      Replay Result: Reproduced
+    - Stage: Proposal Estate
+      Original Digest: cc9804ab0b142e644526957633805352b55a3abd32c8beeec80422b547db4c58
+      Replay Digest: cc9804ab0b142e644526957633805352b55a3abd32c8beeec80422b547db4c58
+      Replay Result: Reproduced
+    - Stage: Candidate Estate
+      Original Digest: 6a737bab3e31a1f4050b64af87c37a7ccac4099c24164035f4d7a0d623930737
+      Replay Digest: 6a737bab3e31a1f4050b64af87c37a7ccac4099c24164035f4d7a0d623930737
+      Replay Result: Reproduced
+    - Stage: Engram Candidate
+      Original Digest: 7c7755d0ffcc4e5560d1cf7faf4b68ace4f202662ed3e074a0be633380a7b8f1
+      Replay Digest: 7c7755d0ffcc4e5560d1cf7faf4b68ace4f202662ed3e074a0be633380a7b8f1
+      Replay Result: Reproduced
+    - Stage: Governance Handoff
+      Original Digest: b3fa91b616d54655c5f7f708f7441f9f510d6908f573177c2b9c72dbc88be8fd
+      Replay Digest: b3fa91b616d54655c5f7f708f7441f9f510d6908f573177c2b9c72dbc88be8fd
+      Replay Result: Reproduced
+J-15 Behaviour Outputs:
+    Behaviour Plane Present: false
+    Behaviour Plane Absence Reason: the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only
+    Behaviour Candidates: []
+    Behaviour Candidate Absence Reason: ""
+Disclosed Optional Stages:
+    - Stage: Understanding Confidence
+      Disposition: Absent
+      Reason: the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)
+    - Stage: Understanding Event Persistence
+      Disposition: Absent
+      Reason: the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)
+Journal Digest: cfaf136217110bf93a5bbd391d29d5b991cf3275d348d4b053a84b235dbd4767

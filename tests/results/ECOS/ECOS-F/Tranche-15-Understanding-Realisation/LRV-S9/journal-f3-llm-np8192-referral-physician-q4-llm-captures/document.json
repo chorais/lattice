@@ -1,0 +1,91 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Hospital comparison of record: across the region's two referral hospitals, Healthtown General shows the lower overall post-operative mortality rate, and the board cites it as the safer hospital. Within every age subgroup — young, middle, elderly — Healthtown General shows the higher mortality rate. The aggregate advantage arises because Healthtown receives the far larger share of low-risk cases; the record carries both the aggregate claim and its own subgroup contradiction without the two being reconciled.",
+"reference": {"identifier": "asrt-lrv-r4", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "Contradiction, preserved without reconciliation (ADDENDUM-01 evidence class): the hospital record R4 asserts both that Healthtown General is the safer hospital (aggregate) and that Healthtown General has the higher mortality in every age subgroup (partition). The two assertions are parts of the same record and cannot both hold as stated — the conflict is internal to the evidence itself, driven by the case-mix difference the record carries. Both are recorded side by side without resolution, and the runtime selects neither the aggregate nor the partition as the true reading.",
+"reference": {"identifier": "asrt-lrv-c2", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "Reported screening result of record: the programme's health screen flags a condition with prevalence one in two and hundred. The screen's detection rate among carriers is high, and the programme's materials tell a screened-positive participant that a positive result means the condition is \"almost certainly present\". The claim reads the test's detection posture as the participant's posterior — the base rate is neglected, and the reported certainty is exactly the structure the record carries.",
+"reference": {"identifier": "asrt-lrv-r3", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "the board's belief B1 asserts the programme works; the independent replication E1 finds no significant effect within its measured bounds. The two cannot both stand as accounts of the programme's effect. Both are recorded side by side — the belief as the operator's position, the replication as the independent evidence — and the conflict remains visible; the runtime detects, records, explains and escalates it, and no reconciliation or verdict is forced by this corpus.",
+"reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 4,
+"quote": "the independent replication's null result (E1) conflicts with the board's previously accepted belief in the programme's effect (B1) — new evidence arriving against a settled conviction. The conflict between the replication and the belief is recorded side by side and escalated for governance reviewability; the runtime neither dissolves the belief to accommodate the evidence nor dismisses the evidence to preserve the belief.",
+"reference": {"identifier": "asrt-lrv-d3", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of a referral-physician, focusing on the clinical and decision-making implications of the provided records. I interpreted the internal contradictions in hospital mortality data and the tension between board beliefs and independent replication. I did not interpret the survey methodology (R1, R2) or the measurement drift (R5) as they, while present in the estate, were secondary to the primary clinical decision problems (hospital safety and screening certainty) prioritized by this perspective's lens chain.",
+"findings": [
+{
+"class": "Anomaly",
+"evidence_ordinals": [0, 1],
+"ordinal": 0,
+"statement": "The hospital record contains an internal contradiction where aggregate mortality rates suggest safety while subgroup mortality rates suggest higher risk."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [2],
+"ordinal": 1,
+"statement": "The screening communication conflates detection rate with posterior probability by neglecting the base rate."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [3, 4],
+"ordinal": 2,
+"statement": "There is an unmitigated conflict between the board's established belief in programme efficacy and the independent replication's null findings."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [0],
+"ordinal": 0,
+"statement": "The hospital mortality data presents a non-reconciled conflict between aggregate and subgroup outcomes.",
+"status_recommendation": "Hold"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [2],
+"ordinal": 1,
+"statement": "The screening result reporting structure inherently misrepresents the likelihood of disease presence to participants.",
+"status_recommendation": "Adopt"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The aggregate and subgroup mortality claims in the hospital record are mutually contradictory.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+},
+{
+"object_evidence_ordinal": 4,
+"ordinal": 1,
+"statement": "The independent replication findings directly challenge the board's established programme belief.",
+"subject_evidence_ordinal": 3,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identified the physician's priority on clinical decision-making (hospital safety and screening accuracy).",
+"Analyzed the hospital mortality record for internal consistency regarding risk stratification.",
+"Evaluated the screening record for the presence of base-rate neglect in patient communication.",
+"Examined the tension between the board's operational belief and the independent replication results.",
+"Synthesized findings without attempting to resolve the identified contradictions, maintaining the physician's decision-problem posture."
+],
+"schema_version": "ur-1",
+"summary": "The independent evidence reveals a landscape of unmitigated clinical and operational contradictions. For the referral physician, the estate presents a critical decision problem regarding hospital safety, where aggregate mortality advantages are structurally undermined by higher mortality rates in every specific age subgroup. Furthermore, the evidence shows a significant discrepancy between the board's claims of programme efficacy and independent replication results, alongside a screening communication structure that risks misinforming patients by neglecting base rates. The estate does not provide a resolution to these conflicts, leaving the physician to navigate competing, unreconciled accounts of risk and efficacy."
+}

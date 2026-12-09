@@ -1,0 +1,109 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Direct observation: disease strikes individuals and communities — symptoms appear, the sick decline and die, and outbreaks cluster in place, season and crowd. Epidemics recur in the same cities and after the same floods and famines. These are recorded observations of what happens; they record no cause, no mechanism and no agent.",
+"reference": {
+"identifier": "asrt-lrv-o1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Measured observation: epidemiological and laboratory measurement — cholera deaths mapped against the water supply, transmission traced through contact and vessels, and microorganisms observed under the microscope and grown in culture from the lesions of the sick. Measurement records what is measured; it is not itself an explanation.",
+"reference": {
+"identifier": "asrt-lrv-o2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "Humoral theory: disease is caused by an imbalance of the four humours — blood, phlegm, yellow bile and black bile. Health is their balance and disease their excess, defect or corruption; treatment restores the balance by diet, purging and bloodletting. This was held as belief and acted upon in medical practice for centuries; it asserts a cause that the observations do not supply.",
+"reference": {
+"identifier": "asrt-lrv-b1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "Miasma theory: disease is caused by bad air — miasma arising from decaying organic matter, swamps, refuse and unwholesome seasons. The interpretation explained why epidemics cluster in low-lying places and foul air, and it ordered successful action: drainage, sanitation and the avoidance of stench. Prediction worked from an environmental correlation, not from a settled mechanism; it is an interpretation, not an observation and not settled knowledge.",
+"reference": {
+"identifier": "asrt-lrv-b2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "Germ theory: disease is caused by microorganisms — bacteria, viruses and other pathogens — observed by microscopy, isolated in culture and tested against specific diseases by Koch's postulates. Specific diseases have specific agents, and transmission follows pathogens through water, and air, contact and vectors. This is a mechanistic account that explains the observations, subsumes the successful sanitary predictions and excludes neither the recorded beliefs nor the earlier interpretation as history.",
+"reference": {
+"identifier": "asrt-lrv-k1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate to identify where proposed causes of disease (Humoral, Miasma, Germ) lack direct observational or measured support, or where they conflict with other models. I did not interpret the validity of the 'truth models' themselves, only their relationship to the observed and measured layers. I have disclosed the absence of any evidence that provides direct observation of the 'cause' itself, as the estate explicitly states observations record no cause, mechanism, or agent.",
+"findings": [
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+2
+],
+"ordinal": 0,
+"statement": "The humoral theory asserts a cause that is not supplied by direct observations of disease."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [
+3
+],
+"ordinal": 1,
+"statement": "Miasma theory relies on environmental correlation rather than a settled mechanism or observation."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+2
+],
+"ordinal": 0,
+"statement": "Humoral theory is a historical belief model rather than an observation-based account.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+3
+],
+"ordinal": 1,
+"statement": "Miasma theory functions as an interpretation of environmental correlations.",
+"status_recommendation": "Adopt"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 2,
+"ordinal": 0,
+"statement": "The lack of observed cause contradicts the humoral theory's assertion of humoral imbalance.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+},
+{
+"object_evidence_ordinal": 3,
+"ordinal": 1,
+"statement": "The reliance on environmental correlation contradicts the requirement for a settled mechanism in miasma theory.",
+"subject_evidence_ordinal": 3,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the interpretive aim: find evidence contradicting proposed causes of disease.",
+"Analyze the 'observed' layer to determine what is recorded (symptoms, deaths, clusters) and what is absent (cause, mechanism, agent).",
+"Evaluate Humoral theory against the 'observed' layer to check for direct observational support.",
+"Evaluate Miasma theory against the 'measured' and 'observed' layers to check for mechanistic or observational support.",
+"Evaluate Germ theory against the 'measured' and 'modelled' layers to check for mechanistic or observational support.",
+"Synthesize findings where the proposed cause (as an inference or model) lacks the anchor of direct observation or measurement."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate reveals that while disease symptoms and outbreaks are recorded through direct observation, the proposed causes—including humoral imbalance, miasma, and microorganisms—exist as interpretations, beliefs, or mechanistic models that extend beyond the raw data of what is observed. Specifically, the humoral and miasma theories are identified as lacking direct observational or mechanistic support, whereas germ theory provides a mechanistic account that attempts to explain the observed phenomena through measured microbial presence and modeled transmission."
+}

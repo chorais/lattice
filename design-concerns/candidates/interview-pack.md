@@ -2,7 +2,7 @@
 
 - Generator: `docs-interview`, DOCS-INTERVIEW-SKILL-01 read directly from disk.
 - Prepared: `2026-11-29T19:17:23.446+00:00`.
-- Project: `/home/calum/dev/lattice`.
+- Project: `~/dev/lattice`.
 - Target category: **Protected Concepts**.
 - Targets: **Topology**, **Tension**; both remain protected.
 - Stage: question preparation only; no interview answers captured.

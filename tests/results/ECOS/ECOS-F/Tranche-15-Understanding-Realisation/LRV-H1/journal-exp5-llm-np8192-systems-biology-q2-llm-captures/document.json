@@ -1,0 +1,165 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Systems biology: disease emerges through interacting biological systems — genetic predisposition, immune response, environmental exposure, the microbiome and network dynamics. Many diseases are not single-agent failures but system-level breakdowns: the same pathogen sickens one host and spares another, and chronic disease follows dysregulation across networks rather than the arrival of one agent. This is a contemporary scientific model that extends germ theory from necessary cause to full explanation without erasing it.",
+"reference": {
+"identifier": "asrt-lrv-k2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Germ theory: disease is caused by microorganisms — bacteria, viruses and other pathogens — observed by microscopy, isolated in culture and tested against specific diseases by Koch's postulates. Specific diseases have specific agents, and transmission follows pathogens through water, air, contact and vectors. This is a mechanistic account that explains the observations, subsumes the successful sanitary predictions and excludes neither the recorded beliefs nor the earlier interpretation as history.",
+"reference": {
+"identifier": "asrt-lrv-k1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "Measured observation: epidemiological and laboratory measurement — cholera deaths mapped against the water supply, transmission traced through contact and vessels, and microorganisms observed under the microscope and grown in culture from the lesions of the sick. Measurement records what is measured; it is not itself an explanation.",
+"reference": {
+"identifier": "asrt-lrv-o2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "Direct observation: disease strikes individuals and communities — symptoms appear, the sick decline and die, and outbreaks cluster in place, season and crowd. Epidemics recur in the same cities and after the same floods and famines. These are recorded observations of what happens; they record no cause, no mechanism and no agent.",
+"reference": {
+"identifier": "asrt-lrv-o1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "Miasma theory: disease is caused by bad air — miasma arising from decaying organic matter, swamps, refuse and unwholesome seasons. The interpretation explained why epidemics cluster in low-lying places and foul air, and it ordered successful action: drainage, sanitation and the avoidance of stench. Prediction worked from an environmental correlation, not from a settled mechanism; it is an interpretation, not an observation and not settled knowledge.",
+"reference": {
+"identifier": "asrt-lrv-b2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 5,
+"quote": "Humoral theory: disease is caused by an imbalance of the four humours — blood, phlegm, yellow bile and black bile. Health is their balance and disease their excess, defect or corruption; treatment restores the balance by diet, purging and bloodletting. This was held as belief and acted upon in medical practice for centuries; it asserts a cause that the observations do not supply. It is a truth model of its holders, not an observation, and within its era it ordered diagnosis and treatment successfully for its purpose.",
+"reference": {
+"identifier": "asrt-lrv-b1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 6,
+"quote": "Observed-versus-inferred layer: symptoms, deaths and outbreak clusters are observed; transmission patterns and microbial presences are measured; the mechanisms of infection are modelled; and the system-level interactions of susceptibility and severity are inferred from models rather than directly observed. The layer separates observed, measured, modelled and infilled — the four classes are held distinctly and are not collapsed into one.",
+"reference": {
+"identifier": "asrt-lrv-i1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 7,
+"quote": "Contradiction, preserved without reconciliation: miasma theory asserts that disease is caused by bad air arising from decaying matter; germ theory asserts that disease is caused by microorganisms. The two assertions assign disease incompatible causes — the corrupted air itself, or agents carried through it. Both are recorded side by side; the conflict remains visible and no reconciliation is neither forced by this corpus.",
+"reference": {
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 8,
+"quote": "Contradiction, preserved without reconciliation: humoral theory asserts that disease is caused by an imbalance of the four humours; germ theory asserts that disease is caused by microorganisms. The two assertions cannot both hold as accounts of the primary cause of disease. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.",
+"reference": {
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the systems-biology perspective to determine the mechanisms of disease spread. I interpreted the role of pathogens as a necessary component of a broader system-level breakdown involving environmental and host factors. I did not interpret the historical validity of humoral or miasma theories as scientific truth, but rather as historical interpretations or beliefs that correlate with observed phenomena. I have disclosed the presence of unreconciled contradictions between germ theory and earlier models as part of the structural integrity of the evidence estate.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+6
+],
+"ordinal": 0,
+"statement": "The evidence estate maintains a distinct separation between observed phenomena, measured patterns, modelled mechanisms, and inferred system-level interactions."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+7,
+8
+],
+"ordinal": 1,
+"statement": "The corpus contains irreconcilable contradictions between the primary causes asserted by germ theory and those asserted by humoral and miasma theories."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "Disease spread is a product of interacting biological systems including pathogens, host immunity, and environmental exposure.",
+"status_recommendation": "Adopt",
+"confidence_family": "Scientific-Model"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "Pathogens move through vectors such as water, air, and contact to facilitate transmission.",
+"status_recommendation": "Adopt",
+"confidence_family": "Scientific-Consensus"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+4
+],
+"ordinal": 2,
+"statement": "Environmental factors like decaying matter and sanitation levels correlate with epidemic clusters.",
+"status_recommendation": "Hold",
+"confidence_family": "Historical-Interpretation"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+5
+],
+"ordinal": 3,
+"statement": "Historical medical practices focused on restoring internal bodily balance.",
+"status_recommendation": "Adopt",
+"confidence_family": "Historical-Belief"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The systems-biology model extends the mechanistic account of germ theory.",
+"subject_evidence_ordinal": 0,
+"type": "Supports"
+},
+{
+"object_evidence_ordinal": 7,
+"ordinal": 1,
+"statement": "The assertion of miasma as a primary cause contradicts the assertion of microorganisms as the primary cause.",
+"subject_evidence_ordinal": 1,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary interpretive aim: How does disease spread?",
+"Apply the systems-biology perspective to prioritize evidence, placing the model of interacting systems at the highest priority.",
+"Analyze the role of germ theory as a necessary mechanistic component within the broader systems model.",
+"Evaluate the relationship between observed epidemic clusters and the inferred system-level interactions.",
+"Examine historical theories (miasma, humoral) to identify their role as correlations or historical beliefs rather than primary causes.",
+"Identify and preserve the structural contradictions present in the evidence regarding primary causation.",
+"Synthesize the findings into a coherent model of transmission through pathogens, vectors, and environmental/host interactions."
+],
+"schema_version": "ur-1",
+"summary": "Disease spread is understood as a complex emergence from interacting biological systems, where pathogens (germ theory) act as necessary agents within a broader framework of host susceptibility, environmental exposure, and network dynamics. While historical models like miasma and humoral theory provide context for observed environmental correlations and historical medical practices, the contemporary scientific model integrates these observations into a mechanistic and system-level explanation of transmission via water, air, and vectors."
+}

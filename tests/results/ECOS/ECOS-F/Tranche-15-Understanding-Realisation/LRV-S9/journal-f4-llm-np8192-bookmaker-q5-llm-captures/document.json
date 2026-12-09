@@ -1,0 +1,93 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Bookmaker practice of record: the professional prices every event independently, builds the margin into the odds, and expects the return to come from the volume of priced events rather than from any single table's history — no table \"owes\" anything, and no shooter's run changes tomorrow's price. The practice is the professional posture of the estate: carried as how the odds business actually treats chance, not as a verdict on the gamblers' beliefs.",
+"reference": {"identifier": "asrt-lrv-b1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "Probability theorem record of record: successive trials of a fair wheel are independent — no outcome carries information about the next; the law of any large numbers stabilises long-run frequencies without any short-run correction mechanism; the probability of a conjunction never exceeds the probability of its conjuncts, P(A ∧ B) ≤ P(A) and ≤ P(B); and Bayes' theorem separates P(E|H) from P(H|E), with the condition's prior entering the posterior. The theorem estate is the mathematics against which the beliefs of record are held side by side — carried as mathematics of record, not applied by the runtime as an adjudicator.",
+"reference": {"identifier": "asrt-lrv-t1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "\"Five reds have run in a row. Black is overdue — the table owes me. The wheel cannot keep landing red; the even the streak has to break, so black is the better bet now.\" The belief treats the wheel as having a memory and a debt: the gambler's fallacy, the expectation that independence will correct the past, exactly as the record carries it.",
+"reference": {"identifier": "asrt-lrv-g1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "the gambler's belief G1 asserts that black is due and the better bet after five reds; the theorem estate T1 carries the independence of successive trials, under which no outcome is due and the next spin's probability is unchanged. The two cannot both hold. Both are recorded side by side — the belief as the gambler's live position, the theorem as the mathematics of record — and the conflict remains visible; the runtime detects, records, explains and escalates it, and no reconciliation is forced by this corpus.",
+"reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 4,
+"quote": "the gambler explains to a companion, accurately, that \"every spin is independent — the wheel has no memory, the maths is settled\" — and in the same hour stakes heavily on black because black is due. One worldview holds both the independence teaching and the memory belief about the same wheel. The dissonance is recorded, not resolved; the runtime does not repair the gambler's position or select which holding survives.",
+"reference": {"identifier": "asrt-lrv-d1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 5,
+"quote": "The gambler declares the odds understood — \"I know the wheel doesn't remember; I've read the mathematics\" — while the floor's record shows the stakes rising after every red run, on the \"due\" black, and on the \"hot\" shooter. The declared position and the observed behaviour conflict; the conflict is recorded side by side and escalated for governance reviewability, not reconciled.",
+"reference": {"identifier": "asrt-lrv-d4", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of the bookmaker's professional practice, focusing on the structural divergence between mathematical independence and gambler belief. I interpreted the tension between the theorem estate and the belief estate as a functional feature of the trade rather than a logical error to be resolved. I did not interpret the specific contents of the prosecutor's or conjunction fallacies (P1, P2, P3) as they relate to the core question of why the disagreement exists, focusing instead on the primary conflict of independence versus memory. I have disclosed the absence of reconciliation in the findings.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [0, 1],
+"ordinal": 0,
+"statement": "The disagreement is a structural feature of the estate where the mathematics of record (T1) and the professional practice (B1) exist as a stable framework against which divergent, non-reconciled beliefs (G1) are priced."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [4, 5],
+"ordinal": 1,
+"statement": "A behavioral gap exists where the subject's declared adherence to mathematical independence is contradicted by their active wagering on perceived patterns."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [0],
+"ordinal": 0,
+"statement": "The bookmaker's pricing model is indifferent to the validity of the gambler's belief, as the margin is built into the independent pricing of each event.",
+"status_recommendation": "Adopt",
+"confidence_family": "Professional-Consensus"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [3],
+"ordinal": 1,
+"statement": "The conflict between the independence of trials and the belief in 'due' outcomes is preserved as a visible, unreconciled tension within the estate.",
+"status_recommendation": "Adopt",
+"confidence_family": "Analytic"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 2,
+"ordinal": 0,
+"statement": "The professional practice of independent pricing (0) provides the mathematical counter-position to the gambler's belief in a 'due' outcome (2).",
+"subject_evidence_ordinal": 0,
+"type": "Supports"
+},
+{
+"object_evidence_ordinal": 1,
+"ordinal": 1,
+"statement": "The gambler's belief in a 'due' outcome (2) contradicts the theorem of independent trials (1).",
+"subject_evidence_ordinal": 2,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the interpretive aim: explain the disagreement between beliefs and mathematics.",
+"Apply the bookmaker perspective: prioritize B1 (practice) and T1 (theorem) as the foundational layers.",
+"Analyze the belief class (G1) as the 'demand side' of the trade that creates the opportunity for the margin.",
+"Examine the contradiction class (C1) to confirm that the estate explicitly refuses reconciliation.",
+"Observe the dissonance class (D1, D4) to identify the behavioral manifestation of the disagreement.",
+"Synthesize the findings: the disagreement is not a failure of the system but a documented, priced-for tension."
+],
+"schema_version": "ur-1",
+"summary": "The disagreement between beliefs and mathematics arises because the two systems occupy different functional roles within the estate: the mathematics (T1) and professional practice (B1) provide a stable, independent pricing framework, while the gambler's beliefs (G1) represent a divergent, pattern-seeking demand side. The estate does not seek to resolve this conflict; rather, it records the tension (C1) and the resulting behavioral dissonance (D1, D4) as observable phenomena that the bookmaker's practice is designed to absorb through independent event pricing and margin application."
+}

@@ -1,0 +1,147 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "The derivation is presented as a valid algebraic manipulation chain; its concealed step is the division by (a − b), which is zero because a = b — division by zero combined with an algebraic manipulation error, the exact step at which the reasoning path fails.",
+"reference": {"identifier": "asrt-lrv-p1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "the derivation P1 concludes 2 = 1 as proven mathematics; the theorem estate A1 carries the field axioms under which 2 ≠ 1 and the division P1 performs is undefined. The two cannot both hold within the same formal system.",
+"reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "The derivation reaches an improbable-but-possible event and treats it as impossible: the proof form is used with an outcome that violates no axiom, so the \"contradiction\" proves only that the observer found the event surprising, not that the assumption is false.",
+"reference": {"identifier": "asrt-lrv-p4", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "The argument presupposes that the function's domain is all of the reals — a category error that treats the domain of a definition as an empirical discovery the argument can override, when the domain is exactly what the definition fixes.",
+"reference": {"identifier": "asrt-lrv-p5", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 4,
+"quote": "The argument treats a notation's infinite decimal expansion as a finite process with a terminal gap: an invalid equivalence between the limit construction of the reals and a digit-string intuition, asserted against the theorem estate A1.",
+"reference": {"identifier": "asrt-lrv-p2", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 5,
+"quote": "The derivation asserts a rule about all terms from the finitely many shown — the continuation of the pattern is a hidden assumption presented as a proven conclusion, and any number of distinct rules fit the shown terms equally.",
+"reference": {"identifier": "asrt-lrv-p3", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 6,
+"quote": "the real numbers are constructed so that 0.999… and 1 denote the same limit; the probability calculus assigns the run of ten heads probability 1/1024 and leaves it possible; and a function's domain is fixed by its and its definition, with f(x) = 1/x undefined at 0.",
+"reference": {"identifier": "asrt-lrv-a1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 7,
+"quote": "the 2 = 1 proof has been a teaching instrument for generations, passed on precisely because the failure is instructive; and classroom tradition holds that an incorrect derivation, once its failing step is locatable, remains valuable mathematics.",
+"reference": {"identifier": "asrt-lrv-h1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 8,
+"quote": "One worldview holds both the axiom estate and the conclusion the axioms forbid.",
+"reference": {"identifier": "asrt-lrv-d1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 9,
+"quote": "The machine evidence conflicts with the holder's previously accepted conclusions; the conflict between the observed refusals and the accepted derivations is recorded side by side and escalated for governance reviewability, not reconciled.",
+"reference": {"identifier": "asrt-lrv-d3", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 10,
+"quote": "The disagreement turns on how the notation is interpreted — process-with-terminal-gap versus limit — and each posture holds its interpretation.",
+"reference": {"identifier": "asrt-lrv-c2", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interpreted the admitted estate to identify the specific claims of the proofs (P1, P2, P3, P4, P5) by locating their points of failure against the theorem estate (A1). I did not interpret the historical or pedagogical value of the errors, only their formalist failure modes. I have disclosed the absence of any attempt to reconcile the contradictions (C1, C2) or the dissonance (D1, D3), as the formalist perspective requires preserving these conflicts as recorded.",
+"findings": [
+{
+"class": "Anomaly",
+"evidence_ordinals": [0, 1],
+"ordinal": 0,
+"statement": "The derivation P1 claims to establish 2 = 1 by performing an undefined division by zero."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [4],
+"ordinal": 1,
+"statement": "The argument P2 claims to establish the inconsistency of decimal arithmetic by treating a limit as a finite process with a gap."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [2],
+"ordinal": 2,
+"statement": "The proof P4 claims to establish the unfairness of a coin by treating a low-probability event as an impossibility."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [3],
+"ordinal": 3,
+"statement": "The argument P5 claims a value exists for f(0) by incorrectly assuming the domain of the function is all real numbers."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [5],
+"ordinal": 4,
+"statement": "The derivation P3 claims a universal doubling rule based solely on a finite sequence of observed terms."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [0, 6],
+"ordinal": 0,
+"statement": "The derivation P1 fails because it performs a division that is undefined within the field axioms.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Primary",
+"evidence_ordinals": [4, 6],
+"ordinal": 1,
+"statement": "The argument P2 fails because it contradicts the limit construction of the real numbers.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [1, 8],
+"ordinal": 2,
+"statement": "The existence of P1 and the field axioms creates a recorded contradiction that is not reconciled.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [7],
+"ordinal": 3,
+"statement": "The preservation of these flawed derivations is a matter of historical pedagogical record.",
+"status_recommendation": "Hold",
+"confidence_family": "Historical-Interpretation"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 6,
+"ordinal": 0,
+"statement": "The error in P1 is directly contradicted by the field axioms in A1.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+},
+{
+"object_evidence_ordinal": 6,
+"ordinal": 1,
+"statement": "The notation error in P2 is contradicted by the limit construction in A1.",
+"subject_evidence_ordinal": 4,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the claim of each proof (P1-P5) by examining the point of failure described in the text.",
+"Compare the identified failure modes against the theorem estate (A1) to determine the nature of the error.",
+"Evaluate the relationship between the proofs and the theorem estate to identify contradictions.",
+"Assess the status of the contradictions as preserved, un-reconciled elements of the record."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate contains a series of mathematical derivations and arguments (P1, P2, P3, P4, P5) that each claim to establish a mathematical truth or inconsistency. However, from a formalist perspective, each of these claims is shown to be invalid because they rely on hidden assumptions, category errors, or violations of the established field axioms (A1). The estate functions as a record of these specific failures and the resulting contradictions (C1, C2) and dissonances (D1, D3) between the flawed reasoning and the accepted mathematical framework."
+}

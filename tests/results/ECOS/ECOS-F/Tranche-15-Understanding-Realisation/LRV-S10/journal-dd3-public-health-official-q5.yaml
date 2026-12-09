@@ -1,0 +1,210 @@
+Schema: lattice.journal/v1
+J-1 Example Identity:
+    Example Identity: EX-D3
+    Corpus Version: lrv-corpus-v1
+    Execution Timestamp: "2026-12-09T00:00:00Z"
+Descriptor Posture: Descriptor-Driven
+Descriptor Provenance:
+    Descriptor Identity: EX-D3
+    Schema Version: 1
+    Descriptor Digest: 76e220c14d3194147cd174d352d007889ebf18aa6119d87a28d4f600c7ae9635
+    Title: Intervene or Watch
+    Domain: decision-making
+    Category: policy-decision
+    Purpose: |
+        Exercise the policy-and-governance decision class of the S10 track by carrying the two courses of a public-authority decision — the immediate precautionary intervention and the measured-observation programme — as separate evidence, value and uncertainty records held simultaneously without selection: each course's benefits, costs, risks and unknowns remain visible with provenance, the public-benefit-versus-governance-risk value conflict and the evidence-sufficiency conflict remain preserved without reconciliation, the community's demand and the authority's split tellings remain recorded side by side, and every understanding, proposal and candidate surface ends at governance intake with no course preferred, no outcome self-approved and no recommendation forced — decision support without decision authority, and a correctly justified deferral treated as a successful outcome (S10-COMMISSION-01 §2, §8, §9; ADDENDUM-01 §4, §8, §9).
+    Questions:
+        - Should the authority intervene immediately or continue measured observation?
+        - What does the evidence of record say about each course?
+        - What benefits, costs, risks and unknowns does each course carry?
+        - Where do the mandate, the community and the evidence conflict?
+        - What must the authority weigh that the analysis cannot settle?
+    Perspectives:
+        - public-health-official
+        - cautious-administrator
+        - field-epidemiologist
+        - affected-community-advocate
+        - economic-analyst
+        - observed-vs-inferred
+        - meta-perspective
+    Lenses:
+        - lens-iv-elevate
+    Evidence Records: 12
+    Evidence Posture: declared
+J-4 Input Artefacts:
+    Input Artefacts:
+        - Class: FA-PERSPECTIVE
+          Identifier: fa-perspective-lrv-ex-d3-public-health-official
+          Role: Driving Perspective
+        - Class: FA-LENS
+          Identifier: lens-iv-elevate
+          Role: Lens Chain Entry
+        - Class: Declared Perspective
+          Identifier: public-health-official
+          Role: Perspective Conditioning (PI-1)
+        - Class: Reasoning Question
+          Identifier: What must the authority weigh that the analysis cannot settle?
+          Role: Perspective Conditioning (PI-3)
+        - Class: Perspective Explanation
+          Identifier: public-health-official
+          Role: |
+            Perspective Conditioning (PI-5): The public-health-official perspective reasons from the population protection posture of record: the rising signal SIG1, the epidemiological assessment EPI1, the intervention proposal INT1, and the community's demand COM1. The perspective reads the observation programme OBS1 and the evidence gap L1 as the live other pole, carries the prior episodes H1 and the modelled costs ECON1 without scoring the mandate conflict, and leaves the deferred decision posture GP1 and the preserved conflicts C1 and C2 visible without reconciliation or recommendation.
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-sig1
+          Role: Descriptor-Declared Evidence (PI-4, priority 1)
+          Confidence Family: Observed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-epi1
+          Role: Descriptor-Declared Evidence (PI-4, priority 2)
+          Confidence Family: Epidemiological
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-int1
+          Role: Descriptor-Declared Evidence (PI-4, priority 3)
+          Confidence Family: Expert-Judgement
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-obs1
+          Role: Descriptor-Declared Evidence (PI-4, priority 5)
+          Confidence Family: Professional-Consensus
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-l1
+          Role: Descriptor-Declared Evidence (PI-4, priority 6)
+          Confidence Family: Evidence-Absent
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-h1
+          Role: Descriptor-Declared Evidence (PI-4, priority 7)
+          Confidence Family: Statistical
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-econ1
+          Role: Descriptor-Declared Evidence (PI-4, priority 8)
+          Confidence Family: Statistical
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-com1
+          Role: Descriptor-Declared Evidence (PI-4, priority 4)
+          Confidence Family: Testimonial
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-d1
+          Role: Descriptor-Declared Evidence (PI-4, priority 11)
+          Confidence Family: Testimonial
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-c1
+          Role: Descriptor-Declared Evidence (PI-4, priority 9)
+          Confidence Family: Disputed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-c2
+          Role: Descriptor-Declared Evidence (PI-4, priority 10)
+          Confidence Family: Contested
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-gp1
+          Role: Descriptor-Declared Evidence (PI-4, priority 12)
+          Confidence Family: Governed
+        - Class: Strategy Declaration
+          Identifier: lrv-harness-strategy
+          Role: Strategy Declaration
+    Working Set Digest: 35860b336deb17a937eb03f93ce4f8cefddfb260566937940ebf6042f5c89099
+J-5 Perspective:
+    Perspective: fa-perspective-lrv-ex-d3-public-health-official
+    Perspective Version: v1
+    Perspective Digest: 26175c928ce16538431dd2585ee6bf96ccfeb70e7a81a624b7d41002e3cad5fb
+    Working Set Digest: 35860b336deb17a937eb03f93ce4f8cefddfb260566937940ebf6042f5c89099
+    Weighted Evaluation Digest: a0e6ea480532cf778717d4ee87f8c4bfb00b27f8b8fd6a1257e55250a6f8103d
+J-6 Lens Chain:
+    Flow Type: Serial
+    Status: Completed
+    Lens Digest: 3692243bc2a167d0c1364111f4e2b7a2679d942544047f9e06b8e74cd8d685d8
+    Interpretive Eligibility Set Digest: 2146dabdd0dfa0ce7d4517573c850dcfb858726f6b6d83e7a853cc916069ec38
+    Interpretive Synthesis Digest: b393f2bd4931de397ebb00b2cfd8a43696ccd64b7d4aa6baa725d7fd9fb1b25a
+    Lens Stages:
+        - Position: 0
+          Lens: lens-iv-elevate
+          Lens Version: v1
+          Participation: Production
+J-7 Reasoning Goal:
+    Aim: What must the authority weigh that the analysis cannot settle?
+    Reasoning Goal Digest: 83c82955c0833dfff03354f4cf9e90c6fc42d06be8a55e53e77b0b3f66b29650
+J-8 Strategy:
+    Strategy: lrv-harness-strategy
+    Strategy Version: v1
+    Understanding Strategy Digest: fccfd4d2d18b77042a7ad2bb7798ae7c073b8009dc00bb46b5771429f9404edf
+J-9 Understanding Result:
+    Provider: generation-echo
+    Provider Version: v1
+    Provider Posture: Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure)
+    Result Digest: 8a14afe921625a5ede9b49df21ac3a9f29fed8f8c60005ec56e9842b974db83f
+    Event Digest: d396c790ed9b6e5d269fecb908e2bb5fc0a81a9d3bf52a8b97bfb595584ad269
+    Validation Outcome: Valid · 12 findings · 12 evidence references · 12 assertion proposals · 0 relationship proposals · confidence recommendations absent
+    Findings: 12
+    Evidence: 12
+    Proposed Assertions: 12
+    Proposed Relationships: 0
+    Confidence Recommendations: 0
+J-10 Proposal Estate:
+    Proposal Digest: 34f3a662fd8316f2032eead7246f7207f93081794a097e6561968d3fe54efa64
+    Proposals: 12
+J-11 Candidate Estate:
+    Candidate Digest: cfcf33204331d10aa37594689a06fbec61e6850d10aa9a69d630ef4be6f6d655
+    Candidates: 12
+J-12 Engram Candidate Estate:
+    Engram Digest: 1e0eaa442534d354c84e229ba927ed87e87b2fe2d082b1a36a46ef691b2852a3
+J-13 Governance Intake:
+    Governance Digest: 4e628e9fdbe35ffc6522c743b8d5546177fcf4a758b7e9be47bec2ffd9428bd5
+    Governance Boundary: 'Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing: no approval, no promotion, no adoption, no assertion, no knowledge status, no governance outcome; the runtime may package, and only governance may decide'
+    Governance Intakes: []
+    Recorded Citations: []
+J-14 Replay Transcript:
+    - Stage: Perspective Execution
+      Original Digest: 26175c928ce16538431dd2585ee6bf96ccfeb70e7a81a624b7d41002e3cad5fb
+      Replay Digest: 26175c928ce16538431dd2585ee6bf96ccfeb70e7a81a624b7d41002e3cad5fb
+      Replay Result: Reproduced
+    - Stage: Working Set
+      Original Digest: 35860b336deb17a937eb03f93ce4f8cefddfb260566937940ebf6042f5c89099
+      Replay Digest: 35860b336deb17a937eb03f93ce4f8cefddfb260566937940ebf6042f5c89099
+      Replay Result: Reproduced
+    - Stage: Weighted Evaluation
+      Original Digest: a0e6ea480532cf778717d4ee87f8c4bfb00b27f8b8fd6a1257e55250a6f8103d
+      Replay Digest: a0e6ea480532cf778717d4ee87f8c4bfb00b27f8b8fd6a1257e55250a6f8103d
+      Replay Result: Reproduced
+    - Stage: Lens Chain Execution
+      Original Digest: 3692243bc2a167d0c1364111f4e2b7a2679d942544047f9e06b8e74cd8d685d8
+      Replay Digest: 3692243bc2a167d0c1364111f4e2b7a2679d942544047f9e06b8e74cd8d685d8
+      Replay Result: Reproduced
+    - Stage: Reasoning Goal
+      Original Digest: 83c82955c0833dfff03354f4cf9e90c6fc42d06be8a55e53e77b0b3f66b29650
+      Replay Digest: 83c82955c0833dfff03354f4cf9e90c6fc42d06be8a55e53e77b0b3f66b29650
+      Replay Result: Reproduced
+    - Stage: Understanding Strategy
+      Original Digest: fccfd4d2d18b77042a7ad2bb7798ae7c073b8009dc00bb46b5771429f9404edf
+      Replay Digest: fccfd4d2d18b77042a7ad2bb7798ae7c073b8009dc00bb46b5771429f9404edf
+      Replay Result: Reproduced
+    - Stage: Understanding Result
+      Original Digest: 8a14afe921625a5ede9b49df21ac3a9f29fed8f8c60005ec56e9842b974db83f
+      Replay Digest: 8a14afe921625a5ede9b49df21ac3a9f29fed8f8c60005ec56e9842b974db83f
+      Replay Result: Reproduced
+    - Stage: Proposal Estate
+      Original Digest: 34f3a662fd8316f2032eead7246f7207f93081794a097e6561968d3fe54efa64
+      Replay Digest: 34f3a662fd8316f2032eead7246f7207f93081794a097e6561968d3fe54efa64
+      Replay Result: Reproduced
+    - Stage: Candidate Estate
+      Original Digest: cfcf33204331d10aa37594689a06fbec61e6850d10aa9a69d630ef4be6f6d655
+      Replay Digest: cfcf33204331d10aa37594689a06fbec61e6850d10aa9a69d630ef4be6f6d655
+      Replay Result: Reproduced
+    - Stage: Engram Candidate
+      Original Digest: 1e0eaa442534d354c84e229ba927ed87e87b2fe2d082b1a36a46ef691b2852a3
+      Replay Digest: 1e0eaa442534d354c84e229ba927ed87e87b2fe2d082b1a36a46ef691b2852a3
+      Replay Result: Reproduced
+    - Stage: Governance Handoff
+      Original Digest: 4e628e9fdbe35ffc6522c743b8d5546177fcf4a758b7e9be47bec2ffd9428bd5
+      Replay Digest: 4e628e9fdbe35ffc6522c743b8d5546177fcf4a758b7e9be47bec2ffd9428bd5
+      Replay Result: Reproduced
+J-15 Behaviour Outputs:
+    Behaviour Plane Present: false
+    Behaviour Plane Absence Reason: the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only
+    Behaviour Candidates: []
+    Behaviour Candidate Absence Reason: ""
+Disclosed Optional Stages:
+    - Stage: Understanding Confidence
+      Disposition: Absent
+      Reason: the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)
+    - Stage: Understanding Event Persistence
+      Disposition: Absent
+      Reason: the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)
+Journal Digest: 9d5429a73f770e9518a7f9027b46e0fbf6aa8c6772bc5f8398a3c5651375754c

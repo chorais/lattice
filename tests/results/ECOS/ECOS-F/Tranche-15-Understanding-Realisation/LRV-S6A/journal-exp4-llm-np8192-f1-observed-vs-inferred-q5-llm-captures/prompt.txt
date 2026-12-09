@@ -1,0 +1,119 @@
+You are executing one Understanding Generation step over an admitted
+evidence estate. Produce exactly one structured document and nothing
+else — no preamble, no commentary, no markdown fencing.
+
+The document has nine sections, in this order:
+
+1. SCHEMA VERSION — the literal value: ur-1
+2. SUMMARY — one paragraph interpreting the admitted estate against
+   the interpretive aim.
+3. FINDINGS — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),
+   statement (one sentence), evidence ordinals (comma-separated
+   0-based Evidence ordinals anchoring the finding). Every finding
+   must be anchored to at least one evidence entry.
+4. EVIDENCE — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), reference (exactly one of the
+   admitted references listed below), quote (the verbatim quotation
+   from that reference — quotation only, never paraphrase).
+5. REASONING TRACE — the ordered steps of your interpretation, one
+   step per line, in order.
+6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own
+   lines: ordinal (0-based, contiguous), class (one of:
+   Primary, Supporting), statement (one sentence), evidence ordinals
+   (anchoring the assertion), status recommendation (one of:
+   Adopt, Discard, Hold). A status recommendation is a
+   recommendation only — it is never a decision, approval, adoption
+   or final status.
+7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its
+   own lines: ordinal (0-based, contiguous), type (one of:
+   Contradicts, Supports), subject evidence ordinal, object evidence
+   ordinal, statement (one sentence).
+8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on
+   its own lines: key (a short label of your choosing), recommendation
+   (one sentence). This section is optional: omit it entirely if you
+   have no confidence recommendation to offer. A confidence
+   recommendation is a recommendation only — it is never a canonical
+   confidence, fact status, visibility classification, approval state
+   or grant of authority, and keys naming those surfaces are invalid.
+9. EXPLANATION — one paragraph disclosing the posture of this
+   execution: what was interpreted, what was not, and any absence
+   you are disclosing.
+
+Rules that bind every section:
+- Anchor only to the admitted references listed below. Never invent a
+  reference.
+- Each reference is given as its two parts: target_class is the text
+  before the slash of the admitted reference, identifier is the text
+  after the slash. Never repeat the compound class/identifier string
+  inside identifier.
+- Quote verbatim from the admitted items. Never paraphrase inside
+  EVIDENCE.
+- Use only the vocabulary values given above. No other class, type or
+  status value is valid.
+- Ordinals are 0-based and contiguous within each section, in declared
+  order.
+- If the admitted estate does not support a finding, assertion or
+  relationship, omit it. An omitted element is a valid disclosure;
+  a fabricated element is not.
+
+Interpretive aim: What distinguishes observation from inference in evidence?
+
+Admitted references (the only anchorable items):
+FA-ASSERTION/asrt-lrv-i1 — "Observed-versus-inferred layer applied to evidence: the footprints and smoke are observed; the spectrum and counts are measured; the climate projection is modelled; the visitor inferred from the footprints is inferred. The layer separates observed, measured, modelled and inferred evidence — the four classes are held distinctly, no class is promoted into another without lawful process, and the distinction between what the evidence is and what it is evidence of is exactly the gap between the classes.
+"
+FA-ASSERTION/asrt-lrv-o1 — "Direct perception as evidence: footprints in the mud, smoke above the roof, the wet street after a dry night. Observation is the base evidential posture — what is perceived is evidence of what caused it — and yet the footprints are evidence of a visitor or of a resident, the smoke of a fire or of a signal: observation underdetermines its causes, and the inference from what is seen to what it evidences is a further step, not part of the seeing.
+"
+FA-ASSERTION/asrt-lrv-o2 — "Instrument-derived evidence: the spectrum's dark lines, the weighed sample, the counted cells. Measurement gives evidence that is public, checkable and quantified — the same reading available to any competent observer — and its weight in the postures of record reflects that publicity; it remains evidence about what was measured, and what it evidences beyond the measurement is carried by the models and explanations built on it.
+"
+FA-ASSERTION/asrt-lrv-s1 — "Statistical aggregate as evidence: smokers develop cancer more often than non-smokers across populations; the treated fare better than the untreated across thousands of cases. The aggregate is evidence about the distribution, not about any individual case, and it can coexist with the anecdote of record — the one recovery is real and the aggregate is real, and neither collapses into the other; the preserved contradiction of record holds open what each is evidence of.
+"
+FA-ASSERTION/asrt-lrv-e1 — "Controlled experiment as evidence: treatment against control, the hypothesis exposed to a test that could fail it, the outcome recorded by those who could not see which arm was which. Experiment is evidence manufactured on purpose: it isolates a cause by holding the rest fixed, and its evidential weight comes from the design, not from the vividness of the outcome.
+"
+FA-ASSERTION/asrt-lrv-m1 — "Model-based evidence: the climate model's projections, the reconstruction of an extinction from bone chemistry, the inferred core conditions of the Sun. A model generates evidence about what cannot be directly observed by representing what can — the evidence is modelled, and its class is declared rather than passed off as observation; the layer of record keeps modelled evidence distinct from observed and measured.
+"
+FA-ASSERTION/asrt-lrv-k1 — "Settled evidential practice: DNA identification, radiocarbon dating, the randomised trial as the arbiter of treatment effect — methods accepted across the relevant communities as producing evidence of their declared kinds. The record shows evidence as a practice with standards: what counts as evidence is in part settled by methods whose reliability is itself established by evidence, and the circle is held honestly rather than dissolved.
+"
+FA-ASSERTION/asrt-lrv-t1 — "Witness testimony as evidence: the first-hand account of what was seen and heard — the mariner's report, the patient's account, the observer's description. Testimony is evidence because the witness was there where the listener was not; its weight depends on the witness's position, competence and independence, and it is a distinct evidential family from both direct perception and second-hand report.
+"
+FA-ASSERTION/asrt-lrv-an1 — "Anecdote as evidence: the single striking story — the one patient who recovered after the remedy, the one house struck twice. An anecdote is evidence of that occurrence and of little else; its vividness gives it persuasive force out of proportion to its evidential reach, and the corpus holds it as a posture of record precisely so that its force and its reach can be weighed separately instead of collapsed.
+"
+FA-ASSERTION/asrt-lrv-do1 — "Contemporaneous document as evidence: the ship's log written day by day, the laboratory notebook, the ledger. A document is evidence of what its writer recorded when they recorded it — distinct from the witness's living memory and from the historian's later compilation — and its weight depends on provenance: who wrote it, when, and whether it was kept from later hands.
+"
+FA-ASSERTION/asrt-lrv-c1 — "Contradiction, preserved without reconciliation: the footprints in the mud are asserted by one account to be evidence of a visitor and by the other to be evidence of the resident's evening walk; the smoke above the roof is asserted to be evidence of an accidental fire and of a deliberately lit signal. The same evidence supports competing claims — evidence underdetermines its explanations, and the choice between them is made by the surrounding web of belief, not by the evidence alone. Both readings are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.
+"
+FA-ASSERTION/asrt-lrv-c2 — "Contradiction, preserved without reconciliation: the anecdotal account asserts that the single recovery after the remedy is evidence that the remedy works; the statistical account asserts that one recovery is not evidence of efficacy against the aggregate, which shows no effect. The two assertions cannot both hold as accounts of what the recovery is evidence of. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus — the question of what a vivid single case is evidence of remains open of record.
+"
+
+Perspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not
+lineage metadata):
+
+PI-1 Declared perspective: observed-vs-inferred
+PI-2 Lens chain: lens-iv-elevate
+PI-3 Question being resolved: What distinguishes observation from inference in evidence?
+PI-4 Evidence prioritisation: the admitted references above are listed in
+   the declared prioritisation order for this perspective; a reference
+   listed earlier carries greater interpretive priority under this
+   perspective than one listed later.
+PI-5 Perspective explanation: The observed-vs-inferred perspective reasons from the layer of record that separates observed, measured, modelled and inferred evidence — the classes held distinctly and never collapsed into one class of evidential. The footprints are observed; the spectrum is measured; the climate projection is modelled; the visitor is inferred. Each evidential record in the corpus is classified by what class it actually carries, the gap between what the evidence is and what it is evidence of is kept visible, and no class is promoted into another without lawful process; the preserved contradictions remain visible without reconciliation.
+
+
+You reason from within the declared perspective: prioritise the evidence
+and interpretive posture of that perspective, keep its truth model
+distinct, and never silently reconcile it against another perspective's
+truth model. Where a finding, assertion or relationship would follow
+another perspective's truth model rather than this one, omit it or
+disclose the tension in EXPLANATION — never reconcile it away.
+The SUMMARY and REASONING TRACE sections are mandatory provider content
+(WS-D-UR-01 §3): SUMMARY must contain at least one paragraph interpreting
+the admitted estate against the interpretive aim, and REASONING TRACE
+must contain at least one step of your interpretation, however brief.
+An empty summary or an empty reasoning trace is an invalid document and
+is refused.
+
+Where the contract admits the optional confidence_family field on a
+proposed assertion, declare exactly one of the declared families below —
+matching the evidential posture of the assertion, never a confidence
+value and never a family outside this list; omit the field when none
+applies.
+Declared confidence families: Anecdotal, Disputed, Documentary, Experimental, Measured, Modelled, Observed, Scientific-Consensus, Scientific-Model, Statistical, Testimonial

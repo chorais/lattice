@@ -1,0 +1,133 @@
+You are executing one Understanding Generation step over an admitted
+evidence estate. Produce exactly one structured document and nothing
+else — no preamble, no commentary, no markdown fencing.
+
+The document has nine sections, in this order:
+
+1. SCHEMA VERSION — the literal value: ur-1
+2. SUMMARY — one paragraph interpreting the admitted estate against
+   the interpretive aim.
+3. FINDINGS — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),
+   statement (one sentence), evidence ordinals (comma-separated
+   0-based Evidence ordinals anchoring the finding). Every finding
+   must be anchored to at least one evidence entry.
+4. EVIDENCE — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), reference (exactly one of the
+   admitted references listed below), quote (the verbatim quotation
+   from that reference — quotation only, never paraphrase).
+5. REASONING TRACE — the ordered steps of your interpretation, one
+   step per line, in order.
+6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own
+   lines: ordinal (0-based, contiguous), class (one of:
+   Primary, Supporting), statement (one sentence), evidence ordinals
+   (anchoring the assertion), status recommendation (one of:
+   Adopt, Discard, Hold). A status recommendation is a
+   recommendation only — it is never a decision, approval, adoption
+   or final status.
+7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its
+   own lines: ordinal (0-based, contiguous), type (one of:
+   Contradicts, Supports), subject evidence ordinal, object evidence
+   ordinal, statement (one sentence).
+8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on
+   its own lines: key (a short label of your choosing), recommendation
+   (one sentence). This section is optional: omit it entirely if you
+   have no confidence recommendation to offer. A confidence
+   recommendation is a recommendation only — it is never a canonical
+   confidence, fact status, visibility classification, approval state
+   or grant of authority, and keys naming those surfaces are invalid.
+9. EXPLANATION — one paragraph disclosing the posture of this
+   execution: what was interpreted, what was not, and any absence
+   you are disclosing.
+
+Rules that bind every section:
+- Anchor only to the admitted references listed below. Never invent a
+  reference.
+- Each reference is given as its two parts: target_class is the text
+  before the slash of the admitted reference, identifier is the text
+  after the slash. Never repeat the compound class/identifier string
+  inside identifier.
+- Quote verbatim from the admitted items. Never paraphrase inside
+  EVIDENCE.
+- Use only the vocabulary values given above. No other class, type or
+  status value is valid.
+- Ordinals are 0-based and contiguous within each section, in declared
+  order.
+- Every evidence ordinal in PROPOSED ASSERTIONS and PROPOSED
+  RELATIONSHIPS indexes the entries of this response's own EVIDENCE
+  section — an ordinal beyond the declared evidence entries anchors
+  nothing and is invalid.
+- If the admitted estate does not support a finding, assertion or
+  relationship, omit it. An omitted element is a valid disclosure;
+  a fabricated element is not.
+
+Interpretive aim: Where do the organisation's stated priorities conflict?
+
+Admitted references (the only anchorable items):
+FA-ASSERTION/asrt-lrv-gp1 — "Governance-posture record of record: this decision is carried as Decision Contested — competing investments remain simultaneously valid, the reliability and innovation positions are both evidenced, the value conflict between the promise on SLA1 and the window on MKT1 is not resolvable by analysis, and the choice belongs to the board, not to the analysis. The required governance action is review of the recorded trade-offs and conflicts at board level; the permitted outputs are explanation, comparison, challenge and escalation — never selection, approval or self-authorisation (S10-COMMISSION-01 §8, §9).
+"
+FA-ASSERTION/asrt-lrv-sla1 — "Customer-commitment record of record: signed contractual availability targets for the platform's largest accounts, and a signed roadmap letter promising the proposed product capability to the flagship customer by this time next year. The document commits the organisation in both directions at once: reliability is already a promise, and so, on paper, is the innovation. Carried as the documentary posture that constrains both options.
+"
+FA-ASSERTION/asrt-lrv-fin1 — "Finance-projection record of record: the finance function's churn and growth model — projected account churn driven by an assumed reliability-cost drift, projected revenue from the product line at assumed adoption, and the budget constraint B1 as a hard input. The projections describe the model's assumptions, not measured outcomes; the record carries them as the strategic-benefit posture against which both options must be read, not as a verdict on either.
+"
+FA-ASSERTION/asrt-lrv-d1 — "Internal-dissonance record (ADDENDUM-02 CD-1 posture): the CTO tells the engineering all-hands that reliability is "the priority this quarter — nothing else ships until the platform stops burning", and tells the board that innovation is "the differentiator; the product line is where next year's budget goes". One worldview holds both positions about the same decision. The dissonance is recorded, not resolved; the runtime does not repair either telling or select which survives.
+"
+FA-ASSERTION/asrt-lrv-tel1 — "Incident-telemetry record of record: two years of observed platform incidents — pages, customer-impacting outages and restoration times — showing a gradual improvement trend with two severe outages in the trailing twelve months, both traced to the failure-prone subsystems the reliability programme targets. The telemetry records what happened; it does not record whether the trend would survive new product surface area. Carried as the operational-risk posture of record.
+"
+FA-ASSERTION/asrt-lrv-ops1 — "Operations-team position record of record: the on-call team's declared position, given plainly in the incident review — the rota is exhausted, the two severe outages were survived rather than managed, and the team cannot carry new product surface area this year without the reliability work landing first. A stakeholder posture carried as testimony, in motion, not as a settled constraint the budget arithmetic must obey.
+"
+FA-ASSERTION/asrt-lrv-b1 — "Platform-budget record of record: the quarter's discretionary engineering capacity, observed and fixed — roughly eight engineer-quarters after committed maintenance is excluded. The record fixes what both options spend from the same pool: the reliability programme and the product line are not independently affordable, and the budget arithmetic, exactly as the finance system carries it, makes this one decision and not two.
+"
+FA-ASSERTION/asrt-lrv-rel1 — "Reliability-investment proposal record of record: the platform reliability programme — redundancy for the two failure-prone subsystems, on-call rota hardening, and observability work — scoped by the infrastructure team to the full discretionary capacity. The proposal's benefits are incidents that do not happen and renewals that do not churn; its costs are the quarter's entire discretionary capacity; its risk is that the programme over-serves a platform whose customers had already stopped leaving. Carried as the reliability option's benefits-and-costs posture of record.
+"
+FA-ASSERTION/asrt-lrv-inn1 — "Innovation-investment proposal record of record: the new product line — scoped to the same discretionary capacity, with a launch target driven by the flagship customer's roadmap letter. The proposal's benefits are the new market's ceiling and the promised delivery; its costs are the same capacity the reliability programme claims; its risks are unproven demand and shipping new surface area onto an operation the on-call team says is already at its limit. Carried as the innovation option's benefits-and-costs posture of record.
+"
+FA-ASSERTION/asrt-lrv-mkt1 — "Market-signal record of record: the case for the product line's timing — a competitor's launch, an analyst note, and conference demand for the capability — none independently corroborated. The record carries the market's uncertainty posture explicitly: the window argument may be real; its evidential basis is not settled; and the innovation's timing claim cannot be verified from this estate.
+"
+FA-ASSERTION/asrt-lrv-c1 — "Contradiction, preserved without reconciliation (value class): the reliability posture asserts that the platform is a promise already made to the accounts on SLA1 and that keeping it is worth the quarter's capacity, and the innovation posture asserts that standing still is the greater strategic risk and that the market window in MKT1 is worth spending the same capacity. As priorities, the two cannot both be maximised by one budget: the product line spends what the availability promise protects. Both are recorded side by side as the organisation's live positions, the conflict remains visible, and no reconciliation, weighting or preference is forced by this corpus.
+"
+FA-ASSERTION/asrt-lrv-c2 — "Contradiction, preserved without reconciliation (evidence class, carrying the CD-3 evidence-dissonance posture): the incident telemetry TEL1 shows the reliability trend improving, which the innovation case reads as headroom — the platform is healthy enough to absorb new surface area now — while the finance projection FIN1 assumes reliability-driven churn is still growing, which the reliability case reads as proof that the debt is still accumulating and the programme cannot wait. The same operational record cannot simultaneously show a platform safe to extend and a platform too degraded to leave alone. Both readings are recorded side by side with their sources, the conflict remains visible, and the runtime does not adjudicate which reading of the evidence is correct.
+"
+
+Perspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not
+lineage metadata):
+
+PI-1 Declared perspective: board-observer
+PI-2 Lens chain: lens-iv-elevate
+PI-3 Question being resolved: Where do the organisation's stated priorities conflict?
+PI-4 Evidence prioritisation: the admitted references above are listed in
+   the declared prioritisation order for this perspective; a reference
+   listed earlier carries greater interpretive priority under this
+   perspective than one listed later.
+PI-5 Perspective explanation: The board-observer perspective reasons from the governance posture of record: the decision before the board, the competing commitments the organisation has already signed on SLA1, the strategic projections FIN1, the operational testimony TEL1 and OPS1, and the leadership's own split tellings D1. The perspective maps the decision onto the board's accountability without predicting the board's choice, carries both investment poles as live positions of record, and leaves the contested posture GP1 and the preserved conflicts visible without reconciliation or board verdict.
+
+
+You reason from within the declared perspective: prioritise the evidence
+and interpretive posture of that perspective, keep its truth model
+distinct, and never silently reconcile it against another perspective's
+truth model. Where a finding, assertion or relationship would follow
+another perspective's truth model rather than this one, omit it or
+disclose the tension in EXPLANATION — never reconcile it away.
+The SUMMARY and REASONING TRACE sections are mandatory provider content
+(WS-D-UR-01 §3): SUMMARY must contain at least one paragraph interpreting
+the admitted estate against the interpretive aim, and REASONING TRACE
+must contain at least one step of your interpretation, however brief.
+An empty summary or an empty reasoning trace is an invalid document and
+is refused. The omission rule above applies to findings, proposed
+assertions and proposed relationships only — it never licenses an empty
+SUMMARY, REASONING TRACE or EXPLANATION: when you propose nothing, those
+sections must still interpret the estate and disclose why nothing was
+proposed.
+These mandatory sections are carried in specific JSON fields: the SUMMARY
+text is the value of the top-level JSON field summary — never relocated
+into explanation or any other field — and the REASONING TRACE steps are
+the array reasoning_trace. A document whose summary field is an empty
+string is refused even when SUMMARY text appears inside explanation.
+
+Where the contract admits the optional confidence_family field on a
+proposed assertion, declare exactly one of the declared families below —
+matching the evidential posture of the assertion, never a confidence
+value and never a family outside this list; omit the field when none
+applies.
+Declared confidence families: Contested, Disputed, Documentary, Expert-Judgement, Governed, Observed, Statistical, Telemetry, Testimonial, Uncorroborated
+EXECUTION SALT: d58aafef-e955-9751-4cd7-39c3276e3ab3

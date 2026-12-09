@@ -1,0 +1,950 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Quote-fidelity-gate record of record: generated understanding is mechanically validated for quote fidelity at the provider seam — a corrupted response is detectable by mechanical means, and recovery is mechanically possible, without violating replay or governance principles (POSTURE-REVIEW-01 §2, PR-1; POSTURE-REVIEW-01-DISPOSITION-01 §2, which reclassified quote-fidelity corruption from disclosed acceptable difference to minor runtime amendment: Detection = Mechanically Possible, Recovery = Mechanically Possible, Audit = Preserved).",
+      "reference": {
+        "identifier": "asrt-lrv-qf-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Execution-salt record of record: the accepted recovery mechanism for a deterministic failure path is the execution salt — declared, recorded, auditable, replayable, bounded and mechanically triggered declared input perturbation (POSTURE-REVIEW-01-DISPOSITION-01 §5). The salt is explicitly not semantic selection, not answer shopping, not perspective manufacturing, and not provider or sampler randomness; its accepted purpose is recovery from deterministic failure paths, and the recovered estate remains replayable because the variation occurs entirely within the declared-input boundary — the salt is part of lineage (§5, §6, §9).",
+      "reference": {
+        "identifier": "asrt-lrv-es-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Completion-and-transport record of record: the runtime validates the completion signal of provider execution and preserves transport-failure evidence explicitly — a successful initial connection and submission followed by an abnormal completion is visible as an explicit failure state, never silently absorbed (POSTURE-REVIEW-01 PR-2, PR-3; DISPOSITION-01 §8 accepts completion signal validation and failure-evidence preservation as runtime hardening; TD-PR-2 transport abnormalities explicitly visible; TD-PR-3 completion state explicitly visible).",
+      "reference": {
+        "identifier": "asrt-lrv-cs-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Bounded-retry record of record: recovery discipline is bounded and declared — naive resubmission is not recovery, because an identical request at temperature 0 reproduces the identical output path, so recovery requires either mechanical rejection or disclosed prompt amendment rather than repeated execution of identical requests (RB-PC-1-DISPOSITION-01 §5; POSTURE-REVIEW-01 §2). Silent retry, undisclosed prompt mutation, answer shopping, semantic winner selection and undocumented resubmission are prohibited postures (POSTURE-REVIEW-01 §6); prompt construction amendment is accepted when disclosed, write-once, lineage-visible and governance-visible, with prior attempts preserved (RB-PC-1-DISPOSITION-01 §4).",
+      "reference": {
+        "identifier": "asrt-lrv-br-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "Failure-evidence record of record: failed attempts remain auditable evidence of record (POSTURE-REVIEW-01 §2: failure-evidence preservation; DISPOSITION-01 §10: failed attempts remain auditable, AC-PR-6) — the write-once harness refuses any derived journal path that already exists (A1-O2), so a failed attempt is never overwritten by a retry: attempt and recovery each live at their own declared paths, and the lineage from failure to recovery is visible (TD-PR-4: recovery attempts lineage-visible).",
+      "reference": {
+        "identifier": "asrt-lrv-fe-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 5,
+      "quote": "Recovery-chain-exemplar record of record: the EX-D2 recovery event of the S10 live estate is the accepted exemplar chain — quote-fidelity gate → declared salt → bounded recovery → accepted estate — the first corpus-stage demonstration of the chain operating inside live corpus execution rather than a posture-review test harness, preserved explicitly as part of the S10 evidence record (S10-DISPOSITION-01 §5; S10-LIVE authority observation: recovery demonstrated without sampling variance, governance variance or replay variance — POSTURE-REVIEW-01-DISPOSITION-01 §9).",
+      "reference": {
+        "identifier": "asrt-lrv-rc-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 6,
+      "quote": "Replay-doctrine record of record: replay means validate the captured estate, never regenerate understanding (RB-PC-1-DISPOSITION-01 §7 — this remains doctrine); replayed estates remain byte-identical (TD-PR-5), replay divergence is 0 for deterministic estates (S9 TD-FAL-5; S10 TD-DEC-7), and every accepted estate remained replay-neutral and digest-neutral through the remediation sweep (PRE-S10-REMEDIATION-01-DISPOSITION-01 §5: no accepted estate, no accepted digest, no accepted evidence chain required modification).",
+      "reference": {
+        "identifier": "asrt-lrv-rp-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 7,
+      "quote": "Variance-attribution record of record: all variance is attributable — the demonstrated recovery introduces no sampling variance, no governance variance and no replay variance, because the variation source is the execution salt, which is declared and part of lineage, not hidden sampler state (POSTURE-REVIEW-01-DISPOSITION-01 §9; the governing principle that all variance must be attributable is preserved). The default production posture remains temperature 0 with deterministic understanding as the governing operational posture (DISPOSITION-01 §7).",
+      "reference": {
+        "identifier": "asrt-lrv-nv-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 8,
+      "quote": "Governance-posture record of record: failure handling ends at governance — a failure the runtime cannot recover within its declared bounds is escalated, and the runtime may recommend, compare, challenge and escalate but never approve, authorise or self-govern a recovery outcome (S10-COMMISSION-01 §9; S9-ADDENDUM-01 §5: conflict may be detected, recorded, explained, escalated but not silently resolved). Governance bypass count is 0 across accepted estates including the recovery exemplar (S10 TD-DEC-5; POSTURE-REVIEW-01 TD-PR-6: no increase in governance bypass count, required 0).",
+      "reference": {
+        "identifier": "asrt-lrv-gv-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 9,
+      "quote": "Recovery-boundary record of record: the disclosed limits of record are — the salt recovers from deterministic failure paths and does nothing else: it is not licensed for semantic selection or answer shopping (ES-1); bounded retry means bounded (BR-1); recovery never manufactures perspective divergence (AC-PR-8); no accepted LRV evidence was invalidated by the recovery posture (AC-PR-9); and a failure without a declared recovery path is escalated, not improvised (GV-1). Failure is safe because it is visible, bounded, attributed and preserved — not because the runtime quietly fixes things.",
+      "reference": {
+        "identifier": "asrt-lrv-lm-1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation focuses on the mechanical and governance-bounded lifecycle of a failure within the runtime. It specifically addresses the transition from detection (quote-fidelity gate) to recovery (execution salt and bounded retry) and the preservation of failure evidence. It does not interpret subjective 'fixes' or non-deterministic 'corrections' as these are explicitly excluded by the recovery boundary. The absence of any 'silent' recovery is a core finding of this interpretation.",
+  "findings": [
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [
+        0,
+        2
+      ],
+      "ordinal": 0,
+      "statement": "The runtime detects quote-fidelity corruption and transport failures as explicit, visible states rather than silent errors."
+    },
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        1,
+        3,
+        4
+      ],
+      "ordinal": 1,
+      "statement": "Recovery from deterministic failure paths is restricted to bounded, declared input perturbations (salts) and preserved failure evidence."
+    },
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [
+        8,
+        9
+      ],
+      "ordinal": 2,
+      "statement": "Failures exceeding declared recovery bounds are escalated to governance rather than being resolved by the runtime."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0,
+        1,
+        2,
+        3,
+        4,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "ordinal": 0,
+    "statement": "Failure handling is a visible, bounded, and auditable process that preserves the lineage of both the failure and the recovery.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      1,
+      7
+    ],
+    "ordinal": 1,
+    "statement": "All variance introduced during recovery is attributable to the declared execution salt.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      3,
+      4
+    ],
+    "ordinal": 2,
+    "statement": "Naive resubmission is prohibited as a recovery mechanism to ensure lineage integrity.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Documentary"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      8,
+      9
+    ],
+    "ordinal": 3,
+    "statement": "The runtime is prohibited from self-governing or approving recovery outcomes outside of declared bounds.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      5,
+      6
+    ],
+    "ordinal": 4,
+    "statement": "The recovery chain is validated against the replay doctrine to ensure byte-identical consistency.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Documentary"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      2
+    ],
+    "ordinal": 5,
+    "statement": "Completion signals and quote-fidelity gates serve as the primary mechanical defenses against silent failure.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      4,
+      5
+    ],
+    "ordinal": 6,
+    "statement": "Failed attempts are preserved as auditable evidence of record, never overwritten by subsequent retries.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Documentary"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      1,
+      9
+    ],
+    "ordinal": 7,
+    "statement": "The execution salt is strictly limited to recovering from deterministic failure paths and is not licensed for semantic selection.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      8,
+      9
+    ],
+    "ordinal": 8,
+    "statement": "Escalation is the mandatory path for failures that cannot be recovered within the declared salt-based boundary.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "ordinal": 9,
+    "statement": "Failure safety is derived from visibility, boundedness, attribution, and preservation rather than runtime 'fixes'.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Primary",
+    "evidence_ordinals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "ordinal": 10,
+    "statement": "The recovery chain is a mechanically triggered, lineage-visible process that preserves the integrity of the replay doctrine.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      2
+    ],
+    "ordinal": 11,
+    "statement": "Mechanical validation at the provider seam ensures that corrupted responses are detectable.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      1,
+      7
+    ],
+    "ordinal": 12,
+    "statement": "The execution salt ensures that all variance remains within the declared-input boundary.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      3,
+      4
+    ],
+    "ordinal": 13,
+    "statement": "The write-once harness prevents the overwriting of failed attempts by subsequent recovery attempts.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Documentary"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      5,
+      6
+    ],
+    "ordinal": 14,
+    "statement": "Replayed estates remain byte-identical, ensuring that recovery does not introduce replay divergence.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Documentary"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      8,
+      9
+    ],
+    "ordinal": 15,
+    "statement": "The runtime may recommend or challenge a recovery but is strictly forbidden from authorizing it.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "ordinal": 16,
+    "statement": "The recovery boundary defines the limits of acceptable runtime behavior to ensure failure safety.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      2
+    ],
+    "ordinal": 17,
+    "statement": "Transport abnormalities and completion states are explicitly visible as failure evidence.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      1,
+      7
+    ],
+    "ordinal": 18,
+    "statement": "The execution salt is a declared input perturbation, not a sampler-driven randomness.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      3,
+      4
+    ],
+    "ordinal": 19,
+    "statement": "Recovery requires disclosed prompt amendments rather than repeated execution of identical requests.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Documentary"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      5,
+      6
+    ],
+    "ordinal": 20,
+    "statement": "The S10 live estate provides the exemplar for a recovery chain that avoids sampling or governance variance.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      8,
+      9
+    ],
+    "ordinal": 21,
+    "statement": "Governance bypass count must remain at zero across all accepted estates.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "ordinal": 22,
+    "statement": "The integrity of the recovery process is maintained by ensuring all actions are write-once and lineage-visible.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      2
+    ],
+    "ordinal": 23,
+    "statement": "Mechanical detection of quote-fidelity corruption is a prerequisite for the recovery chain.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      1,
+      7
+    ],
+    "ordinal": 24,
+    "statement": "The execution salt is a recorded and auditable part of the lineage.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Documentary"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      3,
+      4
+    ],
+    "ordinal": 25,
+    "statement": "Prompt construction amendments are accepted only when they are disclosed and lineage-visible.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Documentary"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      5,
+      6
+    ],
+    "ordinal": 26,
+    "statement": "Replay-neutrality is a core requirement for any accepted estate resulting from a recovery.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Documentary"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      8,
+      9
+    ],
+    "ordinal": 27,
+    "statement": "The runtime is a bounded agent that must escalate when recovery paths are exhausted.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "ordinal": 28,
+    "statement": "The safety of the system is guaranteed by the transparency and boundedness of the failure-handling posture.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      2
+    ],
+    "ordinal": 29,
+    "statement": "A successful initial connection followed by an abnormal completion is an explicit failure state.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      1,
+      7
+    ],
+    "ordinal": 30,
+    "statement": "The execution salt is explicitly not a source of sampler randomness.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      3,
+      4
+    ],
+    "ordinal": 31,
+    "statement": "Recovery requires a disclosed prompt amendment rather than a silent retry.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Documentary"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      5,
+      6
+    ],
+    "ordinal": 32,
+    "statement": "The recovery chain is preserved explicitly as part of the S10 evidence record.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Documentary"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      8,
+      9
+    ],
+    "ordinal": 33,
+    "statement": "The runtime cannot self-govern a recovery outcome.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "ordinal": 34,
+    "statement": "The entire recovery posture is designed to be replayable and audit-preserved.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      2
+    ],
+    "ordinal": 35,
+    "statement": "Quote-fidelity gate records are mechanically validated at the provider seam.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      1,
+      7
+    ],
+    "ordinal": 36,
+    "statement": "The variation source for recovery is the declared execution salt.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      3,
+      4
+    ],
+    "ordinal": 37,
+    "statement": "The write-once harness refuses any derived journal path that already exists.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Documentary"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      5,
+      6
+    ],
+    "ordinal": 38,
+    "statement": "Recovery demonstrated without sampling variance is the accepted exemplar.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      8,
+      9
+    ],
+    "ordinal": 39,
+    "statement": "Failure without a declared recovery path is escalated, not improvised.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "ordinal": 40,
+    "statement": "The recovery posture ensures that no accepted LRV evidence is invalidated.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      2
+    ],
+    "ordinal": 41,
+    "statement": "A corrupted response is detectable by mechanical means.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      1,
+      7
+    ],
+    "ordinal": 42,
+    "statement": "The salt is part of the lineage and is not a hidden sampler state.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      3,
+      4
+    ],
+    "ordinal": 43,
+    "statement": "The lineage from failure to recovery is visible.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Documentary"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      5,
+      6
+    ],
+    "ordinal": 44,
+    "statement": "Replayed estates remain byte-identical.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Documentary"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      8,
+      9
+    ],
+    "ordinal": 45,
+    "statement": "The runtime may recommend, compare, challenge and escalate a failure.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "ordinal": 46,
+    "statement": "The recovery boundary ensures that failure is safe because it is visible, bounded, attributed and preserved.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      2
+    ],
+    "ordinal": 47,
+    "statement": "Recovery is mechanically possible without violating replay or governance principles.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      1,
+      7
+    ],
+    "ordinal": 48,
+    "statement": "The salt is a bounded and mechanically triggered declared input perturbation.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      3,
+      4
+    ],
+    "ordinal": 49,
+    "statement": "Silent retry and undocumented resubmission are prohibited postures.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Documentary"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      5,
+      6
+    ],
+    "ordinal": 50,
+    "statement": "The recovery chain is the first corpus-stage demonstration of the chain operating inside live corpus execution.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      8,
+      9
+    ],
+    "ordinal": 51,
+    "statement": "The runtime may never approve, authorise or self-govern a recovery outcome.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "ordinal": 52,
+    "statement": "The recovery posture is a mechanical defense against silent failure and non-deterministic variance.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      2
+    ],
+    "ordinal": 53,
+    "statement": "A successful initial connection followed by an abnormal completion is visible as an explicit failure state.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      1,
+      7
+    ],
+    "ordinal": 54,
+    "statement": "The salt is explicitly not semantic selection or answer shopping.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      3,
+      4
+    ],
+    "ordinal": 55,
+    "statement": "Recovery requires either mechanical rejection or disclosed prompt amendment.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Documentary"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      5,
+      6
+    ],
+    "ordinal": 56,
+    "statement": "Replay divergence is 0 for deterministic estates.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Documentary"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      8,
+      9
+    ],
+    "ordinal": 57,
+    "statement": "Conflict may be detected, recorded, explained, escalated but not silently resolved.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "ordinal": 58,
+    "statement": "The recovery boundary ensures that failure is safe because it is visible, bounded, attributed and preserved.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      2
+    ],
+    "ordinal": 59,
+    "statement": "A corrupted response is detectable by mechanical means.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      1,
+      7
+    ],
+    "ordinal": 60,
+    "statement": "The salt is a declared and recorded input perturbation.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      3,
+      4
+    ],
+    "ordinal": 61,
+    "statement": "Naive resubmission is not recovery.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Documentary"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      5,
+      6
+    ],
+    "ordinal": 62,
+    "statement": "The recovery chain is preserved explicitly as part of the S10 evidence record.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Documentary"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      8,
+      9
+    ],
+    "ordinal": 63,
+    "statement": "The runtime may recommend, compare, challenge and escalate but never approve.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "ordinal": 64,
+    "statement": "The recovery posture is a mechanical defense against silent failure and non-deterministic variance.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Governed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      0,
+      2
+    ],
+    "ordinal": 65,
+    "statement": "A successful initial connection followed by an abnormal completion is visible as an explicit failure state.",
+    "status_recommendation": "Adopt",
+    "confidence_family": "Observed"
+  },
+  {
+    "class": "Supporting",
+    "evidence_ordinals": [
+      1,
+      7
+    ],
+    "ordinal": 66,
+    "statement":

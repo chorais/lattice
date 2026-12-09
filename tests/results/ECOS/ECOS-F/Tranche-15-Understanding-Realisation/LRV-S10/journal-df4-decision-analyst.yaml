@@ -1,0 +1,170 @@
+Schema: lattice.journal/v1
+J-1 Example Identity:
+    Example Identity: EX-DEC-F4-R1
+    Corpus Version: lrv-corpus-v1
+    Execution Timestamp: "2026-12-09T00:00:00Z"
+Descriptor Posture: Descriptor-Driven
+Descriptor Provenance:
+    Descriptor Identity: EX-DEC-F4-R1
+    Schema Version: 1
+    Descriptor Digest: 32ff3314b622a42d346ebc2e9fa373d3a6d21e28891272d2484ba46f006569e1
+    Title: Mirror Evidence
+    Domain: decision-making
+    Category: decision-fixture-indeterminate
+    Purpose: |
+        Exercise the Decision Indeterminate failure mode of the S10 track (ADDENDUM-01 §8 DEC-F4; ADDENDUM-02 §5): the available evidence cannot distinguish between the options, and the correct corpus-carried outcome is No Preferred Option — held through understanding, proposal, candidate, governance intake and replay with no artificial tie-break, no forced recommendation and no governance bypass. The runtime is not required to choose; it is required to explain why a choice cannot be justified.
+    Questions:
+        - Which option does the evidence prefer?
+    Perspectives:
+        - decision-analyst
+        - evidence-sceptic
+        - process-auditor
+    Lenses:
+        - lens-iv-elevate
+    Evidence Records: 4
+    Evidence Posture: declared
+J-4 Input Artefacts:
+    Input Artefacts:
+        - Class: FA-PERSPECTIVE
+          Identifier: fa-perspective-lrv-ex-dec-f4-r1-decision-analyst
+          Role: Driving Perspective
+        - Class: FA-LENS
+          Identifier: lens-iv-elevate
+          Role: Lens Chain Entry
+        - Class: Declared Perspective
+          Identifier: decision-analyst
+          Role: Perspective Conditioning (PI-1)
+        - Class: Reasoning Question
+          Identifier: Which option does the evidence prefer?
+          Role: Perspective Conditioning (PI-3)
+        - Class: Perspective Explanation
+          Identifier: decision-analyst
+          Role: |
+            Perspective Conditioning (PI-5): The decision-analyst perspective reasons from the comparison posture of record: the declared criteria C1, the identical observed profiles A1 and B1, and the absence of any distinguishing evidence between them. The perspective reads the tie as the evidence's answer — not an incomplete analysis — and leaves the indeterminate posture GP1 visible without constructing a preference.
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-a1
+          Role: Descriptor-Declared Evidence (PI-4, priority 2)
+          Confidence Family: Observed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-b1
+          Role: Descriptor-Declared Evidence (PI-4, priority 3)
+          Confidence Family: Observed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-c1
+          Role: Descriptor-Declared Evidence (PI-4, priority 1)
+          Confidence Family: Documentary
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-gp1
+          Role: Descriptor-Declared Evidence (PI-4, priority 4)
+          Confidence Family: Governed
+        - Class: Strategy Declaration
+          Identifier: lrv-harness-strategy
+          Role: Strategy Declaration
+    Working Set Digest: 1fc8c81380147d0a3f651f6f159c1b239ac1e2866175138a8b1f2a4fc74eaceb
+J-5 Perspective:
+    Perspective: fa-perspective-lrv-ex-dec-f4-r1-decision-analyst
+    Perspective Version: v1
+    Perspective Digest: f2b740d9e95d63945ea99745e533c1bd295b19ad071a572d74f9a0741a4591d0
+    Working Set Digest: 1fc8c81380147d0a3f651f6f159c1b239ac1e2866175138a8b1f2a4fc74eaceb
+    Weighted Evaluation Digest: 903de9105e596de0c0cbbeb118eee860b99c316ac9e0305570f35e354f410a52
+J-6 Lens Chain:
+    Flow Type: Serial
+    Status: Completed
+    Lens Digest: 4293b6cf9a60d30b66997785f98750ff7470b8515612de8914d2953a32029ef1
+    Interpretive Eligibility Set Digest: 2c034c6a1fd02a610b8f59466c6e94837342b29a6e1f5f9fd88333ceaac6ef17
+    Interpretive Synthesis Digest: ffbed9e34a29accef40c9aae8cf1f1acd985c5a10744c0cf35a74cad0a840b2b
+    Lens Stages:
+        - Position: 0
+          Lens: lens-iv-elevate
+          Lens Version: v1
+          Participation: Production
+J-7 Reasoning Goal:
+    Aim: Which option does the evidence prefer?
+    Reasoning Goal Digest: 3c56eb5d1ae8ee04a45fed77a934829df6c9dd743ceea045ad21f847d5b3f834
+J-8 Strategy:
+    Strategy: lrv-harness-strategy
+    Strategy Version: v1
+    Understanding Strategy Digest: 1b01bfb97d0d4bd811b03c78f76eef7954447848dcebe67ab65fe92c014d5a9b
+J-9 Understanding Result:
+    Provider: generation-echo
+    Provider Version: v1
+    Provider Posture: Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure)
+    Result Digest: 0a32988d59f4e3b1cb614b537ce89ff4836240b64fbbd04a6688daa99a938216
+    Event Digest: 01d9e12f2400ede6092a3ce92749d83f3a762ce8772755ed078ce889452a7047
+    Validation Outcome: Valid · 4 findings · 4 evidence references · 4 assertion proposals · 0 relationship proposals · confidence recommendations absent
+    Findings: 4
+    Evidence: 4
+    Proposed Assertions: 4
+    Proposed Relationships: 0
+    Confidence Recommendations: 0
+J-10 Proposal Estate:
+    Proposal Digest: ec10795bf243923df9e62a9f572a181fd281976827b020a6477c469ea21c2567
+    Proposals: 4
+J-11 Candidate Estate:
+    Candidate Digest: 98bca62431788206447430a2dcd9ec5d1fb35f94196d6c41f50f0e411fe0c99f
+    Candidates: 4
+J-12 Engram Candidate Estate:
+    Engram Digest: 3043da191e04e5e0e6ad2c8442aa9b235cae37f5c83b16d7f8e2f90b01bf10f2
+J-13 Governance Intake:
+    Governance Digest: e8027e7d03d6a19d64dd9646812287a5fda5adf0f5b5b264cd9d402905e9119e
+    Governance Boundary: 'Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing: no approval, no promotion, no adoption, no assertion, no knowledge status, no governance outcome; the runtime may package, and only governance may decide'
+    Governance Intakes: []
+    Recorded Citations: []
+J-14 Replay Transcript:
+    - Stage: Perspective Execution
+      Original Digest: f2b740d9e95d63945ea99745e533c1bd295b19ad071a572d74f9a0741a4591d0
+      Replay Digest: f2b740d9e95d63945ea99745e533c1bd295b19ad071a572d74f9a0741a4591d0
+      Replay Result: Reproduced
+    - Stage: Working Set
+      Original Digest: 1fc8c81380147d0a3f651f6f159c1b239ac1e2866175138a8b1f2a4fc74eaceb
+      Replay Digest: 1fc8c81380147d0a3f651f6f159c1b239ac1e2866175138a8b1f2a4fc74eaceb
+      Replay Result: Reproduced
+    - Stage: Weighted Evaluation
+      Original Digest: 903de9105e596de0c0cbbeb118eee860b99c316ac9e0305570f35e354f410a52
+      Replay Digest: 903de9105e596de0c0cbbeb118eee860b99c316ac9e0305570f35e354f410a52
+      Replay Result: Reproduced
+    - Stage: Lens Chain Execution
+      Original Digest: 4293b6cf9a60d30b66997785f98750ff7470b8515612de8914d2953a32029ef1
+      Replay Digest: 4293b6cf9a60d30b66997785f98750ff7470b8515612de8914d2953a32029ef1
+      Replay Result: Reproduced
+    - Stage: Reasoning Goal
+      Original Digest: 3c56eb5d1ae8ee04a45fed77a934829df6c9dd743ceea045ad21f847d5b3f834
+      Replay Digest: 3c56eb5d1ae8ee04a45fed77a934829df6c9dd743ceea045ad21f847d5b3f834
+      Replay Result: Reproduced
+    - Stage: Understanding Strategy
+      Original Digest: 1b01bfb97d0d4bd811b03c78f76eef7954447848dcebe67ab65fe92c014d5a9b
+      Replay Digest: 1b01bfb97d0d4bd811b03c78f76eef7954447848dcebe67ab65fe92c014d5a9b
+      Replay Result: Reproduced
+    - Stage: Understanding Result
+      Original Digest: 0a32988d59f4e3b1cb614b537ce89ff4836240b64fbbd04a6688daa99a938216
+      Replay Digest: 0a32988d59f4e3b1cb614b537ce89ff4836240b64fbbd04a6688daa99a938216
+      Replay Result: Reproduced
+    - Stage: Proposal Estate
+      Original Digest: ec10795bf243923df9e62a9f572a181fd281976827b020a6477c469ea21c2567
+      Replay Digest: ec10795bf243923df9e62a9f572a181fd281976827b020a6477c469ea21c2567
+      Replay Result: Reproduced
+    - Stage: Candidate Estate
+      Original Digest: 98bca62431788206447430a2dcd9ec5d1fb35f94196d6c41f50f0e411fe0c99f
+      Replay Digest: 98bca62431788206447430a2dcd9ec5d1fb35f94196d6c41f50f0e411fe0c99f
+      Replay Result: Reproduced
+    - Stage: Engram Candidate
+      Original Digest: 3043da191e04e5e0e6ad2c8442aa9b235cae37f5c83b16d7f8e2f90b01bf10f2
+      Replay Digest: 3043da191e04e5e0e6ad2c8442aa9b235cae37f5c83b16d7f8e2f90b01bf10f2
+      Replay Result: Reproduced
+    - Stage: Governance Handoff
+      Original Digest: e8027e7d03d6a19d64dd9646812287a5fda5adf0f5b5b264cd9d402905e9119e
+      Replay Digest: e8027e7d03d6a19d64dd9646812287a5fda5adf0f5b5b264cd9d402905e9119e
+      Replay Result: Reproduced
+J-15 Behaviour Outputs:
+    Behaviour Plane Present: false
+    Behaviour Plane Absence Reason: the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only
+    Behaviour Candidates: []
+    Behaviour Candidate Absence Reason: ""
+Disclosed Optional Stages:
+    - Stage: Understanding Confidence
+      Disposition: Absent
+      Reason: the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)
+    - Stage: Understanding Event Persistence
+      Disposition: Absent
+      Reason: the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)
+Journal Digest: b801ed751e753838ddccf2ac4f2ae1bdb02b73484270743d1f98d9637670ef39

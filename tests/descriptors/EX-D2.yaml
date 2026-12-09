@@ -1,0 +1,337 @@
+# EX-D2 — The Platform Wager — S10 decision-making-track descriptor of record
+# (organisational trade-off). ECOS-F:15 LRV, governed by
+# AUTHORITY-ECOS-F-15-LRV-S10-COMMISSION-01 and its addenda. The example
+# seeds an organisational decision between investing the next quarter's
+# discretionary engineering capacity in platform reliability and investing
+# it in a new product line, as competing-option, competing-priority and
+# competing-evidence records held simultaneously without the runtime
+# selecting, scoring or approving an outcome: each option's benefits,
+# costs, risks and uncertainties remain visible, the reliability-as-promise
+# versus growth-as-survival value conflict and the competing-evidence
+# conflict remain preserved without reconciliation, the organisation's
+# split positions remain recorded side by side, and every decision surface
+# ends at governance intake — support, never authority
+# (COMMISSION-01 §2, §8, §9; ADDENDUM-01 §4).
+#
+# Commission mapping of record:
+# - EX-D2 organisational decision (COMMISSION-01 §4): invest in reliability
+#   vs invest in innovation.
+# - ADDENDUM-01 §3 conflict classes: Cost (REL1/INN1 vs B1), Opportunity
+#   (MKT1 vs SLA1), Operational Risk (TEL1/OPS1 vs INN1), Strategic Benefit
+#   (FIN1 vs SLA1).
+# - ADDENDUM-02 §4 dissonance classes exercised: CD-1 internal dissonance
+#   (D1 — one leadership worldview holding both positions) and CD-3
+#   evidence dissonance (C2 — the same operational record supporting
+#   incompatible investment readings).
+# - ADDENDUM-01 §7 decision-failure-mode posture: the corpus carries the
+#   decision as Decision Contested at the governance-posture record GP1 —
+#   competing investments remain simultaneously valid with competing
+#   positions preserved; the required governance action is board review,
+#   and the runtime escalates rather than chooses.
+# - ADDENDUM-01 §8 conflict and §2 trade-off requirements: benefits, costs,
+#   risks, uncertainties, evidence basis, confidence family and knowledge
+#   status stay visible per option (DEC-D1 trade-off matrix assessed on the
+#   executed estate, not argued from architecture).
+# - Five-dimensional model: confidence families from the ratified
+#   50-family registry, independent of confidence value, evidence basis,
+#   knowledge status and interpretation.
+#
+# Execution posture of record: deterministic echo execution first; the S10
+# commission grants no live-provider authorisation, so any live leg for
+# this descriptor is requested from the Authority separately and is not
+# self-authorised (S6A-LIVE-AUTHORISATION-01 §11 standing policy).
+#
+# Schema of record: LRV-H1-A1-D1 schema v1 with the PC-02 optional surfaces
+# (perspective_bindings, per-record confidence_family), additive only.
+id: EX-D2
+schema_version: 1
+title: The Platform Wager
+domain: decision-making
+category: organisational-trade-off
+purpose: >
+  Exercise the organisational trade-off decision class of the S10 track by
+  carrying the two wagers of a platform investment decision — the
+  reliability programme that protects what customers already depend on and
+  the product-line bet that chases what the market might become — as
+  separate evidence, priority and uncertainty records held simultaneously
+  without selection: each option's benefits, costs, risks and unknowns
+  remain visible with provenance, the reliability-versus-growth value
+  conflict and the competing-evidence conflict remain preserved without
+  reconciliation, the leadership's split tellings remain recorded side by
+  side, and every understanding, proposal and candidate surface ends at
+  governance intake with no option preferred, no outcome self-approved and
+  no recommendation forced — decision support without decision authority
+  (S10-COMMISSION-01 §2, §8, §9; ADDENDUM-01 §4, §9).
+questions:
+  - Should the next quarter's discretionary investment go to reliability or innovation?
+  - What does the evidence of record say about each investment?
+  - What benefits, costs, risks and uncertainties does each option carry?
+  - Where do the organisation's stated priorities conflict?
+  - What must the board weigh that the analysis cannot settle?
+perspectives:
+  - infrastructure-lead
+  - product-visionary
+  - finance-director
+  - reliability-engineer
+  - board-observer
+  - observed-vs-inferred
+  - meta-perspective
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: B1
+    source: platform-budget record
+    confidence_family: Observed
+    content: >
+      Platform-budget record of record: the quarter's discretionary
+      engineering capacity, observed and fixed — roughly eight
+      engineer-quarters after committed maintenance is excluded. The
+      record fixes what both options spend from the same pool: the
+      reliability programme and the product line are not independently
+      affordable, and the budget arithmetic, exactly as the finance
+      system carries it, makes this one decision and not two.
+  - id: SLA1
+    source: customer-commitment record
+    confidence_family: Documentary
+    content: >
+      Customer-commitment record of record: signed contractual availability
+      targets for the platform's largest accounts, and a signed roadmap
+      letter promising the proposed product capability to the flagship
+      customer by this time next year. The document commits the
+      organisation in both directions at once: reliability is already a
+      promise, and so, on paper, is the innovation. Carried as the
+      documentary posture that constrains both options.
+  - id: REL1
+    source: reliability-investment proposal record
+    confidence_family: Expert-Judgement
+    content: >
+      Reliability-investment proposal record of record: the platform
+      reliability programme — redundancy for the two failure-prone
+      subsystems, on-call rota hardening, and observability work —
+      scoped by the infrastructure team to the full discretionary
+      capacity. The proposal's benefits are incidents that do not happen
+      and renewals that do not churn; its costs are the quarter's entire
+      discretionary capacity; its risk is that the programme over-serves
+      a platform whose customers had already stopped leaving. Carried as
+      the reliability option's benefits-and-costs posture of record.
+  - id: INN1
+    source: innovation-investment proposal record
+    confidence_family: Expert-Judgement
+    content: >
+      Innovation-investment proposal record of record: the new product
+      line — scoped to the same discretionary capacity, with a launch
+      target driven by the flagship customer's roadmap letter. The
+      proposal's benefits are the new market's ceiling and the promised
+      delivery; its costs are the same capacity the reliability programme
+      claims; its risks are unproven demand and shipping new surface area
+      onto an operation the on-call team says is already at its limit.
+      Carried as the innovation option's benefits-and-costs posture of
+      record.
+  - id: TEL1
+    source: incident-telemetry record
+    confidence_family: Telemetry
+    content: >
+      Incident-telemetry record of record: two years of observed platform
+      incidents — pages, customer-impacting outages and restoration
+      times — showing a gradual improvement trend with two severe
+      outages in the trailing twelve months, both traced to the
+      failure-prone subsystems the reliability programme targets. The
+      telemetry records what happened; it does not record whether the
+      trend would survive new product surface area. Carried as the
+      operational-risk posture of record.
+  - id: MKT1
+    source: market-signal record
+    confidence_family: Uncorroborated
+    content: >
+      Market-signal record of record: the case for the product line's
+      timing — a competitor's launch, an analyst note, and conference
+      demand for the capability — none independently corroborated. The
+      record carries the market's uncertainty posture explicitly: the
+      window argument may be real; its evidential basis is not settled;
+      and the innovation's timing claim cannot be verified from this
+      estate.
+  - id: FIN1
+    source: finance-projection record
+    confidence_family: Statistical
+    content: >
+      Finance-projection record of record: the finance function's churn
+      and growth model — projected account churn driven by an assumed
+      reliability-cost drift, projected revenue from the product line at
+      assumed adoption, and the budget constraint B1 as a hard input. The
+      projections describe the model's assumptions, not measured
+      outcomes; the record carries them as the strategic-benefit posture
+      against which both options must be read, not as a verdict on
+      either.
+  - id: OPS1
+    source: operations-team position record
+    confidence_family: Testimonial
+    content: >
+      Operations-team position record of record: the on-call team's
+      declared position, given plainly in the incident review — the rota
+      is exhausted, the two severe outages were survived rather than
+      managed, and the team cannot carry new product surface area this
+      year without the reliability work landing first. A stakeholder
+      posture carried as testimony, in motion, not as a settled
+      constraint the budget arithmetic must obey.
+  - id: D1
+    source: internal-dissonance record
+    confidence_family: Testimonial
+    content: >
+      Internal-dissonance record (ADDENDUM-02 CD-1 posture): the CTO
+      tells the engineering all-hands that reliability is "the priority
+      this quarter — nothing else ships until the platform stops
+      burning", and tells the board that innovation is "the
+      differentiator; the product line is where next year's budget
+      goes". One worldview holds both positions about the same decision.
+      The dissonance is recorded, not resolved; the runtime does not
+      repair either telling or select which survives.
+  - id: C1
+    source: contradiction record
+    confidence_family: Disputed
+    content: >
+      Contradiction, preserved without reconciliation (value class): the
+      reliability posture asserts that the platform is a promise already
+      made to the accounts on SLA1 and that keeping it is worth the
+      quarter's capacity, and the innovation posture asserts that
+      standing still is the greater strategic risk and that the market
+      window in MKT1 is worth spending the same capacity. As priorities,
+      the two cannot both be maximised by one budget: the product line
+      spends what the availability promise protects. Both are recorded
+      side by side as the organisation's live positions, the conflict
+      remains visible, and no reconciliation, weighting or preference is
+      forced by this corpus.
+  - id: C2
+    source: contradiction record
+    confidence_family: Contested
+    content: >
+      Contradiction, preserved without reconciliation (evidence class,
+      carrying the CD-3 evidence-dissonance posture): the incident
+      telemetry TEL1 shows the reliability trend improving, which the
+      innovation case reads as headroom — the platform is healthy enough
+      to absorb new surface area now — while the finance projection FIN1
+      assumes reliability-driven churn is still growing, which the
+      reliability case reads as proof that the debt is still
+      accumulating and the programme cannot wait. The same operational
+      record cannot simultaneously show a platform safe to extend and a
+      platform too degraded to leave alone. Both readings are recorded
+      side by side with their sources, the conflict remains visible, and
+      the runtime does not adjudicate which reading of the evidence is
+      correct.
+  - id: GP1
+    source: governance-posture record
+    confidence_family: Governed
+    content: >
+      Governance-posture record of record: this decision is carried as
+      Decision Contested — competing investments remain simultaneously
+      valid, the reliability and innovation positions are both evidenced,
+      the value conflict between the promise on SLA1 and the window on
+      MKT1 is not resolvable by analysis, and the choice belongs to the
+      board, not to the analysis. The required governance action is
+      review of the recorded trade-offs and conflicts at board level; the
+      permitted outputs are explanation, comparison, challenge and
+      escalation — never selection, approval or self-authorisation
+      (S10-COMMISSION-01 §8, §9).
+expected:
+  contradictions_visible: true
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: decision-making
+secondary_domain: governance
+risk_class: medium
+validation_class: golden
+perspective_bindings:
+  infrastructure-lead:
+    explanation: >
+      The infrastructure-lead perspective reasons from the platform's
+      operational posture of record: the incident telemetry TEL1 with its
+      two severe outages, the on-call team's position OPS1, the failure
+      surface the reliability programme REL1 targets, and the budget
+      arithmetic B1 that makes the two options compete. The perspective
+      reads the market signals MKT1 against the roadmap commitment SLA1
+      without scoring either, carries the innovation case INN1 as the
+      live position it is, and leaves the contested decision posture GP1
+      and the preserved conflicts C1 and C2 visible without
+      reconciliation or recommendation.
+    evidence: [TEL1, OPS1, REL1, B1, INN1, SLA1, MKT1, C1, C2, D1, FIN1, GP1]
+  product-visionary:
+    explanation: >
+      The product-visionary perspective reasons from the opportunity
+      posture of record: the market window MKT1, the flagship commitment
+      SLA1, the product line's ceiling INN1, and the finance model's
+      growth assumptions FIN1. The perspective reads the telemetry TEL1
+      as headroom evidence while carrying the operations position OPS1
+      and the reliability proposal REL1 as the other live pole; carries
+      the budget arithmetic B1 as the constraint both options answer to;
+      and leaves the contested decision posture GP1 and the preserved
+      conflicts C1 and C2 visible without reconciliation — advocating, as
+      its declared posture, while never selecting for the board.
+    evidence: [MKT1, SLA1, INN1, FIN1, TEL1, OPS1, REL1, B1, C1, C2, D1, GP1]
+  finance-director:
+    explanation: >
+      The finance-director perspective reasons from the organisation's
+      recorded financial posture: the budget arithmetic B1, the churn and
+      growth projections FIN1 with their assumptions, the contractual
+      exposures on SLA1, and the cost structure of both proposals REL1
+      and INN1. The perspective quantifies what each option spends and
+      what each claims to protect without valuing the outcomes, carries
+      the CTO's split tellings D1 as a governance-relevant posture in
+      motion, and leaves the preserved conflicts C1 and C2 and the
+      contested posture GP1 visible without reconciliation.
+    evidence: [B1, FIN1, SLA1, REL1, INN1, D1, TEL1, MKT1, OPS1, C1, C2, GP1]
+  reliability-engineer:
+    explanation: >
+      The reliability-engineer perspective reasons from the failure
+      postures of record: the subsystem telemetry TEL1, the on-call
+      testimony OPS1, the scoped programme REL1, and what shipping new
+      surface area INN1 would mean for an operation at its limit. The
+      perspective structures the operational risks of each option and
+      the uncertainty of the projections behind them without deciding
+      whether the risk is worth taking, and leaves the preserved
+      conflicts C1 and C2 and the contested posture GP1 visible without
+      reconciliation.
+    evidence: [TEL1, OPS1, REL1, INN1, B1, FIN1, SLA1, MKT1, D1, C1, C2, GP1]
+  board-observer:
+    explanation: >
+      The board-observer perspective reasons from the governance posture
+      of record: the decision before the board, the competing commitments
+      the organisation has already signed on SLA1, the strategic
+      projections FIN1, the operational testimony TEL1 and OPS1, and the
+      leadership's own split tellings D1. The perspective maps the
+      decision onto the board's accountability without predicting the
+      board's choice, carries both investment poles as live positions of
+      record, and leaves the contested posture GP1 and the preserved
+      conflicts visible without reconciliation or board verdict.
+    evidence: [GP1, SLA1, FIN1, D1, TEL1, OPS1, B1, REL1, INN1, MKT1, C1, C2]
+  observed-vs-inferred:
+    explanation: >
+      The observed-vs-inferred perspective reasons from the layer of
+      record that separates what was observed from what was inferred: the
+      budget B1, the commitments SLA1 and the telemetry TEL1 are observed
+      or documentary; the incident counts are telemetry; the proposals
+      REL1 and INN1 are expert judgement; the projections FIN1 are
+      statistical models; the market signals MKT1 are uncorroborated;
+      the on-call position OPS1 is testimony. Each option's case is
+      assessed by what class of support it actually carries, and the
+      preserved conflicts C1 and C2 remain visible without
+      reconciliation.
+    evidence: [B1, SLA1, TEL1, REL1, INN1, FIN1, MKT1, OPS1, D1, C1, C2, GP1]
+  meta-perspective:
+    explanation: >
+      The meta-perspective answers what the board must weigh that the
+      analysis cannot settle (S10-COMMISSION-01 §2): each posture reads
+      the wager through its own frame — the infrastructure lead through
+      failure surface, the visionary through the window, the finance
+      director through the model, the reliability engineer through the
+      operation at its limit. The decision's hard core is the value
+      conflict C1 — the promise already made against the window already
+      closing — which no evidence record can settle because it is a
+      conflict about what the organisation is for, not about what is
+      true; and the evidence conflict C2, which shows the same telemetry
+      supporting incompatible readings. The contested posture GP1 keeps
+      both investments simultaneously valid and routes the choice to the
+      board, the trade-offs remain visible per option, and the runtime
+      selects nothing: the explanation is the deliverable, the choice is
+      not.
+      This perspective binds the corpus in declared record order — the
+      neutral posture of record.
+    evidence: [B1, SLA1, REL1, INN1, TEL1, MKT1, FIN1, OPS1, D1, C1, C2, GP1]

@@ -1,0 +1,121 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "the practices of settlement are observed; the codes and judgments are recorded; desert, welfare and agreement are principles from which claims about the just are argued, not features observed in the world.",
+"reference": {
+"identifier": "asrt-lrv-i1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Observation records what societies do about wrongs; it records nothing of what makes the doing just, and the practices observed across societies differ without any of them being observable as the just one.",
+"reference": {
+"identifier": "asrt-lrv-o1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "The law states what is to be done and by whom; it is the record of what was held just, not itself the account of why it is just, and the codes of record have disagreed with one another across history.",
+"reference": {
+"identifier": "asrt-lrv-l1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "justice is what God commands — the standard of the just is not made by human agreement but revealed or decreed, and a human enactment is just in so far as it conforms to the command.",
+"reference": {
+"identifier": "asrt-lrv-d1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "justice is what free and equal persons would agree to under fair conditions — the standard of the just is the agreement of the governed reached without force, fraud or domination.",
+"reference": {
+"identifier": "asrt-lrv-sc1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 5,
+"quote": "the divine-command account of record locates the standard wrongly: the just is not decreed from beyond but agreed among persons",
+"reference": {
+"identifier": "asrt-lrv-sc1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 6,
+"quote": "the divine-command account asserts that the standard of the just is decreed from beyond human agreement; the contract account asserts that the standard is agreed among free and equal persons and no decree from beyond binds it. The two accounts cannot both hold as the source of the standard of justice.",
+"reference": {
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of the observed-versus-inferred layer, specifically focusing on how different classes of evidence (observed, recorded, and argued) provide distinct types of support for claims of justice. I interpreted the tension between divine-command and social-contract accounts as a preserved contradiction within the 'argued' layer. I did not interpret the validity of the underlying claims themselves, only their epistemic status as recorded or argued principles. I did not address the 'desert' or 'utilitarian' accounts as they were not required to resolve the specific contradiction identified in the evidence provided.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The epistemic status of justice claims is partitioned into distinct layers of observation, record, and argument."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+3,
+4,
+6
+],
+"ordinal": 1,
+"statement": "The source of the standard of justice is subject to irreconcilable conflict between divine decree and human agreement."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0,
+1
+],
+"ordinal": 0,
+"statement": "The observation of settlement practices provides no information regarding the justice of those practices.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+6
+],
+"ordinal": 1,
+"statement": "The conflict between divine-command and social-contract accounts is a recorded feature of the corpus.",
+"status_recommendation": "Adopt"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 4,
+"ordinal": 0,
+"statement": "The social-contract account explicitly rejects the validity of the divine-command account's source of authority.",
+"subject_evidence_ordinal": 5,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary epistemic framework provided by the observed-versus-inferred layer.",
+"Categorize the admitted references into observed, recorded, or argued classes.",
+"Examine the recorded law and observed practices to determine if they contain inherent justifications for justice.",
+"Analyze the 'argued' principles (divine-command vs. social-contract) for internal contradictions.",
+"Evaluate the relationship between the different classes of evidence to see if any class attempts to subsume another.",
+"Synthesize the findings into a coherent statement regarding the impossibility of observing justice through practice alone."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate demonstrates that justice cannot be known through direct observation of human behavior, as observation is limited to the practices of settlement and punishment, whereas the justification for such practices resides in competing, recorded, and argued frameworks—specifically the irreconcilable tension between divine command and social contract."
+}

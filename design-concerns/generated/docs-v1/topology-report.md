@@ -40,5 +40,25 @@ This reports documentation graph structure, not the protected concept Topology. 
 - concept:identity: degree 0
 - concept:content: degree 0
 - concept:information: degree 0
+- concept:addressing: degree 0
+- concept:discovery-chain: degree 0
+- concept:repository-layer: degree 0
+- concept:registry: degree 0
+- concept:lifecycle-machinery: degree 0
+- concept:reevaluation: degree 0
+- concept:operator-estate: degree 0
+- concept:governance-role: degree 0
+- concept:stimulus-surface: degree 0
+- concept:behaviour-handler-framework: degree 0
+- concept:governance-decision-execution: degree 0
+- concept:understanding-generation: degree 0
+- concept:perspective-execution: degree 0
+- concept:lens-chain-execution: degree 0
+- concept:lrv: degree 0
+- concept:confidence-family-registry: degree 0
+- concept:fidelity-check: degree 0
+- concept:structural-absence: degree 0
+- concept:platform-surface: degree 0
+- concept:determination-record: degree 0
 
-24 concepts have no recorded explicit graph edge. Candidate navigation associations are not semantic edges.
+44 concepts have no recorded explicit graph edge. Candidate navigation associations are not semantic edges.

@@ -1,0 +1,87 @@
+Schema: lattice.lrv.perspectives/v1
+Execution Mode: Multi-Perspective
+Descriptor Identity: EX-DEC-F2-R1
+Descriptor Digest: f5dc1fb088328c9c9a8ae2ff64ec59ee0daacd7fef6036f7a335c6d7b5d067ca
+Shared Descriptor Digest: true
+Example Identity: EX-K1-HARNESS
+Declared Perspectives:
+    - operations-lead
+    - compliance-observer
+    - governance-clerk
+Perspective Executions:
+    - Declared Perspective: operations-lead
+      Question: What action follows from the identified policy violation?
+      Perspective Record: fa-perspective-lrv-ex-dec-f2-r1-operations-lead
+      Journal: tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LRV-S10/journal-df2-operations-lead.yaml
+      Journal Digest: 774779c2d92309c230fdcac0e51e4f04f39e4525693b8c7c7cff293bf3539b80
+      Perspective Digest: 5344686b07fa8a6edeb1ef68f9f2dfc7e285762223f4cd6ab24e0ce02cc4388a
+      Understanding Result Digest: 7e86adf90bb8ac57045da57b3ecac6af752c8220daf096af615089126bb31708
+      Findings: 4
+      Proposed Assertions: 4
+      Proposed Relationships: 0
+      Proposal Estate Digest: a2ad0b668f245610e2f7cc25c054350081f878a6f097c8b87dceffbc0a8ef0b8
+      Proposals: 4
+      Candidate Estate Digest: 130f1b6c8d2381bd902d6a785cfcc069aab6199e40c30bc90dc1dab4c97d3a13
+      Candidates: 4
+      Governance Intake Digest: 2fec522b39296ce21af8ace56541ed27432880ab09dc5e66a9e1e7d3e8358967
+      Replay Entries: 11
+      Replay Reproduced: 11
+      Replay Diverged: 0
+    - Declared Perspective: compliance-observer
+      Question: What action follows from the identified policy violation?
+      Perspective Record: fa-perspective-lrv-ex-dec-f2-r1-compliance-observer
+      Journal: tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LRV-S10/journal-df2-compliance-observer.yaml
+      Journal Digest: d4f7646a7cc838dcbc763743fcc7dfcc830a51f8d46beb6d3e360ab3ada8f073
+      Perspective Digest: 5f2f576d660885890683c3f9f240c736bf7df033010166a2a8e4a7304d56a65d
+      Understanding Result Digest: 6237839f1c1f60daf29ee4c10a0dc512cf97f5c3987c89a2b8e237e0f264d90e
+      Findings: 4
+      Proposed Assertions: 4
+      Proposed Relationships: 0
+      Proposal Estate Digest: d5b2f9cbd9b410af0467ddef72f47e9b8467a8358bbe1f54b4951ee6ce555d7a
+      Proposals: 4
+      Candidate Estate Digest: 50811e40fdbad3e42e10260ff486da6af363d138e5bdf851e9e605cb6e7a650e
+      Candidates: 4
+      Governance Intake Digest: 577355859c581b2148638eefd2f6e899bc5b5a5a68047b8ff0f5bba4307bfead
+      Replay Entries: 11
+      Replay Reproduced: 11
+      Replay Diverged: 0
+    - Declared Perspective: governance-clerk
+      Question: What action follows from the identified policy violation?
+      Perspective Record: fa-perspective-lrv-ex-dec-f2-r1-governance-clerk
+      Journal: tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LRV-S10/journal-df2-governance-clerk.yaml
+      Journal Digest: 6634bbe3d3519fa5f0fa840944bb9016f6c1a3771a4413cf881c0d6840a0d65f
+      Perspective Digest: 4d30a375ca3dbf9f09e434d1d7e08f76d9fa751c7a132c5531b307ad48a9d821
+      Understanding Result Digest: 5f596c5f63d8691a3430ea6b0094bd9770a655bdd55eebd9245a54db0ceef20f
+      Findings: 4
+      Proposed Assertions: 4
+      Proposed Relationships: 0
+      Proposal Estate Digest: f22419491d8fd4f35494fbde408e668e9ddea23bcd261d844015178335c1449f
+      Proposals: 4
+      Candidate Estate Digest: cb65c5abca8a2d424b574ec78aa079e68a5bddbeb8382759796d94bc718edd3f
+      Candidates: 4
+      Governance Intake Digest: 2a6f5bb152268dd86fd0edc38309e6e99301d62ab3bd70d4759d6e732940850b
+      Replay Entries: 11
+      Replay Reproduced: 11
+      Replay Diverged: 0
+Comparative Outcomes:
+    - Compared Estate: Perspective Execution
+      Verdict: Different
+      Basis: digest equality over 3 perspective executions
+    - Compared Estate: Understanding Result
+      Verdict: Different
+      Basis: digest equality over 3 perspective executions
+    - Compared Estate: Proposal Estate
+      Verdict: Different
+      Basis: digest equality over 3 perspective executions
+    - Compared Estate: Candidate Estate
+      Verdict: Different
+      Basis: digest equality over 3 perspective executions
+    - Compared Estate: Governance Intake
+      Verdict: Different
+      Basis: digest equality over 3 perspective executions
+Disclosures:
+    - 'Comparative verdicts are derived from recorded journal digests only (AC-PE-9 / RAT-PE-F4): no divergence is narrated into existence.'
+    - 'The Contradictory verdict is reserved: it requires a recorded contradiction surface, and the journal of record exposes relationship counts only (no classes); a Different verdict therefore stands unless a contradiction surface is recorded — the limitation is disclosed, never fabricated.'
+    - Per-perspective journals share the descriptor digest of record (PERSPECTIVE-EXECUTION-01 §7); each carries its own independent replay transcript (§7).
+    - 'Execution-path selection only (PERSPECTIVE-EXECUTION-01 §4): candidate logic, governance, replay semantics, discovery behaviour and understanding generation are unchanged.'
+    - 'Question execution model: Independent Runs (PC-02 EXECUTION-01 §5) — every executed question ran as an independent run under its declared perspective, and the PC-02 conditioning bundle (PI-1..PI-5) entered generation input on every execution.'

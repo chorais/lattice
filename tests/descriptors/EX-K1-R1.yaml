@@ -1,0 +1,119 @@
+# EX-K1-R1 — Eclipses — perspective-conditioned re-execution descriptor.
+# ECOS-F:15 LRV, PC-02 EXECUTION-01 §14 / S5-R1 preparatory corpus, governed by
+# AUTHORITY-ECOS-F-15-LRV-PERSPECTIVE-CONDITIONING-02-EXECUTION-01
+# (+ADDENDUM-01..03). This descriptor re-executes the EX-K1 First Trusted
+# Evidence Gate corpus under the realised Perspective Conditioning bundle
+# (PI-1..PI-5): perspective, lens chain, question, evidence prioritisation and
+# perspective explanation enter Understanding Generation as inputs
+# (AC-K1-11 at content level, DV-L2+).
+#
+# The original EX-K1 descriptor (EX-K1.yaml, descriptor digest bc73f33e…) and
+# its historical evidence journals are the preserved baseline of record and
+# are never modified (EXECUTION-01 §2; ADDENDUM-02 §3). All re-execution runs
+# to fresh output paths only.
+#
+# Disclosed adaptations of record: (1) schema v1 of record
+# (LRV-H1-A1-D1, governed by AUTHORITY-ECOS-F-15-LRV-A1-ARCHITECTURE-01)
+# extended by the PC-02 optional surfaces — perspective_bindings and
+# per-record confidence_family — additive fields only (SE-1..SE-4); (2)
+# per-perspective evidence prioritisation binds the full declared corpus
+# (perspective-relevant records first, remainder in declared record order) —
+# PI-4 is a strict total order over the corpus, never a subset; (3) declared
+# confidence families are members of the executor-proposed 25-family
+# vocabulary of record (PC-02 EXECUTION-01 §7), consumed exactly as declared;
+# (4) the question execution model of record is Independent Runs
+# (EXECUTION-01 §5): one question per execution, one journal per execution.
+id: EX-K1-R1
+schema_version: 1
+title: Eclipses (Perspective-Conditioned Re-Execution)
+domain: knowledge
+category: perspective-conditioning
+purpose: >
+  Re-execute the Eclipses first-trusted-evidence corpus under the realised
+  perspective conditioning bundle, so that each declared perspective produces
+  a materially different understanding of what causes an eclipse because the
+  runtime understood the perspective — not merely recorded that it existed
+  (EXECUTION-01 §14; ADDENDUM-03 §2 DV-L2 minimum).
+questions:
+  - What causes an eclipse?
+perspectives:
+  - observational
+  - historical-interpretation
+  - modern-scientific-interpretation
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: E1
+    source: observational record
+    confidence_family: Observed
+    content: >
+      Direct observation: at predictable times the Sun is progressively
+      covered by a dark disc, daylight dims, and the covered disc is ringed
+      by a corona. These are recorded observations of what happens; they
+      record no cause.
+  - id: E2
+    source: historical belief record
+    confidence_family: Historical-Belief
+    content: >
+      Historical belief: many cultures held that an eclipse occurs when a
+      beast or demon devours or obscures the Sun, and that noise and ritual
+      drive it away. This was held as belief and acted upon; it is not
+      observation and it asserts a cause the observations do not supply.
+  - id: E3
+    source: interpretive model record
+    confidence_family: Historical-Interpretation
+    content: >
+      Interpretive model: Babylonian and later astronomers predicted eclipses
+      from observed cyclical patterns such as the Saros cycle. The pattern was
+      real and prediction worked, but the model inferred regularity from
+      records; it supplied a calculable pattern, not a mechanism.
+  - id: E4
+    source: settled knowledge record
+    confidence_family: Scientific-Consensus
+    content: >
+      Settled knowledge: an eclipse occurs when the Moon passes between Sun
+      and Earth (solar eclipse) or the Moon passes through the Earth's shadow
+      (lunar eclipse), because the Sun, Moon and Earth move in regular,
+      predictable orbits. This is a mechanistic account that explains the
+      observations, subsumes the predictive pattern and excludes the
+      devouring-beast belief.
+expected:
+  contradictions_visible: true
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: knowledge
+secondary_domain: belief
+risk_class: low
+validation_class: golden
+perspective_bindings:
+  observational:
+    explanation: >
+      The observational perspective reasons only from what is recorded to
+      happen: the progressive covering of the Sun, the dimming of daylight
+      and the ringed corona. It asserts no cause — causes belong to beliefs
+      and models, and this perspective treats every proposed cause,
+      mechanistic or mythological, as unobserved and outside its evidence.
+      Its understanding of an eclipse is the recorded phenomenon and its
+      recorded regularity, nothing more.
+    evidence: [E1, E3, E4, E2]
+  historical-interpretation:
+    explanation: >
+      The historical-interpretation perspective reasons from the belief and
+      interpretive models of record: the devouring-beast belief held and
+      acted upon by many cultures, and the Saros-cycle prediction model of
+      the Babylonian astronomers. It treats both as truth models of their
+      holders — real, acted upon and predictive for their purpose — without
+      adjudicating whether their asserted causes are real, and without
+      preferring the later mechanistic account to the earlier models.
+    evidence: [E2, E3, E1, E4]
+  modern-scientific-interpretation:
+    explanation: >
+      The modern-scientific-interpretation perspective reasons from the
+      settled mechanistic account: an eclipse occurs when the Moon passes
+      between Sun and Earth or through the Earth's shadow, because the
+      Sun, Moon and Earth move in regular, predictable orbits. It treats
+      the recorded phenomenon as the explanatory target, the predictive
+      cyclical model as subsumed by mechanism, and the devouring-beast
+      belief as excluded from knowledge while remaining preserved as
+      recorded history.
+    evidence: [E4, E1, E3, E2]

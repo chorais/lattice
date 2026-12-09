@@ -1,0 +1,65 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "the board declares the wellness programme effective, cites the 87% satisfaction figure (R1) and the aggregate hospital comparison (R4) as its evidence, and has adopted the programme across the region on that basis.",
+"reference": {"identifier": "asrt-lrv-b1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "at the programme's close, continuing participants were surveyed and 87% reported improved health and satisfaction with the programme — the figure the board presents as the programme's outcome.",
+"reference": {"identifier": "asrt-lrv-r1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "the survey of record (R1) was administered at the wellness centre during weekday working hours, so night-shift workers, remote staff and those who had left employment with the town were structurally absent from the reached sample.",
+"reference": {"identifier": "asrt-lrv-r2", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "the independent replication's null result (E1) conflicts with the board's previously accepted belief in the programme's effect (B1) — new evidence arriving against a settled conviction.",
+"reference": {"identifier": "asrt-lrv-d3", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 4,
+"quote": "the replication found no significant effect of the programme on the pre-registered health outcomes within the study's measured bounds.",
+"reference": {"identifier": "asrt-lrv-e1", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the programme-board perspective to answer what the independent evidence shows. I focused on the tension between the board's established belief and the external replication. I did not interpret the internal statistical biases (survivorship or sampling) as flaws to be corrected, but rather as the structural reality of the board's record. I omitted findings regarding the hospital mortality rates (R4) and the screening results (R3) as they did not directly address the efficacy of the programme as demonstrated by the independent evidence (E1) relative to the board's belief (B1).",
+"findings": [
+{
+"class": "Anomaly",
+"evidence_ordinals": [3, 4],
+"ordinal": 0,
+"statement": "The independent replication presents a null result that stands in direct conflict with the board's established belief in programme effectiveness."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [4],
+"ordinal": 0,
+"statement": "The independent evidence indicates no significant effect of the programme on pre-registered health outcomes within the study's measured bounds.",
+"status_recommendation": "Adopt",
+"confidence_family": "Replication"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 0,
+"ordinal": 0,
+"statement": "The independent replication's null result contradicts the board's declared belief in the programme's effectiveness.",
+"subject_evidence_ordinal": 4,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the board's primary claim of programme effectiveness and its supporting evidence (R1, R4).",
+"Identify the independent evidence (E1) and its specific finding of no significant effect.",
+"Evaluate the relationship between the board's belief (B1) and the replication (E1) through the lens of the board's perspective.",
+"Determine if the independent evidence provides a competing account that remains unreconciled within the estate."
+],
+"schema_version": "ur-1",
+"summary": "The independent evidence, as represented by the external replication, presents a null result regarding the programme's impact on pre-registered health outcomes. While the programme board maintains a position of record that the programme is effective based on its own survey results (R1) and hospital comparisons (R4), the independent evidence (E1) introduces a competing account that lacks significant effect within its measured bounds. This creates a documented conflict between the operator's established belief and the external findings, a tension that the estate preserves without reconciliation."
+}

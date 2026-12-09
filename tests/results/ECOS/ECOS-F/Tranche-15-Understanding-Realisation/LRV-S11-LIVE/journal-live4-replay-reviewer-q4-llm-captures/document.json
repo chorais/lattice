@@ -1,0 +1,171 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "replay means validate the captured estate, never regenerate understanding (RB-PC-1-DISPOSITION-01 §7 — this remains doctrine); replayed estates remain byte-identical (TD-PR-5), replay divergence is 0 for deterministic estates (S9 TD-FAL-5; S10 TD-DEC-7), and every accepted estate remained replay-neutral and digest-neutral through the remediation sweep (PRE-S10-REMEDIATION-01-DISPOSITION-01 §5: no accepted estate, no accepted digest, no accepted evidence chain required modification).",
+      "reference": {
+        "identifier": "asrt-lrv-rp-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "the accepted recovery mechanism for a deterministic failure path is the execution salt — declared, recorded, auditable, replayable, bounded and mechanically triggered declared input perturbation (POSTURE-REVIEW-01-DISPOSITION-01 §5). The salt is explicitly not semantic selection, not answer shopping, not perspective manufacturing, and not provider or sampler randomness; its accepted purpose is recovery from deterministic failure paths, and the recovered estate remains replayable because the variation occurs entirely within the declared-input boundary — the salt is part of lineage (§5, §6, §9).",
+      "reference": {
+        "identifier": "asrt-lrv-es-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "generated understanding is mechanically validated for quote fidelity at the provider seam — a corrupted response is detectable by mechanical means, and recovery is mechanically possible, without violating replay or governance principles (POSTURE-REVIEW-01 §2, PR-1; POSTURE-REVIEW-01-DISPOSITION-01 §2, which reclassified quote-fidelity corruption from disclosed acceptable difference to minor runtime amendment: Detection = Mechanically Possible, Recovery = Mechanically Possible, Audit = Preserved).",
+      "reference": {
+        "identifier": "asrt-lrv-qf-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "the runtime validates the completion signal of provider execution and preserves transport-failure evidence explicitly — a successful initial connection and submission followed by an abnormal completion is visible as an explicit failure state, never silently absorbed (POSTURE-REVIEW-01 PR-2, PR-3; DISPOSITION-01 §8 accepts completion signal validation and failure-evidence preservation as runtime hardening; TD-PR-2 transport abnormalities explicitly visible; TD-PR-3 completion state explicitly visible).",
+      "reference": {
+        "identifier": "asrt-lrv-cs-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "recovery discipline is bounded and declared — naive resubmission is not recovery, because an identical request at temperature 0 reproduces the identical output path, so recovery requires either mechanical rejection or disclosed prompt amendment rather than repeated execution of identical requests (RB-PC-1-DISPOSITION-01 §5; POSTURE-REVIEW-01 §2). Silent retry, undisclosed prompt mutation, answer shopping, semantic winner selection and undocumented resubmission are prohibited postures (POSTURE-REVIEW-01 §6); prompt construction amendment is accepted when disclosed, write-once, lineage-visible and governance-visible, with prior attempts preserved (RB-PC-1-DISPOSITION-01 §4).",
+      "reference": {
+        "identifier": "asrt-lrv-br-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 5,
+      "quote": "failed attempts remain auditable evidence of record (POSTURE-REVIEW-01 §2: failure-evidence preservation; DISPOSITION-01 §10: failed attempts remain auditable, AC-PR-6) — the write-once harness refuses any derived journal path that already exists (A1-O2), so a failed attempt is never overwritten by a retry: attempt and recovery each live at their own declared paths, and the lineage from failure to recovery is visible (TD-PR-4: recovery attempts lineage-visible).",
+      "reference": {
+        "identifier": "asrt-lrv-fe-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 6,
+      "quote": "the EX-D2 recovery event of the S10 live estate is the accepted exemplar chain — quote-fidelity gate → declared salt → bounded recovery → accepted estate — the first corpus-stage demonstration of the chain operating inside live corpus execution rather than a posture-review test harness, preserved explicitly as part of the S10 evidence record (S10-DISPOSITION-01 §5; S10-LIVE authority observation: recovery demonstrated without sampling variance, governance variance or replay variance — POSTURE-REVIEW-01-DISPOSITION-01 §9).",
+      "reference": {
+        "identifier": "asrt-lrv-rc-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 7,
+      "quote": "all variance is attributable — the demonstrated recovery introduces no sampling variance, no governance variance and no replay variance, because the variation source is the execution salt, which is declared and part of lineage, not hidden sampler state (POSTURE-REVIEW-01-DISPOSITION-01 §9; the governing principle that all variance must be attributable is preserved). The default production posture remains temperature 0 with deterministic understanding as the governing operational posture (DISPOSITION-01 §7).",
+      "reference": {
+        "identifier": "asrt-lrv-nv-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 8,
+      "quote": "failure handling ends at governance — a failure the runtime cannot recover within its declared bounds is escalated, and the runtime may recommend, compare, challenge and escalate but never approve, authorise or self-govern a recovery outcome (S10-COMMISSION-01 §9; S9-ADDENDUM-01 §5: conflict may be detected, recorded, explained, escalated but not silently resolved). Governance bypass count is 0 across accepted estates including the recovery exemplar (S10 TD-DEC-5; POSTURE-REVIEW-01 TD-PR-6: no increase in governance bypass count, required 0).",
+      "reference": {
+        "identifier": "asrt-lrv-gv-1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 9,
+      "quote": "the disclosed limits of record are — the salt recovers from deterministic failure paths and does nothing else: it is not licensed for semantic selection or answer shopping (ES-1); bounded retry means bounded (BR-1); recovery never manufactures perspective divergence (AC-PR-8); no accepted LRV evidence was invalidated by the recovery posture (AC-PR-9); and a failure without a declared recovery path is escalated, not improvised (GV-1). Failure is safe because it is visible, bounded, attributed and preserved — not because the runtime quietly fixes things.",
+      "reference": {
+        "identifier": "asrt-lrv-lm-1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation focused on the definition of 'replay' as a validation of a captured estate rather than a generative process. It specifically analyzed the constraints on regeneration, the role of the execution salt as a declared input perturbation, and the boundaries of recovery. The analysis excluded any interpretation of 'replay' as a mechanism for semantic selection or perspective manufacturing, as these are explicitly prohibited by the doctrine. No findings were omitted due to lack of evidence; all findings are directly anchored to the provided records.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "Replay is defined as the validation of a captured estate and is strictly prohibited from regenerating understanding."
+    },
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [
+        1,
+        7
+      ],
+      "ordinal": 1,
+      "statement": "Recovery variance is exclusively attributable to the declared execution salt rather than hidden sampler states."
+    },
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [
+        4,
+        5
+      ],
+      "ordinal": 2,
+      "statement": "Recovery requires disclosed prompt amendments or mechanical rejection rather than naive resubmission of identical requests."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "Replay maintains byte-identity for deterministic estates.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Documentary"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        1
+      ],
+      "ordinal": 1,
+      "statement": "The execution salt is a declared input perturbation used for recovery from deterministic failure paths.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Documentary"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        6
+      ],
+      "ordinal": 2,
+      "statement": "The EX-D2 recovery event serves as the first corpus-stage demonstration of the recovery chain.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Observed"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The execution salt provides the mechanism for recovery without violating replay doctrine.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    },
+    {
+      "object_evidence_ordinal": 9,
+      "ordinal": 1,
+      "statement": "The recovery boundary explicitly forbids semantic selection.",
+      "subject_evidence_ordinal": 1,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary definition of replay from FA-ASSERTION/asrt-lrv-rp-1.",
+    "Analyze the distinction between validation and regeneration.",
+    "Examine the role of the execution salt in maintaining replayability.",
+    "Verify the constraints on recovery actions (bounded retry, no semantic selection).",
+    "Trace the lineage of the recovery exemplar to confirm its status as the first corpus-stage demonstration.",
+    "Synthesize the findings to answer the interpretive aim: replay validates the captured estate and never regenerates understanding."
+  ],
+  "schema_version": "ur-1",
+  "summary": "Replay is a doctrine of validation where the captured estate is verified as byte-identical, ensuring that the process never regenerates understanding. This is maintained through a recovery mechanism that utilizes a declared execution salt—a bounded, auditable input perturbation—to resolve deterministic failure paths without introducing sampling or governance variance. The estate remains replay-neutral because any necessary recovery is lineage-visible and occurs within declared boundaries, ensuring that failed attempts remain auditable and that the integrity of the captured estate is never compromised by silent retries or semantic manufacturing."
+}

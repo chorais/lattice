@@ -1,0 +1,86 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "the geocentric model asserts that the Sun circles the Earth; modern astronomy asserts that the Earth orbits the Sun. The two assertions cannot both hold as accounts of the same motion. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.",
+"reference": {
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "the Ra belief asserts that the Sun is a solar deity, the king of the gods; modern astronomy asserts that the Sun is a star powered by hydrogen fusion. The two assertions assign the Sun incompatible identities. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.",
+"reference": {
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate specifically to identify evidence that contradicts the 'observed-vs-inferred' layer's separation of classes, specifically looking for instances where identity claims or cosmological models clash. I did not interpret the validity of the scientific models themselves, only the presence of recorded contradictions between them. I have disclosed the absence of any evidence that successfully reconciles these contradictions, as the corpus explicitly preserves them as unreconciled.",
+"findings": [
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The geocentric model and modern astronomy present mutually exclusive accounts of solar motion."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "The Ra belief and modern astronomy assign incompatible identities to the Sun."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The motion of the Sun is subject to contradictory cosmological assertions.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "The identity of the Sun is subject to contradictory belief and scientific assertions.",
+"status_recommendation": "Adopt"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 0,
+"ordinal": 0,
+"statement": "The assertion of the geocentric model contradicts the assertion of modern astronomy regarding solar motion.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+},
+{
+"object_evidence_ordinal": 1,
+"ordinal": 1,
+"statement": "The Ra belief contradicts the modern astronomical identity of the Sun.",
+"subject_evidence_ordinal": 1,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the interpretive aim: find evidence that contradicts the established layers or the claims within the estate.",
+"Scan the estate for explicit mentions of contradiction or incompatibility.",
+"Locate asrt-lrv-c1 which explicitly identifies a contradiction in motion between geocentric and modern models.",
+"Locate asrt-lrv-c2 which explicitly identifies a contradiction in identity between Ra belief and modern astronomy.",
+"Evaluate if these contradictions violate the 'observed-vs-inferred' layer; they do not, as the layer is designed to record these conflicts without reconciliation.",
+"Formulate findings based on the identified incompatible assertions.",
+"Construct relationships showing the nature of the contradictions found."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate contains explicit, preserved contradictions regarding both the motion and the identity of the Sun, where historical cosmological models and religious beliefs directly clash with modern astronomical assertions."
+}

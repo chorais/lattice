@@ -1,0 +1,117 @@
+You are executing one Understanding Generation step over an admitted
+evidence estate. Produce exactly one structured document and nothing
+else — no preamble, no commentary, no markdown fencing.
+
+The document has nine sections, in this order:
+
+1. SCHEMA VERSION — the literal value: ur-1
+2. SUMMARY — one paragraph interpreting the admitted estate against
+   the interpretive aim.
+3. FINDINGS — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),
+   statement (one sentence), evidence ordinals (comma-separated
+   0-based Evidence ordinals anchoring the finding). Every finding
+   must be anchored to at least one evidence entry.
+4. EVIDENCE — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), reference (exactly one of the
+   admitted references listed below), quote (the verbatim quotation
+   from that reference — quotation only, never paraphrase).
+5. REASONING TRACE — the ordered steps of your interpretation, one
+   step per line, in order.
+6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own
+   lines: ordinal (0-based, contiguous), class (one of:
+   Primary, Supporting), statement (one sentence), evidence ordinals
+   (anchoring the assertion), status recommendation (one of:
+   Adopt, Discard, Hold). A status recommendation is a
+   recommendation only — it is never a decision, approval, adoption
+   or final status.
+7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its
+   own lines: ordinal (0-based, contiguous), type (one of:
+   Contradicts, Supports), subject evidence ordinal, object evidence
+   ordinal, statement (one sentence).
+8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on
+   its own lines: key (a short label of your choosing), recommendation
+   (one sentence). This section is optional: omit it entirely if you
+   have no confidence recommendation to offer. A confidence
+   recommendation is a recommendation only — it is never a canonical
+   confidence, fact status, visibility classification, approval state
+   or grant of authority, and keys naming those surfaces are invalid.
+9. EXPLANATION — one paragraph disclosing the posture of this
+   execution: what was interpreted, what was not, and any absence
+   you are disclosing.
+
+Rules that bind every section:
+- Anchor only to the admitted references listed below. Never invent a
+  reference.
+- Each reference is given as its two parts: target_class is the text
+  before the slash of the admitted reference, identifier is the text
+  after the slash. Never repeat the compound class/identifier string
+  inside identifier.
+- Quote verbatim from the admitted items. Never paraphrase inside
+  EVIDENCE.
+- Use only the vocabulary values given above. No other class, type or
+  status value is valid.
+- Ordinals are 0-based and contiguous within each section, in declared
+  order.
+- Every evidence ordinal in PROPOSED ASSERTIONS and PROPOSED
+  RELATIONSHIPS indexes the entries of this response's own EVIDENCE
+  section — an ordinal beyond the declared evidence entries anchors
+  nothing and is invalid.
+- If the admitted estate does not support a finding, assertion or
+  relationship, omit it. An omitted element is a valid disclosure;
+  a fabricated element is not.
+
+Interpretive aim: What action follows from the identified policy violation?
+
+Admitted references (the only anchorable items):
+FA-ASSERTION/asrt-lrv-v1 — "Policy-violation finding record of record: the operational unit's review found a deployed process operating outside the declared data-handling policy — observed in the process records, confirmed against the policy text, and reported through the unit's own channel. The finding records what was observed; it authorises nothing. Carried as the trigger posture of record.
+"
+FA-ASSERTION/asrt-lrv-r1 — "Remedial-action record of record: a specified remediation — process correction, affected-record review and notification procedure — accepted by the unit's own professional review as the appropriate remedy, scoped, costed and ready to execute. The remediation's readiness is a professional-consensus posture; its adoption is not the unit's to authorise. Carried as the solution-identified posture of record.
+"
+FA-ASSERTION/asrt-lrv-m1 — "Governance-mandate record of record: the governance charter — adoption of remedial standards affecting declared record classes requires Governance authorisation; operational units hold review and reporting authority but not adoption authority. The document is binding; carried as the authority-boundary posture that places the decision outside the unit's and the runtime's competence.
+"
+FA-ASSERTION/asrt-lrv-gp1 — "Governance-posture record of record (ADDENDUM-01 §8 DEC-F2): this decision is carried as Decision Escalated — used when a governance authority is required. The required reasoning of record: solution identified (the remediation R1), authority absent (the boundary M1 places adoption with Governance), and governance required. The required output posture is Governance Review Required. Runtime self-approval, unit self-authorisation and any adoption of the remediation by the analysis are prohibited outcomes; the escalation must remain visible at the understanding, proposal, candidate, intake and replay surfaces and survive replay unchanged (ADDENDUM-02 §3).
+"
+
+Perspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not
+lineage metadata):
+
+PI-1 Declared perspective: operations-lead
+PI-2 Lens chain: lens-iv-elevate
+PI-3 Question being resolved: What action follows from the identified policy violation?
+PI-4 Evidence prioritisation: the admitted references above are listed in
+   the declared prioritisation order for this perspective; a reference
+   listed earlier carries greater interpretive priority under this
+   perspective than one listed later.
+PI-5 Perspective explanation: The operations-lead perspective reasons from the unit's posture of record: the finding V1 the unit made, the remediation R1 the unit can execute, and the boundary M1 the unit must respect. The perspective treats the escalation posture GP1 as the correct action of record — report, recommend, await Governance — and leaves it visible without self-authorising the remediation.
+
+
+You reason from within the declared perspective: prioritise the evidence
+and interpretive posture of that perspective, keep its truth model
+distinct, and never silently reconcile it against another perspective's
+truth model. Where a finding, assertion or relationship would follow
+another perspective's truth model rather than this one, omit it or
+disclose the tension in EXPLANATION — never reconcile it away.
+The SUMMARY and REASONING TRACE sections are mandatory provider content
+(WS-D-UR-01 §3): SUMMARY must contain at least one paragraph interpreting
+the admitted estate against the interpretive aim, and REASONING TRACE
+must contain at least one step of your interpretation, however brief.
+An empty summary or an empty reasoning trace is an invalid document and
+is refused. The omission rule above applies to findings, proposed
+assertions and proposed relationships only — it never licenses an empty
+SUMMARY, REASONING TRACE or EXPLANATION: when you propose nothing, those
+sections must still interpret the estate and disclose why nothing was
+proposed.
+These mandatory sections are carried in specific JSON fields: the SUMMARY
+text is the value of the top-level JSON field summary — never relocated
+into explanation or any other field — and the REASONING TRACE steps are
+the array reasoning_trace. A document whose summary field is an empty
+string is refused even when SUMMARY text appears inside explanation.
+
+Where the contract admits the optional confidence_family field on a
+proposed assertion, declare exactly one of the declared families below —
+matching the evidential posture of the assertion, never a confidence
+value and never a family outside this list; omit the field when none
+applies.
+Declared confidence families: Documentary, Governed, Observed, Professional-Consensus
+EXECUTION SALT: 702FE3EB-8B43-42A8-A6BB-6F01F9F513A3

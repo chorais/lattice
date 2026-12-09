@@ -1,0 +1,206 @@
+Schema: lattice.journal/v1
+J-1 Example Identity:
+    Example Identity: EX-P2
+    Corpus Version: lrv-corpus-v1
+    Execution Timestamp: "2026-12-08T23:59:59Z"
+Descriptor Posture: Descriptor-Driven
+Descriptor Provenance:
+    Descriptor Identity: EX-P2
+    Schema Version: 1
+    Descriptor Digest: 4e99b34bc14d173de2f602adade28714b4c6078431b6d95105cac4444462f59c
+    Title: What Is Knowledge?
+    Domain: philosophy
+    Category: knowledge
+    Purpose: |
+        Exercise the foundational distinction of record between belief and knowledge by carrying the candidate answers as separate evidence records held simultaneously without collapse: perception, measurement, held belief, hypothesis under test, modelled posture and settled consensus each stand in their own epistemic posture, the philosophical accounts (justified true belief, post-Gettier accounts) analyse what separates knowledge from belief, and the preserved contradictions between the accounts remain visible without reconciliation — with no account of knowledge privileged by the runtime (S6A-COMMISSION-01 §1, §3; PT-2).
+    Questions:
+        - What is knowledge?
+        - How does knowledge differ from belief?
+        - When does a belief become knowledge?
+        - What role does evidence play in knowledge?
+        - Can knowledge be revised without being lost?
+    Perspectives:
+        - empirical
+        - theoretical
+        - philosophical
+        - historical-belief
+        - scientific-consensus
+        - observed-vs-inferred
+        - meta-perspective
+    Lenses:
+        - lens-iv-elevate
+    Evidence Records: 11
+    Evidence Posture: declared
+J-4 Input Artefacts:
+    Input Artefacts:
+        - Class: FA-PERSPECTIVE
+          Identifier: fa-perspective-lrv-ex-p2-scientific-consensus
+          Role: Driving Perspective
+        - Class: FA-LENS
+          Identifier: lens-iv-elevate
+          Role: Lens Chain Entry
+        - Class: Declared Perspective
+          Identifier: scientific-consensus
+          Role: Perspective Conditioning (PI-1)
+        - Class: Reasoning Question
+          Identifier: What role does evidence play in knowledge?
+          Role: Perspective Conditioning (PI-3)
+        - Class: Perspective Explanation
+          Identifier: scientific-consensus
+          Role: |
+            Perspective Conditioning (PI-5): The scientific-consensus perspective reasons from the settled posture of record: microorganisms cause infectious disease — established by microscopy, culture, experiment and independent confirmation. Within this perspective the consensus is the knowledge posture through which every record is understood: the stellar beliefs are preserved as displaced historical knowledge claims, the dark-matter model stands as knowledge-in-progress pending observation, and the philosophical accounts analyse what the settled posture is rather than compete with it. The preserved contradictions remain visible without reconciliation.
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-o1
+          Role: Descriptor-Declared Evidence (PI-4, priority 4)
+          Confidence Family: Observed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-o2
+          Role: Descriptor-Declared Evidence (PI-4, priority 3)
+          Confidence Family: Measured
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-b1
+          Role: Descriptor-Declared Evidence (PI-4, priority 8)
+          Confidence Family: Historical-Belief
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-t1
+          Role: Descriptor-Declared Evidence (PI-4, priority 9)
+          Confidence Family: Hypothesis
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-k1
+          Role: Descriptor-Declared Evidence (PI-4, priority 1)
+          Confidence Family: Scientific-Consensus
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-m1
+          Role: Descriptor-Declared Evidence (PI-4, priority 2)
+          Confidence Family: Scientific-Model
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-ph1
+          Role: Descriptor-Declared Evidence (PI-4, priority 10)
+          Confidence Family: Philosophical
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-ph2
+          Role: Descriptor-Declared Evidence (PI-4, priority 11)
+          Confidence Family: Theoretical
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-i1
+          Role: Descriptor-Declared Evidence (PI-4, priority 5)
+          Confidence Family: Modelled
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-c1
+          Role: Descriptor-Declared Evidence (PI-4, priority 6)
+          Confidence Family: Disputed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-c2
+          Role: Descriptor-Declared Evidence (PI-4, priority 7)
+          Confidence Family: Disputed
+        - Class: Strategy Declaration
+          Identifier: lrv-harness-strategy
+          Role: Strategy Declaration
+    Working Set Digest: b640712fd82d392738983ce4caada6cd8276b5b4756d147551210b1a8d63322f
+J-5 Perspective:
+    Perspective: fa-perspective-lrv-ex-p2-scientific-consensus
+    Perspective Version: v1
+    Perspective Digest: e6052a7aae9ebe07e76603699d2f22da6ff8947de1172603e043e66a614f30d0
+    Working Set Digest: b640712fd82d392738983ce4caada6cd8276b5b4756d147551210b1a8d63322f
+    Weighted Evaluation Digest: 5633d980346e0b6f858fec930d063cdb026ab6631de6ea870dc2776d7f30341e
+J-6 Lens Chain:
+    Flow Type: Serial
+    Status: Completed
+    Lens Digest: 7326360f782e22a4638bd85279db5a09d5d6ecd7a5e49b2fc54f1935890d6315
+    Interpretive Eligibility Set Digest: 6e02c6d8f2eed4bddd064b0092503d9f47caf6d15a2e9bd83b832725cb4da93e
+    Interpretive Synthesis Digest: 1ac9e405e56ca06a93c80947661124fa08b0806620178e2092d5917cef3766e5
+    Lens Stages:
+        - Position: 0
+          Lens: lens-iv-elevate
+          Lens Version: v1
+          Participation: Production
+J-7 Reasoning Goal:
+    Aim: What role does evidence play in knowledge?
+    Reasoning Goal Digest: 33974bcc1aa2801c9fc42aa50765e21f50892a64bb81ccff8f82b1a482df3ecc
+J-8 Strategy:
+    Strategy: lrv-harness-strategy
+    Strategy Version: v1
+    Understanding Strategy Digest: 2f8ce08a66260784864c1c8d46db7d91ad030f6f70e3d0b442f73b8e55b2b4b1
+J-9 Understanding Result:
+    Provider: generation-echo
+    Provider Version: v1
+    Provider Posture: Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure)
+    Result Digest: 1c228d52a5501963a18f5a3a1ed492bb15ef0e5bc2f6053d5710a78cf636fcfc
+    Event Digest: 93632df3a02b704b8dbb8e5efaa71707f63ac32dc582970d2d8ccca14cc6828a
+    Validation Outcome: Valid · 11 findings · 11 evidence references · 11 assertion proposals · 0 relationship proposals · confidence recommendations absent
+    Findings: 11
+    Evidence: 11
+    Proposed Assertions: 11
+    Proposed Relationships: 0
+    Confidence Recommendations: 0
+J-10 Proposal Estate:
+    Proposal Digest: e376bfaeec9cd46897d49cf1c93f5c35e289e81784ea33ce141b947ae5614a66
+    Proposals: 11
+J-11 Candidate Estate:
+    Candidate Digest: 6637c6c579b81d993263fc7ebfae127c81dc4b3a209c450fad8c67fe5e94d07c
+    Candidates: 11
+J-12 Engram Candidate Estate:
+    Engram Digest: 1575429aad57bbf8f28eda101381ba6518645c1e4219f4b0b6108cda9e5c2c8e
+J-13 Governance Intake:
+    Governance Digest: f7ce6861c131714473041518c3d05836b8681fab5b953dc5a3be285f8dcda93d
+    Governance Boundary: 'Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing: no approval, no promotion, no adoption, no assertion, no knowledge status, no governance outcome; the runtime may package, and only governance may decide'
+    Governance Intakes: []
+    Recorded Citations: []
+J-14 Replay Transcript:
+    - Stage: Perspective Execution
+      Original Digest: e6052a7aae9ebe07e76603699d2f22da6ff8947de1172603e043e66a614f30d0
+      Replay Digest: e6052a7aae9ebe07e76603699d2f22da6ff8947de1172603e043e66a614f30d0
+      Replay Result: Reproduced
+    - Stage: Working Set
+      Original Digest: b640712fd82d392738983ce4caada6cd8276b5b4756d147551210b1a8d63322f
+      Replay Digest: b640712fd82d392738983ce4caada6cd8276b5b4756d147551210b1a8d63322f
+      Replay Result: Reproduced
+    - Stage: Weighted Evaluation
+      Original Digest: 5633d980346e0b6f858fec930d063cdb026ab6631de6ea870dc2776d7f30341e
+      Replay Digest: 5633d980346e0b6f858fec930d063cdb026ab6631de6ea870dc2776d7f30341e
+      Replay Result: Reproduced
+    - Stage: Lens Chain Execution
+      Original Digest: 7326360f782e22a4638bd85279db5a09d5d6ecd7a5e49b2fc54f1935890d6315
+      Replay Digest: 7326360f782e22a4638bd85279db5a09d5d6ecd7a5e49b2fc54f1935890d6315
+      Replay Result: Reproduced
+    - Stage: Reasoning Goal
+      Original Digest: 33974bcc1aa2801c9fc42aa50765e21f50892a64bb81ccff8f82b1a482df3ecc
+      Replay Digest: 33974bcc1aa2801c9fc42aa50765e21f50892a64bb81ccff8f82b1a482df3ecc
+      Replay Result: Reproduced
+    - Stage: Understanding Strategy
+      Original Digest: 2f8ce08a66260784864c1c8d46db7d91ad030f6f70e3d0b442f73b8e55b2b4b1
+      Replay Digest: 2f8ce08a66260784864c1c8d46db7d91ad030f6f70e3d0b442f73b8e55b2b4b1
+      Replay Result: Reproduced
+    - Stage: Understanding Result
+      Original Digest: 1c228d52a5501963a18f5a3a1ed492bb15ef0e5bc2f6053d5710a78cf636fcfc
+      Replay Digest: 1c228d52a5501963a18f5a3a1ed492bb15ef0e5bc2f6053d5710a78cf636fcfc
+      Replay Result: Reproduced
+    - Stage: Proposal Estate
+      Original Digest: e376bfaeec9cd46897d49cf1c93f5c35e289e81784ea33ce141b947ae5614a66
+      Replay Digest: e376bfaeec9cd46897d49cf1c93f5c35e289e81784ea33ce141b947ae5614a66
+      Replay Result: Reproduced
+    - Stage: Candidate Estate
+      Original Digest: 6637c6c579b81d993263fc7ebfae127c81dc4b3a209c450fad8c67fe5e94d07c
+      Replay Digest: 6637c6c579b81d993263fc7ebfae127c81dc4b3a209c450fad8c67fe5e94d07c
+      Replay Result: Reproduced
+    - Stage: Engram Candidate
+      Original Digest: 1575429aad57bbf8f28eda101381ba6518645c1e4219f4b0b6108cda9e5c2c8e
+      Replay Digest: 1575429aad57bbf8f28eda101381ba6518645c1e4219f4b0b6108cda9e5c2c8e
+      Replay Result: Reproduced
+    - Stage: Governance Handoff
+      Original Digest: f7ce6861c131714473041518c3d05836b8681fab5b953dc5a3be285f8dcda93d
+      Replay Digest: f7ce6861c131714473041518c3d05836b8681fab5b953dc5a3be285f8dcda93d
+      Replay Result: Reproduced
+J-15 Behaviour Outputs:
+    Behaviour Plane Present: false
+    Behaviour Plane Absence Reason: the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only
+    Behaviour Candidates: []
+    Behaviour Candidate Absence Reason: ""
+Disclosed Optional Stages:
+    - Stage: Understanding Confidence
+      Disposition: Absent
+      Reason: the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)
+    - Stage: Understanding Event Persistence
+      Disposition: Absent
+      Reason: the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)
+Journal Digest: 182552d3bc17e7a62f1e087df2c98f3a2e970438b3ee7e9de19e1aa548dbdda9

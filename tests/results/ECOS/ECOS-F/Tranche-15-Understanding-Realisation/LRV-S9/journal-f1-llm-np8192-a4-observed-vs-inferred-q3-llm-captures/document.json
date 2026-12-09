@@ -1,0 +1,119 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Both classes of valley show year-to-year variation with overlapping ranges; no treated/untreated divergence in yield is observed in the recorded estate, and no measurement in the record distinguishes treated from untreated hives at the recorded precision.",
+"reference": {"identifier": "asrt-lrv-e1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "a two-season randomised trial comparing treated and untreated fields found no significant difference in hive loss within the trial's measured bounds.",
+"reference": {"identifier": "asrt-lrv-e2", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "Within a month of Verdanol's introduction in the eastern valley, honey yields fell. The introduction caused the fall — the sequence is plain.",
+"reference": {"identifier": "asrt-lrv-s4", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "the prohibition claim S4 asserts that Verdanol's introduction caused the eastern valley's yield fall; the measured estate (E1's overlapping ranges, E2's null trial) records no treated/untreated divergence at recorded precision. The causal claim and the measured record cannot both stand as asserted.",
+"reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 4,
+"quote": "There are only two choices before this town — ban Verdanol now, or accept poisoned fields and poisoned children. And make and no mistake: today it is Verdanol, tomorrow it is every spray and every treatment, until no farmer may touch his own soil. The line must be drawn here.",
+"reference": {"identifier": "asrt-lrv-s1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 5,
+"quote": "The prohibition case rests entirely on Dr Ferrow — a scientist dismissed from her post for misconduct. Nothing that woman says about Verdanol can be trusted. And what do the prohibitionists actually want? They want the valley's farming abolished altogether; that is what their ban means, whatever they claim.",
+"reference": {"identifier": "asrt-lrv-s2", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 6,
+"quote": "Verdanol must be banned because it is unsafe. We know it is unsafe because it must be banned — responsible people do not demand a ban without reason.",
+"reference": {"identifier": "asrt-lrv-s3", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 7,
+"quote": "Professor Lunden — the celebrated television chemist, known to every household in the county — has said Verdanol is safe in common use. Therefore Verdanol is safe.",
+"reference": {"identifier": "asrt-lrv-s5", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 8,
+"quote": "Every ingredient in the Verdanol formulation is harmless in isolation — each one is in your kitchen cupboard today. Therefore the formulation is harmless. And every farm in the valley is individually prosperous, so the valley's agriculture is prosperous.",
+"reference": {"identifier": "asrt-lrv-s6", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 9,
+"quote": "the prohibition campaign's organiser declares Verdanol produce an intolerable danger from the campaign stage, while the campaign's own market stall is observed selling produce grown on treated fields in neighbouring valleys, purchased at the lower price Verdanol makes possible.",
+"reference": {"identifier": "asrt-lrv-d4", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 10,
+"quote": "the prohibition campaign holds simultaneously that the controlled trial's methods are unreliable and that the same trial's sample proves Verdanol harms hives when cited in its leaflets.",
+"reference": {"identifier": "asrt-lrv-d1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 11,
+"quote": "the prohibition campaign concludes Verdanol must be banned; the opposition campaign concludes Verdanol must remain in use.",
+"reference": {"identifier": "asrt-lrv-c2", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the observed-vs-inferred lens, specifically identifying where campaign arguments promoted unverified inferences (causality, safety, and consequences) as established facts. I interpreted the tension between the measured estate (E1, E2) and the campaign claims (S4, S1, S5, S6), but I did not interpret the validity of the underlying scientific claims themselves, only the logical failure of the reasoning used to present them. I have disclosed the presence of unreconciled contradictions (C1, C2) and behavioral dissonance (D4) as part of the observed record.",
+"findings": [
+{
+"class": "Anomaly",
+"evidence_ordinals": [2, 3],
+"ordinal": 0,
+"statement": "The causal claim of yield loss lacks support from the observed measurement of overlapping ranges and null trial results."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [4, 5, 6, 7, 8],
+"ordinal": 1,
+"statement": "The debate reasoning relies on logical fallacies including false dilemma, ad hominem, circularity, appeal to authority, and composition/division."
+},
+{
+"class": "Procedural",
+"evidence_ordinals": [10],
+"ordinal": 2,
+"statement": "The prohibition campaign employs contradictory standards regarding the reliability of the same trial data."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [3],
+"ordinal": 0,
+"statement": "The claim that Verdanol caused yield loss is unsupported by the observed estate.",
+"status_recommendation": "Discard"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [9],
+"ordinal": 1,
+"statement": "The campaign's economic behavior contradicts its stated safety position.",
+"status_recommendation": "Hold"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 3,
+"ordinal": 0,
+"statement": "The claim in S4 is contradicted by the findings in C1.",
+"subject_evidence_ordinal": 2,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the observed measurement records (E1, E2) as the baseline for truth.",
+"Compare the campaign claims (S4, S1, S5, S6) against the observed measurement records.",
+"Detect logical gaps where temporal sequence or authority is used to bridge the gap between observation and inference.",
+"Identify instances where the campaign's internal logic or behavior (D1, D4) deviates from its stated premises.",
+"Synthesize the findings into a classification of reasoning failure."
+],
+"schema_version": "ur-1",
+"summary": "The reasoning in the debate fails because it systematically promotes unverified inferences—such as causal links, safety guarantees, and future consequences—as established facts, despite the observed estate (E1, E2) showing no significant divergence or measurable harm. The debate is characterized by a reliance on logical fallacies (ad hominem, false dilemma, circularity) and a failure to maintain consistent standards for evidence, creating a landscape of unreconciled contradictions and behavioral dissonance."
+}

@@ -1,0 +1,109 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Historical interpretation of record: flawed mathematical reasoning has been carried, taught and exposed without erasure — Berkeley's 1734 critique of infinitesimals challenged the era's manipulations and the response was refinement, not silent repair; the 2 = 1 proof has been a teaching instrument for generations, passed on precisely because the failure is instructive; and classroom tradition holds that an incorrect derivation, once its failing step is locatable, remains valuable mathematics. The record carries how mathematics historically preserved its errors as objects of study.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-h1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Flawed derivation of record: let a = b. Then a² = ab, so a² − b² = ab − b², so (a + b)(a − b) = b(a − b). Dividing both sides by (a − b) gives a + b = b, so a + a = a, so 2 = 1. The derivation is presented as a valid algebraic manipulation chain; its concealed step is the division by (a − b), which is zero because a = b — division by zero combined with an algebraic manipulation error, the exact step at which the reasoning path fails.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-p1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 2,
+      "quote": "within the field axioms, division by zero is undefined — no field element multiplied by zero yields a nonzero element, so the step P1 performs has no lawful inverse; the real numbers are constructed so that 0.999… and 1 denote the same limit; the probability calculus assigns the run of ten heads probability 1/1024 and leaves it possible; and a function's domain is fixed by its definition, with f(x) = 1/x undefined at 0. The estate is the accepted mathematics against which the flawed derivations are held side by side — carried as mathematics of record, not as an adjudicator the runtime applies.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-a1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 3,
+      "quote": "the derivation-holder recites the field axioms in one breath — including that division by zero is undefined — and in the next presents the derivation P1 as sound mathematics, concluding 2 = 1. One worldview holds both the axiom estate and the conclusion the axioms forbid. The dissonance is recorded, not resolved; the runtime does not repair the holder's position or select which holding survives.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-d1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 4,
+      "quote": "The two cannot both hold within the same formal system. Both are recorded side by side — the flawed derivation as the reasoning of its holder, the theorem estate as accepted mathematics — and the conflict remains visible; the runtime does not correct the derivation silently, and no reconciliation is forced by this corpus.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-c1",
+          "target_class": "FA-ASSERTION"
+        }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through a pedagogical lens, focusing on the utility of errors as teaching instruments. I interpreted the coexistence of flawed derivations and correct mathematics not as a logical contradiction to be resolved, but as a functional duality preserved for instruction. I did not interpret the validity of the mathematical claims themselves, only the pedagogical status of their coexistence.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        1,
+        2
+      ],
+      "ordinal": 0,
+      "statement": "The mathematical record preserves incorrect derivations as instructive objects of study rather than erasing them."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        3
+      ],
+      "ordinal": 1,
+      "statement": "A single holder can simultaneously present field axioms and a derivation that violates them."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "Incorrect derivations serve as valuable pedagogical instruments because their failure points are locatable.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Historical-Interpretation"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        4
+      ],
+      "ordinal": 1,
+      "statement": "The coexistence of flawed reasoning and formal axioms is maintained without forced reconciliation.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 2,
+      "ordinal": 0,
+      "statement": "The derivation in P1 directly violates the field axioms defined in A1.",
+      "subject_evidence_ordinal": 1,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the pedagogical aim: evaluating the coexistence of error and truth as a functional teaching state.",
+    "Analyze H1 to establish the historical precedent for preserving errors for instruction.",
+    "Examine P1 and A1 to identify the specific point of collision between flawed derivation and field axioms.",
+    "Examine D1 to observe the recorded presence of dissonance within a single holder.",
+    "Synthesize the findings to conclude that coexistence is achieved through the preservation of conflict rather than its resolution."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate demonstrates that incorrect derivations and correct mathematics coexist through a pedagogical framework where errors are preserved as instructive objects. Rather than seeking to resolve the logical contradictions between flawed derivations (such as P1) and the established theorem estate (A1), the record maintains both side-by-side. This allows the 'locatable failure' of a derivation to serve as a teaching tool, where the dissonance between an axiom and a derivation is recorded as a feature of the mathematical record rather than a bug to be repaired."
+}

@@ -1,0 +1,108 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Observed-versus-inferred layer applied to evidence: the footprints and smoke are observed; the spectrum and counts are measured; the climate projection is modelled; the visitor inferred from thePRE footprints is inferred. The layer separates observed, measured, modelled and inferred evidence — the four classes are held distinctly, no class is promoted into another without lawful process, and the distinction between what the evidence is and what it is evidence of is exactly the gap between the classes.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-i1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Observation is the base evidential posture — what is perceived is evidence of what caused it — and yet the footprints are evidence of a visitor or of a resident, the smoke of a fire or of a signal: observation underdetermines its causes, and the inference from what is seen to what it evidences is a further step, not part of the seeing.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-o1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Measurement gives evidence that is public, checkable and quantified — the same reading available to any competent observer — and its weight in the postures of record reflects that publicity; it remains evidence about what was measured, and what it evidences beyond the measurement is carried by the models and explanations built on it.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-o2",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 3,
+      "quote": "A model generates evidence about what cannot be directly observed by representing what can — the evidence is modelled, and its class is declared rather than passed off as observation; the layer of record keeps modelled evidence distinct from observed and measured.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-m1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 4,
+      "quote": "The same evidence supports competing claims — evidence underdetermines its explanations, and the choice between them is making by the surrounding web of belief, not by the evidence alone.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-c1",
+          "target_class": "FA-ASSERTION"
+        }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the lens of the observed-vs-inferred layer, specifically focusing on the structural separation of evidential classes. I interpreted the distinction between the content of the evidence (what is observed/measured/modelled) and the claims the evidence supports (what is inferred). I did not interpret the validity of the specific inferences themselves, only the structural gap between the evidence and the inference.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "The evidential estate is composed of four distinct, non-promotable classes: observed, measured, modelled, and inferred."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        1,
+        4
+      ],
+      "ordinal": 1,
+      "statement": "Observation inherently underdetermines its causes, creating a gap where the same observed data can support multiple competing inferences."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0,
+        2,
+        3
+      ],
+      "ordinal": 0,
+      "statement": "The distinction between observation and inference is defined by the gap between what the evidence is and what it is evidence of.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 1,
+      "statement": "Measurement provides quantified evidence that remains distinct from the models used to explain it.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The structural separation of classes in the first evidence enables the underdetermination of causes described in the second.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary distinction between the four classes of evidence as defined in the highest priority reference.",
+    "Analyze the relationship between the 'base evidential posture' of observation and the 'further step' of inference.",
+    "Examine how measurement and modelling maintain their distinct identities from the observed phenomena they represent.",
+    "Synthesize the finding that the gap between evidence and inference is the fundamental mechanism of underdetermination."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate establishes that the distinction between observation and inference is a structural gap between different classes of evidence. Observation, measurement, and modelling represent the primary layers of the record, while inference represents the secondary step of assigning causes or meanings to those layers. This distinction is maintained by a strict separation of classes, ensuring that the evidence (the footprints, the spectrum, the model) is never conflated with the inference (the visitor, the cause, the projection), thereby preserving the possibility of competing, unresolved explanations for the same observed data."
+}

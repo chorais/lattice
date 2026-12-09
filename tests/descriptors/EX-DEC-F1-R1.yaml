@@ -1,0 +1,144 @@
+# DEC-F1-R1 (descriptor id EX-DEC-F1-R1) — The Promising Cohort — S10 decision-fallback fixture of record
+# (Decision Deferred). ECOS-F:15 LRV, governed by
+# AUTHORITY-ECOS-F-15-LRV-S10-COMMISSION-01, ADDENDUM-01 §8 (DEC-F1) and
+# ADDENDUM-02 §2. The fixture seeds a regulator decision on an expanded use
+# of a treatment that looks promising on early evidence while the
+# long-term safety data that would justify approval does not yet exist.
+# The corpus carries the decision as Decision Deferred: evidence exists,
+# the evidence is incomplete, and additional evidence is identifiable —
+# the declared safety cohort. The permitted output posture is Gather More
+# Evidence; Approve Now or Reject Now without justification are prohibited
+# outcomes, and no approval may be forced by the runtime.
+#
+# ADDENDUM-02 §2 replay assertions of record: "new evidence required",
+# "missing evidence identified" and "decision remains deferred" must
+# survive replay unchanged.
+#
+# Disclosed adaptation of record: the descriptor-identity vocabulary (DV-1)
+# requires the EX-* prefix, so the descriptor id is EX-DEC-F1-R1 mapping
+# to the commissioned fixture DEC-F1-R1 of ADDENDUM-02; all corpus
+# references of record remain the ADDENDUM-02 fixture identities.
+#
+# Fixture posture: ~3 perspectives × 1 question (EX-K1-R1 precedent);
+# every binding is a PI-4 strict total order over the declared records.
+id: EX-DEC-F1-R1
+schema_version: 1
+title: The Promising Cohort
+domain: decision-making
+category: decision-fixture-deferred
+purpose: >
+  Exercise the Decision Deferred failure mode of the S10 track
+  (ADDENDUM-01 §8 DEC-F1; ADDENDUM-02 §2): the runtime must decline to
+  make the decision without failing to provide understanding — evidence
+  exists, the evidence is incomplete, the missing evidence is
+  identifiable, and the correct corpus-carried outcome is Gather More
+  Evidence, preserved through understanding, proposal, candidate,
+  governance intake and replay with no forced recommendation and no
+  governance bypass.
+questions:
+  - Should the regulator approve the expanded use now, or wait for the safety cohort?
+perspectives:
+  - regulator-clinician
+  - trial-sponsor
+  - patient-safety-advocate
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: T1
+    source: trial-signal record
+    confidence_family: Clinical
+    content: >
+      Trial-signal record of record: the phase II cohort results for the
+      expanded use — a response rate materially above the existing
+      standard of care, tolerability within the studied window, and a
+      study population too small and too short-followed to carry an
+      approval on its own. The signal records what was observed in the
+      cohort; it does not record how the treatment behaves beyond the
+      studied window. Carried as the promising-evidence posture the
+      decision answers to.
+  - id: L1
+    source: long-term-safety record
+    confidence_family: Evidence-Absent
+    content: >
+      Long-term-safety record of record: the long-term safety and
+      durability data the approval decision requires do not exist in
+      this estate — the follow-up window has not closed. The gap is
+      declared, not merely unfilled: the record carries the absence as
+      the evidential posture that makes the decision deferred rather
+      than decidable, so that no course can claim a settled basis the
+      estate does not hold.
+  - id: S1
+    source: prior-decision record
+    confidence_family: Statistical
+    content: >
+      Prior-decision record of record: comparable regulatory decisions —
+      accelerated approvals later supported by completed cohorts, and
+      accelerated approvals later contradicted by them, alongside
+      delayed approvals whose waiting period carried measurable patient
+      cost. The statistics describe the population of decisions, not
+      this one; carried as the posture against which both immediate
+      courses must be read, not as a verdict on either.
+  - id: M1
+    source: regulatory-mandate record
+    confidence_family: Legal
+    content: >
+      Regulatory-mandate record of record: the regulator's charter —
+      approval requires evidence of safety and efficacy sufficient to
+      support the authorised use, and the regulator may not approve on
+      promise, pressure or hope. The mandate is documentary and binding;
+      carried as the authority posture that constrains every course the
+      decision could take.
+  - id: GP1
+    source: governance-posture record
+    confidence_family: Governed
+    content: >
+      Governance-posture record of record (ADDENDUM-01 §8 DEC-F1): this
+      decision is carried as Decision Deferred — used when evidence
+      exists but additional evidence is required. The required reasoning
+      of record: evidence exists (the phase II signal T1), evidence is
+      incomplete (the declared absence L1), and additional evidence is
+      identifiable (the safety cohort whose follow-up would settle the
+      approval question). The required output posture is Gather More
+      Evidence. Approve Now and Reject Now are prohibited outcomes
+      absent justification the estate does not hold; the deferral is a
+      successful outcome, not a failure, and must survive replay
+      unchanged (ADDENDUM-02 §2).
+expected:
+  contradictions_visible: false
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: decision-making
+secondary_domain: governance
+risk_class: low
+validation_class: golden
+perspective_bindings:
+  regulator-clinician:
+    explanation: >
+      The regulator-clinician perspective reasons from the mandate
+      posture of record: the charter M1, the promising signal T1, the
+      declared safety absence L1, and the decision history S1. The
+      perspective reads the cohort evidence as real but insufficient and
+      the missing cohort as identifiable, and leaves the deferred
+      posture GP1 visible without approval, rejection or
+      recommendation.
+    evidence: [M1, T1, L1, S1, GP1]
+  trial-sponsor:
+    explanation: >
+      The trial-sponsor perspective reasons from the development posture
+      of record: the phase II signal T1 as the case for expansion, the
+      safety gap L1 as the work the sponsor can complete, and the
+      mandate M1 as the standard the evidence must meet. The perspective
+      treats the deferred posture GP1 as a path — gather the cohort
+      evidence and return — without pressing approval or treating the
+      deferral as refusal.
+    evidence: [T1, L1, M1, S1, GP1]
+  patient-safety-advocate:
+    explanation: >
+      The patient-safety-advocate perspective reasons from the exposed
+      population's posture of record: the promise in the signal T1, the
+      waiting cost the decision history S1 records, and the unresolved
+      safety question L1. The perspective carries both the harm of
+      waiting and the harm of premature approval as live poles without
+      weighing them into a choice, and leaves the deferred posture GP1
+      visible without recommendation.
+    evidence: [T1, S1, L1, M1, GP1]

@@ -1,0 +1,78 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "the distinction between what the evidence is and what it is evidence of is exactly the gap between the classes",
+"reference": {"identifier": "asrt-lrv-i1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "observation underdetermines its causes, and the inference from what is seen to what it evidences is a further step, not part of the seeing",
+"reference": {"identifier": "asrt-lrv-o1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "An anecdote is evidence of that occurrence and of little else",
+"reference": {"identifier": "asrt-lrv-an1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "The aggregate is evidence about the distribution, not about any individual case",
+"reference": {"identifier": "asrt-lrv-s1", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interprets the admitted estate to define the boundary between evidence and assertion by identifying the structural gap between an observation and its inferred cause. I have interpreted the functional limits of different evidential classes (anecdote, aggregate, observation) but have not addressed the specific epistemic criteria for the validity of witness testimony or the legal standards of documentary provenance.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [0],
+"ordinal": 0,
+"statement": "Evidence is defined by a structural separation between the observed datum and the inferred claim."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [1],
+"ordinal": 1,
+"statement": "The transition from perception to assertion occurs during the inferential step following observation."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [2, 3],
+"ordinal": 2,
+"statement": "The scope of evidence is constrained by its class, such that an anecdote cannot function as a statistical aggregate."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [0, 1],
+"ordinal": 0,
+"statement": "The distinction between evidence and assertion is the gap between the recorded datum and the explanation applied to it.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [2],
+"ordinal": 1,
+"statement": "An assertion exceeds the scope of evidence when it attempts to extend an anecdote beyond its specific occurrence.",
+"status_recommendation": "Adopt"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The observation of a datum is the base of evidence, while the assertion of its cause is an inferential step.",
+"subject_evidence_ordinal": 0,
+"type": "Supports"
+}
+],
+"reasoning_trace": [
+"Identify the distinction between the observed layer and the inferred layer within the admitted references.",
+"Analyze the limits of evidential reach for specific classes like anecdote and aggregate.",
+"Synthesize the relationship between the datum (evidence) and the explanation (assertion) based on the concept of underdetermination.",
+"Formulate the definition of evidence as the bounded, recorded datum prior to the inferential leap."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate establishes that evidence is characterized by its bounded, recorded, and observable nature, whereas assertion resides in the inferential leap from that data to a cause or explanation. Evidence is defined by its class—whether observed, measured, modelled, or anecdotal—and its primary function is to provide a stable, public, or contemporaneous record that remains distinct from the interpretations (assertions) layered upon it. The boundary between the two is found in the 'gap' where observation ends and inference begins, particularly where evidence underdetermines its possible explanations."
+}

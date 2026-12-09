@@ -1,156 +1,138 @@
 # Lattice documentation discovery
 
-- Operation: re-execution of `DOCS-DISCOVER-SKILL-01`, discovery only.
-- Request timestamp: `2026-11-29T00:00:52.138Z`.
-- Project root: `/home/calum/dev/lattice`.
-- Website root: `/home/calum/dev/website`; publication context only.
-- Lattice revision: `55c975954eb8d2247938973a74c2a40b26cb5e81`.
-- Website revision: `78cd7e77d7b6cc44ae143d27f4adab3b256df888`.
-- External architecture/skill revision: `e96ef5b40dad28914324f1980bfb4b34f6460d29`.
+- Operation: re-execution of `DOCS-DISCOVER-SKILL-01`, discovery only; pass 03 (`DOCS-DISCOVER-03`).
+- Request timestamp: `2026-12-09`.
+- Project root: `/Users/calum.shaw-mackay/dev/lattice`.
+- Website root: `/Users/calum.shaw-mackay/dev/website`; publication context only.
+- Lattice revision: `eceb3014ab9d0892de714928a1c3dc0753571627` (working tree also carries uncommitted and untracked implementation work, including `cmd/lrv/`, `internal/confidence/`, `internal/descriptor/` and `internal/journal/`).
+- Website revision: `e0da87ea314a877a6459a36f1c4201e005c30715`.
+- External architecture/skill revision: `611318a8f8cca3e31c86311977f42327e6c70b5f` (Chorais).
 
-Discovery completion and downstream readiness are separate findings. See the
-[readiness report](./discovery-readiness-report.md) for all eight assessments,
-blockers and recommendations.
+This pass is a delta refresh against the `DOCS-DISCOVER-02` baseline captured at
+Lattice `55c975954eb8d2247938973a74c2a40b26cb5e81`, refreshed to Lattice
+`eceb3014ab9d0892de714928a1c3dc0753571627`. It covers the work realised under
+WS-B (Behaviour), WS-C (Behaviour layer), WS-D (Understanding generation) and
+WS-E (Evolution layer), plus the untracked Lattice Realisation Validation (LRV)
+tooling. Discovery completion and downstream readiness are separate findings;
+see the [readiness report](./discovery-readiness-report.md).
 
 ## Scope and evidence discipline
 
-Read the amended skill and all 30 shared resources: four contracts, five
-principles, seven schemas, five examples, six enums and three ID specifications.
-Read all five mandatory Lattice design concerns and their README. Discovery
+The amended skill and shared contracts/principles were re-read; all five
+mandatory Lattice design concerns and their README were read. Discovery
 followed **Invariants -> Theme -> Lexicon -> Audience Model -> Concepts ->
-Patterns -> Journeys -> Stories -> References**.
-
-The Lattice tracked revision is unchanged from the previous pass. The external
-architecture/history evidence is unchanged between captured Chorais revisions;
-amended shared resources and project design concerns were re-read. Important
-architecture and implementation boundaries were rechecked directly. Prior
-generated inventories were refreshed as evidence reports, not treated as
-authority. Current source fingerprints are retained in the
-[design-concerns summary](./design-concerns-summary.json).
+Patterns -> Journeys -> Stories -> References**, preserving the pass-02
+baseline inventories and recording only evidence-supported additions and
+updates. Programmatic programme context recorded by Authority was respected:
+**WS-F (Services & Surfaces) and WS-S (Security / Identity / Trust) are Not
+Started**, and the programme posture is **standalone completeness before mesh
+and server needs**.
 
 Truthfulness findings are Found, Not Found or Unknown. Incomplete evidence is
-additionally marked Missing, Unresolved or Candidate; no assumed meanings,
-adoption outcomes, capabilities or semantic links were supplied.
+additionally marked Missing, Unresolved or Candidate. No definitions, semantic
+edges, stories, journey stages or capabilities were created by discovery.
 
 ## Inventory
 
 | Inventory | Count | Qualification |
 |---|---:|---|
-| Concepts | 38 | 30 source descriptions; 8 Missing definitions/Unknown meanings |
+| Concepts | 58 | 38 baseline preserved, 20 new; 50 Recorded, 8 Candidate; 30 anchored source descriptions; 8 definitions Missing |
 | Initial required terms | 24 | All inventoried; 16 have source descriptions |
-| Protected terms | 10 | All inventoried; 8 have source descriptions |
-| Patterns | 19 | 8 repeated structures; 11 name/example candidates |
-| Audiences | 9 | Explicit audience names/questions; separate goals remain Unknown |
-| Journeys | 11 | 5 technical workflows; 6 inspiration candidates |
-| Project story candidates | 7 | Titles only; 0 complete project narratives |
-| Separate project example evidence | 8 | Architecture, test scenarios and executable demonstration source |
-| Reference surfaces | 25 | Commands, internal APIs, schemas, providers, integration, tests and context |
-| Documented record classes | 43 | Active generated classes; FABRIC-FF-A remains excluded/deferred |
-| Unestablished reference categories | 7 | Explicit absence, Unknown or Deferred |
-| Explicit relationship evidence | 9 | Source-backed statements; not a generated graph |
+| Protected terms | 10 | All inventoried; 8 have source descriptions; Topology definition remains null |
+| Patterns | 27 | 19 preserved (5 extended), 8 new; 16 Recorded repeated structures, 11 name/example candidates |
+| Audiences | 9 | Preserved; 4 records extended with WS-B..WS-E evidence; actual audience demand remains Unknown |
+| Journeys | 17 | 11 Recorded technical workflows (5 preserved, 2 updated, 6 new); 6 inspiration candidates preserved |
+| Project story candidates | 9 | 7 preserved titles plus 2 new observed-case candidates (`story-lrv-golden-refusals`, `story-lrv-adversarial-inducement`); all Candidate; 0 complete project narratives |
+| Separate project example evidence | 16 | 8 preserved plus 8 new LRV/test-evidence records |
+| Shared format examples | 2 | Researcher Journey and Two Architects Disagree remain illustrative only |
+| Reference surfaces | 43 | 25 preserved (4 updated), 18 new; 39 Implemented, 4 Recorded |
+| Unestablished reference categories | 9 | 7 Unknown, plus WS-F and WS-S recorded **Not Started (Future Direction)** |
+| Direct evidence excerpts | 72 | `evidence-register.json`; verbatim, line-anchored |
+| Interview candidates | 93 | 72 pass-02 baseline preserved + 21 new `d3-` records; gate D-WSFS added |
+| Explicit relationship evidence | 9 | Unchanged; source-backed statements, not a generated graph |
 
-Shared examples are recorded separately: a Researcher Journey, a complete
-Two Architects Disagree story and the Assertion concept format illustration.
-They demonstrate format/quality. They are **not** project adoption evidence,
-completed Lattice stories or a source of new canonical definitions.
-
-## Amended theme and layout
-
-[LATTICE-THEME-01](../lattice-theme.md) now independently specifies the visual
-theme. Its metaphors are **A Living Cognitive Fabric** and **A Map Of Thought**.
-The narrative is Many Assertions -> Connected Relationships -> Emerging
-Understanding -> Cognitive Tension -> Evolving Knowledge.
-
-Knowledge fields, synaptic structures, relationship networks, cognitive
-clusters, perspective layers and understanding topologies are preferred.
-Brains, robots, AI faces, hexagon grids, blockchain graphics and corporate
-stock photography are excluded. Existing colour values and the Space
-Grotesk/Inter/JetBrains Mono typography remain recorded in the summary.
-
-Nodes represent Assertions; connections represent Relationships. Confidence
-is represented through brightness, weight and prominence. Perspectives use
-layers, filters and lenses. Tension is visible strain, not an error indicator.
-Visuals must not imply One Truth, One Perspective or Absolute Certainty.
-Permitted and forbidden motion are inventoried without claiming implementation.
-
-The old byte-identical theme/layout finding is no longer current. Navigation
-groups, inspiration journey titles and desired API/SDK/event headings remain
-in [repository-layout-spec.md](../repository-layout-spec.md). Previous
-citations for that content now point there, not into unrelated sections of
-the amended visual theme.
+The 20 new concepts are: Addressing, Behaviour Handler Framework, Confidence
+Family Registry, Determination Record, Discovery Chain, Fidelity Check (C-12),
+Governance Decision Execution, Governance Role Foundation, Lattice Realisation
+Validation (LRV), Lens Chain Execution, Lifecycle Machinery (ECOS-LIFECYCLE),
+Operator Estate, Perspective Execution, Platform Surface, Re-Evaluation
+(RE-EVALUATE), Registry (WS-14-A Realisation), Repository Layer, Stimulus
+Surface, Structural Absence and Understanding Generation. The 8 new patterns
+are: Addressability Is Not Authority; Candidate, Decision, Execution Held
+Apart; Conditions Never Records; Declared, Never Inferred; Monotonic
+Narrowing; The Journal Is The Trust Surface; The Record Records, Never
+Exercises; and Zero Grant Paths. The 6 new journeys cover Fidelity and
+Structural-Absence Assurance, Governed Re-Evaluation Execution, LRV Corpus
+Run, Lifecycle Machinery and Progression, Operator Craft Session and Stimulus
+Dispatch and Behaviour Execution.
 
 ## Meaning and capability boundaries
 
-1. **ADR means Architecture Decision Record.** Architecture lineage is
-   external to Lattice, in sibling Chorais; it is not a shared deployment.
-2. **Assertion is atomic canonical Knowledge.** It exists once and admits
-   multiple Perspective interpretations. Evidence is itself Knowledge.
-   Relationship is a distinct first-class fabric artefact.
-3. **Canonical Confidence is strength of belief**, not truth, authority,
-   Fact Status or a substituted evidence score. Perspective is the interpretive
-   stance; Lens is the configured mechanism. Shared simplified examples do
-   not replace the project-specific definitions.
-4. **Understanding is a governable reasoning process.** The controlled
-   ontology amendment separates Results/Candidates/Signals from subsequent
-   Engram construction. ECOS-UNDERSTANDING is a descriptive carrier,
-   not the process itself and not FA-ENGRAM.
-5. **Schema is not Governance.** Assessment is read-only; proposals do not
-   grant status. Determination records transcribe externally supplied acts.
-   Foundation records trigger events with `re_evaluation_executed: false`.
-6. **Trust is evaluated at use; visibility at realised access surfaces.**
-   Verdicts are not cached or propagated. ECOS-UNDERSTANDING has local
-   Layer-B trust only. Registry resolution is exact, local and register-pinned.
-7. **Current source existence is not fresh certification.** Historical
-   pauses/provider notes/deferral prose retain milestone scope. Register
-   revision 14 and current command/store implementations establish bounded
-   implementation existence, not production fitness.
-8. **Internal APIs and record contracts are not public services.** No public
-   REST server, SDK, webhooks/event delivery, full mesh/federation runtime,
-   remote registry or complete production deployment guide was established.
-   The Understanding CLI uses an echo Producer demonstration, not an AI
-   model integration.
-9. **Persistence surfaces remain bounded.** Enumeration lists ordered
-   references; it is not indexing or pagination. Typed Assertion supersession
-   is not provider in-place update/delete. PostgreSQL certification needs a
-   live server; skipped tests are not certification.
+1. **Programme boundary is authoritative.** WS-F (Services & Surfaces) and
+   WS-S (Security / Identity / Trust) are **Not Started** per programme
+   Authority. They are recorded as Future Direction only. No public REST
+   server, SDK, webhooks/event delivery, identity provider or trust
+   federation capability exists. Mesh and server needs are explicitly
+   deferred behind standalone completeness.
+2. **WS-B..WS-E evidence is bounded implementation existence.** Behaviour
+   handlers, understanding generation, evolution/lifecycle machinery,
+   governance decision execution, re-evaluation, confidence family registry,
+   fidelity checks, structural absence and LRV tooling are Recorded/Implemented
+   as bounded surfaces. Implemented is not fresh certification, production
+   fitness or public service exposure.
+3. **Re-evaluation/lifecycle execution flipped to Implemented** via
+   demonstration CLIs only. Enumeration and demonstration are not indexing,
+   pagination, distributed execution or provider in-place update/delete.
+4. **Governance semantics unchanged and reinforced.** New pattern evidence
+   (Zero Grant Paths, Declared Never Inferred, The Record Records Never
+   Exercises, The Journal Is The Trust Surface, Candidate Decision Execution
+   Held Apart, Addressability Is Not Authority) confirms that engines propose,
+   records transcribe, and the journal records rather than exercises.
+5. **LRV stories are observed-case Candidates.** The `story-lrv-*` records
+   are grounded in captured test evidence, but the LRV-S10 results directory
+   has no corresponding AUTHORITY record found in Chorais; its governance
+   outcome is **Unknown**. These are not complete project narratives.
+6. **SIG comparative evidence was re-anchored on 2026-12-09** against Lattice
+   `eceb301` after source drift (`d165421`). Excerpts were re-verified
+   verbatim at the recorded lines; `previous_sha256` and re-anchor notes were
+   added. The historical `comparison-manifest.json` was left untouched.
+7. **Carried-forward boundaries.** Assertion remains atomic canonical
+   Knowledge; Confidence is strength of belief, not truth or authority;
+   Understanding separates Results/Candidates/Signals from Engram
+   construction; schema is not governance; trust is evaluated at use;
+   persistence surfaces remain bounded. Internal Go APIs are not a public SDK.
 
 ## Gaps, uncertainties and potential orphans
 
-- A dedicated Lattice lexicon is **Missing**. The initial vocabulary list is
-  not a set of complete canonical entries.
-- Definitions remain **Missing**, and meanings **Unknown/Unresolved**, for
-  Topology, Cluster, Narrative, Tension, Resolution, Belief, Signal and
-  Consensus. New cluster/tension imagery does not author generic definitions.
-- Pattern names and repeated source structures are found, but complete
-  topology/diagram/example packages are **Missing**. Do not equate Emergence
-  with Emergent Understanding or fill structure from illustrative names.
-- Six inspiration journeys lack explicit audience mappings and complete
-  stages. Their unsupported mappings were removed. Five technical workflows
-  are source sequences, not audience adoption narratives or outcomes.
-- All seven project story bodies are **Missing**. A shared complete story
-  remains separately classified; fixture expectations are not authored stories.
-- Canonical concept diagrams and paired human/organisation examples have
-  not been established as complete project lexicon packages.
-- Section 1 of [the invariants](../documentation-invariants.md) now agrees
-  with Appendix E on `<project>/design-concerns/`, but line 41 still names
-  `design-concerns/lattice/`. The nested directory is Missing; the residual
-  inconsistency is **Unresolved**. Discovery uses the user-supplied existing root.
-- Shared node schemas/enums, examples and graph-contract metadata require
-  explicit downstream interpretation; discovery has not reconciled their
-  differences or created a graph. No standalone Reference/Foundation or
-  discovery-envelope schema was supplied.
-- Existing discovery IDs are retained. `canonical_id` records their shared
-  ID-format equivalents, not published nodes. Recorded/Implemented/Candidate
-  are evidence states, not canonical content lifecycle promotions.
-- `related` and audience associations are contextual inventory associations,
+- A dedicated Lattice lexicon is still **Missing**. Eight definitions remain
+  Missing with meanings Unknown/Unresolved: Topology, Cluster, Narrative,
+  Tension, Resolution, Belief, Signal and Consensus. Topology remains null
+  with no confirmed relationships despite the completed TOP capture.
+- New concept records are Recorded evidence entries with anchored excerpts;
+  they are not lifecycle promotions, and several are name-scoped
+  implementation summaries rather than universal definitions.
+- All 9 project stories remain Candidate with no complete narrative. The two
+  new LRV candidates carry example evidence but no recorded authority act.
+- No journey has explicit audience adoption mapping, complete stages, or the
+  required concept/pattern/story coverage. The 11 technical workflows are
+  source sequences, not adoption narratives.
+- Unestablished reference categories grew to 9 because WS-F and WS-S were
+  explicitly recorded **Not Started (Future Direction)** alongside the seven
+  previously Unknown/Deferred categories.
+- The invariant line 41 `design-concerns/lattice/` residual inconsistency
+  remains **Unresolved**, unchanged from pass 02.
+- Inventory `related`/audience associations remain contextual associations,
   not typed semantic edges. Only the nine explicit relationship evidence
-  records are confirmed source statements. Sparse entries, including
-  Consensus and Polarisation, are **potential orphans**, not validated graph
-  orphans. No edges were invented to reach degree or narrative-density gates.
+  records are confirmed source statements. Sparse concepts (e.g. Consensus,
+  Polarisation) remain **potential orphans**; no edges were invented.
+- Interview candidates: 93 records now exist. Gate D-WSFS was added so that
+  WS-F/WS-S interview work is held until programme Authority starts those
+  workstreams. The large aggregate register's `d3-` records have not been
+  reconciled into candidate programmes.
 
 ## Ownership and outputs
 
-All nine required discovery artifacts are beneath this directory:
+All required discovery artifacts are beneath this directory:
 
 - [Design concerns, provenance and conflicts](./design-concerns-summary.json)
 - [Concepts and explicit relationship evidence](./discovered-concepts.json)
@@ -159,36 +141,29 @@ All nine required discovery artifacts are beneath this directory:
 - [Journeys](./discovered-journeys.json)
 - [Stories and separate examples](./discovered-stories.json)
 - [Reference surfaces](./discovered-reference-surfaces.json)
+- [Direct evidence excerpts](./evidence-register.json)
+- [Interview candidates](./interview-candidates.json)
 - [This discovery report](./discovery-report.md)
 - [Separate readiness report](./discovery-readiness-report.md)
+- [Discovery manifest](./discovery-manifest.json)
 
-Appendix E reserves future website projection for
-`/home/calum/dev/website/lattice/generated/`, human custom content for
-`/home/calum/dev/website/lattice/custom/`, and root landing/index ownership
-for humans. No Lattice website subtree exists. Existing Chorais-labelled
-Just the Docs configuration was not changed.
-
-No source/design-concern input, website content or governance state was
-modified. No `docs-graph`, `docs-generate`, `docs-validate` or `docs-publish`
-operation was executed. No graph, navigation model, coverage/generation
-manifest or website pages were produced.
+No source/design-concern input, governance state or historical manifest was
+modified, except the SIG evidence re-anchor recorded above. No graph,
+website, runtime certification or publication was performed by discovery.
 
 ## Completion checks
 
-Discovery gates are complete: mandatory inputs read; all inventories and both
-reports produced; explicit missing/uncertain states retained; current
-provenance captured. Package consistency checks cover JSON parsing, inventory
-IDs/associations, source file/line anchors, fingerprints, counts, readiness
-ratings and local report links.
+Discovery gates are complete: mandatory inputs read; all inventories, the
+evidence register, interview candidates and both reports produced; explicit
+missing/uncertain states retained; current provenance captured in the
+[design-concerns summary](./design-concerns-summary.json).
 
 These checks are artifact integrity checks, **not** execution of
-`docs-validate`, graph validation, runtime tests, certification or publication
-approval. The single-node schemas do not falsely validate incomplete
-discovery evidence as complete downstream content.
+`docs-validate`, graph validation, runtime tests or publication approval.
 
-Result: **PASS** for nine artifacts, seven JSON documents, 109 unique inventory
-IDs, 266 valid evidence anchors, 125 unchanged source fingerprints, all 30
-recorded shared resources, nine relationship-schema records and all eight
-readiness categories/recommendations. Source and website worktree checks
-confirm no tracked input changes; the website and shared-resource worktrees
-remain clean.
+Result: **PASS** for the twelve artifacts above; nine JSON documents
+parse-validated; inventory IDs unique within each inventory; counts consistent
+with the manifest; readiness ratings within the allowed set; report links
+resolve locally. Source worktree checks confirm the tracked inputs match the
+pass-03 refresh state; the untracked implementation work and the generated
+baseline directory are recorded in the manifest revision qualification.

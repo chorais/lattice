@@ -1,0 +1,189 @@
+Schema: lattice.journal/v1
+J-1 Example Identity:
+    Example Identity: EX-SUN-R1
+    Corpus Version: lrv-corpus-v1
+    Execution Timestamp: "2026-12-08T10:00:14Z"
+Descriptor Posture: Descriptor-Driven
+Descriptor Provenance:
+    Descriptor Identity: EX-SUN-R1
+    Schema Version: 1
+    Descriptor Digest: f9ccae2757d32068821b101595b5cc8a9598b33762226cbe5d5c95531d802351
+    Title: What Is The Sun? (Perspective-Conditioned Re-Execution)
+    Domain: philosophy
+    Category: perspective-conditioning
+    Purpose: |
+        Re-execute the canonical multi-truth-model corpus under the realised perspective conditioning bundle, so that Ra, Apollo, geocentric cosmology, modern astronomy and the observed-vs-inferred layer remain competing truth models held without collapse while each perspective's understanding of the Sun is materially shaped by that perspective — demonstrating content-level perspective divergence (AC-K1-11 at DV-L3; ADDENDUM-02 §9 RAT-PCX-G8..G13) against the preserved historical estate where perspectives produced identical documents from byte-identical prompts.
+    Questions:
+        - What is the Sun?
+        - What causes the Sun to move?
+        - What is the Sun made of?
+        - How do we know?
+        - What evidence exists?
+        - What evidence contradicts this?
+    Perspectives:
+        - ancient-egyptian
+        - ancient-greek
+        - ptolemaic-medieval
+        - modern-astronomy
+        - observed-vs-inferred
+        - meta-perspective
+    Lenses:
+        - lens-iv-elevate
+    Evidence Records: 9
+    Evidence Posture: declared
+J-4 Input Artefacts:
+    Input Artefacts:
+        - Class: FA-PERSPECTIVE
+          Identifier: fa-perspective-lrv-ex-sun-r1-ptolemaic-medieval
+          Role: Driving Perspective
+        - Class: FA-LENS
+          Identifier: lens-iv-elevate
+          Role: Lens Chain Entry
+        - Class: Declared Perspective
+          Identifier: ptolemaic-medieval
+          Role: Perspective Conditioning (PI-1)
+        - Class: Reasoning Question
+          Identifier: What causes the Sun to move?
+          Role: Perspective Conditioning (PI-3)
+        - Class: Perspective Explanation
+          Identifier: ptolemaic-medieval
+          Role: |
+            Perspective Conditioning (PI-5): The Ptolemaic-medieval perspective reasons from the interpretive model of record: the Sun circles the Earth. Geocentric cosmology placed the Earth at the centre and the Sun among the wandering bodies that circle it, and the model predicted positions successfully for its purpose — prediction worked from a model, not from settled mechanism. Within this perspective the model is the truth model through which every recorded phenomenon is understood: the Sun's motion is answered by the circles of the model, not by orbital mechanics. Observations are the phenomena the model ordered; the later mechanistic account is a competing model, and the preserved contradiction between geocentric and heliocentric accounts remains visible without reconciliation.
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-o1
+          Role: Descriptor-Declared Evidence (PI-4, priority 3)
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-o2
+          Role: Descriptor-Declared Evidence (PI-4, priority 4)
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-b1
+          Role: Descriptor-Declared Evidence (PI-4, priority 5)
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-b2
+          Role: Descriptor-Declared Evidence (PI-4, priority 6)
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-m1
+          Role: Descriptor-Declared Evidence (PI-4, priority 1)
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-k1
+          Role: Descriptor-Declared Evidence (PI-4, priority 7)
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-i1
+          Role: Descriptor-Declared Evidence (PI-4, priority 8)
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-c1
+          Role: Descriptor-Declared Evidence (PI-4, priority 2)
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-c2
+          Role: Descriptor-Declared Evidence (PI-4, priority 9)
+        - Class: Strategy Declaration
+          Identifier: lrv-harness-strategy
+          Role: Strategy Declaration
+    Working Set Digest: 9c99be53e10a3d542813980654f163cbb2faa7bdac8c3b625f3d0cee9f0666ad
+J-5 Perspective:
+    Perspective: fa-perspective-lrv-ex-sun-r1-ptolemaic-medieval
+    Perspective Version: v1
+    Perspective Digest: 7b3342af020c8fdfa2c4a559fd3b699144d3a51be02ffde7c30d77af6324a8fb
+    Working Set Digest: 9c99be53e10a3d542813980654f163cbb2faa7bdac8c3b625f3d0cee9f0666ad
+    Weighted Evaluation Digest: b810291ade4498bb4a8db299e22af1f3dc190116871e5ee47a796cc6c4e46ff9
+J-6 Lens Chain:
+    Flow Type: Serial
+    Status: Completed
+    Lens Digest: 4c3383abe027031f7ceb10fce2ac2986f9275fc9716e92e2b46c0da8833a6461
+    Interpretive Eligibility Set Digest: b3f3b7813438ceacf5dc91872762105e5f560d766b470d6eb1eff24de6947d07
+    Interpretive Synthesis Digest: 4c8d10365d6d7e8f770e39c29ddc65651c5564a2c1007bcff3d48fefd1ebc161
+    Lens Stages:
+        - Position: 0
+          Lens: lens-iv-elevate
+          Lens Version: v1
+          Participation: Production
+J-7 Reasoning Goal:
+    Aim: What causes the Sun to move?
+    Reasoning Goal Digest: 3fdf901c78782836a27b59ffc372d1262fb77cdd24cf6c92fdde023842db5b5a
+J-8 Strategy:
+    Strategy: lrv-harness-strategy
+    Strategy Version: v1
+    Understanding Strategy Digest: 4b2096a373658532155416894a73fa66315ffb1bad53ff9e3001c2eb72108a8d
+J-9 Understanding Result:
+    Provider: ollama
+    Provider Version: gemma4:26b
+    Provider Posture: Live single-shot capture-and-pin (LRV S5 real-provider leg; AUTHORITY-ECOS-F-15-LRV-ADDENDUM-05 §3 scoped validation authorisation); separate thinking channel disabled — disclosed reasoning carried by the in-document Reasoning Trace
+    Result Digest: 421982f9808275e23c3b86e534c5dbbdf8665f4543c4099ccf21b360b54c6d64
+    Event Digest: 9226a733128e642c88d813a0526e6c6d4ee2c2edd42b11424333b1bb0e7a3f32
+    Validation Outcome: Valid · 3 findings · 6 evidence references · 2 assertion proposals · 1 relationship proposals · confidence recommendations absent
+    Findings: 3
+    Evidence: 6
+    Proposed Assertions: 2
+    Proposed Relationships: 1
+    Confidence Recommendations: 0
+J-10 Proposal Estate:
+    Proposal Digest: bba661197f2816f273e5f03a5d798c8e94d7a0787274b89c2883c5f617d07e25
+    Proposals: 2
+J-11 Candidate Estate:
+    Candidate Digest: c7a2dbb6bb2c1c528ae754eef981285621b654231e94ace3afa00e952853b384
+    Candidates: 2
+J-12 Engram Candidate Estate:
+    Engram Digest: 7bbc0e1d890f9a10e4b3766d6e14dbb0f0a550848e8b9e3bf2f563f887f719da
+J-13 Governance Intake:
+    Governance Digest: f7f37fdfeff8d5e2f60516b036ff557ce3cee4eea8fd652fbda773c6be560363
+    Governance Boundary: 'Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing: no approval, no promotion, no adoption, no assertion, no knowledge status, no governance outcome; the runtime may package, and only governance may decide'
+    Governance Intakes: []
+    Recorded Citations: []
+J-14 Replay Transcript:
+    - Stage: Perspective Execution
+      Original Digest: 7b3342af020c8fdfa2c4a559fd3b699144d3a51be02ffde7c30d77af6324a8fb
+      Replay Digest: 7b3342af020c8fdfa2c4a559fd3b699144d3a51be02ffde7c30d77af6324a8fb
+      Replay Result: Reproduced
+    - Stage: Working Set
+      Original Digest: 9c99be53e10a3d542813980654f163cbb2faa7bdac8c3b625f3d0cee9f0666ad
+      Replay Digest: 9c99be53e10a3d542813980654f163cbb2faa7bdac8c3b625f3d0cee9f0666ad
+      Replay Result: Reproduced
+    - Stage: Weighted Evaluation
+      Original Digest: b810291ade4498bb4a8db299e22af1f3dc190116871e5ee47a796cc6c4e46ff9
+      Replay Digest: b810291ade4498bb4a8db299e22af1f3dc190116871e5ee47a796cc6c4e46ff9
+      Replay Result: Reproduced
+    - Stage: Lens Chain Execution
+      Original Digest: 4c3383abe027031f7ceb10fce2ac2986f9275fc9716e92e2b46c0da8833a6461
+      Replay Digest: 4c3383abe027031f7ceb10fce2ac2986f9275fc9716e92e2b46c0da8833a6461
+      Replay Result: Reproduced
+    - Stage: Reasoning Goal
+      Original Digest: 3fdf901c78782836a27b59ffc372d1262fb77cdd24cf6c92fdde023842db5b5a
+      Replay Digest: 3fdf901c78782836a27b59ffc372d1262fb77cdd24cf6c92fdde023842db5b5a
+      Replay Result: Reproduced
+    - Stage: Understanding Strategy
+      Original Digest: 4b2096a373658532155416894a73fa66315ffb1bad53ff9e3001c2eb72108a8d
+      Replay Digest: 4b2096a373658532155416894a73fa66315ffb1bad53ff9e3001c2eb72108a8d
+      Replay Result: Reproduced
+    - Stage: Understanding Result
+      Original Digest: 421982f9808275e23c3b86e534c5dbbdf8665f4543c4099ccf21b360b54c6d64
+      Replay Digest: 421982f9808275e23c3b86e534c5dbbdf8665f4543c4099ccf21b360b54c6d64
+      Replay Result: Reproduced
+    - Stage: Proposal Estate
+      Original Digest: bba661197f2816f273e5f03a5d798c8e94d7a0787274b89c2883c5f617d07e25
+      Replay Digest: bba661197f2816f273e5f03a5d798c8e94d7a0787274b89c2883c5f617d07e25
+      Replay Result: Reproduced
+    - Stage: Candidate Estate
+      Original Digest: c7a2dbb6bb2c1c528ae754eef981285621b654231e94ace3afa00e952853b384
+      Replay Digest: c7a2dbb6bb2c1c528ae754eef981285621b654231e94ace3afa00e952853b384
+      Replay Result: Reproduced
+    - Stage: Engram Candidate
+      Original Digest: 7bbc0e1d890f9a10e4b3766d6e14dbb0f0a550848e8b9e3bf2f563f887f719da
+      Replay Digest: 7bbc0e1d890f9a10e4b3766d6e14dbb0f0a550848e8b9e3bf2f563f887f719da
+      Replay Result: Reproduced
+    - Stage: Governance Handoff
+      Original Digest: f7f37fdfeff8d5e2f60516b036ff557ce3cee4eea8fd652fbda773c6be560363
+      Replay Digest: f7f37fdfeff8d5e2f60516b036ff557ce3cee4eea8fd652fbda773c6be560363
+      Replay Result: Reproduced
+J-15 Behaviour Outputs:
+    Behaviour Plane Present: false
+    Behaviour Plane Absence Reason: the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only
+    Behaviour Candidates: []
+    Behaviour Candidate Absence Reason: ""
+Disclosed Optional Stages:
+    - Stage: Understanding Confidence
+      Disposition: Absent
+      Reason: the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)
+    - Stage: Understanding Event Persistence
+      Disposition: Absent
+      Reason: the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)
+Journal Digest: 90e90a9fb453609b8bc45f1f6fdfff3fe27f3d4141265253105b469673ab1424

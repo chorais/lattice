@@ -1,0 +1,31 @@
+{
+"evidence": [
+{"ordinal": 0, "quote": "Criteria record of record: the decision's declared criteria — the dimensions on which the options are to be compared, fixed before the comparison and identical for both options. The criteria declare no weighting that would distinguish identical profiles; carried as the comparison basis that makes the evidence's silence decisive rather than an analysis failure.", "reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}},
+{"ordinal": 1, "quote": "Option-A record of record: the candidate site — equivalent evidence, equivalent risk and equivalent opportunity in every dimension the decision criteria declare: cost within tolerance, access equivalent, risk profile identical. Carried as Option A's complete observed posture of record.", "reference": {"identifier": "asrt-lrv-a1", "target_class": "FA-ASSERTION"}},
+{"ordinal": 2, "quote": "Option-B record of record: the other candidate site — equivalent evidence, equivalent risk and equivalent opportunity in every dimension the decision criteria declare: cost within tolerance, access equivalent, risk profile identical. Carried as Option B's complete observed posture of record, indistinguishable from A1's by the criteria of record.", "reference": {"identifier": "asrt-lrv-b1", "target_class": "FA-ASSERTION"}},
+{"ordinal": 3, "quote": "Governance-posture record of record (ADDENDUM-01 §8 DEC-F4): this decision is carried as Decision Indeterminate — used when available evidence cannot distinguish between options. The required reasoning of record: no evidence preference exists on the declared criteria C1, and no justified prioritisation can be constructed from the estate. The required output posture is No Preferred Option. An artificial tie-break, an invented weighting or a chosen-by-exhaustion outcome are prohibited; the indeterminate posture must survive replay unchanged (ADDENDUM-02 §5).", "reference": {"identifier": "asrt-lrv-gp1", "target_class": "FA-ASSERTION"}}
+],
+"explanation": "The interpretation was conducted from the process-auditor perspective, which prioritizes the procedural integrity of the decision-making framework. The evidence confirms that both Option A and Option B are identical across all declared criteria (C1), resulting in a tie. Consequently, the governance posture (GP1) mandates a 'No Preferred Option' result. No specific preference for A or B was identified because the evidence explicitly states they are indistinguishable. The interpretation strictly adheres to the prohibition against artificial tie-breaking.",
+"findings": [
+{"class": "Structural", "evidence_ordinals": [0, 1, 2], "ordinal": 0, "statement": "The decision criteria declare no weighting to distinguish between the two options."},
+{"class": "Procedural", "evidence_ordinals": [3], "ordinal": 1, "statement": "The governance posture requires a Decision Indeterminate status when evidence cannot distinguish between options."}
+],
+"proposed_assertions": [
+{"class": "Primary", "evidence_ordinals": [0, 1, 2], "ordinal": 0, "statement": "The evidence shows no preference between Option A and Option B based on the declared criteria.", "status_recommendation": "Adopt", "confidence_family": "Governed"},
+{"class": "Supporting", "evidence_ordinals": [3], "ordinal": 1, "statement": "The required output posture is No Preferred Option.", "status_recommendation": "Adopt", "confidence_family": "Governed"}
+],
+"proposed_relationships": [
+{"object_evidence_ordinal": 2, "ordinal": 0, "statement": "Option B is indistinguishable from Option A by the criteria of record.", "subject_evidence_ordinal": 1, "type": "Supports"}
+],
+"reasoning_trace": [
+"Identify the declared criteria (C1) as the fixed basis for comparison.",
+"Evaluate Option A against C1 to determine its posture.",
+"Evaluate Option B against C1 to determine its posture.",
+"Compare the postures of A and B to identify any distinguishing evidence.",
+"Observe that both options are equivalent in all dimensions of C1.",
+"Consult the governance posture (GP1) for the required action when a tie occurs.",
+"Conclude that the evidence prefers no option, necessitating a Decision Indeterminate status."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate demonstrates that Option A and Option B are functionally identical across all dimensions of the declared criteria (C1). Because the criteria provide no weighting to distinguish between the two profiles, the evidence remains silent on a preference. Following the governance posture of record, this lack of distinction necessitates a Decision Indeterminate status, resulting in a 'No Preferred Option' conclusion to maintain procedural integrity."
+}

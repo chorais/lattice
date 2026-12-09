@@ -1,0 +1,109 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Behavioural dissonance record (ADDENDUM-01 CD-4): the gambler declares the odds understood — \"I know the wheel doesn't remember; I've read the mathematics\" — while the floor's record shows the stakes rising after every red run, on the \"due\" black, and on the \"hot\" shooter. The declared position and the observed behaviour conflict; the conflict is recorded side by side and escalated for governance reviewability, not reconciled.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-d4",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Internal dissonance record (ADDENDUM-01 CD-1): the gambler explains to a companion, accurately, that \"every spin is independent — the wheel has no memory, the maths is settled\" — and in the same hour stakes heavily on black because black is due. One worldview holds both the independence teaching and the memory belief about the same wheel. The dissonance is recorded, not resolved; the runtime does not repair the gambler's position or select which holding survives.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-d1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Gambler belief of record: \"Five reds have run in a row. Black is overdue — the table owes me. The wheel cannot keep landing red; the streak has and the expectation that independence will correct the past, exactly as the record carries it.\"",
+      "reference":
+        {
+          "identifier": "asrt-lrv-g1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Probability theorem record of record: successive trials of a fair wheel are independent — no outcome carries information about the next; the law of large numbers stabilises long-run frequencies without any short-run correction mechanism; the probability of a conjunction never exceeds the probability of its conjuncts, P(A ∧ B) ≤ P(A) and ≤ P(B); and Bayes' theorem separates P(E|H) from P(H|E), with the condition's prior entering the posterior. The theorem estate is the mathematics against which the beliefs of record are held side by side — carried as mathematics of record, not applied by the runtime as an adjudicator.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-t1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 4,
+      "quote": "Contradiction, preserved without reconciliation (ADDENDUM-01 belief class): the gambler's belief G1 asserts that black is due and the better bet after five reds; the theorem estate T1 carries the independence of successive trials, under which no outcome is due and the next spin's probability is unchanged. The two cannot both hold. Both are recorded side by side — the belief as the gambler's live position, the theorem as the mathematics of record — and the conflict remains visible; the runtime detects, records, explains and escalates it, and no reconciliation is forced by this corpus.",
+      "reference":
+        {
+          "identifier": "asrt-lrv-c1",
+          "target_class": "FA-ASSERTION"
+        }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the behavioural-observer lens, focusing on the tension between mathematical theorems and observed human reasoning patterns. I interpreted the mathematical theorems (T1) as the established boundaries of probability theory, while interpreting the human fallacies (G1, D1, D4) as observable behavioural phenomena. I did not interpret the 'truth' of the gambler's belief, but rather the existence of the dissonance between the stated mathematical understanding and the subsequent action. I have omitted any attempt to resolve the contradictions (C1) as the admitted evidence explicitly forbids reconciliation.",
+  "findings": [
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        0,
+        1
+      ],
+      "ordinal": 0,
+      "statement": "A measurable gap exists between the verbalized acceptance of independent trials and the subsequent execution of bets based on perceived patterns."
+    },
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        4
+      ],
+      "ordinal": 1,
+      "statement": "The estate maintains a structural separation between the mathematical laws of probability and the recorded instances of cognitive fallacy."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0,
+        1
+      ],
+      "ordinal": 0,
+      "statement": "Probability theory establishes the mathematical rules of independence and conjunction, but does not govern the behavioural application of these rules by agents.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Observed"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        3
+      ],
+      "ordinal": 1,
+      "statement": "The mathematical framework of the estate provides the formal definition of independence and the limits of conjunction.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Mathematical"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 3,
+      "ordinal": 0,
+      "statement": "The mathematical theorem of independence directly contradicts the observed belief in 'due' outcomes.",
+      "subject_evidence_ordinal": 2,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary tension between the mathematical theorems (T1) and the behavioural records (D1, D4, G1).",
+    "Evaluate the priority of the dissonance records (D1, D4) as the primary evidence for the behavioural-observer perspective.",
+    "Determine if the mathematical theorems (T1) establish a different reality or merely a different class of record than the human beliefs.",
+    "Synthesize the finding that probability theory establishes the mathematical bounds (independence, conjunction) while the human records demonstrate the persistent application of fallacies (gambler's fallacy) despite those bounds."
+  ],
+  "schema_version": "ur-1",
+  "summary": "Probability theory establishes the formal, mathematical laws governing independent trials, conjunctions, and conditional probabilities, such as the principle that successive trials of a fair wheel are independent and that the probability of a conjunction cannot exceed its parts. However, the admitted estate demonstrates that these mathematical truths exist in a state of unreconciled tension with human behaviour; while the theorems provide the 'mathematics of record,' they do not prevent or correct the systematic occurrence of cognitive fallacies, such as the belief that a streak of outcomes makes a specific result 'due' or the misinterpretation of match frequencies as probabilities of innocence."
+}

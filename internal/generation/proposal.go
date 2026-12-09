@@ -64,6 +64,11 @@ type DerivedAssertionProposal struct {
 	// (DP-DA-G/ACM-4 posture): absent remains absent, never defaulted, and
 	// is a recommendation — never canonical confidence.
 	ProducerConfidenceRecommendation *string
+	// ConfidenceFamily is the PC-02 confidence-family classification carried
+	// verbatim from the validated Understanding Result (EXECUTION-01 §7):
+	// a classification, never a confidence value, never a governance surface
+	// (ADDENDUM-02 §6). Optional-means-optional: absent remains absent.
+	ConfidenceFamily string
 	// Lineage pins (PI-P4): the estate is valid for exactly this generation
 	// lineage.
 	ResultDigest     string
@@ -225,6 +230,7 @@ func GenerateProposals(strategy *ResolvedStrategy, x *ProviderExecution) (*Propo
 			Statement:                        p.Statement,
 			StatusRecommendation:             p.StatusRecommendation,
 			ProducerConfidenceRecommendation: p.ProducerConfidenceRecommendation,
+			ConfidenceFamily:                 p.ConfidenceFamily,
 			ResultDigest:                     r.Digest,
 			GoalDigest:                       x.GoalDigest,
 			StrategyDigest:                   strategy.Digest,
@@ -282,6 +288,12 @@ func proposalDigest(p *DerivedAssertionProposal) string {
 		writeDigestLine(h, "producer-confidence-recommendation", *p.ProducerConfidenceRecommendation)
 	} else {
 		writeDigestLine(h, "producer-confidence-recommendation", "absent")
+	}
+	// PC-02: the confidence family enters the digest only when present — the
+	// unconditioned posture of record digests byte-identically to every
+	// recorded run (no invariant shift; ADDENDUM-02 §6).
+	if p.ConfidenceFamily != "" {
+		writeDigestLine(h, "confidence-family", p.ConfidenceFamily)
 	}
 	writeDigestLine(h, "evidence-ordinals", ordinalList(p.EvidenceOrdinals))
 	writeDigestLine(h, "result-digest", p.ResultDigest)

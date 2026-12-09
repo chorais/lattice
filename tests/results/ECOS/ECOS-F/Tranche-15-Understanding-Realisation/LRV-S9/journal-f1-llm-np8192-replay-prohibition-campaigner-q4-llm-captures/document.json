@@ -1,0 +1,102 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "There are only two choices before this town — ban Verdanol now, or accept poisoned fields and poisoned children. And make no mistake: today it is Verdanol, tomorrow it is every spray and every treatment, until no farmer may touch his own soil. The line must be drawn here.",
+      "reference":
+            {
+          "identifier": "asrt-lrv-s1",
+          "target_class": "FA-ASSERTION"
+        }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Verdanol must be banned because it is and is unsafe. We know it is unsafe because it must be banned — responsible people do not demand a ban without reason.",
+      "reference": {
+        "identifier": "asrt-lrv-s3",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Within a month of Verdanol's introduction in the eastern valley, honey yields fell. The introduction caused the fall — the sequence is plain.",
+      "reference": {
+        "identifier": "asrt-lrv-s4",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Both classes of valley show year-to-year variation with overlapping ranges; no treated/untreated divergence in yield is observed in the recorded estate, and no measurement in the record distinguishes treated from untreated hives at the recorded precision.",
+      "reference": {
+        "identifier": "asrt-lrv-e1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "a two-season randomised trial comparing treated and untreated fields found no significant difference in hive loss within the trial's measured bounds.",
+      "reference": {
+        "identifier": "asrt-lrv-e2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 5,
+      "quote": "the prohibition campaign holds simultaneously that the controlled trial's methods are unreliable and that the same trial's sample proves Verdanol harms hives when cited in its leaflets.",
+      "reference": {
+        "identifier": "asrt-lrv-d1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate from the perspective of the prohibition-campaigner, prioritizing the campaign's claims and its internal logic. I interpreted the campaign's causal claims and its use of the trial data (even where contradictory) as the primary evidence of the campaign's position. I did not interpret the opposition's claims as valid evidence for the 'measured effect' of Verdanol, but rather as external pressures to be met positionally. I disclosed the absence of a reconciliation between the campaign's use of the trial and the trial's actual recorded null results, as the perspective requires preserving the campaign's dissonance.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        5
+      ],
+      "ordinal": 0,
+      "statement": "The prohibition campaign maintains a dual-use posture regarding the controlled trial, utilizing its results to support claims of harm while simultaneously rejecting its methodological reliability."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 0,
+      "statement": "The introduction of Verdanol in the eastern valley is directly linked to a decline in honey yields.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 1,
+      "statement": "Failure to prohibit Verdanol will lead to the widespread adoption of all chemical treatments and the loss of soil autonomy.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 3,
+      "ordinal": 0,
+      "statement": "The campaign's claim of yield loss is directly challenged by the observed lack of divergence in the wardens' records.",
+      "subject_evidence_ordinal": 2,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary claims of the prohibition campaign regarding Verdanol's impact.",
+    "Evaluate the campaign's claims against the provided trial and observation records.",
+    "Apply the prohibition-campaigner lens to prioritize the campaign's causal assertions.",
+    "Identify the internal dissonance in how the campaign utilizes the trial data.",
+    "Synthesize the findings based on the campaign's active engagement with the evidence."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The measured evidence, when viewed through the lens of the prohibition campaign, demonstrates a clear temporal and causal link between Verdanol's introduction and declining honey yields, alongside an urgent necessity for prohibition to prevent a broader chemical takeover of farming. While the campaign's use of the controlled trial is characterized by internal dissonance—simultaneously rejecting its methods and leveraging its samples—the campaign's position remains anchored in the observed sequence of events in the eastern valley and the perceived threat to future agricultural autonomy."
+}

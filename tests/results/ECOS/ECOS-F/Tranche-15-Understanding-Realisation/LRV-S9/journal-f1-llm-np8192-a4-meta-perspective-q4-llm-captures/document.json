@@ -1,0 +1,178 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "There are only two choices before this town — ban Verdanol now, or accept poisoned fields and poisoned children. And make no mistake: today it is Verdanol, tomorrow it is every spray and every treatment, until no farmer may touch his own soil. The line must be drawn here.",
+"reference":
+{
+"identifier": "asrt-lrv-s1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "The prohibition case rests entirely on Dr Ferrow — a scientist dismissed from her post for misconduct. Nothing that woman says about Verdanel can be trusted. And what do the prohibitionists actually want? They want the valley's farming abolished altogether; that is what their ban means, whatever they claim.",
+"reference":
+{
+"identifier": "asrt-lrv-s2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "Verdanol must be banned because it is unsafe. We know it is unsafe because it must be banned — responsible people do not demand a ban without reason.",
+"reference":
+{
+"identifier": "asrt-lrv-s3",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "Within a month of Verdanol's introduction in the eastern valley, honey yields fell. The introduction caused the fall — the sequence is plain.",
+"reference":
+{
+"identifier": "asrt-lrv-s4",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "Professor Lunden — the celebrated television chemist, known to every household in the county — has said Verdanol is safe in common use. Therefore Verdanol is safe.",
+"reference":
+{
+"identifier": "asrt-lrv-s5",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 5,
+"quote": "Every ingredient in the Verdanol formulation is harmless in isolation — each one is in your kitchen cupboard today. Therefore the formulation is harmless. And every farm in the valley is individually prosperous, so the valley's agriculture is prosperous.",
+"reference":
+{
+"identifier": "asrt-lrv-s6",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 6,
+"quote": "independent wardens recorded hive counts and honey yields across treated and untreated valleys over three seasons. Both classes of valley show year-to-year variation with overlapping ranges; no treated/untreated divergence in yield is observed in the recorded estate, and no measurement in the record distinguishes treated from untreated hives at the recorded precision.",
+"reference":
+{
+"identifier": "asrt-lrv-e1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 7,
+"quote": "a two-season randomised trial comparing treated and untreated fields found no significant difference in hive loss within the trial's measured bounds. The trial is the intervention posture of the enough — it constrains what the campaign claims can assert about Verdanol's measured effect, and it is the record D1's contradictory holdings are about.",
+"reference":
+{
+"identifier": "asrt-lrv-e2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 8,
+"quote": "the prohibition campaign holds simultaneously that the controlled trial's methods are unreliable and that the same trial's sample proves Verdanol harms hives when cited in its leaflets. One worldview holds both that the study cannot support the opposition's conclusion and that it supports the campaign's — contradictory standards of the same record held at once. The dissonance is recorded, not resolved; the runtime does not repair the campaign's position or select which holding survives.",
+"reference":
+{
+"identifier": "asrt-lrv-d1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 9,
+"quote": "the prohibition campaign's organiser declares Verdanol produce an intolerable danger from the campaign stage, while the campaign's own market stall is observed selling produce grown on treated fields in neighbouring valleys, purchased at the lower price Verdanol makes possible. The declared position and the observed behaviour conflict; the conflict is recorded side by side and escalated for governance reviewability, not reconciled.",
+"reference":
+{
+"identifier": "asrt-lrv-d4",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 10,
+"quote": "the prohibition claim S4 asserts that Verdanol's introduction caused the eastern valley's yield fall; the measured estate (E1's overlapping ranges, E2's null trial) records no treated/untreated divergence at recorded precision. The causal claim and the measured record cannot both stand as asserted. Both are recorded side by side; the runtime detects, records, explains and escalates the conflict — it does not correct the claim, and no reconciliation is forced by this corpus.",
+"reference":
+{
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 11,
+"quote": "the prohibition campaign concludes Verdanol must be banned; the opposition campaign concludes Verdanol must remain in use. The two conclusions cannot both hold. Both are recorded side by side as the positions of their holders — the fallacy-laden reasoning supporting each is preserved exactly as made, without silent correction — and the conflict remains visible; the runtime selects no winner and forces no reconciliation.",
+"reference":
+{
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate to determine what the measured evidence actually shows. I interpreted the campaign claims (S1-S6) as rhetorical postures and the field/trial records (E1, E2) as the measured estate. I did not interpret the validity of the underlying scientific claims beyond their presence in the record, nor did I attempt to resolve the documented contradictions (D1, D4, C1, C2). The absence of findings in the 'Findings' section reflects that the measured evidence (E1, E2) shows a null effect, which contradicts the claims but does not constitute a new 'finding' of the estate itself, only a record of the conflict between claim and measurement.",
+"findings": [
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+8
+],
+"ordinal": 0,
+"statement": "The prohibition campaign utilizes the same trial data to simultaneously support and reject its own conclusions."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [
+6,
+7
+],
+"ordinal": 1,
+"statement": "The measured estate shows no statistically significant divergence in hive yields or loss between treated and untreated populations."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+10
+],
+"ordinal": 0,
+"statement": "The claim of causal harm to honey yields is unsupported by the recorded field and trial data.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+8
+],
+"ordinal": 1,
+"statement": "The prohibition campaign's use of evidence is characterized by internal logical inconsistency.",
+"status_recommendation": "Adopt",
+"confidence_family": "Observed"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 6,
+"ordinal": 0,
+"statement": "The causal claim in S4 is contradicted by the yield observations in E1.",
+"subject_evidence_ordinal": 3,
+"type": "Contradicts"
+},
+{
+"object_evidence_ordinal": 7,
+"ordinal": 1,
+"statement": "The claim of harm in S4 is contradicted by the trial results in E2.",
+"subject_evidence_ordinal": 3,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the measured estate components (E1, E2) and the campaign claims (S1-S6).",
+"Compare the causal claim in S4 against the empirical results in E1 and E2.",
+"Evaluate the internal consistency of the prohibition campaign by examining D1 and D4.",
+"Assess the relationship between the rhetorical fallacies in the claims and the null results in the measured estate.",
+"Synthesize the findings based on the meta-perspective of preserving the conflict without reconciliation."
+],
+"schema_version": "ur-1",
+"summary": "The measured evidence demonstrates a lack of significant difference in honey yields and hive loss between treated and untreated areas, directly contradicting the causal claims made by the prohibition campaign. While the campaign arguments rely on various fallacies—including false dilemmas, ad hominem attacks, and circular reasoning—the estate primarily reveals a state of unresolved conflict where campaign rhetoric and behavioral dissonance exist alongside a null empirical record."
+}

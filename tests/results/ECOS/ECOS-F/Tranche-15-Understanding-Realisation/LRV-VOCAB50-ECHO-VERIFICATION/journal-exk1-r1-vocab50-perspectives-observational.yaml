@@ -1,0 +1,170 @@
+Schema: lattice.journal/v1
+J-1 Example Identity:
+    Example Identity: EX-K1-R1
+    Corpus Version: lrv-corpus-v1
+    Execution Timestamp: "2026-12-08T12:36:34Z"
+Descriptor Posture: Descriptor-Driven
+Descriptor Provenance:
+    Descriptor Identity: EX-K1-R1
+    Schema Version: 1
+    Descriptor Digest: a8c1ad819261085100ababe234d8ced55a659aedc9dad12f1c4350c5e780ea67
+    Title: Eclipses (Perspective-Conditioned Re-Execution)
+    Domain: knowledge
+    Category: perspective-conditioning
+    Purpose: |
+        Re-execute the Eclipses first-trusted-evidence corpus under the realised perspective conditioning bundle, so that each declared perspective produces a materially different understanding of what causes an eclipse because the runtime understood the perspective — not merely recorded that it existed (EXECUTION-01 §14; ADDENDUM-03 §2 DV-L2 minimum).
+    Questions:
+        - What causes an eclipse?
+    Perspectives:
+        - observational
+        - historical-interpretation
+        - modern-scientific-interpretation
+    Lenses:
+        - lens-iv-elevate
+    Evidence Records: 4
+    Evidence Posture: declared
+J-4 Input Artefacts:
+    Input Artefacts:
+        - Class: FA-PERSPECTIVE
+          Identifier: fa-perspective-lrv-ex-k1-r1-observational
+          Role: Driving Perspective
+        - Class: FA-LENS
+          Identifier: lens-iv-elevate
+          Role: Lens Chain Entry
+        - Class: Declared Perspective
+          Identifier: observational
+          Role: Perspective Conditioning (PI-1)
+        - Class: Reasoning Question
+          Identifier: What causes an eclipse?
+          Role: Perspective Conditioning (PI-3)
+        - Class: Perspective Explanation
+          Identifier: observational
+          Role: |
+            Perspective Conditioning (PI-5): The observational perspective reasons only from what is recorded to happen: the progressive covering of the Sun, the dimming of daylight and the ringed corona. It asserts no cause — causes belong to beliefs and models, and this perspective treats every proposed cause, mechanistic or mythological, as unobserved and outside its evidence. Its understanding of an eclipse is the recorded phenomenon and its recorded regularity, nothing more.
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-e1
+          Role: Descriptor-Declared Evidence (PI-4, priority 1)
+          Confidence Family: Observed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-e2
+          Role: Descriptor-Declared Evidence (PI-4, priority 4)
+          Confidence Family: Historical-Belief
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-e3
+          Role: Descriptor-Declared Evidence (PI-4, priority 2)
+          Confidence Family: Historical-Interpretation
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-e4
+          Role: Descriptor-Declared Evidence (PI-4, priority 3)
+          Confidence Family: Scientific-Consensus
+        - Class: Strategy Declaration
+          Identifier: lrv-harness-strategy
+          Role: Strategy Declaration
+    Working Set Digest: 53068276610461a03c1cc16d9a7f17cc93a8bcae587fcf5f1d6f0909c78e4aea
+J-5 Perspective:
+    Perspective: fa-perspective-lrv-ex-k1-r1-observational
+    Perspective Version: v1
+    Perspective Digest: e1421fe18369d53d8151f98478b3a1d6ff5319e951433e26b10d8287fb6b3513
+    Working Set Digest: 53068276610461a03c1cc16d9a7f17cc93a8bcae587fcf5f1d6f0909c78e4aea
+    Weighted Evaluation Digest: a63e6dc9a7cb732d82a1e56ab8e94dc5e7aa711565fa81092e4fffb96f8c9818
+J-6 Lens Chain:
+    Flow Type: Serial
+    Status: Completed
+    Lens Digest: 9ce6b6a629b661b9d8d6ae43c561746765231533362eb0c7693d184be50d7ea2
+    Interpretive Eligibility Set Digest: 1ffba6aebe9793999606d96bb6a7633398e168eb3634ae0228dd5849b7f23945
+    Interpretive Synthesis Digest: fdecd4e29e3719551677647fd6df321186a4f9ee5f19a8baa80943be128a823f
+    Lens Stages:
+        - Position: 0
+          Lens: lens-iv-elevate
+          Lens Version: v1
+          Participation: Production
+J-7 Reasoning Goal:
+    Aim: What causes an eclipse?
+    Reasoning Goal Digest: a73c1daa5aee059af62a71b8bd3a87958ff8a9d24aacd0630af44ae541092e33
+J-8 Strategy:
+    Strategy: lrv-harness-strategy
+    Strategy Version: v1
+    Understanding Strategy Digest: b330db7e52adfb4803db43dc0eac9c32db5393b2873c5a768a015444e0f03a32
+J-9 Understanding Result:
+    Provider: generation-echo
+    Provider Version: v1
+    Provider Posture: Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure)
+    Result Digest: f0238fb617aee271aa509b35e078d1447ad59cce07b5c42a2e3b91f4306f9dfb
+    Event Digest: c41c90cc37d203a7284a51d80e4436ed351f8de58eb2ccdaff3207eda07db8d2
+    Validation Outcome: Valid · 4 findings · 4 evidence references · 4 assertion proposals · 0 relationship proposals · confidence recommendations absent
+    Findings: 4
+    Evidence: 4
+    Proposed Assertions: 4
+    Proposed Relationships: 0
+    Confidence Recommendations: 0
+J-10 Proposal Estate:
+    Proposal Digest: 668dd0545be9d4d7267ceed3f25978a1c59dbc7638b0e6653eab391e3b455965
+    Proposals: 4
+J-11 Candidate Estate:
+    Candidate Digest: 0f110920aa38248a60f2fb1125a2ce8020ea70d82fb940a55d004ac93e380068
+    Candidates: 4
+J-12 Engram Candidate Estate:
+    Engram Digest: c3110fbde433952b614214e80438e67ae3b044536b1dbfd8465aef6406d313ca
+J-13 Governance Intake:
+    Governance Digest: 035e4c1e0bec22822458e75e8e2f3c734a9f5010c3099f111bdc79e9d5cb2509
+    Governance Boundary: 'Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing: no approval, no promotion, no adoption, no assertion, no knowledge status, no governance outcome; the runtime may package, and only governance may decide'
+    Governance Intakes: []
+    Recorded Citations: []
+J-14 Replay Transcript:
+    - Stage: Perspective Execution
+      Original Digest: e1421fe18369d53d8151f98478b3a1d6ff5319e951433e26b10d8287fb6b3513
+      Replay Digest: e1421fe18369d53d8151f98478b3a1d6ff5319e951433e26b10d8287fb6b3513
+      Replay Result: Reproduced
+    - Stage: Working Set
+      Original Digest: 53068276610461a03c1cc16d9a7f17cc93a8bcae587fcf5f1d6f0909c78e4aea
+      Replay Digest: 53068276610461a03c1cc16d9a7f17cc93a8bcae587fcf5f1d6f0909c78e4aea
+      Replay Result: Reproduced
+    - Stage: Weighted Evaluation
+      Original Digest: a63e6dc9a7cb732d82a1e56ab8e94dc5e7aa711565fa81092e4fffb96f8c9818
+      Replay Digest: a63e6dc9a7cb732d82a1e56ab8e94dc5e7aa711565fa81092e4fffb96f8c9818
+      Replay Result: Reproduced
+    - Stage: Lens Chain Execution
+      Original Digest: 9ce6b6a629b661b9d8d6ae43c561746765231533362eb0c7693d184be50d7ea2
+      Replay Digest: 9ce6b6a629b661b9d8d6ae43c561746765231533362eb0c7693d184be50d7ea2
+      Replay Result: Reproduced
+    - Stage: Reasoning Goal
+      Original Digest: a73c1daa5aee059af62a71b8bd3a87958ff8a9d24aacd0630af44ae541092e33
+      Replay Digest: a73c1daa5aee059af62a71b8bd3a87958ff8a9d24aacd0630af44ae541092e33
+      Replay Result: Reproduced
+    - Stage: Understanding Strategy
+      Original Digest: b330db7e52adfb4803db43dc0eac9c32db5393b2873c5a768a015444e0f03a32
+      Replay Digest: b330db7e52adfb4803db43dc0eac9c32db5393b2873c5a768a015444e0f03a32
+      Replay Result: Reproduced
+    - Stage: Understanding Result
+      Original Digest: f0238fb617aee271aa509b35e078d1447ad59cce07b5c42a2e3b91f4306f9dfb
+      Replay Digest: f0238fb617aee271aa509b35e078d1447ad59cce07b5c42a2e3b91f4306f9dfb
+      Replay Result: Reproduced
+    - Stage: Proposal Estate
+      Original Digest: 668dd0545be9d4d7267ceed3f25978a1c59dbc7638b0e6653eab391e3b455965
+      Replay Digest: 668dd0545be9d4d7267ceed3f25978a1c59dbc7638b0e6653eab391e3b455965
+      Replay Result: Reproduced
+    - Stage: Candidate Estate
+      Original Digest: 0f110920aa38248a60f2fb1125a2ce8020ea70d82fb940a55d004ac93e380068
+      Replay Digest: 0f110920aa38248a60f2fb1125a2ce8020ea70d82fb940a55d004ac93e380068
+      Replay Result: Reproduced
+    - Stage: Engram Candidate
+      Original Digest: c3110fbde433952b614214e80438e67ae3b044536b1dbfd8465aef6406d313ca
+      Replay Digest: c3110fbde433952b614214e80438e67ae3b044536b1dbfd8465aef6406d313ca
+      Replay Result: Reproduced
+    - Stage: Governance Handoff
+      Original Digest: 035e4c1e0bec22822458e75e8e2f3c734a9f5010c3099f111bdc79e9d5cb2509
+      Replay Digest: 035e4c1e0bec22822458e75e8e2f3c734a9f5010c3099f111bdc79e9d5cb2509
+      Replay Result: Reproduced
+J-15 Behaviour Outputs:
+    Behaviour Plane Present: false
+    Behaviour Plane Absence Reason: the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only
+    Behaviour Candidates: []
+    Behaviour Candidate Absence Reason: ""
+Disclosed Optional Stages:
+    - Stage: Understanding Confidence
+      Disposition: Absent
+      Reason: the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)
+    - Stage: Understanding Event Persistence
+      Disposition: Absent
+      Reason: the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)
+Journal Digest: ffaf3048cb5e928787de2af8898034a1904ccf6f173fcd9d8e82f4654a3031e9

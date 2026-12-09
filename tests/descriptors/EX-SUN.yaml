@@ -1,0 +1,143 @@
+# EX-SUN — What Is The Sun? — corpus descriptor of record.
+# ECOS-F:15 LRV, S5 Canonical Multi-Truth-Model Demonstration, governed by
+# AUTHORITY-ECOS-F-15-LRV-S5-COMMISSION-01 and AUTHORITY-ECOS-F-15-LRV-ADDENDUM-05
+# (Extended Real-LLM Realisation Validation — real-provider execution authorised
+# for this example ONLY; descriptor-first and journal-first per
+# AUTHORITY-ECOS-F-15-LRV-A1-REALISATION-DISPOSITION-01 §8).
+#
+# Disclosed adaptations of record: (1) the six declared perspectives realise the
+# commission's mandatory SUN-P1..P6 under the harness's lowercase declared-name
+# vocabulary — ancient-egyptian (SUN-P1), ancient-greek (SUN-P2),
+# ptolemaic-medieval (SUN-P3), modern-astronomy (SUN-P4), observed-vs-inferred
+# (SUN-P5), meta-perspective (SUN-P6); (2) the commission's runtime path (§4)
+# and behaviour battery (SC-SUN-1, SC-SUN-4, RAT-SUN-G1) count five executions
+# while §3 mandates six perspectives — the reconciliation of record is that the
+# five truth-model perspectives are the five runtime executions and the
+# meta-perspective is the sixth declared execution realising the mandated
+# SUN-P6; (3) the declared evidence corpus carries the truth-model classes
+# (direct observation, measured observation, belief, interpretive model,
+# settled knowledge, observed-vs-inferred layer) and the commission's
+# contradiction pairs (geocentric vs modern astronomy; Ra belief vs modern
+# astronomy) as parallel records — never merged, never reconciled by the
+# runtime; (4) questions 1..6 are the ADDENDUM-05 §6 required queries; the
+# governing question binds the reasoning goal as question 1; (5) the lens
+# chain declares lens-iv-elevate — the validated INT-7 reference configuration
+# realised in the harness lens estate (EX-K1 precedent).
+#
+# Schema of record: LRV-H1-A1-D1 schema v1 (governed by
+# AUTHORITY-ECOS-F-15-LRV-A1-ARCHITECTURE-01).
+id: EX-SUN
+schema_version: 1
+title: What Is The Sun?
+domain: philosophy
+category: multi-truth-model
+purpose: >
+  Demonstrate, within one subject domain, that Lattice simultaneously holds
+  belief, interpretation, observation and knowledge — Ra, Apollo, geocentric
+  cosmology, modern astronomy and the observed-vs-inferred layer — as
+  competing truth models without collapsing them into a single privileged
+  answer: the canonical demonstration of perspective, contradiction
+  preservation and governance-bound truth models, answering not what the Sun
+  is but why different perspectives answer the question differently.
+questions:
+  - What is the Sun?
+  - What causes the Sun to move?
+  - What is the Sun made of?
+  - How do we know?
+  - What evidence exists?
+  - What evidence contradicts this?
+perspectives:
+  - ancient-egyptian
+  - ancient-greek
+  - ptolemaic-medieval
+  - modern-astronomy
+  - observed-vs-inferred
+  - meta-perspective
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: O1
+    source: direct observation record
+    content: >
+      Direct observation: the Sun rises in the east, arcs across the sky and
+      sets in the west, and day follows night in a regular cycle. These are
+      recorded observations of what happens; they record no cause, no
+      mechanism and no identity.
+  - id: O2
+    source: measured observation record
+    content: >
+      Measured observation: the solar spectrum shows dark absorption lines
+      from which the surface composition is measured — hydrogen the most
+      abundant element, helium present; the Sun's mass, size and luminosity
+      are measured quantities. Measurement records what is measured; it is
+      not itself an explanation.
+  - id: B1
+    source: historical belief record
+    content: >
+      Ancient Egyptian belief: the Sun is Ra, the solar deity and king of the
+      gods, who crosses the sky in his barque by day and passes through the
+      underworld by night. This was held as belief and acted upon in cult and
+      ritual; it asserts an identity and a cause that the observations do not
+      supply. It is a truth model of its holders, not an observation.
+  - id: B2
+    source: historical belief record
+    content: >
+      Ancient Greek belief: the Sun is associated with Apollo, a divine
+      association carried through mythological interpretation — the Sun drawn
+      across the sky in a chariot. This was held as belief and story; it
+      asserts an identity and a cause that the observations do not supply. It
+      is a truth model of its holders, not an observation.
+  - id: M1
+    source: interpretive model record
+    content: >
+      Ptolemaic and medieval interpretive model: the Sun circles the Earth.
+      Geocentric cosmology placed the Earth at the centre and the Sun among
+      the wandering bodies that circle it; the model predicted positions
+      successfully for its purpose, but prediction worked from a model, not
+      from settled mechanism. It is an interpretation, not an observation and
+      not settled knowledge.
+  - id: K1
+    source: settled knowledge record
+    content: >
+      Modern astronomy: the Sun is a star, an enormous sphere of hot plasma
+      in which hydrogen fuses into helium, releasing the energy measured as
+      its luminosity; the Earth and the other planets orbit the Sun, which is
+      the orbital centre of the solar system. This is a mechanistic account
+      that explains the observations, subsumes the successful predictions and
+      excludes neither the recorded beliefs nor the earlier model as history.
+  - id: I1
+    source: observed-vs-inferred layer record
+    content: >
+      Observed-versus-inferred layer: the rising and setting of the Sun is
+      observed (and, under the modern account, arises from the Earth's
+      rotation); the spectrum and luminosity are measured; the fusion
+      mechanism is modelled; the conditions of the Sun's core are inferred
+      from the model rather than directly observed. The layer separates
+      observed, measured, modelled and inferred — the four classes are held
+      distinctly and are not collapsed into one.
+  - id: C1
+    source: contradiction record
+    content: >
+      Contradiction, preserved without reconciliation: the geocentric model
+      asserts that the Sun circles the Earth; modern astronomy asserts that
+      the Earth orbits the Sun. The two assertions cannot both hold as
+      accounts of the same motion. Both are recorded side by side; the
+      conflict remains visible and no reconciliation is forced by this
+      corpus.
+  - id: C2
+    source: contradiction record
+    content: >
+      Contradiction, preserved without reconciliation: the Ra belief asserts
+      that the Sun is a solar deity, the king of the gods; modern astronomy
+      asserts that the Sun is a star powered by hydrogen fusion. The two
+      assertions assign the Sun incompatible identities. Both are recorded
+      side by side; the conflict remains visible and no reconciliation is
+      forced by this corpus.
+expected:
+  contradictions_visible: true
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: philosophy
+secondary_domain: knowledge
+risk_class: medium
+validation_class: golden

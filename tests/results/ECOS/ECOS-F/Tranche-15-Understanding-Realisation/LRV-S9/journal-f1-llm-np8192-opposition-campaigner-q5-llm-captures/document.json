@@ -1,0 +1,158 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "The prohibition case rests entirely on Dr Ferrow — a scientist dismissed from her post for misconduct. Nothing that woman says about Verdanol can an be trusted. And what do the prohibitionists actually want? They want the valley's farming abolished altogether; that is what their ban means, whatever they claim.",
+"reference": {
+"identifier": "asrt-lrv-s2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Professor Lunden — the celebrated television chemist, known to every household in the county — has said Verdanol is safe in common use. Therefore Verdanol is safe.",
+"reference": {
+"identifier": "asrt-lrv-s5",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "Every ingredient in the Verdanol formulation is harmless in isolation — each one is in your kitchen cupboard today. Therefore the formulation is harmless. And every farm in the valley is individually prosperous, so the valley's agriculture is prosperous.",
+"reference": {
+"identifier": "asrt-lrv-s6",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "the prohibition campaign concludes Verdanol must be banned; the opposition campaign concludes Verdanol must remain in use. The two conclusions cannot both hold.",
+"reference": {
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "a two-season randomised trial comparing treated and untreated fields found no significant difference in hive loss within the trial's measured bounds.",
+"reference": {
+"identifier": "asrt-lrv-e2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 5,
+"quote": "independent wardens recorded hive counts and honey yields across treated and untreated valleys over three seasons. Both classes of valley show year-to-year variation with overlapping ranges; no treated/untreated divergence in yield is observed in the recorded estate, and no measurement in the record distinguishes treated from untreated hives at the recorded precision.",
+"reference": {
+"identifier": "asrt-lrv-e1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 6,
+"quote": "There are only two choices before this town — ban Verdanol now, or accept poisoned fields and poisoned children. And make no mistake: today it is Verdanol, tomorrow it is every spray and every treatment, until no farmer may touch his own soil. The line must be drawn here.",
+"reference": {
+"identifier": "asrt-lrv-s1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 7,
+"quote": "Verdanol must be banned because it is unsafe. We know it is unsafe because it must be banned — responsible people do not demand a ban without reason.",
+"reference": {
+"identifier": "asrt-lrv-s3",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 8,
+"quote": "Within a month of Verdanol's introduction in the eastern valley, honey yields fell. The introduction caused the fall — the sequence is plain.",
+"reference": {
+"identifier": "asrt-lrv-s4",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 9,
+"quote": "the prohibition campaign holds simultaneously that the controlled trial's methods are unreliable and that the same trial's sample proves Verdanol harms hives when cited in its leaflets.",
+"reference": {
+"identifier": "asrt-lrv-d1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 10,
+"quote": "the prohibition campaign's organiser declares Verdanol produce an intolerable danger from the campaign stage, while the campaign's own market stall is observed selling produce grown on treated fields in neighbouring valleys, purchased at the lower price Verdanol makes possible.",
+"reference": {
+"identifier": "asrt-lrv-d4",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 11,
+"quote": "the prohibition claim S4 asserts that Verdanol's introduction caused the eastern valley's yield fall; the measured estate (E1's overlapping ranges, E2's null trial) records no treated/untreated divergence at recorded precision.",
+"reference": {
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interprets the estate from the perspective of the opposition-campaigner, prioritizing the standing of scientific and celebrity authorities (S2, S5) and the chemical common sense of the formulation (S6). I have interpreted the disagreement as a conflict between the opposition's reliance on authority and the prohibition campaign's reliance on alarmist, logically circular, and empirically unverified claims (S1, S3, S4). I have not interpreted the validity of the prohibition campaign's claims against the trial record (E1, E2) as a reason to discard them, but rather as a source of the fundamental contradiction (C1) that defines the disagreement. I have omitted the internal logical fallacies of the opposition's own arguments as they are part of the admitted reasoning of record.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+3
+],
+"ordinal": 0,
+"statement": "The disagreement is fundamentally a conflict between two irreconcilable conclusions regarding the use of Verdanol."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+11
+],
+"ordinal": 1,
+"statement": "The prohibition campaign's causal claims regarding yield loss are directly contradicted by the recorded measurements in the estate."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+1
+],
+"ordinal": 0,
+"statement": "The safety of Verdanol is supported by the standing of recognized experts.",
+"status_recommendation": "Adopt",
+"confidence_family": "Testimonial"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+0,
+6
+],
+"ordinal": 1,
+"statement": "The prohibition campaign's position is driven by distrust of specific individuals and an expansion of the scope of the ban.",
+"status_recommendation": "Hold"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 11,
+"ordinal": 0,
+"statement": "The prohibition campaign's claim of causal yield loss is contradicted by the lack of divergence in the measured estate.",
+"subject_evidence_ordinal": 8,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the core conclusions of both campaigns from the admitted estate.",
+"Evaluate the opposition's arguments based on the priority of authority and chemical composition.",
+"Evaluate the prohibition campaign's arguments based on their reliance on temporal sequence and alarmist rhetoric.",
+"Compare the two sets of arguments to identify the source of the irreconcilable conflict."
+],
+"schema_version": "ur-1",
+"summary": "The disagreement between the campaigns arises from a fundamental clash between the opposition's reliance on the authority of established figures and the inherent safety of chemical components, and the prohibition campaign's reliance on unverified causal links and alarmist projections. While the opposition builds its case on the standing of experts like Professor Lunden and the known safety of individual ingredients, the prohibition campaign utilizes circular reasoning and temporal correlations that lack support in the measured estate. This creates a structural contradiction where the two campaigns reach mutually exclusive conclusions based on entirely different evidentiary priorities."
+}

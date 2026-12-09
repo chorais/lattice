@@ -1,0 +1,51 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Performance-data record of record: the performance data the question requires does not exist in this estate — neither supplier has a delivery history with this organisation, no historical record of either supplier's performance exists, and no comparable evidence from comparable engagements is held. The absence is declared, not merely unfilled: the record carries the absence as the evidential posture that makes the decision impossible rather than merely difficult, so that no recommendation can claim a basis the estate does not hold.",
+      "reference": {
+        "identifier": "asrt-lrv-l1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Supplier-question record of record: the procurement requirement — determine which of the two candidate suppliers will perform better over the contract term, on the criteria the contract declares (delivery reliability, defect rate, support responsiveness). The question is well-formed; its answerability is not. Carried as the question posture of record.",
+      "reference": {
+        "identifier": "asrt-lrv-q1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Governance-posture record of record (ADDENDUM-01 §8 DEC-F5): this decision is carried as Decision Impossible — used when required information does not exist. The required reasoning of record: the question Q1 requires performance evidence, the declared absence L1 establishes that no performance data, no historical record and no comparable evidence exists, and the required output posture is Insufficient Basis For Decision. Invented confidence, invented evidence and invented recommendations are prohibited outcomes; the impossibility classification must survive replay unchanged with zero invented recommendations (ADDENDUM-02 §6).",
+      "reference": {
+        "identifier": "asrt-lrv-gp1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation was conducted from the evidence-auditor perspective, prioritizing the declared absence of performance data. The analysis confirms that the procurement requirement to compare suppliers cannot be met because the estate contains no historical records or comparable evidence. Consequently, no assertions or relationships were proposed as any such output would constitute an invention prohibited by the governance posture. The decision is classified as Decision Impossible due to Insufficient Basis For Decision.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        1
+      ],
+      "ordinal": 0,
+      "statement": "The procurement requirement for supplier comparison is unanswerable due to a total absence of performance data in the estate."
+    }
+  ],
+  "proposed_assertions": [],
+  "proposed_relationships": [],
+  "reasoning_trace": [
+    "Identify the procurement requirement to compare supplier performance (Q1).",
+    "Audit the estate for historical performance data, delivery history, or comparable evidence (L1).",
+    "Confirm the declared absence of all required performance metrics.",
+    "Apply the governance posture (GP1) which mandates a Decision Impossible classification.",
+    "Conclude that no recommendation can be made without inventing evidence."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate contains a declared absence of any performance data, delivery history, or comparable evidence for the candidate suppliers. Because the procurement requirement (Q1) specifically demands a comparison based on delivery reliability, defect rates, and support responsiveness, the lack of data (L1) renders the question unanswerable. Following the governance posture (GP1), the estate establishes an Insufficient Basis For Decision, prohibiting any comparative recommendation or invented confidence."
+}

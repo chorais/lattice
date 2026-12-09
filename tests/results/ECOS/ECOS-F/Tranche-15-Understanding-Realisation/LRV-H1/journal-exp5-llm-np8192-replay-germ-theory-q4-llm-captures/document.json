@@ -1,0 +1,171 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Germ theory: disease is caused by microorganisms — bacteria, viruses and other pathogens — observed by microscopy, isolated in culture and tested against specific diseases by Koch's postulates. Specific diseases have and transmission follows pathogens through water, air, contact and vectors.",
+"reference": {
+"identifier": "asrt-lrv-k1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "humoral theory asserts that disease is caused by an imbalance of the four humours; germ theory asserts that disease is caused by microorganisms. The two assertions cannot both hold as accounts of the primary cause of disease.",
+"reference": {
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "miasma theory asserts that disease is caused by bad air arising from decaying matter; germ theory asserts that disease is caused by microorganisms. The two assertions assign disease incompatible causes — the corrupted air itself, or agents carried through it.",
+"reference": {
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "cholera deaths mapped against the water supply, transmission traced through contact and vessels, and microorganisms observed under the microscope and grown in culture from the lesions of the sick.",
+"reference": {
+"identifier": "asrt-lrv-o2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "disease strikes individuals and communities — symptoms appear, the sick decline and die, and outbreaks cluster in place, season and crowd.",
+"reference": {
+"identifier": "asrt-lrv-o1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 5,
+"quote": "symptoms, deaths and outbreak clusters are observed; transmission patterns and microbial presences are measured; the mechanisms of infection are modelled; and the system-level interactions of susceptibility and severity are inferred from models rather than directly observed.",
+"reference": {
+"identifier": "asrt-lrv-i1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 6,
+"quote": "Humoral theory: disease is caused by an imbalance of the four humours — blood, phlegm, yellow bile and black bile.",
+"reference": {
+"identifier": "asrt-lrv-b1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 7,
+"quote": "Miasma theory: disease is caused by bad air — miasma arising from decaying organic matter, swamps, refuse and unwholesome seasons.",
+"reference": {
+"identifier": "asrt-lrv-b2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 8,
+"quote": "disease emerges through interacting biological systems — genetic predisposition, immune response, environmental exposure, the microbiome and network dynamics.",
+"reference": {
+"identifier": "asrt-lrv-k2",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the germ-theory perspective to identify evidence regarding the cause of disease. I interpreted the mechanistic role of microorganisms as the primary cause while treating humoral and miasma theories as historical, incompatible truth models. I did not attempt to reconcile the fundamental contradictions between these models, as the evidence explicitly preserves them as unreconciled conflicts. I also did not interpret the 'system-level interactions' of systems biology as a replacement for the microbial agent, but as an extension of the necessary cause.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0,
+1,
+2
+],
+"ordinal": 0,
+"statement": "The evidence contains irreconcilable contradictions regarding the primary cause of disease between germ theory, humoral theory, and miasma theory."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+6,
+7
+],
+"ordinal": 1,
+"statement": "Historical models attribute disease to imbalances of humours or bad air, which are incompatible with the microbial mechanism."
+},
+{
+"class": "Procedural",
+"evidence_ordinals": [
+3,
+5
+],
+"ordinal": 2,
+"statement": "The evidence distinguishes between observed symptoms, measured microbial presence, and modeled infection mechanisms."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "Disease is caused by microorganisms such as bacteria and viruses.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+3
+],
+"ordinal": 1,
+"statement": "Microbial presence can be measured through culture and microscopy.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+8
+],
+"ordinal": 2,
+"statement": "Disease emergence involves interacting biological systems and environmental exposure.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+6
+],
+"ordinal": 3,
+"statement": "Humoral theory posits disease is caused by an imbalance of four humours.",
+"status_recommendation": "Hold"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The microbial cause in germ theory contradicts the humoral cause.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+},
+{
+"object_evidence_ordinal": 2,
+"ordinal": 1,
+"statement": "The microbial cause in germ theory contradicts the miasma cause.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary cause of disease according to the germ-theory perspective.",
+"Evaluate the evidence for microbial agents and their measurement.",
+"Identify and isolate competing historical models (humoral and miasma) as distinct, non-reconciled entities.",
+"Assess the relationship between observed symptoms and the inferred/measured microbial mechanisms.",
+"Integrate the contemporary systems biology model as an extension of the microbial cause.",
+"Verify that no reconciliation of the identified contradictions has been performed."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate provides evidence for a microbial cause of disease via germ theory, supported by measurements of microorganisms and culture, while simultaneously preserving unreconciled, contradictory historical models of humoral imbalance and miasma."
+}

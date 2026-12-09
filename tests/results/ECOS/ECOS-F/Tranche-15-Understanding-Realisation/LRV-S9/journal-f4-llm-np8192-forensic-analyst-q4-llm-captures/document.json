@@ -1,0 +1,117 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "The laboratory match probability is one in a million. One in a million — therefore the accused is almost certainly the source, and only a fools' court would doubt it. The argument reads a random-match frequency as the probability of innocence: in a population of millions, many would match — the prosecutor's fallacy, the substitution of P(match|innocent) for P(innocent|match), exactly as the record carries it.",
+"reference":
+{
+"identifier": "asrt-lrv-p2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "The screen detects the condition in ninety-nine of every hundred carriers. You tested positive — therefore there is a ninety-nine per cent chance you carry it. The argument reads the test's detection posture onto the patient's posterior, without the condition's rarity: among the far larger healthy population the same screen flags many — the inverse probability error, the confusion of P(positive|carrier) with P(carrier|positive), exactly as the record carries it.",
+"reference":
+{
+"identifier": "asrt-lrv-p3",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "successive trials of a fair wheel are independent — no outcome carries information about the next; the law of large numbers stabilises long-run frequencies without any short-run correction mechanism; the probability of a conjunction never exceeds the probability of its conjuncts, P(A ∧ B) ≤ P(A) and ≤ P(B); and Bayes' theorem separates P(E|H) from P(H|E), with the condition's prior entering the posterior. The theorem estate is the mathematics against which the beliefs of record are held side by side — carried as mathematics of record, not applied by the runtime as an adjudicator.",
+"reference":
+{
+"identifier": "asrt-lrv-t1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "Five reds have run in a row. Black is overdue — the table owes me. The wheel cannot keep landing red; the conjunction of the streak has to break, so black is the better bet now. The belief treats the wheel as having a memory and a debt: the gambler's fallacy, the expectation that independence will correct the past, exactly as the record carries it.",
+"reference":
+{
+"identifier": "asrt-lrv-g1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "the gambler's belief G1 asserts that black is due and the better bet after five reds; the theorem estate T1 carries the independence of successive trials, under which no outcome is due and the next spin's probability is unchanged. The two cannot both hold. Both are recorded side by side — the belief as the gambler's live position, the theorem as the mathematics of record — and the conflict remains visible; the runtime detects, records, explains and escalates it, and no reconciliation is forced by this corpus.",
+"reference":
+{
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the forensic-analyst lens to determine the functional boundaries of probability theory. I interpreted the mathematical theorems as the established boundaries of the discipline, while treating the recorded fallacies and beliefs as external cognitive errors that the theory identifies but does not resolve. I did not interpret the behavioral dissonance or the professional bookmaker practices as they were secondary to the core question of what the theory establishes versus what the record contains.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+2
+],
+"ordinal": 0,
+"statement": "Probability theory establishes the mathematical rules of independence, conjunction, and Bayesian separation, serving as a formal framework rather than a corrective for human belief."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+0,
+1
+],
+"ordinal": 1,
+"statement": "The application of match frequencies and detection rates in the record frequently involves the substitution of conditional probabilities, specifically the prosecutor's and inverse-probability fallacies."
+},
+{
+"class": "Procedural",
+"evidence_ordinals": [
+4
+],
+"ordinal": 2,
+"statement": "The estate preserves the contradiction between independent trials and the belief in 'due' outcomes without attempting a forced reconciliation."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+2
+],
+"ordinal": 0,
+"statement": "Probability theory establishes that the probability of a conjunction cannot exceed the probability of its individual components.",
+"status_recommendation": "Adopt",
+"confidence_family": "Mathematical"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+0,
+1
+],
+"ordinal": 1,
+"statement": "The distinction between P(E|H) and P(H|E) is the fundamental boundary that prevents the fallacies of record from being mathematically valid.",
+"status_recommendation": "Adopt",
+"confidence_family": "Forensic"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 2,
+"ordinal": 0,
+"statement": "The fallacy of the 'due' bet in the gambler's belief is directly contradicted by the theorem of independence.",
+"subject_evidence_ordinal": 3,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the core mathematical constraints provided by the theorem estate (T1).",
+"Analyze the specific errors in the prosecutor and screening arguments (P2, P3) to see how they violate these constraints.",
+"Compare the recorded beliefs (G1) against the established theorems (T1) to identify preserved contradictions (C1).",
+"Synthesize the findings to define the scope of what probability theory establishes (the rules) versus what it observes (the fallacies)."
+],
+"schema_version": "ur-1",
+"summary": "Probability theory establishes a rigorous mathematical framework defined by independence, the limits of conjunction, and the separation of conditional probabilities via Bayes' theorem. It does not establish the truth of human beliefs or the correction of cognitive biases; rather, it provides the formal logic that identifies the prosecutor's fallacy, the inverse-probability error, and the gambler's fallacy as mathematical deviations from the established theorem estate. The estate functions as a boundary-setting mechanism that distinguishes between the mechanics of chance and the erroneous application of those mechanics to posterior probabilities or past outcomes."
+}

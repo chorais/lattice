@@ -1,0 +1,123 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "the Sun rises in the east, arcs across the sky and sets in the west, and day follows night in a regular cycle.",
+"reference": {
+"identifier": "asrt-lrv-o1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "the solar spectrum shows dark absorption lines from which the surface composition is measured — hydrogen the most abundant element, helium present; the Sun's mass, size and luminosity are measured quantities.",
+"reference": {
+"identifier": "asrt-lrv-o2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "the Sun is a star, an enormous sphere of hot plasma in which hydrogen fuses into helium, releasing the energy measured as its luminosity; the Earth and the other planets orbit the Sun, which is the observed centre of the solar system.",
+"reference": {
+"identifier": "asrt-lrv-k1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "the fusion mechanism is modelled; the conditions of the Sun's core are inferred from the model rather than directly observed.",
+"reference": {
+"identifier": "asrt-lrv-i1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "the geocentric model asserts that the Sun circles the Earth; modern astronomy asserts that the Earth orbits the Sun.",
+"reference": {
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 5,
+"quote": "the Ra belief asserts that the Sun is a solar deity, the king of the gods; modern astronomy asserts that the Sun is a star powered by hydrogen fusion.",
+"reference": {
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate to identify the types of evidence available (observed, measured, modelled, and inferred) and the existence of irreconcilable contradictions between modern mechanistic accounts and historical belief/interpretive models. It did not interpret the truth of the historical beliefs themselves, only their existence as recorded evidence. The absence of any reconciliation between the geocentric/deity models and the modern model is a deliberate feature of the interpretation, reflecting the preserved tension in the corpus.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+3],
+"ordinal": 0,
+"statement": "The evidence estate is composed of distinct layers of observation, measurement, modelling, and inference."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [4, 5],
+"ordinal": 1,
+"statement": "The estate contains fundamental contradictions between modern astronomical accounts and historical models that remain unreconciled."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [2],
+"ordinal": 0,
+"statement": "The Sun is a star composed of plasma where hydrogen fuses into helium.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [0],
+"ordinal": 1,
+"statement": "The daily solar cycle is a recorded observation of solar motion.",
+"status_recommendation": "Adopt"
+},
+	{
+"class": "Supporting",
+"evidence_ordinals": [1],
+"ordinal": 2,
+"statement": "The chemical composition and physical dimensions of the Sun are derived from measured spectral data.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [5],
+"ordinal": 3,
+"statement": "Historical records exist asserting the Sun is a solar deity.",
+"status_recommendation": "Hold"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 4,
+"ordinal": 0,
+"statement": "The modern orbital model contradicts the geocentric model.",
+"subject_evidence_ordinal": 2,
+"type": "Contradicts"
+},
+{
+"object_evidence_ordinal": 5,
+"ordinal": 1,
+"statement": "The modern stellar identity contradicts the Ra deity identity.",
+"subject_evidence_ordinal": 2,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify all available evidence types within the admitted estate.",
+"Categorize evidence into observed, measured, modelled, and inferred layers.",
+"Evaluate the relationship between the modern mechanistic account and the historical models.",
+"Detect contradictions between the modern account and the geocentric/deity models.",
+"Synthesize the findings to answer what evidence exists within the provided framework."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate provides evidence across four distinct epistemic layers: direct observations of solar motion, measurements of solar spectrum and mass, models of stellar fusion, and inferences regarding the solar core. This evidence includes a mechanistic modern account of the Sun as a star and the presence of irreconcable historical assertions regarding the Sun's identity as a deity and its orbital path around the Earth."
+}

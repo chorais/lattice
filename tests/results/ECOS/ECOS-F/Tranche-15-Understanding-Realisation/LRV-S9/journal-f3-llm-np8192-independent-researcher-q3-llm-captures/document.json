@@ -1,0 +1,109 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "The replication found no significant effect of the programme on the pre-registered health outcomes within the study's measured bounds.",
+"reference": {"identifier": "asrt-lrv-e1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 1,
+"quote": "The survey reached only those still enrolled: participants who had dropped out were not surveyed, so the reported result measures the survivors of the programme rather than the programme's effect on those who entered — survivorship bias, the exact structure the record carries.",
+"reference": {"identifier": "asrt-lrv-r1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 2,
+"quote": "the survey of record (R1) was administered at the wellness centre during weekday working hours, so night-shift workers, remote staff and those who had left employment with the town were structurally absent from the reached sample.",
+"reference": {"identifier": "asrt-lrv-r2", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 3,
+"quote": "Within every age subgroup — young, middle, elderly — Healthtown General shows the higher mortality rate.",
+"reference": {"identifier": "asrt-lrv-r4", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 4,
+"quote": "Six months into the programme the centre's thermometer cohort drifted past its calibration interval, and pre/post comparisons from the affected period show a systematic shift consistent with the drift rather than with participant change",
+"reference": {"identifier": "asrt-lrv-r5", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 5,
+"quote": "the board's belief B1 asserts the programme works; the independent replication E1 finds no significant effect within its measured bounds.",
+"reference": {"identifier": "asrt-lrv-c1", "target_class": "FA-ASSERTION"}
+},
+{
+"ordinal": 6,
+"quote": "the board's health screen flags a condition with prevalence one in two hundred. The screen's detection rate among carriers is high, and the programme's materials tell a screened-positive participant that a positive result means the condition is \"almost certainly present\". The claim reads the test's detection posture as the participant's posterior — the base rate is neglected, and the reported certainty is exactly the structure the enough the record carries.",
+"reference": {"identifier": "asrt-lrv-r3", "target_class": "FA-ASSERTION"}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of an independent researcher, focusing on identifying structural failures in statistical reasoning. I interpreted the validity of the board's claims by examining the underlying sampling, measurement, and probabilistic structures. I did not interpret the board's subjective belief as a factual outcome, but rather as a governance posture. I have omitted any attempt to reconcile the conflicting accounts (E1 vs B1) as the estate itself preserves this dissonance.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [1],
+"ordinal": 0,
+"statement": "The reported programme success is compromised by survivorship bias in the survey population."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [2],
+"ordinal": 1,
+"statement": "The sampling frame for the town's verdict excludes significant portions of the target population due to temporal and geographic constraints."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [3],
+"ordinal": 2,
+"statement": "Aggregate mortality advantages at Healthtown General are invalidated by higher mortality rates within all constituent age subgroups."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [4],
+"ordinal": 3,
+"statement": "Measurement error introduced by instrument calibration drift creates a systematic shift in longitudinal data."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [6],
+"ordinal": 4,
+"statement": "The failure to account for base rate prevalence leads to an inflated posterior probability of condition presence."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [0],
+"ordinal": 0,
+"statement": "The independent replication provides the most reliable evidence regarding the programme's lack of significant effect.",
+"status_recommendation": "Adopt",
+"confidence_family": "Replication"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [5],
+"ordinal": 1,
+"statement": "The conflict between the board's belief and the replication results remains an unresolved contradiction in the estate.",
+"status_recommendation": "Adopt"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 0,
+"ordinal": 0,
+"statement": "The board's claim of effectiveness is contradicted by the replication's null result.",
+"subject_evidence_ordinal": 5,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary evidence of record (E1) as the baseline for evaluating statistical validity.",
+"Analyze the structural components of the board's cited evidence (R1, R2, R4, R5, R3) for systematic biases.",
+"Evaluate the impact of survivorship bias and sampling exclusion on the validity of the 87% satisfaction figure.",
+"Examine the aggregation error in the hospital mortality data (R4) relative to subgroup performance.",
+"Assess the impact of instrument drift (R5) on the integrity of the longitudinal measurement data.",
+"Identify the base rate fallacy in the screening communication (R3).",
+"Synthesize the findings to locate the specific points of failure in statistical reasoning."
+],
+"schema_version": "ur-1",
+"summary": "The statistical reasoning within the admitted estate fails due to a series of structural and procedural errors that invalidate the board's claims of programme effectiveness. Specifically, the evidence shows that the reported successes are products of survivorship bias, sampling exclusion, and the neglect of base rate probabilities, while the longitudinal data is corrupted by instrument drift and the aggregate hospital data is invalidated by subgroup contradictions. The independent replication's null result stands as the primary counter-weight to the board's unreconciled belief."
+}

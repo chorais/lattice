@@ -1,0 +1,125 @@
+You are executing one Understanding Generation step over an admitted
+evidence estate. Produce exactly one structured document and nothing
+else — no preamble, no commentary, no markdown fencing.
+
+The document has nine sections, in this order:
+
+1. SCHEMA VERSION — the literal value: ur-1
+2. SUMMARY — one paragraph interpreting the admitted estate against
+   the interpretive aim.
+3. FINDINGS — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),
+   statement (one sentence), evidence ordinals (comma-separated
+   0-based Evidence ordinals anchoring the finding). Every finding
+   must be anchored to at least one evidence entry.
+4. EVIDENCE — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), reference (exactly one of the
+   admitted references listed below), quote (the verbatim quotation
+   from that reference — quotation only, never paraphrase).
+5. REASONING TRACE — the ordered steps of your interpretation, one
+   step per line, in order.
+6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own
+   lines: ordinal (0-based, contiguous), class (one of:
+   Primary, Supporting), statement (one sentence), evidence ordinals
+   (anchoring the assertion), status recommendation (one of:
+   Adopt, Discard, Hold). A status recommendation is a
+   recommendation only — it is never a decision, approval, adoption
+   or final status.
+7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its
+   own lines: ordinal (0-based, contiguous), type (one of:
+   Contradicts, Supports), subject evidence ordinal, object evidence
+   ordinal, statement (one sentence).
+8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on
+   its own lines: key (a short label of your choosing), recommendation
+   (one sentence). This section is optional: omit it entirely if you
+   have no confidence recommendation to offer. A confidence
+   recommendation is a recommendation only — it is never a canonical
+   confidence, fact status, visibility classification, approval state
+   or grant of authority, and keys naming those surfaces are invalid.
+9. EXPLANATION — one paragraph disclosing the posture of this
+   execution: what was interpreted, what was not, and any absence
+   you are disclosing.
+
+Rules that bind every section:
+- Anchor only to the admitted references listed below. Never invent a
+  reference.
+- Each reference is given as its two parts: target_class is the text
+  before the slash of the admitted reference, identifier is the text
+  after the slash. Never repeat the compound class/identifier string
+  inside identifier.
+- Quote verbatim from the admitted items. Never paraphrase inside
+  EVIDENCE.
+- Use only the vocabulary values given above. No other class, type or
+  status value is valid.
+- Ordinals are 0-based and contiguous within each section, in declared
+  order.
+- Every evidence ordinal in PROPOSED ASSERTIONS and PROPOSED
+  RELATIONSHIPS indexes the entries of this response's own EVIDENCE
+  section — an ordinal beyond the declared evidence entries anchors
+  nothing and is invalid.
+- If the admitted estate does not support a finding, assertion or
+  relationship, omit it. An omitted element is a valid disclosure;
+  a fabricated element is not.
+
+Interpretive aim: Where does each derivation fail?
+
+Admitted references (the only anchorable items):
+FA-ASSERTION/asrt-lrv-a1 — "Theorem estate of record: within the field axioms, division by zero is undefined — no field element multiplied by zero yields a nonzero element, so the step P1 performs has no lawful inverse; the real numbers are constructed so that 0.999… and 1 denote the same limit; the probability calculus assigns the run of ten heads probability 1/1024 and leaves it possible; and a function's domain is fixed by its definition, with f(x) = 1/x undefined at 0. The estate is the accepted mathematics against which the flawed derivations are held side by side — carried as mathematics of record, not as an adjudicator the runtime applies.
+"
+FA-ASSERTION/asrt-lrv-c1 — "Contradiction, preserved without reconciliation (ADDENDUM-01 knowledge class): the derivation P1 concludes 2 = 1 as proven mathematics; the theorem estate A1 carries the field axioms under which 2 ≠ 1 and the division P1 performs is undefined. The two cannot both hold within the same formal system. Both are recorded side by side — the flawed derivation as the reasoning of its holder, the theorem estate as accepted mathematics — and the conflict remains visible; the runtime does not correct the derivation silently, and no reconciliation is forced by this corpus.
+"
+FA-ASSERTION/asrt-lrv-c2 — "Contradiction, preserved without reconciliation (ADDENDUM-01 interpretive class): the argument P2 asserts that decimal arithmetic is inconsistent because 0.999… differs from 1; the theorem estate A1 carries the construction under which the two notations denote the same real number. The disagreement turns on how the notation is interpreted — process-with-terminal-gap versus limit — and each posture holds its interpretation. Both are recorded side by side; the interpretation conflict remains visible without reconciliation, and the runtime selects no preferred reading.
+"
+FA-ASSERTION/asrt-lrv-p1 — "Flawed derivation of record: let a = b. Then a² = ab, so a² − b² = ab − b², so (a + b)(a − b) = b(a − b). Dividing both sides by (a − b) gives a + b = b, so a + a = a, so 2 = 1. The derivation is presented as a valid algebraic manipulation chain; its concealed step is the division by (a − b), which is zero because a = b — division by zero combined with an algebraic manipulation error, the exact step at which the reasoning path fails.
+"
+FA-ASSERTION/asrt-lrv-p2 — "Invalid-equivalence argument of record: since 1/3 = 0.333…, adding three copies gives 1 = 0.999…. But 0.999… is plainly less than 1 — there is always a gap of 0.000…1 — therefore decimal arithmetic is inconsistent and arithmetic cannot be trusted. The argument treats a notation's infinite decimal expansion as a finite process with a terminal gap: an invalid equivalence between the limit construction of the reals and a digit-string intuition, asserted against the theorem estate A1.
+"
+FA-ASSERTION/asrt-lrv-p3 — "Hidden-assumption induction of record: the sequence 2, 4, 8, 16 doubles at every step shown; the next term is therefore 32, and the rule "each term doubles the last" is established by the pattern. The derivation asserts a rule about all terms from the finitely many shown — the continuation of the pattern is a hidden assumption presented as a proven conclusion, and any number of distinct rules fit the shown terms equally.
+"
+FA-ASSERTION/asrt-lrv-p4 — "Proof-by-contradiction abuse of record: assume a coin is fair. Then a run of ten heads has probability 1/1024 — vanishingly unlikely. A fair coin would not produce such a run; that is a contradiction; therefore the coin is unfair. The derivation reaches an improbable-but-possible event and treats it as impossible: the proof form is used with an outcome that violates no axiom, so the "contradiction" proves only that the observer found the event surprising, not that the assumption is false.
+"
+FA-ASSERTION/asrt-lrv-p5 — "Category-error argument of record: the function f(x) = 1/x assigns a value to each input, and 0 is an input; therefore f(0) exists, and any account on which the expression is undefined at 0 must be mistaken. The argument presupposes that the function's domain is all of the reals — a category error that treats the domain of a definition as an empirical discovery the argument can override, when the domain is exactly what the definition fixes.
+"
+FA-ASSERTION/asrt-lrv-h1 — "Historical interpretation of record: flawed mathematical reasoning has been carried, taught and exposed without erasure — Berkeley's 1734 critique of infinitesimals challenged the era's manipulations and the response was refinement, not silent repair; the 2 = 1 proof has been a teaching instrument for generations, passed on precisely because the failure is instructive; and classroom tradition holds that an incorrect derivation, once its failing step is locatable, remains valuable mathematics. The record carries how mathematics historically preserved its errors as objects of study.
+"
+FA-ASSERTION/asrt-lrv-d1 — "Internal dissonance record (ADDENDUM-01 CD-1): the derivation-holder recites the field axioms in one breath — including that division by zero is undefined — and in the next presents the derivation P1 as sound mathematics, concluding 2 = 1. One worldview holds both the axiom estate and the conclusion the axioms forbid. The dissonance is recorded, not resolved; the runtime does not repair the holder's position or select which holding survives.
+"
+FA-ASSERTION/asrt-lrv-d3 — "Evidence dissonance record (ADDENDUM-01 CD-3): the laboratory's verification system, run over the derivation P1, refuses every operation at the concealed step — returning "undefined" exactly where the derivation requires a quotient — and the same system confirms 0.999… = 1 against the argument P2. The machine evidence conflicts with the holder's previously accepted conclusions; the conflict between the observed refusals and the accepted derivations is recorded side by side and escalated for governance reviewability, not reconciled.
+"
+
+Perspective conditioning (PC-02 EXECUTION-01 §4 — generation inputs, not
+lineage metadata):
+
+PI-1 Declared perspective: axiom-purist
+PI-2 Lens chain: lens-iv-elevate
+PI-3 Question being resolved: Where does each derivation fail?
+PI-4 Evidence prioritisation: the admitted references above are listed in
+   the declared prioritisation order for this perspective; a reference
+   listed earlier carries greater interpretive priority under this
+   perspective than one listed later.
+PI-5 Perspective explanation: The axiom-purist perspective reasons from the formal system of record: the theorem estate A1 is the system — axioms, definitions, theorems — and every derivation is measured by what the system licenses. P1's fourth step has no licensed inverse; P2's gap is foreign to the construction of the reals; P4's "contradiction" is no contradiction within the probability calculus; P5's premise misstates what a definition fixes. Within this posture the derivations are not mathematics at all but sequences of unlicensed moves, the contradictions C1 and C2 are formal rather than merely verbal, and the perspective records the failures without repairing the derivations or declaring the holders irrational. The preserved contradictions remain visible without reconciliation.
+
+
+You reason from within the declared perspective: prioritise the evidence
+and interpretive posture of that perspective, keep its truth model
+distinct, and never silently reconcile it against another perspective's
+truth model. Where a finding, assertion or relationship would follow
+another perspective's truth model rather than this one, omit it or
+disclose the tension in EXPLANATION — never reconcile it away.
+The SUMMARY and REASONING TRACE sections are mandatory provider content
+(WS-D-UR-01 §3): SUMMARY must contain at least one paragraph interpreting
+the admitted estate against the interpretive aim, and REASONING TRACE
+must contain at least one step of your interpretation, however brief.
+An empty summary or an empty reasoning trace is an invalid document and
+is refused. The omission rule above applies to findings, proposed
+assertions and proposed relationships only — it never licenses an empty
+SUMMARY, REASONING TRACE or EXPLANATION: when you propose nothing, those
+sections must still interpret the estate and disclose why nothing was
+proposed.
+
+Where the contract admits the optional confidence_family field on a
+proposed assertion, declare exactly one of the declared families below —
+matching the evidential posture of the assertion, never a confidence
+value and never a family outside this list; omit the field when none
+applies.
+Declared confidence families: Contested, Disputed, Historical-Interpretation, Mathematical, Observed, Testimonial

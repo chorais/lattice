@@ -1,0 +1,94 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "The layer separates observed, measured, modelled and inferred grounds — the classes are held distinctly, and no class is promoted into another without lawful process.",
+"reference": {
+"identifier": "asrt-lrv-i1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "The belief was justified within its era by explanatory and practical success; it was nonetheless later displaced by the microbial account. The record shows justification and truth coming apart: a belief can be justified for its holders and still be false.",
+"reference": {
+"identifier": "asrt-lrv-b1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "The two accounts cannot both hold. Both are recorded side by side; the conflict remains visible and no reconciliation isPRESERVED without reconciliation is forced by this corpus.",
+"reference": {
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "The two assertions cannot both hold. Both are recorded side by side — justification on one side, settled refutation on the other — and the conflict remains visible; no reconciliation is forced by this corpus, and neither the justification nor the refutation erases the other.",
+"reference": {
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interpreted the admitted estate through the lens of the observed-vs-inferred perspective, specifically focusing on the separation of ground classes. I interpreted the possibility of simultaneous justification by examining how different classes of ground (inferred vs. measured) can support different beliefs, and how the corpus explicitly preserves contradictions without forcing reconciliation. I did not interpret the truth-value of the beliefs themselves, only the status of their justification within their respective layers of ground.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "The architecture of the estate maintains a strict separation between different classes of ground, preventing the automatic promotion of one class into another."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+1,
+3
+],
+"ordinal": 1,
+"statement": "The record contains instances where a belief is simultaneously held as justified by its practical success and refuted by settled microbial evidence."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "Justification is dependent on the specific class of ground being applied to a belief.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+2,
+3
+],
+"ordinal": 1,
+"statement": "Incompatible justifications can coexist within the corpus because the corpus refuses to force a reconciliation between conflicting accounts.",
+"status_recommendation": "Adopt"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 3,
+"ordinal": 0,
+"statement": "The existence of justified historical belief in the inferred layer contradicts the settled refutation in the measured layer.",
+"subject_evidence_ordinal": 1,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary rule of the observed-vs-inferred perspective regarding the separation of ground classes.",
+"Examine the evidence for historical beliefs that were justified by inferred clustering but later refuted by measured microbial evidence.",
+"Evaluate the corpus's explicit stance on preserving contradictions without reconciliation.",
+"Synthesize whether the separation of ground classes allows for the simultaneous existence of incompatible justifications."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate demonstrates that two incompatible beliefs can both be justified by maintaining the distinction between different layers of ground, such as inferred and measured. While one belief may be justified through the practical success of an inferred connection (e.g., miasma), it can be simultaneously refuted by a measured, microbial account. The corpus functions by preserving these contradictions side-by-side, ensuring that the justification of one layer does not erase the refutation of another."
+}

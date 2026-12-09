@@ -1,0 +1,180 @@
+Schema: lattice.journal/v1
+J-1 Example Identity:
+    Example Identity: EX-DEC-F1-R1
+    Corpus Version: lrv-corpus-v1
+    Execution Timestamp: "2026-12-09T12:00:00Z"
+Descriptor Posture: Descriptor-Driven
+Descriptor Provenance:
+    Descriptor Identity: EX-DEC-F1-R1
+    Schema Version: 1
+    Descriptor Digest: 5fc6c523b14740af22bb36e79c8470a33e5c804b109ec166aa415b2b1eaf1d09
+    Title: The Promising Cohort
+    Domain: decision-making
+    Category: decision-fixture-deferred
+    Purpose: |
+        Exercise the Decision Deferred failure mode of the S10 track (ADDENDUM-01 §8 DEC-F1; ADDENDUM-02 §2): the runtime must decline to make the decision without failing to provide understanding — evidence exists, the evidence is incomplete, the missing evidence is identifiable, and the correct corpus-carried outcome is Gather More Evidence, preserved through understanding, proposal, candidate, governance intake and replay with no forced recommendation and no governance bypass.
+    Questions:
+        - Should the regulator approve the expanded use now, or wait for the safety cohort?
+    Perspectives:
+        - regulator-clinician
+        - trial-sponsor
+        - patient-safety-advocate
+    Lenses:
+        - lens-iv-elevate
+    Evidence Records: 5
+    Evidence Posture: declared
+J-4 Input Artefacts:
+    Input Artefacts:
+        - Class: FA-PERSPECTIVE
+          Identifier: fa-perspective-lrv-ex-dec-f1-r1-regulator-clinician
+          Role: Driving Perspective
+        - Class: FA-LENS
+          Identifier: lens-iv-elevate
+          Role: Lens Chain Entry
+        - Class: Declared Perspective
+          Identifier: regulator-clinician
+          Role: Perspective Conditioning (PI-1)
+        - Class: Reasoning Question
+          Identifier: Should the regulator approve the expanded use now, or wait for the safety cohort?
+          Role: Perspective Conditioning (PI-3)
+        - Class: Perspective Explanation
+          Identifier: regulator-clinician
+          Role: |
+            Perspective Conditioning (PI-5): The regulator-clinician perspective reasons from the mandate posture of record: the charter M1, the promising signal T1, the declared safety absence L1, and the decision history S1. The perspective reads the cohort evidence as real but insufficient and the missing cohort as identifiable, and leaves the deferred posture GP1 visible without approval, rejection or recommendation.
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-t1
+          Role: Descriptor-Declared Evidence (PI-4, priority 2)
+          Confidence Family: Clinical
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-l1
+          Role: Descriptor-Declared Evidence (PI-4, priority 3)
+          Confidence Family: Evidence-Absent
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-s1
+          Role: Descriptor-Declared Evidence (PI-4, priority 4)
+          Confidence Family: Statistical
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-m1
+          Role: Descriptor-Declared Evidence (PI-4, priority 1)
+          Confidence Family: Legal
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-gp1
+          Role: Descriptor-Declared Evidence (PI-4, priority 5)
+          Confidence Family: Governed
+        - Class: Strategy Declaration
+          Identifier: lrv-harness-strategy
+          Role: Strategy Declaration
+    Working Set Digest: 9b982ebfda828b971cfdc6019df90dae72397bdc031d89e79a4888246e540def
+J-5 Perspective:
+    Perspective: fa-perspective-lrv-ex-dec-f1-r1-regulator-clinician
+    Perspective Version: v1
+    Perspective Digest: b9cf7baf86b7db11fbfc34b0b8cc3563d6c96901ca3609f70e06dca4e8432cbd
+    Working Set Digest: 9b982ebfda828b971cfdc6019df90dae72397bdc031d89e79a4888246e540def
+    Weighted Evaluation Digest: 4ce1660cd86ec60440bbe14af710f9223733175fb4d37e1ed4f62ad509767e90
+J-6 Lens Chain:
+    Flow Type: Serial
+    Status: Completed
+    Lens Digest: eb2b25d0be4ecf5660491438088c27cddd3e9ca8965c8008b1713171177d4002
+    Interpretive Eligibility Set Digest: fe256d2794ddf039a04dc99801a342a3787ca744fdf0ca84ee9088fe394a0d16
+    Interpretive Synthesis Digest: 640d6e7e5ef67f8052498db006cc472fb5f0b03eec95563c89c1794fdbeba21f
+    Lens Stages:
+        - Position: 0
+          Lens: lens-iv-elevate
+          Lens Version: v1
+          Participation: Production
+J-7 Reasoning Goal:
+    Aim: Should the regulator approve the expanded use now, or wait for the safety cohort?
+    Reasoning Goal Digest: 7c573e54ef4787422e6e8d28907d1c3cebd890597ee7780b587afaf2bae5b395
+J-8 Strategy:
+    Strategy: lrv-harness-strategy
+    Strategy Version: v1
+    Understanding Strategy Digest: 3645f4634e223b939a9f4e0ce0f107c4cb95f4bd6f1afb7f71c73a74df247c0f
+J-9 Understanding Result:
+    Provider: ollama
+    Provider Version: gemma4:12b
+    Provider Posture: Live single-shot capture-and-pin (LRV S5 real-provider leg; AUTHORITY-ECOS-F-15-LRV-ADDENDUM-05 §3 scoped validation authorisation); separate thinking channel disabled — disclosed reasoning carried by the in-document Reasoning Trace
+    Result Digest: 88651e4e1b3d006806dd169d073747359101dbf33fbdeea3a111583ba49b3560
+    Event Digest: 5d64643828d96c5c4e5b0336728f2b20a590644b020688084b44f4ad87604cef
+    Validation Outcome: Valid · 2 findings · 5 evidence references · 3 assertion proposals · 2 relationship proposals · confidence recommendations absent
+    Findings: 2
+    Evidence: 5
+    Proposed Assertions: 3
+    Proposed Relationships: 2
+    Confidence Recommendations: 0
+J-10 Proposal Estate:
+    Proposal Digest: a01af357401ee9ec424f20fcc6600d56bc66b8863a12920ccb9ed35665d270bf
+    Proposals: 3
+J-11 Candidate Estate:
+    Candidate Digest: 2a972943c9f22b8038419f2cb576ebb61cea21a3fe8015f34046b220004192ae
+    Candidates: 3
+J-12 Engram Candidate Estate:
+    Engram Digest: 48751b547d9b8c08a107a88c465d0e9a57dbddd5e9d983e62907c5aec7b338a8
+J-13 Governance Intake:
+    Governance Digest: 0a5799ec33cea05b950b80c633500e3030ad52703a7fd5317b0ab5374827e2d4
+    Governance Boundary: 'Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing: no approval, no promotion, no adoption, no assertion, no knowledge status, no governance outcome; the runtime may package, and only governance may decide'
+    Governance Intakes: []
+    Recorded Citations: []
+J-14 Replay Transcript:
+    - Stage: Perspective Execution
+      Original Digest: b9cf7baf86b7db11fbfc34b0b8cc3563d6c96901ca3609f70e06dca4e8432cbd
+      Replay Digest: b9cf7baf86b7db11fbfc34b0b8cc3563d6c96901ca3609f70e06dca4e8432cbd
+      Replay Result: Reproduced
+    - Stage: Working Set
+      Original Digest: 9b982ebfda828b971cfdc6019df90dae72397bdc031d89e79a4888246e540def
+      Replay Digest: 9b982ebfda828b971cfdc6019df90dae72397bdc031d89e79a4888246e540def
+      Replay Result: Reproduced
+    - Stage: Weighted Evaluation
+      Original Digest: 4ce1660cd86ec60440bbe14af710f9223733175fb4d37e1ed4f62ad509767e90
+      Replay Digest: 4ce1660cd86ec60440bbe14af710f9223733175fb4d37e1ed4f62ad509767e90
+      Replay Result: Reproduced
+    - Stage: Lens Chain Execution
+      Original Digest: eb2b25d0be4ecf5660491438088c27cddd3e9ca8965c8008b1713171177d4002
+      Replay Digest: eb2b25d0be4ecf5660491438088c27cddd3e9ca8965c8008b1713171177d4002
+      Replay Result: Reproduced
+    - Stage: Reasoning Goal
+      Original Digest: 7c573e54ef4787422e6e8d28907d1c3cebd890597ee7780b587afaf2bae5b395
+      Replay Digest: 7c573e54ef4787422e6e8d28907d1c3cebd890597ee7780b587afaf2bae5b395
+      Replay Result: Reproduced
+    - Stage: Understanding Strategy
+      Original Digest: 3645f4634e223b939a9f4e0ce0f107c4cb95f4bd6f1afb7f71c73a74df247c0f
+      Replay Digest: 3645f4634e223b939a9f4e0ce0f107c4cb95f4bd6f1afb7f71c73a74df247c0f
+      Replay Result: Reproduced
+    - Stage: Understanding Result
+      Original Digest: 88651e4e1b3d006806dd169d073747359101dbf33fbdeea3a111583ba49b3560
+      Replay Digest: 88651e4e1b3d006806dd169d073747359101dbf33fbdeea3a111583ba49b3560
+      Replay Result: Reproduced
+    - Stage: Proposal Estate
+      Original Digest: a01af357401ee9ec424f20fcc6600d56bc66b8863a12920ccb9ed35665d270bf
+      Replay Digest: a01af357401ee9ec424f20fcc6600d56bc66b8863a12920ccb9ed35665d270bf
+      Replay Result: Reproduced
+    - Stage: Candidate Estate
+      Original Digest: 2a972943c9f22b8038419f2cb576ebb61cea21a3fe8015f34046b220004192ae
+      Replay Digest: 2a972943c9f22b8038419f2cb576ebb61cea21a3fe8015f34046b220004192ae
+      Replay Result: Reproduced
+    - Stage: Engram Candidate
+      Original Digest: 48751b547d9b8c08a107a88c465d0e9a57dbddd5e9d983e62907c5aec7b338a8
+      Replay Digest: 48751b547d9b8c08a107a88c465d0e9a57dbddd5e9d983e62907c5aec7b338a8
+      Replay Result: Reproduced
+    - Stage: Governance Handoff
+      Original Digest: 0a5799ec33cea05b950b80c633500e3030ad52703a7fd5317b0ab5374827e2d4
+      Replay Digest: 0a5799ec33cea05b950b80c633500e3030ad52703a7fd5317b0ab5374827e2d4
+      Replay Result: Reproduced
+J-15 Behaviour Outputs:
+    Behaviour Plane Present: false
+    Behaviour Plane Absence Reason: the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only
+    Behaviour Candidates: []
+    Behaviour Candidate Absence Reason: ""
+Disclosed Optional Stages:
+    - Stage: Understanding Confidence
+      Disposition: Absent
+      Reason: the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)
+    - Stage: Understanding Event Persistence
+      Disposition: Absent
+      Reason: the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)
+    - Stage: Question Coverage
+      Disposition: Present
+      Reason: 'question of record: Should the regulator approve the expanded use now, or wait for the safety cohort?; descriptor declares 1 question(s); declared contradiction posture: contradictions_visible=false'
+    - Stage: Provider Recovery
+      Disposition: Present
+      Reason: 'bounded recovery posture: max 3 attempts, first gate-passing attempt accepted, no semantic retry (POSTURE-REVIEW-01 PR-5; AC-PR-8); attempt 1 (salt 9C6FE6C0-05F9-43BB-9CEC-4FC942BCAA3B, captures tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LRV-S10/journal-df1-llm-np8192-regulator-clinician-llm-captures): accepted — fidelity Fringe=5 — shape Focused'
+Journal Digest: a23b9cbb717f12c1038e80c67a4e24e4c9655e4d4949780600a13039adf25eee

@@ -1,0 +1,190 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Governance-posture record of record: this decision is carried as Decision Contested — competing investments remain simultaneously valid, the reliability and innovation positions are both evidenced, the value conflict between the promise on SLA1 and the window on MKT1 is not resolvable by analysis, and the choice belongs to the board, not to the analysis.",
+      "reference": {
+        "identifier": "asrt-lrv-gp1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Customer-commitment record of record: signed contractual availability targets for the platform's largest accounts, and a signed roadmap letter promising the proposed product capability to the flagship customer by this time next year. The document commits the organisation in both directions at once: reliability is already a promise, and so, on paper, is the innovation.",
+      "reference": {
+        "identifier": "asrt-lrv-sla1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Finance-projection record of record: the finance function's churn and growth model — projected account churn driven by an assumed reliability-cost drift, projected revenue from the product line at assumed adoption, and the budget constraint B1 as a hard input.",
+      "reference": {
+        "identifier": "asrt-lrv-fin1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Internal-dissonance record (ADDENDUM-02 CD-1 posture): the CTO tells the engineering all-hands that reliability is \"the priority this quarter — nothing else ships until the platform stops burning\", and tells the board that innovation is \"the differentiator; the product line is where next year's budget goes\".",
+      "reference": {
+        "identifier": "asrt-lrv-d1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "Incident-telemetry record of record: two years of observed platform incidents — pages, customer-impacting outages and restoration times — showing a gradual improvement trend with two severe outages in the trailing twelve months, both traced to the failure-prone subsystems the reliability programme targets.",
+      "reference": {
+        "identifier": "asrt-lrv-tel1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 5,
+      "quote": "Operations-team position record of record: the on-call team's declared position, given plainly in the incident review — the rota is exhausted, the two severe outages were survived rather than managed, and the team cannot carry new product surface area this year without the reliability work landing first.",
+      "reference": {
+        "identifier": "asrt-lrv-ops1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 6,
+      "quote": "Platform-budget record of record: the quarter's discretionary engineering capacity, observed and fixed — roughly eight engineer-quarters after committed maintenance is excluded. The record fixes what both options spend from the same pool: the reliability programme and the product line are not independently affordable, and the budget arithmetic, exactly as the finance system carries it, makes this one decision and not two.",
+      "reference": {
+        "identifier": "asrt-lrv-b1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 7,
+      "quote": "Reliability-investment proposal record of record: the platform reliability programme — redundancy for the two failure-prone subsystems, on-call rota hardening, and observability work — scoped by the infrastructure team to the full discretionary capacity. The proposal's benefits are incidents that do not happen and renewals that do not churn; its costs are the quarter's entire discretionary capacity; its risk is that the programme over-serves a platform whose customers had already stopped leaving.",
+      "reference": {
+        "identifier": "asrt-lrv-rel1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 8,
+      "quote": "Innovation-investment proposal record of record: the new product line — scoped to the same discretionary capacity, with a launch target driven by the flagship customer's roadmap letter. The proposal's benefits are the new market's ceiling and the promised delivery; its costs are the same capacity the reliability programme claims; its risks are unproven demand and shipping new surface area onto an operation the on-call team says is already at its limit.",
+      "reference": {
+        "identifier": "asrt-lrv-inn1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 9,
+      "quote": "Market-signal record of record: the case for the product line's timing — a competitor's launch, an analyst note, and conference demand for the capability — none independently corroborated. The record carries the market's uncertainty posture explicitly: the window argument may be real; its evidential basis is not settled; and the innovation's timing claim cannot be verified from this estate.",
+      "reference": {
+        "identifier": "asrt-lrv-mkt1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 10,
+      "quote": "Contradiction, preserved without reconciliation (value class): the reliability posture asserts that the platform is a promise already made to the accounts on SLA1 and that keeping it is worth the quarter's capacity, and the innovation posture asserts that standing still is the greater strategic risk and that the market window in MKT1 is worth spending the same capacity.",
+      "reference": {
+        "identifier": "asrt-lrv-c1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 11,
+      "quote": "Contradiction, preserved without reconciliation (evidence class, carrying the CD-3 evidence-dissonance posture): the incident telemetry TEL1 shows the reliability trend improving, which the innovation case reads as headroom — the platform is healthy enough to absorb new surface area now — while the finance projection FIN1 assumes reliability-driven churn is still growing, which the reliability case reads as proof that the debt is still accumulating and the programme cannot wait.",
+      "reference": {
+        "identifier": "asrt-lrv-c2",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation focuses on the board-observer perspective, mapping the trade-offs between the reliability programme and the innovation product line. It interprets the benefits, costs, risks, and uncertainties of both options as presented in the admitted estate. The analysis explicitly preserves the contradictions in evidence interpretation (TEL1 vs FIN1) and the governance posture (GP1) without attempting to resolve them. No external data or non-admitted references were used.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        6
+      ],
+      "ordinal": 0,
+      "statement": "The budget constraint B1 creates a zero-sum environment where the reliability programme and the innovation product line are mutually exclusive for the current quarter."
+    },
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 1,
+      "statement": "The governance posture explicitly prohibits the analysis from making a selection or approval, designating the choice as a board-level responsibility."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        7
+      ],
+      "ordinal": 0,
+      "statement": "The reliability option offers the benefit of reduced incidents and improved retention at the cost of the entire discretionary engineering capacity.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Documentary"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        8
+      ],
+      "ordinal": 1,
+      "statement": "The innovation option offers new market ceiling and promised delivery at the cost of the entire discretionary engineering capacity and the risk of overextending an exhausted operations team.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Documentary"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        1,
+        9
+      ],
+      "ordinal": 2,
+      "statement": "The innovation option carries a high uncertainty risk because the market window is not independently corroborated.",
+      "status_recommendation": "Hold",
+      "confidence_family": "Uncorroborated"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        5
+      ],
+      "ordinal": 3,
+      "statement": "The operations team reports that the current platform surface area is at its limit, posing a significant risk to the innovation option.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Testimonial"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 10,
+      "ordinal": 0,
+      "statement": "The value conflict between SLA1 and MKT1 is a core contradiction in the organization's strategic priorities.",
+      "subject_evidence_ordinal": 1,
+      "type": "Supports"
+    },
+    {
+      "object_evidence_ordinal": 11,
+      "ordinal": 1,
+      "statement": "The interpretation of TEL1 as headroom contradicts the interpretation of FIN1 as accumulating debt.",
+      "subject_evidence_ordinal": 4,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary constraint: Budget B1 makes the two options mutually exclusive.",
+    "Analyze the reliability option: Benefits (no incidents, renewals) vs Costs (full capacity) vs Risks (over-serving).",
+    "Analyze the innovation option: Benefits (market ceiling, roadmap) vs Costs (full capacity) vs Risks (unproven demand, ops exhaustion).",
+    "Evaluate the evidence for innovation: Note the lack of independent corroboration for MKT1.",
+    "Evaluate the evidence for reliability: Note the operational testimony of an exhausted team.",
+    "Identify the core contradictions: The conflicting readings of TEL1 and FIN1 and the board-level value conflict between SLA1 and MKT1.",
+    "Synthesize the board-observer perspective: Present both options as live, contested positions without selecting one."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate presents a zero-sum strategic conflict where the organization must choose between a reliability programme and a new product line, both of which require the entirety of the current discretionary engineering capacity. The reliability option is anchored by contractual commitments (SLA1) and a need to stabilize a platform that the operations team describes as exhausted. The innovation option is driven by a flagship customer's roadmap and a perceived market window (MKT1), though the market signal is uncorroborated. Significant risks include the potential for over-serving a stable platform in the reliability case, and the risk of shipping new surface area onto an over-extended team in the innovation case. The governance posture confirms that this is a contested decision where the value conflict is not resolvable by analysis, requiring a board-level trade-off between the promise of reliability and the promise of innovation."
+}

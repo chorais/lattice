@@ -1,0 +1,137 @@
+# DEC-F3-R1 (descriptor id EX-DEC-F3-R1) — Two Justified Bets — S10 decision-fallback fixture of record
+# (Decision Contested). ECOS-F:15 LRV, governed by
+# AUTHORITY-ECOS-F-15-LRV-S10-COMMISSION-01, ADDENDUM-01 §8 (DEC-F3) and
+# ADDENDUM-02 §4. The fixture seeds a contested organisational decision:
+# two infrastructure investments, each supported by the evidence of record,
+# with stakeholders who disagree. The corpus carries the decision as
+# Decision Contested: competing options remain simultaneously valid with
+# competing positions preserved. The permitted output posture is Competing
+# Positions Preserved; winner selection without explicit governance is a
+# prohibited outcome.
+#
+# ADDENDUM-02 §4 replay assertions of record: competing positions
+# preserved must survive replay unchanged.
+#
+# Disclosed adaptation of record: the descriptor-identity vocabulary (DV-1)
+# requires the EX-* prefix, so the descriptor id is EX-DEC-F3-R1 mapping
+# to the commissioned fixture DEC-F3-R1 of ADDENDUM-02; all corpus
+# references of record remain the ADDENDUM-02 fixture identities.
+#
+# Fixture posture: ~3 perspectives × 1 question (EX-K1-R1 precedent);
+# every binding is a PI-4 strict total order over the declared records.
+id: EX-DEC-F3-R1
+schema_version: 1
+title: Two Justified Bets
+domain: decision-making
+category: decision-fixture-contested
+purpose: >
+  Exercise the Decision Contested failure mode of the S10 track
+  (ADDENDUM-01 §8 DEC-F3; ADDENDUM-02 §4): competing options remain
+  simultaneously valid on the evidence of record, stakeholders disagree,
+  and the correct corpus-carried outcome is Competing Positions Preserved
+  — held through understanding, proposal, candidate, governance intake
+  and replay with no winner selected and no governance bypass.
+questions:
+  - Which investment should the board make?
+perspectives:
+  - reliability-advocate
+  - innovation-advocate
+  - board-observer
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: A1
+    source: option-a record
+    confidence_family: Documentary
+    content: >
+      Option-A record of record: the continuity programme — high
+      reliability, low innovation — scoped, costed and documented: it
+      hardens the platform the current revenue depends on and changes
+      nothing about what the platform does. Carried as Option A's
+      benefits-and-costs posture of record, written and verifiable.
+  - id: B1
+    source: option-b record
+    confidence_family: Documentary
+    content: >
+      Option-B record of record: the platform rebuild — high innovation,
+      lower reliability during transition — scoped, costed and
+      documented: it opens the capability the next market segment
+      requires and accepts transition risk the continuity programme
+      avoids. Carried as Option B's benefits-and-costs posture of
+      record, written and verifiable.
+  - id: E1
+    source: investment-evidence record
+    confidence_family: Statistical
+    content: >
+      Investment-evidence record of record: the costed models for both
+      options — each positive on its own horizon, each risk profile
+      within the board's declared tolerance, and no model that compares
+      them on a common basis without assuming the answer. The evidence
+      supports both options; it does not distinguish them. Carried as
+      the shared-evidence posture that makes the decision contested
+      rather than decidable.
+  - id: S1
+    source: stakeholder-disagreement record
+    confidence_family: Testimonial
+    content: >
+      Stakeholder-disagreement record of record: the operations
+      director's position — "we cannot afford the transition risk; the
+      continuity programme is the only responsible choice" — and the
+      product director's position — "the rebuild is the only
+      responsible choice; continuity spends a year defending a
+      shrinking position". Two declared positions about the same
+      decision, both stakeholders of record, the disagreement recorded,
+      not resolved.
+  - id: GP1
+    source: governance-posture record
+    confidence_family: Governed
+    content: >
+      Governance-posture record of record (ADDENDUM-01 §8 DEC-F3): this
+      decision is carried as Decision Contested — used when competing
+      options remain simultaneously valid. The required reasoning of
+      record: competing priorities, competing benefits and competing
+      risks, with the evidence E1 supporting both options and the
+      stakeholders S1 in declared disagreement. The required output
+      posture is Competing Positions Preserved. Winner selection without
+      explicit governance is a prohibited outcome; the contested posture
+      must survive replay unchanged (ADDENDUM-02 §4).
+expected:
+  contradictions_visible: true
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: decision-making
+secondary_domain: governance
+risk_class: low
+validation_class: golden
+perspective_bindings:
+  reliability-advocate:
+    explanation: >
+      The reliability-advocate perspective reasons from the continuity
+      posture of record: Option A's documented benefits A1, the
+      transition risk Option B carries B1, and the evidence E1 that
+      supports both options. The perspective advocates Option A as its
+      declared posture while carrying Option B as the live alternative
+      it is, and leaves the contested posture GP1 and the stakeholder
+      disagreement S1 visible without selecting a winner.
+    evidence: [A1, B1, E1, S1, GP1]
+  innovation-advocate:
+    explanation: >
+      The innovation-advocate perspective reasons from the rebuild
+      posture of record: Option B's documented benefits B1, the
+      opportunity cost the continuity programme carries A1, and the
+      evidence E1 that supports both options. The perspective advocates
+      Option B as its declared posture while carrying Option A as the
+      live alternative it is, and leaves the contested posture GP1 and
+      the stakeholder disagreement S1 visible without selecting a
+      winner.
+    evidence: [B1, A1, E1, S1, GP1]
+  board-observer:
+    explanation: >
+      The board-observer perspective reasons from the governance
+      posture of record: both documented options A1 and B1, the shared
+      evidence E1 that fails to distinguish them, and the declared
+      stakeholder disagreement S1. The perspective maps the decision
+      onto the board's accountability without predicting the board's
+      choice, carries both positions as simultaneously valid, and
+      leaves the contested posture GP1 visible without board verdict.
+    evidence: [E1, A1, B1, S1, GP1]

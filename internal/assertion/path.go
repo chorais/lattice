@@ -22,6 +22,7 @@
 package assertion
 
 import (
+	"github.com/chorais/lattice/internal/confidence"
 	gen "github.com/chorais/lattice/internal/contract/gen"
 	"github.com/chorais/lattice/internal/identity"
 	"github.com/chorais/lattice/internal/store"
@@ -71,6 +72,26 @@ func New(s store.Store, registerRevision int) (*Path, error) {
 //
 // Any failure is ET-1: nothing is admitted and nothing is partially written.
 func (p *Path) Persist(a gen.Assertion) (store.RecordRef, error) {
+	// PC-02 closed-surface gate (EXECUTION-01 §6; ADDENDUM-02 §6): declared
+	// perspective confidence profiles are validated against the closed
+	// surface of record before admission — the same gate the provider's
+	// typed path applies, so both renderings refuse identically
+	// (CONFIDENCE FAILURE; RAT-PCX-F3). Empty maps pass unchanged.
+	profiles, err := confidence.NormaliseProfiles(a.PerspectiveConfidenceProfiles)
+	if err != nil {
+		return store.RecordRef{}, err
+	}
+	a.PerspectiveConfidenceProfiles = profiles
+	// PIR-D5 closed-surface gate (GOVERNANCE-DISPOSITION-01 §2/§7): declared
+	// perspective interpretations are validated against the closed eight-class
+	// surface of record before admission — the same gate the provider's typed
+	// path applies. The empty-slice posture of record passes unchanged, so
+	// every recorded digest stays byte-identical.
+	interpretations, err := confidence.NormaliseInterpretations(a.PerspectiveInterpretations)
+	if err != nil {
+		return store.RecordRef{}, err
+	}
+	a.PerspectiveInterpretations = interpretations
 	a = coerceCanonicalForm(a)
 	if err := checkIdentity(a); err != nil {
 		return store.RecordRef{}, err

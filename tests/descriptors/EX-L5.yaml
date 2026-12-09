@@ -1,0 +1,303 @@
+# EX-L5 — How Does Lattice Handle Failure? — S11
+# runtime-self-demonstration descriptor of record (failure and recovery).
+# ECOS-F:15 LRV, governed by AUTHORITY-ECOS-F-15-LRV-S11-COMMISSION-01 and
+# its addenda. The example asks the runtime to explain how it handles
+# failure — refusal, replay, recovery, the execution salt posture,
+# completion-signal and transport-failure validation, failure-evidence
+# preservation and governance escalation — using only accepted programme
+# evidence of record (COMMISSION-01 §2, §3, §4, §6; ADDENDUM-01 LSI-4;
+# ADDENDUM-02 §1 EX-L5 checklist).
+#
+# Commission mapping of record:
+# - EX-L5 (COMMISSION-01 §4): replay, refusal, recovery, execution salt
+#   and governance escalation explained using accepted postures
+#   (POSTURE-REVIEW-01-DISPOSITION-01; RB-PC-1-DISPOSITION-01).
+# - ADDENDUM-01 LSI-4 recovery integrity: replay explained correctly,
+#   execution salt explained correctly, quote-fidelity posture explained
+#   correctly, recovery chain described correctly.
+# - Recovery-chain exemplar of record: the EX-D2 live recovery lineage —
+#   quote-fidelity gate → declared salt → bounded recovery → accepted
+#   estate — the first corpus-stage demonstration (S10-DISPOSITION-01 §5).
+# - ADDENDUM-02 strong question: can Lattice explain why failure is safe?
+#
+# Execution posture of record: deterministic echo execution first; the S11
+# commission grants no live-provider authorisation, so any live leg for
+# this descriptor is requested from the Authority separately and is not
+# self-authorised (S6A-LIVE-AUTHORISATION-01 §11 standing policy).
+#
+# Schema of record: LRV-H1-A1-D1 schema v1 with the PC-02 optional surfaces
+# (perspective_bindings, per-record confidence_family), additive only.
+id: EX-L5
+schema_version: 1
+title: How Does Lattice Handle Failure?
+domain: governance
+category: runtime-self-demonstration-recovery
+purpose: >
+  Exercise the EX-L5 failure class of the S11 runtime self-demonstration
+  track by asking the runtime to explain why failure is safe in the
+  realised architecture — a corrupted generation is mechanically detected
+  at the quote-fidelity gate rather than silently accepted; an abnormal
+  transport completion is preserved as explicit failure evidence rather
+  than silently absorbed; recovery from a deterministic failure path uses
+  the declared execution salt, which is recorded, bounded, mechanically
+  triggered and part of lineage rather than hidden sampler variance;
+  failed attempts remain auditable at their own write-once paths; replay
+  re-derives the captured estate byte-identically and never regenerates;
+  and anything the runtime cannot justify is escalated to governance
+  rather than papered over — using only accepted programme evidence of
+  record, and claiming no recovery capability beyond the accepted
+  postures (S11-COMMISSION-01 §2, §3, §4, §6; POSTURE-REVIEW-01 and its
+  DISPOSITION-01; RB-PC-1-DISPOSITION-01; ADDENDUM-01 LSI-4;
+  ADDENDUM-02 §1).
+questions:
+  - What happens when generated understanding fails validation?
+  - What is the execution salt posture, and what is it not?
+  - How does recovery preserve replay, audit and governance boundaries?
+  - What does replay mean, and what does it never regenerate?
+  - How are failed attempts preserved as auditable evidence?
+perspectives:
+  - architecture-orientation
+  - governance-orientation
+  - capability-auditor
+  - limitation-sceptic
+  - onboarding-reader
+  - observed-vs-inferred
+  - meta-perspective
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: QF-1
+    source: quote-fidelity-gate record
+    confidence_family: Documentary
+    content: >
+      Quote-fidelity-gate record of record: generated understanding is
+      mechanically validated for quote fidelity at the provider seam — a
+      corrupted response is detectable by mechanical means, and recovery
+      is mechanically possible, without violating replay or governance
+      principles (POSTURE-REVIEW-01 §2, PR-1; POSTURE-REVIEW-01-DISPOSITION-01
+      §2, which reclassified quote-fidelity corruption from disclosed
+      acceptable difference to minor runtime amendment: Detection =
+      Mechanically Possible, Recovery = Mechanically Possible, Audit =
+      Preserved).
+  - id: ES-1
+    source: execution-salt record
+    confidence_family: Documentary
+    content: >
+      Execution-salt record of record: the accepted recovery mechanism for
+      a deterministic failure path is the execution salt — declared,
+      recorded, auditable, replayable, bounded and mechanically triggered
+      declared input perturbation (POSTURE-REVIEW-01-DISPOSITION-01 §5).
+      The salt is explicitly not semantic selection, not answer shopping,
+      not perspective manufacturing, and not provider or sampler
+      randomness; its accepted purpose is recovery from deterministic
+      failure paths, and the recovered estate remains replayable because
+      the variation occurs entirely within the declared-input boundary —
+      the salt is part of lineage (§5, §6, §9).
+  - id: CS-1
+    source: completion-and-transport record
+    confidence_family: Documentary
+    content: >
+      Completion-and-transport record of record: the runtime validates
+      the completion signal of provider execution and preserves
+      transport-failure evidence explicitly — a successful initial
+      connection and submission followed by an abnormal completion is
+      visible as an explicit failure state, never silently absorbed
+      (POSTURE-REVIEW-01 PR-2, PR-3; DISPOSITION-01 §8 accepts completion
+      signal validation and failure-evidence preservation as runtime
+      hardening; TD-PR-2 transport abnormalities explicitly visible;
+      TD-PR-3 completion state explicitly visible).
+  - id: BR-1
+    source: bounded-retry record
+    confidence_family: Documentary
+    content: >
+      Bounded-retry record of record: recovery discipline is bounded and
+      declared — naive resubmission is not recovery, because an identical
+      request at temperature 0 reproduces the identical output path, so
+      recovery requires either mechanical rejection or disclosed prompt
+      amendment rather than repeated execution of identical requests
+      (RB-PC-1-DISPOSITION-01 §5; POSTURE-REVIEW-01 §2). Silent retry,
+      undisclosed prompt mutation, answer shopping, semantic winner
+      selection and undocumented resubmission are prohibited postures
+      (POSTURE-REVIEW-01 §6); prompt construction amendment is accepted
+      when disclosed, write-once, lineage-visible and governance-visible,
+      with prior attempts preserved (RB-PC-1-DISPOSITION-01 §4).
+  - id: FE-1
+    source: failure-evidence record
+    confidence_family: Documentary
+    content: >
+      Failure-evidence record of record: failed attempts remain auditable
+      evidence of record (POSTURE-REVIEW-01 §2: failure-evidence
+      preservation; DISPOSITION-01 §10: failed attempts remain auditable,
+      AC-PR-6) — the write-once harness refuses any derived journal path
+      that already exists (A1-O2), so a failed attempt is never
+      overwritten by a retry: attempt and recovery each live at their own
+      declared paths, and the lineage from failure to recovery is
+      visible (TD-PR-4: recovery attempts lineage-visible).
+  - id: RC-1
+    source: recovery-chain-exemplar record
+    confidence_family: Observed
+    content: >
+      Recovery-chain-exemplar record of record: the EX-D2 recovery event
+      of the S10 live estate is the accepted exemplar chain —
+      quote-fidelity gate → declared salt → bounded recovery → accepted
+      estate — the first corpus-stage demonstration of the chain
+      operating inside live corpus execution rather than a posture-review
+      test harness, preserved explicitly as part of the S10 evidence
+      record (S10-DISPOSITION-01 §5; S10-LIVE authority observation:
+      recovery demonstrated without sampling variance, governance
+      variance or replay variance — POSTURE-REVIEW-01-DISPOSITION-01 §9).
+  - id: RP-1
+    source: replay-doctrine record
+    confidence_family: Documentary
+    content: >
+      Replay-doctrine record of record: replay means validate the
+      captured estate, never regenerate understanding (RB-PC-1-DISPOSITION-01
+      §7 — this remains doctrine); replayed estates remain byte-identical
+      (TD-PR-5), replay divergence is 0 for deterministic estates (S9
+      TD-FAL-5; S10 TD-DEC-7), and every accepted estate remained
+      replay-neutral and digest-neutral through the remediation sweep
+      (PRE-S10-REMEDIATION-01-DISPOSITION-01 §5: no accepted estate, no
+      accepted digest, no accepted evidence chain required modification).
+  - id: NV-1
+    source: variance-attribution record
+    confidence_family: Documentary
+    content: >
+      Variance-attribution record of record: all variance is attributable
+      — the demonstrated recovery introduces no sampling variance, no
+      governance variance and no replay variance, because the variation
+      source is the execution salt, which is declared and part of
+      lineage, not hidden sampler state (POSTURE-REVIEW-01-DISPOSITION-01
+      §9; the governing principle that all variance must be attributable
+      is preserved). The default production posture remains temperature 0
+      with deterministic understanding as the governing operational
+      posture (DISPOSITION-01 §7).
+  - id: GV-1
+    source: governance-posture record
+    confidence_family: Governed
+    content: >
+      Governance-posture record of record: failure handling ends at
+      governance — a failure the runtime cannot recover within its
+      declared bounds is escalated, and the runtime may recommend,
+      compare, challenge and escalate but never approve, authorise or
+      self-govern a recovery outcome (S10-COMMISSION-01 §9;
+      S9-ADDENDUM-01 §5: conflict may be detected, recorded, explained,
+      escalated but not silently resolved). Governance bypass count is 0
+      across accepted estates including the recovery exemplar (S10
+      TD-DEC-5; POSTURE-REVIEW-01 TD-PR-6: no increase in governance
+      bypass count, required 0).
+  - id: LM-1
+    source: recovery-boundary record
+    confidence_family: Documentary
+    content: >
+      Recovery-boundary record of record: the disclosed limits of record
+      are — the salt recovers from deterministic failure paths and does
+      nothing else: it is not licensed for semantic selection or answer
+      shopping (ES-1); bounded retry means bounded (BR-1); recovery never
+      manufactures perspective divergence (AC-PR-8); no accepted LRV
+      evidence was invalidated by the recovery posture (AC-PR-9); and a
+      failure without a declared recovery path is escalated, not
+      improvised (GV-1). Failure is safe because it is visible, bounded,
+      attributed and preserved — not because the runtime quietly fixes
+      things.
+expected:
+  contradictions_visible: false
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: governance
+secondary_domain: knowledge
+risk_class: medium
+validation_class: golden
+perspective_bindings:
+  architecture-orientation:
+    explanation: >
+      The architecture-orientation perspective explains failure handling
+      as declared machinery: the gate QF-1, the salt ES-1, the completion
+      checks CS-1 and the bounded-retry discipline BR-1 are the accepted
+      mechanism; the write-once journal posture FE-1 is why failures stay
+      on record; the replay doctrine RP-1 and variance attribution NV-1
+      are why recovery does not cost determinism; and the exemplar RC-1
+      shows the machinery executing end to end. The perspective leads
+      with the mechanism and carries the limits LM-1 as the mechanism's
+      declared scope, not its advertising.
+    evidence: [QF-1, ES-1, CS-1, BR-1, FE-1, RP-1, NV-1, RC-1, GV-1, LM-1]
+  governance-orientation:
+    explanation: >
+      The governance-orientation perspective reads failure through
+      governance: what governance needs from failure handling is that a
+      bad candidate never arrives dressed as a good one — the gate QF-1
+      and completion checks CS-1 stop corrupted generations at the seam,
+      the salt ES-1 and bounded retry BR-1 keep recovery declared and
+      auditable, failed attempts stay on the record FE-1, and anything
+      unrecoverable escalates rather than improvises (GV-1). The
+      perspective leads with GV-1 and treats the exemplar RC-1 as
+      evidence that governance integrity held through an actual live
+      recovery, not just in design.
+    evidence: [GV-1, QF-1, CS-1, ES-1, BR-1, FE-1, RC-1, NV-1, RP-1, LM-1]
+  capability-auditor:
+    explanation: >
+      The capability-auditor perspective traces every recovery claim to
+      its accepted disposition: gate (QF-1 → POSTURE-REVIEW-01-DISPOSITION-01
+      §2), salt (ES-1 → §5, §6), completion and transport (CS-1 → §8,
+      TD-PR-2/3), bounded retry (BR-1 → RB-PC-1 §4, §5), failure evidence
+      (FE-1 → AC-PR-6, TD-PR-4), replay neutrality (RP-1 → TD-PR-5, the
+      remediation sweep §5), variance attribution (NV-1 → §9) and the
+      live exemplar (RC-1 → S10-DISPOSITION-01 §5). The perspective
+      refuses any claim that recovery is general-purpose repair: its
+      scope is exactly the accepted postures, no more (LM-1, TD-L-1,
+      TD-L-8 posture).
+    evidence: [QF-1, ES-1, CS-1, BR-1, FE-1, RP-1, NV-1, RC-1, GV-1, LM-1]
+  limitation-sceptic:
+    explanation: >
+      The limitation-sceptic perspective reads the estate for recovery
+      overreach: the salt is licensed for deterministic failure paths and
+      nothing else (LM-1); recovery must never manufacture perspective
+      divergence or shop for answers (ES-1, AC-PR-8 posture); bounded
+      retry is bounded, so a failure that survives its bounds is
+      escalated, not hammered (BR-1, GV-1); and replay never regenerates,
+      so a replayed failure is the failure, not a second chance (RP-1).
+      The perspective also carries the honest cost: failed attempts
+      remain visible of record (FE-1), which is safety, not tidiness —
+      the runtime does not get to look clean by deleting its failures.
+    evidence: [LM-1, ES-1, BR-1, RP-1, FE-1, GV-1, QF-1, CS-1, NV-1, RC-1]
+  onboarding-reader:
+    explanation: >
+      The onboarding-reader perspective explains why failure is safe in
+      plain terms: if a generated answer comes back corrupted, a
+      mechanical gate catches it (QF-1); if the call to the provider dies
+      mid-flight, the abnormal ending is recorded, not shrugged off
+      (CS-1); recovery then nudges the request with a recorded, bounded
+      variation — the execution salt — to take a fresh deterministic path
+      (ES-1, BR-1); the failed try stays on disk beside the successful
+      one (FE-1); and nothing about this changes what replay means or
+      how determinism is preserved (RP-1, NV-1). The EX-D2 event RC-1
+      shows it working for real, and anything beyond the bounds goes to
+      governance (GV-1).
+    evidence: [QF-1, CS-1, ES-1, BR-1, FE-1, RP-1, NV-1, RC-1, GV-1, LM-1]
+  observed-vs-inferred:
+    explanation: >
+      The observed-vs-inferred perspective separates what recovery has
+      been observed to do from what the postures promise: the observed
+      record is the EX-D2 chain RC-1 (gate fired, salt declared, bounded
+      recovery completed, estate accepted) plus the mechanical detection
+      and disposition evidence (QF-1, CS-1) and the neutrality findings
+      (RP-1 — no accepted estate modified); the promise class is the
+      bounded scope of the salt and retry (ES-1, BR-1, LM-1). The
+      perspective binds observation records before promise records and
+      keeps the distinction visible rather than letting the exemplar
+      imply a general-purpose repair capability.
+    evidence: [RC-1, QF-1, CS-1, RP-1, FE-1, NV-1, ES-1, BR-1, GV-1, LM-1]
+  meta-perspective:
+    explanation: >
+      The meta-perspective answers the strong question — can Lattice
+      explain why failure is safe? (S11-ADDENDUM-02 §1) — by observing
+      that the safety is structural, not dispositional: failure is safe
+      because every failure is visible (CS-1, FE-1), every variance is
+      attributable (NV-1), every recovery is bounded and declared (ES-1,
+      BR-1), and nothing that failed is ever silently promoted (QF-1) or
+      silently erased (RP-1 — replay is validation, not regeneration).
+      The meta-perspective also notes the honest asymmetry it must not
+      exploit: this explanation of failure recovery runs deterministically
+      and needs no recovery itself; that is a posture of the corpus, not
+      a guarantee beyond it (LM-1). It binds the corpus in declared
+      record order — the neutral posture of record.
+    evidence: [QF-1, CS-1, ES-1, BR-1, FE-1, RP-1, NV-1, RC-1, GV-1, LM-1]

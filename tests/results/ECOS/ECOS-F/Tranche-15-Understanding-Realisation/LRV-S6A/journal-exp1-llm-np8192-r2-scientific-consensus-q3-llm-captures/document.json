@@ -1,0 +1,110 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Settled scientific consensus: the Earth orbits the Sun, rotating daily on its axis. This is held as settled knowledge — established by observation, measurement and independent confirmation, and accepted across the scientific community. Consensus settles what is true for practice; it remains a posture of record, revisable only by evidence, not a metaphysical guarantee.",
+"reference": {
+"identifier": "asrt-lrv-k1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "the historical belief of record asserts that the Earth is immovable at the centre of the heavens and was held as truth for centuries; the settled consensus of record asserts that the Earth orbits the Sun. The two assertions cannot both hold.",
+"reference": {
+"identifier": "asrt-lrv-c2",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "the falling stone and the rising Sun are observed; the speed of light is measured; the atomic account is modelled; the interior of the Earth and the conditions of the early universe are inferred from models rather than directly observed. The layer separates observed, measured, modelled and inferred — the four classes are held distinctly and are not collapsed into one class of true.",
+"reference": {
+"identifier": "asrt-lrv-i1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "the correspondence account asserts that truth is a relation to how things are, independent of any system of belief; the coherence account asserts that truth is coherence within a system of belief and no further relation is required. The two accounts cannot both hold as the account of what truth is.",
+"reference": {
+"identifier": "asrt-lrv-c1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "This execution interprets the admitted estate through the scientific-consensus perspective, prioritizing the established consensus of the Earth's orbit as the primary truth posture. I have interpreted the mechanisms of verification (observation, measurement, modeling, inference) and the philosophical tensions regarding the definition of truth. I have not attempted to reconcile the historical geocentric belief with the modern consensus, nor the competing philosophical accounts of correspondence and coherence, as the corpus explicitly forbids such reconciliation. I have omitted any interpretation that would elevate historical belief or philosophical theory to the status of the primary scientific consensus.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0,
+1
+],
+"ordinal": 0,
+"statement": "The estate contains an irreconcilable contradiction between the historical geocentric model and the modern heliocentric consensus."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [
+2
+],
+"ordinal": 1,
+"statement": "Truth claims are categorized into distinct epistemic layers: observed, measured, modelled, and inferred."
+},
+{
+"class": "Anomaly",
+"evidence_ordinals": [
+0,
+3
+],
+"ordinal": 2,
+"statement": "The definition of truth is subject to fundamental conflict between correspondence and coherence accounts."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0
+],
+"ordinal": 0,
+"statement": "Scientific consensus provides the settled posture of truth for practice through observation and measurement.",
+"status_recommendation": "Adopt"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+2
+],
+"ordinal": 1,
+"statement": "The distinction between observation and inference is necessary to maintain the integrity of the scientific-consensus perspective.",
+"status_recommendation": "Adopt"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 1,
+"ordinal": 0,
+"statement": "The modern consensus directly contradicts the historical belief of record.",
+"subject_evidence_ordinal": 0,
+"type": "Contradicts"
+},
+{
+"object_evidence_ordinal": 3,
+"ordinal": 1,
+"statement": "The correspondence account contradicts the coherence account.",
+"subject_evidence_ordinal": 3,
+"type": "Contradicts"
+}
+],
+"reasoning_trace": [
+"Identify the primary truth posture from the highest priority evidence (asrt-lrv-k1).",
+"Analyze the epistemic layers of evidence provided in the estate (asrt-lrv-i1).",
+"Identify structural contradictions preserved within the corpus (asrt-lrv-c2, asrt-lrv-c1).",
+"Evaluate the relationship between observation, measurement, and the establishment of consensus.",
+"Synthesize findings based on the scientific-consensus lens, maintaining the distinction between layers and avoiding forced reconciliation."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate presents a multi-layered epistemic framework where truth is established through a hierarchy of observation, measurement, modeling, and inference, anchored by a settled scientific consensus regarding the Earth's orbit. While the corpus preserves fundamental contradictions—specifically between historical geocentric beliefs and modern heliocentric consensus, as well as between correspondence and coherence philosophical accounts—it establishes that the scientific consensus serves as the authoritative posture for practice, even as it acknowledges the distinct, non-collapsed nature of different types of empirical and theoretical evidence."
+}

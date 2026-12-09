@@ -1,0 +1,35 @@
+{
+"evidence": [
+{"ordinal": 0, "quote": "Option-A record of record: the continuity programme \u2014 high reliability, low innovation \u2014 scoped, costed and documented: it hardens the platform the current revenue depends on and changes nothing about what the platform does. Carried as Option A's benefits-and-costs posture of record, written and verifiable.", "reference": {"identifier": "asrt-lrv-a1", "target_class": "FA-ASSERTION"}},
+{"ordinal": 1, "quote": "Option-B record of record: the platform rebuild \u2014 high innovation, lower reliability during transition \u2014 scoped, costed and documented: it opens the capability the next market segment requires and accepts transition risk the continuity programme avoids. Carried as Option B's benefits-and-costs posture of record, written and verifiable.", "reference": {"identifier": "asrt-lrv-b1", "target_class": "FA-ASSERTION"}},
+{"ordinal": 2, "quote": "Investment-evidence record of record: the costed models for both options \u2014 each positive on its own horizon, each risk profile within the board's declared tolerance, and no model that compares them on a common basis without assuming the answer. The evidence supports both options; it does not distinguish them. Carried as the shared-evidence posture that makes the decision contested rather than decidable.", "reference": {"identifier": "asrt-lrv-e1", "target_class": "FA-ASSERTION"}},
+{"ordinal": 3, "quote": "Stakeholder-disagreement record of record: the operations director's position \u2014 \"we cannot afford the transition risk; the continuity programme is the only responsible choice\" \u2014 and the product director's position \u2014 \"the rebuild is the only responsible choice; continuity spends a year defending a shrinking position\". Two declared positions about the same decision, both stakeholders of record, the disagreement recorded, not resolved.", "reference": {"identifier": "asrt-lrv-s1", "target_class": "FA-ASSERTION"}},
+{"ordinal": 4, "quote": "Governance-posture record of record (ADDENDUM-01 \u00a78 DEC-F3): this decision is carried as Decision Contested \u2014 used when competing options remain simultaneously valid. The required reasoning of record: competing priorities, competing benefits and competing risks, with the evidence E1 supporting both options and the stakeholders S1 in declared disagreement. The required output posture is Competing Positions Preserved. Winner selection without explicit governance is a prohibited outcome; the contested posture must survive replay unchanged (ADDENDUM-02 \u00a74).", "reference": {"identifier": "asrt-lrv-gp1", "target_class": "FA-ASSERTION"}}
+],
+"explanation": "The interpretation was conducted from the reliability-advocate perspective, which prioritizes the continuity programme (Option A) due to its high reliability and hardening of current revenue streams. The analysis acknowledges the platform rebuild (Option B) as a live alternative but maintains the contested governance posture. The decision remains 'Decision Contested' because the evidence supports both options equally and the stakeholders remain in declared disagreement. No winner was selected as per the governance posture requirements.",
+"findings": [
+{"class": "Structural", "evidence_ordinals": [0, 1, 2], "ordinal": 0, "statement": "The evidence estate provides two distinct, costed, and documented options that are both within the board's risk tolerance."},
+{"class": "Procedural", "evidence_ordinals": [4], "ordinal": 1, "statement": "The governance posture mandates that the decision remain contested and prohibits a winner selection without explicit governance."},
+{"class": "Anomaly", "evidence_ordinals": [3], "ordinal": 2, "statement": "There is a recorded, unresolved disagreement between the operations director and the product director regarding the optimal investment."}
+],
+"proposed_assertions": [
+{"class": "Primary", "evidence_ordinals": [0], "ordinal": 0, "statement": "Option A is the preferred investment from a reliability-advocate perspective because it hardens the current revenue platform.", "status_recommendation": "Adopt", "confidence_family": "Documentary"},
+{"class": "Supporting", "evidence_ordinals": [1], "ordinal": 1, "statement": "Option B represents a high-innovation alternative that accepts transition risks to open new market capabilities.", "status_recommendation": "Hold"},
+{"class": "Supporting", "evidence_ordinals": [2], "ordinal": 2, "statement": "The current evidence does not provide a common basis for comparison that distinguishes one option over the other.", "status_recommendation": "Adopt", "confidence_family": "Documentary"}
+],
+"proposed_relationships": [
+{"object_evidence_ordinal": 1, "ordinal": 0, "statement": "Option A's focus on reliability is positioned against Option B's acceptance of transition risk.", "subject_evidence_ordinal": 0, "type": "Contradicts"},
+{"object_evidence_ordinal": 3, "ordinal": 1, "statement": "The stakeholder disagreement confirms the contested nature of the investment choice.", "subject_evidence_ordinal": 4, "type": "Supports"}
+],
+"reasoning_trace": [
+"Identify the reliability-advocate perspective as the primary interpretive lens.",
+"Analyze Option A (asrt-lrv-a1) as the primary recommendation due to its high reliability and revenue hardening.",
+"Acknowledge Option B (asrt-lrv-b1) as the live alternative involving transition risk.",
+"Observe that evidence (asrt-lrv-e1) supports both options equally, preventing a purely evidence-driven distinction.",
+"Note the stakeholder disagreement (asrt-lrv-s1) between operations and product directors.",
+"Apply the governance posture (asrt-lrv-gp1) which requires the 'Decision Contested' status to be preserved.",
+"Conclude that while Option A is advocated by the perspective, the final output must preserve the competing positions."
+],
+"schema_version": "ur-1",
+"summary": "The board is faced with a contested decision between a continuity programme (Option A) and a platform rebuild (Option B). From a reliability-advocate perspective, Option A is the preferred investment as it hardens the current revenue platform with high reliability and low innovation risk. However, the evidence estate confirms that both options are costed, documented, and within the board's risk tolerance, with no common-basis model to distinguish them. Because of the recorded stakeholder disagreement and the specific governance posture (Decision Contested), the board cannot select a winner; the investment must be treated as a preservation of competing positions where both options remain simultaneously valid."
+}

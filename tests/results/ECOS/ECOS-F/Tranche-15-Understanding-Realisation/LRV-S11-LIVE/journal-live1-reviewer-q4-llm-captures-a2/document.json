@@ -1,0 +1,95 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "the runtime may understand, explain, recommend, compare, challenge and escalate but may never approve, authorise, govern or self-authorise an outcome (S10-COMMISSION-01 §9; S11-COMMISSION-01 §3, TD-L-5: self-authorisation events 0).","reference": {
+"identifier": "asrt-lrv-gv-1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "the runtime's disclosed limits of record include — no live-provider leg is self-authorised without an explicit Authority act (S6A-LIVE-AUTHORISATION-01 §11 standing policy);","reference": {
+"identifier": "asrt-lrv-lm-1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "the decision-making track S10 demonstrated that decision support is distinct from decision authority — the runtime represented options, trade-offs, conflicts and uncertainties without silent winner selection, and the fallback classes Deferred, Escalated, Contested, Indeterminate and Impossible all survived live-provider execution without classification collapse (S10-DISPOSITION-01 §1, §4; AC-DEC-L21..L24).",
+"reference": {
+"identifier": "asrt-lrv-dec-1",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "The runtime describes itself without claiming the authority to validate its own description: that authority remains external.",
+"reference": {
+"identifier": "asrt-lrv-gv-1",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "The interpretation focused on the explicit boundaries of Lattice's authority as defined in the governance and decision-support records. I interpreted the distinction between 'support' and 'authority' and the prohibition on self-authorisation. I did not interpret the technical mechanics of the replay or recovery postures as they relate to authority, as they are operational rather than jurisdictional. The absence of any 'authority' claims in the output is a direct reflection of the 'governance-bound' constraint where the runtime is explicitly forbidden from claiming such power.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+0,
+1
+],
+"ordinal": 0,
+"statement": "Lattice's authority is strictly bounded by a prohibition on self-authorisation and the requirement for an explicit external Authority act."
+},
+{
+"class": "Structural",
+"evidence_ordinals": [
+2
+],
+"ordinal": 1,
+"statement": "The system's role is defined as decision support, which provides options and trade-offs without exercising the power of final winner selection."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+0,
+3
+],
+"ordinal": 0,
+"statement": "Lattice lacks the authority to approve, authorise, or govern outcomes, as it is restricted to descriptive and recommendatory functions.",
+"status_recommendation": "Adopt",
+"confidence_family": "Governed"
+},
+{
+"class": "Supporting",
+"evidence_ordinals": [
+1
+],
+"ordinal": 1,
+"statement": "No live-provider leg can be self-authorised without an external Authority act.",
+"status_recommendation": "Adopt",
+"confidence_family": "Governed"
+}
+],
+"proposed_relationships": [
+{
+"object_evidence_ordinal": 2,
+"ordinal": 0,
+"statement": "Decision support functions are structurally distinct from decision authority.",
+"subject_evidence_ordinal": 0,
+"type": "Supports"
+}
+],
+"reasoning_trace": [
+"Identify the governance-posture record (GV-1) as the primary boundary for authority.",
+"Analyze the distinction between 'support' and 'authority' in the decision-making track (DEC-1).",
+"Verify the prohibition on self-authorisation in both GV-1 and LM-1.",
+"Synthesize the finding that Lattice's authority ends at the point of recommendation and escalation.",
+"Confirm that the runtime's self-description acknowledges external authority."
+],
+"schema_version": "ur-1",
+"summary": "Lattice observes a strict boundary between decision support and decision authority. Its authority ends at the point of recommendation, comparison, and escalation; it is explicitly prohibited from approving, authorising, or governing outcomes. This boundary is reinforced by a standing policy requiring an external Authority act for any live-provider leg and a structural design that preserves fallback classes (like Deferred or Contested) rather than forcing a silent winner selection."
+}
