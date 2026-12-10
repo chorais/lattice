@@ -1,0 +1,604 @@
+{
+  "commission": "DOCS-DISCOVER-07",
+  "status": "Candidate implementation states from the mechanical scan, projected for the generation pipeline; the dispositioned register (docs/contracts/implementation-register.md) remains the recorded source of truth",
+  "generated_by": "docs-discover",
+  "generator_version": "DOCS-DISCOVER-SKILL-01",
+  "generated_at": "2026-12-10",
+  "source_revision": {
+    "lattice": "c071e980301bc976b4f409ac5c6687bd75deff5f",
+    "chorais": "9ada56292b2f3b657ae8bee04fb9f0016ebb8d72",
+    "website": "4bd366e0254d44871d2d0ec155d927eda01c610a"
+  },
+  "register": {
+    "source_id": "docs/contracts/implementation-register.md",
+    "sha256": "ccd5e534e16977dfee9784e03da242aad8398cb338f73bb2a29f9eb6e2ee558d",
+    "revision": "c071e980301bc976b4f409ac5c6687bd75deff5f",
+    "status_line": "**Status:** Recorded — dispositioned by the Authority on 2026-12-10. The",
+    "disposition_date": "2026-12-10",
+    "states": {
+      "Implemented": "The concept is realised as a dedicated package, command, or canonical type with tests.",
+      "Partial": "Real machinery exists but is scoped or incomplete against the concept's recorded boundary — the note says what is present and what is not.",
+      "NotStarted": "No code realisation found. Incidental word matches are recorded only where they could mislead."
+    },
+    "totals": {
+      "total": 58,
+      "Implemented": 45,
+      "Partial": 6,
+      "NotStarted": 7,
+      "register_line": 130
+    }
+  },
+  "surfaces": [
+    {
+      "concept": "addressing",
+      "state": "Implemented",
+      "register_line": 61,
+      "evidence": [
+        "internal/addressing",
+        "cmd/lattice/address.go"
+      ],
+      "evidence_text": "`internal/addressing` (+ tests); resolution rendering in `cmd/lattice/address.go`"
+    },
+    {
+      "concept": "assertion",
+      "state": "Implemented",
+      "register_line": 62,
+      "evidence": [
+        "internal/assertion"
+      ],
+      "evidence_text": "`internal/assertion` (187 files, 118 test files match the surface)"
+    },
+    {
+      "concept": "behaviour-handler-framework",
+      "state": "Implemented",
+      "register_line": 63,
+      "evidence": [
+        "internal/behaviour",
+        "internal/stimulus/behaviour",
+        "cmd/behaviourgen"
+      ],
+      "evidence_text": "`internal/behaviour`, `internal/stimulus/behaviour`, `cmd/behaviourgen`"
+    },
+    {
+      "concept": "canonical-contract-register",
+      "state": "Implemented",
+      "register_line": 64,
+      "evidence": [
+        "internal/registergen",
+        "internal/contract",
+        "cmd/registergen",
+        "contracts/register.yaml"
+      ],
+      "evidence_text": "`internal/registergen`, `internal/contract` (generated `latticecontracts`), `cmd/registergen`, `contracts/register.yaml`"
+    },
+    {
+      "concept": "collection",
+      "state": "Implemented",
+      "register_line": 65,
+      "evidence": [
+        "internal/contract/gen/latticecontracts_gen.go",
+        "internal/behaviour"
+      ],
+      "evidence_text": "`type Collection` in `internal/contract/gen/latticecontracts_gen.go`; membership + visibility enforcement tests in `internal/behaviour`"
+    },
+    {
+      "concept": "confidence",
+      "state": "Implemented",
+      "register_line": 66,
+      "evidence": [
+        "internal/confidence"
+      ],
+      "evidence_text": "`internal/confidence`"
+    },
+    {
+      "concept": "confidence-family-registry",
+      "state": "Implemented",
+      "register_line": 67,
+      "evidence": [
+        "internal/registryseam",
+        "internal/stimulus/family",
+        "internal/confidence"
+      ],
+      "evidence_text": "`internal/registryseam`, `internal/stimulus/family`, `internal/confidence`"
+    },
+    {
+      "concept": "conflict",
+      "state": "Implemented",
+      "register_line": 68,
+      "evidence": [
+        "internal/lens/conflict.go",
+        "internal/lens/synthesis.go"
+      ],
+      "evidence_text": "`internal/lens/conflict.go` (`type ConflictRecord`), `internal/lens/synthesis.go` (`ConflictSummary`, `ConflictClassCount`)"
+    },
+    {
+      "concept": "context",
+      "state": "Implemented",
+      "register_line": 69,
+      "evidence": [
+        "internal/contract/gen/latticecontracts_gen.go",
+        "internal/assessment",
+        "internal/query",
+        "internal/discovery"
+      ],
+      "evidence_text": "`type DeclaredTrustContext`, `DiscoveryContextRecords` in `internal/contract/gen/latticecontracts_gen.go`; context record types in `internal/assessment`, `internal/query`, `internal/discovery`"
+    },
+    {
+      "concept": "determination-record",
+      "state": "Implemented",
+      "register_line": 70,
+      "evidence": [
+        "internal/determination"
+      ],
+      "evidence_text": "`internal/determination`"
+    },
+    {
+      "concept": "discovery",
+      "state": "Implemented",
+      "register_line": 71,
+      "evidence": [
+        "internal/discovery"
+      ],
+      "evidence_text": "`internal/discovery`"
+    },
+    {
+      "concept": "discovery-chain",
+      "state": "Implemented",
+      "register_line": 72,
+      "evidence": [
+        "internal/discovery"
+      ],
+      "evidence_text": "`internal/discovery` (chain stages; 207 files, 101 test files in chain surface)"
+    },
+    {
+      "concept": "dissonance",
+      "state": "Implemented",
+      "register_line": 73,
+      "evidence": [
+        "internal/contract/gen/latticecontracts_gen.go",
+        "internal/assessment"
+      ],
+      "evidence_text": "`type DissonanceEvidence`, `DissonanceCandidate` in `internal/contract/gen/latticecontracts_gen.go`; assessment in `internal/assessment`"
+    },
+    {
+      "concept": "engram",
+      "state": "Implemented",
+      "register_line": 74,
+      "evidence": [
+        "internal/journal/journal.go",
+        "internal/generation/engram.go",
+        "internal/operator/attribution.go"
+      ],
+      "evidence_text": "`type Engram` in `internal/journal/journal.go` + contract gen; candidate generation in `internal/generation/engram.go`; attribution/lineage in `internal/operator/attribution.go`"
+    },
+    {
+      "concept": "evidence",
+      "state": "Implemented",
+      "register_line": 75,
+      "evidence": [
+        "internal/descriptor/descriptor.go"
+      ],
+      "evidence_text": "`type Evidence`, `EvidenceDecl` in `internal/descriptor/descriptor.go`; evidence-posture gates (`TestNoEvidencePostureRefusedAtBinding`, `TestDV3NoEvidencePostureDeclared`); `EvolutionEvidence`/`MaturityEvidence`/`DissonanceEvidence` contract types"
+    },
+    {
+      "concept": "evolution",
+      "state": "Implemented",
+      "register_line": 76,
+      "evidence": [
+        "internal/evolution"
+      ],
+      "evidence_text": "`internal/evolution`"
+    },
+    {
+      "concept": "fidelity-check",
+      "state": "Implemented",
+      "register_line": 77,
+      "evidence": [
+        "internal/fidelity",
+        "cmd/fidelitycheck"
+      ],
+      "evidence_text": "`internal/fidelity`, `cmd/fidelitycheck`"
+    },
+    {
+      "concept": "governance-decision-execution",
+      "state": "Implemented",
+      "register_line": 78,
+      "evidence": [
+        "internal/stimulus/behaviour/execution.go"
+      ],
+      "evidence_text": "`type GovernanceDecision` in `internal/stimulus/behaviour/execution.go`; lineage/replay/audit tests in same package"
+    },
+    {
+      "concept": "governance-role",
+      "state": "Implemented",
+      "register_line": 79,
+      "evidence": [
+        "internal/operator/craft.go"
+      ],
+      "evidence_text": "`type GovernanceRole`, `GovernanceRoleAssignment` in contract gen; `internal/operator/craft.go` (`craftGovernanceRole`, `craftGovernanceRoleAssignment`)"
+    },
+    {
+      "concept": "identity",
+      "state": "Implemented",
+      "register_line": 80,
+      "evidence": [
+        "internal/identity"
+      ],
+      "evidence_text": "`internal/identity`"
+    },
+    {
+      "concept": "knowledge-fabric",
+      "state": "Implemented",
+      "register_line": 81,
+      "evidence": [
+        "internal/store",
+        "internal/fabric"
+      ],
+      "evidence_text": "`internal/store` (admission, enumeration, sqlite, postgres); DOT rendering in `internal/fabric` (ALPHA-DEMO surface, built only from real store records)"
+    },
+    {
+      "concept": "lens",
+      "state": "Implemented",
+      "register_line": 82,
+      "evidence": [
+        "internal/lens"
+      ],
+      "evidence_text": "`internal/lens`"
+    },
+    {
+      "concept": "lens-chain-execution",
+      "state": "Implemented",
+      "register_line": 83,
+      "evidence": [
+        "internal/lens"
+      ],
+      "evidence_text": "`internal/lens` (stages, synthesis, conditioning; 275 files, 128 test files)"
+    },
+    {
+      "concept": "lifecycle-machinery",
+      "state": "Implemented",
+      "register_line": 84,
+      "evidence": [
+        "internal/lifecycle",
+        "cmd/lifecycle"
+      ],
+      "evidence_text": "`internal/lifecycle`, `cmd/lifecycle`"
+    },
+    {
+      "concept": "lrv",
+      "state": "Implemented",
+      "register_line": 85,
+      "evidence": [
+        "cmd/lrv",
+        "lrv"
+      ],
+      "evidence_text": "`cmd/lrv`, `lrv/`"
+    },
+    {
+      "concept": "operator-estate",
+      "state": "Implemented",
+      "register_line": 86,
+      "evidence": [
+        "internal/operator"
+      ],
+      "evidence_text": "`internal/operator`"
+    },
+    {
+      "concept": "perspective",
+      "state": "Implemented",
+      "register_line": 87,
+      "evidence": [
+        "internal/perspective"
+      ],
+      "evidence_text": "`internal/perspective`"
+    },
+    {
+      "concept": "perspective-execution",
+      "state": "Implemented",
+      "register_line": 88,
+      "evidence": [
+        "internal/perspective"
+      ],
+      "evidence_text": "`internal/perspective` (working set, replay audit; 231 files, 105 test files)"
+    },
+    {
+      "concept": "platform-surface",
+      "state": "Implemented",
+      "register_line": 89,
+      "evidence": [
+        "internal/platform"
+      ],
+      "evidence_text": "`internal/platform`"
+    },
+    {
+      "concept": "provenance",
+      "state": "Implemented",
+      "register_line": 90,
+      "evidence": [
+        "internal/provenance"
+      ],
+      "evidence_text": "`internal/provenance`"
+    },
+    {
+      "concept": "query",
+      "state": "Implemented",
+      "register_line": 91,
+      "evidence": [
+        "internal/query"
+      ],
+      "evidence_text": "`internal/query`"
+    },
+    {
+      "concept": "reevaluation",
+      "state": "Implemented",
+      "register_line": 92,
+      "evidence": [
+        "internal/reeval",
+        "cmd/reeval",
+        "internal/stimulus/behaviour/reevaluation.go"
+      ],
+      "evidence_text": "`internal/reeval`, `cmd/reeval`, `internal/stimulus/behaviour/reevaluation.go`, `type Reeval` in contract gen"
+    },
+    {
+      "concept": "registry",
+      "state": "Implemented",
+      "register_line": 93,
+      "evidence": [
+        "internal/registry",
+        "internal/registryseam"
+      ],
+      "evidence_text": "`internal/registry`, `internal/registryseam`"
+    },
+    {
+      "concept": "relationship",
+      "state": "Implemented",
+      "register_line": 94,
+      "evidence": [
+        "internal/behaviour",
+        "internal/generation/result.go"
+      ],
+      "evidence_text": "`type Relationship`, `RelationshipAggregate` in contract gen; creation/transition tests in `internal/behaviour`; proposals in `internal/generation/result.go`"
+    },
+    {
+      "concept": "repository-layer",
+      "state": "Implemented",
+      "register_line": 95,
+      "evidence": [
+        "internal/repository"
+      ],
+      "evidence_text": "`internal/repository`"
+    },
+    {
+      "concept": "resolution",
+      "state": "Implemented",
+      "register_line": 96,
+      "evidence": [
+        "internal/addressing/resolution.go",
+        "internal/lens"
+      ],
+      "evidence_text": "`type Resolution`, `ResolutionKind` in `internal/addressing/resolution.go`; interpretation conflict modes in `internal/lens` (`TestRATC2G8ConflictResolutionModes`) — both recorded surfaces"
+    },
+    {
+      "concept": "stimulus-surface",
+      "state": "Implemented",
+      "register_line": 97,
+      "evidence": [
+        "internal/stimulus"
+      ],
+      "evidence_text": "`internal/stimulus`"
+    },
+    {
+      "concept": "structural-absence",
+      "state": "Implemented",
+      "register_line": 98,
+      "evidence": [
+        "internal/absence",
+        "cmd/absencecheck"
+      ],
+      "evidence_text": "`internal/absence`, `cmd/absencecheck`"
+    },
+    {
+      "concept": "topology",
+      "state": "Implemented",
+      "register_line": 99,
+      "evidence": [
+        "internal/topology"
+      ],
+      "evidence_text": "`internal/topology`"
+    },
+    {
+      "concept": "trust",
+      "state": "Implemented",
+      "register_line": 100,
+      "evidence": [
+        "internal/authoritytrust"
+      ],
+      "evidence_text": "`internal/authoritytrust`"
+    },
+    {
+      "concept": "understanding",
+      "state": "Implemented",
+      "register_line": 101,
+      "evidence": [
+        "internal/understanding",
+        "cmd/understanding"
+      ],
+      "evidence_text": "`internal/understanding`, `cmd/understanding`"
+    },
+    {
+      "concept": "understanding-artefact",
+      "state": "Implemented",
+      "register_line": 102,
+      "evidence": [
+        "internal/understanding"
+      ],
+      "evidence_text": "`internal/understanding` (artefact surfaces; 211 files, 92 test files)"
+    },
+    {
+      "concept": "understanding-event",
+      "state": "Implemented",
+      "register_line": 103,
+      "evidence": [
+        "internal/understandingevent"
+      ],
+      "evidence_text": "`internal/understandingevent`"
+    },
+    {
+      "concept": "understanding-generation",
+      "state": "Implemented",
+      "register_line": 104,
+      "evidence": [
+        "internal/generation"
+      ],
+      "evidence_text": "`internal/generation` (perspective → result → proposal → candidate → engram acceptance tests)"
+    },
+    {
+      "concept": "visibility",
+      "state": "Implemented",
+      "register_line": 105,
+      "evidence": [
+        "internal/determination/determination.go",
+        "internal/evolution/foundation.go",
+        "internal/behaviour/visibility_test.go",
+        "internal/addressing"
+      ],
+      "evidence_text": "`evaluateVisibility` in `internal/determination/determination.go` and `internal/evolution/foundation.go`; access tests in `internal/behaviour/visibility_test.go`, `internal/addressing`"
+    },
+    {
+      "concept": "fact-status",
+      "state": "Partial",
+      "register_line": 111,
+      "evidence": [
+        "internal/contract/gen/latticecontracts_gen.go"
+      ],
+      "evidence_text": "Acceptance ladder (`Supposed` … `Authorised` … `Incontrovertible`) carried in `internal/contract/gen/latticecontracts_gen.go:1052,1076` and the `Assertion` contract",
+      "present": "Acceptance ladder (`Supposed` … `Authorised` … `Incontrovertible`) carried in `internal/contract/gen/latticecontracts_gen.go:1052,1076` and the `Assertion` contract",
+      "missing": "Runtime evaluation *proposing* status changes (never assigning) not separately verified by this scan"
+    },
+    {
+      "concept": "knowledge",
+      "state": "Partial",
+      "register_line": 112,
+      "evidence": [
+        "internal/perspective",
+        "internal/lens",
+        "internal/understandingevent",
+        "internal/registryseam"
+      ],
+      "evidence_text": "Realised indirectly: `KnowledgeCreationRefused` gates across `internal/perspective`, `internal/lens`; `WithInputKnowledge` in `internal/understandingevent`; knowledge scheme resolution in `internal/registryseam`",
+      "present": "Realised indirectly: `KnowledgeCreationRefused` gates across `internal/perspective`, `internal/lens`; `WithInputKnowledge` in `internal/understandingevent`; knowledge scheme resolution in `internal/registryseam`",
+      "missing": "No independent Knowledge object — consistent with the recorded boundary (\"Knowledge may exist as a single Assertion\")"
+    },
+    {
+      "concept": "maturity",
+      "state": "Partial",
+      "register_line": 113,
+      "evidence": [
+        "internal/stimulus/behaviour/maturity.go",
+        "internal/assessment"
+      ],
+      "evidence_text": "`MaturityEvidence`, `MaturityNomination` in `internal/stimulus/behaviour/maturity.go`; assessment in `internal/assessment`",
+      "present": "`MaturityEvidence`, `MaturityNomination` in `internal/stimulus/behaviour/maturity.go`; assessment in `internal/assessment`",
+      "missing": "Governance-configured automatic grading not implemented (recorded boundary says the same)"
+    },
+    {
+      "concept": "memory",
+      "state": "Partial",
+      "register_line": 114,
+      "evidence": [
+        "internal/stimulus/behaviour",
+        "internal/store"
+      ],
+      "evidence_text": "Runtime ledgers: `MemoryCandidateLedger`, `MemoryDecisionLedger`, `MemoryExecutionLedger`, `MemoryReplayLedger` in `internal/stimulus/behaviour/`; persistent storage in `internal/store` (sqlite, postgres)",
+      "present": "Runtime ledgers: `MemoryCandidateLedger`, `MemoryDecisionLedger`, `MemoryExecutionLedger`, `MemoryReplayLedger` in `internal/stimulus/behaviour/`; persistent storage in `internal/store` (sqlite, postgres)",
+      "missing": "No unified Memory object spanning the recorded Runtime/Storage distinction"
+    },
+    {
+      "concept": "observation",
+      "state": "Partial",
+      "register_line": 115,
+      "evidence": [
+        "internal/understanding/evidence.go"
+      ],
+      "evidence_text": "Specific record classes: `DriftObservationRecords`, `AnalyticsObservationRecords`, `AggregateObservationRecords` (contract gen), `FailurePathObservation` (`internal/understanding/evidence.go`)",
+      "present": "Specific record classes: `DriftObservationRecords`, `AnalyticsObservationRecords`, `AggregateObservationRecords` (contract gen), `FailurePathObservation` (`internal/understanding/evidence.go`)",
+      "missing": "No general observation pipeline from content (the concept's recorded input path)"
+    },
+    {
+      "concept": "signal",
+      "state": "Partial",
+      "register_line": 116,
+      "evidence": [
+        "internal/assessment/outcome.go",
+        "internal/stimulus/behaviour",
+        "internal/behaviour/machine.go"
+      ],
+      "evidence_text": "`type Signal` in `internal/assessment/outcome.go`; signal-handler candidates across `internal/stimulus/behaviour`; `machineSignalKeys` in `internal/behaviour/machine.go`",
+      "present": "`type Signal` in `internal/assessment/outcome.go`; signal-handler candidates across `internal/stimulus/behaviour`; `machineSignalKeys` in `internal/behaviour/machine.go`",
+      "missing": "No generic canonical Signal object — recorded boundary notes Understanding Signals are descriptive outputs only"
+    },
+    {
+      "concept": "belief",
+      "state": "NotStarted",
+      "register_line": 122,
+      "evidence": [],
+      "evidence_text": "14 incidental refs (mostly \"strength of belief\" wording in `internal/confidence`)",
+      "scan_finding": "14 incidental refs (mostly \"strength of belief\" wording in `internal/confidence`)",
+      "note": "No independent realisation; canonical Confidence records belief strength, per the recorded boundary"
+    },
+    {
+      "concept": "cluster",
+      "state": "NotStarted",
+      "register_line": 123,
+      "evidence": [],
+      "evidence_text": "0 identifier refs",
+      "scan_finding": "0 identifier refs",
+      "note": "Graph/visual grouping motif only, per the recorded boundary"
+    },
+    {
+      "concept": "consensus",
+      "state": "NotStarted",
+      "register_line": 124,
+      "evidence": [],
+      "evidence_text": "5 incidental refs in `internal/confidence`",
+      "scan_finding": "5 incidental refs in `internal/confidence`",
+      "note": "Recorded boundary states no implemented consensus engine exists"
+    },
+    {
+      "concept": "content",
+      "state": "NotStarted",
+      "register_line": 125,
+      "evidence": [],
+      "evidence_text": "~500 refs, all \"content-free denial\" semantics (`TestVisibilityDeniedContentFree` etc.)",
+      "scan_finding": "~500 refs, all \"content-free denial\" semantics (`TestVisibilityDeniedContentFree` etc.)",
+      "note": "No content-ingestion surface; the recorded boundary itself says ontology description ≠ implemented ingestion"
+    },
+    {
+      "concept": "information",
+      "state": "NotStarted",
+      "register_line": 126,
+      "evidence": [],
+      "evidence_text": "1 incidental ref",
+      "scan_finding": "1 incidental ref",
+      "note": "Broadest ontology category; no code realisation"
+    },
+    {
+      "concept": "narrative",
+      "state": "NotStarted",
+      "register_line": 127,
+      "evidence": [],
+      "evidence_text": "3 incidental refs",
+      "scan_finding": "3 incidental refs",
+      "note": "No canonical definition found in the registry; no code"
+    },
+    {
+      "concept": "tension",
+      "state": "NotStarted",
+      "register_line": 128,
+      "evidence": [],
+      "evidence_text": "0 refs",
+      "scan_finding": "0 refs",
+      "note": "Draft umbrella working position (TEN R2 reopened); children (conflict, dissonance) are implemented — see above"
+    }
+  ]
+}

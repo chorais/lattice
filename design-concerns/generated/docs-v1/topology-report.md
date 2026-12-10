@@ -2,20 +2,20 @@
 
 This reports documentation graph structure, not the protected concept Topology. Sparse connectivity remains intentional; no semantic clusters or bridges are invented.
 
-- concept:assertion: degree 2
+- concept:assertion: degree 3
 - concept:evidence: degree 1
 - concept:confidence: degree 0
 - concept:perspective: degree 2
 - concept:lens: degree 1
-- concept:relationship: degree 1
+- concept:relationship: degree 2
 - concept:knowledge: degree 0
 - concept:understanding: degree 0
-- concept:engram: degree 2
+- concept:engram: degree 3
 - concept:topology: degree 0
 - concept:cluster: degree 0
 - concept:narrative: degree 0
-- concept:tension: degree 0
-- concept:conflict: degree 0
+- concept:tension: degree 5
+- concept:conflict: degree 1
 - concept:resolution: degree 0
 - concept:belief: degree 0
 - concept:context: degree 0
@@ -24,7 +24,7 @@ This reports documentation graph structure, not the protected concept Topology. 
 - concept:provenance: degree 0
 - concept:memory: degree 0
 - concept:consensus: degree 0
-- concept:dissonance: degree 0
+- concept:dissonance: degree 1
 - concept:evolution: degree 0
 - concept:fact-status: degree 0
 - concept:collection: degree 0
@@ -61,4 +61,4 @@ This reports documentation graph structure, not the protected concept Topology. 
 - concept:platform-surface: degree 0
 - concept:determination-record: degree 0
 
-44 concepts have no recorded explicit graph edge. Candidate navigation associations are not semantic edges.
+41 concepts have no recorded explicit graph edge. Candidate navigation associations are not semantic edges.

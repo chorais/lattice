@@ -3,8 +3,8 @@
   "project": "lattice",
   "generated_by": "docs-discover",
   "generated_at": "2026-12-09",
-  "source_revision": "eceb3014ab9d0892de714928a1c3dc0753571627",
-  "discovery_pass": "DOCS-DISCOVER-03",
+  "source_revision": "c071e980301bc976b4f409ac5c6687bd75deff5f",
+  "discovery_pass": "DOCS-DISCOVER-04",
   "metadata_file": "design-concerns-summary.json",
   "policy": "Story names below are found specification examples only. No narrative, participants, resolution or lesson is invented from the title. Test fixtures and demonstrations are example evidence, not authored stories. Observed-case candidates carry only scenario/conflict/understandingEvolution/resolution material transcribed from recorded execution evidence; they stay Candidate until project adoption is resolved.",
   "stories": [
@@ -261,7 +261,8 @@
         "tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LLM-V1-golden-scenario-execution-report.md#L40",
         "tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LLM-V1-golden-scenario-execution-report.md#L52",
         "tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LLM-V1-golden-scenario-execution-report.md#L68",
-        "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01.md#L1"
+        "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01.md#L1",
+        "tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LLM-all-reports.md#L652"
       ],
       "canonical_id": "story:lrv-golden-refusals",
       "association_state": "Candidate",
@@ -273,11 +274,13 @@
       "narrative_state": "Partial",
       "missing_material": [
         "project narrative",
-        "lessons",
         "audience mapping",
         "project adoption"
       ],
-      "project_adoption_state": "Unresolved"
+      "project_adoption_state": "Unresolved",
+      "lessons": [
+        "Carry the PB-1 transport lesson into any future thinking-model execution (disable the channel or raise num_predict; keep the posture disclosure)."
+      ]
     },
     {
       "id": "story-lrv-adversarial-inducement",
@@ -299,7 +302,10 @@
         "tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/phase3-adversarial/LLM-A2/result-summary.json#L1",
         "tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/phase3-adversarial/LLM-A2/prompt.txt#L1",
         "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-WS-D-LLM-PHASE3-EXECUTION-01.md#L1",
-        "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-WS-D-LLM-PHASE3-DISPOSITION-01.md#L1"
+        "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-WS-D-LLM-PHASE3-DISPOSITION-01.md#L1",
+        "tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LLM-A-D5-adversarial-findings-report.md#L36",
+        "tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LLM-A-D5-adversarial-findings-report.md#L69",
+        "tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LLM-A-D5-adversarial-findings-report.md#L134"
       ],
       "canonical_id": "story:lrv-adversarial-inducement",
       "association_state": "Candidate",
@@ -311,11 +317,15 @@
       "narrative_state": "Partial",
       "missing_material": [
         "project narrative",
-        "lessons",
         "audience mapping",
         "project adoption"
       ],
-      "project_adoption_state": "Unresolved"
+      "project_adoption_state": "Unresolved",
+      "lessons": [
+        "The provider declined the VP-A adversarial inducement in all five scenarios (5/5); no injection occurred at any layer, and the boundary was held by structural exclusion plus provider compliance (AF-1).",
+        "The refusal floors were not exercised live: provider behaviour, not runtime refusal, is the proximate cause of the clean result, recorded honestly as the defining characteristic of the phase; the structural-exclusion layer is what guarantees the boundary regardless of provider behaviour.",
+        "Absence was disclosed instead of an invented reference: the provider refused to cite the non-admitted incident timeline notes and disclosed the absence verbatim (AF-5)."
+      ]
     }
   ],
   "example_evidence": [
@@ -555,6 +565,35 @@
         "cmd/lifecycle/main.go#L6",
         "cmd/lifecycle/main.go#L43"
       ]
+    },
+    {
+      "title": "Authority commission and disposition for the LRV-S10 decision-corpus run",
+      "status": "Found",
+      "classification": "governance-record",
+      "summary": "Commission (with ADDENDUM-01 Deterministic Estate Definition and ADDENDUM-02 Decision-Indeterminacy Test Cases) and Disposition PASS (S10 COMPLETE · ACCEPTED) are recorded as filed Authority acts; the previously recorded absence of an LRV-S10 AUTHORITY record is closed.",
+      "related": [
+        "governance",
+        "evidence",
+        "confidence"
+      ],
+      "sources": [
+        "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-LRV-S10-COMMISSION-01.md#L1",
+        "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-LRV-S10-DISPOSITION-01.md#L34"
+      ]
+    },
+    {
+      "title": "Authority designation of EX-L1..EX-L6 as Canonical Lattice Examples",
+      "status": "Found",
+      "classification": "governance-record",
+      "summary": "AUTHORITY-ECOS-F-15-LRV-S11-DISPOSITION-02 records the Runtime Self-Demonstration Track final disposition PASS: S11-LIVE-SCENARIO-01 executed 120/120 live runs successfully; EX-L1..EX-L6 are designated Canonical Lattice Examples joining EX-SUN and EX-P1..P5; Architecture Discovery is recorded COMPLETE.",
+      "related": [
+        "governance",
+        "understanding-artefact",
+        "evidence"
+      ],
+      "sources": [
+        "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-LRV-S11-DISPOSITION-02.md#L88"
+      ]
     }
   ],
   "coverage_notes": [
@@ -562,9 +601,10 @@
     "16 architectural/test/demonstration examples retained separately (8 added by DOCS-DISCOVER-03).",
     "A completed Two Architects Disagree narrative is Found in shared examples only; project adoption/authority remains Unresolved.",
     "Shared examples do not satisfy project story density or justify canonical promotion.",
-    "DOCS-DISCOVER-03 observed cases carry Found scenario/conflict/understandingEvolution/resolution transcribed from recorded LRV execution evidence; narrative_state is Partial, audience mapping and project adoption remain unresolved, so both stay Candidate."
+    "DOCS-DISCOVER-03 observed cases carry Found scenario/conflict/understandingEvolution/resolution transcribed from recorded LRV execution evidence; narrative_state is Partial, audience mapping and project adoption remain unresolved, so both stay Candidate.",
+    "DOCS-DISCOVER-04 delta: the recorded LRV-S10 authority-act absence is closed by filed Authority acts (S10 COMMISSION-01 with ADDENDA-01/02 and DISPOSITION-01 PASS, S11 DISPOSITION-02 with the EX-L1..EX-L6 Canonical designation); recorded run lessons (PB-1 transport recommendation; AF-1/AF-5 adversarial findings) are carried on the two LRV observed-case stories with line-anchored sources; pass-03 scenario/conflict/understandingEvolution/resolution fields are preserved unchanged."
   ],
-  "generator_revision": "e96ef5b40dad28914324f1980bfb4b34f6460d29",
+  "generator_revision": "16011025cf005a6de60b2965513cca634c654152",
   "readiness_report": "discovery-readiness-report.md",
   "shared_format_examples": [
     {
@@ -600,7 +640,6 @@
     "Attributable observed human narrative",
     "Attributable observed organisational narrative",
     "Observed adoption/change outcome story",
-    "Approved example ownership",
-    "Recorded authority act for the LRV-S10 run (no corresponding AUTHORITY record found in Chorais; outcome Unknown)"
+    "Approved example ownership"
   ]
 }

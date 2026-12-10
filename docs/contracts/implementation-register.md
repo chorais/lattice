@@ -164,3 +164,51 @@ reference its LRV capability row, but the two dispositions stay independent.
 Until amendment (3) lands, this file is the only user-facing carrier of
 implementation state; the scan method section above is the re-verification
 procedure.
+
+---
+
+## Amendment 2026-12-10: LRV2 operational validation as a distinct dimension
+
+The Tranche-16 LRV2 workstream (ECOS-F:16, "Proof Of Operational Utility")
+completed on 2026-12-10 and introduced a **second, distinct dimension** of
+implementation standing: operational validation of the realised machinery
+under non-clean-room conditions. This amendment records that dimension; it
+does **not** change any code-scan state above, because the scan measures
+whether named concepts exist in code, and LRV2 did not add or remove code
+surfaces measured by it.
+
+What LRV2 evidenced (all executor evidence CANDIDATE; the Authority
+dispositions ACCEPTED the six OUV domains):
+
+- **Operational capability against the design corpus**: six domains
+  (OUV-1 persistence, OUV-2 evolution, OUV-3 real provider behaviour,
+  OUV-4 cross-service governed exchange, OUV-5 operational recovery,
+  OUV-6 governed runtime behaviour) executed end to end against a
+  long-lived estate with live providers. Evidence root:
+  `tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/`
+  (`RESULTS-NOTE.md` is the run-batch summary).
+- **Lens influence realised**: same corpus / same perspective / different
+  declared lens produces different understanding, replayably (RL-1, RL-2,
+  RL-3, LENS-VALIDATION-02; canonical lens corpus CAN-L1..L5, descriptor
+  families `EX-LLV1-CITY-*` .. `EX-LLV5-CLIMATE-*`). The register's
+  code-scan already recorded `lens`, `lens-chain-execution` as Implemented;
+  LRV2 adds the operational-realisation dimension, not a new state.
+- **Multi-perspective conditioning realised**: MPV-01 recorded the honest
+  negative ("not currently realised"); MPV-RL-1 closed it (perspective-set
+  carriage, conflict strategies with Visibility as default-of-record,
+  attribution disclosure, replay with 0 divergences; descriptors
+  `EX-MPV-*`). `perspective` / `perspective-execution` remain Implemented
+  by the scan; the closure adds the operational dimension.
+
+Authority records: `AUTHORITY-ECOS-F-16-LRV2-ASSESSMENT-01-DISPOSITION-02.md`
+(final determination: LRV2 COMPLETE, ACCEPTED, CLOSED), the per-OUV
+dispositions, `AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-0{1..3}-DISPOSITION-*`,
+`AUTHORITY-ECOS-F-16-LRV2-LENS-VALIDATION-02-DISPOSITION-01.md`, and
+`AUTHORITY-ECOS-F-16-MPV-{01,RL-1}-DISPOSITION-01.md` in the governance
+history (chorais repository).
+
+Standing rule confirmed: the code-scan table above and this operational
+dimension are independent claims and must not be merged in generation. A
+concept page may show both, labelled: implementation state (from the scan,
+above) and operational validation (from LRV2 evidence, cited to the
+Tranche-16 evidence root and the Authority dispositions).

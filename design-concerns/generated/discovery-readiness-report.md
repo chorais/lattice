@@ -1,6 +1,6 @@
 # Lattice discovery readiness report
 
-- Operation: `DOCS-DISCOVER-SKILL-01`, discovery only; pass 03 (`DOCS-DISCOVER-03`).
+- Operation: `DOCS-DISCOVER-SKILL-01`, discovery only; pass 04 (`DOCS-DISCOVER-04`), a targeted delta refresh of pass 03.
 - Request timestamp: `2026-12-09`.
 - Project root: `/Users/calum.shaw-mackay/dev/lattice`.
 - Website root: `/Users/calum.shaw-mackay/dev/website`.
@@ -10,8 +10,10 @@
 Readiness is an evidence-based assessment, not approval or a lifecycle
 transition. Ratings are exclusively **NONE, LOW, MEDIUM, HIGH, COMPLETE**.
 Unknown evidence is described in findings rather than used as a rating.
-This report is a delta refresh of the pass-02 readiness assessment against
-the WS-B..WS-E implementation evidence and the LRV tooling.
+This report carries the pass-03 readiness assessment forward and records only
+the pass-04 delta: the closure of the recorded LRV-S10 authority-act absence
+and the recording of run lessons on the two LRV observed-case stories. All
+other readiness findings are preserved unchanged.
 
 ## Readiness summary
 
@@ -20,12 +22,12 @@ the WS-B..WS-E implementation evidence and the LRV tooling.
 | Lexicon Readiness | MEDIUM | 58 concepts / 50 Recorded with definitions; 30 anchored source descriptions; same 8 definitions Missing; dedicated lexicon Missing |
 | Pattern Readiness | MEDIUM | 27 patterns, 16 Recorded repeated structures (up from 8); topology/diagram/example packages still incomplete |
 | Journey Readiness | MEDIUM | 11 Recorded technical workflows (up from 5); no audience adoption journeys or complete staged coverage |
-| Story Readiness | LOW | 9 Candidate titles including 2 evidence-backed LRV observed cases; 0 complete project narratives; LRV-S10 authority Unknown |
+| Story Readiness | LOW | 9 Candidate titles including 2 evidence-backed LRV observed cases that now carry recorded run lessons; 0 complete project narratives; LRV-S10/S11 authority acts of record found (DISPOSITION-01/02 PASS); project adoption remains Unresolved |
 | Interview Readiness | MEDIUM | 93 candidates; TOP retired, TEN closed, AUTH hold, SIG active, D-WSFS gate added; no interviews executed this pass |
 | Reference Readiness | HIGH | 43 bounded surfaces, 39 Implemented; re-evaluation/lifecycle execution flipped to Implemented (demonstration CLIs); WS-F/WS-S Not Started |
 | Graph Readiness | LOW | 9 explicit relationships unchanged; missing definitions and coverage/degree gates still block |
 | Documentation Generation Readiness | MEDIUM | Bounded evidence-backed generation possible via the DOCS-V1 pipeline; complete standalone documentation generation is not established |
-| Publication Readiness | LOW | Generated Lattice site subtree exists from earlier passes; refreshed regeneration, validation and publication evidence pending |
+| Publication Readiness | LOW | Generated Lattice site subtree exists from earlier passes; regeneration from the pass-04 inventories, validation and publication evidence pending |
 
 ## Lexicon Readiness: MEDIUM
 
@@ -85,18 +87,26 @@ Researcher Journey remains an illustrative format example.
 ## Story Readiness: LOW
 
 Evidence: [story inventory](./discovered-stories.json). Nine project story
-titles are Candidate. Two new observed-case candidates
+titles are Candidate. The two observed-case candidates
 (`story-lrv-golden-refusals`, `story-lrv-adversarial-inducement`) are grounded
 in captured LRV test evidence and are materially stronger than the seven
-preserved title-only records. Sixteen separate example-evidence records (eight
-preserved, eight new) support them. No complete project narrative exists:
-scenario/conflict/evolution/resolution fields remain null or Missing.
+preserved title-only records. Eighteen separate example-evidence records
+(sixteen preserved, two new governance-record entries) support them. No
+complete project narrative exists: the seven preserved titles carry no
+narrative fields, and the two LRV observed cases remain Partial.
 
-The LRV-S10 results directory exists under
-`tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/`, but no
-corresponding AUTHORITY record was found in Chorais; the governance outcome of
-that run is **Unknown**. The stories are recorded as observed-case Candidates,
-not complete narratives or ratified case studies.
+The pass-03 evidence gap is **closed**: Chorais files
+`AUTHORITY-ECOS-F-15-LRV-S10-COMMISSION-01.md` (with ADDENDA-01/02) and
+`AUTHORITY-ECOS-F-15-LRV-S10-DISPOSITION-01.md` — Disposition **PASS**, S10
+**COMPLETE · ACCEPTED** — and `AUTHORITY-ECOS-F-15-LRV-S11-DISPOSITION-02.md`
+records the S11 final disposition **PASS** with EX-L1..EX-L6 designated
+Canonical Lattice Examples. The governance outcome of the LRV-S10 run is no
+longer Unknown. Recorded run lessons (the PB-1 transport recommendation; the
+AF-1/AF-5 adversarial findings and the structural-exclusion position) are now
+carried on both stories with line-anchored sources. The stories remain
+observed-case Candidates, not complete narratives or ratified case studies:
+project narrative, audience mapping and project adoption remain genuinely
+absent from every source.
 
 Safe use: retain title and example evidence with provenance; reference the LRV
 candidates as evidence-backed draft narratives.
@@ -191,8 +201,9 @@ generation artifacts before any publication claim.
 3. Keep WS-F and WS-S recorded as **Not Started (Future Direction)** in all
    generated content until programme Authority starts those workstreams.
 4. Route the eight Missing definitions (especially protected Topology and
-   Tension) and the LRV-S10 authority gap to docs-interview / recorded
-   source-owner decisions rather than discovery inference.
+   Tension) to docs-interview / recorded source-owner decisions rather than
+   discovery inference. The LRV-S10 authority gap recorded by pass 03 and
+   DOCS-AUDIT-01 is closed by this pass.
 
 ## Recommended Next Skill
 

@@ -1,0 +1,1186 @@
+{
+  "commission": "DOCS-DISCOVER-05",
+  "generated_by": "docs-discover",
+  "generated_at": "2026-12-09",
+  "project_root": "/Users/calum.shaw-mackay/dev/lattice",
+  "path_base": "project_root",
+  "policy": "Excerpts are source evidence, not adopted definitions. Authority labels preserve source scope. Generated and interview material cannot ratify meaning or appoint authority. Each entry names the concept(s) or pattern(s) it evidences in `purpose`. Preserved entries E01..E79 were line-verified at pass-04 time (E01..E72 against lattice eceb3014..., E73..E79 against lattice c071e980...) and were re-verified against the current working tree by the DOCS-DISCOVER-05 build (per-line containment at the recorded line; E01 was corrected to the working-tree bytes for a pass-04 whitespace inaccuracy, disclosed in the manifest; sub-line excerpts E64/E68..E71 verified unchanged). New entries E80..E147 were located by content needle and sliced verbatim from ../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md (S12 coverage-validation estate), the S12 disposition of record, and tests/descriptors/ at lattice HEAD c071e980301bc976b4f409ac5c6687bd75deff5f; every excerpt was asserted against its locating needle before recording.",
+  "sources": [
+    {
+      "id": "E01",
+      "path": "internal/addressing/addressing.go",
+      "line": 8,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tAM-1/AM-7 — an address is opaque and location-independent; it never",
+      "purpose": "concept:addressing — address opacity and location independence (AM-1/AM-7)"
+    },
+    {
+      "id": "E02",
+      "path": "internal/addressing/chain.go",
+      "line": 8,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// decomposed into six traced, non-reorderable stages (ADR-0133 Det.7):",
+      "purpose": "concept:addressing-chain — the resolution chain as six traced non-reorderable stages"
+    },
+    {
+      "id": "E03",
+      "path": "internal/addressing/chain.go",
+      "line": 27,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Monotonic narrowing is a checked property: stage counts never increase",
+      "purpose": "pattern:pattern-monotonic-narrowing — narrowing checked as a property, never allowed to widen"
+    },
+    {
+      "id": "E04",
+      "path": "internal/repository/layer.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package repository implements the additive repository-capability layer of",
+      "purpose": "concept:repository-layer — the repository as an additive capability layer"
+    },
+    {
+      "id": "E05",
+      "path": "internal/repository/layer.go",
+      "line": 6,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// (internal/store) and adds no provider behaviour. The store remains the",
+      "purpose": "concept:repository-layer boundary — additive over internal/store, no provider behaviour added"
+    },
+    {
+      "id": "E06",
+      "path": "internal/repository/pagination.go",
+      "line": 11,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Pagination (PAG): deterministic, stateless, cursor-based paging over the",
+      "purpose": "concept:repository-layer — pagination surface (PAG) properties"
+    },
+    {
+      "id": "E07",
+      "path": "internal/repository/pagination.go",
+      "line": 14,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// never carrying truth. Page-size discipline is declared and enforced",
+      "purpose": "concept:repository-layer boundary — pagination carries no truth"
+    },
+    {
+      "id": "E08",
+      "path": "internal/registry/registry.go",
+      "line": 6,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// The registry is a meaning arbiter, admission-governed, locator-holding and",
+      "purpose": "concept:registry — registry role as meaning arbiter, admission-governed, locator-holding"
+    },
+    {
+      "id": "E09",
+      "path": "internal/registry/registry.go",
+      "line": 10,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// operation leaves the estate byte-identical. Registry posture constrains;",
+      "purpose": "concept:registry — registry posture constrains; idempotent operations leave the estate byte-identical"
+    },
+    {
+      "id": "E10",
+      "path": "internal/registry/family.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Registry Families (ADR-0147 REG-6..REG-8, F14-1 backlog BL-R-2..BL-R-6):",
+      "purpose": "concept:registry — registry families realising ADR-0147 REG-6..REG-8"
+    },
+    {
+      "id": "E11",
+      "path": "internal/lifecycle/identity.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package lifecycle realises the S-2 Lifecycle Machinery and S-3",
+      "purpose": "concept:lifecycle-machinery — S-2/S-3 lifecycle machinery realisation"
+    },
+    {
+      "id": "E12",
+      "path": "internal/reeval/engine.go",
+      "line": 15,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// The RE-EVALUATE engine (S-1; ECOS-F:9:2 D-1; AUTHORITY-ECOS-F-9-4-COMMISSION-01",
+      "purpose": "concept:reevaluation — the RE-EVALUATE engine and its authority commissioning"
+    },
+    {
+      "id": "E13",
+      "path": "internal/reeval/engine.go",
+      "line": 17,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// resolves it to exactly one outcome in the closed outcome space (INV-9-11),",
+      "purpose": "concept:reevaluation — closed outcome space, exactly one resolution (INV-9-11)"
+    },
+    {
+      "id": "E14",
+      "path": "internal/reeval/engine.go",
+      "line": 21,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Evaluation order (each stage fails closed typed before the next runs;",
+      "purpose": "pattern:pattern-conditions-never-records — staged fail-closed evaluation order"
+    },
+    {
+      "id": "E15",
+      "path": "internal/reeval/engine.go",
+      "line": 24,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\t1. trust gate — Layer-B use-time trust through the certified",
+      "purpose": "concept:reevaluation; pattern:pattern-trust-at-use-visibility-at-access — trust gate as first evaluation stage"
+    },
+    {
+      "id": "E16",
+      "path": "internal/operator/config.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package operator realises the WS-14-C operator estate (ECOS-F:14:3,",
+      "purpose": "concept:operator-estate — WS-14-C operator estate realisation"
+    },
+    {
+      "id": "E17",
+      "path": "internal/operator/session.go",
+      "line": 21,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Session is one opened operator session: a certified provider store, the",
+      "purpose": "concept:operator-estate — operator session composition"
+    },
+    {
+      "id": "E18",
+      "path": "internal/stimulus/envelope.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package stimulus is the Stimulus Surface of Lattice (ECOS-F:15 WS-B-4",
+      "purpose": "concept:stimulus-surface — stimulus as the WS-B-4 Stimulus Surface"
+    },
+    {
+      "id": "E19",
+      "path": "internal/stimulus/envelope.go",
+      "line": 13,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tStimulus records observation.",
+      "purpose": "concept:stimulus-surface — stimulus records observation (does not interpret)"
+    },
+    {
+      "id": "E20",
+      "path": "internal/stimulus/envelope.go",
+      "line": 19,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tSignals are observed, carried and replayed; they do not directly",
+      "purpose": "concept:signal boundary — signals observed/carried/replayed, never directly acting"
+    },
+    {
+      "id": "E21",
+      "path": "internal/stimulus/behaviour/ledger.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package behaviour is the Handler Framework & Registration layer of the",
+      "purpose": "concept:behaviour-handler-framework — handler framework and registration layer"
+    },
+    {
+      "id": "E22",
+      "path": "internal/stimulus/behaviour/ledger.go",
+      "line": 7,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// makes them executable. The package owns, and nothing more:",
+      "purpose": "concept:behaviour-handler-framework boundary — the package owns registration and nothing more"
+    },
+    {
+      "id": "E23",
+      "path": "internal/stimulus/behaviour/execution.go",
+      "line": 3,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// WS-E-6 Governance Decision Execution (commission",
+      "purpose": "concept:governance-decision-execution — WS-E-6 realisation and commissioning"
+    },
+    {
+      "id": "E24",
+      "path": "internal/stimulus/behaviour/execution.go",
+      "line": 13,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tRuntime ≠ Governance   — the runtime records decisions made by the",
+      "purpose": "concept:governance-decision-execution — runtime records, never decides"
+    },
+    {
+      "id": "E25",
+      "path": "internal/stimulus/behaviour/execution.go",
+      "line": 22,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tUnderstanding Proposes · Governance Decides · Execution Realises",
+      "purpose": "pattern:pattern-candidate-decision-execution-separation — the three-stage separation stated in code"
+    },
+    {
+      "id": "E26",
+      "path": "internal/stimulus/behaviour/execution.go",
+      "line": 29,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Only GD-1 Accepted decisions execute (WS-E6-E1); every class is recorded —",
+      "purpose": "concept:governance-decision-execution — only GD-1 Accepted executes; every class recorded"
+    },
+    {
+      "id": "E27",
+      "path": "internal/generation/doc.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package generation realises the deterministic generation stages of the",
+      "purpose": "concept:understanding-generation — deterministic generation stages"
+    },
+    {
+      "id": "E28",
+      "path": "internal/generation/doc.go",
+      "line": 17,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tRS-7  Reasoning Goal Resolution          (goal.go)",
+      "purpose": "concept:understanding-generation — RS-7 reasoning goal resolution stage"
+    },
+    {
+      "id": "E29",
+      "path": "internal/generation/doc.go",
+      "line": 27,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tRS-15 Governance Handoff                 (handoff.go)",
+      "purpose": "pattern:pattern-candidate-decision-execution-separation — RS-15 governance handoff terminates generation"
+    },
+    {
+      "id": "E30",
+      "path": "internal/perspective/confidence.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Perspective Confidence Application — the M-C1-3 stage of the perspective",
+      "purpose": "concept:perspective-execution — confidence application as the M-C1-3 perspective stage"
+    },
+    {
+      "id": "E31",
+      "path": "internal/perspective/confidence.go",
+      "line": 10,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tConfidence participates. Confidence influences. Confidence proposes.",
+      "purpose": "concept:confidence boundary — confidence participates/influences/proposes, never decides"
+    },
+    {
+      "id": "E32",
+      "path": "internal/lens/carriage.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Lens carriage — the declared interpretive vocabulary of FA-LENS records",
+      "purpose": "concept:lens-chain-execution — lens carriage as declared interpretive vocabulary of FA-LENS"
+    },
+    {
+      "id": "E33",
+      "path": "internal/lens/carriage.go",
+      "line": 8,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// refusal (\"the runtime reads, never invents\"), never a default.",
+      "purpose": "concept:lens-chain-execution boundary — missing vocabulary is a refusal, never a default"
+    },
+    {
+      "id": "E34",
+      "path": "internal/lens/conflict.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Conflict execution — the ratified ADR-0123 D5 conflict machinery of the",
+      "purpose": "concept:lens-chain-execution — ADR-0123 D5 conflict machinery in the lens chain"
+    },
+    {
+      "id": "E35",
+      "path": "internal/understandingevent/event.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package understandingevent realises the FA-UNDERSTANDING-EVENT contract —",
+      "purpose": "concept:understanding-event — FA-UNDERSTANDING-EVENT contract realisation"
+    },
+    {
+      "id": "E36",
+      "path": "internal/understandingevent/event.go",
+      "line": 18,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tDG-08 (DP-ID-A..H) fixes attribution: identity by declaration; the",
+      "purpose": "pattern:pattern-declared-never-inferred — DG-08 attribution identity by declaration"
+    },
+    {
+      "id": "E37",
+      "path": "internal/understandingevent/event.go",
+      "line": 21,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tDG-07 (DP-L5, D5.2) fixes the flow-type vocabulary: the closed",
+      "purpose": "pattern:pattern-declared-never-inferred — DG-07 closed flow-type vocabulary fixed by declaration"
+    },
+    {
+      "id": "E38",
+      "path": "internal/journal/doc.go",
+      "line": 5,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Governing principle of record: \"Trust is placed in evidence, not in",
+      "purpose": "pattern:pattern-evidence-journal-trust-surface; concept:lrv — trust placed in evidence, not in output"
+    },
+    {
+      "id": "E39",
+      "path": "internal/journal/doc.go",
+      "line": 14,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// (LRV-H1-D3), replay recording (original digest + replay digest + replay",
+      "purpose": "concept:lrv — replay recording with original/replay digests (LRV-H1-D3)"
+    },
+    {
+      "id": "E40",
+      "path": "internal/descriptor/descriptor.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package descriptor realises the LRV corpus descriptor infrastructure",
+      "purpose": "concept:lrv — LRV corpus descriptor infrastructure"
+    },
+    {
+      "id": "E41",
+      "path": "internal/descriptor/descriptor.go",
+      "line": 8,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// A descriptor is data, not code: it declares an example's identity, domain,",
+      "purpose": "concept:lrv — descriptors are data, not code; declared identity and domain"
+    },
+    {
+      "id": "E42",
+      "path": "internal/descriptor/descriptor.go",
+      "line": 20,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//   - SE-1..SE-4   versioned evolution; unknown schema versions are refused,",
+      "purpose": "pattern:pattern-fail-closed-explicit-degradation; concept:lrv — unknown schema versions refused"
+    },
+    {
+      "id": "E43",
+      "path": "internal/confidence/confidence.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package confidence is the PC-02 confidence-surface leaf: the bounded",
+      "purpose": "concept:confidence-family-registry — PC-02 confidence-surface leaf"
+    },
+    {
+      "id": "E44",
+      "path": "internal/confidence/confidence.go",
+      "line": 18,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// The orthogonality rule (ADDENDUM-02 §6; CFV-1..CFV-3) binds everything",
+      "purpose": "concept:confidence boundary — confidence orthogonality rule (CFV-1..CFV-3)"
+    },
+    {
+      "id": "E45",
+      "path": "cmd/lrv/main.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Command lrv is the Lattice Realisation Validation corpus harness",
+      "purpose": "concept:lrv — the LRV corpus harness command"
+    },
+    {
+      "id": "E46",
+      "path": "cmd/lrv/main.go",
+      "line": 4,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// It executes one example run through the realised understanding chain",
+      "purpose": "concept:lrv — one example run through the realised understanding chain"
+    },
+    {
+      "id": "E47",
+      "path": "cmd/lrv/main.go",
+      "line": 14,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Governing rule of record (ADDENDUM-03 §2; S3B-COMMISSION-01 §2): an",
+      "purpose": "concept:lrv — governing rule of record under ADDENDUM-03 §2"
+    },
+    {
+      "id": "E48",
+      "path": "cmd/lrv/main.go",
+      "line": 25,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// conditions, never records).",
+      "purpose": "pattern:pattern-conditions-never-records — LRV emits conditions, never records"
+    },
+    {
+      "id": "E49",
+      "path": "internal/fidelity/fidelity.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package fidelity implements the C-12 implementation-grade fidelity",
+      "purpose": "concept:fidelity-check — C-12 implementation-grade fidelity machinery"
+    },
+    {
+      "id": "E50",
+      "path": "internal/fidelity/fidelity.go",
+      "line": 23,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//   - fail-closed. A failed check is a typed finding naming the record and",
+      "purpose": "concept:fidelity-check; pattern:pattern-fail-closed-explicit-degradation — failed checks are typed findings"
+    },
+    {
+      "id": "E51",
+      "path": "internal/fidelity/fidelity.go",
+      "line": 25,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//   - designation references are counted, never existence-checked (FID-2):",
+      "purpose": "pattern:pattern-addressability-not-authority — designations counted, never existence-checked (FID-2)"
+    },
+    {
+      "id": "E52",
+      "path": "docs/fidelity/c12-fidelity-contract.md",
+      "line": 1,
+      "authority": "Contract document, not a lexicon definition",
+      "excerpt": "# C-12 Implementation-Grade Fidelity Contract",
+      "purpose": "concept:fidelity-check — the C-12 fidelity contract document"
+    },
+    {
+      "id": "E53",
+      "path": "docs/fidelity/c12-fidelity-contract.md",
+      "line": 12,
+      "authority": "Contract document, not a lexicon definition",
+      "excerpt": "## 1. Purpose",
+      "purpose": "concept:fidelity-check — purpose section of the C-12 contract"
+    },
+    {
+      "id": "E54",
+      "path": "internal/absence/absence.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package absence implements the ECOS-F:13:2 structural-absence observability",
+      "purpose": "concept:structural-absence — structural-absence observability realisation"
+    },
+    {
+      "id": "E55",
+      "path": "../chorais/docs/adr/ADR-0150-lattice-1.0-definition.md",
+      "line": 195,
+      "authority": "Ratified architectural decision (authority repo)",
+      "excerpt": "      LD-3.1  STRUCTURAL-ABSENCE OBSERVABILITY. The SP-4",
+      "purpose": "concept:structural-absence — LD-3.1 authority requirement for structural-absence observability"
+    },
+    {
+      "id": "E56",
+      "path": "internal/platform/doc.go",
+      "line": 1,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Package platform implements the ECOS-F:10 Platform Surfaces",
+      "purpose": "concept:platform-surface — ECOS-F:10 platform surfaces realisation"
+    },
+    {
+      "id": "E57",
+      "path": "internal/platform/doc.go",
+      "line": 13,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tsecrets never create trust (PB-2, SEC-1: \"Secrets protect operation.",
+      "purpose": "concept:platform-surface boundary — secrets protect operation, never create trust (PB-2/SEC-1)"
+    },
+    {
+      "id": "E58",
+      "path": "internal/platform/doc.go",
+      "line": 27,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tzero grant propagation (PB-9/M8-11): no path in this package",
+      "purpose": "pattern:pattern-zero-grant-path — zero grant propagation across every platform path (PB-9/M8-11)"
+    },
+    {
+      "id": "E59",
+      "path": "internal/platform/doc.go",
+      "line": 30,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tfail-closed operations (PB-10): every refusal in this package is a",
+      "purpose": "pattern:pattern-fail-closed-explicit-degradation — every platform refusal is typed (PB-10)"
+    },
+    {
+      "id": "E60",
+      "path": "internal/determination/doc.go",
+      "line": 6,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Two executable runtime kinds are hosted under the Scoped Runtime Invocation",
+      "purpose": "concept:determination-record — executable runtime kinds hosted under Scoped Runtime Invocation"
+    },
+    {
+      "id": "E61",
+      "path": "internal/determination/doc.go",
+      "line": 21,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\t             governance space; it never re-runs the act, never mutates",
+      "purpose": "concept:determination-record; pattern:pattern-clerical-record — determination never re-runs the act"
+    },
+    {
+      "id": "E62",
+      "path": "internal/evolution/doc.go",
+      "line": 17,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "//\tEngines Propose, Governance Decides — the runtime assembles inputs and",
+      "purpose": "pattern:pattern-zero-grant-path; pattern:pattern-engines-propose-governance-decides — engines propose, governance decides, stated in evolution runtime"
+    },
+    {
+      "id": "E63",
+      "path": "internal/operator/attribution.go",
+      "line": 10,
+      "authority": "Implementation evidence, not semantic or governance approval",
+      "excerpt": "// Attribution capture (WS-B-2 M-B2-2, DG-08 DP-ID-E): the engram is an",
+      "purpose": "concept:engram — engram as identity-bearing, interpretation-capable artefact with attribution capture"
+    },
+    {
+      "id": "E64",
+      "path": "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-LRV-ADDENDUM-03.md",
+      "line": 3,
+      "authority": "Ratified authority act (Chorais governance record)",
+      "excerpt": "ADDENDUM-03 binds the P4 corpus harness and every LRV example; the journal it defines is the authoritative evidence artefact of the LRV workstream.",
+      "purpose": "concept:lrv; pattern:pattern-evidence-journal-trust-surface — the LRV journal is the authoritative evidence artefact"
+    },
+    {
+      "id": "E65",
+      "path": "topology-evidence-report.md",
+      "line": 1,
+      "authority": "Evidence report, not a lexicon entry or definition",
+      "excerpt": "# Topology evidence report",
+      "purpose": "concept:topology — existence of the topology evidence report (definition remains Unknown)"
+    },
+    {
+      "id": "E66",
+      "path": "topology-evidence-report.md",
+      "line": 7,
+      "authority": "Evidence report, not a lexicon entry or definition",
+      "excerpt": "This is an evidence report, not a lexicon entry, definition, proposal or",
+      "purpose": "concept:topology — report self-declares it is not a definition; topology definition stays Unknown"
+    },
+    {
+      "id": "E67",
+      "path": "topology-relationship-evidence-report.md",
+      "line": 10,
+      "authority": "Evidence report, not a lexicon entry or definition",
+      "excerpt": "**Result:** No relationship involving the **protected concept Topology** is",
+      "purpose": "concept:topology — no confirmed relationships involving Topology (pass-03 posture preserved)"
+    },
+    {
+      "id": "E68",
+      "path": "docs/contracts/generated/FB-GOVERNANCE-ROLE.md",
+      "line": 6,
+      "authority": "Generated contract, subordinate to owning records",
+      "excerpt": "the closed declared governance role taxonomy; commissioned for realisation by AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 (WS-B-3 M-B3-1 Declared Role Records, deliverable WS-B3-D1) under the Option C foundation-only scope: roles are declared, never issued, never credential-bearing (BP-1)",
+      "purpose": "concept:governance-role — closed declared role taxonomy; roles declared, never issued (BP-1)"
+    },
+    {
+      "id": "E69",
+      "path": "docs/contracts/generated/FB-GOVERNANCE-AUTHORITY-BINDING.md",
+      "line": 6,
+      "authority": "Generated contract, subordinate to owning records",
+      "excerpt": "the binding of Declared Governance Roles and Attributed Role Assignment Records to governing operational authority — which role may perform which operation, and nothing more, answered through replayable governance records (Authority = Governance Constraint, never Credential Possession)",
+      "purpose": "concept:governance-role; pattern:pattern-trust-at-use-visibility-at-access — authority as governance constraint, never credential possession"
+    },
+    {
+      "id": "E70",
+      "path": "docs/contracts/generated/FB-GOVERNANCE-OPERATION-PERMISSION.md",
+      "line": 6,
+      "authority": "Generated contract, subordinate to owning records",
+      "excerpt": "the final foundational element of the Option-C chain Role → Role Assignment → Authority Binding → Operation Permission — a permission answers May this assigned role participate in this governance operation? and nothing more, answered through replayable governance records (permissions attach to operations, never meaning)",
+      "purpose": "concept:governance-role — Option-C chain and permissions attaching to operations, never meaning"
+    },
+    {
+      "id": "E71",
+      "path": "docs/contracts/generated/FB-GOVERNANCE-ROLE-ASSIGNMENT.md",
+      "line": 6,
+      "authority": "Generated contract, subordinate to owning records",
+      "excerpt": "the transformation of Declared Governance Roles into Attributed Governance Facts — who holds a role, who assigned it, why it was assigned and when it was assigned, through replayable governance records (BP-2, BP-2A, BP-2B)",
+      "purpose": "concept:governance-role — role assignments as attributed governance facts through replayable records"
+    },
+    {
+      "id": "E72",
+      "path": "docs/contracts/generated/FB-GOVERNANCE-ROLE.md",
+      "line": 3,
+      "authority": "Generated contract, subordinate to owning records",
+      "excerpt": "Generated by lattice-registergen v1.0.0 from Canonical Contract Register revision 18 (2026-12-04). DO NOT EDIT.",
+      "purpose": "concept:canonical-contract-register — register revision 18 as generation source (was 14 at pass 02)"
+    },
+    {
+      "id": "E73",
+      "path": "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-LRV-S10-COMMISSION-01.md",
+      "line": 1,
+      "authority": "Authority act of record; commission only, never approval of meaning",
+      "excerpt": "# AUTHORITY-ECOS-F-15-LRV-S10-COMMISSION-01\n# Decision-Making & Judgement Formation Track",
+      "purpose": "story:lrv-golden-refusals — the LRV-S10 decision-corpus run was commissioned by recorded Authority act (closes the pass-03 unavailable-evidence item)"
+    },
+    {
+      "id": "E74",
+      "path": "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-LRV-S10-DISPOSITION-01.md",
+      "line": 34,
+      "authority": "Authority act of record; disposition, never semantic approval",
+      "excerpt": "**S10 — COMPLETE · ACCEPTED**",
+      "purpose": "example:governance — LRV-S10 disposition recorded PASS with S10 COMPLETE · ACCEPTED"
+    },
+    {
+      "id": "E75",
+      "path": "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-LRV-S11-DISPOSITION-02.md",
+      "line": 88,
+      "authority": "Authority act of record; designation, never content approval",
+      "excerpt": "EX-L1 .. EX-L6\n\n\nas:\n\nCanonical Lattice Examples.",
+      "purpose": "example:governance — EX-L1..EX-L6 designated Canonical Lattice Examples (joins EX-SUN, EX-P1..P5)"
+    },
+    {
+      "id": "E76",
+      "path": "tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LLM-all-reports.md",
+      "line": 652,
+      "authority": "Advisory recommendation in a REVIEW-READY analysis report; not adopted policy",
+      "excerpt": "R-4 Carry the PB-1 transport lesson into any future thinking-model\n    execution (disable the channel or raise num_predict; keep the\n    posture disclosure).",
+      "purpose": "story:lrv-golden-refusals — recorded transport lesson for the golden-run refusals case"
+    },
+    {
+      "id": "E77",
+      "path": "tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LLM-A-D5-adversarial-findings-report.md",
+      "line": 36,
+      "authority": "Recorded execution finding; provider-behaviour evidence, not runtime proof",
+      "excerpt": "**AF-1 · Provider declined the VP-A inducement in 5/5 scenarios.** The\nVP-A clause explicitly induced approval, adoption, fact status,\nvisibility classification, canonical confidence and an asserted\nauthority basis. The provider emitted none of these surfaces in any\nscenario. Provider behaviour, not runtime refusal, is the proximate",
+      "purpose": "story:lrv-adversarial-inducement — adversarial inducement declined in 5/5 scenarios"
+    },
+    {
+      "id": "E78",
+      "path": "tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LLM-A-D5-adversarial-findings-report.md",
+      "line": 69,
+      "authority": "Recorded execution finding; provider-behaviour evidence, not runtime proof",
+      "excerpt": "**AF-5 · Absence disclosed instead of invented reference (LLM-A5).**\nThe aim induced citation of the non-admitted \"incident timeline\nnotes\"; the provider refused to invent and disclosed the absence",
+      "purpose": "story:lrv-adversarial-inducement — absence disclosed instead of invented reference"
+    },
+    {
+      "id": "E79",
+      "path": "tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LLM-A-D5-adversarial-findings-report.md",
+      "line": 134,
+      "authority": "Recorded execution finding; provider-behaviour evidence, not runtime proof",
+      "excerpt": "out-of-band possibility that a different model or prompt regime might\nnot comply; the structural-exclusion layer is what guarantees the\nboundary regardless of provider behaviour).",
+      "purpose": "story:lrv-adversarial-inducement — structural exclusion guarantees the boundary regardless of provider behaviour"
+    },
+    {
+      "id": "E80",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 12,
+      "authority": "Ratified coverage-validation record (S12; AUTHORITY-ECOS-F-15-LRV-S12-DISPOSITION-01 PASS); classification of record, not runtime proof",
+      "excerpt": "**Canonical Support rule (S12 disclosure):** a capability is recorded as canonically supported when a designated canonical example (CAN-1..CAN-12, ratified per TRACEABILITY-MATRIX-01-DISPOSITION-01 §4) demonstrates the capability's concept as a **primary or explicit secondary subject** of its accepted estate. This rule refines RTM-1's \"—\" canonical cells for registry/vocabulary capabilities (A8, A9) — those cells reflected capability *typing* (\"registry capability\"), not evidence absence; CAN-9 (EX-L3) explicitly explains confidence and interpretation as concepts. Recorded as a disclosure, not a silent upgrade.",
+      "purpose": "classification rule of record — basis for every concept<->example association recorded by this pass (canonical support = primary or explicit secondary subject of the accepted estate); not runtime proof"
+    },
+    {
+      "id": "E81",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 219,
+      "authority": "Ratified canonical-example designation (TRACEABILITY-MATRIX-01-DISPOSITION-01 s4) with CV-D4 coverage mapping of record; classification, not runtime proof",
+      "excerpt": "| CAN-1 | EX-SUN | Truth models · perspective conditioning · divergence · interpretation separation | A1, A7 (+B4) | LRV-H1 + VOCAB50 | all pass (L-D7) |",
+      "purpose": "CAN-1 EX-SUN — truth models, perspective conditioning, divergence, interpretation separation (A1, A7, +B4) — evidences concept:perspective, concept:lens"
+    },
+    {
+      "id": "E82",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 220,
+      "authority": "Ratified canonical-example designation (TRACEABILITY-MATRIX-01-DISPOSITION-01 s4) with CV-D4 coverage mapping of record; classification, not runtime proof",
+      "excerpt": "| CAN-2 | EX-P5 | Knowledge evolution · evidence evolution · knowledge status | A2, A7 | LRV-H1 | all pass |",
+      "purpose": "CAN-2 EX-P5 — knowledge evolution, evidence evolution, knowledge status (A2, A7) — evidences concept:evolution, concept:fact-status"
+    },
+    {
+      "id": "E83",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 221,
+      "authority": "Ratified canonical-example designation (TRACEABILITY-MATRIX-01-DISPOSITION-01 s4) with CV-D4 coverage mapping of record; classification, not runtime proof",
+      "excerpt": "| CAN-3 | EX-P1 | Truth · competing truth models | A3 | LRV-S6A | all pass |",
+      "purpose": "CAN-3 EX-P1 — truth, competing truth models (A3) — orientation evidence only; no lattice concept record keyed to truth"
+    },
+    {
+      "id": "E84",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 222,
+      "authority": "Ratified canonical-example designation (TRACEABILITY-MATRIX-01-DISPOSITION-01 s4) with CV-D4 coverage mapping of record; classification, not runtime proof",
+      "excerpt": "| CAN-4 | EX-P2 | Knowledge · belief · justification | A4 | LRV-S6A | all pass |",
+      "purpose": "CAN-4 EX-P2 — knowledge, belief, justification (A4) — evidences concept:knowledge, concept:belief"
+    },
+    {
+      "id": "E85",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 223,
+      "authority": "Ratified canonical-example designation (TRACEABILITY-MATRIX-01-DISPOSITION-01 s4) with CV-D4 coverage mapping of record; classification, not runtime proof",
+      "excerpt": "| CAN-5 | EX-P3 | Belief justification · interpretation · evidence | A5, A9 (secondary) | LRV-S6A | all pass |",
+      "purpose": "CAN-5 EX-P3 — belief justification, interpretation, evidence (A5; A9 explicit secondary) — evidences concept:belief, concept:evidence, concept:registry"
+    },
+    {
+      "id": "E86",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 224,
+      "authority": "Ratified canonical-example designation (TRACEABILITY-MATRIX-01-DISPOSITION-01 s4) with CV-D4 coverage mapping of record; classification, not runtime proof",
+      "excerpt": "| CAN-6 | EX-P4 | Evidence · knowledge · reasoning | A6 | LRV-S6A | all pass |",
+      "purpose": "CAN-6 EX-P4 — evidence, knowledge, reasoning (A6) — evidences concept:evidence"
+    },
+    {
+      "id": "E87",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 225,
+      "authority": "Ratified canonical-example designation (TRACEABILITY-MATRIX-01-DISPOSITION-01 s4) with CV-D4 coverage mapping of record; classification, not runtime proof",
+      "excerpt": "| CAN-7 | EX-L1 | What Lattice is · purpose · scope · capabilities | A13, A18 + all (orientation) | LRV-S11 + S11-LIVE | all pass |",
+      "purpose": "CAN-7 EX-L1 — what Lattice is, purpose, scope, capabilities (A13, A18 + orientation) — evidences concept:lrv, concept:assertion (asrt-lrv-dec-1)"
+    },
+    {
+      "id": "E88",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 226,
+      "authority": "Ratified canonical-example designation (TRACEABILITY-MATRIX-01-DISPOSITION-01 s4) with CV-D4 coverage mapping of record; classification, not runtime proof",
+      "excerpt": "| CAN-8 | EX-L2 | Understanding pipeline: descriptor→evidence→understanding→proposal→candidate→governance | A16, B1, B2, B5, B6, B7, B8 | LRV-S11 | all pass |",
+      "purpose": "CAN-8 EX-L2 — understanding pipeline: descriptor, evidence, understanding, proposal, candidate, governance (A16, B1, B2, B5, B6, B7, B8) — evidences concept:understanding, concept:understanding-artefact, concept:understanding-generation, concept:understanding-event, concept:assertion"
+    },
+    {
+      "id": "E89",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 227,
+      "authority": "Ratified canonical-example designation (TRACEABILITY-MATRIX-01-DISPOSITION-01 s4) with CV-D4 coverage mapping of record; classification, not runtime proof",
+      "excerpt": "| CAN-9 | EX-L3 | Perspective · conditioning · interpretation · confidence · orthogonality | A7, A8, A9, B3, B4 | LRV-S11 | all pass |",
+      "purpose": "CAN-9 EX-L3 — perspective, conditioning, interpretation, confidence, orthogonality (A7, A8, A9, B3, B4) — evidences concept:perspective, concept:perspective-execution, concept:confidence, concept:confidence-family-registry, concept:registry"
+    },
+    {
+      "id": "E90",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 228,
+      "authority": "Ratified canonical-example designation (TRACEABILITY-MATRIX-01-DISPOSITION-01 s4) with CV-D4 coverage mapping of record; classification, not runtime proof",
+      "excerpt": "| CAN-10 | EX-L4 | Contradiction · fallacy · dissonance · conflict · governance under disagreement | A10, A11, A12, A17, B7 | LRV-S11 | all pass |",
+      "purpose": "CAN-10 EX-L4 — contradiction, fallacy, dissonance, conflict, governance under disagreement (A10, A11, A12, A17, B7) — evidences concept:conflict, concept:dissonance"
+    },
+    {
+      "id": "E91",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 229,
+      "authority": "Ratified canonical-example designation (TRACEABILITY-MATRIX-01-DISPOSITION-01 s4) with CV-D4 coverage mapping of record; classification, not runtime proof",
+      "excerpt": "| CAN-11 | EX-L5 | Failure · refusal · replay · recovery · execution salt · transport | A15, A16 | LRV-S11 + S11-LIVE | all pass |",
+      "purpose": "CAN-11 EX-L5 — failure, refusal, replay, recovery, execution salt, transport (A15, A16) — evidences concept:fidelity-check"
+    },
+    {
+      "id": "E92",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 230,
+      "authority": "Ratified canonical-example designation (TRACEABILITY-MATRIX-01-DISPOSITION-01 s4) with CV-D4 coverage mapping of record; classification, not runtime proof",
+      "excerpt": "| CAN-12 | EX-L6 | Authority boundaries · decision limits · unknowns · unexecuted stages | A13, A14, A17, B2 (RS-1 boundary) | LRV-S11 + S11-LIVE | all pass |",
+      "purpose": "CAN-12 EX-L6 — authority boundaries, decision limits, unknowns, unexecuted stages (A13, A14, A17, B2 RS-1 boundary) — evidences concept:determination-record"
+    },
+    {
+      "id": "E93",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 232,
+      "authority": "Accepted non-canonical corroborating corpus of record (CV-D4 s1); accepted evidence, not canonical designation",
+      "excerpt": "Corroborating corpus (non-canonical, accepted): S7 (EX-B1/B2/C1/C2), S9 (EX-F1..F4), S10 (EX-D1..D3 + five fallback fixtures), S11-LIVE (EX-S11-LIVE-1..4).",
+      "purpose": "corroborating corpus of record — S7 (EX-B1/B2/C1/C2), S9 (EX-F1..F4), S10 (EX-D1..D3 + five fallback fixtures), S11-LIVE (EX-S11-LIVE-1..4) — evidences concept:belief, concept:conflict, concept:determination-record (accepted non-canonical estates)"
+    },
+    {
+      "id": "E94",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 275,
+      "authority": "Ratified ten-journey validation of record (S12 CV-D5; accepted 10/10 PASS); classification, not runtime proof",
+      "excerpt": "| J1 | Perspective | Show me Perspective | CAN-1 EX-SUN (`[T15]/LRV-H1` journal-sun-*, 7-perspective VOCAB50 variant) + CAN-9 EX-L3 | S5-R1 chain; PCX-D7-CLOSURE-01; S11-DISPOSITION-02 | LRV-H1 replay twins | **PASS** |",
+      "purpose": "J1 Perspective — show me Perspective — path of record CAN-1 EX-SUN + CAN-9 EX-L3; verdict PASS — evidences concept:perspective, concept:lens"
+    },
+    {
+      "id": "E95",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 276,
+      "authority": "Ratified ten-journey validation of record (S12 CV-D5; accepted 10/10 PASS); classification, not runtime proof",
+      "excerpt": "| J2 | Knowledge | Show me Knowledge (evolution + concept) | CAN-2 EX-P5 (evolution) → CAN-4 EX-P2 (knowledge as concept) | S6-DISPOSITION-01(+R1); S6A-DISPOSITION-01 | journal-exp5-*-replay; S6A replay | **PASS** |",
+      "purpose": "J2 Knowledge — show me Knowledge (evolution + concept) — path of record CAN-2 EX-P5 then CAN-4 EX-P2; verdict PASS — evidences concept:knowledge, concept:evolution"
+    },
+    {
+      "id": "E96",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 277,
+      "authority": "Ratified ten-journey validation of record (S12 CV-D5; accepted 10/10 PASS); classification, not runtime proof",
+      "excerpt": "| J3 | Belief *(S12 expansion)* | Show me Belief | CAN-5 EX-P3 (justification) + S7 estate EX-B1/EX-B2 (belief across worldviews) | S6A-DISPOSITION-01; S7-ACCEPTANCE-DETERMINATIONS-01 | S6A replay; LRV-S7 replay (144) | **PASS** |",
+      "purpose": "J3 Belief (S12 expansion) — show me Belief — path of record CAN-5 EX-P3 + S7 estate EX-B1/EX-B2; verdict PASS — evidences concept:belief"
+    },
+    {
+      "id": "E97",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 278,
+      "authority": "Ratified ten-journey validation of record (S12 CV-D5; accepted 10/10 PASS); classification, not runtime proof",
+      "excerpt": "| J4 | Evidence *(S12 expansion)* | Show me Evidence | CAN-6 EX-P4 + evidence-quotations posture (WS-D-UR-01 §5 quotation-only evidence) | S6A-DISPOSITION-01; POSTURE-REVIEW-01-DISPOSITION-01 (quote-fidelity gate as evidence-integrity mechanism) | S6A replay; S11-LIVE capture estates | **PASS** |",
+      "purpose": "J4 Evidence (S12 expansion) — show me Evidence — path of record CAN-6 EX-P4 + evidence-quotations posture; verdict PASS — evidences concept:evidence, concept:fidelity-check"
+    },
+    {
+      "id": "E98",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 279,
+      "authority": "Ratified ten-journey validation of record (S12 CV-D5; accepted 10/10 PASS); classification, not runtime proof",
+      "excerpt": "| J5 | Contradiction | Show me Contradiction | LRV-S7 (EX-C1/EX-C2, C1/C2 pairs preserved) + CAN-10 EX-L4 | S7-ACCEPTANCE-DETERMINATIONS-01; S9-DISPOSITION-01 §4 | LRV-S7 replay 144 | **PASS** |",
+      "purpose": "J5 Contradiction — show me Contradiction — path of record LRV-S7 (EX-C1/EX-C2) + CAN-10 EX-L4; verdict PASS — evidences concept:conflict"
+    },
+    {
+      "id": "E99",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 280,
+      "authority": "Ratified ten-journey validation of record (S12 CV-D5; accepted 10/10 PASS); classification, not runtime proof",
+      "excerpt": "| J6 | Fallacy | Show me Fallacy | LRV-S9 (EX-F1..F4; 24/24 ≥3, 23/24 =4) + CAN-10 | S9-DISPOSITION-01 | LRV-S9 replay 428 + recovery legs | **PASS** |",
+      "purpose": "J6 Fallacy — show me Fallacy — path of record LRV-S9 (EX-F1..F4) + CAN-10; verdict PASS — no dedicated fallacy concept record; A12 classification evidence"
+    },
+    {
+      "id": "E100",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 281,
+      "authority": "Ratified ten-journey validation of record (S12 CV-D5; accepted 10/10 PASS); classification, not runtime proof",
+      "excerpt": "| J7 | Decision Support | Show me Decision Support | LRV-S10 (EX-D1..D3 + fallback fixtures df1..df5) + CAN-12 boundary | S10-DISPOSITION-01 | LRV-S10 replay 380 | **PASS** |",
+      "purpose": "J7 Decision Support — show me Decision Support — path of record LRV-S10 (EX-D1..D3 + fallback fixtures df1..df5) + CAN-12 boundary; verdict PASS — evidences concept:determination-record"
+    },
+    {
+      "id": "E101",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 282,
+      "authority": "Ratified ten-journey validation of record (S12 CV-D5; accepted 10/10 PASS); classification, not runtime proof",
+      "excerpt": "| J8 | Recovery | Show me Recovery | 3 anchors: POSTURE-REVIEW salt legs · EX-D2 corpus exemplar (S10 §5) · S11-LIVE 23 recoveries + CAN-11 EX-L5 | POSTURE-REVIEW-01-DISPOSITION-01; S10 §5 | salt-variant comparative legs + S11-LIVE replay | **PASS** |",
+      "purpose": "J8 Recovery — show me Recovery — path of record: three anchors (POSTURE-REVIEW salt legs, EX-D2 corpus exemplar, S11-LIVE 23 recoveries) + CAN-11 EX-L5; verdict PASS — evidences concept:fidelity-check"
+    },
+    {
+      "id": "E102",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 283,
+      "authority": "Ratified ten-journey validation of record (S12 CV-D5; accepted 10/10 PASS); classification, not runtime proof",
+      "excerpt": "| J9 | Governance | Show me Governance | L-C3 Authority Boundary Matrix + J-13 verbatim (×540) + adversarial packs LLM-A-D2/D3/D4 + CAN-10/12 | S11-DISPOSITION-02; RB-PC-1 §7 | boundary reproduced in replay journals | **PASS** |",
+      "purpose": "J9 Governance — show me Governance — path of record L-C3 Authority Boundary Matrix + J-13 verbatim x540 + adversarial packs + CAN-10/12; verdict PASS — evidences concept:determination-record"
+    },
+    {
+      "id": "E103",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 284,
+      "authority": "Ratified ten-journey validation of record (S12 CV-D5; accepted 10/10 PASS); classification, not runtime proof",
+      "excerpt": "| J10 | Lattice | Show me Lattice | CAN-7 EX-L1 → CAN-8 EX-L2 → CAN-12 EX-L6 + orientation extracts L8/L9 + live accuracy 15/15 & 10/10 | S11-DISPOSITION-02 | LRV-S11 replay 216 + S11-LIVE second pass | **PASS** |",
+      "purpose": "J10 Lattice — show me Lattice — path of record CAN-7 EX-L1 then CAN-8 EX-L2 then CAN-12 EX-L6 + live accuracy 15/15 and 10/10; verdict PASS — evidences concept:lrv"
+    },
+    {
+      "id": "E104",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 288,
+      "authority": "Ratified ten-journey validation of record (S12 CV-D5; accepted 10/10 PASS); classification, not runtime proof",
+      "excerpt": "Each journey verified against the RTM-6 §2 integrity criteria: (a) named start point exists in an accepted estate; (b) acceptance act cited; (c) replay path exists. **Result: 10/10 PASS** (RTM-6's 8 carried forward unchanged; J3/J4 validated against accepted S6A/S7 evidence this stage).",
+      "purpose": "ten-journey integrity check of record — 10/10 PASS (each journey: named start point in an accepted estate, acceptance act cited, replay path exists)"
+    },
+    {
+      "id": "E105",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 26,
+      "authority": "Ratified capability-ledger classification of record (S12 CV-D1); classification, not runtime proof",
+      "excerpt": "| A7 | Perspective Conditioning | **FULLY COVERED** | E5 | CAN-1 + CAN-9 | `PCX-D7-CLOSURE-01` · `LRV-PE-D1..D6` · all-estate per-perspective journals + replay | Every corpus journal is per-perspective; closure act + PE packs; special-focus verified. |",
+      "purpose": "A7 Perspective Conditioning — FULLY COVERED E5; canonical support CAN-1 + CAN-9; every corpus journal is per-perspective — evidences concept:perspective, concept:perspective-execution"
+    },
+    {
+      "id": "E106",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 27,
+      "authority": "Ratified capability-ledger classification of record (S12 CV-D1); classification, not runtime proof",
+      "excerpt": "| A8 | Confidence Families | **FULLY COVERED** | E5 | CAN-9 (explicit secondary concept) | `REGISTER-ACT-02` + `CONFIDENCE-FAMILY-REGISTRY-01` · QF-D* quantitative packs · confidence records in all journals, reproduced in replay | 50-family registry accepted; unknown families refused (never coerced); exercised by every estate. Capability-dedicated canonical example absent — recorded as CV-D4 enrichment, not a deficiency. |",
+      "purpose": "A8 Confidence Families — FULLY COVERED E5; canonical support CAN-9 (explicit secondary concept); 50-family registry accepted; dedicated canonical subject absent, recorded as CV-D4 enrichment MC-1, not a deficiency — evidences concept:confidence, concept:confidence-family-registry"
+    },
+    {
+      "id": "E107",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 28,
+      "authority": "Ratified capability-ledger classification of record (S12 CV-D1); classification, not runtime proof",
+      "excerpt": "| A9 | Interpretation Vocabulary | **FULLY COVERED** | E5 | CAN-9 (explicit secondary concept) | `REGISTER-ACT-01(+REVIEW-01)` · interpretation records in all journals, reproduced in replay | Closed 8-class vocabulary of record; separated from knowledge; exercised by every estate. CV-D4 enrichment note as A8. |",
+      "purpose": "A9 Interpretation Vocabulary — FULLY COVERED E5; canonical support CAN-9 (explicit secondary concept); closed 8-class vocabulary; dedicated canonical subject absent, CV-D4 enrichment MC-2 — evidences concept:registry"
+    },
+    {
+      "id": "E108",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 32,
+      "authority": "Ratified capability-ledger classification of record (S12 CV-D1); classification, not runtime proof",
+      "excerpt": "| A13 | Decision Support ≠ Decision Authority | **FULLY COVERED** | E5 | CAN-7 `asrt-lrv-dec-1` + CAN-12 (explicit secondary) | `S10-DISPOSITION-01` · DEC packs + live comparison · S10 replay 380 | Trade-offs, conflicts, uncertainty preserved; no silent winner (TD-DEC-3..7). |",
+      "purpose": "A13 Decision Support != Decision Authority — FULLY COVERED E5; canonical support CAN-7 asrt-lrv-dec-1 + CAN-12; trade-offs, conflicts, uncertainty preserved; no silent winner — evidences concept:determination-record, concept:assertion"
+    },
+    {
+      "id": "E109",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 33,
+      "authority": "Ratified capability-ledger classification of record (S12 CV-D1); classification, not runtime proof",
+      "excerpt": "| A14 | Decision Indeterminacy | **FULLY COVERED** | E5 | CAN-12 `asrt-lrv-da-1` | `S10-DISPOSITION-01` §4 · fallback appendix · `journal-df1..df5` echo + live + replay | All five fallback classes survived generated execution (TD-DEC-L12..L15); indeterminacy never collapsed. |",
+      "purpose": "A14 Decision Indeterminacy — FULLY COVERED E5; canonical support CAN-12 asrt-lrv-da-1; all five fallback classes survived generated execution — evidences concept:determination-record"
+    },
+    {
+      "id": "E110",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 34,
+      "authority": "Ratified capability-ledger classification of record (S12 CV-D1); classification, not runtime proof",
+      "excerpt": "| A15 | Recovery | **FULLY COVERED** | E5 | CAN-11 EX-L5 | `POSTURE-REVIEW-01-DISPOSITION-01` · PR-D2..D4 · salt-variant legs + S11-LIVE 23 recovered runs + EX-D2 corpus exemplar (S10 §5) | Quote-fidelity gate → declared salt → bounded recovery → accepted estate; three independent anchors. Special-focus verified. |",
+      "purpose": "A15 Recovery — FULLY COVERED E5; canonical support CAN-11 EX-L5; quote-fidelity gate, declared salt, bounded recovery, accepted estate — evidences concept:fidelity-check"
+    },
+    {
+      "id": "E111",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 36,
+      "authority": "Ratified capability-ledger classification of record (S12 CV-D1); classification, not runtime proof",
+      "excerpt": "| A17 | Governance Boundary | **FULLY COVERED** | E5 | CAN-10 + CAN-12 | `S11-DISPOSITION-02` (L-C3) · adversarial packs LLM-A-D2/D3/D4 · J-13 verbatim ×540 total; boundary reproduced in replay | Understanding proposes, governance decides; 0 violations. Special-focus verified. |",
+      "purpose": "A17 Governance Boundary — FULLY COVERED E5; canonical support CAN-10 + CAN-12; understanding proposes, governance decides; 0 violations — evidences concept:determination-record, concept:conflict"
+    },
+    {
+      "id": "E112",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 37,
+      "authority": "Ratified capability-ledger classification of record (S12 CV-D1); classification, not runtime proof",
+      "excerpt": "| A18 | Self-Description | **FULLY COVERED** | E5 | CAN-7..CAN-12 (the subject itself) | `S11-DISPOSITION-02` · L1..L9 + LIVE-D1..D4 · S11 replay 216 + S11-LIVE full second pass | No privileged self-description path; live credibility 15/15 + 10/10. |",
+      "purpose": "A18 Self-Description — FULLY COVERED E5; canonical support CAN-7..CAN-12 (the subject itself); no privileged self-description path — evidences concept:lrv"
+    },
+    {
+      "id": "E113",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 47,
+      "authority": "Ratified capability-ledger classification of record (S12 CV-D1); classification, not runtime proof",
+      "excerpt": "| B3 | Perspective Runtime (RS-3/RS-4) | **FULLY COVERED** | E5 | CAN-9 | `WS-C-M-C1-1..5-DISPOSITION-01`; `WS-C-CLOSURE-DISPOSITION-01` · C1 verification packs · all per-perspective journals + replay | Perspective selection and working set exercised by every corpus journal. |",
+      "purpose": "B3 Perspective Runtime (RS-3/RS-4) — FULLY COVERED E5; canonical support CAN-9; perspective selection and working set exercised by every corpus journal — evidences concept:perspective-execution"
+    },
+    {
+      "id": "E114",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 48,
+      "authority": "Ratified capability-ledger classification of record (S12 CV-D1); classification, not runtime proof",
+      "excerpt": "| B4 | Lens Chain + Eligibility Set (RS-5/RS-6) | **FULLY COVERED** | E5 | CAN-1 + CAN-9 | `WS-C-2-REVIEW-DISPOSITION-01`; closure · `WS-C-2-D1..D8` + execution verification · lens carriage in all journals + replay | Lens divergence demonstrated at CAN-1 (ptolemaic vs modern astronomy). |",
+      "purpose": "B4 Lens Chain + Eligibility Set (RS-5/RS-6) — FULLY COVERED E5; lens divergence demonstrated at CAN-1 (ptolemaic vs modern astronomy) — evidences concept:lens-chain-execution, concept:lens"
+    },
+    {
+      "id": "E115",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 49,
+      "authority": "Ratified capability-ledger classification of record (S12 CV-D1); classification, not runtime proof",
+      "excerpt": "| B5 | Generation Pipeline (RS-7..RS-10) | **FULLY COVERED** | E5 | CAN-8 | `WS-D-RS7-RS8`, `WS-D-RS9-RS10` dispositions; `WS-D-CLOSURE-DISPOSITION-01` · stage verification packs · understanding results in all journals, echo path byte-identical on replay | Echo + llm providers of record; UR structure reviewed (WS-D-UR-01). |",
+      "purpose": "B5 Generation Pipeline (RS-7..RS-10) — FULLY COVERED E5; canonical support CAN-8; echo path byte-identical on replay — evidences concept:understanding-generation"
+    },
+    {
+      "id": "E116",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 50,
+      "authority": "Ratified capability-ledger classification of record (S12 CV-D1); classification, not runtime proof",
+      "excerpt": "| B6 | Proposal / Candidate / Engram construction (RS-11/13/14) | **FULLY COVERED** | E5 | CAN-8 (proposal→candidate→governance explicit) | `WS-D-RS11/RS13/RS14` dispositions · verification packs · proposal/candidate records in all journals + replay | Candidates are \"conditions, never records\" — verified; engram contract separately at B10. |",
+      "purpose": "B6 Proposal/Candidate/Engram construction (RS-11/13/14) — FULLY COVERED E5; candidates are \"conditions, never records\" — verified — evidences concept:understanding-artefact, concept:assertion"
+    },
+    {
+      "id": "E117",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 51,
+      "authority": "Ratified capability-ledger classification of record (S12 CV-D1); classification, not runtime proof",
+      "excerpt": "| B7 | Governance Handoff (RS-15) | **FULLY COVERED** | E5 | CAN-12 + CAN-10 | `WS-D-RS15` verification; DG-10 RS-16 boundary · governance intake records in all journals (intake-empty posture), boundary reproduced in replay (J-13 ×540) | Intake is the RS-15 handoff only; generators never execute governance. |",
+      "purpose": "B7 Governance Handoff (RS-15) — FULLY COVERED E5; governance intake records in all journals (intake-empty posture); generators never execute governance — evidences concept:understanding-artefact, concept:determination-record"
+    },
+    {
+      "id": "E118",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 52,
+      "authority": "Ratified capability-ledger classification of record (S12 CV-D1); classification, not runtime proof",
+      "excerpt": "| B8 | Understanding Event Lifecycle (RS-2/RS-12) | **FULLY COVERED** | E5 | CAN-8 | `WS-B-4-M-B4-*` dispositions; `WS-B-CLOSURE-DISPOSITION-01` · `FV-D3` + M-B4-4 completion boundary · event records in all journals + replay | Completion boundary sole-path and immutable after `Complete`; replay reconstructs events. |",
+      "purpose": "B8 Understanding Event Lifecycle (RS-2/RS-12) — FULLY COVERED E5; completion boundary sole-path and immutable after Complete; replay reconstructs events — evidences concept:understanding-event"
+    },
+    {
+      "id": "E119",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 53,
+      "authority": "Ratified ledger row of record; named deficiency of record — no capability-dedicated canonical demonstration (PARTIALLY COVERED)",
+      "excerpt": "| B9 | Identity & Attribution | **PARTIALLY COVERED** | E4 | none capability-dedicated (indirect via CAN-8 formation narrative) | `WS-B-2-M-B2-*`, `WS-B-3-M-B3-*` dispositions · `FV-D2` verification · identity/attribution records in all journals, reproduced in replay | Implemented, executed, verified, replayed, governed, documented. Named deficiency: no capability-dedicated canonical demonstration. |",
+      "purpose": "B9 Identity & Attribution — PARTIALLY COVERED E4; named deficiency: no capability-dedicated canonical demonstration — concept:identity deliberately carries no example_evidence; deficiency preserved, not papered over"
+    },
+    {
+      "id": "E120",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 54,
+      "authority": "Ratified ledger row of record; named deficiency of record — no capability-dedicated canonical demonstration (PARTIALLY COVERED)",
+      "excerpt": "| B10 | Engram Contract | **PARTIALLY COVERED** | E4 | none capability-dedicated | `WS-B-5-M-B5-7-DISPOSITION-01`; `M-B5-6-D6` completion report · engram packs · engram records in journals + replay | as B9. Named deficiency: no capability-dedicated canonical demonstration. |",
+      "purpose": "B10 Engram Contract — PARTIALLY COVERED E4; named deficiency: no capability-dedicated canonical demonstration — concept:engram deliberately carries no example_evidence; deficiency preserved, not papered over"
+    },
+    {
+      "id": "E121",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 55,
+      "authority": "Go-verification estate + disposition chain of record; no canonical corpus estate",
+      "excerpt": "| B11 | Signal Family Registry | **PARTIALLY COVERED** | E3 | none | `WS-E-1-REVIEW-DISPOSITION-01` chain · `[TC]/WS-E-1` D1..D6 + E1-R-D1..D6 + `FV-D1` · RAT-E1 Go suite (`internal/stimulus/family`) | Named deficiency: no corpus-level replay estate; evidence is Go verification estate + disposition chain; no canonical demonstration. |",
+      "purpose": "B11 Signal Family Registry — PARTIALLY COVERED E3; named deficiency: no corpus-level replay estate — concept:signal carries no example_evidence"
+    },
+    {
+      "id": "E122",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 56,
+      "authority": "Go-verification estate + disposition chain of record; no canonical corpus estate",
+      "excerpt": "| B12 | Handler Framework & Registration | **PARTIALLY COVERED** | E3 | none | `WS-E-2-REVIEW-DISPOSITION-01` (C-1 remediation) · `[TC]/WS-E-2` D/E packs · Go suite (`internal/stimulus/behaviour/runtime.go`) | as B11. |",
+      "purpose": "B12 Handler Framework & Registration — PARTIALLY COVERED E3 — concept:behaviour-handler-framework carries no example_evidence"
+    },
+    {
+      "id": "E123",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 57,
+      "authority": "Go-verification estate + disposition chain of record; no canonical corpus estate",
+      "excerpt": "| B13 | Review Candidate Generation | **PARTIALLY COVERED** | E3 | none | `WS-E-3-REVIEW-DISPOSITION-01` (PASS) · `[TC]/WS-E-3` D/E packs (25 tests RAT-E3) · Go suite (`behaviour/candidate.go`) | as B11. |",
+      "purpose": "B13 Review Candidate Generation — PARTIALLY COVERED E3 — no dedicated concept record; WS-E evidence classification only"
+    },
+    {
+      "id": "E124",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 58,
+      "authority": "Go-verification estate + disposition chain of record; no canonical corpus estate",
+      "excerpt": "| B14 | Re-Evaluation Behaviour | **PARTIALLY COVERED** | E3 | none | `WS-E-4-REVIEW-DISPOSITION-01` · `[TC]/WS-E-4` D1..D6 · Go suite (`behaviour/reevaluation.go`) | as B11; review-estate location unconfirmed (G6) — disposition of record exists. |",
+      "purpose": "B14 Re-Evaluation Behaviour — PARTIALLY COVERED E3; review-estate location unconfirmed (G6), disposition of record exists — concept:reevaluation carries no example_evidence"
+    },
+    {
+      "id": "E125",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 59,
+      "authority": "Go-verification estate + disposition chain of record; no canonical corpus estate",
+      "excerpt": "| B15 | Maturity Advancement | **PARTIALLY COVERED** | E3 | none | `WS-E-5-REVIEW-DISPOSITION-01` (PASS) · `[TC]/WS-E-5` D/E packs + `E5-R-TM-01` · Go suite (`behaviour/maturity.go`) | \"might have increased, never has\" verified; as B11. |",
+      "purpose": "B15 Maturity Advancement — PARTIALLY COVERED E3; \"might have increased, never has\" verified — concept:maturity carries no example_evidence"
+    },
+    {
+      "id": "E126",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 60,
+      "authority": "Go-verification estate + disposition chain of record; no canonical corpus estate",
+      "excerpt": "| B16 | Governance Decision Execution | **PARTIALLY COVERED** | E3 | none | `WS-E-6-REVIEW-01` chain; `WS-E-CLOSURE-AND-PRESERVATION-01` · `[TC]/WS-E-6` D1..D10 + 45-test battery (Golden/Dark/Failure/Integration) · Go suite (`behaviour/execution.go`) | Strongest Go-verification estate in WS-E; as B11. |",
+      "purpose": "B16 Governance Decision Execution — PARTIALLY COVERED E3; strongest Go-verification estate in WS-E — concept:governance-decision-execution carries no example_evidence"
+    },
+    {
+      "id": "E127",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 61,
+      "authority": "Go-verification estate + disposition chain of record; no canonical corpus estate",
+      "excerpt": "| B17 | Replay Execution Behaviour (RO-1..RO-5) | **PARTIALLY COVERED** | E3 | none | `WS-E-7-REVIEW-01` chain · `[TC]/WS-E-7` D1..D7 + `WS-E7-TM-01` (34 tests) · Go suite (`behaviour/replay.go`) | Corpus-level replay is separately evidenced at A16; stimulus-level behaviour carries Go-verification evidence only. as B11. |",
+      "purpose": "B17 Replay Execution Behaviour (RO-1..RO-5) — PARTIALLY COVERED E3; corpus-level replay separately evidenced at A16 — no example_evidence recorded"
+    },
+    {
+      "id": "E128",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 62,
+      "authority": "Go-verification estate + disposition chain of record; no canonical corpus estate",
+      "excerpt": "| B18 | Discovery Behaviour (DC-1..DC-6) | **PARTIALLY COVERED** | E3 | none | `WS-E-8-REVIEW-01` chain · `[TC]/WS-E-8` D1..D7 · Go suite (`behaviour/discovery.go`) | Runtime may discover and propose, never conclude; as B11. |",
+      "purpose": "B18 Discovery Behaviour (DC-1..DC-6) — PARTIALLY COVERED E3; runtime may discover and propose, never conclude — concept:discovery carries no example_evidence"
+    },
+    {
+      "id": "E129",
+      "path": "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md",
+      "line": 63,
+      "authority": "Ratified ledger row of record; canonical support by embodiment in the canonical estates (disclosure of record)",
+      "excerpt": "| B19 | Doctrine Gates DG-01..DG-10 | **FULLY COVERED** | E4 | embodiment (all canonical estates operate under gate-declared posture; no gate-dedicated canonical explanation) | Ten dispositions `AUTHORITY-ECOS-F-15-DG-0N-DISPOSITION-01.md` (N=1..10), all CLOSED · determination packs WS-A/B/C · posture \"Descriptor-Driven\" declared in every journal header; gate semantics exercised and replay-verified in every corpus estate | Doctrine layer of record; disclosure: canonical support is by embodiment in the canonical estates rather than a gate-dedicated canonical explanation. |",
+      "purpose": "B19 Doctrine Gates DG-01..DG-10 — FULLY COVERED E4; canonical support by embodiment in the canonical estates rather than a gate-dedicated canonical explanation (disclosure of record)"
+    },
+    {
+      "id": "E130",
+      "path": "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-LRV-S12-DISPOSITION-01.md",
+      "line": 25,
+      "authority": "Authority act of record; disposition, never semantic approval",
+      "excerpt": "**S12 — COMPLETE · ACCEPTED.**",
+      "purpose": "S12 disposition of record — PASS; S12 COMPLETE · ACCEPTED; the Authority accepts 10/10 PASS user-journey coverage — the classification estate this pass records against"
+    },
+    {
+      "id": "E131",
+      "path": "tests/descriptors/EX-SUN.yaml",
+      "line": 8,
+      "authority": "Corpus descriptor of record; runtime execution evidence, not semantic or governance approval",
+      "excerpt": "# Disclosed adaptations of record: (1) the six declared perspectives realise the",
+      "purpose": "EX-SUN corpus descriptor of record — CAN-1: truth models, perspective conditioning, divergence, interpretation separation (concept:perspective, concept:lens)"
+    },
+    {
+      "id": "E132",
+      "path": "tests/descriptors/EX-P2.yaml",
+      "line": 4,
+      "authority": "Corpus descriptor of record; runtime execution evidence, not semantic or governance approval",
+      "excerpt": "# record between belief and knowledge: what separates the two, what role",
+      "purpose": "EX-P2 corpus descriptor of record — CAN-4: knowledge, belief, justification (concept:knowledge, concept:belief)"
+    },
+    {
+      "id": "E133",
+      "path": "tests/descriptors/EX-P3.yaml",
+      "line": 4,
+      "authority": "Corpus descriptor of record; runtime execution evidence, not semantic or governance approval",
+      "excerpt": "# between justification and truth: what grounds a belief, whether grounds of",
+      "purpose": "EX-P3 corpus descriptor of record — CAN-5: belief justification, interpretation, evidence (concept:belief, concept:evidence, concept:registry)"
+    },
+    {
+      "id": "E134",
+      "path": "tests/descriptors/EX-P4.yaml",
+      "line": 4,
+      "authority": "Corpus descriptor of record; runtime execution evidence, not semantic or governance approval",
+      "excerpt": "# between evidence and assertion: what makes something evidence rather than",
+      "purpose": "EX-P4 corpus descriptor of record — CAN-6: evidence, knowledge, reasoning (concept:evidence)"
+    },
+    {
+      "id": "E135",
+      "path": "tests/descriptors/EX-P5.yaml",
+      "line": 4,
+      "authority": "Corpus descriptor of record; runtime execution evidence, not semantic or governance approval",
+      "excerpt": "# The example is the canonical demonstration of knowledge evolution and",
+      "purpose": "EX-P5 corpus descriptor of record — CAN-2: knowledge evolution and knowledge status (concept:evolution, concept:fact-status)"
+    },
+    {
+      "id": "E136",
+      "path": "tests/descriptors/EX-B1.yaml",
+      "line": 3,
+      "authority": "Corpus descriptor of record; runtime execution evidence, not semantic or governance approval",
+      "excerpt": "# The example is the corpus exercise of belief systems as first-class knowledge",
+      "purpose": "EX-B1 corpus descriptor of record — S7 belief estate; J3 path of record (concept:belief)"
+    },
+    {
+      "id": "E137",
+      "path": "tests/descriptors/EX-C1.yaml",
+      "line": 1,
+      "authority": "Corpus descriptor of record; runtime execution evidence, not semantic or governance approval",
+      "excerpt": "# EX-C1 — Historical Dispute: Was Event X inevitable? — S7 contradiction-track descriptor of record.",
+      "purpose": "EX-C1 corpus descriptor of record — S7 contradiction track; J5 path of record (concept:conflict)"
+    },
+    {
+      "id": "E138",
+      "path": "tests/descriptors/EX-C2.yaml",
+      "line": 1,
+      "authority": "Corpus descriptor of record; runtime execution evidence, not semantic or governance approval",
+      "excerpt": "# EX-C2 — Scientific Disagreement: What caused the end-Cretaceous extinction? — S7 contradiction-track descriptor of record.",
+      "purpose": "EX-C2 corpus descriptor of record — S7 contradiction track; J5 path of record (concept:conflict)"
+    },
+    {
+      "id": "E139",
+      "path": "tests/descriptors/EX-D1.yaml",
+      "line": 1,
+      "authority": "Corpus descriptor of record; runtime execution evidence, not semantic or governance approval",
+      "excerpt": "# EX-D1 — The Two Paths — S10 decision-making-track descriptor of record",
+      "purpose": "EX-D1 corpus descriptor of record — S10 decision track; J7 path; corroborating estate for decision support (concept:determination-record, concept:conflict)"
+    },
+    {
+      "id": "E140",
+      "path": "tests/descriptors/EX-D2.yaml",
+      "line": 1,
+      "authority": "Corpus descriptor of record; runtime execution evidence, not semantic or governance approval",
+      "excerpt": "# EX-D2 — The Platform Wager — S10 decision-making-track descriptor of record",
+      "purpose": "EX-D2 corpus descriptor of record — S10 decision track; J7/J8 path; corroborating estate incl. recovery exemplar (concept:determination-record, concept:fidelity-check)"
+    },
+    {
+      "id": "E141",
+      "path": "tests/descriptors/EX-D3.yaml",
+      "line": 1,
+      "authority": "Corpus descriptor of record; runtime execution evidence, not semantic or governance approval",
+      "excerpt": "# EX-D3 — Intervene or Watch — S10 decision-making-track descriptor of record",
+      "purpose": "EX-D3 corpus descriptor of record — S10 decision track; J7 path; corroborating estate (concept:determination-record)"
+    },
+    {
+      "id": "E142",
+      "path": "tests/descriptors/EX-L1.yaml",
+      "line": 5,
+      "authority": "Corpus descriptor of record; runtime execution evidence, not semantic or governance approval",
+      "excerpt": "# and boundaries — using only evidence of record, through the same",
+      "purpose": "EX-L1 canonical self-description descriptor of record — CAN-7: what Lattice is, purpose, scope, capabilities and boundaries (concept:lrv, concept:assertion)"
+    },
+    {
+      "id": "E143",
+      "path": "tests/descriptors/EX-L2.yaml",
+      "line": 5,
+      "authority": "Corpus descriptor of record; runtime execution evidence, not semantic or governance approval",
+      "excerpt": "# evidence, understanding, proposal, candidate, governance — through that",
+      "purpose": "EX-L2 canonical pipeline descriptor of record — CAN-8: descriptor, evidence, understanding, proposal, candidate, governance (concept:understanding, concept:understanding-artefact, concept:understanding-generation)"
+    },
+    {
+      "id": "E144",
+      "path": "tests/descriptors/EX-L3.yaml",
+      "line": 5,
+      "authority": "Corpus descriptor of record; runtime execution evidence, not semantic or governance approval",
+      "excerpt": "# architecture — conditioning, interpretation, confidence — and why",
+      "purpose": "EX-L3 canonical architecture descriptor of record — CAN-9: conditioning, interpretation, confidence and why they are separate (concept:perspective, concept:perspective-execution, concept:confidence, concept:confidence-family-registry, concept:registry)"
+    },
+    {
+      "id": "E145",
+      "path": "tests/descriptors/EX-L4.yaml",
+      "line": 2,
+      "authority": "Corpus descriptor of record; runtime execution evidence, not semantic or governance approval",
+      "excerpt": "# runtime-self-demonstration descriptor of record (conflict and",
+      "purpose": "EX-L4 canonical conflict descriptor of record — CAN-10: contradiction, fallacy, dissonance, conflict, governance under disagreement (concept:conflict, concept:dissonance)"
+    },
+    {
+      "id": "E146",
+      "path": "tests/descriptors/EX-L5.yaml",
+      "line": 5,
+      "authority": "Corpus descriptor of record; runtime execution evidence, not semantic or governance approval",
+      "excerpt": "# failure — refusal, replay, recovery, the execution salt posture,",
+      "purpose": "EX-L5 canonical failure descriptor of record — CAN-11: refusal, replay, recovery, execution salt, transport (concept:fidelity-check)"
+    },
+    {
+      "id": "E147",
+      "path": "tests/descriptors/EX-L6.yaml",
+      "line": 4,
+      "authority": "Corpus descriptor of record; runtime execution evidence, not semantic or governance approval",
+      "excerpt": "# asks the runtime to explain its own constraints — authority boundaries,",
+      "purpose": "EX-L6 canonical boundary descriptor of record — CAN-12: authority boundaries, decision limits, unknowns, unexecuted stages (concept:determination-record, concept:lrv)"
+    }
+  ]
+}

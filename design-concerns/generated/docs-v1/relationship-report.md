@@ -11,3 +11,8 @@ Draft evidence projection, not semantic ratification. Only the nine pre-existing
 - query depends_on visibility; high; source src-87f352dbdd070576109b /relationship_evidence/6
 - query related_to trust; high; source src-87f352dbdd070576109b /relationship_evidence/7
 - discovery depends_on canonical-contract-register; high; source src-87f352dbdd070576109b /relationship_evidence/8
+- conflict related_to tension; medium; source src-87f352dbdd070576109b /relationship_evidence/9
+- dissonance related_to tension; medium; source src-87f352dbdd070576109b /relationship_evidence/10
+- tension related_to assertion; medium; source src-87f352dbdd070576109b /relationship_evidence/11
+- tension related_to engram; medium; source src-87f352dbdd070576109b /relationship_evidence/12
+- tension related_to relationship; medium; source src-87f352dbdd070576109b /relationship_evidence/13

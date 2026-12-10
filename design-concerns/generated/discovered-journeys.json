@@ -3,10 +3,10 @@
   "project": "lattice",
   "generated_by": "docs-discover",
   "generated_at": "2026-12-09",
-  "source_revision": "eceb3014ab9d0892de714928a1c3dc0753571627",
-  "discovery_pass": "DOCS-DISCOVER-03",
+  "source_revision": "c071e980301bc976b4f409ac5c6687bd75deff5f",
+  "discovery_pass": "DOCS-DISCOVER-05",
   "metadata_file": "design-concerns-summary.json",
-  "policy": "Inspiration labels are Candidate journeys with unspecified adoption/maturity/outcome. Recorded technical workflows are discovered sequences, not invented user narratives or full journey pages. DOCS-DISCOVER-03 refresh: all 11 baseline journeys preserved; 6 new technical-workflow journeys appended only where implementation and evidence artefacts were found. Audience adoption/maturity stages remain Unknown everywhere.",
+  "policy": "Inspiration labels are Candidate journeys with unspecified adoption/maturity/outcome. Recorded technical workflows are discovered sequences, not invented user narratives or full journey pages. DOCS-DISCOVER-03 refresh: all 11 baseline journeys preserved; 6 new technical-workflow journeys appended only where implementation and evidence artefacts were found. Audience adoption/maturity stages remain Unknown everywhere. DOCS-DISCOVER-05: journey-lrv-validation gains validation_evidence from the ratified S12 ten-journey validation (10/10 PASS, DISPOSITION-01); all other journeys preserved byte-unchanged.",
   "journeys": [
     {
       "id": "journey-research-mapping",
@@ -863,7 +863,28 @@
       },
       "narrative_state": "Missing",
       "downstream_state": "Candidate: no complete audience journey; technical steps and response shape are not adoption outcomes.",
-      "audience_mapping_state": "Candidate: technical-reader association, not recorded adoption evidence."
+      "audience_mapping_state": "Candidate: technical-reader association, not recorded adoption evidence.",
+      "validation_evidence": {
+        "basis": "LRV-S12-CV-D5 ten-journey validation of record: 10/10 PASS; AUTHORITY-ECOS-F-15-LRV-S12-DISPOSITION-01 records PASS, S12 COMPLETE · ACCEPTED, accepting 10/10 PASS user-journey coverage.",
+        "journeys_validated": [
+          "Perspective",
+          "Knowledge",
+          "Belief",
+          "Evidence",
+          "Contradiction",
+          "Fallacy",
+          "Decision Support",
+          "Recovery",
+          "Governance",
+          "Lattice"
+        ],
+        "integrity": "Result: 10/10 PASS",
+        "sources": [
+          "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md#L275",
+          "../chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md#L288",
+          "../chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/AUTHORITY-ECOS-F-15-LRV-S12-DISPOSITION-01.md#L25"
+        ]
+      }
     },
     {
       "id": "journey-fidelity-absence-assurance",
