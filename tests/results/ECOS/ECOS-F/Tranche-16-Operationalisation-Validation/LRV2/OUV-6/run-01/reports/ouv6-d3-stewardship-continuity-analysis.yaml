@@ -1,0 +1,64 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV6-D3 Stewardship Continuity Analysis (AUTHORITY-ECOS-F-16-LRV2-OUV-6-01 §8, §15; ADDENDUM-01 GOV-X3)
+governing-requirement: >
+  Origin Steward, Receiving Steward and Current Steward remain visible after
+  Evolution, Exchange and Recovery events.
+stewards-of-record:
+  - steward: steward-lrv2-estate (S1/Srv1)
+    role: origin steward — stewards the long-lived postgres operational estate
+    visibility-evidence: stage-2/stage-6 admission provenance (regime organisational, authority_ref ECOS-F, register revision 18); export manifest origin_steward; stage-6 GOV-X3 statement
+  - steward: steward-ouv6-receiver (S2/Srv2)
+    role: receiving steward — received XCHG-001..004 and stewards the run-scoped sqlite receiving estate
+    visibility-evidence: import report importing_steward; KEM §10 provenance extensions on the receiver documents (exchange_agreement lrv2-ouv6-agreement-s1-to-s2, exchange_record XCHG-004, lineage_continuation == origin sha256, origin_steward steward-lrv2-estate) — provenance-extension-diff-004.txt
+  - steward: steward-refusal-receiver
+    role: dedicated refusal estate steward (governance-record id collision avoidance, OUV-5 R3 accepted pattern)
+    visibility-evidence: govrec-import-XCHG-002-refusal-receiver.txt (integrity refusal, Review/Challenge)
+stewardship-continuity-across-events:
+  after-evolution (stage 2): origin stewardship unchanged — asrt-positive-004 authored and stewarded by S1 within its own estate; no transfer occurred
+  after-exchange (stage 3): origin stewardship preserved in the receiver's provenance extensions (origin_steward field byte-preserved from the exchange record); receiving stewardship recorded on the import reports and govrecs; authorship remains attributed to the stage-2 governed admission (AC-LRV2-67 posture — authorship and stewardship distinct)
+  after-provider-variance (stage 4): no stewardship transitions — provider identity is attribution of understanding generation, not estate stewardship; pv legs retain true provider identity end-to-end (leg-identity.yaml records)
+  after-recovery (stage 5): no stewardship transitions — REC-3 recovery lineage preserves provider attribution and steward continuity across the failure/recovery arc
+  after-further-evolution (stage 6): asrt-positive-005 created and stewarded solely by S1 post-recovery; zero stewardship transitions in stages 4-6
+steward-transitions-inventory:
+  total: exactly the stage-3 transfer events (4 governed exchange acceptances, G-E05..G-E08), each with recorded agreement, exchange record, lineage continuation and govrec
+  orphan-transitions: 0 (TD-LRV2-41)
+  transitions-in-stages-4-5-6: 0
+stewardship-matrix-candidate-rows:
+  - artefact: FA-ASSERTION/asrt-positive-001
+    origin: S1 (steward-lrv2-estate)
+    current-steward: S2 (steward-ouv6-receiver) for the exchanged copy; S1 estate copy unchanged
+    provenance-source: XCHG-001 + import report + govrec; lineage_continuation 8c155f4c…3817
+  - artefact: FA-ASSERTION/asrt-positive-002
+    origin: S1 (steward-lrv2-estate)
+    current-steward: S2 (steward-ouv6-receiver); tampered copy refused at steward-refusal-receiver (never stewarded — refused pre-admission)
+    provenance-source: XCHG-002 + import report + govrec; lineage_continuation df0d39e4…6d93; integrity refusal record
+  - artefact: FA-ASSERTION/asrt-positive-003
+    origin: S1 (steward-lrv2-estate)
+    current-steward: S2 (steward-ouv6-receiver) for the exchanged copy; S1 estate copy unchanged
+    provenance-source: XCHG-003 + import report + govrec; lineage_continuation b9456b34…8264
+  - artefact: FA-ASSERTION/asrt-positive-004
+    origin: S1 (steward-lrv2-estate) — authored by the stage-2 governed admission
+    current-steward: S2 (steward-ouv6-receiver) for the exchanged copy; S1 estate copy unchanged and extended by stage 6 derivation
+    provenance-source: XCHG-004 + govrec-import-XCHG-004-acceptance-s2.txt; lineage_continuation 2b5817b7…29524; provenance-extension-diff-004.txt
+  - artefact: FA-ASSERTION/asrt-positive-005
+    origin: S1 (steward-lrv2-estate) — authored by the stage-6 post-recovery admission
+    current-steward: S1 (steward-lrv2-estate) — never exchanged (no transfer claimed)
+    provenance-source: persist-asrt-005-pg.txt; pg-verify-005.txt; pg-trace-asrt-005.txt
+  - artefact: journals pv-a01 / pv-b01 / pv-b02 (understanding runs)
+    origin: executor stewardship under steward-lrv2-estate; provider attribution preserved per leg (gemma4:26b / gemma4:12b / gemma4:12b)
+    current-steward: unchanged
+    provenance-source: leg-identity.yaml records with salts, digests, attempt chains
+acceptance-criteria-exposure:
+  AC-LRV2-86 stewardship continuity preserved: SATISFIED
+  AC-LRV2-87 historical governance remains visible: SATISFIED (stage-3 govrecs and provenance extensions remain on disk and are visible post-recovery)
+  AC-LRV2-95 no operational behaviour bypasses stewardship: SATISFIED (every transfer/refusal recorded against its steward of record)
+  TD-LRV2-41 orphan stewardship transitions: 0
+conclusion-candidate: >
+  Stewardship remained visible and unambiguous across the entire composite
+  journey: who authored, who received, who currently stewards, and who refused
+  are all answerable from evidence alone; authorship and stewardship never
+  merged; zero orphan transitions.
+rb-1-realisation-boundary: see reports/ouv6-g1-governance-ledger.yaml rb-1 section (carried by reference)
+rb-2-implementation-separation-statement: >
+  No Go implementation was created or modified during the OUV execution
+  sequence (execution-gate.yaml RB-2; re-verified per stage record).

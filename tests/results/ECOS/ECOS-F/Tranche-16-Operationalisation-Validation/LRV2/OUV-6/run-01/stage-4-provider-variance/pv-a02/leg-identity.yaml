@@ -1,0 +1,45 @@
+# OUV6 stage-4 leg identity — pv-a02 (PV-G4 provider failure: declared transport failure)
+# Executor record, write-once. Companion to execution-gate.yaml leg plan.
+schema: lrv2.ouv6.stage4.leg-identity/v1
+scenario: OUV-6 Governed Runtime Behaviour — Stage 4 Provider Variance
+leg: pv-a02
+sub-scenario: PV-G4 Provider Failure — OUV5-R4A-class transport failure (declared negative endpoint)
+timestamp_utc: 2026-12-10T09:53:42Z (attempt-1 request pinned; capture mtime of journal-llm-captures/prompt.txt and stderr.txt)
+timestamp-source: capture-file mtimes (no journal J-1 — fail-closed; transport-error.json closed the leg at 09:54:12Z)
+provider-identity:
+  provider: Provider A (gemma4:26b)
+  model: gemma4:26b
+  endpoint: http://192.168.68.86:1 (DECLARED NEGATIVE endpoint — unreachable by construction, not by condition)
+salt-attempt-1: lrv2-ouv6-pv-a02 (declared, pins attempt 1; PR-4)
+salts-attempts-2-3: [] (not minted — max-attempts 1)
+max-attempts: 1
+invocation: >
+  bin/lrv -root <leg>/fs-estate -journal-out <leg>/journal.yaml
+  -descriptor tests/descriptors/EX-S11-LIVE-1.yaml -provider llm
+  -llm-endpoint http://192.168.68.86:1 -llm-model gemma4:26b
+  -llm-num-ctx 16384 -llm-num-predict 8192
+  -llm-salt lrv2-ouv6-pv-a02 -llm-max-attempts 1
+exit-code: 1
+outcome-class: Provider Failure (Transport)
+failure-class: Transport (PF-1 classification: Transport — endpoint unreachable)
+failure-evidence:
+  stderr: |
+    lrv harness: execute provider: ET-1 lrv-llm-provider (Transport):
+    provider endpoint unreachable: Post "http://192.168.68.86:1/api/chat":
+    dial tcp 192.168.68.86:1: i/o timeout
+  transport-error-capture: journal-llm-captures/transport-error.json
+    (error_class Transport; completion_reached false)
+  prompt-capture: journal-llm-captures/prompt.txt + request.json (the attempt 1 request was fully constructed and pinned before the transport failure)
+  stdout: empty (zero bytes)
+journal-written: false
+journal-written-reason: fail-closed — no gate-passing completion was reached, so no journal exists (ET-1 fail-closed posture; matches OUV-5 R4-a01 precedent)
+fs-estate-state: directory scaffolding only (provider/, records/ created; no records written — no completion reached, nothing admitted)
+observation: >
+  This is the deliberate failure leg whose recovery is completed by pv-b02
+  (Provider B substitution, PV-G5). The failure is classified Transport,
+  detected at the provider-transport surface, and produced evidence without
+  admitting any estate record or journal entry.
+stderr-file-sha256: ccee3e79d2c6f3beeeda0c02c7c41084c15bff1b2d7ada6f7c14eaf221666699
+stdout-file-sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 (empty)
+captures: [journal-llm-captures]
+recovery-performed: none at this leg (max-attempts 1; recovery deferred to pv-b02 substitution leg by design)

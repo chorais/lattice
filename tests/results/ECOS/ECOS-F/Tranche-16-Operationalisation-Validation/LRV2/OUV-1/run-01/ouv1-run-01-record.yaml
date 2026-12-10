@@ -1,0 +1,51 @@
+scenario: OUV-1
+scenario-title: Persistent Knowledge
+programme: ECOS-F:16 LRV2 (T16-W2)
+run: run-01
+date: 2026-12-09
+classification: OPERATIONAL EVIDENCE (composite record — binds the phase records of run-01)
+status: EXECUTION COMPLETE — CANDIDATE evidence only; no AC/TD criterion self-ACCEPTED
+
+question-of-record: >
+  Can understanding survive beyond a single runtime execution?
+  (NOT: can storage survive a restart?)
+
+phases:
+  A:
+    title: Live Understanding Cycle (operational runtime + persistence origin)
+    record: phase-a-live-understanding/attempt-03-success-record.yaml
+    outcome: SUCCESS on attempt 03 (attempts 01/02 retained as FAILURE EVIDENCE)
+    evidence:
+      - phase-a-live-understanding/journal-exec-03.yaml (digest 4abf5d8bb1b4d883d5ffcefbdadd1c54025f54eaff3c0fda55ca010f0e6695ab)
+      - phase-a-live-understanding/journal-exec-03-llm-captures/ (write-once capture-and-pin set)
+      - phase-a-live-understanding/fs-estate-attempt-03/records/ (FA-PERSPECTIVE + FA-LENS)
+    notes:
+      - descriptor EX-S11-LIVE-1, digest matches the descriptor of record
+      - single-perspective scope disclosed (not the S11 multiplexed pass)
+      - attempts 01/02 transport blocks explained as execution-vehicle facts, not provider failures
+  B:
+    title: Postgres Restart Chain (machinery-scale restart verification)
+    record: phase-b-postgres-restart-chain/phase-b-record.yaml
+    outcome: ALL PASS — full chain of record + fs baseline chain + six cross-provider compare reports AGREE
+  C:
+    title: Long-Lived Estate Continuity Across Restart
+    record: phase-c-continuity/phase-c-record.yaml
+    outcome: COMPLETE — 8/8 pre/post capture pairs IDENTICAL; governance refusal + estate growth PASS in both estates
+
+findings-of-record:
+  - boundary finding: trace/explain/inspect/verify on fa-assertion:// resolve deterministically to UNRESOLVED (seam refuses the fa-assertion scheme; AM-4 local-only) — identical across processes, providers and pre/post restart; not a lineage break
+  - refusal-class finding: vacuous-Authority persist is refused via typed ET-1 E-MALFORMED-VALUE (Authority), not the FF-3/PR-1 citation anticipated in scenario design — recorded honestly, no refusal-shaping
+  - write-once collision refusal (attempt-01 residual) operated as designed and doubles as unplanned persistence-identity evidence
+
+acceptance-posture:
+  AC-LRV2-6: supported (persistent storage preserves records, enumeration and lineage surface across restart; fs + postgres)
+  AC-LRV2-23: supported (knowledge remains explainable after restart — explainability demonstrated via enumerate/inspect/hash continuity; trace/explain bounded by the AM-4 seam finding, disclosed)
+  AC-LRV2-9: supported (capabilities exercised in this scenario show no loss under operational conditions)
+  TD-LRV2-7: supported (0 unexplained persistence transitions across all comparison pairs and governance steps)
+  all-other-AC-TD: not exercised by this scenario; no criterion is declared satisfied programme-wide
+
+trace-path:
+  - WS-F Design (WSF-D5 operational governance, WSF-D6 replay/recovery analysis)
+  - -> Implementation (bin/lrv, bin/lattice operators, certified filesystem/postgres providers)
+  - -> Operational Scenario (OUV-1 run-01 Phases A/B/C)
+  - -> Evidence (this directory, phase records, journals, captures)

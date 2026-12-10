@@ -1,0 +1,136 @@
+phase: C
+scenario: OUV-1
+scenario-title: Persistent Knowledge
+run: run-01
+classification: OPERATIONAL EVIDENCE
+date: 2026-12-09
+purpose: >
+  Demonstrate that persistent knowledge survives beyond a single runtime
+  execution: knowledge, lineage-visible estate state and admission governance
+  continue across process restarts, and the estates remain governed and
+  growing after restart.
+
+estates:
+  fs:
+    provider: filesystem
+    root: phase-c-continuity/fs-estate
+    config: phase-c-continuity/.lattice/fs-config.yaml
+    seeded: FA-ASSERTION/asrt-positive-001 (fixture tests/fixtures/generated/assertion-positive-full.yaml, gate-passed)
+  pg:
+    provider: postgres
+    dsn: postgres://127.0.0.1:5432/lrv2_ouv1_estate?sslmode=disable
+    config: phase-c-continuity/.lattice/pg-config.yaml
+    seeded: FA-ASSERTION/asrt-positive-001 (same fixture)
+
+restart-model: >
+  Each operator invocation is a separate OS process; no in-process state is
+  shared between capture sets. The "restart" under test is process
+  termination and re-invocation against unchanged persistent estates. All
+  post-restart captures were executed in fresh processes.
+
+pre-post-comparison:
+  method: byte comparison of operator outputs (diff) plus SHA-256 of estate records
+  pairs:
+    - capture: enumerate
+      estate: fs
+      pre: pre-fs-enumerate.txt
+      post: post-fs-enumerate.txt
+      result: IDENTICAL
+    - capture: enumerate
+      estate: pg
+      pre: pre-pg-enumerate.txt
+      post: post-pg-enumerate.txt
+      result: IDENTICAL
+    - capture: sha256 (fs-estate/records/FA-ASSERTION/asrt-positive-001.yaml)
+      estate: fs
+      pre: pre-fs-sha256.txt
+      post: post-fs-sha256.txt
+      result: IDENTICAL (8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817)
+    - capture: inspect
+      estate: fs
+      pre: pre-fs-inspect.txt
+      post: post-fs-inspect.txt
+      result: IDENTICAL
+    - capture: inspect
+      estate: pg
+      pre: pre-pg-inspect.txt
+      post: post-pg-inspect.txt
+      result: IDENTICAL
+    - capture: trace
+      estate: fs
+      pre: pre-fs-trace.txt
+      post: post-fs-trace.txt
+      result: IDENTICAL
+    - capture: explain
+      estate: fs
+      pre: pre-fs-explain.txt
+      post: post-fs-explain.txt
+      result: IDENTICAL
+    - capture: verify
+      estate: pg
+      pre: pre-pg-verify.txt
+      post: post-pg-verify.txt
+      result: IDENTICAL
+  unexplained-transitions: 0
+
+boundary-behaviour-note:
+  finding: >
+    trace, explain, inspect and verify on fa-assertion://asrt-positive-001
+    resolve to terminal UNRESOLVED: the seam refuses the fa-assertion scheme
+    ("knowledge FROM scheme fa-assertion resolves to no register class");
+    fa-assertion is local-only (AM-4). This is deterministic boundary
+    behaviour of the register seam, identical before and after restart, with
+    verify resolve-twice determinism PASS.
+  classification: >
+    Not an estate failure and not a lineage break. Trace/explain comparisons
+    therefore demonstrate deterministic boundary-behaviour continuity across
+    restart. Lineage continuity across restart is demonstrated by enumerate,
+    inspect enumeration surface and byte-identical record hashes.
+  status: recorded finding of record; carried from pre-restart captures
+
+governance-continuity:
+  step-1-refusal:
+    intent: post-restart persist of an admission-refusable document must produce a typed refusal in both estates
+    fixture: fixtures/asrt-vacuous-authority-001.yaml (Authority vacated to {})
+    fs: governance-refusal-fs.txt
+    pg: governance-refusal-pg.txt
+    refusal-shape: >
+      LATTICE: FAIL (persist): ET-1 persist [E-MALFORMED-VALUE] (Authority):
+      single-valued structured record must be non-empty
+    result: PASS — identical typed refusal in both estates; refused record persisted to neither estate
+    note: >
+      The observed refusal class is E-MALFORMED-VALUE on field Authority via
+      the ET-1 persist admission path, not the FF-3/PR-1 citation predicted in
+      the scenario design. The refusal is typed, fail-closed and identical
+      across providers. Recorded honestly; no refusal-shaping was attempted.
+  step-2-growth:
+    intent: post-restart persist of a second valid assertion must be accepted and the estate must grow with lineage intact
+    fixture: fixtures/asrt-positive-002.yaml
+    fs: governance-growth-fs.txt (PERSISTED: FA-ASSERTION/asrt-positive-002)
+    pg: governance-growth-pg.txt (PERSISTED: FA-ASSERTION/asrt-positive-002)
+    result: PASS
+  post-growth-enumeration:
+    fs: post-growth-fs-enumerate.txt (2 records, identical canonical order)
+    pg: post-growth-pg-enumerate.txt (2 records, identical canonical order)
+    fs-hashes: post-growth-fs-sha256.txt
+      - 8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817 (asrt-positive-001, unchanged from pre-restart)
+      - df0d39e405bc7f4b84a66f270d18018418d4ea37018c53b5be264f3797be6d93 (asrt-positive-002)
+
+machinery:
+  - phase-c-continuity/scratch-estate (throwaway fs estate used to validate fixture shapes before touching the long-lived evidence estates; contains asrt-positive-002 from shape validation)
+  - phase-c-continuity/.lattice/fs-config.yaml, pg-config.yaml (operator configs; enumerate/persist use -provider/-location flags, global operators resolve via -config)
+
+attribution:
+  AC-LRV2-21:
+    - persistence behaviour -> Tranche-15 certified provider estate (filesystem, postgres)
+    - admission refusal -> Tranche-15 governance foundation (internal/authoritytrust, stateless admission gate, ET-1 fail-closed)
+    - restart-continuity procedure -> WS-F operational model (WSF-D5 operational governance; WSF-D6 replay/recovery analysis)
+  AC-LRV2-22:
+    - WS-F Design (WSF-D5) -> Implementation (bin/lattice operators + providers) -> Operational Scenario (OUV-1 Phase C) -> Evidence (this directory)
+
+acceptance-mapping:
+  AC-LRV2-6: supported — persistent storage (fs + postgres) preserves record bytes and enumeration across restart; lineage surface intact
+  AC-LRV2-23: partially demonstrated — knowledge and governance continuity across restart demonstrated; explainability via trace/explain is bounded by the register-seam AM-4 boundary finding above
+  TD-LRV2-7: supported — 0 unexplained persistence transitions across all eight pre/post pairs and both governance steps
+
+status: Phase C COMPLETE (pending Authority review)

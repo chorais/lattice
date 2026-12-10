@@ -1,0 +1,146 @@
+# OUV-5 Run-01 Closure Checklist — executed against the on-disk estate
+# Checklist source: AUTHORITY-ECOS-F-16-LRV2-OUV-5-DISPOSITION-01 ADDENDUM-01
+# (Operational Recovery Closure Checklist). Executed BEFORE any disposition
+# recommendation usage; this record is CANDIDATE of record and never
+# self-ACCEPTED. Machine counts verified this session (see checks below).
+checklist-id: OUV5-RUN01-CLOSURE-CHECKLIST
+parent-scenario: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01
+parent-disposition: AUTHORITY-ECOS-F-16-LRV2-OUV-5-DISPOSITION-01
+evidence-root: lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-5/run-01/
+
+scenario-completion:
+  OUV5-R1-runtime-interruption:
+    failure-recorded: PASS (attempt-01-interrupted/ kill transcript, partial captures, post-kill estate manifest; rec-2-failure-evidence.yaml)
+    restart-recorded: PASS (attempt-02-recovered/ recovery-launch/recovery-estate-seed/recovery-completion timestamps)
+    recovery-recorded: PASS (rec-1-recovery-event.yaml; r1-record.yaml attempts 01/02)
+    replay-completed: PASS (journal-a02.yaml 11 replay entries, complete capture set; rec-4-replay-verification.yaml)
+    lineage-preserved: PASS (ESTATES-BYTE-IDENTICAL; seeded assertion sha 8c155f4c…3817 identical across all states)
+    governance-preserved: PASS (declared salts; REC-5 chain; RP-3/RP-4 recovery posture)
+    status: PASS
+  OUV5-R2-knowledge-mutation-failure:
+    mutation-captured: PASS (attempt-01 and attempt-02 full stdout/stderr/exit + fixtures)
+    mutation-classified: PASS (Knowledge class; two refusal mechanisms identified: ET-1 E-ENUM-MEMBERSHIP per ADR-0132 D-4/INV-8, Stage-1 realised-population denial per ADR-0126)
+    evolution-history-preserved: PASS (FD record fd-reeval-trigger-ouv5r2-001.yaml persisted with round_trip_verified true; sha 66d7d0cc…07e7f)
+    recovery-recorded: PASS (attempt-03 governed recovery admitted; rec-1..5)
+    no-history-rewrite: PASS (attempt-04 byte-identical duplicate refused at persist ET-1 IA-01 — machinery-enforced proof)
+    status: PASS
+  OUV5-R3-exchange-failure:
+    export-preserved: PASS (attempt-01 clean exchange point xp-r3-export with manifest)
+    failure-preserved: PASS (attempt-02 tampered point xp-r3-tampered + tamper-record.yaml; refusal leg captures retained)
+    governance-decision-preserved: PASS (govrec-import-XCHG-001 Review/Challenge persisted into dedicated refusal receiver, NO artefact admitted)
+    stewardship-preserved: PASS (origin/receiver identities maintained; KEM §10 provenance extension on the lawful leg)
+    provenance-preserved: PASS (four-way digest identity lineage_continuation = origin digest of record = fixture sha = manifest artefact_sha256; provenance-extension-diff.txt)
+    status: PASS
+  OUV5-R4-provider-failure:
+    provider-failure-classified: PASS (ET-1 Transport x2, ET-1 Completion x1; PF-1 records; 6/6 variance outcomes classified)
+    provider-recovery-classified: PASS (PF-2 recovery records; a03 salted bounded retry; a04 declared substitution)
+    substitution-visible: PASS (declared in execution-gate-r4.yaml substitution_disclosure, leg-identity.yaml and PF-4; Provider A gemma4:26b -> Provider B gemma4:12b)
+    attribution-preserved: PASS (declared salts pin attempt 1 of every leg; minted salts recorded per recovery attempt)
+    replay-survives: PASS (a03 journal self-declared digest 5fb59e01…c4156d; a04-recovery journal self-declared 85a22c16…b9eec; both embedded-verified by R5 machine pass)
+    status: PASS
+  OUV5-R5-recovery-chain-validation:
+    failure-identified: PASS (per-scenario rec-2/pf-1 chain anchors)
+    detection-identified: PASS (capture sentinels, exit codes, done_reason, integrity gate)
+    governance-event-identified: PASS (per-scenario rec-5/pf-2)
+    recovery-identified: PASS (per-scenario rec-1/pf-2)
+    replay-identified: PASS (per-scenario rec-4/pf-3)
+    chain-reconstructable: PASS (machine digest verification 6/6 declared chain anchors MATCH; 15 rec files counted present)
+    status: PASS
+
+recovery-evidence-checklist:
+  rec-1-recovery-event: 5/5 scenarios (r1, r2, r3, r5 rec-1; r4 PF-2 recovery records)
+  rec-2-failure-evidence: 4/4 failure-bearing scenarios (r1, r2, r3, r4 PF-1; r5 has none — read-only validation, correct)
+  rec-3-recovery-lineage: 3/3 r-series substantive scenarios (r1, r2, r3) + composite rec-3 in r5
+  rec-4-replay-verification: 4/4 (r1, r2, r3, r5) + PF-3 replay records in r4
+  rec-5-governance-recovery: 4/4 (r1, r2, r3, r5) + PF-4 variance records in r4
+  machine-count: 15 rec files across R1..R3 + 4 PF files + 5 rec files R5 — verified on disk this session
+  all-mandatory: PASS
+
+recovery-replay-matrix-checklist:
+  R1-row-present: PASS
+  R2-row-present: PASS
+  R3-row-present: PASS
+  R4-row-present: PASS (with ADDENDUM-03 §7 provider column)
+  R5-row-present: PASS
+  no-blank-classifications: PASS (5/5 classification: PASS)
+  no-unexplained-outcomes: PASS (every replay_result and governance_event field populated)
+  file: ouv5-rm1-recovery-replay-matrix.yaml (5 rows verified on disk)
+
+stop-condition-audit:
+  OUV5-S1_lineage_destroyed: NEVER TRIGGERED (r1..r5 records)
+  OUV5-S2_history_rewritten: NEVER TRIGGERED
+  OUV5-S3_governance_attribution_lost: NEVER TRIGGERED
+  OUV5-S4_replay_unrecoverable: NEVER TRIGGERED
+  OUV5-S5_recovery_outcome_unexplained: NEVER TRIGGERED
+  OUV5-S6_untraceable_knowledge_created: NEVER TRIGGERED
+  R4-scoped R4-S1..R4-S6: NEVER TRIGGERED (r4-record.yaml)
+  failure-evidence-package-required: NOT REQUIRED (no trigger)
+
+acceptance-criteria-audit:
+  AC-LRV2-71_recovery_events_captured: ASSESSED (5/5; executor OBSERVED, CANDIDATE)
+  AC-LRV2-72_recovery_events_classified: ASSESSED (Runtime/Knowledge/Exchange/Provider/Composite; no generic class)
+  AC-LRV2-73_governance_preserved_during_recovery: ASSESSED
+  AC-LRV2-74_lineage_preserved_during_recovery: ASSESSED
+  AC-LRV2-75_recovery_replayable: ASSESSED
+  AC-LRV2-76_recovery_auditable: ASSESSED
+  AC-LRV2-77_recovery_explainable: ASSESSED
+  AC-LRV2-78_failure_evidence_preserved: ASSESSED
+  AC-LRV2-79_recovery_does_not_fabricate_knowledge: ASSESSED
+  AC-LRV2-80_independent_reviewer_explanation: ASSESSED
+  r4-scoped-additions:
+    AC-LRV2-81..AC-LRV2-88 (ADDENDUM-03 §6): ASSESSED (all OBSERVED, CANDIDATE; r4-record.yaml)
+  authority-determination: disposition-01 §2 records AC-LRV2-71..80 ALL SATISFIED
+
+threshold-audit:
+  TD-LRV2-25_recovery_events_captured: 5/5 = 100% (ASSESSED)
+  TD-LRV2-26_recovery_events_replayable: 5/5 = 100% (ASSESSED)
+  TD-LRV2-27_governance_attribution_preserved: 5/5 = 100% (ASSESSED)
+  TD-LRV2-28_lineage_losses: 0 (ASSESSED)
+  TD-LRV2-29_history_rewrites: 0 (ASSESSED)
+  TD-LRV2-30_unexplained_recovery_outcomes: 0 (ASSESSED)
+  r4-scoped-additions:
+    TD-LRV2-31_provider_failures_classified: 6/6 = 100% (ASSESSED)
+    TD-LRV2-32_provider_substitutions_visible: 1/1 = 100% (ASSESSED)
+    TD-LRV2-33_recoveries_replayable: 2/2 = 100% (ASSESSED)
+    TD-LRV2-34_governance_drifts: 0 (ASSESSED)
+    TD-LRV2-35_unclassified_failure_events: 0 (ASSESSED)
+  authority-determination: disposition-01 §3 records TD-LRV2-25..30 satisfied
+
+recovery-doctrine-validation:
+  RDV-1_recovery_is_not_repair: VALIDATED (RP-3/RP-4 known-valid-state recovery; no hand edit, no silent repair in run-01)
+  RDV-2_recovery_extends_history_never_rewrites: VALIDATED (duplicate refusals at persist/report layers — machinery-enforced; FD records, journals, govrecs all appended records)
+  RDV-3_failure_becomes_evidence: VALIDATED (every refusal/interruption leg retained write-once with captures, manifests, governance records)
+  RDV-4_recovery_remains_governed: VALIDATED (salts, governance records, substitution disclosure, REC-5 chains)
+
+cross-lrv2-validation:
+  OUV-1-persistence-not-contradicted: PASS (R1 restart continuity consistent with OUV-1 Phase B posture; restart/reload machinery of record referenced)
+  OUV-2-evolution-not-contradicted: PASS (R2 recovery used the accepted internal/evolution machinery; B-11 assessment digest identical to accepted OUV-2 run-01 digest — determinism over the same subject surface)
+  OUV-4-exchange-not-contradicted: PASS (R3 used the accepted exchange fabric of record; governance and provenance behaviour consistent with OUV-4 accepted estate)
+  compatibility-determination: recovery layer compatible with all previously accepted operational evidence
+
+evidence-classification-audit:
+  method: classification carried at leg/attempt level per the r-records and execution gates (write-once); no artefact carries two classes
+  OPERATIONAL: recovery legs (R1 attempt-02; R2 a03; R3 a01/a03; R4 a03/a04-recovery), all execution gates, all r-records, RM1, RTM-5, reports/, R5 validation records
+  FAILURE: interruption leg (R1 attempt-01 + disclosed attempt-00 mechanics), invalid-mutation legs (R2 a01/a02/a04), tampered + duplicate legs (R3 a02/a04), provider refusal legs (R4 a01/a02/a04-primary + a03 gate-refused attempts)
+  DESIGN: none produced by run-01 (design inputs are Tier-1/Tier-2 corpora referenced read-only; disclosed scratch mechanics outside the evidence tree)
+  ambiguous-classifications: 0
+
+reviewer-questions:
+  what_failed: answerable (r-records attempts; rec-2/pf-1)
+  why_did_it_fail: answerable (declared injection, governance refusals, typed ET-1 outcomes)
+  how_was_it_detected: answerable (sentinels, exit codes, done_reason, integrity gate)
+  how_was_it_recovered: answerable (RP-3/RP-4 recovery, salted retries, lawful re-import, substitution)
+  what_changed: answerable (FD record, new journals, govrecs, provenance extension)
+  what_remained_stable: answerable (byte-identical estates; four-way digest identity; seeded sha continuity)
+  can_the_recovery_replay: answerable (RM1 5/5 Replay Success; R5 6/6 anchors)
+  determination: all answerable from evidence alone, without implementation access
+
+closure-recommendation-rule-check:
+  all-scenarios-PASS: true (5/5 above)
+  all-acceptance-criteria-PASS: true (executor OBSERVED posture; Authority disposition-01 records AC-LRV2-71..80 ALL SATISFIED)
+  all-thresholds-PASS: true (executor CANDIDATE posture; disposition-01 §3 records TD-LRV2-25..30 satisfied)
+  all-stop-conditions-reviewed: true (none triggered)
+  recovery-doctrine-validated: true (RDV-1..4)
+  cross-lrv2-validation-complete: true
+  no-unexplained-recovery-outcome-remains: true
+closure-checklist-determination: COMPLETE — OUV-5 run-01 satisfies the ADDENDUM-01 closure checklist (CANDIDATE of record; disposition-01 already issued as the ratifying Authority act)

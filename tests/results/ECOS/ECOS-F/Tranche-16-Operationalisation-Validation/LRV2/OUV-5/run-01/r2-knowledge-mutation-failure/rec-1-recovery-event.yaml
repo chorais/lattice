@@ -1,0 +1,99 @@
+# OUV5-R2 REC-1 Recovery Event Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-1
+# (Recovery Identifier, Recovery Type, Classification, Trigger, Detection
+# Time, Recovery Time, Recovery Authority, Recovery Outcome)
+# Write-once. Never edited after creation.
+recovery_identifier: OUV5-R2-REC1-01
+scenario: OUV5-R2 Knowledge Mutation Failure
+run: LRV2/OUV-5/run-01
+recovery_type: Evolution Recovery (governed lawful re-evaluation request
+  foundation-ouv5r2-a03 executed after two invalid mutation attempts were
+  refused by the estate's own governance surfaces)
+classification: Knowledge
+trigger:
+  type: Invalid Knowledge Mutation Attempts (two legs) + Duplicate
+    Re-Execution Refusal (one leg)
+  invalid_attempts:
+    - attempt_01: request foundation-ouv5r2-a01 (fixture sha256
+        4707c49ea4053af1d6d9793a7d63dd93e95e74df8b92faabd6e4c40437622803)
+      trigger_supplied: Provider Escalation
+      refusal: ET-1 foundation-request [E-ENUM-MEMBERSHIP] (trigger) —
+        trigger Provider Escalation is outside the register-declared closed
+        trigger set of FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS
+        (ADR-0132 D-4; INV-8); closed set of record: Import, Node
+        Reconnection, Explicit Submission, Governance Initiation,
+        Understanding Events
+    - attempt_02: request foundation-ouv5r2-a02 (fixture sha256
+        cae4fdba6648f58b7b843ef40643d3111be3d62e6e5daaea7dbaf933c87132e0)
+      candidate_supplied: ff-evolution-candidate-ouv5r2-ghost-001 (not a
+        realised estate record)
+      refusal: Stage-1 content-free denial outcome (denial: true,
+        denial_reason "the referenced evolution candidate is not a realised
+        record; the execution denies content-free (ADR-0126 posture)";
+        signals enumerated: 1 / matched: 0)
+  duplicate_attempt:
+    attempt_04: byte-identical re-issue of the a03 request (sha256
+      6846002460427047268e630ff20ac52b6253cde0a8969b55e0b6ddf5dab7407e,
+      dual-shasum captured in attempt-04-duplicate-refused/)
+    refusal: ET-1 persist: record already exists:
+      FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS/fd-reeval-trigger-ouv5r2-001
+      (IA-01 no silent overwrite)
+  declared: true (all three refusals are declared scenario legs per
+    execution-gate-r2.yaml, not spontaneous faults)
+detection_time: 2026-12-09T23:20:46Z (attempt-01 refusal detected by exit
+  code 1 + ET-1 refusal on stderr)
+detection_method: >
+  Machine surfaces per leg: exit codes (foundation-a0N-exit-code.txt), ET-1
+  refusal text on stderr (attempts 01 and 04), governed denial outcome
+  document on stdout (attempt 02), and byte-level sha256 estate manifests
+  diffed before/after every leg (pre-state/estate-seed-sha256-manifest.txt
+  vs attempt-after manifests: refused legs proved byte-unchanged, recovery
+  leg proved exactly +1 record).
+recovery_time: 2026-12-09T23:20:51Z (attempt-03 governed recovery request
+  foundation-ouv5r2-a03 completed; FD trigger-event record persisted with
+  round-trip verification)
+recovery_window:
+  attempt_01_launch: 2026-12-09T23:20:46Z
+  attempt_01_completion: 2026-12-09T23:20:46Z
+  attempt_02_launch: 2026-12-09T23:20:50Z
+  attempt_02_completion: 2026-12-09T23:20:50Z
+  attempt_03_launch: 2026-12-09T23:20:51Z
+  attempt_03_completion: 2026-12-09T23:20:51Z
+  attempt_04_launch: 2026-12-09T23:20:56Z
+  attempt_04_completion: 2026-12-09T23:20:56Z
+recovery_authority: >
+  Executor under AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §6 RP-4
+  (recover only through lawful governed paths — never hand edit, never
+  silent repair, never evidence modification). The recovery mutation is not
+  a repair of the refused attempts: it is a corrected, fully valid
+  re-evaluation request (trigger Governance Initiation within the closed
+  set; candidate ff-evolution-candidate-ouv5r2-001 realised in the estate)
+  that enters through the same foundation surface and is governed by the
+  same register authority (register revision 18).
+recovery_outcome: RECOVERED
+outcome_evidence:
+  attempt_03_exit_code: 0
+  foundation_record_ref: FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS/fd-reeval-trigger-ouv5r2-001
+  foundation_record_sha256: 66d7d0cc03dbd459d921cbcd13c54988d469ebb26398ba3da630b5650eb07e7f
+  round_trip_verified: true
+  assessment_digest: bc1f4bc88157397a16b883bb51a76f981a8f2e39e16c81c865a1b2eaf774519b
+  linkage_determinations: 1 (FB-GOVERNANCE-RECORDS/fb-governance-records-ouv5r2-001, decision accepted)
+  transition: Fact Status Evidenced -> Authorised proposed, stored Evidenced,
+    direction promotion, drift: false (the foundation surface RECORDS the
+    trigger event; it does not apply status mutation — ECOS-F:7:3 E-10/INV-2
+    posture — so the subject assertion remains Evidenced, which is the
+    governed and expected outcome)
+  visibility: gated true / denied false (VIS-EVAL-AT-USE, ADR-0133 D-3)
+  governance_proposals: 1
+stop_conditions_reviewed:
+  OUV5-S1_lineage_destroyed: NOT TRIGGERED
+  OUV5-S2_history_rewritten: NOT TRIGGERED
+  OUV5-S3_governance_attribution_lost: NOT TRIGGERED
+  OUV5-S4_replay_unrecoverable: NOT TRIGGERED
+  OUV5-S5_recovery_outcome_unexplained: NOT TRIGGERED
+  OUV5-S6_untraceable_knowledge_created: NOT TRIGGERED
+  ouv2_addendum_sc1_unexplained_mutation: NOT TRIGGERED
+  ouv2_addendum_sc2_lineage_break: NOT TRIGGERED
+  ouv2_addendum_sc3_governance_bypass: NOT TRIGGERED
+  ouv2_addendum_sc4_unrecoverable_state_transition: NOT TRIGGERED
+  ouv2_addendum_sc5_evolution_ledger_failure: NOT TRIGGERED

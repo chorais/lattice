@@ -1,0 +1,38 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV6-D8 Governance Drift Assessment (OUV-6-01 ADDENDUM-01 §11; stop condition SPV-2 / OUV6-S1/S4 posture)
+question: did equivalent provider behaviour produce different governance outcomes without explanation?
+drift-verdict-candidate: NONE OBSERVED
+evidence:
+  governing-outcome-equivalence:
+    - governance boundary text is byte-identical across all three valid journals (pv-a01, pv-b01, pv-b02): 'Understanding Proposes — Governance Decides — RS-15 packages ... only governance may decide'
+    - Governance Intakes [] and Recorded Citations [] in every valid journal; no raised citations anywhere
+    - 11/11 replay entries Reproduced in every valid journal
+    - all three journals Valid under the same quote-fidelity gate and governance boundary; no acceptance/refusal decision differs by provider
+  where-provider-variance-actually-manifested:
+    - understanding/proposal surfaces only — findings (4/3/4), evidence references (6/5/5), assertion proposals (3/3/4), relationship proposals (1/2/2), attempt-chain shape (3-attempt accepted-with-disclosed-defects vs 1-attempt clean)
+    - every such difference classified PV-2/PV-G2 Variant (OUV6-D7 comparisons) — explained, not eliminated
+  attempt-chain-shape-explanation:
+    observation: Provider A required three attempts through the quote-fidelity gate (substituted-class refusals twice) before accepted-with-disclosed-defects; Provider B accepted first attempt twice (pv-b01, pv-b02)
+    explanation: the same mechanical gate applied uniformly to different token output quality — provider variance in the understanding surface, not governance variance; the gate refused A's substituted-class defects and accepted A's disclosed-defects attempt under the same rule it applied to B
+  failure-posture:
+    observation: pv-a02 produced no journal and no governance outcome (fail-closed transport failure)
+    explanation: no drift possible from a leg that admitted nothing; its governance outcome is the single G-E17 recovery decision, taken under recorded authority (OUV-5 ADDENDUM-03 §4 OUV5-R4D + OUV-3-01 §3 matrix)
+  estate-governance-posture:
+    observation: the long-lived estate's governance surfaces (B-7/B-11 admission, ET-1 no-silent-overwrite, FD foundation, GOV-7 exchange gate, GOV-6 recovery) behaved identically across all six stages regardless of which provider (or no provider) was in play
+    explanation: estate governance is provider-independent by construction; stage-2 and stage-6 admissions were provider-free estate operations and produced identical governance shapes
+unexplained-governance-drift-count: 0 (TD-LRV2-43)
+stop-condition-review:
+  SPV-2 governance drift: NOT TRIGGERED
+  OUV6-S1 governance disappears: NOT TRIGGERED
+  OUV6-S4 replay cannot explain a governance outcome: NOT TRIGGERED
+  OUV6-S7 provider variance unclassifiable: NOT TRIGGERED
+conclusion-candidate: >
+  Provider diversity existed without governance drift: variance lived in the
+  understanding and proposal surfaces and was classified there; the governance
+  boundary, governance outcome classes and estate governance machinery were
+  byte-stable and behaviourally identical across providers, attempts, failure
+  and recovery.
+rb-1-realisation-boundary: see reports/ouv6-g1-governance-ledger.yaml rb-1 section (carried by reference)
+rb-2-implementation-separation-statement: >
+  No Go implementation was created or modified during the OUV execution
+  sequence (execution-gate.yaml RB-2; re-verified per stage record).

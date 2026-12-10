@@ -1,0 +1,122 @@
+# EX-MPV-R4-HOSPITAL — MPV-RL-1 Multi-Perspective Conditioning — MPV-R4
+# (Hospital arm). ECOS-F:16 LRV2, governed by
+# AUTHORITY-ECOS-F-16-MPV-RL-1 (§6 Real-World Scenario Corpus).
+#
+# Same-estate posture of record as EX-MPV-R1-DISEASE: fixed Evidence Estate,
+# Question Set and Lens Set (MPV-RL-1 §2); the perspective SET is the arm
+# variable declared at execution. MPV-R4 expectations of record (MPV-RL-1 §6):
+# clinical, financial and patient perspectives condition ONE formation
+# simultaneously, and the hospital example is the canonical competing-
+# priorities subject (LENS-VALIDATION-02 ADDENDUM-01 §5 LEN-R4 special pass
+# condition: clinical, financial, governance and patient tension must be
+# exposed, not resolved).
+#
+# Attribution design of record: contested-everywhere corpus — every record
+# identifier carries the shared subject stem and every member's declared
+# explanation mentions the subject, so every admitted item is contested
+# between all declared members and each conflict strategy must resolve the
+# contest in its own disclosed way (AC-MPV-RL-4/7; the per-strategy wording
+# of record is exercised end-to-end over a declared estate, complementing the
+# clean-attribution corpora and the runtime-level attribution matrix of the
+# multiperspective test suite).
+#
+# Schema of record: LRV-H1-A1-D1 schema v1 with PC-02 optional surfaces.
+id: EX-MPV-R4-HOSPITAL
+schema_version: 1
+title: What Is A Hospital? (Multi-Perspective Conditioning Arm, MPV-RL-1)
+domain: knowledge
+category: perspective-conditioning
+purpose: >
+    Multi-perspective conditioning arm of MPV-RL-1 (MPV-R4 Hospital example):
+    over the fixed declared estate, declared question and declared lens
+    chain, the declared perspective set {clinical, financial, patient}
+    simultaneously conditions ONE understanding formation through the
+    realised Perspective Set carriage (MPV-RL-1A/1B) with the canonical
+    competing priorities of the hospital subject left visible — contested
+    attribution resolved per declared conflict strategy, never silently
+    collapsed (AC-MPV-RL-1..11; LEN-R4 special pass condition).
+questions:
+  - What is a hospital?
+perspectives:
+  - clinical
+  - financial
+  - patient
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: HOSPITAL-CLINICAL-CARE-01
+    source: clinical record
+    confidence_family: Professional-Consensus
+    content: >
+      Clinical record: a hospital is where diagnosis and treatment are
+      organised around the patient's condition — triage, clinical pathways,
+      ward staffing and care standards exist to bring expertise to the
+      bedside within standards of clinical safety.
+  - id: HOSPITAL-FINANCIAL-BUDGET-01
+    source: financial record
+    confidence_family: Measured
+    content: >
+      Financial record: a hospital is a budgeted institution — funding,
+      cost per case, tariffs and margins determine what care can be
+      resourced; every bed, staff post and treatment carries a measured
+      cost against a payment.
+  - id: HOSPITAL-PATIENT-EXPERIENCE-01
+    source: patient record
+    confidence_family: Testimonial
+    content: >
+      Patient record: a hospital is what the person in the bed experiences —
+      waiting, consent, dignity, family presence and being heard are the
+      testimony of care as received, and complaints record where the
+      institution fell short of the person's experience of it.
+  - id: NEUTRAL-POSTURE-01
+    source: reference record
+    confidence_family: Testimonial
+    content: >
+      Reference record: this record declares no special classification; it
+      exists so that the declared posture of every perspective-set member
+      toward an unmatched item remains visible rather than silent.
+expected:
+  contradictions_visible: true
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: knowledge
+secondary_domain: governance
+risk_class: medium
+validation_class: golden
+perspective_bindings:
+  clinical:
+    explanation: >
+      The clinical perspective reads the hospital estate through care
+      delivered: the clinical-care record is its declared basis, and it
+      holds that the institution exists to bring diagnosis and treatment to
+      the patient's condition safely. It treats the financial-budget record
+      as the resourcing constraint care must survive and the
+      patient-experience record as the outcome care is judged by; its truth
+      model is professional care standards and its reasoning emphasis is
+      clinical safety, and its priority competes with budget and comfort
+      rather than silently conceding to either.
+    evidence: [HOSPITAL-CLINICAL-CARE-01, HOSPITAL-FINANCIAL-BUDGET-01, HOSPITAL-PATIENT-EXPERIENCE-01, NEUTRAL-POSTURE-01]
+  financial:
+    explanation: >
+      The financial perspective reads the hospital estate through what is
+      funded: the financial-budget record is its declared basis, and it
+      holds that every clinical pathway and every aspect of patient
+      experience is resourced — or not — by measured cost against payment.
+      It treats the clinical-care record as the demand on the budget and the
+      patient-experience record as a quality dimension the tariff must
+      carry; its truth model is the measured budget and its reasoning
+      emphasis is cost and sustainability, in standing tension with both
+      care standards and experience.
+    evidence: [HOSPITAL-FINANCIAL-BUDGET-01, HOSPITAL-CLINICAL-CARE-01, HOSPITAL-PATIENT-EXPERIENCE-01, NEUTRAL-POSTURE-01]
+  patient:
+    explanation: >
+      The patient perspective reads the hospital estate through received
+      care: the patient-experience record is its declared basis, and it
+      holds that the institution is real only as the waiting, consent,
+      dignity and being-heard of the person in the bed. It treats the
+      clinical-care record as the expertise acting on them and the
+      financial-budget record as an accounting that must never override the
+      person; its truth model is lived experience and its reasoning emphasis
+      is dignity and voice, contesting both the clinical and the financial
+      accounts where they conflict.
+    evidence: [HOSPITAL-PATIENT-EXPERIENCE-01, HOSPITAL-CLINICAL-CARE-01, HOSPITAL-FINANCIAL-BUDGET-01, NEUTRAL-POSTURE-01]

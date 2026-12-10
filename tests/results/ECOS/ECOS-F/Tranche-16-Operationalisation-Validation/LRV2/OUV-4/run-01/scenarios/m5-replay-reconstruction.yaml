@@ -1,0 +1,31 @@
+# OUV-4 run-01 scenario record — OUV4-M5 Replay Reconstruction
+# CANDIDATE operational evidence; disposition belongs to the Authority.
+matrix: OUV4-M5
+scope: M1 leg for FA-ASSERTION/asrt-s1-sun-star (XCHG-002)
+method: executable verification script; every claim below was checked against evidence files on disk at run time — narrative is derived from executed checks, not from implementation inspection
+result: 16/16 checks PASS
+checks:
+  - PASS manifest origin_steward == steward-s1
+  - PASS manifest agreement == lrv2-ouv4-agreement-s1-to-s2
+  - PASS exchange record XCHG-002 references asrt-s1-sun-star
+  - PASS exchange record origin_steward steward-s1
+  - PASS exchange record sha256 matches artefact file on disk (02e77f527dad...)
+  - PASS import report: XCHG-002 accepted
+  - PASS lineage_continuation equals origin artefact sha256 (of record)
+  - PASS governance record govrec-import-XCHG-002 exists in S2 estate (sqlite records table)
+  - PASS governance record decision accepted
+  - PASS governance record Authority Class Acceptance
+  - PASS governance record Instrument Visibility
+  - PASS governance record steward steward-s2
+  - PASS receiver doc carries origin_steward steward-s1
+  - PASS receiver doc carries exchange_record XCHG-002
+  - PASS receiver doc carries lineage_continuation
+  - PASS receiver doc carries exchange agreement
+chain-reconstructed: origin (S1/Srv1) -> transfer (XCHG-002, agreement s1-to-s2) -> decision (accepted, Acceptance/Visibility) -> receiver (S2/Srv2, steward-s2)
+
+stop-conditions:
+  OUV4-S1..S6: NOT TRIGGERED
+  STA-1..STA-5: NOT TRIGGERED
+  rationale: >-
+    All outcomes carry recorded reasons and governed admission records; provenance,
+    stewardship, governance and replay remain answerable from evidence alone.

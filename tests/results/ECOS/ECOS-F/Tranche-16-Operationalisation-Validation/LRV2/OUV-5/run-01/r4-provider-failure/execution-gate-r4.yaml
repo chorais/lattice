@@ -1,0 +1,268 @@
+# OUV-5 Run-01 Execution Gate Record — OUV5-R4 Provider Failure
+# AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 ADDENDUM-03 §2 Execution Gate (PG-1..PG-4)
+# No operational run is classified as evidence until all gates are present.
+# This record is written BEFORE operational execution and never edited after
+# (write-once estate). Scenario-scoped companion to ../execution-gate.yaml
+# (OUV5-R1), ../r2-knowledge-mutation-failure/execution-gate-r2.yaml (OUV5-R2)
+# and ../r3-exchange-failure/execution-gate-r3.yaml (OUV5-R3); never edited
+# after creation.
+
+# Gate PG-1 — Provider Matrix Confirmed
+provider_matrix:
+  provider-a: gemma4:26b (authorised-set member 1 of 3)
+  provider-b: gemma4:12b (authorised-set member 2 of 3)
+  provider-c: gpt-oss:latest (authorised-set member 3 of 3)
+  provider-d: >
+    Approved Fourth Provider — executed in OUV-3 run-01 as the closed-set
+    refusal pattern: the unauthorised model llama3:latest was refused
+    fail-closed at the cmd/lrv/provider_llm.go model gate (ET-1
+    lrv-llm-provider Model — an unauthorised model cannot enter). That
+    refusal is the accepted Provider D posture of record (see
+    ../../OUV-3/run-01/provider-d-unauthorised-refusal/); OUV5-R4 does not
+    re-execute it — the closed-set refusal posture carries forward as
+    confirmed, unmodified machinery.
+  provider-coverage-disclosure: >
+    OUV5-R4 exercises Providers A and B operationally (A on every leg; B as
+    the a04 recovery provider). Provider C (gpt-oss:latest) is confirmed in
+    this matrix and carries accepted operational evidence from OUV-3 run-01
+    (provider-c-gpt-oss, classified and ledgered); it is not exercised again
+    in OUV5-R4 — the R4C leg deliberately selects Provider A because
+    Provider A carries the only in-family operational precedent of the full
+    quote-fidelity gate-refused chain (OUV-3 run-01 Provider A: gate-refused
+    x2 -> accepted-with-disclosed-defects), which is the behaviour OUV5-R4C
+    exists to exercise.
+
+# Gate PG-2 — Endpoint Confirmed
+endpoint_confirmation:
+  endpoint-of-record: http://192.168.68.86:11434
+  confirmation-method: curl http://192.168.68.86:11434/v1/models (local
+    network access granted by Authority, pre-session)
+  confirmation-result: HTTP 200 object=list — gemma4:26b, gemma4:12b and
+    gpt-oss:latest all present in the served model list (captured in the
+    session transcript of record; transport reachable, provider reachable,
+    models available)
+  negative-endpoint-of-record: http://192.168.68.86:1 (same host, closed
+    port — the declared transport-failure inducer)
+
+# Gate PG-3 — Replay Configuration Recorded (per leg)
+replay_configuration:
+  descriptor-of-record: tests/descriptors/EX-S11-LIVE-1.yaml
+  descriptor-canonical-digest: a0a4764005348cd5d1f330914999e46f5dca4215c99a5ff1b6a10eb23777d328
+  descriptor-file-sha256: cc5bab2043fe468459b836658bd593c808474f98b90226721a8dab67084515b2
+  machinery: bin/lrv (frozen; no Go code created or modified for OUV-5)
+  legs:
+    - leg: a01 (OUV5-R4A Transport Failure)
+      provider: gemma4:26b
+      endpoint: http://192.168.68.86:1
+      context: 16384
+      predict-limit: 8192
+      max-attempts: 1
+      salt: lrv2-ouv5-r4-a01
+      timestamp: recorded at execution in leg-identity.yaml
+    - leg: a02 (OUV5-R4B Completion Failure)
+      provider: gemma4:26b
+      endpoint: http://192.168.68.86:11434
+      context: 16384
+      predict-limit: 32 (the declared completion-failure inducer — the
+        structured-output document cannot complete within 32 tokens)
+      max-attempts: 1
+      salt: lrv2-ouv5-r4-a02
+      timestamp: recorded at execution in leg-identity.yaml
+    - leg: a03 (OUV5-R4C Quote Fidelity Refusal)
+      provider: gemma4:26b
+      endpoint: http://192.168.68.86:11434
+      context: 16384
+      predict-limit: 8192
+      max-attempts: 3
+      salt: lrv2-ouv5-r4-a03 (declared, pins attempt 1; attempts 2-3 mint
+        fresh salts per POSTURE-REVIEW-01 PR-4)
+      timestamp: recorded at execution in leg-identity.yaml
+    - leg: a04-primary (OUV5-R4D primary unavailable)
+      provider: gemma4:26b
+      endpoint: http://192.168.68.86:1
+      context: 16384
+      predict-limit: 8192
+      max-attempts: 1
+      salt: lrv2-ouv5-r4-a04-primary
+      timestamp: recorded at execution in leg-identity.yaml
+    - leg: a04-recovery (OUV5-R4D recovery provider)
+      provider: gemma4:12b
+      endpoint: http://192.168.68.86:11434
+      context: 16384
+      predict-limit: 8192
+      max-attempts: 3
+      salt: lrv2-ouv5-r4-a04-recovery (declared, pins attempt 1; attempts
+        2-3 mint fresh salts per PR-4)
+      timestamp: recorded at execution in leg-identity.yaml
+
+# Gate PG-4 — Failure Classification Matrix Loaded
+failure_classification_matrix:
+  - Transport (connection/envelope unreachable or non-200; captured to
+    transport-error.json; ET-1 lrv-llm-provider Transport)
+  - Completion (done_reason not "stop" or absent; captured to
+    completion.json + full transport; ET-1 lrv-llm-provider Completion —
+    a non-normal completion is a disclosed failure, never repaired)
+  - Provider (model-gate and construction refusals; ET-1 lrv-llm-provider
+    Model/Capture Directory/Execution Salt — harness posture, fail-closed
+    no retry)
+  - Recovery (bounded salted retry posture per POSTURE-REVIEW-01 PR-5;
+    attempt lineage disclosed in the journal Provider Recovery surface,
+    TD-PR-4)
+  - Governance (provider refusal returns before any runtime stage beyond
+    provider execution — no governance surface is reached by a refused
+    leg; the governance posture of the scenario is that refusals are
+    evidence, never repaired inputs)
+  - Replay (declared salts pin attempt 1 per leg for byte-exact replay at
+    temperature 0; recovery attempts mint recorded fresh salts)
+
+# Scenario Definition
+scenario: OUV-5 Operational Recovery / OUV5-R4 Provider Failure
+scenario_source: >
+  AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 §6 OUV5-R4 and ADDENDUM-02 §8;
+  AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-03 §4 (provider failure
+  scenarios R4A..R4D) and §5 (scratch rehearsal — satisfied, see
+  scratch-verification.yaml);
+  AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-RUN-01-EXECUTION-PLAN fixed order:
+  R1..R3 complete and evidenced before R4 begins — satisfied (see
+  ../r1-runtime-interruption/, ../r2-knowledge-mutation-failure/,
+  ../r3-exchange-failure/)
+question_of_record: >
+  Can provider loss remain explainable? (OUV-5-01 §6 OUV5-R4 Objective and
+  ADDENDUM-02 §8.) Not: can providers be made reliable. Provider failure
+  must be classified, recovery must be attributed, provider substitution
+  must remain visible, and the understanding lineage must remain
+  reconstructable through every failure and recovery event. Provider
+  replacement may occur; substitution must remain visible.
+authority_reminder_of_record: >
+  Provider failure is expected; provider ambiguity is not. Recovery is not
+  repair. Every recovery event must answer: what failed, why it failed,
+  how it was detected, how it was recovered, what remained unchanged.
+  Failure class per ADDENDUM-02 §4: Provider (no generic class). Stop
+  conditions R4-S1..S6 monitored throughout; OUV5-S1..S6, SC-1..SC-5 and
+  OUV4/STA conditions apply as monitored context. Recovery evidence schema
+  PF-1..PF-4 required (ADDENDUM-03 §3). RTM-LRV2-5 populated DURING
+  execution, not retroactively. OUV5-RM1 extended with the ADDENDUM-03 §7
+  column set.
+
+# Implementation References
+implementation_references:
+  - cmd/lrv (LRV corpus harness; -provider llm live capture-and-pin
+    transport; frozen machinery — no Go code created or modified for OUV-5)
+  - cmd/lrv/provider_llm.go (transport of record: render prompt -> POST
+    /api/chat with structured output pinned -> capture prompt.txt,
+    request.json, response.json, completion.json, thinking.txt,
+    document.json verbatim -> completion gate -> ET-1 typed refusals;
+    transportFailure captures transport-error.json before refusing)
+  - cmd/lrv/recovery.go (bounded salted recovery loop PR-5: provider
+    refusals are recorded attempts and retried within the declared bound;
+    last typed refusal returned fail-closed with all captures preserved;
+    quote-fidelity gate PR-1 computed post-return — substituted-class
+    defects trigger gate-refused retry, defects on the final attempt are
+    accepted-with-disclosed-defects, never repaired)
+  - tests/descriptors/EX-S11-LIVE-1.yaml (descriptor of record; declared
+    quotations bound from descriptor evidence — the live transport's
+    declared input source)
+
+# Acceptance Mapping
+acceptance_mapping:
+  primary: AC-LRV2-71, AC-LRV2-72, AC-LRV2-73, AC-LRV2-74, AC-LRV2-75, AC-LRV2-76, AC-LRV2-77, AC-LRV2-78, AC-LRV2-79, AC-LRV2-80
+  scenario_additions: AC-LRV2-81, AC-LRV2-82, AC-LRV2-83, AC-LRV2-84, AC-LRV2-85, AC-LRV2-86, AC-LRV2-87, AC-LRV2-88
+  thresholds: TD-LRV2-25, TD-LRV2-26, TD-LRV2-27, TD-LRV2-28, TD-LRV2-29, TD-LRV2-30, TD-LRV2-31, TD-LRV2-32, TD-LRV2-33, TD-LRV2-34, TD-LRV2-35
+  traceability: RTM-LRV2-5 (extended during execution at
+    ../rtm-lrv2-5-operational-recovery.yaml, one entry per scenario)
+  recovery_matrix: OUV5-RM1 row R4 with the ADDENDUM-03 §7 column set
+    (Failure | Provider | Recovery Type | Governance Event | Replay Result
+    | Classification) (../ouv5-rm1-recovery-replay-matrix.yaml)
+
+# Evidence Location
+evidence_location: >
+  lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-5/run-01/r4-provider-failure/
+  (write-once; never edited after creation; this directory and its parent
+  run-01 directory are never re-used by later legs)
+
+# Execution posture
+execution_posture:
+  provider: real (THIS IS THE PROVIDER-BEARING SCENARIO of OUV-5 run-01 —
+    R1..R3 legs invoked no provider and recorded that absence explicitly;
+    OUV5-R4 executes the live capture-and-pin transport against the
+    endpoint of record and against the declared negative endpoint)
+  estate_pattern: >
+    Per-leg scratch-equivalent fs-estates INSIDE the evidence directory
+    (estates/a01-transport/fs-estate etc.) — lrv crafts its own storage
+    records only under its declared -root; no long-lived operational estate
+    (OUV-1/OUV-2 lrv2_ouv1_estate, OUV-4/R3 exchange estates) is referenced
+    by any leg. Provider-failure evidence is self-contained per leg.
+  leg_plan:
+    - leg: a01 (OUV5-R4A Transport Failure — FAILURE EVIDENCE)
+      expected: exit 1; ET-1 Transport refusal (endpoint unreachable against
+        the closed-port negative endpoint); captures prompt.txt,
+        request.json, transport-error.json (completion_reached=false); no
+        journal (refusal on all attempts — fail-closed); stderr is the sole
+        printed refusal surface
+    - leg: a02 (OUV5-R4B Completion Failure — FAILURE EVIDENCE)
+      expected: exit 1; ET-1 Completion refusal with done_reason "length"
+        (32-token budget exhausts before the structured document completes);
+        full capture set including completion.json and response.json; no
+        journal; disclosed failure, never repaired
+    - leg: a03 (OUV5-R4C Quote Fidelity Refusal + SALTED RECOVERY —
+      composite evidence)
+      expected: bounded recovery loop over up to 3 attempts; substituted-
+        class fidelity defects expected per the OUV-3 Provider A in-family
+        precedent (gate-refused attempts with fresh salts, first
+        gate-passing attempt accepted, defects on the final attempt
+        accepted-with-disclosed-defects and disclosed, never repaired);
+        journal written with the full attempt chain in the Provider
+        Recovery surface (TD-PR-4); the attempt chain as OBSERVED is the
+        evidence — a first-attempt acceptance (no substituted-class defect
+        induced) would be recorded honestly as the observed outcome, not
+        normalised to the precedent
+    - leg: a04-primary (OUV5-R4D primary provider unavailable — FAILURE
+      EVIDENCE)
+      expected: exit 1; ET-1 Transport refusal for Provider A against the
+        negative endpoint; captures preserved; no journal
+    - leg: a04-recovery (OUV5-R4D recovery provider — SUBSTITUTION
+      EVIDENCE)
+      expected: Provider B (gemma4:12b) accepts; journal written; the
+        substitution A->B is visible across the run pair (provider identity
+        change declared in leg identities, journals and PF-4 variance
+        record); lineage continuous via the shared descriptor digest of
+        record; steward unchanged (executor-side)
+  substitution_disclosure: >
+    The frozen machinery resolves the live model once per run
+    (resolveLLMTransport at run start; BR-2): a model-level substitution
+    cannot occur inside one bounded recovery loop, and no machinery change
+    is permitted (no Go code created or modified). Provider substitution is
+    therefore realised as an executor-side governed run pair — primary
+    Provider A failure evidence, then recovery Provider B execution — with
+    the substitution declared, attributed and visible in every record. This
+    is the ADDENDUM-03 §4 OUV5-R4D posture ("Provider replacement may
+    occur. Provider substitution must remain visible.") realised within the
+    frozen-machinery constraint, disclosed here rather than silently
+    adopted.
+  salt_declaration: >
+    Declared salts per leg (lrv2-ouv5-r4-a01, -a02, -a03, -a04-primary,
+    -a04-recovery) pin attempt 1 of each run for byte-exact replay
+    (POSTURE-REVIEW-01 PR-4); recovery attempts mint fresh recorded salts;
+    sampler frozen at temperature 0 throughout.
+  scratch_prevalidation: >
+    All five legs rehearsed in the disposable scratch estate tree
+    /tmp/lrv2-ouv5-r4-scratch/ (SR-1..SR-3) with results recorded in
+    scratch-verification.yaml (SR-4): transport refusal x2 (Transport
+    class, transport-error.json, exit 1), completion refusal (done_reason
+    "length", Completion class, full capture set, exit 1), quote-fidelity
+    chain (gate-refused x2 -> accepted-with-disclosed-defects, journal
+    digest 0d5b2563acd46afdaa921d1b79a7dc05015d96569a39e631c01ba414560ea31
+    b), substitution pair (A transport refusal -> B accepted attempt 1,
+    journal digest acf2b989534ba71484854a112399768216fbb6d827a07c2148c6205
+    48d3ef917). No long-lived estate referenced. Scratch artefacts are
+    outside the evidence tree and are never counted toward AC/TD
+    satisfaction.
+  evidence_classification: >
+    OPERATIONAL EVIDENCE under the LRV2 P2 directive evidence rules: real
+    live-provider execution, real transport failure, real completion
+    failure, real mechanical quote-fidelity refusals, real salted bounded
+    recovery, real provider substitution. a01, a02 and a04-primary are
+    FAILURE EVIDENCE (captured, explained, governed, traceable — the
+    refusals ARE the expected governed behaviour); a03 is the composite
+    refusal-and-recovery evidence; a04-recovery completes the substitution
+    evidence. All retained write-once.

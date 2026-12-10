@@ -1,0 +1,123 @@
+# OUV-4 run-01 composite record — Cross-Service Understanding (Model-1 Governed Knowledge Transfer)
+# CANDIDATE evidence. Never self-ACCEPTED. Subject to Authority disposition.
+run: OUV-4-RUN-01
+parent-act: AUTHORITY-ECOS-F-16-LRV2-OUV-4-01
+addenda:
+  - AUTHORITY-ECOS-F-16-LRV2-OUV-4-01 ADDENDUM-01 (validation protocol)
+  - AUTHORITY-ECOS-F-16-LRV2-OUV-4-01 ADDENDUM-02 (steward attribution, origin identity, knowledge authorship)
+  - AUTHORITY-ECOS-F-16-LRV2-OUV-4-01 ADDENDUM-03 (authorship/stewardship/provenance scenario expansion)
+programme: ECOS-F:16 Tranche-16 LRV2 P2 (Realisation & Operational Execution)
+executed-at: "2026-12-09"
+invocation-form: go run ./cmd/lattice-exchange ... ; go run ./cmd/lattice persist ...
+working-tree-disclosure: >-
+  Executed against the pre-existing modified working tree of record (cmd/lattice-exchange,
+  internal/exchange, cmd/lattice persist among the disclosed modifications). Disclosed per
+  session discipline; not reverted, not committed (G-11/G-12).
+
+# ---------------------------------------------------------------- participants
+participants:
+  participant-a:
+    service-identifier: S1
+    provenance-identifier: Srv1
+    role: origin-steward
+    steward: steward-s1
+    estate: estates/s1-fs/
+    provider: filesystem
+    provider-context-of-record: OUV-3 run-01 provider A (gemma4:26b) digests embedded in seed Metadata
+  participant-b:
+    service-identifier: S2
+    provenance-identifier: Srv2
+    role: receiving-steward
+    steward: steward-s2
+    estate: estates/s2-sqlite/
+    provider: sqlite
+    provider-context-of-record: OUV-3 run-01 provider B (gemma4:12b) digests embedded in M8 seed Metadata
+  dedicated-refusal-estate:
+    estate: estates/refusal-receiver/
+    provider: filesystem
+    steward: steward-refusal-receiver
+    rationale: >-
+      Dedicated receiver for M2/M3 failure legs so that govrec-import-XCHG-NNN identifiers in
+      the main S1/S2 estates are never perturbed by refusal-leg records (identity-collision
+      avoidance for refusal governance records, disclosed per session discipline).
+
+# ---------------------------------------------------------------- agreements
+agreements:
+  - lrv2-ouv4-agreement-s1-to-s2   # M1, M2 (tampered copy), M3 (composed refusal leg)
+  - lrv2-ouv4-agreement-s2-to-s1   # M9 return leg
+
+# ---------------------------------------------------------------- matrix results
+matrix-results:
+  OUV4-M1-positive-transfer: PASS
+  OUV4-M2-integrity-failure: PASS
+  OUV3-M3-governance-refusal:
+    outcome: PASS
+    correct-id: OUV4-M3-governance-refusal
+  OUV4-M4-provenance-extension: PASS
+  OUV4-M5-replay-reconstruction: PASS (16/16 executable checks)
+  OUV4-M6-cross-provider-exchange: PASS
+  OUV4-M7-original-authorship-preservation: PASS
+  OUV4-M8-derived-assertion-attribution: PASS
+  OUV4-M9-bi-directional-stewardship-recognition: PASS
+  OUV4-M10-provenance-chain-replay: PASS (17/17 executable checks)
+
+# ---------------------------------------------------------------- stop conditions
+stop-conditions:
+  OUV4-S1-provenance-loss: NOT TRIGGERED
+  OUV4-S2-stewardship-loss: NOT TRIGGERED
+  OUV4-S3-governance-loss: NOT TRIGGERED
+  OUV4-S4-replay-failure: NOT TRIGGERED
+  OUV4-S5-exchange-mutation: NOT TRIGGERED
+  OUV4-S6-unexplained-exchange-outcome: NOT TRIGGERED
+  STA-1-origin-identity-disappears: NOT TRIGGERED
+  STA-2-steward-identity-disappears: NOT TRIGGERED
+  STA-3-derived-assertion-loses-source-linkage: NOT TRIGGERED
+  STA-4-authorship-merges-with-stewardship: NOT TRIGGERED
+  STA-5-replay-cannot-explain-who-where-why: NOT TRIGGERED
+  rationale: >-
+    Every refusal (integrity, gate FF-3/PR-1, identity collision) carries a recorded reason
+    in its manifest/import report and is governed by an FB-GOVERNANCE-RECORDS admission
+    record. Refusals are IC-class operational observations with explanations, not stop
+    conditions. No exchange outcome is unclassified; provenance, stewardship, governance and
+    replay are all answerable from evidence alone (M5/M10 executable reconstruction).
+
+# ---------------------------------------------------------------- evidence classification
+evidence-classification: OPERATIONAL EVIDENCE
+classification-basis: >-
+  Real provider-backed estates (fs + sqlite), real persistence, real governed exchange
+  through the realised Model-1 Exchange Fabric. No live LLM provider calls were made:
+  OUV-4 exchange requires no provider execution (per commission); M6 provider diversity is
+  carried as provenance metadata referencing the real OUV-3 digests of record
+  (provider A journal 77728d58f6f16a267798e43c102a9630395f3f7fa7f6d0e02fb3f3cc2d6fb1f7 /
+  understanding 1546ecdefc665c531360fe1a13a5949e2ab06637b20a22de9a20d9b3d877c5d9;
+  provider B journal 9ea8158ff76718f05e30291be96bbc0fa0d9456e2340e0fb7f65856d90878a87 /
+  understanding 670ae6ba9f670472bfece431843337baf5181ad22616beb7763d2634d4b66350).
+write-once-disclosure: >-
+  Every exchange point was used for exactly one import (ET-1 write-once). xp-m2-export is
+  the clean export of record and was never imported; xp-m2-tampered is its cp -R copy with a
+  single statement byte-mutation in one artefact file (manifest left intact). One import
+  report per point exists on disk.
+
+# ---------------------------------------------------------------- key digests of record
+lineage-digests:
+  asrt-s1-sun-star-origin-sha256: 02e77f527dad40855837f2582d9d33a7e1ea616c07defa2585c53554d508fdea
+  asrt-s1-disease-micro-origin-sha256: b070c41c60f8cf717d2b5bab4fe324c3066e6da4fcdde02e94a8ed028589a734
+  asrt-s2-antibiotics-transfer-sha256: 552645126a4217a17147af56c2f8337156d30593ce4da1b72eb96203c1030e8c
+  asrt-s2-sun-fusion-transfer-sha256: 941c8ac3e0bf0eb072afca411c22255b9be5c0c3959f33220cfcdc2eaadaabf8
+  m2-tampered-artefact-sha256: e5363d827773c9a4bfac5ab4fa542584fb585503e39ab77b3a245364a681da1e
+  m3-composed-vacuous-artefact-sha256: 507687462b75e309a05c81dcaccfbdc12dfa277171b08204e841b5f87da38e25
+
+# ---------------------------------------------------------------- traceability
+traceability:
+  ws-f-design-sources: [WSF-D3 distributed fabric, WSF-D4 knowledge exchange, WSF-D5 operational governance, WSF-D6 replay/recovery, WSF-D7-OD1]
+  tranche-15-foundations: [Evidence Lineage, Governance Principles, Replay Doctrine, Recovery Doctrine, Traceability]
+  tier-2-corpus: [Shared Understanding, Platform Decisions, Implementation Architecture]
+  crosswalk: reports/ouv4-d1-exchange-execution-evidence.yaml (per-capability trace column)
+posture:
+  ac-lrv2-satisfied: NONE (not yet dispositioned by Authority)
+  td-lrv2-satisfied: NONE (not yet dispositioned by Authority)
+  statement: >-
+    Operational execution is complete and all matrix legs PASS at the evidence level.
+    No AC-LRV2 or TD-LRV2 criterion is self-declared satisfied; disposition belongs to
+    the Authority. Expected outcome never replaces recorded outcome; refusal legs are
+    recorded exactly as observed.

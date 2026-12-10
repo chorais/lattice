@@ -1,0 +1,93 @@
+# OUV5-R3 REC-2 Failure Evidence Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-2
+# (Failure Identifier, Failure Class, Failure Cause, Operational Surface,
+# Affected Artefacts, Governance Classification)
+# Write-once. Never edited after creation.
+failure_identifier: OUV5-R3-REC2-01
+scenario: OUV5-R3 Exchange Failure
+run: LRV2/OUV-5/run-01
+failure_class: Exchange (integrity failure at the receiving governance gate)
+failure_declared: true (declared scenario leg per execution-gate-r3.yaml
+  attempt a02 — the tampered transfer is deliberately introduced FAILURE
+  EVIDENCE, not a spontaneous fault; per the LRV2 P2 evidence rules a
+  captured, explained, governed, traceable failure is OPERATIONAL EVIDENCE)
+failure_cause: >
+  Single-byte mutation of the exported artefact file at offset 100
+  (ASCII X) inside exchange point xp-r3-tampered, causing the received
+  artefact digest to diverge from the manifest digest of record. The
+  manifest itself was untouched (sha256 identical to the clean manifest:
+  bf2f32e90ce4ac0d437fa002c1ccfa78e6c6ef26a725a62de8c9b89ba41d1607), so
+  the divergence is detectable and attributable — this is precisely the
+  property the integrity gate exists to enforce.
+failure_cause_evidence:
+  pre_tamper_artefact_sha256: 8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817
+  post_tamper_artefact_sha256: d06531363c3cea8197bfcc7974f0b34f82de23748a2d639dbb0e7c039cd27905
+  tamper_record: attempt-02-tampered-refusal/tamper-record.yaml
+  tamper_procedure: cp -R xp-r3-export/. xp-r3-tampered/; dd bs=1 seek=100
+    conv=notrunc (single byte at offset 100 overwritten with ASCII X);
+    manifest untouched
+operational_surface: >
+  cmd/lattice-exchange -mode import (internal/exchange integrity
+  verification stage: received-artefact digest vs manifest digest) against
+  the dedicated refusal receiver estate estates/refusal-receiver-r3
+affected_artefacts:
+  - exchange_point: xp-r3-tampered/asrt-positive-001.artefact.yaml
+    effect: tampered (digest d0653136...); refused at import; NOT persisted
+      into any estate; the tampered point is preserved write-once as
+      failure evidence
+  - receiver_estate_effect: NONE — no artefact persisted into
+    refusal-receiver-r3; the only estate write is the governed governance
+    record (see governance_classification below); receiver manifest
+    contains exactly one record, the governance record
+    (attempt-02-tampered-refusal/refusal-receiver-after-a02-manifest.txt)
+governance_classification: >
+  GOVERNED REFUSAL. The receiving estate's own machinery refused the
+  artefact at the integrity stage BEFORE Layer A governance admission and
+  BEFORE any persistence: stdout "import complete: 0 accepted, 1 refused
+  of 1 entries (agreement matched: true)"; "refused XCHG-001 (integrity
+  /): artefact digest mismatch: manifest 8c155f4c7f592a9e0a3a06608e72ca59
+  2fc86059a773d2dec1985b876ae33817, received d06531363c3cea8197bfcc7974f0
+  b34f82de23748a2d639dbb0e7c039cd27905"; exit 0 (the refusal is the
+  recorded outcome). The refusal was then recorded as a governance record
+  into the receiving estate:
+  FB-GOVERNANCE-RECORDS/govrec-import-XCHG-001 (sha256
+  fae2941a1900452d4d0538e9370174dc8dcfac5e3d90843b593afee3d408dca8):
+  Governance Act decision refused, refusal_reason integrity, Authority
+  Class Review, Governing Instrument Challenge, Attribution participant
+  exchange-import / steward refusal-receiver, Act Recorded At
+  2026-12-09T23:26:15Z. The import report
+  (xp-r3-tampered/import-report.yaml, write-once) independently records
+  outcome refused, reason integrity, with the full digest-mismatch detail
+  and agreement matched: true.
+secondary_failure_evidence:
+  duplicate_reimport_refusal:
+    attempt_04: byte-identical re-import of the clean point xp-r3-export
+      into receiver-s2-fs
+    refusal_surface: stderr only — "lattice-exchange: ET-1 exchange-write:
+      write-once refusal: .../xp-r3-export/import-report.yaml (open ...
+      import-report.yaml: file exists)"; exit 1; NO stdout
+    identity_collision_layer: machine-proven by the receiver estate being
+      byte-identical pre/post a04 (attempt-04-duplicate-refusal/
+      receiver-unchanged-proof.txt, diff exit 0 against the a03
+      after-manifest) — no second governance record, no rewritten artefact,
+      no history rewrite
+    classification: history-preservation evidence (the write-once /
+      no-silent-overwrite discipline as machine behaviour)
+disclosed_setup_correction: >
+  The first preparation of the a02 leg mis-targeted the exchange-point
+  copy (cp -R with a pre-existing empty destination nested the copy) and
+  the import invoked against that mis-prepared point refused at the
+  read-manifest stage (exit 1) BEFORE any exchange-machinery write. The
+  refusal receiver was verified byte-unchanged (empty) against its
+  pre-state manifest before re-preparation. The leg was then re-prepared
+  and executed once. Full disclosure retained in
+  attempt-02-tampered-refusal/leg-identity.yaml. No filed evidence record
+  existed at correction time; no estate or machinery state was affected.
+independent_reviewer_explainability: >
+  An independent reviewer can explain from evidence alone: what failed
+  (tampered artefact, one byte at offset 100), why it failed (received
+  digest d0653136... diverges from manifest digest of record 8c155f4c...),
+  where it was detected (receiving integrity gate, pre-admission),
+  how it was governed (Review/Challenge governance record persisted into
+  the receiving estate), and what was affected (nothing persisted; only
+  the governance record written).

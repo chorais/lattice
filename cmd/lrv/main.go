@@ -133,6 +133,17 @@ func main() {
 	llmNumCtx := flag.Int("llm-num-ctx", 0, "live transport context window (default: LATTICE_TEST_LLM_NUM_CTX, else 8192)")
 	llmNumPredict := flag.Int("llm-num-predict", 0, "live transport generation limit (default: LATTICE_TEST_LLM_NUM_PREDICT, else 2048)")
 	llmMaxAttempts := flag.Int("llm-max-attempts", 0, "bounded recovery attempt ceiling, 1..3 (default: 3 — POSTURE-REVIEW-01 PR-5 bound; configuration may tighten, never exceed)")
+	// — MPV-RL-1 (AUTHORITY-ECOS-F-16-MPV-RL-1): the multi-perspective
+	// conditioning surface. -perspective-set declares the perspective set of
+	// record — multiple declared perspectives of the descriptor of record that
+	// simultaneously condition ONE understanding formation. It is distinct
+	// from -multi-perspective, which executes N independent runs (N
+	// perspectives → N formations, PERSPECTIVE-EXECUTION-01); the two
+	// capabilities are never combined. A single-member set degrades to the
+	// single-perspective posture (PC-02) and is disclosed as such.
+	perspectiveSet := flag.String("perspective-set", "", "comma-separated declared perspective names of the descriptor of record that simultaneously condition ONE understanding formation (MPV-RL-1 §3; requires -descriptor; a single-member set degrades to the single-perspective posture, disclosed in the journal)")
+	conflictStrategy := flag.String("conflict-strategy", "", "declared conflict strategy of the perspective set: priority, weighted, ordered, visibility or hybrid (MPV-RL-1 §4; requires -perspective-set; no default — no implicit conflict behaviour exists)")
+	perspectiveWeights := flag.String("perspective-weights", "", "comma-separated positive weights, one per perspective-set member (MPV-RL-1 §4; requires -perspective-set; required by the weighted strategy)")
 	flag.Parse()
 
 	// BUILD-REALISATION-01 BR-2: an explicitly declared live-transport
@@ -180,6 +191,37 @@ func main() {
 		fail("-multi-perspective requires -descriptor — the declared perspectives of the descriptor of record are the multiplexing source; multiplexing is never executed over a hard-coded perspective list (PERSPECTIVE-EXECUTION-01 §6)")
 	}
 
+	// — MPV-RL-1 surface guards (§3/§4/§5): the perspective-set surface is
+	// descriptor-driven only and mutually exclusive with the multiplexer —
+	// distinct capabilities, never combined. A conflict strategy or weight
+	// declaration without a perspective set is refused rather than silently
+	// ignored (configuration that has no effect must not pass unnoticed).
+	if *perspectiveSet != "" {
+		if *descriptorPath == "" {
+			fail("-perspective-set requires -descriptor — the declared perspectives of the descriptor of record are the only lawful set members; a hard-coded perspective set is refused (MPV-RL-1 §3)")
+		}
+		if *multiPerspective {
+			fail("-perspective-set cannot be combined with -multi-perspective — the multiplexer executes N independent runs (N perspectives → N formations, PERSPECTIVE-EXECUTION-01) while the perspective set conditions ONE formation (N perspectives → ONE formation, MPV-RL-1 §3); the two capabilities are distinct and never combined")
+		}
+	} else {
+		flag.Visit(func(f *flag.Flag) {
+			switch f.Name {
+			case "conflict-strategy", "perspective-weights":
+				fail("-%s requires -perspective-set — the declared conflict surface has no meaning without a perspective set and is refused rather than silently ignored (MPV-RL-1 §4/§5; no implicit conflict behaviour exists)", f.Name)
+			}
+		})
+	}
+	// — MPV-RL-1 declared weights: format-validated at the surface (positive
+	// floats); the one-per-member count match is a binding guard inside run().
+	var setWeights []float64
+	if *perspectiveSet != "" {
+		w, err := parseWeights(*perspectiveWeights)
+		if err != nil {
+			fail("parse -perspective-weights: %v", err)
+		}
+		setWeights = w
+	}
+
 	// Descriptor/runtime mismatch (RAT-A1-R-F4): a descriptor-driven run
 	// refuses overriding CLI carriage — the descriptor of record drives the
 	// example identity and the lens chain, and a contradictory carriage is
@@ -200,6 +242,8 @@ func main() {
 		descriptorPath: *descriptorPath, overridingFlags: overriding,
 		multiPerspective: *multiPerspective, provider: *providerName,
 		question: *question, llmSalt: *llmSalt,
+		perspectiveSet:   splitIDs(*perspectiveSet),
+		conflictStrategy: *conflictStrategy, perspectiveWeights: setWeights,
 		llmTransport: llmTransportConfig{
 			endpoint: *llmEndpoint, model: *llmModel,
 			numCtx: *llmNumCtx, numPredict: *llmNumPredict,
@@ -231,6 +275,20 @@ type runConfig struct {
 	// (BUILD-REALISATION-01 BR-2); zero-valued fields resolve under
 	// flag > env > default precedence inside the transport of record.
 	llmTransport llmTransportConfig
+	// perspectiveSet is the MPV-RL-1 declared perspective set of record
+	// (AUTHORITY-ECOS-F-16-MPV-RL-1): multiple declared perspectives of the
+	// descriptor of record simultaneously conditioning ONE understanding
+	// formation. Empty means the run is not a multi-perspective formation;
+	// every existing single-perspective posture is unchanged. Mutually
+	// exclusive with multiPerspective.
+	perspectiveSet []string
+	// conflictStrategy is the declared conflict strategy of the perspective
+	// set (MPV-RL-1 §4); a non-empty set without a declared strategy is
+	// refused at binding — no implicit conflict behaviour exists.
+	conflictStrategy string
+	// perspectiveWeights are the declared per-member weights; empty means no
+	// declared weights (lawful under every strategy except weighted).
+	perspectiveWeights []float64
 }
 
 // — Perspective multiplexing (AUTHORITY-ECOS-F-15-LRV-PERSPECTIVE-EXECUTION-01
@@ -651,6 +709,30 @@ func splitIDs(s string) []string {
 	return out
 }
 
+// parseWeights parses the declared -perspective-weights surface (MPV-RL-1
+// §4): comma-separated positive floats, one per perspective-set member,
+// consumed exactly as declared. A non-positive or unparsable weight is a
+// surface refusal — weights are never repaired, defaulted or clamped. Empty
+// input declares no weights (lawful under every strategy except weighted).
+func parseWeights(s string) ([]float64, error) {
+	parts := splitIDs(s)
+	if len(parts) == 0 {
+		return nil, nil
+	}
+	weights := make([]float64, 0, len(parts))
+	for _, p := range parts {
+		w, err := strconv.ParseFloat(p, 64)
+		if err != nil {
+			return nil, fmt.Errorf("weight %q is not a positive number — weights are declared inputs, never repaired (MPV-RL-1 §4): %w", p, err)
+		}
+		if w <= 0 {
+			return nil, fmt.Errorf("weight %q is not positive — weights must be positive floats, one per perspective-set member (MPV-RL-1 §4)", p)
+		}
+		weights = append(weights, w)
+	}
+	return weights, nil
+}
+
 func fail(format string, args ...any) {
 	fmt.Fprintf(os.Stderr, format+"\n", args...)
 	os.Exit(1)
@@ -709,6 +791,64 @@ func run(cfg runConfig) error {
 		}
 		if !declaredQuestion {
 			return store.ET1(op, "", "Question", fmt.Sprintf("reasoning question %s is not a declared question of the descriptor of record — questions are consumed exactly as declared, never repaired or defaulted; an undeclared question is a binding failure and is refused (BINDING FAILURE; PC-02 EXECUTION-01 §5)", quoteOrEmpty(cfg.question)))
+		}
+	}
+
+	// — MPV-RL-1 binding guards (§3/§4/§5): a perspective-set formation
+	// requires the descriptor of record; every declared member must be a
+	// declared perspective of the descriptor of record (a binding selection
+	// over descriptor content, never a hard-coded list); case-insensitive
+	// duplicate members are refused (identities would collapse); the declared
+	// conflict strategy must be a member of the vocabulary of record — an
+	// undeclared or absent strategy is refused (no implicit conflict
+	// behaviour exists); declared weights must match the members one-for-one.
+	// A single-member set is not a multi-perspective formation: it degrades to
+	// the single-perspective posture (PC-02) before conditioning construction
+	// so it flows through the unchanged single path (disclosed in the journal).
+	if len(cfg.perspectiveSet) > 0 {
+		if desc == nil {
+			return store.ET1(op, "", "Perspective Set", "a perspective-set formation requires a descriptor of record — the declared perspectives are the only lawful set members; a hard-coded perspective set is refused (MPV-RL-1 §3)")
+		}
+		members := make([]string, 0, len(cfg.perspectiveSet))
+		seenMembers := make(map[string]bool, len(cfg.perspectiveSet))
+		for _, name := range cfg.perspectiveSet {
+			key := strings.ToLower(name)
+			if key == "" {
+				return store.ET1(op, "", "Perspective Set", "a declared perspective-set member is empty — perspective identity cannot be attributed; the declared set is consumed exactly as declared (MPV-RL-1A)")
+			}
+			declaredName := ""
+			for _, p := range desc.Perspectives {
+				if strings.ToLower(p) == key {
+					declaredName = p
+					break
+				}
+			}
+			if declaredName == "" {
+				return store.ET1(op, "", "Perspective Set", fmt.Sprintf("perspective-set member %s is not a declared perspective of the descriptor of record — set members are consumed exactly as declared, never repaired or defaulted; an undeclared member is a binding failure and is refused (MPV-RL-1 §3; BINDING FAILURE)", quoteOrEmpty(name)))
+			}
+			if seenMembers[key] {
+				return store.ET1(op, "", "Perspective Set", fmt.Sprintf("perspective-set member %s collides with a previously declared member — perspective identities would collapse (MPV-RL-1A)", quoteOrEmpty(name)))
+			}
+			seenMembers[key] = true
+			members = append(members, declaredName)
+		}
+		if !generation.ConflictStrategyMember(cfg.conflictStrategy) {
+			return store.ET1(op, "", "Conflict Strategy", fmt.Sprintf("conflict strategy %s is not a member of the conflict-strategy vocabulary of record — a perspective set declares its strategy explicitly, never defaulted (no implicit conflict behaviour exists, MPV-RL-1 §5; vocabulary: %s)", quoteOrEmpty(cfg.conflictStrategy), strings.Join(generation.ConflictStrategyVocabulary, ", ")))
+		}
+		if len(cfg.perspectiveWeights) > 0 && len(cfg.perspectiveWeights) != len(members) {
+			return store.ET1(op, "", "Perspective Weights", fmt.Sprintf("-perspective-weights declares %d weights but the perspective set declares %d members — one positive weight per member (MPV-RL-1 §4)", len(cfg.perspectiveWeights), len(members)))
+		}
+		if cfg.conflictStrategy == "weighted" && len(cfg.perspectiveWeights) != len(members) {
+			return store.ET1(op, "", "Perspective Weights", fmt.Sprintf("the declared conflict strategy %q requires one positive weight per declared member; %d weights declared over %d members (MPV-RL-1 §4)", cfg.conflictStrategy, len(cfg.perspectiveWeights), len(members)))
+		}
+		if len(members) == 1 {
+			// — Single-member degrade: not a multi-perspective formation. The
+			// declared member becomes the single declared perspective and the
+			// unchanged PC-02 single path executes it (disclosed in the journal).
+			cfg.perspectiveName = members[0]
+			cfg.perspectiveSet = nil
+			cfg.conflictStrategy = ""
+			cfg.perspectiveWeights = nil
 		}
 	}
 
@@ -892,6 +1032,92 @@ func run(cfg runConfig) error {
 			EvidencePrioritisation: prioritisation,
 			ConfidenceFamilies:     families,
 		}
+	} else if len(cfg.perspectiveSet) > 0 {
+		// — MPV-RL-1 multi-perspective conditioning construction (MPV-RL-1A/1B):
+		// every declared member enters generation exactly as declared, in
+		// declared order, with its declared explanation and weight; the declared
+		// conflict strategy rides the set (no default — MPV-RL-1 §5). PI-4 is
+		// the merged declared prioritisation: each member's declared evidence
+		// order first (in member order), then the remaining corpus records in
+		// declared corpus order — deduplicated on the compound reference, never
+		// repaired. The conditioning bundle is derived generically from
+		// descriptor data — no example-specific branch exists (AC-A1-R-7).
+		members := make([]generation.PerspectiveCarriage, 0, len(cfg.perspectiveSet))
+		prioritisation := make([]gen.RecordReference, 0, len(corpus))
+		seenRefs := make(map[string]bool, len(corpus))
+		addRef := func(ref gen.RecordReference) {
+			key := ref.TargetClass + "\x00" + ref.Identifier
+			if seenRefs[key] {
+				return
+			}
+			seenRefs[key] = true
+			prioritisation = append(prioritisation, ref)
+		}
+		for i, name := range cfg.perspectiveSet {
+			binding := desc.PerspectiveBindings[name]
+			var weight float64
+			if i < len(cfg.perspectiveWeights) {
+				weight = cfg.perspectiveWeights[i]
+			}
+			members = append(members, generation.PerspectiveCarriage{
+				Name:        name,
+				Explanation: binding.Explanation,
+				Weight:      weight,
+			})
+			for _, id := range binding.Evidence {
+				addRef(gen.RecordReference{
+					TargetClass: "FA-ASSERTION",
+					Identifier:  "asrt-lrv-" + strings.ToLower(id),
+				})
+			}
+		}
+		for _, ref := range corpus {
+			addRef(ref)
+		}
+		conditioning = &generation.Conditioning{
+			PerspectiveSet:         members,
+			ConflictStrategy:       cfg.conflictStrategy,
+			LensChain:              lensIDs,
+			ReasoningQuestion:      aim,
+			EvidencePrioritisation: prioritisation,
+			ConfidenceFamilies:     families,
+		}
+	}
+	// — LV-1 lens vocabulary carriage (RL-1) and LV-2 lens conditioning
+	// carriage (RL-2): the declared vocabulary and declared conditioning
+	// surface of each lens in the declared chain resolve at binding time
+	// through the runtime (lens.ResolveVocabulary / lens.ResolveConditioning —
+	// runtime placement D-L1) and enter generation as actual conditioning
+	// inputs, mirroring the PC-02 PI-1..PI-5 posture. A chain of lenses
+	// without declared vocabulary resolves an empty carriage on both surfaces:
+	// the conditioned derivation stays byte-identical to every recorded
+	// conditioned run (RL1 §11). Unconditioned runs carry no carriage.
+	//
+	// The loaded lens records are resolved whenever a lens chain is declared
+	// (read-only) so the chain of record can be carried into the Understanding
+	// Event below — closing the LC-5 gap of record (WithLensChain ratified but
+	// never invoked). This wiring fires for ANY run with a declared non-empty
+	// lens chain, so conditioned-lens arms' event digests change (expected);
+	// NoLens arms carry no chain and stay byte-identical.
+	loadedLenses := make([]*lens.Loaded, 0, len(lensIDs))
+	for _, id := range lensIDs {
+		l, err := lens.Load(provider, id)
+		if err != nil {
+			return fmt.Errorf("load lens %s: %w", id, err)
+		}
+		loadedLenses = append(loadedLenses, l)
+	}
+	if conditioning != nil && len(loadedLenses) > 0 {
+		vocab, err := lens.ResolveVocabulary(loadedLenses)
+		if err != nil {
+			return fmt.Errorf("resolve lens vocabulary: %w", err)
+		}
+		conditioning.LensVocabularies = vocab
+		lcond, err := lens.ResolveConditioning(loadedLenses)
+		if err != nil {
+			return fmt.Errorf("resolve lens conditioning: %w", err)
+		}
+		conditioning.LensConditionings = lcond
 	}
 	ws, err := perspective.FormInitialWorkingSet(exec, inv, corpus)
 	if err != nil {
@@ -972,6 +1198,26 @@ func run(cfg runConfig) error {
 	evt, err = understandingevent.WithDrivingPerspective(evt, &gen.RecordReference{TargetClass: "FA-PERSPECTIVE", Identifier: perspectiveID})
 	if err != nil {
 		return fmt.Errorf("carry driving perspective: %w", err)
+	}
+	// — LC-5 closure (RL-2): a declared non-empty lens chain is carried into
+	// the Understanding Event through the ratified WithLensChain constructor
+	// before completion — the applied-lens chain of record is carried as
+	// provenance, never implied. Serial is the declared flow type of every
+	// harness execution of record.
+	if len(loadedLenses) > 0 {
+		lensEntries := make([]understandingevent.LensEntry, 0, len(loadedLenses))
+		for i, id := range lensIDs {
+			lensEntries = append(lensEntries, understandingevent.LensEntry{
+				Lens:     id,
+				Version:  loadedLenses[i].Record.Version,
+				Position: i,
+				FlowType: "Serial",
+			})
+		}
+		evt, err = understandingevent.WithLensChain(evt, lensEntries)
+		if err != nil {
+			return fmt.Errorf("carry lens chain: %w", err)
+		}
 	}
 	evt, err = generation.CarryGoal(evt, g)
 	if err != nil {
@@ -1132,17 +1378,44 @@ func run(cfg runConfig) error {
 		records = append(records, journal.InputArtefact{Class: "FA-LENS", Identifier: id, Role: "Lens Chain Entry"})
 	}
 	if conditioning != nil {
-		// — PC-02 conditioning carriage (AC-PCX-1..3): PI-1, PI-3 and PI-5 are
-		// disclosed at the journal input surface as conditioning records;
-		// PI-2 rides the lens-chain entries above. Unconditioned runs append
-		// none of these — their journals remain byte-identical to every
-		// recorded run.
-		records = append(records,
-			journal.InputArtefact{Class: "Declared Perspective", Identifier: cfg.perspectiveName, Role: "Perspective Conditioning (PI-1)"},
-			journal.InputArtefact{Class: "Reasoning Question", Identifier: aim, Role: "Perspective Conditioning (PI-3)"},
-		)
-		if conditioning.PerspectiveExplanation != "" {
-			records = append(records, journal.InputArtefact{Class: "Perspective Explanation", Identifier: cfg.perspectiveName, Role: "Perspective Conditioning (PI-5): " + conditioning.PerspectiveExplanation})
+		if cfg.perspectiveName != "" {
+			// — PC-02 conditioning carriage (AC-PCX-1..3): PI-1, PI-3 and PI-5 are
+			// disclosed at the journal input surface as conditioning records;
+			// PI-2 rides the lens-chain entries above. Unconditioned runs append
+			// none of these — their journals remain byte-identical to every
+			// recorded run.
+			records = append(records,
+				journal.InputArtefact{Class: "Declared Perspective", Identifier: cfg.perspectiveName, Role: "Perspective Conditioning (PI-1)"},
+				journal.InputArtefact{Class: "Reasoning Question", Identifier: aim, Role: "Perspective Conditioning (PI-3)"},
+			)
+			if conditioning.PerspectiveExplanation != "" {
+				records = append(records, journal.InputArtefact{Class: "Perspective Explanation", Identifier: cfg.perspectiveName, Role: "Perspective Conditioning (PI-5): " + conditioning.PerspectiveExplanation})
+			}
+		} else if len(conditioning.PerspectiveSet) > 0 {
+			// — MPV-RL-1 multi-perspective carriage (MPV-1/MPV-2): the declared
+			// perspective set — every member, its declared weight and explanation
+			// — and the declared conflict strategy are disclosed at the journal
+			// input surface, so attribution of record is explainable from the
+			// journal alone (AC-MPV-RL-10; AC-RL-5 posture carried forward).
+			records = append(records, journal.InputArtefact{Class: "Reasoning Question", Identifier: aim, Role: "Perspective Conditioning (PI-3)"})
+			for i, m := range conditioning.PerspectiveSet {
+				role := fmt.Sprintf("Multi-Perspective Conditioning (MPV-1, member %d of %d)", i+1, len(conditioning.PerspectiveSet))
+				if m.Weight > 0 {
+					role += " weight " + strconv.FormatFloat(m.Weight, 'f', -1, 64)
+				}
+				if m.Explanation != "" {
+					role += ": " + m.Explanation
+				}
+				records = append(records, journal.InputArtefact{Class: "Declared Perspective Set Member", Identifier: m.Name, Role: role})
+			}
+			records = append(records, journal.InputArtefact{Class: "Conflict Strategy", Identifier: conditioning.ConflictStrategy, Role: "Multi-Perspective Conditioning (MPV-2): " + generation.ConflictStrategyPosture(conditioning.ConflictStrategy)})
+		}
+		// — LV-1 carriage disclosure (RL-1): each vocabulary-carrying lens in
+		// the declared chain is disclosed with its declared terms. Conditioned
+		// runs without declared vocabulary append none of these — their
+		// journals remain byte-identical to every recorded run.
+		for _, v := range conditioning.LensVocabularies {
+			records = append(records, journal.InputArtefact{Class: "Lens Vocabulary", Identifier: v.LensID, Role: "Lens Vocabulary Conditioning (LV-1): " + strings.Join(v.Terms, ", ")})
 		}
 	}
 	corpusRole := "Corpus Assertion"
@@ -1357,9 +1630,76 @@ func craftPerspective(provider store.Store, id string, lensIDs []string) error {
 	return nil
 }
 
+// lensVocabularyTerms is the declared harness vocabulary table (RL1-D3;
+// D-L3 posture: the harness declares the records, the runtime owns the
+// semantics — lens.ResolveVocabulary in internal/lens). Each canonical lens
+// id declared here carries its declared vocabulary term set on the persisted
+// FA-LENS record as Vocabulary references typed to
+// lens.VocabularyTermTargetClass. Any lens id not declared here keeps the
+// ratified INT-7 configuration with no declared vocabulary — the structural
+// posture of every recorded lens run is preserved byte-identically (RL1 §11
+// architecture protection).
+var lensVocabularyTerms = map[string][]string{
+	"lens-governance":   {"authority", "stewardship", "approval", "challenge", "review", "lineage"},
+	"lens-operational":  {"recovery", "availability", "restart", "failure", "observability"},
+	"lens-recovery":     {"recovery", "restoration", "replay", "continuity", "detection"},
+	"lens-forensic":     {"evidence", "provenance", "lineage", "attribution", "replay"},
+	"lens-preservation": {"archive", "snapshot", "retention", "recovery", "continuity"},
+	"lens-discovery":    {"traversal", "collection", "navigation", "discovery", "path"},
+	"lens-lattice":      {"assertion", "lifecycle", "provenance", "collection", "knowledge"},
+	"lens-synaptic":     {"supports", "contradicts", "corroborates", "challenges", "derived-from"},
+	"lens-relationship": {"supports", "contradicts", "corroborates", "challenges", "derived-from"},
+	"lens-pathfinder":   {"traversal", "session", "navigation", "discovery", "path"},
+	"lens-synthesis":    {"perspective", "understanding", "reasoning", "interpretation"},
+	"lens-iceberg":      {"snapshot", "archive", "rehydration", "recovery", "preservation"},
+	"lens-registry":     {"registration", "definition", "record", "catalogue", "identity"},
+
+	// RL2-P4 canonical real-world lens corpus (LLV-1..LLV-5; ADDENDUM-01 §5):
+	// declared harness vocabulary extensions only — the same record-declaration
+	// posture as the lens families above; runtime semantics remain in
+	// internal/lens and are untouched. Term sets are grounded in the canonical
+	// example documents of record (LEN-R1..LEN-R5 focus lists).
+	"lens-economic":       {"trade", "employment", "productivity", "market", "growth"},
+	"lens-historical":     {"empire", "timeline", "evolution", "continuity", "heritage"},
+	"lens-cultural":       {"identity", "art", "language", "community", "meaning"},
+	"lens-scientific":     {"measurement", "evidence", "system", "hypothesis", "observation"},
+	"lens-commercial":     {"timber", "resource", "yield", "harvest", "value"},
+	"lens-conservation":   {"habitat", "protection", "biodiversity", "reserve", "species"},
+	"lens-indigenous":     {"ancestral", "territory", "custom", "land", "inheritance"},
+	"lens-recreational":   {"access", "leisure", "public", "amenity", "trail"},
+	"lens-engineering":    {"infrastructure", "control", "flow", "structure", "management"},
+	"lens-ecological":     {"ecosystem", "species", "living", "environment", "biodiversity"},
+	"lens-risk":           {"hazard", "flood", "exposure", "mitigation", "safety"},
+	"lens-clinical":       {"treatment", "outcome", "care", "diagnosis", "safety"},
+	"lens-financial":      {"cost", "efficiency", "utilisation", "budget", "funding"},
+	"lens-patient":        {"experience", "trust", "dignity", "access", "safety"},
+	"lens-policy":         {"regulation", "decision", "mandate", "compliance", "target"},
+	"lens-infrastructure": {"adaptation", "asset", "resilience", "capacity", "planning"},
+	"lens-insurance":      {"premium", "liability", "coverage", "underwriting", "claim"},
+
+	// LENS-VALIDATION-02 conflict/composition corpus lenses (ADDENDUM-01 §8:
+	// Preservation vs Evolution, Safety vs Performance; composition corpus
+	// Preservation + Evolution). Declared harness vocabulary extensions only —
+	// the same record-declaration posture as the lens families above; runtime
+	// semantics remain in internal/lens and are untouched. Term sets are
+	// grounded in the mandated conflict/composition pairs of record
+	// (LEN-F1/F2 tension postures) and completed, verified (go test ./...)
+	// and recorded BEFORE any LV-02 live evidence was captured (G-11).
+	"lens-evolution":   {"revision", "supersession", "version", "evolution", "transition"},
+	"lens-safety":      {"hazard", "protection", "precaution", "containment", "margin"},
+	"lens-performance": {"throughput", "latency", "capacity", "efficiency", "optimisation"},
+}
+
 // craftLens persists one declared lens record (elevate posture — the
 // validated INT-7 reference configuration) through the admission path.
+// RL-1 (LV-1): a lens id declared in lensVocabularyTerms additionally
+// carries its declared vocabulary term set; ids outside the table keep the
+// recorded no-vocabulary posture byte-identically (RL1 §11).
 func craftLens(provider store.Store, id string) error {
+	vocabRefs := make([]gen.RecordReference, 0)
+	for _, term := range lensVocabularyTerms[id] {
+		vocabRefs = append(vocabRefs, gen.RecordReference{TargetClass: lens.VocabularyTermTargetClass, Identifier: term})
+	}
 	l := gen.Lens{
 		Id:      id,
 		Version: "v1",
@@ -1374,6 +1714,7 @@ func craftLens(provider store.Store, id string) error {
 		},
 		GovernanceRules: map[string]any{"note": "Governance Rules"},
 		Scope:           map[string]any{"note": "Scope"},
+		Vocabulary:      vocabRefs,
 		Lifecycle:       "Active",
 		Lineage:         map[string]any{},
 		Metadata:        map[string]any{},

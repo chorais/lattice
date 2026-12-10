@@ -1,0 +1,67 @@
+id: EX-RL3-CON-OP
+schema_version: 1
+title: Lens Conflict Corpus - Operational Isolated Arm
+domain: knowledge
+category: lens-conflict
+purpose: >
+  Operational-isolated arm of the RL3-D2 conflict corpus: the single-lens baseline posture of lens-operational over the contested corpus. Deterministic prediction of record: the contested record notices under lens-operational:restart|failure (two declared stems); the operational-family record notices under lens-operational:availability|observability; governance-family and neutral records disclose absence.
+questions:
+  - What does the declared estate establish about the governance, operational and preservation posture of the recorded knowledge?
+perspectives:
+  - lens-observer
+lenses:
+  - lens-operational
+evidence:
+  - id: APPROVAL-RESTART-FAILURE-01
+    source: contested record
+    confidence_family: Professional-Consensus
+    content: >
+      Contested record: admission of this record requires a declared authority
+      approval, and the record also records restart behaviour after a failure.
+      Governance and operational priorities apply to the same record.
+  - id: STEWARDSHIP-LINEAGE-01
+    source: governance record
+    confidence_family: Professional-Consensus
+    content: >
+      Governance record: stewardship of each record is attributed from
+      authorship through custody; the lineage chain from origin to current
+      steward is preserved and never rewritten.
+  - id: AVAILABILITY-OBSERVABILITY-01
+    source: operations record
+    confidence_family: Measured
+    content: >
+      Operations record: availability of the estate is measured across
+      restart events; observability surfaces expose the operational state
+      without hiding failures.
+  - id: REVIEW-RECOVERY-01
+    source: contested record
+    confidence_family: Modelled
+    content: >
+      Contested tie record: the record is subject to a governance review and
+      to an operational recovery procedure; each family declares exactly one
+      vocabulary stem against it.
+  - id: NEUTRAL-CON-01
+    source: reference record
+    confidence_family: Testimonial
+    content: >
+      Reference record: this record declares no special classification; it
+      exists so that the declared posture of every lens toward an unmatched
+      item remains visible rather than silent.
+expected:
+  contradictions_visible: false
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: knowledge
+secondary_domain: governance
+risk_class: medium
+validation_class: golden
+perspective_bindings:
+  lens-observer:
+    explanation: >
+      The lens-observer perspective holds no truth model of its own: it
+      observes the declared estate exactly as admitted, carries every record
+      in declared order and records what each declared lens causes it to
+      notice. It asserts no identity, no cause and no reconciliation; the
+      divergence between lens executions over this identical corpus is the
+      demonstration of record, not a defect to be resolved.
+    evidence: [APPROVAL-RESTART-FAILURE-01, STEWARDSHIP-LINEAGE-01, AVAILABILITY-OBSERVABILITY-01, REVIEW-RECOVERY-01, NEUTRAL-CON-01]

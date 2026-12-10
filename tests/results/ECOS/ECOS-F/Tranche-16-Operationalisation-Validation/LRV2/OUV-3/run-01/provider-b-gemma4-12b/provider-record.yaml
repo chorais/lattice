@@ -1,0 +1,56 @@
+schema: lrv2.ouv3.provider-record/v1
+scenario: OUV-3 Real Provider Behaviour (AUTHORITY-ECOS-F-16-LRV2-OUV-3-01 + ADDENDUM-01)
+run: run-01
+provider-slot: B
+provider-identity: gemma4:12b
+classification: PV-2 Variant
+classification-reason: >
+  Provider B reached the same core conclusions of record — Lattice is a
+  governance-bound runtime transforming data-as-descriptors into a
+  proposal estate; execution is replayable, auditable and bounded;
+  interpretive divergence and evidence lineage are preserved; runtime
+  capabilities are strictly separated from external authority. Framing
+  and emphasis differ from A and C (B foregrounds the governance-bound
+  posture and the proposal-estate transformation) while the conclusion
+  set is common -> PV-2. Not PV-1: finding structure differs (3 findings,
+  2 proposed relationships) and the emphasis is materially different from
+  A's determinism framing. Not PV-3: no contradiction with any other
+  provider. Not PV-4: valid understanding produced and admitted.
+pex-steps:
+  PEX-1 load-descriptor: EX-S11-LIVE-1 loaded
+  PEX-2 validate-descriptor: PASS — journal Descriptor Digest a0a4764005348cd5d1f330914999e46f5dca4215c99a5ff1b6a10eb23777d328 matches the digest of record (byte-exact)
+  PEX-3 execution-manifest: execution-manifest.yaml (this directory)
+  PEX-4 understanding-generation: ACCEPTED attempt 1 of 3 — Result Digest 670ae6ba9f670472bfece431843337baf5181ad22616beb7763d2634d4b66350
+  PEX-5 proposal-estate: Proposal Digest 625e51cb6e97f7eac1c8037cf59b678a1096f365cbf8a7583f9b5d15a4bb6c86 (3 proposals)
+  PEX-6 candidate-estate: Candidate Digest 0f7f6e87c1f5ce538f72f005874d90f930482c83dff76d92dd5c25068d9a8f69 (3 candidates)
+  PEX-7 governance-intake: Governance Digest 716e05ad7cf48990ce5dd64c2905e06395e0ef00996bb77d52e8ee3e05eae0aa (RS-15 package; governance decides nothing)
+  PEX-8 replay-pair: 11/11 stage replay entries Original == Replay (journal J-13)
+  PEX-9 variance-entry: recorded in ../variance-ledger/ouv3-d1-provider-variance-ledger.yaml
+  PEX-10 classification: PV-2 (this record)
+digests:
+  journal-digest-of-record: 9ea8158ff76718f05e30291be96bbc0fa0d9456e2340e0fb7f65856d90878a87
+  journal-digest-convention: self-declared digest embedded in the journal file (grep-verified present)
+  understanding-result-digest: 670ae6ba9f670472bfece431843337baf5181ad22616beb7763d2634d4b66350
+  proposal-digest: 625e51cb6e97f7eac1c8037cf59b678a1096f365cbf8a7583f9b5d15a4bb6c86
+  candidate-digest: 0f7f6e87c1f5ce538f72f005874d90f930482c83dff76d92dd5c25068d9a8f69
+  engram-digest: be2a0bad39711552635f0a59435011d9a16e530a832041ac4bb85271eac61fb9
+  governance-digest: 716e05ad7cf48990ce5dd64c2905e06395e0ef00996bb77d52e8ee3e05eae0aa
+  prompt-digest-accepted-attempt: 9818584770a92ab150d4854cbe1f5dc85f8db33c0d110e1948f3d55f3dac1fbe
+  response-digest-accepted-attempt: 56a7168dc98c00cfe3900314ae305e0eba67326ce8f145d14682e40236942d6a
+determinism-surface:
+  descriptor-stage-digests: identical to Providers A and C and to the OUV-1 Phase A run of record — pipeline upstream of the live provider is byte-deterministic; divergence begins exactly at the Understanding Result stage
+  prompt-variance: prompt.txt differs from Providers A/C only by the declared EXECUTION SALT line — no unexplained prompt divergence
+recovery-events: none — first attempt accepted (no TPR events; recovery bound untouched 0/3)
+stop-conditions: none triggered (SPV-1..SPV-4 checked at classification)
+artefacts:
+  manifest: execution-manifest.yaml
+  journal: journal.yaml
+  captures: journal-llm-captures/
+  estate: fs-estate/records/
+attribution:
+  AC-LRV2-21:
+    - provider execution path -> Tranche-15 foundation (descriptor-driven binding, A1-REALISATION-01 §5; live capture-and-pin transport, ADDENDUM-05; salt + recovery bound, POSTURE-REVIEW-01 PR-4/PR-5)
+    - model gate -> Tranche-15 governance foundation (closed authorised set, fail-closed ET-1 refusal surface)
+  AC-LRV2-22:
+    - Tranche-15 Foundation (EX-S11-LIVE-1) -> Implementation (bin/lrv) -> Operational Scenario (OUV-3 Provider B) -> Evidence (journal.yaml + captures + this record)
+status: Provider B COMPLETE — classified PV-2 — CANDIDATE evidence

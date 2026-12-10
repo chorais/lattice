@@ -107,6 +107,16 @@ type DerivedAssertionCandidate struct {
 	// classification, never a confidence value, never a governance surface
 	// (ADDENDUM-02 §6). Optional-means-optional: absent remains absent.
 	ConfidenceFamily string
+	// LensConditioningDigest is LV-2 (RL-2): the canonical digest of the
+	// declared lens conditioning carriage of the generating execution —
+	// carried verbatim as a conditioning provenance pin, never a governance
+	// surface. Optional-means-optional: absent remains absent.
+	LensConditioningDigest string
+	// PerspectiveSetDigest is MPV-RL-1: the canonical digest of the declared
+	// perspective set and conflict strategy of the generating execution —
+	// carried verbatim as a conditioning provenance pin, never a governance
+	// surface. Optional-means-optional: absent remains absent.
+	PerspectiveSetDigest string
 	// Lineage is the mandatory provenance-grade lineage (CI-2).
 	Lineage CandidateLineage
 	// ResultDigest / GoalDigest / StrategyDigest / WorkingSetDigest pin the
@@ -167,6 +177,15 @@ func (c *DerivedAssertionCandidate) Carriage() map[string]any {
 	// (ADDENDUM-02 §6).
 	if c.ConfidenceFamily != "" {
 		carriage["Confidence Family"] = c.ConfidenceFamily
+	}
+	// RL-2 (LV-2): the lens conditioning digest is disclosed only when
+	// carried — the unconditioned and vocabulary-only carriages of record are
+	// unchanged (no invariant shift; RL1 §11 protection).
+	if c.LensConditioningDigest != "" {
+		carriage["Lens Conditioning Digest"] = c.LensConditioningDigest
+	}
+	if c.PerspectiveSetDigest != "" {
+		carriage["Perspective Set Digest"] = c.PerspectiveSetDigest
 	}
 	return carriage
 }
@@ -364,6 +383,8 @@ func GenerateCandidates(strategy *ResolvedStrategy, x *ProviderExecution, estate
 			Status:                           p.StatusRecommendation,
 			ProducerConfidenceRecommendation: p.ProducerConfidenceRecommendation,
 			ConfidenceFamily:                 p.ConfidenceFamily,
+			LensConditioningDigest:           p.LensConditioningDigest,
+			PerspectiveSetDigest:             p.PerspectiveSetDigest,
 			Lineage: CandidateLineage{
 				UnderstandingEvent: event.Id,
 				ProducedBy:         p.ExecutedBy,
@@ -432,6 +453,15 @@ func candidateDigest(c *DerivedAssertionCandidate) string {
 	// recorded run (no invariant shift; ADDENDUM-02 §6).
 	if c.ConfidenceFamily != "" {
 		writeDigestLine(h, "confidence-family", c.ConfidenceFamily)
+	}
+	// RL-2 (LV-2): the lens conditioning digest enters the candidate digest
+	// only when present — the unconditioned and vocabulary-only postures of
+	// record digest byte-identically (no invariant shift; RL1 §11 protection).
+	if c.LensConditioningDigest != "" {
+		writeDigestLine(h, "lens-conditioning-digest", c.LensConditioningDigest)
+	}
+	if c.PerspectiveSetDigest != "" {
+		writeDigestLine(h, "perspective-set-digest", c.PerspectiveSetDigest)
 	}
 	writeDigestLine(h, "understanding-event", c.Lineage.UnderstandingEvent)
 	writeDigestLine(h, "produced-by", c.Lineage.ProducedBy)

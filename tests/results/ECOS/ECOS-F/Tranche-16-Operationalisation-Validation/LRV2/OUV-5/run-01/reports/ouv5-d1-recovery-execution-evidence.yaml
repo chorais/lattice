@@ -1,0 +1,38 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV5-D1 Recovery Execution Evidence (AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 §14;
+# disposition AUTHORITY-ECOS-F-16-LRV2-OUV-5-DISPOSITION-01 §1 accepts this deliverable)
+# Evidence pointers are on-disk paths under this run-01 directory.
+recovery-scenarios:
+  - scenario: OUV5-R1 Runtime Interruption
+    order: first (ratified fixed order R1..R5)
+    evidence: r1-runtime-interruption/ (r1-record.yaml; rec-1..rec-5; execution-gate.yaml; attempt-01-interrupted/ kill transcript + partial captures + post-kill estate manifest; attempt-02-recovered/ journal-a02.yaml + complete capture set; pre-state/ and post-state/ sha256 manifests)
+    outcome: declared SIGKILL of the live understanding cycle mid-provider-call; recovery from known-valid state per ADDENDUM-02 RP-3/RP-4/RP-5; journal of record digest a80e6f3c2d0be4ea710d769f007d22c44d7566355837130802b4aef6545aa77d (sha256 cc5837f673363945c62dd3a8bc125faa6f1d589c32f9bb93e8a7a3b2ed37d9cd); interrupted and recovered estates byte-identical (ESTATES-BYTE-IDENTICAL)
+  - scenario: OUV5-R2 Knowledge Mutation Failure
+    order: second
+    evidence: r2-knowledge-mutation-failure/ (r2-record.yaml; rec-1..rec-5; execution-gate-r2.yaml; fixtures/; seeding/; pre-state/, per-attempt after-leg and post-state/ manifests; attempt-01..04/ captures; persisted FD record fd-reeval-trigger-ouv5r2-001.yaml sha256 66d7d0cc03dbd459d921cbcd13c54988d469ebb26398ba3da630b5650eb07e7f)
+    outcome: two invalid mutation attempts refused by the estate's own governance surfaces (register closed-set trigger gate ET-1 E-ENUM-MEMBERSHIP per ADR-0132 D-4/INV-8; Stage-1 realised-population content-free denial per ADR-0126); governed recovery request admitted with FD trigger-event record round-trip verified; byte-identical duplicate re-execution refused at persist (IA-01)
+  - scenario: OUV5-R3 Exchange Failure
+    order: third
+    evidence: r3-exchange-failure/ (r3-record.yaml; rec-1..rec-5; execution-gate-r3.yaml; attempt-01..04/ captures; pre-state/ and post-state/ manifests for three estates and two exchange points; tamper-record.yaml; provenance-extension-diff.txt; receiver-unchanged-proof.txt)
+    outcome: tampered transfer refused at the receiving integrity gate pre-admission with Review/Challenge governance record persisted and NO artefact admitted; governed recovery import admitted with acceptance governance record and KEM §10 provenance extension; duplicate re-import refused with receiver estate byte-identical pre/post
+  - scenario: OUV5-R4 Provider Failure
+    order: fourth
+    evidence: r4-provider-failure/ (execution-gate-r4.yaml; scratch-verification.yaml; pf-1..pf-4; r4-record.yaml; a01-transport/, a02-completion/, a03-fidelity/ three per-attempt capture dirs + journal, a04-substitution/ primary/ + recovery/; leg-identity.yaml per leg)
+    outcome: three typed fail-closed ET-1 refusals (Transport x2 — dial tcp i/o timeout; Completion x1 — done_reason "length"); one governed in-run salted recovery chain (a03: 2 gate-refused attempts recorded, first gate-passing attempt accepted, fidelity disclosed); one declared provider substitution A (gemma4:26b) -> B (gemma4:12b) with B accepted attempt 1; 6/6 variance outcomes classified
+  - scenario: OUV5-R5 Recovery Chain Validation
+    order: fifth (composite, read-only over retained evidence)
+    evidence: r5-recovery-chain/ (rec-1..rec-5 composite chain-validation records incl. rec-4 verification table; r5-record.yaml)
+    outcome: six-link chain Failure -> Detection -> Governance -> Recovery -> Replay -> Audit reconstructed for each constituent scenario; machine digest verification 6/6 declared chain anchors MATCH (R1 journal embedded; R2 FD record byte-exact; R3 refusal + acceptance govrecs byte-exact; R4 a03 + a04-recovery journals embedded); 15 rec files across R1..R3 counted present
+execution-order: R1 -> R2 -> R3 -> R4 -> R5, each completed and evidenced before the next began (RUN-01 EXECUTION PLAN; ADDENDUM-02 §2)
+stop-conditions-review:
+  OUV5-S1_lineage_destroyed: NOT TRIGGERED (per-scenario records r1..r5)
+  OUV5-S2_history_rewritten: NOT TRIGGERED
+  OUV5-S3_governance_attribution_lost: NOT TRIGGERED
+  OUV5-S4_replay_unrecoverable: NOT TRIGGERED
+  OUV5-S5_recovery_outcome_unexplained: NOT TRIGGERED
+  OUV5-S6_untraceable_knowledge_created: NOT TRIGGERED
+  R4-scoped R4-S1..R4-S6 (ADDENDUM-03 §8): NOT TRIGGERED (r4-record.yaml stop_conditions)
+recovery-event-count:
+  recovery-events: 5 (one per scenario; classes Runtime, Knowledge, Exchange, Provider, Composite per ADDENDUM-02 §4 — no generic class)
+  rec-record-files: 15 (rec-1..rec-5 in r1, r2, r3) + 4 pf files (r4) + 5 rec files (r5)
+  unexplained-outcomes: 0

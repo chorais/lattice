@@ -1,0 +1,113 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Clinical record: a hospital is where diagnosis and treatment are organised around the patient's condition — triage, clinical pathways, ward staffing and care standards exist to bring expertise to the bedside within standards of clinical safety.",
+      "reference": {
+        "identifier": "asrt-lrv-hospital-clinical-care-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Financial record: a hospital is a budgeted institution — funding, cost per case, tariffs and margins determine what care can be resourced; every bed, staff post and treatment carries a measured cost against a payment.",
+      "reference": {
+        "identifier": "asrt-lrv-hospital-financial-budget-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Patient record: a hospital is what the person in the bed experiences — waiting, consent, dignity, family presence and being heard are the testimony of care as received, and complaints record where the institution fell short of the person's experience of it.",
+      "reference": {
+        "identifier": "asrt-lrv-hospital-patient-experience-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Reference record: this record declares no special classification; it exists so that the declared posture of every perspective-set member toward an unmatched item remains visible rather than silent.",
+      "reference": {
+        "identifier": "asrt-lrv-neutral-posture-01",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation of 'What is a hospital?' was conducted by synthesizing three distinct perspectives: clinical, financial, and patient. The clinical perspective defines the hospital as a site of organized expertise and safety; the financial perspective defines it as a budgeted institution of measured costs; and the patient perspective defines it as a lived experience of dignity and received care. These perspectives are held in visibility-based tension rather than reconciliation. The clinical-care record was prioritized first, followed by the financial-budget and patient-experience records. No single definition was selected as the winner, preserving the conflict between professional standards, fiscal sustainability, and individual lived experience.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        1,
+        2
+      ],
+      "ordinal": 0,
+      "statement": "A hospital is simultaneously a site of clinical expertise, a budgeted institution, and a site of lived patient experience."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "A hospital is defined by the organization of diagnosis and treatment around a patient's condition within safety standards.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Professional-Consensus"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        1
+      ],
+      "ordinal": 1,
+      "statement": "A hospital is a budgeted institution where every aspect of care is determined by cost against payment.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Measured"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 2,
+      "statement": "A hospital is the testimony of care as received by the person in the bed.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Testimonial"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The financial budget acts as the resourcing constraint for the clinical pathways.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    },
+    {
+      "object_evidence_ordinal": 2,
+      "ordinal": 1,
+      "statement": "The patient experience serves as the outcome metric for the clinical care provided.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    },
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 2,
+      "statement": "The financial accounting must not override the dignity of the patient experience.",
+      "subject_evidence_ordinal": 2,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the clinical definition of a hospital as a site of organized expertise.",
+    "Identify the financial definition of a hospital as a budgeted institution.",
+    "Identify the patient definition of a hospital as a lived experience of dignity.",
+    "Observe the tension where clinical safety and patient dignity compete with financial sustainability.",
+    "Apply the visibility conflict strategy to maintain all three definitions as concurrent truths."
+  ],
+  "schema_version": "ur-1",
+  "summary": "A hospital is a multi-dimensional institution defined by three concurrent but distinct perspectives: it is a clinical environment where expertise is organized around patient safety, a financial entity where every bed and treatment is a measured cost against a payment, and a lived experience where the quality of care is judged by the dignity and voice of the person in the bed. These definitions exist in a state of visible tension, where the clinical demand for care and the patient's need for dignity are constrained by the financial reality of the budget."
+}

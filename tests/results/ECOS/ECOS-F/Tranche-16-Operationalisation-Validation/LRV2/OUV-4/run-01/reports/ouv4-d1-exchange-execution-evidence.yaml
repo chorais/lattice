@@ -1,0 +1,21 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV4-D1 Exchange Execution Evidence (OUV-4-01 §8)
+exchange-legs:
+  - leg: M1 S1->S2 (xp-m1-s1-to-s2, agreement lrv2-ouv4-agreement-s1-to-s2)
+    records: [XCHG-001 asrt-s1-disease-micro accepted, XCHG-002 asrt-s1-sun-star accepted]
+    evidence: exchange-points/xp-m1-s1-to-s2/ ; scenarios/m1-positive-transfer.yaml
+  - leg: M2 tampered copy -> refusal-receiver (xp-m2-tampered)
+    records: [XCHG-001 accepted, XCHG-002 refused integrity]
+    evidence: scenarios/m2-integrity-failure.yaml
+  - leg: M3 composed refusal point -> refusal-receiver (xp-m3-gate-refusal)
+    records: [XCHG-001 refused gate FF-3/PR-1]
+    evidence: scenarios/m3-governance-refusal.yaml
+  - leg: M9 S2->S1 return (xp-m9-s2-to-s1, agreement lrv2-ouv4-agreement-s2-to-s1)
+    records: [XCHG-001/002 refused collision, XCHG-003 asrt-s2-antibiotics accepted, XCHG-004 asrt-s2-sun-fusion accepted]
+    evidence: scenarios/m9-bi-directional-stewardship.yaml
+outcome-counts:
+  tool-exports: 8 (2 M1, 2 M2 clean export-of-record [never imported], 4 M9) plus 1 composed refusal artefact (M3, disclosed technique)
+  import-entries-offered: 9 (2 M1, 2 M2-tampered, 1 M3, 4 M9)
+  accepted-imports: 5 (2 M1, 1 M2, 2 M9)
+  refused-imports: 4 (1 integrity, 1 gate FF-3/PR-1, 2 collision)
+  unclassified: 0

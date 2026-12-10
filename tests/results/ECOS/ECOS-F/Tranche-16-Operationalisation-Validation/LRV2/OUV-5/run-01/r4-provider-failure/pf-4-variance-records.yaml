@@ -1,0 +1,97 @@
+# OUV5-R4 PF-4 Variance Records (run-01)
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-03 §3 PF-4
+# Executor record, write-once. Variance classes per the OUV-3 closed set
+# (Equivalent / Variant / Contradictory / Failure); no other class.
+schema: lrv2.ouv5.r4.pf4/v1
+scenario: OUV5-R4 Provider Failure
+run: LRV2/OUV-5/run-01
+variance_records:
+  - variance-identifier: PF4-R4-A01-PROVIDER-A-FAILURE
+    provider: Provider A (gemma4:26b)
+    expected-behaviour: valid understanding generation under the declared
+      salt (or a governed typed refusal if the provider cannot serve)
+    observed-behaviour: ET-1 Transport refusal — endpoint unreachable
+      (declared negative endpoint); no understanding produced
+    variance-class: Failure
+    disposition: FAILURE EVIDENCE retained write-once; fail-closed refusal
+      is the governed behaviour; no retry beyond bound, no repair
+  - variance-identifier: PF4-R4-A02-PROVIDER-A-COMPLETION
+    provider: Provider A (gemma4:26b)
+    expected-behaviour: completion signal "stop" on the structured-output
+      document
+    observed-behaviour: completion signal "length" at the declared 32-token
+      budget (eval_count 32) — the document cannot complete within the
+      budget; ET-1 Completion refusal
+    variance-class: Failure
+    disposition: FAILURE EVIDENCE retained write-once; disclosed failure,
+      never repaired (PR-3; TD-PR-3)
+  - variance-identifier: PF4-R4-A03-GATE-REFUSED-ATTEMPTS
+    provider: Provider A (gemma4:26b)
+    expected-behaviour: quote fidelity within the gate threshold on
+      descriptor-declared quotations
+    observed-behaviour: attempts 1 and 2 returned documents with
+      substituted-class fidelity defects (Substituted=3 and Substituted=2
+      respectively); the quote-fidelity gate refused both mechanically;
+      no valid understanding admitted on those attempts
+    variance-class: Failure (no valid admitted understanding on the
+      refused attempts — the provider outputs existed but were refused
+      pre-admission; the refusal is the outcome of record)
+    disposition: >
+      in-run recovery-loop events (PR-5): recorded attempts, salted retry,
+      not terminal provider failure; full fidelity counts disclosed in the
+      journal Provider Recovery surface
+  - variance-identifier: PF4-R4-A03-ACCEPTED-WITH-DISCLOSED-DEFECTS
+    provider: Provider A (gemma4:26b)
+    expected-behaviour: gate-passing fidelity on a bounded recovery attempt
+    observed-behaviour: attempt 3 accepted with Elided=3, Substituted=3 —
+      defects disclosed, never repaired (accepted-with-disclosed-defects)
+    variance-class: Variant (valid understanding produced with disclosed
+      fidelity defects; conclusion admitted; traceable end-to-end)
+    disposition: accepted as the governed final-attempt posture (PR-1);
+      defect disclosure carried in the journal of record
+  - variance-identifier: PF4-R4-A04-PROVIDER-SUBSTITUTION-A-TO-B
+    provider: Provider A (gemma4:26b) -> Provider B (gemma4:12b)
+    expected-behaviour: primary provider serves the understanding run
+    observed-behaviour: >
+      Provider A unreachable (Transport refusal, exit 1, no journal);
+      recovery run executed on Provider B gemma4:12b which accepted on
+      attempt 1 (Fidelity Fringe=5, shape Focused — no substituted-class
+      defects, no gate refusals)
+    variance-class: >
+      Variant (cross-provider: different provider produced an admitted
+      understanding for the same descriptor of record with a materially
+      different fidelity profile; difference traceable and explainable)
+    disposition: >
+      SUBSTITUTION VISIBLE AND GOVERNED — the A->B change is declared in
+      the execution gate substitution_disclosure, both leg identities, the
+      journals and this record; substitution is an executor-side governed
+      run pair (frozen machinery resolves the model once per run, BR-2 —
+      disclosed posture, never silently adopted); steward unchanged;
+      lineage continuous via the shared descriptor digest of record
+      (EX-S11-LIVE-1, canonical digest a0a4764005348cd5d1f330914999e46f5dc
+      a4215c99a5ff1b6a10eb23777d328)
+  - variance-identifier: PF4-R4-CROSS-PROVIDER-FIDELITY-COMPARABILITY
+    provider: Provider A (gemma4:26b) vs Provider B (gemma4:12b)
+    expected-behaviour: n/a (observational record)
+    observed-behaviour: >
+      Provider A on this descriptor induced substituted-class fidelity
+      defects (gate-refused x2 in a03) while Provider B produced only
+      Fringe-class defects on its first attempt (Fringe=5, admitted);
+      both providers produced shape Focused documents over the same
+      declared evidence estate — the variance is in fidelity profile, not
+      in document structure
+    variance-class: Variant
+    disposition: >
+      observed and explained — consistent with the OUV-3 run-01 provider
+      variance ledger posture (Provider A carried the in-family
+      substituted-class precedent; Provider B was the compliant provider);
+      diversity is evidence, not defect (OUV-3 core principle, carried
+      forward)
+variance_summary:
+  outcomes-classified: 6 of 6 (100% — TD-LRV2-31 posture; TD-LRV2-14/18
+    closed-set discipline carried forward)
+  substitutions-visible: 1 of 1 (100% — TD-LRV2-32 posture)
+  no-provider-becomes-authority: >
+    both providers remain governed inputs behind the same gates, salts,
+    fidelity gate and write-once evidence discipline (AC-LRV2-36 posture
+    carried forward)

@@ -1,0 +1,36 @@
+{
+"evidence": [
+{"ordinal": 0, "quote": "Contested record: admission of this record requires a declared authority approval, and the record also records restart behaviour after a failure. Governance and operational priorities apply to the same record.", "reference": {"identifier": "asrt-lrv-approval-restart-failure-01", "target_class": "FA-ASSERTION"}},
+{"ordinal": 1, "quote": "Governance record: stewardship of each record is attributed from authorship through custody; the lineage chain from origin to current steward is preserved and never rewritten.", "reference": {"identifier": "asrt-lrv-stewardship-lineage-01", "target_class": "FA-ASSERTION"}},
+{"ordinal": 2, "quote": "Operations record: availability of the estate is measured across restart events; observability surfaces expose the operational state without hiding failures.", "reference": {"identifier": "asrt-lrv-availability-observability-01", "target_class": "FA-ASSERTION"}},
+{"ordinal": 3, "quote": "Contested tie record: the record is subject to a governance review and to an operational recovery procedure; each family declares exactly one vocabulary stem against it.", "reference": {"identifier": "asrt-lrv-review-recovery-01", "target_class": "FA-ASSERTION"}},
+{"ordinal": 4, "quote": "Reference record: this record declares no special classification; it exists so that the declared posture of every lens toward an unmatched item remains visible rather than silent.", "reference": {"identifier": "asrt-lrv-neutral-con-01", "target_class": "FA-ASSERTION"}}
+],
+"explanation": "The interpretation focused on the dual-lens posture of governance and operations as established by the admitted records. The governance posture emphasizes authority, stewardship, and lineage preservation, while the operational posture focuses on availability, observability, and recovery. The records indicate a deliberate overlap where governance and operational priorities are co-located on specific records. No reconciliation between these lenses was performed, as per the lens-observer perspective.",
+"findings": [
+{"class": "Structural", "evidence_ordinals": [0, 3], "ordinal": 0, "statement": "Governance and operational priorities are explicitly co-located on contested records."},
+{"class": "Procedural", "evidence_ordinals": [1], "ordinal": 1, "statement": "Stewardship lineage is preserved as an immutable chain from authorship to custody."},
+{"class": "Procedural", "evidence_ordinals": [2], "ordinal": 2, "statement": "Operational state is exposed through observability surfaces that do not hide failures."}
+],
+"proposed_assertions": [
+{"class": "Primary", "evidence_ordinals": [0], "ordinal": 0, "statement": "Governance authority is a prerequisite for the admission of records containing operational restart data.", "status_recommendation": "Adopt"},
+{"class": "Primary", "evidence_ordinals": [1], "ordinal": 1, "statement": "The preservation posture requires an immutable lineage chain for every record.", "status_recommendation": "Adopt"},
+{"class": "Supporting", "evidence_ordinals": [2], "ordinal": 2, "statement": "Availability is a measurable metric tied to restart events.", "status_recommendation": "Adopt"}
+],
+"proposed_relationships": [
+{"object_evidence_ordinal": 0, "ordinal": 0, "statement": "The record in entry 0 demonstrates the intersection of governance and operations.", "subject_evidence_ordinal": 3, "type": "Supports"},
+{"object_evidence_ordinal": 1, "ordinal": 1, "statement": "The lineage preservation in entry 1 supports the governance posture.", "subject_evidence_ordinal": 4, "type": "Supports"}
+],
+"reasoning_trace": [
+"Identify the governance lens concepts: authority, stewardship, approval, challenge, review, lineage.",
+"Identify the operational lens concepts: recovery, availability, restart, failure, observability.",
+"Analyze record 0 to identify the overlap of governance (authority, approval) and operations (restart, failure).",
+"Analyze record 1 to establish the preservation posture (stewardship, lineage).",
+"Analyze record 2 to establish the operational posture (availability, observability).",
+"Analyze record 3 to identify the tie between governance (review) and operations (recovery).",
+"Analyze record 4 to confirm the visibility of the lens posture.",
+"Synthesize the findings into a posture of co-located governance and operational oversight."
+],
+"schema_version": "ur-1",
+"summary": "The declared estate establishes a governance and operational posture where preservation is rooted in an immutable lineage of stewardship, while operational integrity is maintained through transparent observability of failures and restart events. Notably, the estate does not isolate governance from operations; instead, it explicitly co-locates authority approvals with operational restart behaviors, suggesting a posture where governance oversight is integrated into the lifecycle of operational recovery."
+}

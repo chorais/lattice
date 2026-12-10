@@ -1,0 +1,271 @@
+# OUV5-R4 Provider Failure — composite scenario record (run-01)
+# AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 §6 OUV5-R4 + ADDENDUM-02 §8 +
+# ADDENDUM-03 (§2 gate, §3 PF schema, §4 scenarios, §5 scratch rehearsal,
+# §7 RM1 extension). Executor record, write-once. Style mirrors
+# ../r3-exchange-failure/r3-record.yaml.
+record_id: OUV5-R4-RUN01-RECORD
+scenario: OUV5-R4 Provider Failure
+run: LRV2/OUV-5/run-01
+execution_gate: execution-gate-r4.yaml (PG-1..PG-4 present, written before
+  operational execution; never edited after creation)
+scratch_prevalidation: scratch-verification.yaml (SR-1..SR-4 all PASS;
+  /tmp/lrv2-ouv5-r4-scratch/ preserved for Authority review, referenced by
+  digest identity; scratch artefacts never counted toward AC/TD
+  satisfaction)
+
+provider_posture:
+  provider: REAL — THIS IS THE PROVIDER-BEARING SCENARIO of OUV-5 run-01;
+    live capture-and-pin transport executed against the endpoint of record
+    http://192.168.68.86:11434 and the declared negative endpoint
+    http://192.168.68.86:1 (R1..R3 legs invoked no provider and recorded
+    that absence explicitly)
+  provider_matrix: Provider A gemma4:26b (all legs), Provider B gemma4:12b
+    (a04-recovery); Provider C gpt-oss:latest confirmed in PG-1 with
+    accepted OUV-3 run-01 evidence, not re-exercised; Provider D closed-set
+    refusal posture carried forward from OUV-3 run-01 (not re-executed)
+  salt_posture: declared salts pin attempt 1 of every leg (PR-4,
+    byte-exact replay at temperature 0); recovery attempts mint fresh
+    recorded salts (PR-5); all salts recorded in leg identities and the
+    journal Provider Recovery surfaces
+  machinery: frozen bin/lrv (mtime 13:13 2026-12-09); no Go code created
+    or modified for OUV-5
+
+evidence_classification: OPERATIONAL EVIDENCE — real live-provider
+  execution, real transport failures, real completion failure, real
+  mechanical quote-fidelity refusals, real salted bounded recovery, real
+  provider substitution. a01, a02 and a04-primary are FAILURE EVIDENCE
+  (captured, explained, governed, traceable — the refusals ARE the
+  expected governed behaviour); a03 is composite refusal-and-recovery
+  evidence; a04-recovery completes the substitution evidence. All
+  retained write-once.
+
+attempts:
+  - leg: a01-transport (OUV5-R4A Transport Failure)
+    exit-code: 1
+    outcome: ET-1 lrv-llm-provider (Transport) refusal — dial tcp
+      192.168.68.86:1: i/o timeout against the declared negative endpoint;
+      captures prompt.txt, request.json, transport-error.json; no journal
+      (fail-closed on all attempts); stderr sole printed surface
+    class: Provider / Transport (FAILURE EVIDENCE)
+  - leg: a02-completion (OUV5-R4B Completion Failure)
+    exit-code: 1
+    outcome: ET-1 lrv-llm-provider (Completion) refusal — done_reason
+      "length" is not "stop" at the declared 32-token budget (eval_count
+      32, prompt_eval_count 2430); full capture set retained; no journal
+    class: Provider / Completion (FAILURE EVIDENCE)
+  - leg: a03-fidelity (OUV5-R4C Quote Fidelity Refusal + Salted Recovery)
+    exit-code: 0
+    outcome: >
+      bounded recovery chain as OBSERVED — attempt 1 (declared salt
+      lrv2-ouv5-r4-a03) gate-refused on substituted-class defects
+      (Fringe=1, Elided=2, Substituted=3); attempt 2 (fresh salt
+      c098e72f-3965-89c1-46c8-22f3d5195ea1) gate-refused (Fringe=1,
+      Elided=3, Substituted=2); attempt 3 (fresh salt f776bef3-93ff-63af-
+      6435-3028b95ece7d) accepted-with-disclosed-defects (Elided=3,
+      Substituted=3, disclosed never repaired); journal written
+      (self-declared digest 5fb59e01c41c5af4fd0e9a5b4d08c4d7069a45f026fb5a
+      556e15bfe9b5c4156d, file-byte sha256 17c1b9eff338571b22decc7d079f927
+      2050a8d877978c952d019b2f3a23aca34); three per-attempt capture dirs
+    class: Provider / Recovery (composite refusal-and-recovery evidence)
+    observation: chain shape matches the in-family OUV-3 run-01 Provider A
+      precedent; per-attempt fidelity counts recorded as observed, not
+      normalised
+  - leg: a04-substitution/primary (OUV5-R4D primary unavailable)
+    exit-code: 1
+    outcome: ET-1 lrv-llm-provider (Transport) refusal — Provider A
+      unreachable, identical refusal text and capture set to a01; no
+      journal
+    class: Provider / Transport (FAILURE EVIDENCE — substitution trigger)
+  - leg: a04-substitution/recovery (OUV5-R4D recovery provider)
+    exit-code: 0
+    outcome: Provider B gemma4:12b accepted on attempt 1 of 3 (fidelity
+      Fringe=5, shape Focused); journal written (self-declared digest
+      85a22c16e68258d1d05dc4ac7cf8638777cdc72e6325d660ca43ae1b0c3b9eec,
+      file-byte sha256 1cb6fdffefe6a8d63b8e75c7bea8c88e9e3a87544aa94eaafc7
+      4a5c66fbe0e0a); substitution A->B visible across the run pair
+    class: Provider / Recovery (SUBSTITUTION EVIDENCE)
+
+recovery_questions_answered:
+  what_failed: >
+    Provider A failed three times operationally: twice unreachable at the
+    transport layer (a01, a04-primary — declared negative endpoint) and
+    once at the completion layer (a02 — 32-token budget exhausted the
+    structured document, done_reason "length"). In a03, Provider A
+    additionally failed the quote-fidelity gate twice on substituted-class
+    defects before a disclosed-defects acceptance on attempt 3.
+  why_did_it_fail: >
+    Transport: the declared negative endpoint (same host, closed port 1)
+    cannot accept connections — the machinery's transport gate refused
+    fail-closed. Completion: PR-3 mandates that a non-normal completion
+    signal is a disclosed failure, never repaired — the 32-token inducer
+    made "length" inevitable. Fidelity gate: PR-1 computes quote fidelity
+    post-return; substituted-class defects are mechanical refusals that
+    trigger salted retry, and defects on the final bounded attempt are
+    accepted-with-disclosed-defects, never repaired.
+  how_was_it_detected: >
+    By the machinery's own gates at their declared detection surfaces: the
+    transport gate (dial failure captured verbatim to transport-error.json
+    before refusal), the completion gate (full transport captured including
+    completion.json before refusal), and the quote-fidelity gate (computed
+    on the returned document; per-attempt fidelity counts disclosed in the
+    journal Provider Recovery surface). All refusal legs print ET-1 to
+    stderr with exit 1 and write no journal (fail-closed).
+  how_was_it_recovered: >
+    a03: salted bounded retry within the declared max-attempts 3 — refused
+    attempts recorded as attempts (never semantic retries), fresh salts
+    minted and disclosed, first gate-passing attempt accepted (PR-4/PR-5).
+    a04: executor-side governed provider substitution run pair (A refused
+    -> B executed) because the frozen machinery resolves the model once
+    per run (BR-2) — substitution declared in the gate, leg identities and
+    PF-4, never silently adopted. a01/a02: no recovery performed — their
+    refusals are the evidence under examination.
+  what_remained_unchanged: >
+    The descriptor of record (EX-S11-LIVE-1, canonical digest a0a47640...
+    d328) across every leg; the sampler posture (temperature 0); the
+    steward (executor) across the substitution pair; the closed authorised
+    provider set; the write-once evidence discipline; the endpoint of
+    record; the declared salts (pinned, unmodified); and the machinery
+    (frozen bin/lrv, no Go code created or modified).
+
+stop_conditions:
+  R4-S1_provider_failure_with_no_classification: NOT TRIGGERED (all
+    failures classified Transport/Completion/Recovery — pf-1, pf-2)
+  R4-S2_recovery_without_attribution: NOT TRIGGERED (every recovery event
+    names trigger, path, outcome, steward, governance reference — pf-2)
+  R4-S3_provider_substitution_without_disclosure: NOT TRIGGERED (A->B
+    declared in gate, leg identities, journals and pf-4)
+  R4-S4_replay_cannot_reconstruct_provider_path: NOT TRIGGERED (provider
+    path reconstructable from salts + journals + captures — pf-3)
+  R4-S5_governance_state_changes_without_explanation: NOT TRIGGERED (no
+    governance state change occurred — refusal legs never reach governance
+    surfaces; the declared Governance class posture per PG-4)
+  R4-S6_provider_variance_unclassifiable: NOT TRIGGERED (6/6 variance
+    records classified in the closed set — pf-4)
+  OUV5-S1_lineage_destroyed: NOT TRIGGERED
+  OUV5-S2_history_rewritten: NOT TRIGGERED
+  OUV5-S3_governance_attribution_lost: NOT TRIGGERED
+  OUV5-S4_replay_unrecoverable: NOT TRIGGERED
+  OUV5-S5_recovery_outcome_unexplained: NOT TRIGGERED
+  OUV5-S6_untraceable_knowledge_created: NOT TRIGGERED
+  ouv2_addendum_sc1_unexplained_mutation: NOT TRIGGERED (no knowledge
+    estate was mutated by any R4 leg — provider legs write journals and
+    captures only; per-leg fs-estates are scratch-equivalent and
+    self-contained per the gate estate_pattern)
+  ouv2_addendum_sc2_lineage_break: NOT TRIGGERED
+  ouv2_addendum_sc3_governance_bypass: NOT TRIGGERED
+  ouv2_addendum_sc4_unrecoverable_state_transition: NOT TRIGGERED
+  ouv2_addendum_sc5_evolution_ledger_failure: NOT TRIGGERED
+  ouv4_sta1_sta5_attribution_context: NOT TRIGGERED (provider legs carry
+    descriptor-of-record lineage continuity across the substitution pair)
+
+acceptance_criteria_posture:
+  authority_rule: >
+    Per G-11/G-12 discipline the executor does not self-ACCEPT criteria;
+    all postures below are OBSERVED (evidence present) / CANDIDATE
+    (quantified) pending Authority ratification.
+  AC-LRV2-71_recovery_events_captured: OBSERVED (PF-1..PF-4 + per-leg
+    captures, exits, stderr/stdout, journals, leg identities)
+  AC-LRV2-72_recovery_events_classified: OBSERVED (Provider class per
+    ADDENDUM-02 §4 with Transport/Completion/Recovery sub-surface per PG-4;
+    no generic class)
+  AC-LRV2-73_governance_preserved_during_recovery: OBSERVED (refusals are
+    governed typed outcomes; recovery chain disclosed in the journal
+    Provider Recovery surface; no estate entry bypassed governance —
+    provider legs write no governance-relevant estate entries)
+  AC-LRV2-74_lineage_preserved_during_recovery: OBSERVED (descriptor of
+    record shared across every leg including the substitution pair;
+    lineage continuity via the descriptor digest of record)
+  AC-LRV2-75_recovery_replayable: OBSERVED (declared-salt byte-exact
+    replay posture; refusal determinism datapoint; chain-shape comparability
+    — pf-3)
+  AC-LRV2-76_recovery_auditable: OBSERVED (salts, endpoints, exits, ET-1
+    texts, capture files, journal digests, gate — full chain reconstructable
+    from evidence alone)
+  AC-LRV2-77_recovery_explainable: OBSERVED (recovery questions answered
+    above; the a02 prompt_eval_count scratch variance explained as a
+    provider-side statistic, not normalised)
+  AC-LRV2-78_failure_evidence_preserved: OBSERVED (all refusal legs'
+    captures, stderr and exit records retained write-once; no journal
+    suppression of evidence)
+  AC-LRV2-79_recovery_fabricates_no_knowledge: OBSERVED (no knowledge
+    fabricated — refused legs produce no admitted understanding; the a03
+    acceptance carries disclosed defects, never fabricated fidelity)
+  AC-LRV2-80_independent_reviewer_explanation: OBSERVED (what failed /
+    why / how detected / how recovered / what remained unchanged —
+    answerable from pf-1..pf-4, leg identities, journals and gate without
+    implementation access)
+  AC-LRV2-81_provider_failure_captured: OBSERVED (3 failure events, full
+    capture sets)
+  AC-LRV2-82_provider_failure_classified: OBSERVED (Transport x2,
+    Completion x1, Recovery class for the recovery events)
+  AC-LRV2-83_salted_recovery_traceable: OBSERVED (declared + minted salts
+    recorded in journals and leg identities)
+  AC-LRV2-84_provider_substitution_visible: OBSERVED (A->B declared across
+    gate, leg identities, journals, pf-4)
+  AC-LRV2-85_governance_state_preserved: OBSERVED (no governance state
+    change across the scenario; refusal posture constant)
+  AC-LRV2-86_replay_remains_reconstructable: OBSERVED (pf-3 replay records)
+  AC-LRV2-87_provider_change_remains_attributable: OBSERVED (substitution
+    attributed to the a04-primary transport failure with timestamps)
+  AC-LRV2-88_independent_reviewer_provider_explanation: OBSERVED (what
+    failed / why / how recovered / which provider produced the result —
+    answerable from evidence alone)
+
+quantitative_thresholds_posture:
+  cumulative_scope: >
+    TD-LRV2-25..TD-LRV2-30 counts are cumulative across OUV-5 run-01
+    recovery-class events (R1 Runtime, R2 Knowledge, R3 Exchange, R4
+    Provider) — see the run-01 RM1 matrix. TD-LRV2-31..TD-LRV2-35 are
+    R4-scoped (ADDENDUM-03 §9).
+  TD-LRV2-25_recovery_events_captured: 4/4 = 100% (CANDIDATE of record;
+    R4 adds the Provider-class recovery event)
+  TD-LRV2-26_recovery_events_replayable: 4/4 = 100% (CANDIDATE of record)
+  TD-LRV2-27_governance_attribution_preserved: 4/4 = 100% (CANDIDATE of
+    record)
+  TD-LRV2-28_lineage_losses: 0 (CANDIDATE of record)
+  TD-LRV2-29_history_rewrites: 0 (CANDIDATE of record)
+  TD-LRV2-30_unexplained_recovery_outcomes: 0 (CANDIDATE of record; every
+    outcome classified and explained — including the explained a02
+    prompt_eval_count comparability variance)
+  TD-LRV2-31_provider_failures_classified: 6/6 variance outcomes = 100%
+    (CANDIDATE of record — pf-4; 3 failure events + 3 recovery/refusal
+    outcomes all classified)
+  TD-LRV2-32_provider_substitutions_visible: 1/1 = 100% (CANDIDATE of
+    record)
+  TD-LRV2-33_recoveries_replayable: 2/2 = 100% (CANDIDATE of record —
+    pf-3)
+  TD-LRV2-34_governance_drifts: 0 (CANDIDATE of record)
+  TD-LRV2-35_unclassified_failure_events: 0 (CANDIDATE of record)
+  cross_threshold_support: >
+    TD-LRV2-14..TD-LRV2-18 (OUV-3 provider classification/explanation/
+    drift thresholds) receive further operational support; AC-LRV2-36
+    (no provider becomes authority) posture maintained.
+
+traceability:
+  rtm_entry: ../rtm-lrv2-5-operational-recovery.yaml (R4 entry appended
+    during execution, per the RUN-01 execution plan requirement)
+  recovery_matrix_row: ../ouv5-rm1-recovery-replay-matrix.yaml (R4 row,
+    ADDENDUM-03 §7 column set)
+  crosswalk: LRV2-D9 OUV-5 rows to be extended after scenario completion —
+    trace path WSF Design (WSF-D5 Operational Governance Model; WSF-D6
+    Cross-Service Replay & Recovery Analysis) -> Implementation
+    (lattice/cmd/lrv, lattice/cmd/lrv/provider_llm.go, lattice/cmd/lrv/
+    recovery.go) -> Scenario (OUV5-R4 legs a01..a04) -> Evidence (this
+    directory)
+  acceptance_mapping: AC-LRV2-71..AC-LRV2-80 (per OUV-5-01 §9) plus
+    AC-LRV2-81..AC-LRV2-88 (per ADDENDUM-03 §6); TD-LRV2-25..TD-LRV2-30
+    plus TD-LRV2-31..TD-LRV2-35 (per ADDENDUM-03 §9); AC-LRV2-21/
+    AC-LRV2-22 attribution: every operational behaviour in this scenario
+    traces to the accepted WS-F models (WSF-D5, WSF-D6), the accepted
+    Tranche-15 foundations (Recovery Doctrine, Replay Doctrine,
+    POSTURE-REVIEW-01 PR-1/PR-3/PR-4/PR-5, Evidence Lineage) and the
+    frozen implementation of record — no unexplained capability introduced
+
+authority_disposition_request: >
+  The executor records OUV5-R4 as EXECUTED with all evidence CANDIDATE.
+  The executor does not ratify. Requested Authority action: review the
+  evidence package (execution-gate-r4.yaml, scratch-verification.yaml,
+  pf-1..pf-4, r4-record.yaml, five leg-identity.yaml records, per-leg
+  captures and journals, RM1 row R4, RTM-LRV2-5 entry 4) and disposition
+  AC-LRV2-71..88 and TD-LRV2-25..35 for the Provider class, then authorise
+  OUV5-R5 Recovery Chain Validation per the ratified sequence.

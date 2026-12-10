@@ -1,0 +1,14 @@
+# Read-only SQL capture: estate record immutability (postgres, 2026-12-09, EV-5)
+# psql -t -A -c "SELECT id, encode(sha256(document), 'hex'), length(document) FROM records WHERE class='FA-ASSERTION' ORDER BY id;"
+
+asrt-positive-001|8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817|815
+asrt-positive-002|df0d39e405bc7f4b84a66f270d18018418d4ea37018c53b5be264f3797be6d93|846
+asrt-positive-003|b9456b34ac10d0943871006b75ab2a01e31822915b4b6e442337d5efc0a58264|1197
+
+# Cross-estate comparison (byte-exact immutability):
+#   pg asrt-positive-001 8c155f4c... == OUV-1 phase-c fs-estate copy 8c155f4c... (pre-existing since OUV-1)
+#   pg asrt-positive-002 df0d39e4... == OUV-1 phase-c fs-estate copy df0d39e4... (pre-existing since OUV-1)
+#   Exported-embedded-document hashes (export JSON container unwrapped):
+#     asrt-positive-001 -> 8c155f4c... (matches stored)
+#     asrt-positive-002 address resolves to chain tip asrt-positive-003 -> b9456b34... (UPS-7 resolution doctrine)
+#     asrt-positive-003 -> b9456b34... (matches stored)

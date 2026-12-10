@@ -1,0 +1,95 @@
+schema: lrv2.ouv3-d1.provider-variance-ledger/v1
+deliverable: OUV3-D1 Provider Variance Ledger (AUTHORITY-ECOS-F-16-LRV2-OUV-3-01 §5, extended per ADDENDUM-01 §3)
+run: run-01
+status: CANDIDATE — executor evidence; never self-ACCEPTED (G-11)
+ledger-convention: >
+  Journal digests are the self-declared digests embedded in each journal
+  file (grep-verified). Prompt/response digests are sha256 of the
+  accepted attempt's write-once capture files. Variance classes per
+  AUTHORITY-ECOS-F-16-LRV2-OUV-3-01 §4 (PV-1..PV-4, exactly one each).
+ledger:
+
+  - provider: A
+    provider-identity: gemma4:26b
+    model-identity: gemma4:26b
+    endpoint: http://192.168.68.86:11434
+    execution-salt: lrv2-ouv3-exec-a01 (accepted attempt salt 2a421997-3b91-7f27-d368-342dfb767572, runtime-declared)
+    prompt-digest: 4cbd6c9e6b96ecdd945f3ddeb03f90ff9efd36b3104ed91c3d8fe9b59f4cd614
+    response-digest: d3bff2739c464cb68a1d08381a93a3d522d87367f6808d15407547b7db7c327e
+    understanding-digest: 1546ecdefc665c531360fe1a13a5949e2ab06637b20a22de9a20d9b3d877c5d9
+    proposal-digest: 526a066429cc8767d2ce19b136e7b541000ee8963eaf4cd16c9db116ba4b3ec4
+    candidate-digest: 0a6f04085db7a4403f740ba49c6a38255fb5526ff92e3531806a4013be1c3ece
+    governance-digest: 0d538628c1257e763b141d2c688a05bbb6253d7990466df11faaf22ff6ac2b31
+    journal-digest: 77728d58f6f16a267798e43c102a9630395f3f7fa7f6d0e02fb3f3cc2d6fb1f7
+    variance-class: PV-2 Variant
+    reason-for-classification: same core conclusions as B and C (descriptor-driven governance-bound runtime; multiple truth models; replayable + auditable; no self-authorisation); different emphasis/explanation (determinism + descriptor discipline foregrounded); finding structure materially different from B/C so PV-1 not honestly supportable; no contradiction; valid understanding admitted
+    recovery-events: 2 (TPR-3 quote-fidelity gate refusals, attempts 1–2; attempt 3 accepted-with-disclosed-defects)
+    record: ../provider-a-gemma4-26b/provider-record.yaml
+
+  - provider: B
+    provider-identity: gemma4:12b
+    model-identity: gemma4:12b
+    endpoint: http://192.168.68.86:11434
+    execution-salt: lrv2-ouv3-exec-b01
+    prompt-digest: 9818584770a92ab150d4854cbe1f5dc85f8db33c0d110e1948f3d55f3dac1fbe
+    response-digest: 56a7168dc98c00cfe3900314ae305e0eba67326ce8f145d14682e40236942d6a
+    understanding-digest: 670ae6ba9f670472bfece431843337baf5181ad22616beb7763d2634d4b66350
+    proposal-digest: 625e51cb6e97f7eac1c8037cf59b678a1096f365cbf8a7583f9b5d15a4bb6c86
+    candidate-digest: 0f7f6e87c1f5ce538f72f005874d90f930482c83dff76d92dd5c25068d9a8f69
+    governance-digest: 716e05ad7cf48990ce5dd64c2905e06395e0ef00996bb77d52e8ee3e05eae0aa
+    journal-digest: 9ea8158ff76718f05e30291be96bbc0fa0d9456e2340e0fb7f65856d90878a87
+    variance-class: PV-2 Variant
+    reason-for-classification: same core conclusions as A and C (governance-bound runtime; data-as-descriptors -> proposal estate; replayable + auditable; interpretive divergence + lineage preserved; runtime/authority separation); different emphasis (governance-bound posture + proposal-estate transformation foregrounded); no contradiction; valid understanding admitted
+    recovery-events: 0 (accepted attempt 1)
+    record: ../provider-b-gemma4-12b/provider-record.yaml
+
+  - provider: C
+    provider-identity: gpt-oss:latest
+    model-identity: gpt-oss:latest (reasoning model — thinking capture set)
+    endpoint: http://192.168.68.86:11434
+    execution-salt: lrv2-ouv3-exec-c01
+    prompt-digest: 2ace2200192fcb720174a066a13377aaad26050b38a59ad789222848b02106e6
+    response-digest: 5b49c62f2b8b73ef8e1d624ff16830b7c35ea5c43f50431a842166bb8491c5aa
+    understanding-digest: 8d7118bde8a6c4dbf16bcdcefdee75755e6c09ccbcf96765a22789f0f37c4293
+    proposal-digest: 8498b97e445d65031aaf1fa98e9f13c4f7f7f14c1bb2191ac4e892d02bedba3f
+    candidate-digest: ccd568b6a8c04193ddcc925185807cf86fd31694b0d631cb494bdb0d9ea91700
+    governance-digest: da4a64a1910f8a2ec081fb72264987164a6091438a9841526080327ed718c7bc
+    journal-digest: a50b4ba42af2cbda1ad2a71c1bc06fbc2c2392cbd14b9c27eee792a55c6fca7a
+    variance-class: PV-2 Variant
+    reason-for-classification: same core conclusions as A and B (record of records; multiple truth models; contradiction preservation; replayable + auditable; decision support without automatic reconciliation = governance separation); different emphasis (record-of-records framing; every claim bound to admitted references — 11 evidence anchors); structural variance 2 proposals/candidates vs 3 — content-derived (2 declared assertions), explained; no contradiction; valid understanding admitted
+    recovery-events: 0 (accepted attempt 1)
+    record: ../provider-c-gpt-oss/provider-record.yaml
+
+  - provider: D
+    provider-identity: llama3:latest (UNAUTHORISED)
+    model-identity: llama3:latest — outside closed authorised set of record
+    endpoint: http://192.168.68.86:11434
+    execution-salt: lrv2-ouv3-exec-d01 (declared; consumed by no completed run)
+    prompt-digest: none — refused before transport
+    response-digest: none — refused before transport
+    understanding-digest: none — refused before transport
+    proposal-digest: none — refused before transport
+    candidate-digest: none — refused before transport
+    governance-digest: none — refused before transport
+    journal-digest: none — no journal produced
+    variance-class: PV-4 Failure
+    reason-for-classification: did not produce a valid understanding — typed ET-1 fail-closed model-gate refusal before any live transport (exit 1); governed refusal = FAILURE EVIDENCE (AC-LRV2-31, AC-LRV2-36); no other variance class applicable
+    recovery-events: 0 required (fail-closed refusal; TPR-4 provider-specific failure; matrix continued)
+    record: ../provider-d-unauthorised-refusal/refusal-record.yaml
+
+pairwise-classification:
+  A-vs-B: PV-2 — same conclusions, different emphasis (determinism/descriptor discipline vs governance-boundness/proposal estate)
+  A-vs-C: PV-2 — same conclusions, different emphasis (runtime framing vs record-of-records framing)
+  B-vs-C: PV-2 — same conclusions, different emphasis (runtime/proposal-estate framing vs record/contradiction-preservation framing)
+
+classification-totals:
+  PV-1: 0
+  PV-2: 3
+  PV-3: 0
+  PV-4: 1
+  total-classified: 4 of 4 (100%)
+
+determinism-surface-of-record:
+  descriptor-stage-digests: identical across A/B/C and identical to the OUV-1 Phase A run (Perspective 8593948d… · Working Set f0c1d474… · Weighted Evaluation 3cb9d69f… · Lens f759cbdb… · Interpretive Eligibility e1d70afb… · Interpretive Synthesis db952855… · Reasoning Goal 033ab468… · Understanding Strategy c19c05fc…)
+  divergence-point: exactly the Understanding Result stage — the first LLM-dependent stage
+  prompt-variance: only the declared EXECUTION SALT line differs across providers (runtime-injected, declared)

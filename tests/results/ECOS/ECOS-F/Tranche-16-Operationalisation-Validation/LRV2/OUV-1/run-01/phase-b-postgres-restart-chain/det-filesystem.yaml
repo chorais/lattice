@@ -1,0 +1,42 @@
+provider: filesystem
+manifest_storage: fs-estate-baseline
+process_restart: persist and verify executed in separate OS processes
+verified_at: "2026-12-09T16:52:20Z"
+executions:
+    - kind: propose
+      request: det-restart-p001
+      record_ref: FF-EVOLUTION-CANDIDATE/ff-evolution-candidate-det-001
+      exists_after_restart: true
+      retrieved: true
+      sha256_match: true
+      contract_valid: true
+      collision_fail_closed: true
+      reproduction_match: true
+      pass: true
+    - kind: propose
+      request: det-restart-p002
+      record_ref: FF-EVOLUTION-CANDIDATE/ff-evolution-candidate-det-002
+      exists_after_restart: true
+      retrieved: true
+      sha256_match: true
+      contract_valid: true
+      collision_fail_closed: true
+      reproduction_match: true
+      pass: true
+    - kind: determine
+      request: det-restart-d001
+      record_ref: FB-GOVERNANCE-RECORDS/fb-governance-records-det-001
+      exists_after_restart: true
+      retrieved: true
+      sha256_match: true
+      contract_valid: true
+      collision_fail_closed: true
+      reproduction_match: true
+      pass: true
+candidates_enumerated: 5
+candidates_expected: 5
+governance_enumerated: 3
+governance_expected: 3
+digest: 6516aebd2e72c304917f95815b7181dcdadb6fae4f1ae9948359c380e490fd18
+pass: true
+failed: 0

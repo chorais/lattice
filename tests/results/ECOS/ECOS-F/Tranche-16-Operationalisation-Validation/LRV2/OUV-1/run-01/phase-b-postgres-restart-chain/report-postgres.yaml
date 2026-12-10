@@ -1,0 +1,3044 @@
+provider: postgres
+manifest_storage: pg-estate
+process_restart: persist and verify executed in separate OS processes
+verified_at: "2026-12-09T16:52:16Z"
+positives:
+    - file: ecos-reeval-positive-full.yaml
+      class: ECOS-REEVAL
+      id: ecos-reeval-001
+      sha256: 717af0bdd22d19ae4727060dd059d6693efb8012d90b4a2432a3fc6b08f4b19c
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: ecos-reeval-positive-ref-layers.yaml
+      class: ECOS-REEVAL
+      id: ecos-reeval-layered-001
+      sha256: 7d074441fc66e155acdccf3207984bcff92afe9df3039122c30f45621a0eb8ba
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: ecos-lifecycle-positive-full.yaml
+      class: ECOS-LIFECYCLE
+      id: ecos-lifecycle-001
+      sha256: 7ed7a062ca6016c67f423c983a1eb365927920103272d557d826ad646523a618
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: ecos-lifecycle-positive-ref-layers.yaml
+      class: ECOS-LIFECYCLE
+      id: ecos-lifecycle-layered-001
+      sha256: 180d2018ee5cb43a33d28ffa8ac9cdc5d8c4f2df1767e3685e28d6092ff2b278
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: ecos-understanding-positive-full.yaml
+      class: ECOS-UNDERSTANDING
+      id: ecos-understanding-001
+      sha256: 2ada46179c423a8a897ef18e15a52c391b72c252b15244003f0bc31a3033d2bf
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: ecos-understanding-positive-ref-layers.yaml
+      class: ECOS-UNDERSTANDING
+      id: ecos-understanding-layered-001
+      sha256: 53d0a006b5a29a1b33b927d7014422b7dcad91c10e2426965d5cd10585c44ced
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: assertion-positive-full.yaml
+      class: FA-ASSERTION
+      id: asrt-positive-001
+      sha256: 8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fa-relationship-positive-full.yaml
+      class: FA-RELATIONSHIP
+      id: fa-relationship-001
+      sha256: 0fdb6100d867f7ba70de2f0865c5caa142ee0abbd8e0f8c68b39999923139c8a
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fa-relationship-positive-ref-layers.yaml
+      class: FA-RELATIONSHIP
+      id: fa-relationship-layered-001
+      sha256: e739aae3f9f9300a976a41fcfb7ca43097b0b8aa6f0ec3a80b32feeae2ab5f81
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fa-relationship-aggregate-positive-full.yaml
+      class: FA-RELATIONSHIP-AGGREGATE
+      id: fa-relationship-aggregate-001
+      sha256: a642b4e037b35c5e9b46e8dfedfac9fdc9099dadfd11ea4c195380ca34190448
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fa-relationship-aggregate-positive-ref-layers.yaml
+      class: FA-RELATIONSHIP-AGGREGATE
+      id: fa-relationship-aggregate-layered-001
+      sha256: 6f450df751df8195b87bbe4d9b84fc58acfc27224e124ccde08135e9338c1528
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fa-collection-positive-full.yaml
+      class: FA-COLLECTION
+      id: fa-collection-001
+      sha256: 8939277933942ebfb3a4479ffcfdabb29bddd8f9c95def0418ad938c129beb58
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fa-perspective-positive-full.yaml
+      class: FA-PERSPECTIVE
+      id: fa-perspective-001
+      sha256: 636ae24f74e3bc62acb24d9caf74abe242ade22bfc2210c22bcf20b916823851
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fa-lens-positive-full.yaml
+      class: FA-LENS
+      id: fa-lens-001
+      sha256: ac71af5ed5e9768f78cccee309c9983a7183ee6aac99ba33cf2659843fecf7bf
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fa-engram-positive-full.yaml
+      class: FA-ENGRAM
+      id: fa-engram-001
+      sha256: 281e07745dc8cc3e3c6d4fd0b46724e10b45ce77917b6041b753ebdcb9c05c3c
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fa-engram-positive-ref-layers.yaml
+      class: FA-ENGRAM
+      id: fa-engram-layered-001
+      sha256: 2de6fa55f7700a1d035443531055de2b6377b2562f0fe7bb9c89e1c1e6ddd307
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fa-understanding-event-positive-full.yaml
+      class: FA-UNDERSTANDING-EVENT
+      id: fa-understanding-event-001
+      sha256: f0f9a0644ba04da29284b5b25cba1ef474b6a46ba8ee4d604f0715069b9a46a6
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fa-understanding-event-positive-ref-layers.yaml
+      class: FA-UNDERSTANDING-EVENT
+      id: fa-understanding-event-layered-001
+      sha256: ef049d76c979d6c32e0e28a07138fd8e4c73d314682f53385c7db0a6dccfbd30
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fb-governance-records-positive-full.yaml
+      class: FB-GOVERNANCE-RECORDS
+      id: fb-governance-records-001
+      sha256: 009977ca7473c5627e6f0f96883eecb5682c4b0cb84550c5061e40fd73515dd5
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fb-trust-posture-record-positive-full.yaml
+      class: FB-TRUST-POSTURE-RECORD
+      id: fb-trust-posture-record-001
+      sha256: 546ed3107e1db31688af65089af3a8ad6475f68c84578989da5bda494f0f8c99
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fb-alignment-record-positive-full.yaml
+      class: FB-ALIGNMENT-RECORD
+      id: fb-alignment-record-001
+      sha256: acb01fac30f3cc4a470f547a55d157bc8ec409e96948819620679f7eece27b9c
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fb-trust-event-records-positive-full.yaml
+      class: FB-TRUST-EVENT-RECORDS
+      id: fb-trust-event-records-001
+      sha256: ec78eb927e17c0220fe73969125c6f474916011311910b261eb2e23259eac5d4
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fb-bridge-lattice-agreement-positive-full.yaml
+      class: FB-BRIDGE-LATTICE-AGREEMENT
+      id: fb-bridge-lattice-agreement-001
+      sha256: 19878c3c77d90ee84246acb91d082d20d2bd409ec9fdce23c5be97712499a1f9
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fb-bridge-per-leg-posture-records-positive-full.yaml
+      class: FB-BRIDGE-PER-LEG-POSTURE-RECORDS
+      id: fb-bridge-per-leg-posture-records-001
+      sha256: e89df583dc2184e9cbdd4e3b533502af963b4244a27d483d9bc2d935e668b181
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fb-bridge-governance-and-lifecycle-records-positive-full.yaml
+      class: FB-BRIDGE-GOVERNANCE-AND-LIFECYCLE-RECORDS
+      id: fb-bridge-governance-and-lifecycle-records-001
+      sha256: 513b19ca598888680ebd05574baa02061ca2ef2af0cd82ab4a6476ed1a66d3d0
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fb-bridge-governance-and-lifecycle-records-positive-ref-layers.yaml
+      class: FB-BRIDGE-GOVERNANCE-AND-LIFECYCLE-RECORDS
+      id: fb-bridge-governance-and-lifecycle-records-layered-001
+      sha256: 50d370108bdf4319173622cd81d3727968b53ea584b3041bcead0f7c8283c9c4
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fb-governance-role-positive-full.yaml
+      class: FB-GOVERNANCE-ROLE
+      id: fb-governance-role-001
+      sha256: 316384450c86c4f13fc6d06d25032c2dd6371f4d930a22991d270aa12260cae6
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fb-governance-role-assignment-positive-full.yaml
+      class: FB-GOVERNANCE-ROLE-ASSIGNMENT
+      id: fb-governance-role-assignment-001
+      sha256: a566df329c6c1a127877737c855e7b8aa74cdd40ec1c5e77fa03d9738d909aa6
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fb-governance-authority-binding-positive-full.yaml
+      class: FB-GOVERNANCE-AUTHORITY-BINDING
+      id: fb-governance-authority-binding-001
+      sha256: 71f20c1c8745c5defb986f3023b251c18a9f3a3e627f6665c9ce43caf931531d
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fb-governance-operation-permission-positive-full.yaml
+      class: FB-GOVERNANCE-OPERATION-PERMISSION
+      id: fb-governance-operation-permission-001
+      sha256: 06e243e4807a616b3a0520a32414ad9028bd6b10be2cb1f4d27a9c47bad41ec2
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fc-lifecycle-state-records-positive-full.yaml
+      class: FC-LIFECYCLE-STATE-RECORDS
+      id: fc-lifecycle-state-records-001
+      sha256: fb6fa64ec96043571dfe49170cddcf9fe03a6de1ed9035f3167b65577a11213e
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fc-dark-tier-deletion-records-positive-full.yaml
+      class: FC-DARK-TIER-DELETION-RECORDS
+      id: fc-dark-tier-deletion-records-001
+      sha256: 5e357b7db31ff7e2f32c9063cbe513b9862985ab82775739a4b0ce65f3caf09e
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fc-snapshot-manifest-positive-full.yaml
+      class: FC-SNAPSHOT-MANIFEST
+      id: fc-snapshot-manifest-001
+      sha256: d81a374c5a1d2aae93f3e4d1ea4efa135ad37a8bd693c26ebacda573a540f5a3
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fc-snapshot-manifest-positive-ref-layers.yaml
+      class: FC-SNAPSHOT-MANIFEST
+      id: fc-snapshot-manifest-layered-001
+      sha256: 01f5cad46b68ce3f80556af1b6050388558a9af5b1f1b95daf38e4d72bcfd038
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fc-snapshot-layer-records-positive-full.yaml
+      class: FC-SNAPSHOT-LAYER-RECORDS
+      id: fc-snapshot-layer-records-001
+      sha256: 1347104d55fd53eed5d2725307e3ab8f12c8126981d91f540cc488d94305c27b
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fc-verification-gate-records-positive-full.yaml
+      class: FC-VERIFICATION-GATE-RECORDS
+      id: fc-verification-gate-records-001
+      sha256: a1551af3f6c5d1c5b57febf87e56783cb5f0d8b16093fcbcb4c6de0dcd83ca2f
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fc-recovery-outcome-records-positive-full.yaml
+      class: FC-RECOVERY-OUTCOME-RECORDS
+      id: fc-recovery-outcome-records-001
+      sha256: c798180184e0abd3762d60f2d67adaa0854781afab2dd5823967078ac2e32f4a
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fc-rehydration-records-positive-full.yaml
+      class: FC-REHYDRATION-RECORDS
+      id: fc-rehydration-records-001
+      sha256: 714e00b66203242e266591c2c7e6ead1206f9a71c7626e0266cd89a9b81319dd
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fc-drift-observation-records-positive-full.yaml
+      class: FC-DRIFT-OBSERVATION-RECORDS
+      id: fc-drift-observation-records-001
+      sha256: 68eeb55be91f01da0d8a3da8f7f2c72d68217c4c0fdc9fd3bc0eb2e706b9a8bc
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fc-retention-enforcement-records-positive-full.yaml
+      class: FC-RETENTION-ENFORCEMENT-RECORDS
+      id: fc-retention-enforcement-records-001
+      sha256: 9afdff4ee2b3509aa2f9c8c0fa35b6013c82772b37cf39b32aeb216918c11142
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fd-discovery-result-records-positive-full.yaml
+      class: FD-DISCOVERY-RESULT-RECORDS
+      id: fd-discovery-result-records-001
+      sha256: caef48d7f18fd5210e52d7743d699fd37a8cc62b6abe52dcf90aa75e7e942c02
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fd-discovery-result-records-positive-ref-layers.yaml
+      class: FD-DISCOVERY-RESULT-RECORDS
+      id: fd-discovery-result-records-layered-001
+      sha256: 8d51857025f48ef84b537f530d05cb0d7ba6a0964463205ac5bad09d8cf78eb8
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fd-discovery-context-records-positive-full.yaml
+      class: FD-DISCOVERY-CONTEXT-RECORDS
+      id: fd-discovery-context-records-001
+      sha256: c351cebe76b1ca24051dec13c1e4b10fea0ea28d5f5f74bf4a997cc8b686066c
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fd-discovery-context-records-positive-ref-layers.yaml
+      class: FD-DISCOVERY-CONTEXT-RECORDS
+      id: fd-discovery-context-records-layered-001
+      sha256: 840c800b02a64155ad3bd14eccf535aa62223a0674f1dc2c75ef23cdddcec72c
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fd-ranking-selection-records-positive-full.yaml
+      class: FD-RANKING-SELECTION-RECORDS
+      id: fd-ranking-selection-records-001
+      sha256: 9e771c93542c3c03c22f0420ea4468f0b59362cd9f6a1ae01169565b7ced2211
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fd-ranking-selection-records-positive-ref-layers.yaml
+      class: FD-RANKING-SELECTION-RECORDS
+      id: fd-ranking-selection-records-layered-001
+      sha256: 712ed703136a402d50810ca115cbed094bafabe8f0af491c5fecd660e3ca6af7
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fd-distributed-discovery-records-positive-full.yaml
+      class: FD-DISTRIBUTED-DISCOVERY-RECORDS
+      id: fd-distributed-discovery-records-001
+      sha256: 0cb40b34ba4e8d97c7f11c4d5faae1ac396163958c640b64645f0b1ac8e9b637
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fd-distributed-discovery-records-positive-ref-layers.yaml
+      class: FD-DISTRIBUTED-DISCOVERY-RECORDS
+      id: fd-distributed-discovery-records-layered-001
+      sha256: 390bcc5072bb9400f7234954576ecd86bba78e359a15a7ba76bdbf05404e6f13
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fd-exchange-records-positive-full.yaml
+      class: FD-EXCHANGE-RECORDS
+      id: fd-exchange-records-001
+      sha256: c80036bd362bdde316be6fd4066c0446d55943b519cdf4acbce3f759c1dc7c6d
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fd-exchange-records-positive-ref-layers.yaml
+      class: FD-EXCHANGE-RECORDS
+      id: fd-exchange-records-layered-001
+      sha256: a1fec811be42f8bb5c8112e16a383b6ebbee2e7200e0fdfca8e69620914a3259
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fd-re-evaluation-trigger-and-outcome-records-positive-full.yaml
+      class: FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS
+      id: fd-re-evaluation-trigger-and-outcome-records-001
+      sha256: c69aac1f9684bb0429828f897f281000d5ea2ef95e13d6121e3cd1622662c50f
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fd-re-evaluation-trigger-and-outcome-records-positive-ref-layers.yaml
+      class: FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS
+      id: fd-re-evaluation-trigger-and-outcome-records-layered-001
+      sha256: 1eb2b25c21c39b27f42b49101798b9a1c954a8b0ef6c1a01e09cd3089a450771
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fe-analytics-observation-records-positive-full.yaml
+      class: FE-ANALYTICS-OBSERVATION-RECORDS
+      id: fe-analytics-observation-records-001
+      sha256: a3db0dec20ab334d1805075bc55c7448178391cb4e4223350b61edd2c2ec1f81
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fe-analytics-observation-records-positive-ref-layers.yaml
+      class: FE-ANALYTICS-OBSERVATION-RECORDS
+      id: fe-analytics-observation-records-layered-001
+      sha256: 3b0e41a5a7de73357465c382c0e1d610e27ad39080ed025189db1bcfcff2297b
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fe-aggregate-observation-records-positive-full.yaml
+      class: FE-AGGREGATE-OBSERVATION-RECORDS
+      id: fe-aggregate-observation-records-001
+      sha256: d9deb65962ef0b57050d90693a4c48d8074f48edd1415175d094a3e614ed6b32
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fe-aggregate-observation-records-positive-ref-layers.yaml
+      class: FE-AGGREGATE-OBSERVATION-RECORDS
+      id: fe-aggregate-observation-records-layered-001
+      sha256: 7fc4c9860b2909d6bccd6597938c4c3a47e4e183ebc712aa9f28ff1744584b48
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fe-health-records-positive-full.yaml
+      class: FE-HEALTH-RECORDS
+      id: fe-health-records-001
+      sha256: a29456aca8de4b3b5301ec8bbd35a51ed30419278d69f4e8c6152b964ba161a1
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fe-health-records-positive-ref-layers.yaml
+      class: FE-HEALTH-RECORDS
+      id: fe-health-records-layered-001
+      sha256: 8ce80bdc0a33eac65cdc97d76bba01da93f1aaf92642bb38aa4c09126ac74c7b
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: ff-evolution-state-positive-full.yaml
+      class: FF-EVOLUTION-STATE
+      id: ff-evolution-state-001
+      sha256: 93bf1d418016826fd47596f49633dbbb547b11289733f443f2bee87c2155a065
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: ff-evolution-evidence-positive-full.yaml
+      class: FF-EVOLUTION-EVIDENCE
+      id: ff-evolution-evidence-001
+      sha256: 2c1e5bf47ba25c66bc6a563f956076df2d922b3fe2f392a21927963312509e65
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: ff-evolution-candidate-positive-full.yaml
+      class: FF-EVOLUTION-CANDIDATE
+      id: ff-evolution-candidate-001
+      sha256: 284c707ef8e1e5e9ea545ba89241326df35348a6fd4d4f30b562eb808e0a49b2
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: ff-maturity-evidence-positive-full.yaml
+      class: FF-MATURITY-EVIDENCE
+      id: ff-maturity-evidence-001
+      sha256: 4c42489bc6a7a19d511fa5383950f20ac02518c408df179eb3b9cb4d0756752d
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: ff-maturity-evidence-positive-ref-layers.yaml
+      class: FF-MATURITY-EVIDENCE
+      id: ff-maturity-evidence-layered-001
+      sha256: b2e25dd95dcf201d8e2d28e4933fcff1488955b9274af584dad9dde8b7685d1f
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: ff-maturity-candidate-positive-full.yaml
+      class: FF-MATURITY-CANDIDATE
+      id: ff-maturity-candidate-001
+      sha256: 3f28fa1cc870f5eef1e4302ea23fd73951b37b6dd7bd5f77dcfa1bed4d089713
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: ff-maturity-candidate-positive-ref-layers.yaml
+      class: FF-MATURITY-CANDIDATE
+      id: ff-maturity-candidate-layered-001
+      sha256: 346b4141c7b5573ffd55dcafe61c29dc7bf5bd0a578a8dcb7ec2436d438e43d9
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: ff-dissonance-evidence-positive-full.yaml
+      class: FF-DISSONANCE-EVIDENCE
+      id: ff-dissonance-evidence-001
+      sha256: c4fd9e3d6ce7c6e0436f42cd17dd5493421239285b5be0498bd5970329b2b28e
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: ff-dissonance-evidence-positive-ref-layers.yaml
+      class: FF-DISSONANCE-EVIDENCE
+      id: ff-dissonance-evidence-layered-001
+      sha256: 00886d64446db45489f7593dc30aa966fff9b39ad47e72c727f2282e10b9ae29
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: ff-dissonance-candidate-positive-full.yaml
+      class: FF-DISSONANCE-CANDIDATE
+      id: ff-dissonance-candidate-001
+      sha256: 4d950bfb541d6e34d4977dc9d7a948613dbbb279366c23958879f8494ccdd48f
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: ff-dissonance-candidate-positive-ref-layers.yaml
+      class: FF-DISSONANCE-CANDIDATE
+      id: ff-dissonance-candidate-layered-001
+      sha256: affbc1bf4b8c5ed31c8ce0d22395802916641c62bc6cf0441f8705d849f56da7
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fabric-ff-b-positive-full.yaml
+      class: FABRIC-FF-B
+      id: fabric-ff-b-001
+      sha256: c9f8b5f1f1acc65ff8de49bc0f9b56a888877840b8512fb5c36791c311e1b969
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+    - file: fabric-ff-c-positive-full.yaml
+      class: FABRIC-FF-C
+      id: fabric-ff-c-001
+      sha256: 63465fdadc31d964f2a0c6daac54972c9defb7beb3b3008586ef6f2cc19834cb
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+negative_retries:
+    - file: ecos-reeval-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: ecos-reeval-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: ecos-reeval-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: ecos-reeval-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ecos-reeval-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ecos-reeval-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ecos-reeval-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ecos-reeval-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ecos-reeval-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: ecos-reeval-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: ecos-reeval-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: ecos-reeval-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: ecos-lifecycle-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: ecos-lifecycle-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: ecos-lifecycle-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: ecos-lifecycle-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ecos-lifecycle-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ecos-lifecycle-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ecos-lifecycle-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ecos-lifecycle-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ecos-lifecycle-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: ecos-lifecycle-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: ecos-lifecycle-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: ecos-lifecycle-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: ecos-understanding-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: ecos-understanding-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: ecos-understanding-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: ecos-understanding-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ecos-understanding-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ecos-understanding-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ecos-understanding-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ecos-understanding-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: ecos-understanding-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: ecos-understanding-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: ecos-understanding-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: negative-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: negative-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: negative-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: negative-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: negative-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: negative-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: negative-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: negative-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: negative-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: negative-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fa-relationship-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fa-relationship-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fa-relationship-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fa-relationship-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fa-relationship-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fa-relationship-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fa-relationship-min-count.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fa-relationship-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fa-relationship-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fa-relationship-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fa-relationship-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fa-relationship-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fa-relationship-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fa-relationship-aggregate-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fa-relationship-aggregate-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fa-relationship-aggregate-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fa-relationship-aggregate-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fa-relationship-aggregate-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fa-relationship-aggregate-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fa-relationship-aggregate-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fa-relationship-aggregate-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fa-relationship-aggregate-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fa-relationship-aggregate-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fa-relationship-aggregate-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fa-relationship-aggregate-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fa-collection-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fa-collection-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fa-collection-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fa-collection-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fa-collection-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fa-collection-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fa-collection-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fa-perspective-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fa-perspective-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fa-perspective-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fa-perspective-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fa-perspective-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fa-perspective-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fa-perspective-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fa-lens-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fa-lens-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fa-lens-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fa-lens-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fa-lens-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fa-lens-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fa-lens-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fa-engram-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fa-engram-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fa-engram-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fa-engram-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fa-engram-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fa-engram-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fa-engram-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fa-engram-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fa-engram-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fa-engram-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fa-engram-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fa-engram-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fa-engram-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fa-understanding-event-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fa-understanding-event-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fa-understanding-event-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fa-understanding-event-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fa-understanding-event-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fa-understanding-event-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fa-understanding-event-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fa-understanding-event-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fa-understanding-event-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fa-understanding-event-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fa-understanding-event-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fa-understanding-event-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fb-governance-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fb-governance-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fb-governance-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fb-governance-records-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fb-governance-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fb-governance-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fb-governance-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fb-trust-posture-record-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fb-trust-posture-record-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fb-trust-posture-record-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fb-trust-posture-record-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fb-trust-posture-record-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fb-trust-posture-record-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fb-trust-posture-record-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fb-alignment-record-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fb-alignment-record-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fb-alignment-record-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fb-alignment-record-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fb-alignment-record-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fb-alignment-record-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fb-alignment-record-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fb-trust-event-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fb-trust-event-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fb-trust-event-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fb-trust-event-records-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fb-trust-event-records-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fb-trust-event-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fb-trust-event-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fb-trust-event-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fb-bridge-lattice-agreement-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fb-bridge-lattice-agreement-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fb-bridge-lattice-agreement-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fb-bridge-lattice-agreement-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fb-bridge-lattice-agreement-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fb-bridge-lattice-agreement-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fb-bridge-lattice-agreement-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fb-bridge-per-leg-posture-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fb-bridge-per-leg-posture-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fb-bridge-per-leg-posture-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fb-bridge-per-leg-posture-records-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fb-bridge-per-leg-posture-records-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fb-bridge-per-leg-posture-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fb-bridge-per-leg-posture-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fb-bridge-per-leg-posture-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fb-bridge-governance-and-lifecycle-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fb-bridge-governance-and-lifecycle-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fb-bridge-governance-and-lifecycle-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fb-bridge-governance-and-lifecycle-records-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fb-bridge-governance-and-lifecycle-records-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fb-bridge-governance-and-lifecycle-records-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fb-bridge-governance-and-lifecycle-records-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fb-bridge-governance-and-lifecycle-records-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fb-bridge-governance-and-lifecycle-records-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fb-bridge-governance-and-lifecycle-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fb-bridge-governance-and-lifecycle-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fb-bridge-governance-and-lifecycle-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fb-governance-role-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fb-governance-role-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fb-governance-role-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fb-governance-role-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fb-governance-role-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fb-governance-role-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fb-governance-role-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fb-governance-role-assignment-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fb-governance-role-assignment-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fb-governance-role-assignment-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fb-governance-role-assignment-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fb-governance-role-assignment-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fb-governance-role-assignment-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fb-governance-role-assignment-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fb-governance-role-assignment-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fb-governance-authority-binding-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fb-governance-authority-binding-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fb-governance-authority-binding-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fb-governance-authority-binding-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fb-governance-authority-binding-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fb-governance-authority-binding-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fb-governance-authority-binding-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fb-governance-authority-binding-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fb-governance-operation-permission-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fb-governance-operation-permission-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fb-governance-operation-permission-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fb-governance-operation-permission-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fb-governance-operation-permission-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fb-governance-operation-permission-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fb-governance-operation-permission-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fb-governance-operation-permission-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fc-lifecycle-state-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fc-lifecycle-state-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fc-lifecycle-state-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fc-lifecycle-state-records-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fc-lifecycle-state-records-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fc-lifecycle-state-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fc-lifecycle-state-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fc-lifecycle-state-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fc-dark-tier-deletion-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fc-dark-tier-deletion-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fc-dark-tier-deletion-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fc-dark-tier-deletion-records-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fc-dark-tier-deletion-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fc-dark-tier-deletion-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fc-dark-tier-deletion-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fc-snapshot-manifest-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fc-snapshot-manifest-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fc-snapshot-manifest-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fc-snapshot-manifest-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fc-snapshot-manifest-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fc-snapshot-manifest-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fc-snapshot-manifest-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fc-snapshot-manifest-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fc-snapshot-manifest-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fc-snapshot-manifest-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fc-snapshot-manifest-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fc-snapshot-layer-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fc-snapshot-layer-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fc-snapshot-layer-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fc-snapshot-layer-records-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fc-snapshot-layer-records-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fc-snapshot-layer-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fc-snapshot-layer-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fc-snapshot-layer-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fc-verification-gate-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fc-verification-gate-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fc-verification-gate-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fc-verification-gate-records-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fc-verification-gate-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fc-verification-gate-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fc-verification-gate-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fc-recovery-outcome-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fc-recovery-outcome-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fc-recovery-outcome-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fc-recovery-outcome-records-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fc-recovery-outcome-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fc-recovery-outcome-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fc-recovery-outcome-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fc-rehydration-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fc-rehydration-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fc-rehydration-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fc-rehydration-records-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fc-rehydration-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fc-rehydration-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fc-rehydration-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fc-drift-observation-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fc-drift-observation-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fc-drift-observation-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fc-drift-observation-records-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fc-drift-observation-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fc-drift-observation-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fc-drift-observation-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fc-retention-enforcement-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fc-retention-enforcement-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fc-retention-enforcement-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fc-retention-enforcement-records-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fc-retention-enforcement-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fc-retention-enforcement-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fc-retention-enforcement-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fd-discovery-result-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fd-discovery-result-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fd-discovery-result-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fd-discovery-result-records-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-discovery-result-records-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-discovery-result-records-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-discovery-result-records-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-discovery-result-records-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fd-discovery-result-records-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fd-discovery-result-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fd-discovery-result-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fd-discovery-result-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fd-discovery-context-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fd-discovery-context-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fd-discovery-context-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fd-discovery-context-records-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-discovery-context-records-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-discovery-context-records-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-discovery-context-records-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-discovery-context-records-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fd-discovery-context-records-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fd-discovery-context-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fd-discovery-context-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fd-discovery-context-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fd-ranking-selection-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fd-ranking-selection-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fd-ranking-selection-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fd-ranking-selection-records-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-ranking-selection-records-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-ranking-selection-records-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-ranking-selection-records-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-ranking-selection-records-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fd-ranking-selection-records-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fd-ranking-selection-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fd-ranking-selection-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fd-ranking-selection-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fd-distributed-discovery-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fd-distributed-discovery-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fd-distributed-discovery-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fd-distributed-discovery-records-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-distributed-discovery-records-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-distributed-discovery-records-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-distributed-discovery-records-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-distributed-discovery-records-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fd-distributed-discovery-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fd-distributed-discovery-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fd-distributed-discovery-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fd-exchange-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fd-exchange-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fd-exchange-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fd-exchange-records-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-exchange-records-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-exchange-records-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-exchange-records-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-exchange-records-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fd-exchange-records-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fd-exchange-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fd-exchange-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fd-exchange-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fd-re-evaluation-trigger-and-outcome-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fd-re-evaluation-trigger-and-outcome-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fd-re-evaluation-trigger-and-outcome-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fd-re-evaluation-trigger-and-outcome-records-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-re-evaluation-trigger-and-outcome-records-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-re-evaluation-trigger-and-outcome-records-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-re-evaluation-trigger-and-outcome-records-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fd-re-evaluation-trigger-and-outcome-records-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fd-re-evaluation-trigger-and-outcome-records-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fd-re-evaluation-trigger-and-outcome-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fd-re-evaluation-trigger-and-outcome-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fd-re-evaluation-trigger-and-outcome-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fe-analytics-observation-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fe-analytics-observation-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fe-analytics-observation-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fe-analytics-observation-records-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fe-analytics-observation-records-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fe-analytics-observation-records-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fe-analytics-observation-records-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fe-analytics-observation-records-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fe-analytics-observation-records-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fe-analytics-observation-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fe-analytics-observation-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fe-analytics-observation-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fe-aggregate-observation-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fe-aggregate-observation-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fe-aggregate-observation-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fe-aggregate-observation-records-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fe-aggregate-observation-records-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fe-aggregate-observation-records-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fe-aggregate-observation-records-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fe-aggregate-observation-records-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fe-aggregate-observation-records-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fe-aggregate-observation-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fe-aggregate-observation-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fe-aggregate-observation-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fe-health-records-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fe-health-records-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fe-health-records-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fe-health-records-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fe-health-records-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fe-health-records-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fe-health-records-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fe-health-records-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fe-health-records-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fe-health-records-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fe-health-records-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fe-health-records-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: ff-evolution-state-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: ff-evolution-state-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: ff-evolution-state-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: ff-evolution-state-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-evolution-state-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: ff-evolution-state-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: ff-evolution-state-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: ff-evolution-evidence-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: ff-evolution-evidence-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: ff-evolution-evidence-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: ff-evolution-evidence-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-evolution-evidence-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: ff-evolution-evidence-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: ff-evolution-evidence-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: ff-evolution-candidate-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: ff-evolution-candidate-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: ff-evolution-candidate-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: ff-evolution-candidate-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-evolution-candidate-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: ff-evolution-candidate-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: ff-evolution-candidate-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: ff-maturity-evidence-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: ff-maturity-evidence-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: ff-maturity-evidence-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: ff-maturity-evidence-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-maturity-evidence-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-maturity-evidence-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-maturity-evidence-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-maturity-evidence-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-maturity-evidence-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: ff-maturity-evidence-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: ff-maturity-evidence-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: ff-maturity-evidence-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: ff-maturity-candidate-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: ff-maturity-candidate-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: ff-maturity-candidate-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: ff-maturity-candidate-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-maturity-candidate-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-maturity-candidate-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-maturity-candidate-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-maturity-candidate-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-maturity-candidate-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: ff-maturity-candidate-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: ff-maturity-candidate-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: ff-maturity-candidate-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: ff-dissonance-evidence-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: ff-dissonance-evidence-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: ff-dissonance-evidence-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: ff-dissonance-evidence-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-dissonance-evidence-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-dissonance-evidence-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-dissonance-evidence-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-dissonance-evidence-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-dissonance-evidence-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: ff-dissonance-evidence-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: ff-dissonance-evidence-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: ff-dissonance-evidence-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: ff-dissonance-candidate-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: ff-dissonance-candidate-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: ff-dissonance-candidate-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: ff-dissonance-candidate-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-dissonance-candidate-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-dissonance-candidate-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-dissonance-candidate-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-dissonance-candidate-ref-locator-malformed.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: ff-dissonance-candidate-ref-designation-vocabulary.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: ff-dissonance-candidate-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: ff-dissonance-candidate-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: ff-dissonance-candidate-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fabric-ff-b-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fabric-ff-b-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fabric-ff-b-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fabric-ff-b-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fabric-ff-b-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fabric-ff-b-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fabric-ff-b-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+    - file: fabric-ff-c-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: fabric-ff-c-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: fabric-ff-c-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: fabric-ff-c-ref-null.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: fabric-ff-c-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: fabric-ff-c-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: fabric-ff-c-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: fabric-ff-c-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+probes:
+    - name: absent
+      expected: retrieve=ET-2, exists=false
+      class: ET-2
+      rule: ""
+      pass: true
+    - name: duplicate
+      expected: persist=ET-1
+      class: ET-1
+      rule: ""
+      pass: true
+pass: true
+failed: 0

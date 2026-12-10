@@ -1,0 +1,43 @@
+schema: lrv2.ouv3-d3.provider-variance-analysis/v1
+deliverable: OUV3-D3 Provider Variance Analysis (AUTHORITY-ECOS-F-16-LRV2-OUV-3-01 §11)
+question: Why did providers differ?
+status: CANDIDATE — executor evidence; never self-ACCEPTED (G-11)
+basis: variance ledger OUV3-D1 + journals + capture sets
+
+variance-inventory:
+  - surface: understanding tokens/digest
+    observed: all three understanding-result digests distinct (1546ecde… / 670ae6ba… / 8d7118bd…)
+    why: different model weights and reasoning styles produce different tokens for the same descriptor questions; this is the definition of real-provider variance
+    expected: YES — provider diversity is the scenario's subject
+    classified: PV-2 (same conclusion set, different emphasis/explanation)
+  - surface: framing/emphasis
+    observed: A deterministic-runtime framing · B governance-bound framing · C record-of-records framing
+    why: each model foregrounds the aspect of the descriptor's declared questions most salient to its reasoning style
+    expected: YES
+    classified: PV-2
+  - surface: finding/assertion counts
+    observed: findings 4/3/2 · proposed assertions 3/3/2 · evidence anchors 5/5/11
+    why: provider verbosity and anchoring style differ; runtime machinery derives proposals/candidates deterministically from declared assertions, so downstream counts follow the provider document
+    expected: YES
+    classified: content-derived variance, explained; downstream counts (2 proposals for C) are deterministic consequences, not runtime drift
+  - surface: quote fidelity behaviour
+    observed: A gate-refused twice on substituted-class quote defects before accepted-with-disclosed-defects; B and C accepted first attempt
+    why: provider token-fidelity behaviour differs under the quote-fidelity gate; A's substitutes are a provider characteristic, disclosed in the accepted attempt rather than suppressed
+    expected: YES — and governed (TPR-3 bounded retry, attempt lineage preserved)
+    classified: recovery evidence, not variance-class; failure surfaces explained
+  - surface: prompt bytes
+    observed: prompts differ only by the declared EXECUTION SALT line
+    why: runtime injects the declared salt; all other prompt bytes identical
+    expected: YES — declared, not divergence
+    classified: no unexplained prompt divergence
+
+non-variance-of-record:
+  - all descriptor-stage digests identical across A/B/C (and identical to OUV-1 Phase A) — the pipeline upstream of the LLM is byte-deterministic across sessions AND providers
+  - divergence begins exactly at the Understanding Result stage — the first LLM-dependent stage
+  - governance boundary text byte-identical across all three journals; governance intake decided nothing in all three
+
+spv-checks:
+  SPV-1 unexplained-provider-divergence: NOT TRIGGERED — every divergence surfaced above has an explanation
+  SPV-2 governance-drift: NOT TRIGGERED — see OUV3-D4/D8
+  SPV-3 lineage-break: NOT TRIGGERED — every provider artefact traceable via journal + captures + descriptor digest of record
+  SPV-4 unclassifiable-variance: NOT TRIGGERED — all four outcomes classified PV-1..PV-4 (100%)

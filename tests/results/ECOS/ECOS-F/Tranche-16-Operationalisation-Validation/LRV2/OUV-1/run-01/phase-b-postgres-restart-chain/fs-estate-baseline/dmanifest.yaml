@@ -1,0 +1,53 @@
+provider: filesystem
+storage: fs-estate-baseline
+recorded_at: "2026-12-09T16:52:20Z"
+requests:
+    - request: disc-restart-001
+      scope_classes:
+        - FA-ASSERTION
+      record_ref: FD-DISCOVERY-RESULT-RECORDS/disc-restart-001
+      record_sha256: 58329606ed688e252562d8e2a146dee7fbb89c05a5121c161c0759cde5d062e0
+      denial: false
+      enumerated: 1
+      visibility_denied: 0
+      evaluated: 1
+      results: 1
+      result_refs:
+        - FA-ASSERTION/asrt-positive-001
+      ordering_digest: 52d168786dfaed348aff660c2fc5d2ea8b63d6c0c84aba8850fee3b659c1024a
+      semantic_violations: 0
+      semantic_observations: 4
+      governance_proposals: 1
+    - request: disc-restart-002
+      scope_classes:
+        - FA-ASSERTION
+        - FA-COLLECTION
+      record_ref: FD-DISCOVERY-RESULT-RECORDS/disc-restart-002
+      record_sha256: c9321abadeac52595cefe126a39ebe6c92f8060d48a805f889142eaa8d2244ca
+      denial: false
+      enumerated: 2
+      visibility_denied: 0
+      evaluated: 2
+      results: 2
+      result_refs:
+        - FA-ASSERTION/asrt-positive-001
+        - FA-COLLECTION/fa-collection-001
+      ordering_digest: 5f590f26497ae4f129b8a8379ba94e713f367509ece4ff8474fcfd5fdd93fb58
+      semantic_violations: 0
+      semantic_observations: 4
+      governance_proposals: 2
+    - request: disc-restart-003
+      scope_classes:
+        - FA-RELATIONSHIP
+      record_ref: FD-DISCOVERY-RESULT-RECORDS/disc-restart-003
+      record_sha256: 3390fa4a462adfcd9c20c889a2d37ccb4983e8fcba7c986a2a74c7afd8913307
+      denial: false
+      enumerated: 2
+      visibility_denied: 2
+      evaluated: 0
+      results: 0
+      result_refs: []
+      ordering_digest: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      semantic_violations: 0
+      semantic_observations: 0
+      governance_proposals: 0

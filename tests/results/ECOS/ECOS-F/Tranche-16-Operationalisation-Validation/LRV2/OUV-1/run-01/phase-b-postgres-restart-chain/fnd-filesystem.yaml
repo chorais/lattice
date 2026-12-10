@@ -1,0 +1,28 @@
+provider: filesystem
+manifest_storage: fs-estate-baseline
+process_restart: persist and verify executed in separate OS processes
+verified_at: "2026-12-09T16:52:20Z"
+executions:
+    - request: fnd-restart-f001
+      record_ref: FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS/fd-re-evaluation-trigger-det-001
+      exists_after_restart: true
+      retrieved: true
+      sha256_match: true
+      contract_valid: true
+      collision_fail_closed: true
+      reproduction_match: true
+      pass: true
+    - request: fnd-restart-f002
+      record_ref: FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS/fd-re-evaluation-trigger-det-002
+      exists_after_restart: true
+      retrieved: true
+      sha256_match: true
+      contract_valid: true
+      collision_fail_closed: true
+      reproduction_match: true
+      pass: true
+fd_enumerated: 6
+fd_expected: 6
+digest: 309d99ba8c748ce9aa36e968ffdadb99efe4733d74fc98969803606058e93b27
+pass: true
+failed: 0

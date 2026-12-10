@@ -1,0 +1,38 @@
+# OUV4-SA1 Steward Attribution Matrix (ADDENDUM-02 §5 / ADDENDUM-03 §4)
+# Columns per authority: Artefact | Origin Service | Current Steward | Provenance Identifier | Exchange Path | Status
+# CANDIDATE; evidence pointers are on-disk paths under this run-01 directory.
+artefacts:
+  - artefact: FA-ASSERTION/asrt-s1-sun-star
+    origin-service: S1
+    origin-steward: steward-s1
+    current-steward: steward-s2 (at S2/Srv2, after M1 import)
+    provenance-identifier: Srv1 (origin) preserved on receiver document
+    exchange-path: S1 --xp-m1-s1-to-s2 (XCHG-002)--> S2 ; return offer refused XCHG-002 xp-m9-s2-to-s1 (collision, fail-closed)
+    status: transferred; authorship preserved; stewardship transitioned to S2; return-refused original untouched at S1
+    evidence: exchange-points/xp-m1-s1-to-s2/{manifest,XCHG-002.exchange,import-report}.yaml ; estates/s2-sqlite records table ; estates/s1-fs/records/FA-ASSERTION/asrt-s1-sun-star.yaml (byte-identical)
+  - artefact: FA-ASSERTION/asrt-s1-disease-micro
+    origin-service: S1
+    origin-steward: steward-s1
+    current-steward: steward-s2 (at S2/Srv2, after M1 import)
+    provenance-identifier: Srv1 (origin) preserved on receiver document
+    exchange-path: S1 --xp-m1-s1-to-s2 (XCHG-001)--> S2 ; return offer refused XCHG-001 xp-m9-s2-to-s1 (collision, fail-closed)
+    status: transferred; authorship preserved; stewardship transitioned to S2
+    evidence: exchange-points/xp-m1-s1-to-s2/{manifest,XCHG-001.exchange,import-report}.yaml ; estates/s2-sqlite records table
+  - artefact: FA-ASSERTION/asrt-s2-sun-fusion
+    origin-service: S2
+    origin-steward: steward-s2 (authored at S2/Srv2 in M8)
+    current-steward: steward-s1's estate holds it (imported M9); authorship remains S2
+    provenance-identifier: Srv2 preserved through transfer
+    exchange-path: S2 --xp-m9-s2-to-s1 (XCHG-004)--> S1
+    status: transferred; authorship (S2) and stewardship (S1 custody) distinct on receiver document
+    evidence: exchange-points/xp-m9-s2-to-s1/{manifest,XCHG-004.exchange,import-report}.yaml ; estates/s1-fs/records/FA-ASSERTION/asrt-s2-sun-fusion.yaml
+  - artefact: FA-ASSERTION/asrt-s2-antibiotics
+    origin-service: S2
+    origin-steward: steward-s2 (authored at S2/Srv2 in M8)
+    current-steward: steward-s1's estate holds it (imported M9); authorship remains S2
+    provenance-identifier: Srv2 preserved through transfer
+    exchange-path: S2 --xp-m9-s2-to-s1 (XCHG-003)--> S1
+    status: transferred; authorship (S2) and stewardship (S1 custody) distinct on receiver document
+    evidence: exchange-points/xp-m9-s2-to-s1/{manifest,XCHG-003.exchange,import-report}.yaml ; estates/s1-fs/records/FA-ASSERTION/asrt-s2-antibiotics.yaml
+stewardship-transitions-replayed: 4 of 4 (M5 16/16; M10 17/17)
+refused-offers-no-transition: 2 (XCHG-001/002 of xp-m9-s2-to-s1; stewardship correctly unchanged, refusals governed)

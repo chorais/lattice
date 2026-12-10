@@ -69,6 +69,16 @@ type DerivedAssertionProposal struct {
 	// a classification, never a confidence value, never a governance surface
 	// (ADDENDUM-02 §6). Optional-means-optional: absent remains absent.
 	ConfidenceFamily string
+	// LensConditioningDigest is LV-2 (RL-2): the canonical digest of the
+	// declared lens conditioning carriage of the generating execution —
+	// carried verbatim as a conditioning provenance pin, never a governance
+	// surface. Optional-means-optional: absent remains absent.
+	LensConditioningDigest string
+	// PerspectiveSetDigest is MPV-RL-1: the canonical digest of the declared
+	// perspective set and conflict strategy of the generating execution —
+	// carried verbatim as a conditioning provenance pin, never a governance
+	// surface. Optional-means-optional: absent remains absent.
+	PerspectiveSetDigest string
 	// Lineage pins (PI-P4): the estate is valid for exactly this generation
 	// lineage.
 	ResultDigest     string
@@ -231,6 +241,8 @@ func GenerateProposals(strategy *ResolvedStrategy, x *ProviderExecution) (*Propo
 			StatusRecommendation:             p.StatusRecommendation,
 			ProducerConfidenceRecommendation: p.ProducerConfidenceRecommendation,
 			ConfidenceFamily:                 p.ConfidenceFamily,
+			LensConditioningDigest:           x.LensConditioningDigest,
+			PerspectiveSetDigest:             x.PerspectiveSetDigest,
 			ResultDigest:                     r.Digest,
 			GoalDigest:                       x.GoalDigest,
 			StrategyDigest:                   strategy.Digest,
@@ -294,6 +306,15 @@ func proposalDigest(p *DerivedAssertionProposal) string {
 	// recorded run (no invariant shift; ADDENDUM-02 §6).
 	if p.ConfidenceFamily != "" {
 		writeDigestLine(h, "confidence-family", p.ConfidenceFamily)
+	}
+	// RL-2 (LV-2): the lens conditioning digest enters the proposal digest
+	// only when present — the unconditioned and vocabulary-only postures of
+	// record digest byte-identically (no invariant shift; RL1 §11 protection).
+	if p.LensConditioningDigest != "" {
+		writeDigestLine(h, "lens-conditioning-digest", p.LensConditioningDigest)
+	}
+	if p.PerspectiveSetDigest != "" {
+		writeDigestLine(h, "perspective-set-digest", p.PerspectiveSetDigest)
 	}
 	writeDigestLine(h, "evidence-ordinals", ordinalList(p.EvidenceOrdinals))
 	writeDigestLine(h, "result-digest", p.ResultDigest)

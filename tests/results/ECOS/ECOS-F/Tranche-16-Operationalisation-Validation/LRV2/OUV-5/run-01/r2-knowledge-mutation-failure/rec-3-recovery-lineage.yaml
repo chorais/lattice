@@ -1,0 +1,98 @@
+# OUV5-R2 REC-3 Recovery Lineage Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-3
+# (Pre-Failure State, Failure State, Recovery State, Post-Recovery State)
+# Write-once. Never edited after creation.
+recovery_lineage_identifier: OUV5-R2-REC3-01
+scenario: OUV5-R2 Knowledge Mutation Failure
+run: LRV2/OUV-5/run-01
+estate_pattern_note: >
+  Unlike OUV5-R1 (which required the RP-3 separate-recovery-estate pattern
+  because an interrupted provider cycle contaminates its estate), every
+  refused OUV5-R2 leg performs zero estate writes (dispatch-stage refusal
+  before store access; population-stage denial with no persist), so all
+  four legs ran against ONE continuous seeded estate
+  (fs-estate-continuous/). Lineage is therefore proven by byte-level
+  manifest equality across legs rather than by separate estates.
+pre_failure_state:
+  estate: fs-estate-continuous (seeded known-valid state)
+  seeding: seeding/ (five persist transcripts, exit 0 each; seed set seeded
+    at 2026-12-09T23:20:41Z per seeding/seed-complete-timestamp.txt)
+  manifest: pre-state/estate-seed-sha256-manifest.txt (captured
+    2026-12-09T23:20:46Z)
+  records:
+    - records/FA-ASSERTION/asrt-positive-001.yaml
+      (sha256 8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817
+      — identical to the R1/OUV-1/OUV-2 subject fixture of record)
+    - records/FB-GOVERNANCE-RECORDS/fb-governance-records-ouv5r2-001.yaml
+      (sha256 0632247bec38f3478d361600b75c61ee1ba06e4e68f086e15df9b5bb5c99b1a2)
+    - records/FF-EVOLUTION-CANDIDATE/ff-evolution-candidate-ouv5r2-001.yaml
+      (sha256 72afa0565c3bc85f42f6c2dccb9809c0640b169eb9e386c4de61b03bb45b1156)
+    - records/FF-EVOLUTION-EVIDENCE/ff-evolution-evidence-ouv5r2-001.yaml
+      (sha256 28503aed33de37ef1c2ed080109a821886f934f908db97c4cf0a9c5efa14bc17)
+    - records/FF-EVOLUTION-STATE/ff-evolution-state-ouv5r2-001.yaml
+      (sha256 1efae836e5921a6cf9ce5f6adce99983d13ef7fad07d2e50f25fd71d0ff9ef39)
+failure_state:
+  estate: fs-estate-continuous (after the two invalid mutation attempts)
+  manifests: >
+    attempt-02-unrealised-candidate/estate-after-a02-sha256-manifest.txt is
+    byte-identical to the seed manifest — machine-proof that BOTH refused
+    legs (a01 and a02) left the estate byte-unchanged (a01 has no dedicated
+    after-manifest because the estate was still exactly the seed state when
+    a02's manifest was captured; the a02-after manifest therefore certifies
+    the estate across a01+a02 combined). The a01 refusal additionally
+    occurs at the dispatch stage before any store access
+    (rec-2-failure-evidence.yaml OUV5-R2-REC2-01-A01).
+  records_changed: none
+  ghost_or_partial_records_admitted: none
+recovery_state:
+  estate: fs-estate-continuous (after the governed recovery request
+    foundation-ouv5r2-a03, 2026-12-09T23:20:51Z)
+  manifest: attempt-03-recovered/estate-after-a03-sha256-manifest.txt
+  diff_against_seed: >
+    exactly one line added — the FD trigger-event record
+    (sha256 66d7d0cc03dbd459d921cbcd13c54988d469ebb26398ba3da630b5650eb07e7f,
+    records/FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS/
+    fd-reeval-trigger-ouv5r2-001.yaml, round_trip_verified: true). All five
+    seed records byte-unchanged.
+  recovery_basis: >
+    Recovery executed only through the lawful governed path (ADDENDUM-02
+    RP-4): a corrected, fully valid re-evaluation request (trigger within
+    the register-declared closed set; realised candidate) entering through
+    the same foundation surface. No hand edit, no silent repair, no
+    evidence modification. The refused request fixtures were never altered
+    to make them pass; a03 is a distinct request of record (fixture sha256
+    6846002460427047268e630ff20ac52b6253cde0a8969b55e0b6ddf5dab7407e).
+post_recovery_state:
+  estate: fs-estate-continuous (after the a04 duplicate re-execution
+    refusal, 2026-12-09T23:20:56Z)
+  manifest: attempt-04-duplicate-refused/estate-after-a04-sha256-manifest.txt
+    and post-state/estate-final-sha256-manifest.txt (captured
+    2026-12-09T23:20:56Z)
+  diff_against_seed: exactly the same single FD line — the duplicate
+    re-execution changed nothing.
+  final_records: 6 (five seed records + the FD trigger-event record)
+lineage_continuity:
+  seed_record_continuity: >
+    All five seed records carry identical sha256 digests across pre-state,
+    every failure leg, the recovery leg and the final state — no seed
+    record was edited, removed or rewritten at any point.
+  single_new_record_continuity: >
+    The estate's only mutation across the entire scenario is the
+    governance-attributed FD trigger-event record introduced by the lawful
+    recovery request, whose estate-file sha256 matches the attempt-03
+    outcome document foundation_record.sha256.
+  history_rewrite_check: >
+    Attempt-04 machine-demonstrates the no-rewrite discipline as runtime
+    behaviour: a byte-identical re-issue of the successful request is
+    refused at persist (ET-1 record already exists; IA-01 no silent
+    overwrite). OUV5-S1 (lineage destroyed) and OUV5-S2 (history
+    rewritten) NOT TRIGGERED. OUV-2 addendum SC-1 (unexplained mutation)
+    and SC-2 (lineage break) NOT TRIGGERED.
+  subject_status_continuity: >
+    The subject assertion asrt-positive-001 remains at stored status
+    Evidenced in the FD record (status_stored: Evidenced;
+    status_proposed: Authorised; transition drift: false): the foundation
+    surface RECORDS the trigger event and does not apply status mutation
+    (ECOS-F:7:3 E-10/INV-2 posture), so the estate's subject state is
+    unchanged by construction — recorded as the governed, expected outcome,
+    not a discrepancy.

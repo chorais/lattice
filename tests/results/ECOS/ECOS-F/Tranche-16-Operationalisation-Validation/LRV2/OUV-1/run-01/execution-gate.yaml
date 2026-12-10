@@ -1,0 +1,76 @@
+# OUV-1 Execution Gate Record — ADDENDUM-02 Execution Gates
+# No operational run is classified as evidence until all five gates are
+# present. This record is written BEFORE execution and never edited after
+# (write-once estate).
+#
+# Gate 1 — Descriptor
+descriptor: lattice/tests/descriptors/EX-S11-LIVE-1.yaml
+descriptor_selection_rationale: >
+  EX-S11-LIVE-1 ("What Is Lattice?") is the S11 focused live validation
+  descriptor of record EXECUTED LIVE in the accepted Tranche-15 estate
+  (S11-LIVE-SCENARIO-01: 120/120 runs successful, endpoint
+  http://192.168.68.86:11434, model gemma4:12b, temp 0, NUM_CTX 16384,
+  NUM_PREDICT 8192). Re-executing it under LRV2 with the identical
+  endpoint/model posture gives AC-LRV2-8 its direct comparison line:
+  same descriptor digest of record, two execution contexts (clean-room
+  Tranche-15 vs operational LRV2). Alternative considered and declined:
+  EX-P1..P4 (S6A legs authorised-but-blocked in Tranche-15 §221) have no
+  accepted live baseline to compare against.
+descriptor_digest: recorded in the run journal at execution (J-1 carriage)
+
+# Gate 2 — Scenario Definition
+scenario: OUV-1 Persistent Knowledge
+scenario_source: LRV2-D2-operational-scenario-corpus.md §2 OUV-1
+question_of_record: >
+  What happens when understanding survives beyond a single runtime
+  execution? (Knowledge remains explainable after restart — NOT merely
+  "storage survives a restart".)
+authority_reminder_of_record: >
+  Authority Review 2026-12-09: evidence must demonstrate State Before
+  Restart, State After Restart, Lineage Continuity, Knowledge Continuity,
+  Governance Continuity with explicit comparison. A successful restart
+  producing unexplained state changes is FAILURE EVIDENCE, not success.
+  New gates: AC-LRV2-23 (persistent knowledge remains explainable after
+  restart and reload), TD-LRV2-7 (0 unexplained persistence transitions).
+
+# Gate 3 — Implementation Reference
+implementation_references:
+  - internal/restart (restart/reload machinery of record: enumeration,
+    discovery, query, determination, foundation restart surfaces)
+  - cmd/restartcheck (terminate-process validation CLI; each phase a
+    separate OS process — the Terminate Process step is a fact of the
+    evidence)
+  - cmd/lrv (understanding-chain harness; persists FA-PERSPECTIVE and
+    FA-LENS corpus records into its storage root; journal is the evidence
+    artefact)
+  - cmd/lattice (enumerate / trace / explain / inspect / persist / status
+    operators over live estates)
+  - internal/store/postgres (persistent storage provider; certification
+    database provisioned at persist, disposed at verify per machinery of
+    record)
+
+# Gate 4 — Acceptance Mapping
+acceptance_mapping:
+  primary: AC-LRV2-6, AC-LRV2-23
+  supporting: AC-LRV2-3, AC-LRV2-4, AC-LRV2-5, AC-LRV2-21, AC-LRV2-22
+  deferred_items_exercised: X-1, X-2, X-3
+  thresholds: TD-LRV2-1, TD-LRV2-3, TD-LRV2-4, TD-LRV2-7
+  descriptor_domains: OD-2 (primary), OD-8
+
+# Gate 5 — Evidence Location
+evidence_location: >
+  lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-1/run-01/
+  (write-once; this directory is never edited after creation; re-runs
+  create run-02, never overwrite)
+
+# Execution posture
+provider_posture:
+  endpoint: http://192.168.68.86:11434   # endpoint of record (never localhost)
+  model: gemma4:12b                      # model of the accepted S11 live estate
+  authorised_model_set: gemma4:26b, gemma4:12b, gpt-oss:latest
+  salt_declaration: minted at execution, recorded in the journal
+  evidence_classification: >
+    Runs against the live endpoint with real persistence are OPERATIONAL
+    EVIDENCE. Echo-provider runs and machinery validation runs are
+    supporting baseline evidence, labelled as such and never counted
+    toward AC/TD satisfaction alone.

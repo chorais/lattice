@@ -1,0 +1,69 @@
+# OUV-6 Run-01 Stage 5 — Recovery within governed runtime behaviour
+# CANDIDATE operational evidence; disposition belongs to the Authority.
+stage: OUV-6 stage 5 of the composite operational journey (OUV-6-01 §4; OUV-6-01 §5)
+scenario-element: Recovery Event
+method: >
+  REC-1..REC-5 recovery records authored over the stage-4 pv-a02 ->
+  pv-b02 failure/recovery arc (declared PV-G4 transport failure recovered by
+  PV-G5 governed provider substitution), per the accepted OUV-5 recovery
+  evidence schema (AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3) under
+  the OUV-6 GOV-6 Recovery Decision class. No Go implementation was created
+  or modified (RB-2). No re-execution of the failed leg was performed.
+records:
+  - rec-1-recovery-event.yaml (OUV6-S5-REC1-01) — recovery event: trigger,
+    detection (09:54:12Z), recovery (09:54:28Z), authority, outcome RECOVERED
+  - rec-2-failure-evidence.yaml (OUV6-S5-REC2-01) — failure evidence: Provider
+    transport failure, class Transport/Provider, cause, surface, affected
+    artefacts (none), governance classification
+  - rec-3-recovery-lineage.yaml (OUV6-S5-REC3-01) — recovery lineage:
+    pre-failure / failure / recovery / post-recovery states; descriptor,
+    salt-family, provider-attribution and evidence-root continuity
+  - rec-4-replay-verification.yaml (OUV6-S5-REC4-01) — replay verification:
+    four machine-verified datapoints (recovery-leg J-14 11/11 Reproduced;
+    failure reconstruction from pinned captures; deterministic arc linkage;
+    cross-leg behavioural equivalence pv-b02 vs pv-b01)
+  - rec-5-governance-recovery.yaml (OUV6-S5-REC5-01) — governance recovery:
+    GOV-6 chain, recovery decision, steward, authority references
+recovery-chain:
+  failure: 2026-12-10T09:53:42Z -> 09:54:12Z (pv-a02: ET-1 lrv-llm-provider
+    (Transport); dial tcp 192.168.68.86:1: i/o timeout; exit 1; no journal —
+    fail-closed)
+  detection: transport surface (exit code + stderr + structured
+    transport-error.json + journal absence)
+  governance: GOV-6 Recovery Decision — governed provider substitution under
+    AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-03 §4 OUV5-R4D and the
+    Approved Provider Matrix (OUV-3-01 §3)
+  recovery: 2026-12-10T09:54:28Z (pv-b02 run start; completed exit 0,
+    accepted attempt 1, journal pinned)
+  replay: recovery-leg J-14 11/11 Reproduced; failure reconstructable from
+    pinned captures; cross-leg structural equivalence verified
+  explanation: every link above is reconstructable from evidence alone
+classification: Provider (distinct recovery class; no generic class used)
+stop-conditions:
+  OUV5-S1 lineage destroyed: NOT TRIGGERED
+  OUV5-S2 history rewritten: NOT TRIGGERED (failure evidence stands verbatim;
+    recovery is a distinct run)
+  OUV5-S3 governance attribution lost: NOT TRIGGERED
+  OUV5-S4 replay unrecoverable: NOT TRIGGERED
+  OUV5-S5 recovery outcome unexplained: NOT TRIGGERED
+  OUV5-S6 untraceable knowledge created: NOT TRIGGERED
+  OUV6-S1..S6: NOT TRIGGERED (reviewed in REC-1)
+  R4-S1..S6: NOT TRIGGERED (provider failure classified; recovery attributed;
+    substitution disclosed; replay reconstructs provider path; governance
+    state preserved; variance classified PV-G5)
+thresholds-supported:
+  TD-LRV2-25 recovery events captured: 1 recovery event, fully captured
+  TD-LRV2-26 recovery events replayable: yes (REC-4)
+  TD-LRV2-27 governance attribution preserved: yes (REC-5)
+  TD-LRV2-28 lineage losses: 0
+  TD-LRV2-29 history rewrites: 0
+  TD-LRV2-30 unexplained recovery outcomes: 0
+  TD-LRV2-31 provider failures classified: 1/1 (Transport)
+  TD-LRV2-32 provider substitutions visible: 1/1
+  TD-LRV2-33 recoveries replayable: 1/1
+  TD-LRV2-34 governance drifts: 0
+  TD-LRV2-35 unclassified failure events: 0
+cross-references:
+  ledger: recovery rows enter OUV6-G1 (Governance Ledger) and OUV6-D7
+  matrix: recovery chain enters OUV6-R1 (Runtime Behaviour Matrix)
+  rb: RB-1/RB-2 sections in reports; no Go code created or modified

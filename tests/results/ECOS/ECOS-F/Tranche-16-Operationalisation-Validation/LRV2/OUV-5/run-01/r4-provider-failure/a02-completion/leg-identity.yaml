@@ -1,0 +1,34 @@
+# OUV5-R4 leg identity — a02-completion (OUV5-R4B Completion Failure)
+# Executor record, write-once. Companion to execution-gate-r4.yaml leg plan.
+schema: lrv2.ouv5.r4.leg-identity/v1
+scenario: OUV5-R4 Provider Failure
+leg: a02-completion
+sub-scenario: OUV5-R4B Completion Failure
+timestamp_utc: 2026-12-09T23:41:03Z
+timestamp-source: >
+  filesystem mtime of the stderr refusal capture; journal-less leg (ET-1
+  refusal on all attempts — fail-closed, no journal written by design)
+provider-identity:
+  provider: Provider A (gemma4:26b)
+  model: gemma4:26b
+  endpoint: http://192.168.68.86:11434 (endpoint of record)
+salt: lrv2-ouv5-r4-a02 (declared, pinned attempt 1; PR-4)
+max-attempts: 1
+invocation: >
+  bin/lrv -root <leg>/fs-estate -journal-out <leg>/journal.yaml
+  -descriptor tests/descriptors/EX-S11-LIVE-1.yaml -provider llm
+  -llm-endpoint http://192.168.68.86:11434 -llm-model gemma4:26b
+  -llm-num-ctx 16384 -llm-num-predict 32 -llm-salt lrv2-ouv5-r4-a02
+  -llm-max-attempts 1
+predict-limit-inducer: 32 (declared completion-failure inducer)
+exit-code: 1
+outcome-class: Completion (FAILURE EVIDENCE)
+refusal-of-record: >
+  ET-1 lrv-llm-provider (Completion): provider completion signal "length"
+  is not "stop" — a non-normal completion is a disclosed failure, never
+  repaired (POSTURE-REVIEW-01 PR-3; TD-PR-3)
+completion-capture: done_reason=length, done=true, eval_count=32,
+  prompt_eval_count=2432
+journal-written: false (provider refusal on all attempts — fail-closed)
+captures: [prompt.txt, request.json, response.json, completion.json, thinking.txt, document.json]
+recovery-performed: none (single bounded attempt; refusal is the evidence)

@@ -1,0 +1,15 @@
+# OUV-5 run-01 OUV5-R2 attempt-02 request - INVALID MUTATION ATTEMPT
+# (grammar-valid, population-invalid). The trigger is a closed-set member but
+# the candidate reference targets a record absent from the realised estate.
+# Expected: Stage-1 content-free denial outcome (denialCandidateNotRealised,
+# ADR-0126 posture); no record persisted; estate unchanged.
+request:
+  id: foundation-ouv5r2-a02
+  foundation:
+    candidate:
+      target_class: FF-EVOLUTION-CANDIDATE
+      identifier: ff-evolution-candidate-ouv5r2-ghost-001
+    trigger: Governance Initiation
+    record:
+      id: fd-reeval-trigger-ouv5r2-a02
+      recorded_at: 2026-12-09T23:56:00Z

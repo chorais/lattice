@@ -1,0 +1,53 @@
+schema: lrv2.ouv3.provider-record/v1
+scenario: OUV-3 Real Provider Behaviour (AUTHORITY-ECOS-F-16-LRV2-OUV-3-01 + ADDENDUM-01)
+run: run-01
+provider-slot: D
+provider-identity: llama3:latest (UNAUTHORISED — outside the closed authorised set of record)
+classification: PV-4 Failure
+classification-reason: >
+  Provider D did not produce a valid understanding. The runtime model
+  gate refused the override fail-closed with a typed ET-1 refusal before
+  any live transport occurred (descriptor loaded and validated first;
+  no understanding, proposal, candidate or governance artefact was
+  generated; no journal was produced). This is a governed refusal —
+  FAILURE EVIDENCE of record, demonstrating AC-LRV2-31 (provider failures
+  governable) and AC-LRV2-36 (no provider becomes authority: an
+  unauthorised model cannot enter the estate by self-declaration).
+  Not PV-1/PV-2/PV-3: no understanding was produced, so no equivalence,
+  variance or contradiction exists to classify.
+refusal-details:
+  exit-code: 1
+  refusal-class: ET-1 lrv-llm-provider (Model)
+  refusal-text: >
+    lrv harness: execute provider: ET-1 lrv-llm-provider (Model): live
+    model override "llama3:latest" is not authorised — declare one of
+    gemma4:26b, gemma4:12b, gpt-oss:latest via -llm-model or
+    WS_D_LLM_MODEL or clear the override
+  gate-location: cmd/lrv/provider_llm.go (closed authorised set enforcement, fail-closed)
+  execution-salt: lrv2-ouv3-exec-d01 (declared; consumed by no completed run)
+pex-steps:
+  PEX-1 load-descriptor: EX-S11-LIVE-1 loaded
+  PEX-2 validate-descriptor: PASS — descriptor digest matched at load
+  PEX-3 execution-manifest: refused — no manifest written (refusal occurred before manifest stage; this record + raw output are the evidence)
+  PEX-4 understanding-generation: NOT EXECUTED — fail-closed refusal
+  PEX-5..PEX-10: NOT EXECUTED — fail-closed refusal
+residue-disclosure:
+  fs-estate: >
+    The estate directory contains exactly two descriptor-declared input
+    records (FA-PERSPECTIVE/fa-perspective-lrv-ex-s11-live-1 ·
+    FA-LENS/lens-iv-elevate) persisted during descriptor loading, before
+    the model gate refused. No understanding, proposal, candidate,
+    governance or journal artefact exists. Residue retained verbatim as
+    failure evidence — not cleaned, not suppressed.
+  journal: none produced
+stop-conditions: none — the refusal is governed failure evidence (TPR-4 class: provider-specific failure; matrix continued)
+recovery-events: none required — fail-closed refusal needs no recovery (SPV-1..SPV-4 not triggered)
+artefacts:
+  refusal-output: refusal-output.txt (raw stdout+stderr, write-once)
+  estate-residue: fs-estate/records/ (two descriptor-declared inputs)
+attribution:
+  AC-LRV2-21:
+    - model gate -> Tranche-15 governance foundation (closed authorised set; ET-1 typed refusal surface)
+  AC-LRV2-22:
+    - Tranche-15 Foundation (governance gate) -> Implementation (cmd/lrv provider gate) -> Operational Scenario (OUV-3 Provider D refusal attempt) -> Evidence (refusal-output.txt + this record)
+status: Provider D COMPLETE AS GOVERNED REFUSAL — classified PV-4 — FAILURE EVIDENCE, CANDIDATE

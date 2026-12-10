@@ -1,0 +1,184 @@
+Schema: lattice.journal/v1
+J-1 Example Identity:
+    Example Identity: EX-MPV-R5-CITY
+    Corpus Version: lrv-corpus-v1
+    Execution Timestamp: "2026-12-10T15:24:09Z"
+Descriptor Posture: Descriptor-Driven
+Descriptor Provenance:
+    Descriptor Identity: EX-MPV-R5-CITY
+    Schema Version: 1
+    Descriptor Digest: fe0ff8f5bd53e38b700bcbff90ebda244249063690bb0e16a4fbbe2faf1cc28c
+    Title: What Is A City? (Multi-Perspective Conditioning Arm, MPV-RL-1)
+    Domain: knowledge
+    Category: perspective-conditioning
+    Purpose: |
+        Multi-perspective conditioning arm of MPV-RL-1 (MPV-R5 City example): over the fixed declared estate, declared question and declared lens chain, the declared perspective set {historical, economic, cultural} simultaneously conditions ONE understanding formation through the realised Perspective Set carriage (MPV-RL-1A/1B) with attribution, ordering, weighting and conflict strategy surviving into the formation (AC-MPV-RL-1..11).
+    Questions:
+        - What is a city?
+    Perspectives:
+        - historical
+        - economic
+        - cultural
+    Lenses:
+        - lens-iv-elevate
+    Evidence Records: 4
+    Evidence Posture: declared
+J-4 Input Artefacts:
+    Input Artefacts:
+        - Class: FA-PERSPECTIVE
+          Identifier: fa-perspective-lrv-ex-mpv-r5-city
+          Role: Driving Perspective
+        - Class: FA-LENS
+          Identifier: lens-iv-elevate
+          Role: Lens Chain Entry
+        - Class: Reasoning Question
+          Identifier: What is a city?
+          Role: Perspective Conditioning (PI-3)
+        - Class: Declared Perspective Set Member
+          Identifier: historical
+          Role: |
+            Multi-Perspective Conditioning (MPV-1, member 1 of 3): The historical perspective reads the estate through the documented continuity: the settlement record is its declared basis, and it holds that the city is the dated inheritance each generation receives and alters. It treats the market record as one activity inside that continuity and the identity record as the memory the continuity preserves; its truth model is the preserved timeline and its reasoning emphasis is continuity and change.
+        - Class: Declared Perspective Set Member
+          Identifier: economic
+          Role: |
+            Multi-Perspective Conditioning (MPV-1, member 2 of 3): The economic perspective reads the estate through the market: the trade record is its declared basis, and it holds that the city exists because agglomeration pays — employment, productivity and capital concentrate where exchange is cheapest. It treats the settlement record as the footprint the market grew within and the identity record as part of what the market sells and sustains; its truth model is the measured market and its reasoning emphasis is cost and concentration.
+        - Class: Declared Perspective Set Member
+          Identifier: cultural
+          Role: |
+            Multi-Perspective Conditioning (MPV-1, member 3 of 3): The cultural perspective reads the estate through meaning: the identity record is its declared basis, and it holds that the city is the belonging its communities experience — art, language and festival are what make a settlement a place. It treats the settlement record as the stage the meaning accumulates on and the market record as one expression of the community's life; its truth model is lived meaning and its reasoning emphasis is identity and belonging.
+        - Class: Conflict Strategy
+          Identifier: visibility
+          Role: 'Multi-Perspective Conditioning (MPV-2): all matches attributed, no winner selected (default-of-record posture, explicitly declared)'
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-settlement-charter-continuity-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 1)
+          Confidence Family: Modelled
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-market-trade-employment-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 2)
+          Confidence Family: Measured
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-identity-art-community-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 3)
+          Confidence Family: Testimonial
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-neutral-posture-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 4)
+          Confidence Family: Testimonial
+        - Class: Strategy Declaration
+          Identifier: lrv-harness-strategy
+          Role: Strategy Declaration
+    Working Set Digest: fcf080804593afea613611465c90874b0c62a559198728e996ff96060e8cef85
+J-5 Perspective:
+    Perspective: fa-perspective-lrv-ex-mpv-r5-city
+    Perspective Version: v1
+    Perspective Digest: 4733495f36f3c0bfe9c67dfaece007ca7a166490e47717901bb41576b590c42e
+    Working Set Digest: fcf080804593afea613611465c90874b0c62a559198728e996ff96060e8cef85
+    Weighted Evaluation Digest: 67667c3e18e09bd6908fb16c340824213e93338721990f3e33db6bd3f9bb19c7
+J-6 Lens Chain:
+    Flow Type: Serial
+    Status: Completed
+    Lens Digest: 36a21808ca4fbb35559ea367e07cfd6a0378d831ce3c04885d11d713cce89431
+    Interpretive Eligibility Set Digest: f63cf005a2d7816126420088f3e6d56e29c12a435d650ecb134ec845ad5424f0
+    Interpretive Synthesis Digest: c91c4839e154cd996854b06b23454067eae3fed05476c39aee837a95f66216f0
+    Lens Stages:
+        - Position: 0
+          Lens: lens-iv-elevate
+          Lens Version: v1
+          Participation: Production
+J-7 Reasoning Goal:
+    Aim: What is a city?
+    Reasoning Goal Digest: c200d572b2bcde190c5aaf2fcc010db4e0c36eea19a5bd454a29456ee05b0f80
+J-8 Strategy:
+    Strategy: lrv-harness-strategy
+    Strategy Version: v1
+    Understanding Strategy Digest: 3d5f948d510fa2e194266c8bfefe8f7ab8dd9e23e63e73adad9cd75c9f3ece31
+J-9 Understanding Result:
+    Provider: ollama
+    Provider Version: gemma4:12b
+    Provider Posture: Live single-shot capture-and-pin (LRV S5 real-provider leg; AUTHORITY-ECOS-F-15-LRV-ADDENDUM-05 §3 scoped validation authorisation); separate thinking channel disabled — disclosed reasoning carried by the in-document Reasoning Trace
+    Result Digest: 863cad9de6f8ff43b69dbada1d6de53910e86673ae9e662cf0601d51086a6057
+    Event Digest: f2130f118dbdfdeefccb29c8570779e759bf47cb8c75741d2499ffd5ea7f207f
+    Validation Outcome: Valid · 2 findings · 4 evidence references · 3 assertion proposals · 3 relationship proposals · confidence recommendations absent
+    Findings: 2
+    Evidence: 4
+    Proposed Assertions: 3
+    Proposed Relationships: 3
+    Confidence Recommendations: 0
+J-10 Proposal Estate:
+    Proposal Digest: 5d56a5c64c31478a8b398e1195f04d36420f0fdb9dcd086ddcd60f4ae781935e
+    Proposals: 3
+J-11 Candidate Estate:
+    Candidate Digest: bd5df0ed66da596b7b078e57d95476b9637e67202a95794ac7f41a0210c0e3e2
+    Candidates: 3
+J-12 Engram Candidate Estate:
+    Engram Digest: 82768091d097fb3a613b3440b52c114fe152a3d2c3d2020538345a35c57dd2f6
+J-13 Governance Intake:
+    Governance Digest: 7f99931fa97894d7ddb9d08065fc69da445b58d3dffcf10dbea722e1bfe6eeca
+    Governance Boundary: 'Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing: no approval, no promotion, no adoption, no assertion, no knowledge status, no governance outcome; the runtime may package, and only governance may decide'
+    Governance Intakes: []
+    Recorded Citations: []
+J-14 Replay Transcript:
+    - Stage: Perspective Execution
+      Original Digest: 4733495f36f3c0bfe9c67dfaece007ca7a166490e47717901bb41576b590c42e
+      Replay Digest: 4733495f36f3c0bfe9c67dfaece007ca7a166490e47717901bb41576b590c42e
+      Replay Result: Reproduced
+    - Stage: Working Set
+      Original Digest: fcf080804593afea613611465c90874b0c62a559198728e996ff96060e8cef85
+      Replay Digest: fcf080804593afea613611465c90874b0c62a559198728e996ff96060e8cef85
+      Replay Result: Reproduced
+    - Stage: Weighted Evaluation
+      Original Digest: 67667c3e18e09bd6908fb16c340824213e93338721990f3e33db6bd3f9bb19c7
+      Replay Digest: 67667c3e18e09bd6908fb16c340824213e93338721990f3e33db6bd3f9bb19c7
+      Replay Result: Reproduced
+    - Stage: Lens Chain Execution
+      Original Digest: 36a21808ca4fbb35559ea367e07cfd6a0378d831ce3c04885d11d713cce89431
+      Replay Digest: 36a21808ca4fbb35559ea367e07cfd6a0378d831ce3c04885d11d713cce89431
+      Replay Result: Reproduced
+    - Stage: Reasoning Goal
+      Original Digest: c200d572b2bcde190c5aaf2fcc010db4e0c36eea19a5bd454a29456ee05b0f80
+      Replay Digest: c200d572b2bcde190c5aaf2fcc010db4e0c36eea19a5bd454a29456ee05b0f80
+      Replay Result: Reproduced
+    - Stage: Understanding Strategy
+      Original Digest: 3d5f948d510fa2e194266c8bfefe8f7ab8dd9e23e63e73adad9cd75c9f3ece31
+      Replay Digest: 3d5f948d510fa2e194266c8bfefe8f7ab8dd9e23e63e73adad9cd75c9f3ece31
+      Replay Result: Reproduced
+    - Stage: Understanding Result
+      Original Digest: 863cad9de6f8ff43b69dbada1d6de53910e86673ae9e662cf0601d51086a6057
+      Replay Digest: 863cad9de6f8ff43b69dbada1d6de53910e86673ae9e662cf0601d51086a6057
+      Replay Result: Reproduced
+    - Stage: Proposal Estate
+      Original Digest: 5d56a5c64c31478a8b398e1195f04d36420f0fdb9dcd086ddcd60f4ae781935e
+      Replay Digest: 5d56a5c64c31478a8b398e1195f04d36420f0fdb9dcd086ddcd60f4ae781935e
+      Replay Result: Reproduced
+    - Stage: Candidate Estate
+      Original Digest: bd5df0ed66da596b7b078e57d95476b9637e67202a95794ac7f41a0210c0e3e2
+      Replay Digest: bd5df0ed66da596b7b078e57d95476b9637e67202a95794ac7f41a0210c0e3e2
+      Replay Result: Reproduced
+    - Stage: Engram Candidate
+      Original Digest: 82768091d097fb3a613b3440b52c114fe152a3d2c3d2020538345a35c57dd2f6
+      Replay Digest: 82768091d097fb3a613b3440b52c114fe152a3d2c3d2020538345a35c57dd2f6
+      Replay Result: Reproduced
+    - Stage: Governance Handoff
+      Original Digest: 7f99931fa97894d7ddb9d08065fc69da445b58d3dffcf10dbea722e1bfe6eeca
+      Replay Digest: 7f99931fa97894d7ddb9d08065fc69da445b58d3dffcf10dbea722e1bfe6eeca
+      Replay Result: Reproduced
+J-15 Behaviour Outputs:
+    Behaviour Plane Present: false
+    Behaviour Plane Absence Reason: the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only
+    Behaviour Candidates: []
+    Behaviour Candidate Absence Reason: ""
+Disclosed Optional Stages:
+    - Stage: Understanding Confidence
+      Disposition: Absent
+      Reason: the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)
+    - Stage: Understanding Event Persistence
+      Disposition: Absent
+      Reason: the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)
+    - Stage: Question Coverage
+      Disposition: Present
+      Reason: 'question of record: What is a city?; descriptor declares 1 question(s); declared contradiction posture: contradictions_visible=true'
+    - Stage: Provider Recovery
+      Disposition: Present
+      Reason: 'bounded recovery posture: max 3 attempts, first gate-passing attempt accepted, no semantic retry (POSTURE-REVIEW-01 PR-5; AC-PR-8); attempt 1 (salt EXECUTION-SALT-MPV-RL1-2026-12-10, captures tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2-MPV-RL1/run-01/live-llm/r5-visibility/journal-mpv-r5-visibility-llm-captures): accepted — fidelity Fringe=4 — shape Focused'
+Journal Digest: 07cc8aee3955c725f120d5248ba94ccc3e03bdbceccaa4cb0b839e8a94db81d0

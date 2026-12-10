@@ -1,0 +1,43 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV5-D3 Governance Preservation Analysis (AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 §14;
+# disposition AUTHORITY-ECOS-F-16-LRV2-OUV-5-DISPOSITION-01 §9: Governance survives recovery)
+question: did governance survive recovery without drift, loss or bypass?
+determination-candidate: YES — every recovery decision is attributed, every refusal governed, and no governance state changed without explanation across all five scenarios
+governance-preservation-findings:
+  - scenario: OUV5-R1
+    finding: >
+      recovery decision taken under ADDENDUM-02 RP-3/RP-4 (recover only from
+      known-valid state) with fresh declared salt lrv2-ouv5-r1-a02 per
+      POSTURE-REVIEW-01 PR-4; REC-5 governance-recovery chain present; salts
+      traced in the journal of record; descriptor binding intact
+  - scenario: OUV5-R2
+    finding: >
+      both invalid mutations refused by the estate's own governance surfaces
+      (closed-set trigger gate ET-1 E-ENUM-MEMBERSHIP per ADR-0132 D-4/INV-8;
+      Stage-1 realised-population content-free denial per ADR-0126) BEFORE any
+      knowledge entered the estate; the governed recovery request was admitted
+      with full provenance register revision 18 and linkage determination
+      accepted; the byte-identical duplicate was refused at persist (IA-01)
+  - scenario: OUV5-R3
+    finding: >
+      tampered import refused at the receiving integrity gate pre-admission
+      and governed by a persisted FB-GOVERNANCE-RECORDS Review/Challenge
+      record in the dedicated refusal receiver with NO artefact admitted; the
+      lawful recovery import carried an acceptance governance record; no
+      exchange bypassed governance (AC-LRV2-54 posture)
+  - scenario: OUV5-R4
+    finding: >
+      every refusal is a typed fail-closed ET-1 outcome; in-run gate-refused
+      attempts recorded with per-attempt fidelity disclosure in the journal
+      Provider Recovery surface (TD-PR-4); the provider substitution A->B is
+      declared in the execution gate substitution_disclosure, leg identities
+      and PF-4; no governance state change (TD-LRV2-34 posture: 0 drifts)
+  - scenario: OUV5-R5
+    finding: >
+      composite validation read-only; the four substantive recovery decisions
+      remain of record in the constituent rec-5/pf-2 files; R5 records the
+      validation outcome only
+governance-drift-observed: 0 (TD-LRV2-27 posture 5/5 = 100% governance attribution preserved; TD-LRV2-34 posture 0; TD-LRV2-5 exposure 0 governance bypasses — all CANDIDATE of record)
+tier-2-corpus-trace:
+  - governance gates inherit the accepted Tranche-15 governance principles and WSF-D5 Operational Governance Model (per INPUT-CORPUS-DISPOSITION-01 tiering; AC-LRV2-21/AC-LRV2-22 attribution path)
+  - governance records are real FB-GOVERNANCE-RECORDS persisted in run-scoped fs estates, not log lines

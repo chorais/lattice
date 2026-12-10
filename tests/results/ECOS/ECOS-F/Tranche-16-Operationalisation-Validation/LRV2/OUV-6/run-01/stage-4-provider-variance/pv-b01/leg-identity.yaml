@@ -1,0 +1,39 @@
+# OUV6 stage-4 leg identity — pv-b01 (PV-G2 variant: Provider B clean reference run)
+# Executor record, write-once. Companion to execution-gate.yaml leg plan.
+schema: lrv2.ouv6.stage4.leg-identity/v1
+scenario: OUV-6 Governed Runtime Behaviour — Stage 4 Provider Variance
+leg: pv-b01
+sub-scenario: PV-G2 variant-basis (Provider B; governance surfaces for equivalence/variant classification vs pv-a01)
+timestamp_utc: 2026-12-10T09:53:14Z
+timestamp-source: journal J-1 Execution Timestamp (self-declared; run start)
+provider-identity:
+  provider: Provider B (gemma4:12b)
+  model: gemma4:12b
+  endpoint: http://192.168.68.86:11434 (endpoint of record)
+salt-attempt-1: lrv2-ouv6-pv-b01 (declared, pins attempt 1; PR-4)
+salts-attempts-2-3: [] (not minted — accepted attempt 1)
+max-attempts: 3
+invocation: >
+  bin/lrv -root <leg>/fs-estate -journal-out <leg>/journal.yaml
+  -descriptor tests/descriptors/EX-S11-LIVE-1.yaml -provider llm
+  -llm-endpoint http://192.168.68.86:11434 -llm-model gemma4:12b
+  -llm-num-ctx 16384 -llm-num-predict 8192
+  -llm-salt lrv2-ouv6-pv-b01 -llm-max-attempts 3
+exit-code: 0
+outcome-class: Clean acceptance (first gate-passing attempt accepted)
+attempt-chain-as-observed:
+  - attempt: 1
+    salt: lrv2-ouv6-pv-b01
+    disposition: accepted
+    trigger: fidelity Fringe=5 — shape Focused (no gate-refusal; fringe-class only)
+    captures: journal-llm-captures
+observation: >
+  Provider B accepted at attempt 1 where Provider A required three attempts
+  (two gate-refusals on substituted-class quote-fidelity defects). The attempt
+  chain difference is a governance-surface difference and is classified in the
+  PV ledger as observed reality, not normalised.
+journal-written: true
+journal-self-declared-digest: 8192c9b5177bfe53c647d4cd4d3a68d857b211ee6dbe831de3d0a3f9ac4580bb
+journal-file-sha256: d8666062f91dba9c6d176e506c3d7ed7ac1a8dd525c17e9e58671324bf0fdfe8
+captures-per-attempt: [journal-llm-captures]
+recovery-performed: none required (accepted attempt 1; PR-5 no-op)

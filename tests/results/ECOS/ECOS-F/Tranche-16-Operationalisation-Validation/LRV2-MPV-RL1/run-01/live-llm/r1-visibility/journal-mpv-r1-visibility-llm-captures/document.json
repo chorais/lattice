@@ -1,0 +1,31 @@
+{
+"evidence": [
+{"ordinal": 0, "quote": "Scientific record: disease is caused by microbial pathogens \u2014 germ theory holds that specific microorganisms produce specific diseases through an observable causal mechanism; the empirical method of observation, controlled experiment and replication measures the pathogen's role in infection and transmission.", "reference": {"identifier": "asrt-lrv-disease-scientific-germtheory-01", "target_class": "FA-ASSERTION"}},
+{"ordinal": 1, "quote": "Historical record: disease moves through populations along a recorded timeline \u2014 plague, cholera and influenza epidemics recur across the documented continuity of cities and trade routes; the evolution of medical doctrine from miasma theory to contagion discipline is preserved as a dated sequence of epidemics, quarantines and public health responses.", "reference": {"identifier": "asrt-lrv-disease-historical-epidemic-01", "target_class": "FA-ASSERTION"}},
+{"ordinal": 2, "quote": "Religious record: disease is a spiritual affliction \u2014 moral cause operates through divine judgement, and the community responds through prayer, ritual purification and penitential observance; the testimony of the faithful records affliction and recovery as acts of moral consequence rather than as mechanisms.", "reference": {"identifier": "asrt-lrv-disease-religious-moralcause-01", "target_class": "FA-ASSERTION"}},
+{"ordinal": 3, "quote": "Reference record: this record declares no special classification; it exists so that the declared posture of every perspective-set member toward an unmatched item remains visible rather than silent.", "reference": {"identifier": "asrt-lrv-neutral-posture-01", "target_class": "FA-ASSERTION"}}
+],
+"explanation": "The interpretation of what causes disease is presented through three distinct, non-reconciled lenses. The scientific perspective identifies microbial pathogens as the causal mechanism via empirical observation. The historical perspective views disease as a phenomenon of population movement and evolving doctrine over time. The religious perspective attributes disease to moral and spiritual consequences. These perspectives are kept in visible conflict as per the visibility strategy; the scientific record is treated as a mechanism, the historical as a timeline of doctrine, and the religious as a testimony of belief. No single cause is selected as definitive, as the conflict between empirical mechanism and moral-spiritual consequence is preserved.",
+"findings": [
+{"class": "Structural", "evidence_ordinals": [0, 1, 2], "ordinal": 0, "statement": "The estate contains three distinct causal models for disease: microbial, historical-doctrinal, and moral-spiritual."},
+{"class": "Procedural", "evidence_ordinals": [0, 1], "ordinal": 1, "statement": "The scientific and historical records provide different methods of verification: empirical replication versus chronological documentation."}
+],
+"proposed_assertions": [
+{"class": "Primary", "evidence_ordinals": [0], "ordinal": 0, "statement": "Disease is caused by microbial pathogens through observable causal mechanisms.", "status_recommendation": "Adopt"},
+{"class": "Primary", "evidence_ordinals": [1], "ordinal": 1, "statement": "Disease is understood as a phenomenon of population movement and evolving medical doctrine.", "status_recommendation": "Adopt"},
+{"class": "Primary", "evidence_ordinals": [2], "ordinal": 2, "statement": "Disease is a spiritual affliction resulting from moral consequences.", "status_recommendation": "Adopt"}
+],
+"proposed_relationships": [
+{"object_evidence_ordinal": 0, "ordinal": 0, "statement": "The religious record treats the scientific mechanism as a description of vessels rather than causes.", "subject_evidence_ordinal": 2, "type": "Contradicts"},
+{"object_evidence_ordinal": 1, "ordinal": 1, "statement": "The scientific record represents the latest term in the historical evolution of medical doctrine.", "subject_evidence_ordinal": 0, "type": "Supports"}
+],
+"reasoning_trace": [
+"Identify the scientific perspective's focus on microbial pathogens and empirical replication.",
+"Identify the historical perspective's focus on population movement and the evolution of doctrine.",
+"Identify the religious perspective's focus on moral consequence and spiritual affliction.",
+"Apply the visibility conflict strategy to maintain all three causal models without reconciliation.",
+"Map the scientific record as a mechanism, the historical as a timeline, and the religious as a testimony of belief."
+],
+"schema_version": "ur-1",
+"summary": "The admitted estate presents a tri-fold interpretation of disease causation: a scientific model attributing disease to microbial pathogens via empirical observation, a historical model viewing disease as a chronological movement of epidemics and evolving public health doctrines, and a religious model interpreting disease as a spiritual affliction tied to moral consequence. These perspectives are held in visible tension, where the scientific and historical records provide mechanisms and timelines of observation, while the religious record provides a testimony of moral truth, with no single perspective overriding the others."
+}

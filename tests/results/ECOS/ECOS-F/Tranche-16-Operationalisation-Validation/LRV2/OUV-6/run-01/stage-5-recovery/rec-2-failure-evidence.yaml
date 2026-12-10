@@ -1,0 +1,60 @@
+# OUV-6 Stage 5 REC-2 Failure Evidence Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-2
+# (Failure Identifier, Failure Class, Failure Cause, Operational Surface,
+# Affected Artefacts, Governance Classification)
+# Write-once. Never edited after creation.
+failure_identifier: OUV6-S5-REC2-01
+scenario: OUV-6 Governed Runtime Behaviour — Stage 5 Recovery
+run: LRV2/OUV-6/run-01
+failure_class: Provider
+failure_events:
+  - failure_id: OUV6-S5-REC2-01-PV-A02
+    leg: stage-4-provider-variance/pv-a02
+    failure_type: Transport failure at the provider-transport surface (declared
+      negative endpoint, unreachable by construction)
+    failure_cause: >
+      Provider A (gemma4:26b) invoked with -llm-endpoint http://192.168.68.86:1
+      (declared negative endpoint of the PV-G4 leg plan) and max-attempts 1
+      (salt lrv2-ouv6-pv-a02). The HTTP transport to the /api/chat endpoint
+      timed out: "dial tcp 192.168.68.86:1: i/o timeout". No completion was
+      reached; no gate evaluation occurred; the run failed closed.
+    observed: >
+      exit 1 (pv-a02/exit.txt); stderr: "lrv harness: execute provider: ET-1
+      lrv-llm-provider (Transport): provider endpoint unreachable: Post
+      \"http://192.168.68.86:1/api/chat\": dial tcp 192.168.68.86:1: i/o
+      timeout" (stderr sha256
+      ccee3e79d2c6f3beeeda0c02c7c41084c15bff1b2d7ada6f7c14eaf221666699);
+      stdout empty (zero bytes, sha256
+      e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855);
+      journal NOT written (fail-closed — the absence of journal.yaml is itself
+      machine-verifiable failure evidence, matching the OUV-5 R4-a01
+      precedent); attempt-1 request fully constructed and pinned before
+      failure (journal-llm-captures/prompt.txt, request.json, mtimes
+      09:53:42Z); structured capture transport-error.json (error_class
+      Transport; completion_reached false; mtime 09:54:12Z).
+    timing: request pinned 2026-12-10T09:53:42Z; failure closed 2026-12-10T09:54:12Z (~30s transport timeout)
+    failure_classification_note: DECLARED scenario leg (execution-gate.yaml
+      stage-4 leg plan; stage-4-record.yaml pv-a02) — FAILURE EVIDENCE, not
+      programme failure.
+operational_surface: >
+  bin/lrv (frozen clean-room reference instrument, built Dec 9 13:13)
+  llm-provider transport surface (internal lrv llm provider, ET-1 transport
+  classification), endpoint http://192.168.68.86:1 (declared negative), under
+  descriptor EX-S11-LIVE-1 (digest
+  a0a4764005348cd5d1f330914999e46f5dca4215c99a5ff1b6a10eb23777d328). The
+  long-lived postgres estate and all stage-1..3 evidence were NOT touched by
+  this leg (separate scratch fs-estate under the leg directory only).
+affected_artefacts:
+  estate_records_affected: none (pv-a02's fs-estate contains directory
+    scaffolding only — provider/, records/ — no records admitted, no journal)
+  prior_stage_evidence: byte-untouched (stage-1/2/3 files and the postgres
+    estate were not referenced by the failure leg)
+  failure_evidence_artefacts: exit.txt, stdout.txt (empty), stderr.txt,
+    journal-llm-captures/{prompt.txt,request.json,transport-error.json} —
+    all sha-pinned in pv-a02/leg-identity.yaml
+governance_classification: >
+  FAILURE EVIDENCE (declared, captured, explained, governed, traceable) —
+  acceptable evidence under the LRV2 P2 evidence rules. The failure is
+  classified Transport (per OUV-5 ADDENDUM-03 PG-4 classes) and Provider
+  (per the OUV-5 recovery event classes). It is recovered, not repaired:
+  REC-1 records the governed substitution recovery.

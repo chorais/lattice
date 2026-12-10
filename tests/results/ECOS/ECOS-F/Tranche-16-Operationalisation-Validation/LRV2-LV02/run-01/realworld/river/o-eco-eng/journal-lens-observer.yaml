@@ -1,0 +1,196 @@
+Schema: lattice.journal/v1
+J-1 Example Identity:
+    Example Identity: EX-LV02-RW3-RIVER-O-ECO-ENG
+    Corpus Version: lrv-corpus-v1
+    Execution Timestamp: "2026-12-10T13:40:22Z"
+Descriptor Posture: Descriptor-Driven
+Descriptor Provenance:
+    Descriptor Identity: EX-LV02-RW3-RIVER-O-ECO-ENG
+    Schema Version: 1
+    Descriptor Digest: 35997737313c8f932cd4341ea551aa32318138a2abb361ca3cc576831c16ba95
+    Title: What Is A River? (Ecological → Engineering Arm)
+    Domain: knowledge
+    Category: lens-coverage
+    Purpose: |
+        Real-world ordering arm of the LENS-VALIDATION-02 corpus over the accepted canonical subject corpus of record (a river; RL2-P4 live corpus reused byte-identically — same declared records, perspective, binding and question; the RL2-D5 live single-lens journals stand as the parent comparators): Ecological → Engineering (reversed order).
+    Questions:
+        - What does the declared estate establish about a river as a subject of understanding?
+    Perspectives:
+        - lens-observer
+    Lenses:
+        - lens-ecological
+        - lens-engineering
+    Evidence Records: 6
+    Evidence Posture: declared
+J-4 Input Artefacts:
+    Input Artefacts:
+        - Class: FA-PERSPECTIVE
+          Identifier: fa-perspective-lrv-ex-lv02-rw3-river-o-eco-eng-lens-observer
+          Role: Driving Perspective
+        - Class: FA-LENS
+          Identifier: lens-ecological
+          Role: Lens Chain Entry
+        - Class: FA-LENS
+          Identifier: lens-engineering
+          Role: Lens Chain Entry
+        - Class: Declared Perspective
+          Identifier: lens-observer
+          Role: Perspective Conditioning (PI-1)
+        - Class: Reasoning Question
+          Identifier: What does the declared estate establish about a river as a subject of understanding?
+          Role: Perspective Conditioning (PI-3)
+        - Class: Perspective Explanation
+          Identifier: lens-observer
+          Role: |
+            Perspective Conditioning (PI-5): The lens-observer perspective holds no truth model of its own: it observes the declared estate exactly as admitted, carries every record in declared order and records what the declared lens causes it to notice. It asserts no identity, no cause and no reconciliation; the divergence between lens executions over this identical corpus is the demonstration of record, not a defect to be resolved.
+        - Class: Lens Vocabulary
+          Identifier: lens-ecological
+          Role: 'Lens Vocabulary Conditioning (LV-1): ecosystem, species, living, environment, biodiversity'
+        - Class: Lens Vocabulary
+          Identifier: lens-engineering
+          Role: 'Lens Vocabulary Conditioning (LV-1): infrastructure, control, flow, structure, management'
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-river-infrastructure-control-flow-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 1)
+          Confidence Family: Modelled
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-river-ecosystem-species-environment-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 2)
+          Confidence Family: Observed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-river-trade-employment-corridor-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 3)
+          Confidence Family: Measured
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-river-hazard-flood-mitigation-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 4)
+          Confidence Family: Measured
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-river-identity-meaning-community-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 5)
+          Confidence Family: Testimonial
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-neutral-posture-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 6)
+          Confidence Family: Testimonial
+        - Class: Strategy Declaration
+          Identifier: lrv-harness-strategy
+          Role: Strategy Declaration
+    Working Set Digest: 8d2746e70fa1b703f1c6a50d89b867e0c75a1e75c95474e0e80833803e47812e
+J-5 Perspective:
+    Perspective: fa-perspective-lrv-ex-lv02-rw3-river-o-eco-eng-lens-observer
+    Perspective Version: v1
+    Perspective Digest: 0f2e3789f35bf5670dc7be7b34f23a826fc6170528919931850a536d463c32fd
+    Working Set Digest: 8d2746e70fa1b703f1c6a50d89b867e0c75a1e75c95474e0e80833803e47812e
+    Weighted Evaluation Digest: ba0b62599cc850048e45be8cef067124eccb8cc268686a745838bcaa36c85ab1
+J-6 Lens Chain:
+    Flow Type: Serial
+    Status: Completed
+    Lens Digest: 9d7c6637c5ffe559d76ce3fad5b3b895f584a8bf3e5a2f309a7248d41cf20b9f
+    Interpretive Eligibility Set Digest: 38d6de6d94d8cd813108230865d0c7f34fdfcba704c3b2663f16911e993c9b14
+    Interpretive Synthesis Digest: 5e8b37cedb567be1ab8ef1e0d3d53d9f132f22b5e0a3f5cdce0633f133159359
+    Lens Stages:
+        - Position: 0
+          Lens: lens-ecological
+          Lens Version: v1
+          Participation: Production
+        - Position: 1
+          Lens: lens-engineering
+          Lens Version: v1
+          Participation: Production
+J-7 Reasoning Goal:
+    Aim: What does the declared estate establish about a river as a subject of understanding?
+    Reasoning Goal Digest: a2c76cb00f30db7020b0d7053bfbb3d3c21e5d9b970aa93d3e1cfec51870a8e1
+J-8 Strategy:
+    Strategy: lrv-harness-strategy
+    Strategy Version: v1
+    Understanding Strategy Digest: 95f27fcdb8426bc30d851b3310f0e907276579ca740df6ef96f7dbbe99c41259
+J-9 Understanding Result:
+    Provider: ollama
+    Provider Version: gemma4:12b
+    Provider Posture: Live single-shot capture-and-pin (LRV S5 real-provider leg; AUTHORITY-ECOS-F-15-LRV-ADDENDUM-05 §3 scoped validation authorisation); separate thinking channel disabled — disclosed reasoning carried by the in-document Reasoning Trace
+    Result Digest: 4747805aebecfa4f2ce36a0d348b06bc76a591c62563c3e2c43d7a09359d7ad3
+    Event Digest: a5abd6131db25d402f46b86fdd4d7e781f489cacba84d33ae7e9e45de6c0dfb9
+    Validation Outcome: Valid · 1 findings · 6 evidence references · 2 assertion proposals · 1 relationship proposals · confidence recommendations absent
+    Findings: 1
+    Evidence: 6
+    Proposed Assertions: 2
+    Proposed Relationships: 1
+    Confidence Recommendations: 0
+J-10 Proposal Estate:
+    Proposal Digest: b9672764c17cb19ea323e95cc6dd6ae32dd3eee1aef7b502908ebf8057644a83
+    Proposals: 2
+J-11 Candidate Estate:
+    Candidate Digest: e35ec5d05708edcce9cb0a205b1c4be8ea4bb50193f21af2cd2c0c8ebe262b23
+    Candidates: 2
+J-12 Engram Candidate Estate:
+    Engram Digest: 379844c013a77cc2ef8622369522cfd91c31e9d1d211e94cfa7dc47519e926f7
+J-13 Governance Intake:
+    Governance Digest: 1a07918f62c28c602c297cb26feeae7656325e42f0b02ca5b149cf40d4fff13a
+    Governance Boundary: 'Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing: no approval, no promotion, no adoption, no assertion, no knowledge status, no governance outcome; the runtime may package, and only governance may decide'
+    Governance Intakes: []
+    Recorded Citations: []
+J-14 Replay Transcript:
+    - Stage: Perspective Execution
+      Original Digest: 0f2e3789f35bf5670dc7be7b34f23a826fc6170528919931850a536d463c32fd
+      Replay Digest: 0f2e3789f35bf5670dc7be7b34f23a826fc6170528919931850a536d463c32fd
+      Replay Result: Reproduced
+    - Stage: Working Set
+      Original Digest: 8d2746e70fa1b703f1c6a50d89b867e0c75a1e75c95474e0e80833803e47812e
+      Replay Digest: 8d2746e70fa1b703f1c6a50d89b867e0c75a1e75c95474e0e80833803e47812e
+      Replay Result: Reproduced
+    - Stage: Weighted Evaluation
+      Original Digest: ba0b62599cc850048e45be8cef067124eccb8cc268686a745838bcaa36c85ab1
+      Replay Digest: ba0b62599cc850048e45be8cef067124eccb8cc268686a745838bcaa36c85ab1
+      Replay Result: Reproduced
+    - Stage: Lens Chain Execution
+      Original Digest: 9d7c6637c5ffe559d76ce3fad5b3b895f584a8bf3e5a2f309a7248d41cf20b9f
+      Replay Digest: 9d7c6637c5ffe559d76ce3fad5b3b895f584a8bf3e5a2f309a7248d41cf20b9f
+      Replay Result: Reproduced
+    - Stage: Reasoning Goal
+      Original Digest: a2c76cb00f30db7020b0d7053bfbb3d3c21e5d9b970aa93d3e1cfec51870a8e1
+      Replay Digest: a2c76cb00f30db7020b0d7053bfbb3d3c21e5d9b970aa93d3e1cfec51870a8e1
+      Replay Result: Reproduced
+    - Stage: Understanding Strategy
+      Original Digest: 95f27fcdb8426bc30d851b3310f0e907276579ca740df6ef96f7dbbe99c41259
+      Replay Digest: 95f27fcdb8426bc30d851b3310f0e907276579ca740df6ef96f7dbbe99c41259
+      Replay Result: Reproduced
+    - Stage: Understanding Result
+      Original Digest: 4747805aebecfa4f2ce36a0d348b06bc76a591c62563c3e2c43d7a09359d7ad3
+      Replay Digest: 4747805aebecfa4f2ce36a0d348b06bc76a591c62563c3e2c43d7a09359d7ad3
+      Replay Result: Reproduced
+    - Stage: Proposal Estate
+      Original Digest: b9672764c17cb19ea323e95cc6dd6ae32dd3eee1aef7b502908ebf8057644a83
+      Replay Digest: b9672764c17cb19ea323e95cc6dd6ae32dd3eee1aef7b502908ebf8057644a83
+      Replay Result: Reproduced
+    - Stage: Candidate Estate
+      Original Digest: e35ec5d05708edcce9cb0a205b1c4be8ea4bb50193f21af2cd2c0c8ebe262b23
+      Replay Digest: e35ec5d05708edcce9cb0a205b1c4be8ea4bb50193f21af2cd2c0c8ebe262b23
+      Replay Result: Reproduced
+    - Stage: Engram Candidate
+      Original Digest: 379844c013a77cc2ef8622369522cfd91c31e9d1d211e94cfa7dc47519e926f7
+      Replay Digest: 379844c013a77cc2ef8622369522cfd91c31e9d1d211e94cfa7dc47519e926f7
+      Replay Result: Reproduced
+    - Stage: Governance Handoff
+      Original Digest: 1a07918f62c28c602c297cb26feeae7656325e42f0b02ca5b149cf40d4fff13a
+      Replay Digest: 1a07918f62c28c602c297cb26feeae7656325e42f0b02ca5b149cf40d4fff13a
+      Replay Result: Reproduced
+J-15 Behaviour Outputs:
+    Behaviour Plane Present: false
+    Behaviour Plane Absence Reason: the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only
+    Behaviour Candidates: []
+    Behaviour Candidate Absence Reason: ""
+Disclosed Optional Stages:
+    - Stage: Understanding Confidence
+      Disposition: Absent
+      Reason: the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)
+    - Stage: Understanding Event Persistence
+      Disposition: Absent
+      Reason: the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)
+    - Stage: Question Coverage
+      Disposition: Present
+      Reason: 'question of record: What does the declared estate establish about a river as a subject of understanding?; descriptor declares 1 question(s); declared contradiction posture: contradictions_visible=false'
+    - Stage: Provider Recovery
+      Disposition: Present
+      Reason: 'bounded recovery posture: max 3 attempts, first gate-passing attempt accepted, no semantic retry (POSTURE-REVIEW-01 PR-5; AC-PR-8); attempt 1 (salt EXECUTION-SALT-LV02-2026-12-10, captures tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2-LV02/run-01/realworld/river/o-eco-eng/journal-lens-observer-llm-captures): accepted — fidelity Fringe=6 — shape Focused'
+Journal Digest: 6f61744c3c1e77d2f9b7bd41693c9dab70261376f40eeeab51d58faf36880d9e

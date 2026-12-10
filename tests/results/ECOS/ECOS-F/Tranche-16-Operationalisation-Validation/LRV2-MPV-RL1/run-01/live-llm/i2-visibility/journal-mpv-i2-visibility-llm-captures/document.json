@@ -1,0 +1,103 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Evolution record: knowledge improves by revision — corrections, updates and supersession replace what better evidence has outgrown; a knowledge base that cannot revise cannot learn, and version history exists so the change itself is visible.",
+      "reference": {
+        "identifier": "asrt-lrv-knowledge-revision-supersede-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Preservation record: knowledge change must never sever provenance — the superseded record is retained with its lineage, because the historical chain of what was believed and why is evidence; retention and immutability of the past record are what make revision safe.",
+      "reference": {
+        "identifier": "asrt-lrv-knowledge-preservation-provenance-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Governance record: no knowledge changes status without governance — intake, review, challenge and approval decide what may be adopted, held or discarded; the runtime proposes and governance disposes, and revision without recorded authority is bypass.",
+      "reference": {
+        "identifier": "asrt-lrv-knowledge-governance-intake-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Reference record: this record declares no special classification; it exists so that the declared posture of every perspective-set member toward an unmatched item remains visible rather than silent.",
+      "reference": {
+        "identifier": "asrt-lrv-neutral-posture-01",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation addresses how knowledge should change by synthesizing three distinct perspectives: evolution (improvement through revision), preservation (retention of lineage), and governance (authority of intake). The evolution perspective emphasizes the necessity of supersession for learning, while the preservation perspective demands that such supersession never destroys the historical chain of evidence. The governance perspective acts as the gatekeeper, ensuring that any change—whether for improvement or preservation—is only enacted through formal review and approval. The conflict between the 'right to revise' and the 'duty to preserve' is maintained as a visible tension, resolved by the requirement that revision must be both authorized by governance and anchored in an immutable provenance chain. No knowledge change is considered valid unless it satisfies the requirements of all three perspectives simultaneously: it must be a documented improvement, it must retain its historical lineage, and it must be sanctioned by a governance authority.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        1,
+        2
+      ],
+      "ordinal": 0,
+      "statement": "Knowledge change is a multi-dimensional process requiring simultaneous revision, preservation, and governance."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "Knowledge change is achieved through the supersession of outdated information by better evidence.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        1
+      ],
+      "ordinal": 1,
+      "statement": "Knowledge change must maintain a continuous and immutable lineage of previous beliefs.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 2,
+      "statement": "Knowledge change is only valid when authorized through a formal intake and approval process.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The preservation of lineage supports the safety of the revision process.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    },
+    {
+      "object_evidence_ordinal": 2,
+      "ordinal": 1,
+      "statement": "Governance oversight prevents revision from becoming an unauthorized bypass.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the core mechanism of change as revision (supersession).",
+    "Identify the constraint on change as the preservation of provenance.",
+    "Identify the authority for change as governance intake.",
+    "Synthesize the three requirements into a unified model of knowledge change.",
+    "Apply the visibility strategy to maintain the tension between revision and preservation."
+  ],
+  "schema_version": "ur-1",
+  "summary": "Knowledge change should be interpreted as a regulated evolution where new information supersedes the old to facilitate learning, but only under the strict condition that the historical lineage of the superseded information remains intact and immutable. This change is not a simple replacement but a governed transition where the 'runtime' proposes updates and a 'governance' authority disposes them, ensuring that every revision is both an improvement and a preserved record of the knowledge's history. The interpretive aim reveals that knowledge change is a balance of three forces: the drive for currency (evolution), the requirement for evidence (preservation), and the necessity of authority (governance)."
+}

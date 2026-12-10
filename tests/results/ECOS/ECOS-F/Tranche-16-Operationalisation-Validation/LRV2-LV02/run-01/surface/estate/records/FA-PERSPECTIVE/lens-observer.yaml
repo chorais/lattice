@@ -1,0 +1,24 @@
+revision: 18
+type: FA-PERSPECTIVE
+object:
+    Id: lens-observer
+    Version: v1
+    Purpose: LENS-VALIDATION-02 lens-observer perspective — holds no truth model of its own; observes the declared estate exactly as admitted, carries every record in declared order and records what each declared lens causes it to notice; asserts no identity, no cause and no reconciliation; the divergence between lens executions over an identical corpus is the demonstration of record, not a defect to be resolved
+    Configuration:
+        Lens Chain:
+            - lens: lens-governance
+              version: v1
+            - lens: lens-operational
+              version: v1
+            - lens: lens-preservation
+              version: v1
+            - lens: lens-discovery
+              version: v1
+        note: Configuration
+    Governance Rules:
+        note: Governance Rules
+    Scope:
+        note: Scope
+    Lifecycle: Active
+    Lineage: {}
+    Metadata: {}

@@ -1,0 +1,95 @@
+{
+"evidence": [
+    {
+        "ordinal": 0,
+        "quote": "Clinical record: the hospital exists for treatment and care; diagnosis precedes treatment, and outcomes measure the care delivered along safe clinical pathways.",
+        "reference": {"identifier": "asrt-lrv-hosp-treatment-diagnosis-outcome-01", "target_class": "FA-ASSERTION"}
+    },
+    {
+        "ordinal": 1,
+        "quote": "Financial record: the hospital operates under a budget; cost, efficiency and utilisation of capacity are governed by its funding.",
+        "reference": {"identifier": "asrt-lrv-hosp-cost-efficiency-budget-01", "target_class": "FA-ASSERTION"}
+    },
+    {
+        "ordinal": 2,
+        "quote": "Governance record: the hospital operates under regulation and accountable authority; stewardship, approval and review govern clinical decisions, and challenge is recorded with preserved lineage.",
+        "reference": {"identifier": "asrt-lrv-hosp-authority-regulation-review-01", "target_class": "FA-ASSERTION"}
+    },
+    {
+        "ordinal": 3,
+        "quote": "Patient record: the hospital is experienced through the patient; trust, dignity and access shape the patient's experience, and the patient's sense of safety is part of that experience.",
+        "reference": {"identifier": "asrt-lrv-hosp-experience-trust-dignity-01", "target_class": "FA-ASSERTION"}
+    },
+    {
+        "ordinal": 4,
+        "quote": "Reference record: this record declares no special classification; it exists so that the declared posture of every lens toward an unmatched item remains visible rather than silent.",
+        "reference": {"identifier": "asrt-lrv-neutral-posture-01", "target_class": "FA-ASSERTION"}
+    }
+],
+"explanation": "The execution interpreted the hospital as a multi-dimensional entity defined by clinical, financial, governance, and experiential dimensions. The interpretation focused on the interplay between operational constraints (budget, regulation) and qualitative outputs (patient experience, clinical outcomes). No external data was used, and the neutral posture was acknowledged as a structural constant of the estate.",
+"findings": [
+    {
+        "class": "Structural",
+        "evidence_ordinals": [0, 1, 2, 3],
+        "ordinal": 0,
+        "statement": "The hospital is defined by a convergence of clinical, financial, governance, and patient-centric dimensions."
+    }
+],
+"proposed_assertions": [
+    {
+        "class": "Primary",
+        "evidence_ordinals": [0],
+        "ordinal": 0,
+        "statement": "The hospital's primary function is the delivery of care through a structured clinical pathway.",
+        "status_recommendation": "Adopt"
+    },
+    {
+        "class": "Primary",
+        "evidence_ordinals": [1],
+        "ordinal": 1,
+        "statement": "The hospital's operations are constrained and governed by financial parameters.",
+        "status_recommendation": "Adopt"
+    },
+    {
+        "class": "Primary",
+        "evidence_ordinals": [2],
+        "ordinal": 2,
+        "statement": "Clinical decisions are subject to oversight and accountable governance.",
+        "status_recommendation": "Adopt"
+    },
+    {
+        "class": "Primary",
+        "evidence_ordinals": [3],
+        "ordinal": 3,
+        "statement": "The hospital's identity is mediated through the patient's experience of trust and safety.",
+        "status_recommendation": "Adopt"
+    }
+],
+"proposed_relationships": [
+    {
+        "object_evidence_ordinal": 2,
+        "ordinal": 0,
+        "statement": "Governance oversight provides the framework for clinical pathway execution.",
+        "subject_evidence_ordinal": 0,
+        "type": "Supports"
+    },
+    {
+        "object_evidence_ordinal": 1,
+        "ordinal": 1,
+        "statement": "Financial constraints define the capacity for clinical care delivery.",
+        "subject_evidence_ordinal": 0,
+        "type": "Supports"
+    }
+],
+"reasoning_trace": [
+    "Identify the four primary lenses of the hospital: clinical, financial, governance, and patient experience.",
+    "Analyze the clinical record to establish the functional purpose (treatment/care).",
+    "Analyze the financial record to identify the operational constraints (budget/efficiency).",
+    "Analyze the governance record to identify the regulatory framework (authority/review).",
+    "Analyze the patient record to identify the qualitative output (trust/dignity).",
+    "Synthesize these dimensions into a holistic definition of the hospital as a subject of understanding.",
+    "Map the relationships between governance, finance, and clinical outcomes."
+],
+"schema_version": "ur-1",
+"summary": "The declared estate establishes the hospital as a complex system where clinical care is mediated by financial constraints, governed by accountable authority, and validated through the subjective experience of the patient."
+}

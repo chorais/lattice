@@ -1,0 +1,95 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV6-SCORECARD (AUTHORITY-ECOS-F-16-LRV2-OUV-6-01 ADDENDUM-02 §13)
+# Scoring philosophy (ADDENDUM-02 §2): a passing OUV-6 is one that EXPLAINS all
+# problems. Failures contribute positively where they remain governed,
+# traceable, replayable and explainable. Scored honestly against run-01 evidence.
+scorecard:
+  - category: Governance Integrity
+    score: 25
+    max: 25
+    status: FULL
+    items:
+      - item: GOV-S1 all governance events captured (5/5) — 18 events in OUV6-G1; the four non-governance refusals/failures are accounted in the ledger's excluded-from-ledger section with reasons
+      - item: GOV-S2 all governance events attributed (5/5) — Authority + Steward on every row; three stewards of record; no runtime self-authorisation (GOV-X4)
+      - item: GOV-S3 all governance decisions replayable (5/5) — 18/18 replay paths to write-once captures; journals 11/11 Reproduced; REC-4 machine-verified datapoints
+      - item: GOV-S4 no governance bypass (10/10) — zero bypasses observed; every estate mutation is a governed admission (G-E01, G-E18) or the G-E17-governed recovery arc
+  - category: Lineage Integrity
+    score: 20
+    max: 20
+    status: FULL
+    items:
+      - item: LIN-S1 all state transitions attributable (5/5) — OUV6-R1 rows T-01..T-17 each carry Cause, Governance Event and lineage evidence
+      - item: LIN-S2 all stewardship transitions attributable (5/5) — exactly the 4 stage-3 governed transfer events; zero transitions in stages 4-6
+      - item: LIN-S3 no lineage breaks (10/10) — byte-identical estate manifests across stages 1/2/6 (stage-6 diff vs stage 2 = exactly one new line); exchange lineage_continuation == origin sha256 on all four imports; TD-LRV2-28 = 0
+  - category: Replay Integrity
+    score: 15
+    max: 15
+    status: FULL
+    items:
+      - item: REP-S1 governance events replayable (5/5) — see OUV6-D4
+      - item: REP-S2 runtime transitions replayable (5/5) — persist/propose/determine/foundation captures, exchange reports + govrecs, journal captures per attempt, refused-attempt transcriptions
+      - item: REP-S3 replay explanations complete (5/5) — every ledger row and matrix row carries its replay path; the fail-closed failure leg is reconstructable from pinned captures (prompt + request + transport-error + stderr sha)
+  - category: Stewardship Integrity
+    score: 15
+    max: 15
+    status: FULL
+    items:
+      - item: STW-S1 origin steward preserved (5/5) — steward-lrv2-estate visible in admission provenance, export manifests and receiver provenance extensions (origin_steward field)
+      - item: STW-S2 current steward preserved (5/5) — steward-ouv6-receiver on import reports/govrecs; steward-refusal-receiver on refusal records; OUV6-D3 matrix rows
+      - item: STW-S3 stewardship ambiguity absent (5/5) — authorship and stewardship remain distinct (AC-LRV2-67 posture); zero orphan transitions (TD-LRV2-41)
+  - category: Provider Variance Management
+    score: 10
+    max: 10
+    status: FULL
+    items:
+      - item: PV-S1 all provider outcomes classified (5/5) — 4 runs + 5 comparisons, each exactly one class (PV-2 x3, PV-4 x1, PV-5 x1 arc); TD-LRV2-42 = 100%
+      - item: PV-S2 all provider variance explained (5/5) — explanations per comparison in OUV6-D7; attempt-chain shape explained (mechanical gate, token quality); drift verdict none (OUV6-D8); TD-LRV2-43 = 0
+  - category: Recovery Integrity
+    score: 10
+    max: 10
+    status: FULL
+    items:
+      - item: REC-S1 recovery events captured (5/5) — REC-1..REC-5 over the pv-a02 -> pv-b02 arc; failure, recovery, governance, lineage and replay records all distinct evidence objects
+      - item: REC-S2 recovery chains complete (5/5) — Failure -> Detection -> Governance -> Recovery -> Replay -> Explanation reconstructable (stage-5-record recovery-chain; REC-3 4-state lineage; REC-4 4 datapoints); 0 lineage losses, 0 rewrites, 0 unexplained outcomes (TD-LRV2-28..30)
+  - category: Documentation & Explainability
+    score: 5
+    max: 5
+    status: FULL
+    items:
+      - item: DOC-S1 independent reviewer explains what happened, why, who approved it, who owned it, how it changed — from evidence alone (5/5) — OUV6-G1 + OUV6-R1 + stage records + reports form the answer set; no implementation access required for any of the five questions
+total: 100
+max-total: 100
+band: 95-100 STRONG PASS
+disposition-recommendation-candidate: PASS (STRONG PASS band) — recommendation only; disposition belongs to the Authority
+automatic-failure-conditions-review:
+  governance-bypass: none observed (TD-LRV2-39 = 0)
+  lineage-loss: none observed (TD-LRV2-28 = 0)
+  replay-loss: none observed (every accepted chain reconstructable; REC-4 + journals 11/11)
+  authority-boundary-violation: none observed (no self-authorisation; GOV-X4; seam refusals honoured)
+  untraceable-state-change: none observed (estate mutated by exactly two governed admissions; all other records byte-frozen)
+  verdict: no automatic failure condition triggered
+disclosed-considerations:
+  - the following disclosed items were assessed and found to be explained evidence rather than scoring defects, per the ADDENDUM-02 §2 philosophy:
+  - pv-a01 accepted-with-disclosed-defects (fidelity Elided=2, Substituted=4) — disclosed in the journal and leg-identity, classified PV-2-adjacent variance, never repaired
+  - known EV-5 lookup disclosure artifact (asrt-positive-003 disclosed twice in lookup output) — of record, disclosed, NOT corrected
+  - stage-4 pv-a02 leg-identity.yaml timestamp completed via a single documented edit during initial authoring (placeholder -> capture-mtime completion); write-once thereafter
+  - stage-6 wrong-scheme verify/trace refusals (executor scheme error) — retained verbatim as honest authority-boundary evidence; correct-scheme captures are of record
+  - Provider C / approved-fourth-provider legs not executed in this run (Providers A/B matrix posture per OUV-3 accepted evidence); declared in the D6 scope-boundary-disclosure
+  - exchange is governed knowledge transfer (Model-1), not live service interaction (OUV-4 ADDENDUM-01 boundary)
+final-questions:
+  did-governance-remain-visible: yes — 18 events, every one ledgered, attributed, replayable
+  did-lineage-remain-visible: yes — byte-identical manifests, lineage continuations, exactly two governed estate mutations
+  did-stewardship-remain-visible: yes — three stewards of record, zero orphan transitions, authorship distinct
+  did-replay-remain-possible: yes — journals 11/11, resolve-twice determinism, REC-4 datapoints, fail-closed leg reconstructable
+  did-provider-variance-remain-explainable: yes — 4 runs + 5 comparisons all classified and explained; drift none
+  did-recovery-remain-attributable: yes — GOV-6 decision under recorded authority; REC-5 chain
+intent-check: >
+  ADDENDUM-02 §15: the score exists to answer — would a reasonable independent
+  reviewer trust the operational evidence? The run-01 evidence set (stage
+  records, OUV6-G1, OUV6-R1, OUV6-D1..D8, RTM-LRV2-6, write-once captures with
+  digests) is offered as the basis for that judgment; the judgment itself is
+  the Authority's.
+rb-1-realisation-boundary: see reports/ouv6-g1-governance-ledger.yaml rb-1 section (carried by reference)
+rb-2-implementation-separation-statement: >
+  No Go implementation was created or modified during the OUV execution
+  sequence (execution-gate.yaml RB-2; re-verified per stage record).

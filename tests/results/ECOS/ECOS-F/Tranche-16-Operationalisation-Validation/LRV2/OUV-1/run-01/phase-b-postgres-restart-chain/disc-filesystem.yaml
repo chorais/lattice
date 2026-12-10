@@ -1,0 +1,37 @@
+provider: filesystem
+manifest_storage: fs-estate-baseline
+process_restart: persist and verify executed in separate OS processes
+verified_at: "2026-12-09T16:52:20Z"
+requests:
+    - request: disc-restart-001
+      record_ref: FD-DISCOVERY-RESULT-RECORDS/disc-restart-001
+      exists_after_restart: true
+      retrieved: true
+      sha256_match: true
+      contract_valid: true
+      collision_fail_closed: true
+      reproduction_match: true
+      pass: true
+    - request: disc-restart-002
+      record_ref: FD-DISCOVERY-RESULT-RECORDS/disc-restart-002
+      exists_after_restart: true
+      retrieved: true
+      sha256_match: true
+      contract_valid: true
+      collision_fail_closed: true
+      reproduction_match: true
+      pass: true
+    - request: disc-restart-003
+      record_ref: FD-DISCOVERY-RESULT-RECORDS/disc-restart-003
+      exists_after_restart: true
+      retrieved: true
+      sha256_match: true
+      contract_valid: true
+      collision_fail_closed: true
+      reproduction_match: true
+      pass: true
+discovery_records_enumerated: 8
+discovery_records_expected: 8
+digest: 622a860e4ccf98503facbacdad2a771a0d097e1122a6b6c44f2bc117b741c11b
+pass: true
+failed: 0

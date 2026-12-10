@@ -1,0 +1,36 @@
+# OUV-4 run-01 execution gate (LRV2 P2)
+# Per AUTHORITY-ECOS-F-16-LRV2-OUV-4-01 + ADDENDUM-01/02/03 and the P2 Execution Gates directive.
+# A run may be classified as evidence only when all five gates are present.
+gate: OUV-4-RUN-01
+recorded_at: "2026-12-09"
+gates:
+  descriptor:
+    present: true
+    reference: LRV2-D1 Operational Understanding Descriptor Set
+    location: chorais/.fugue/work/tranche-candidates/ECOS-F-16/LRV2/LRV2-D1-operational-understanding-descriptor-set.md
+    note: byte-exact of record; not modified by this run (G-11 discipline)
+  scenario-definition:
+    present: true
+    reference: AUTHORITY-ECOS-F-16-LRV2-OUV-4-01 + ADDENDUM-01 + ADDENDUM-02 + ADDENDUM-03
+    location: chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/ (verbatim authority acts of record)
+  implementation-reference:
+    present: true
+    references:
+      - lattice/internal/exchange (Model-1 Exchange Fabric; WSF-D7-OD1 realisation)
+      - lattice/cmd/lattice-exchange (operational exchange surface)
+      - lattice/cmd/lattice persist (operational seeding/persistence surface)
+    trace: WS-F Design -> Implementation per AC-LRV2-22
+  acceptance-mapping:
+    present: true
+    acceptance-criteria:
+      - AC-LRV2-48..AC-LRV2-57 (OUV-4-01)
+      - AC-LRV2-58..AC-LRV2-61 (ADDENDUM-01)
+      - AC-LRV2-62..AC-LRV2-70 (ADDENDUM-02/03)
+      - AC-LRV2-21, AC-LRV2-22 (P2 directive critical controls)
+      - AC-LRV2-16..AC-LRV2-20 (service independence, ADDENDUM-01 commission)
+    thresholds:
+      - TD-LRV2-19..TD-LRV2-24 (ADDENDUM-02/03)
+  evidence-location:
+    present: true
+    root: lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-4/run-01/
+all-gates-present: true

@@ -1,0 +1,32 @@
+importing_steward: steward-refusal-receiver
+exchange_point: tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-6/run-01/stage-3-knowledge-exchange/exchange-points/xp-ouv6-tampered
+origin_steward: steward-lrv2-estate
+agreement_reference: lrv2-ouv6-agreement-s1-to-s2
+agreement_matched: true
+register_revision: 18
+completed_at: "2026-12-10T09:50:59Z"
+entries:
+    - record: XCHG-001
+      artefact_class: FA-ASSERTION
+      artefact_id: asrt-positive-001
+      outcome: refused
+      reason: collision
+      detail: identity FA-ASSERTION/asrt-positive-001 already present at receiver; fail closed, no overwrite
+    - record: XCHG-002
+      artefact_class: FA-ASSERTION
+      artefact_id: asrt-positive-002
+      outcome: refused
+      reason: integrity
+      detail: 'artefact digest mismatch: manifest df0d39e405bc7f4b84a66f270d18018418d4ea37018c53b5be264f3797be6d93, received 2af2cd37df80261d8c8ed9b66dd2824654af7cd338047f1a6913bae7a1e85841'
+    - record: XCHG-003
+      artefact_class: FA-ASSERTION
+      artefact_id: asrt-positive-003
+      outcome: refused
+      reason: collision
+      detail: identity FA-ASSERTION/asrt-positive-003 already present at receiver; fail closed, no overwrite
+    - record: XCHG-004
+      artefact_class: FA-ASSERTION
+      artefact_id: asrt-positive-004
+      outcome: refused
+      reason: collision
+      detail: identity FA-ASSERTION/asrt-positive-004 already present at receiver; fail closed, no overwrite

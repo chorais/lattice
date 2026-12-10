@@ -1,0 +1,50 @@
+Schema: lattice.lrv.perspectives/v1
+Execution Mode: Multi-Perspective
+Descriptor Identity: EX-LV02-RW4-HOSP-X-PATFIN
+Descriptor Digest: 7d1a884632ac51f43142e8e393cd1ddc62c761060e97177105190cb5dc8c09df
+Shared Descriptor Digest: true
+Example Identity: EX-K1-HARNESS
+Declared Perspectives:
+    - lens-observer
+Perspective Executions:
+    - Declared Perspective: lens-observer
+      Question: What does the declared estate establish about a hospital as a subject of understanding?
+      Perspective Record: fa-perspective-lrv-ex-lv02-rw4-hosp-x-patfin-lens-observer
+      Journal: tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2-LV02/run-01/realworld/hospital/x-patfin/journal-lens-observer.yaml
+      Journal Digest: 1bbdf0dd133e0362ad00fe115c1528551b10cc434af65cbb4ace681d1ce0abaf
+      Perspective Digest: c312665ff6e8658392b38d05b233fc005109b331481814eeef735c071ed1f0ec
+      Understanding Result Digest: 675ec6cf28621d80790f81df01618b392bf97239abb1255cec20b625d6be8307
+      Findings: 1
+      Proposed Assertions: 3
+      Proposed Relationships: 1
+      Proposal Estate Digest: 5f09d60d1ce144aae11be544502831bea04c0308d5b5d5d398000cb8599ec5fb
+      Proposals: 3
+      Candidate Estate Digest: 752839b3ed2ada434a6c8f417a9e28cddf3bd7d16526f6649800311b73cc6b64
+      Candidates: 3
+      Governance Intake Digest: 88ca764024c232cdb0292a7aedcbdd576fe1bc2ee179309881ab905fc7b57d58
+      Replay Entries: 11
+      Replay Reproduced: 11
+      Replay Diverged: 0
+Comparative Outcomes:
+    - Compared Estate: Perspective Execution
+      Verdict: Identical
+      Basis: digest equality over 1 perspective executions
+    - Compared Estate: Understanding Result
+      Verdict: Identical
+      Basis: digest equality over 1 perspective executions
+    - Compared Estate: Proposal Estate
+      Verdict: Identical
+      Basis: digest equality over 1 perspective executions
+    - Compared Estate: Candidate Estate
+      Verdict: Identical
+      Basis: digest equality over 1 perspective executions
+    - Compared Estate: Governance Intake
+      Verdict: Identical
+      Basis: digest equality over 1 perspective executions
+Disclosures:
+    - 'Comparative verdicts are derived from recorded journal digests only (AC-PE-9 / RAT-PE-F4): no divergence is narrated into existence.'
+    - 'The Contradictory verdict is reserved: it requires a recorded contradiction surface, and the journal of record exposes relationship counts only (no classes); a Different verdict therefore stands unless a contradiction surface is recorded — the limitation is disclosed, never fabricated.'
+    - Per-perspective journals share the descriptor digest of record (PERSPECTIVE-EXECUTION-01 §7); each carries its own independent replay transcript (§7).
+    - 'Execution-path selection only (PERSPECTIVE-EXECUTION-01 §4): candidate logic, governance, replay semantics, discovery behaviour and understanding generation are unchanged.'
+    - 'Question execution model: Independent Runs (PC-02 EXECUTION-01 §5) — every executed question ran as an independent run under its declared perspective, and the PC-02 conditioning bundle (PI-1..PI-5) entered generation input on every execution.'
+    - The descriptor of record declares a single perspective — a plurality execution was not declared, so the comparative outcomes reflect one execution and no cross-perspective comparison exists.

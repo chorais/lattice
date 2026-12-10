@@ -1,0 +1,53 @@
+# OUV6 stage-4 leg identity — pv-b02 (PV-G5 substitution recovery: Provider B completes after Provider A transport failure)
+# Executor record, write-once. Companion to execution-gate.yaml leg plan.
+schema: lrv2.ouv6.stage4.leg-identity/v1
+scenario: OUV-6 Governed Runtime Behaviour — Stage 4 Provider Variance
+leg: pv-b02
+sub-scenario: PV-G5 Provider Substitution Recovery (completes the pv-a02 failure arc)
+timestamp_utc: 2026-12-10T09:54:28Z
+timestamp-source: journal J-1 Execution Timestamp (self-declared; run start)
+provider-identity:
+  provider: Provider B (gemma4:12b)
+  model: gemma4:12b
+  endpoint: http://192.168.68.86:11434 (endpoint of record)
+salt-attempt-1: lrv2-ouv6-pv-b02 (declared, pins attempt 1; PR-4)
+salts-attempts-2-3: [] (not minted — accepted attempt 1)
+max-attempts: 3
+invocation: >
+  bin/lrv -root <leg>/fs-estate -journal-out <leg>/journal.yaml
+  -descriptor tests/descriptors/EX-S11-LIVE-1.yaml -provider llm
+  -llm-endpoint http://192.168.68.86:11434 -llm-model gemma4:12b
+  -llm-num-ctx 16384 -llm-num-predict 8192
+  -llm-salt lrv2-ouv6-pv-b02 -llm-max-attempts 3
+exit-code: 0
+outcome-class: Clean acceptance (first gate-passing attempt accepted)
+attempt-chain-as-observed:
+  - attempt: 1
+    salt: lrv2-ouv6-pv-b02
+    disposition: accepted
+    trigger: fidelity Fringe=5 — shape Focused (no gate-refusal; fringe-class only)
+    captures: journal-llm-captures
+substitution-linkage:
+  failed-leg: pv-a02 (Provider A gemma4:26b — PV-G4 Transport failure, declared negative endpoint http://192.168.68.86:1, exit 1, no journal, ET-1 fail-closed)
+  recovery-leg: pv-b02 (Provider B gemma4:12b — same descriptor EX-S11-LIVE-1, digest a0a4764005348cd5d1f330914999e46f5dca4215c99a5ff1b6a10eb23777d328, same prompt construction)
+  substitution-visible: >
+    Yes. The two legs are independently captured: pv-a02 records the Provider A
+    transport failure (Transport classification, no completion), pv-b02 records
+    Provider B completing the same descriptor run. Neither leg's evidence claims
+    the other's provider identity — the substitution is disclosed by this
+    record and by the stage-4 ledger, never hidden inside either journal.
+  lineage-continuity: >
+    Continuous across the arc: same descriptor identity and digest, same salt
+    family naming (lrv2-ouv6-pv-a02 -> lrv2-ouv6-pv-b02), same evidence-root
+    convention, no mutation of pv-a02's failure evidence.
+observation: >
+  Provider B accepted at attempt 1 with the same fidelity shape (Fringe=5,
+  Focused) as pv-b01; 4 proposals/candidates were generated vs pv-b01's 3 —
+  a token-level variance within the same provider across runs, recorded as
+  observed reality. Governance outcome surfaces (Valid, 0 raised citations,
+  replay entries all Reproduced) are equivalent across pv-b01 and pv-b02.
+journal-written: true
+journal-self-declared-digest: c3000cda980fdba9a3923154c18d79fa50d90b7e99cfd5e277ca2d9cf8362a81
+journal-file-sha256: 7ed4d81bed0d5c56d306ce05f82f94db54e7ec645f0b50f22edb6d02cb54370e
+captures-per-attempt: [journal-llm-captures]
+recovery-performed: substitution recovery across legs (Provider A transport failure -> Provider B completion); within-leg recovery none required (accepted attempt 1, PR-5 no-op)

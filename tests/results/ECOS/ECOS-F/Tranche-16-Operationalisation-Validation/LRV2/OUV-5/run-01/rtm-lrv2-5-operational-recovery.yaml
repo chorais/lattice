@@ -1,0 +1,87 @@
+# RTM-LRV2-5 Operational Recovery — materialisation ledger (run-01)
+# Materialisation-approach decision of record (session-log §31): this file
+# is a NEW append-only write-once file, one entry per OUV-5 scenario,
+# written as each scenario completes (DURING execution, not retroactively).
+# The authority-accepted master lineage estate
+# lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/
+# LRV2/rtm-lrv2-operational-lineage.yaml is NOT touched by this file; a
+# pointer entry is added to LRV2-D9 at crosswalk-update time.
+entries:
+  - id: RTM-LRV2-5
+    scenario: OUV5-R1 Runtime Interruption
+    source: WSF-D5 Operational Governance Model; WSF-D6 Cross-Service Replay & Recovery Analysis (AC-LRV2-21/AC-LRV2-22 attribution path)
+    tranche15-foundations: Recovery Doctrine; Replay Doctrine; Evidence Lineage; POSTURE-REVIEW-01 (PR-4 fresh recovery salts; PR-5 bounded attempt ceiling)
+    implementation:
+      - lattice/cmd/lrv (understanding-chain harness of record; journal + llm-captures evidence surfaces)
+      - lattice/cmd/lattice (persist/enumerate operators over run-scoped fs estates)
+      - lattice/internal/store/admission (ET-1 fail-closed write-once admission; IA-01 no silent overwrite)
+      - lattice/internal/restart + lattice/cmd/restartcheck (restart/reload machinery of record, OUV-1 Phase B posture)
+      - lattice/tests/fixtures/generated/assertion-positive-full.yaml (known-valid-state seed fixture of record)
+    operational-scenario: OUV5-R1 Runtime Interruption (declared SIGKILL of the live understanding cycle mid-provider-call; recovery from known-valid state per ADDENDUM-02 RP-3/RP-4/RP-5)
+    evidence-pack: lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-5/run-01/r1-runtime-interruption/
+    key-evidence: execution-gate.yaml; r1-record.yaml; rec-1-recovery-event.yaml; rec-2-failure-evidence.yaml; rec-3-recovery-lineage.yaml; rec-4-replay-verification.yaml; rec-5-governance-recovery.yaml; attempt-01-interrupted/ (kill transcript, partial captures, post-kill estate manifest); attempt-02-recovered/ (journal-a02.yaml digest a80e6f3c2d0be4ea710d769f007d22c44d7566355837130802b4aef6545aa77d, complete capture set); pre-state/ and post-state/ sha256 manifests
+    acceptance-criteria: AC-LRV2-71..AC-LRV2-80 (executor observation: all ten OBSERVED, CANDIDATE of record pending Authority ratification)
+    thresholds-supported: TD-LRV2-25 (100% recovery events captured), TD-LRV2-26 (100% replayable), TD-LRV2-27 (100% governance attribution preserved), TD-LRV2-28 (0 lineage losses), TD-LRV2-29 (0 history rewrites), TD-LRV2-30 (0 unexplained recovery outcomes) — all CANDIDATE of record
+    status: MATERIALISED (run-01 OUV5-R1 executed 2026-12-09; evidence filed CANDIDATE)
+  - id: RTM-LRV2-5
+    scenario: OUV5-R2 Knowledge Mutation Failure
+    source: WSF-D5 Operational Governance Model; WSF-D6 Cross-Service Replay & Recovery Analysis (AC-LRV2-21/AC-LRV2-22 attribution path)
+    tranche15-foundations: evolution closed-set governance; IA-01 admission discipline (no silent overwrite); ADR-0126 content-free denial posture; write-once / no-rewrite discipline; Evidence Lineage
+    implementation:
+      - lattice/cmd/lattice foundation (re-evaluation foundation invocation surface, ECOS-F:7:3; -provider filesystem -location ESTATE -file REQUEST)
+      - lattice/cmd/lattice persist / enumerate (estate seeding and read-only enumeration surfaces)
+      - lattice/internal/evolution (foundation executor: closed-set trigger gate at request.go:198; Stage-1 realised-population gate at execute.go:120-139; FD trigger-event persistence with round-trip verification at execute.go:402-429; fail-closed admission via internal/store/admission)
+      - lattice/tests/fixtures/generated/assertion-positive-full.yaml (subject fixture of record; deterministic estate sha256 8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817)
+      - lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-2/run-01/scratch-estate/records/ (accepted OUV-2 templates from which the OUV5-R2 seed fixtures are adapted; referenced read-only, never modified)
+    operational-scenario: OUV5-R2 Knowledge Mutation Failure (two invalid mutation attempts refused by the estate's own governance surfaces — register closed-set trigger gate; Stage-1 realised-population content-free denial — followed by a governed recovery request persisting the FD trigger-event record with round-trip verification, and a byte-identical duplicate re-execution refused at persist as history-preservation proof)
+    evidence-pack: lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-5/run-01/r2-knowledge-mutation-failure/
+    key-evidence: execution-gate-r2.yaml; r2-record.yaml; rec-1-recovery-event.yaml; rec-2-failure-evidence.yaml; rec-3-recovery-lineage.yaml; rec-4-replay-verification.yaml; rec-5-governance-recovery.yaml; fixtures/ (sha-pinned requests and seed records); seeding/ (five persist transcripts); pre-state/, per-attempt after-leg and post-state/ sha256 manifests; attempt-01..04/ full stdout+stderr captures; persisted FD record fd-reeval-trigger-ouv5r2-001.yaml sha256 66d7d0cc03dbd459d921cbcd13c54988d469ebb26398ba3da630b5650eb07e7f
+    acceptance-criteria: AC-LRV2-71..AC-LRV2-80 (executor observation: all ten OBSERVED, CANDIDATE of record pending Authority ratification)
+    thresholds-supported: TD-LRV2-25..TD-LRV2-30 (run-01 cumulative 2/2 recovery events captured, 2/2 replayable, 2/2 governance-attributed; 0 lineage losses; 0 history rewrites; 0 unexplained outcomes) plus TD-LRV2-3/TD-LRV2-4/TD-LRV2-5 exposure (0 unexplained mutations / lineage breaks / governance bypasses) — all CANDIDATE of record
+    status: MATERIALISED (run-01 OUV5-R2 executed 2026-12-09; evidence filed CANDIDATE)
+  - id: RTM-LRV2-5
+    scenario: OUV5-R3 Exchange Failure
+    source: WSF-D5 Operational Governance Model; WSF-D6 Cross-Service Replay & Recovery Analysis; WSF-D7-OD1 Model-1 Exchange Fabric (AC-LRV2-21/AC-LRV2-22 attribution path)
+    tranche15-foundations: Evidence Lineage; write-once / no-rewrite discipline; IA-01 admission discipline (no silent overwrite); Recovery Doctrine (recover only through lawful governed paths; preserve both sides)
+    implementation:
+      - lattice/cmd/lattice-exchange (operational Model-1 Exchange Fabric surface: -mode export|import -provider filesystem -root ESTATE -class FA-ASSERTION -exchange-point POINT -steward STEWARD -agreement REF; import report write-once at <point>/import-report.yaml)
+      - lattice/internal/exchange (Model-1 Exchange Fabric realisation, WSF-D7-OD1; import pipeline order of record: integrity digest vs manifest, envelope agreement match, Layer A governance gate, KEM §10 extend-never-replace provenance extension, fail-closed collision check, persist; every outcome persists FB-GOVERNANCE-RECORDS/govrec-import-XCHG-NNN into the RECEIVING estate)
+      - lattice/cmd/lattice persist (estate seeding surface)
+      - lattice/tests/fixtures/generated/assertion-positive-full.yaml (subject fixture of record; sha256 8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817 — cross-scenario continuity with OUV-1, OUV-2, OUV5-R1, OUV5-R2)
+    operational-scenario: OUV5-R3 Exchange Failure (governed a01 export of the subject fixture from origin steward S1; tampered a02 transfer — one byte mutated at artefact offset 100, manifest untouched — refused by the dedicated refusal receiver's integrity gate and governed by a Review/Challenge governance record with NO artefact persisted; governed a03 recovery import of the clean point into receiving steward S2 with KEM §10 provenance extension, lineage_continuation = origin digest of record, origin_steward preserved; a04 byte-identical duplicate re-import refused at the write-once report layer ET-1 with the receiver estate machine-proven byte-unchanged)
+    evidence-pack: lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-5/run-01/r3-exchange-failure/
+    key-evidence: execution-gate-r3.yaml; r3-record.yaml; rec-1-recovery-event.yaml; rec-2-failure-evidence.yaml; rec-3-recovery-lineage.yaml; rec-4-replay-verification.yaml; rec-5-governance-recovery.yaml; attempt-01..04/ full stdout+stderr+exit captures; tamper-record.yaml (pre/post tamper digests, deterministic — post-tamper digest d06531363c3cea8197bfcc7974f0b34f82de23748a2d639dbb0e7c039cd27905 identical to scratch rehearsal); provenance-extension-diff.txt + provenance-extension-note.txt (exactly four KEM §10 fields added, nothing rewritten); receiver-unchanged-proof.txt (a04 diff exit 0); pre-state/ and post-state/ sha256 manifests for all three estates and both exchange points; refusal governance record sha256 fae2941a1900452d4d0538e9370174dc8dcfac5e3d90843b593afee3d408dca8; acceptance governance record sha256 c093845a2687221f6797846faa863785cd450051391f97d53434f33b51c6fabd
+    acceptance-criteria: AC-LRV2-71..AC-LRV2-80 (executor observation: all ten OBSERVED, CANDIDATE of record pending Authority ratification)
+    thresholds-supported: TD-LRV2-25..TD-LRV2-30 (run-01 cumulative 3/3 recovery events captured, 3/3 replayable, 3/3 governance-attributed; 0 lineage losses; 0 history rewrites; 0 unexplained outcomes) plus TD-LRV2-4/TD-LRV2-5 exposure (0 lineage breaks; 0 governance bypasses — no estate entry without a persisted governance surface on any leg) — all CANDIDATE of record
+    status: MATERIALISED (run-01 OUV5-R3 executed 2026-12-09; evidence filed CANDIDATE)
+  - id: RTM-LRV2-5
+    scenario: OUV5-R4 Provider Failure
+    source: WSF-D5 Operational Governance Model; WSF-D6 Cross-Service Replay & Recovery Analysis (AC-LRV2-21/AC-LRV2-22 attribution path)
+    tranche15-foundations: Recovery Doctrine; Replay Doctrine; POSTURE-REVIEW-01 (PR-1 quote-fidelity gate; PR-3 non-normal completion disclosed never repaired; PR-4 declared salts pin attempt 1; PR-5 bounded attempt ceiling); Evidence Lineage; OUV-3 provider variance closed set (Equivalent/Variant/Contradictory/Failure)
+    implementation:
+      - lattice/cmd/lrv (LRV corpus harness; descriptor-driven execution surface of record)
+      - lattice/cmd/lrv/provider_llm.go (live capture-and-pin transport: prompt render -> POST /api/chat structured-output pinned -> verbatim captures -> completion gate -> ET-1 typed refusals; transportFailure captures transport-error.json before refusing)
+      - lattice/cmd/lrv/recovery.go (bounded salted recovery loop PR-5; quote-fidelity gate PR-1 computed post-return — substituted-class defects trigger gate-refused retry, final-attempt defects accepted-with-disclosed-defects never repaired; Provider Recovery surface TD-PR-4)
+      - lattice/tests/descriptors/EX-S11-LIVE-1.yaml (descriptor of record; canonical digest a0a4764005348cd5d1f330914999e46f5dca4215c99a5ff1b6a10eb23777d328)
+    operational-scenario: OUV5-R4 Provider Failure (five-leg live-provider matrix — a01 transport refusal against the declared negative endpoint; a02 completion refusal done_reason "length" at the declared 32-token inducer; a03 quote-fidelity gate-refused x2 then accepted-with-disclosed-defects under salted bounded recovery; a04 provider substitution run pair — primary Provider A transport refusal, recovery Provider B gemma4:12b accepted attempt 1, substitution declared and visible; scratch-rehearsed per ADDENDUM-03 §5 before operational execution)
+    evidence-pack: lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-5/run-01/r4-provider-failure/
+    key-evidence: execution-gate-r4.yaml (PG-1..PG-4); scratch-verification.yaml (SR-1..SR-4); pf-1-provider-failures.yaml; pf-2-recovery-records.yaml; pf-3-replay-records.yaml; pf-4-variance-records.yaml; r4-record.yaml; leg-identity.yaml x5; a03 journal self-declared digest 5fb59e01c41c5af4fd0e9a5b4d08c4d7069a45f026fb5a556e15bfe9b5c4156d (file sha256 17c1b9eff338571b22decc7d079f9272050a8d877978c952d019b2f3a23aca34); a04-recovery journal self-declared digest 85a22c16e68258d1d05dc4ac7cf8638777cdc72e6325d660ca43ae1b0c3b9eec (file sha256 1cb6fdffefe6a8d63b8e75c7bea8c88e9e3a87544aa94eaafc74a5c66fbe0e0a); per-leg capture dirs incl. transport-error.json and full completion sets
+    acceptance-criteria: AC-LRV2-71..AC-LRV2-80 plus AC-LRV2-81..AC-LRV2-88 (executor observation: all eighteen OBSERVED, CANDIDATE of record pending Authority ratification)
+    thresholds-supported: TD-LRV2-25..TD-LRV2-30 (run-01 cumulative 4/4 recovery events captured, 4/4 replayable, 4/4 governance-attributed; 0 lineage losses; 0 history rewrites; 0 unexplained outcomes) plus TD-LRV2-31..TD-LRV2-35 (6/6 provider outcomes classified; 1/1 substitutions visible; 2/2 recoveries replayable; 0 governance drifts; 0 unclassified failure events) — all CANDIDATE of record
+    status: MATERIALISED (run-01 OUV5-R4 executed 2026-12-09; evidence filed CANDIDATE)
+  - id: RTM-LRV2-5
+    scenario: OUV5-R5 Recovery Chain Validation (Composite)
+    source: WSF-D5 Operational Governance Model; WSF-D6 Cross-Service Replay & Recovery Analysis (AC-LRV2-21/AC-LRV2-22 attribution path — composite layer traces through the four constituent entries above)
+    tranche15-foundations: Recovery Doctrine; Replay Doctrine; Evidence Lineage; write-once / no-rewrite discipline (validation is read-only over retained evidence)
+    implementation:
+      - lattice/cmd/lrv (via the constituent R4 provider surface of record)
+      - lattice/cmd/lattice (persist/enumerate — via the constituent R1..R3 surfaces)
+      - lattice/cmd/lattice-exchange + lattice/internal/exchange (via the constituent R3 surface)
+      - lattice/internal/evolution (via the constituent R2 surface)
+      - note: R5 invokes no machinery directly — the composite trace path is the union of the four constituent implementation sets above
+    operational-scenario: OUV5-R5 Recovery Chain Validation (six-link chain — Failure -> Detection -> Governance -> Recovery -> Replay -> Audit — reconstructed for each of R1..R4 from evidence alone; machine digest verification pass over 6/6 declared chain anchors, all MATCH; read-only validation event, no estate mutation, no provider call)
+    evidence-pack: lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-5/run-01/r5-recovery-chain/
+    key-evidence: rec-1-recovery-event.yaml; rec-2-failure-evidence.yaml; rec-3-recovery-lineage.yaml (per-scenario chain lineage + composite continuity); rec-4-replay-verification.yaml (machine verification table — 6/6 MATCH); rec-5-governance-recovery.yaml; r5-record.yaml
+    acceptance-criteria: AC-LRV2-71..AC-LRV2-80 (executor observation at the composite layer: all ten OBSERVED, CANDIDATE of record pending Authority ratification)
+    thresholds-supported: TD-LRV2-25..TD-LRV2-30 run-01 final cumulative posture (5/5 recovery events captured, 5/5 replayable, 5/5 governance-attributed; 0 lineage losses; 0 history rewrites; 0 unexplained outcomes) — all CANDIDATE of record
+    status: MATERIALISED (run-01 OUV5-R5 executed 2026-12-09; evidence filed CANDIDATE; RTM-LRV2-5 fully materialised for run-01)

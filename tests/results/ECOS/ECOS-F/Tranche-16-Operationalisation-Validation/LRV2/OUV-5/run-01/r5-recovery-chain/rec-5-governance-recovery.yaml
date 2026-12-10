@@ -1,0 +1,27 @@
+# OUV5-R5 REC-5 Governance Recovery Record — composite chain validation (run-01)
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-5
+# Executor record, write-once.
+schema: lrv2.ouv5.r5.rec5/v1
+scenario: OUV5-R5 Recovery Chain Validation
+run: LRV2/OUV-5/run-01
+governance-event: >
+  Composite chain validation governed under the ratified OUV-5 sequence
+  (AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §2 fixed order R1..R5;
+  RUN-01 execution plan) — R5 is the mandatory final scenario validating
+  that every recovery path of run-01 is reconstructable
+recovery-decision: >
+  No recovery decision was required or made by R5 — the four substantive
+  recovery decisions of run-01 are recorded in ../r1-runtime-interruption/
+  rec-5-governance-recovery.yaml, ../r2-knowledge-mutation-failure/rec-5-
+  governance-recovery.yaml, ../r3-exchange-failure/rec-5-governance-
+  recovery.yaml and ../r4-provider-failure/pf-2-recovery-records.yaml;
+  R5 validates their reconstructability and records the validation outcome
+steward: executor (validation steward — write-once records only)
+authority-reference: >
+  AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 §6 OUV5-R5 and ADDENDUM-02 §9;
+  acceptance mapping AC-LRV2-71..AC-LRV2-80 at the composite layer;
+  executor records OBSERVED/CANDIDATE only, never self-ACCEPTS (G-11/G-12)
+governance-restatement: >
+  The governance posture of run-01 is unchanged by R5: no estate entry,
+  no provider call, no governance write, no lineage mutation was performed
+  by the validation event; every consumed artefact was read-only

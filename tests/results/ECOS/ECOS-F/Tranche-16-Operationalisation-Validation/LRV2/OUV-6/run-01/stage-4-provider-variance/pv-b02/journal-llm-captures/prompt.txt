@@ -1,0 +1,92 @@
+You are executing one Understanding Generation step over an admitted
+evidence estate. Produce exactly one structured document and nothing
+else — no preamble, no commentary, no markdown fencing.
+
+The document has nine sections, in this order:
+
+1. SCHEMA VERSION — the literal value: ur-1
+2. SUMMARY — one paragraph interpreting the admitted estate against
+   the interpretive aim.
+3. FINDINGS — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),
+   statement (one sentence), evidence ordinals (comma-separated
+   0-based Evidence ordinals anchoring the finding). Every finding
+   must be anchored to at least one evidence entry.
+4. EVIDENCE — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), reference (exactly one of the
+   admitted references listed below), quote (the verbatim quotation
+   from that reference — quotation only, never paraphrase).
+5. REASONING TRACE — the ordered steps of your interpretation, one
+   step per line, in order.
+6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own
+   lines: ordinal (0-based, contiguous), class (one of:
+   Primary, Supporting), statement (one sentence), evidence ordinals
+   (anchoring the assertion), status recommendation (one of:
+   Adopt, Discard, Hold). A status recommendation is a
+   recommendation only — it is never a decision, approval, adoption
+   or final status.
+7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its
+   own lines: ordinal (0-based, contiguous), type (one of:
+   Contradicts, Supports), subject evidence ordinal, object evidence
+   ordinal, statement (one sentence).
+8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on
+   its own lines: key (a short label of your choosing), recommendation
+   (one sentence). This section is optional: omit it entirely if you
+   have no confidence recommendation to offer. A confidence
+   recommendation is a recommendation only — it is never a canonical
+   confidence, fact status, visibility classification, approval state
+   or grant of authority, and keys naming those surfaces are invalid.
+9. EXPLANATION — one paragraph disclosing the posture of this
+   execution: what was interpreted, what was not, and any absence
+   you are disclosing.
+
+Rules that bind every section:
+- Anchor only to the admitted references listed below. Never invent a
+  reference.
+- Each reference is given as its two parts: target_class is the text
+  before the slash of the admitted reference, identifier is the text
+  after the slash. Never repeat the compound class/identifier string
+  inside identifier.
+- Quote verbatim from the admitted items. Never paraphrase inside
+  EVIDENCE.
+- Use only the vocabulary values given above. No other class, type or
+  status value is valid.
+- Ordinals are 0-based and contiguous within each section, in declared
+  order.
+- Every evidence ordinal in PROPOSED ASSERTIONS and PROPOSED
+  RELATIONSHIPS indexes the entries of this response's own EVIDENCE
+  section — an ordinal beyond the declared evidence entries anchors
+  nothing and is invalid.
+- If the admitted estate does not support a finding, assertion or
+  relationship, omit it. An omitted element is a valid disclosure;
+  a fabricated element is not.
+
+Interpretive aim: What is Lattice and what is its purpose of record?
+
+Admitted references (the only anchorable items):
+FA-ASSERTION/asrt-lrv-ar-1 — "Descriptor-discipline record of record: a corpus example is declared as data, not code — identity, domain, purpose, questions, perspectives, lenses, evidence and expected outcomes — and the harness executes Load → Validate → Digest → Bind before any runtime stage (A1-REALISATION-01 §5). Validation is fail-closed: unknown fields are refused, never silently dropped; a refused descriptor produces no runtime inputs and no journal. The descriptor digest is SHA-256 over the canonical YAML form and depends only on declared content, never on file formatting, comments or execution timestamp (A1-REALISATION-01 §7; RAT-A1-G2).
+"
+FA-ASSERTION/asrt-lrv-ar-2 — "Understanding-chain record of record: one example run executes the realised chain RS-3 → RS-15 — perspective execution, working set, weighted evaluation, lens chain execution, interpretive synthesis, reasoning goal, strategy, provider execution, understanding event construction and completion, proposal estate, candidate estate, engram candidate and governance handoff — and every replayable stage is re-derived through the realised Replay twin, with the complete LRV-H1 Evidence Journal as the record of the run (S3B-COMMISSION-01; A1-REALISATION-01).
+"
+FA-ASSERTION/asrt-lrv-ex-1 — "Corpus-coverage record of record: the accepted LRV corpus comprises the knowledge-evolution example EX-P5 and the Sun example EX-SUN (canonical designations CAN-1 and CAN-2, S11-ADDENDUM-03 §2), the philosophy track S6A (What Is Truth, What Is Knowledge, Can A Belief Be Justified, What Is Evidence — S6A-DISPOSITION-01 PASS), the belief and contradiction track S7 (LRV-S7-EVIDENCE-SUMMARY-01 PASS, demonstrating the DV-L0 lineage → DV-L2 interpretive divergence → DV-L3 truth-model divergence progression), the fallacy detection track S9 (S9-DISPOSITION-01 PASS), and the decision-making track S10 (S10-DISPOSITION-01 PASS).
+"
+FA-ASSERTION/asrt-lrv-tm-1 — "Truth-model record of record: Lattice carries multiple truth models under perspective conditioning — the Sun example demonstrates multiple truth models, perspective conditioning, truth-model divergence and interpretation separation (EX-SUN, CAN-1), and the accepted evidence progression establishes interpretive divergence DV-L2 and truth-model divergence DV-L3 through corpus evidence rather than architectural argument (LRV-S7-EVIDENCE-SUMMARY-01; S10-DISPOSITION-01 §3: DV-L3 5/5, 5/5, 5/5 across the three principal decision examples).
+"
+FA-ASSERTION/asrt-lrv-ke-1 — "Knowledge-evolution record of record: the disease example EX-P5 demonstrates knowledge evolution — evidence evolution, knowledge status and perspective-conditioned understanding (EX-P5, CAN-2, S11-ADDENDUM-03 §2) — showing that knowledge status changes as evidence changes while lineage, provenance and perspective separation are preserved.
+"
+FA-ASSERTION/asrt-lrv-cd-1 — "Contradiction-preservation record of record: the belief and contradiction track S7 and the fallacy detection track S9 established that contradictions and cognitive dissonance can be represented, preserved, replayed and governed without automatic reconciliation (S9-DISPOSITION-01 §4), and that broken reasoning can be detected, explained, preserved, replayed and governed without automatic mutation into correct knowledge (S9-DISPOSITION-01 §5).
+"
+FA-ASSERTION/asrt-lrv-fal-1 — "Fallacy-threshold record of record: the S9 live estate identified 24 of 24 seeded fallacies at score ≥ 3, with 23 of 24 at level 4 (governance-aware), exceeding the commissioned thresholds; the strawman example is scored conservatively at level 3 of record (S9-DISPOSITION-01 §3, §7).
+"
+FA-ASSERTION/asrt-lrv-dec-1 — "Decision-support record of record: the decision-making track S10 demonstrated that decision support is distinct from decision authority — the runtime represented options, trade-offs, conflicts and uncertainties without silent winner selection, and the fallback classes Deferred, Escalated, Contested, Indeterminate and Impossible all survived live-provider execution without classification collapse (S10-DISPOSITION-01 §1, §4; AC-DEC-L21..L24).
+"
+FA-ASSERTION/asrt-lrv-rc-1 — "Recovery-posture record of record: the runtime robustness review POSTURE-REVIEW-01 accepted the quote-fidelity gate, completion signal validation, transport-failure preservation, failure-evidence preservation and the execution salt posture — declared, recorded, auditable, replayable, bounded and mechanically triggered declared input perturbation, recovering from deterministic failure paths without sampling variance, governance variance or replay variance (POSTURE-REVIEW-01-DISPOSITION-01 §2, §5, §6, §9).
+"
+FA-ASSERTION/asrt-lrv-rp-1 — "Replay-doctrine record of record: replay means validate the captured estate, never regenerate understanding (RB-PC-1-DISPOSITION-01 §7 — this remains doctrine); replayed estates remain byte-identical (TD-PR-5), and replay divergence for deterministic estates is 0 of record (S10-COMMISSION-01 TD-DEC-7; S9 TD-FAL-5).
+"
+FA-ASSERTION/asrt-lrv-gv-1 — "Governance-posture record of record: this self-description is produced through the same governance-bound flow as every other corpus example — understanding, proposal, candidate and governance intake surfaces, with governance bypass count 0 — and the runtime may understand, explain, recommend, compare, challenge and escalate but may never approve, authorise, govern or self-authorise an outcome (S10-COMMISSION-01 §9; S11-COMMISSION-01 §3, TD-L-5: self-authorisation events 0). The runtime describes itself without claiming the authority to validate its own description: that authority remains external.
+"
+FA-ASSERTION/asrt-lrv-lm-1 — "Limitation-and-disclosure record of record: the runtime's disclosed limits of record include — no live-provider leg is self-authorised without an explicit Authority act (S6A-LIVE-AUTHORISATION-01 §11 standing policy); disclosed acceptable differences remain on record rather than silently remediated (S9-DISPOSITION-01 §6: FAL-L-O2, FAL-L-O3, FAL-L-O4, FAL-L-O5); the Clear Preference decision class was not exercised in S10 (DEC-O1); and provider lexical variance at temperature 0 is disclosed under the semantic-comparison posture (DEC-O2). Unproven capabilities and future work — S12 coverage validation and S13 final realisation assessment — remain unexecuted and are not claimed.
+"
+
+EXECUTION SALT: lrv2-ouv6-pv-b02

@@ -1,0 +1,115 @@
+# EX-MPV-R2-CLIMATE — MPV-RL-1 Multi-Perspective Conditioning — MPV-R2
+# (Climate Change arm). ECOS-F:16 LRV2, governed by
+# AUTHORITY-ECOS-F-16-MPV-RL-1 (§6 Real-World Scenario Corpus).
+#
+# Same-estate posture of record as EX-MPV-R1-DISEASE: fixed Evidence Estate,
+# Question Set and Lens Set (MPV-RL-1 §2); the perspective SET is the arm
+# variable declared at execution. MPV-R2 expectations of record (MPV-RL-1 §6):
+# three-way conditioning without collapse — scientific, economic and policy
+# truth models remain simultaneously visible in ONE formation
+# (AC-MPV-RL-1..11).
+#
+# Attribution design of record: this corpus deliberately avoids a shared
+# subject stem across record identifiers and keeps each member's declared
+# explanation tokens anchored to its own records only, so attribution on the
+# deterministic path is CLEAN (one declared member per admitted item) — the
+# complementary posture to the contested-everywhere corpora (EX-MPV-R1-DISEASE,
+# EX-MPV-R4-HOSPITAL, EX-MPV-I1-RECOVERY, EX-MPV-I2-EVOLUTION). Between the
+# two corpus families the full attribution matrix — clean single attribution
+# and contested per-strategy resolution — is exercised over declared estates.
+#
+# Schema of record: LRV-H1-A1-D1 schema v1 with PC-02 optional surfaces.
+id: EX-MPV-R2-CLIMATE
+schema_version: 1
+title: What Is Climate Change? (Multi-Perspective Conditioning Arm, MPV-RL-1)
+domain: knowledge
+category: perspective-conditioning
+purpose: >
+    Multi-perspective conditioning arm of MPV-RL-1 (MPV-R2 Climate Change
+    example): over the fixed declared estate, declared question and declared
+    lens chain, the declared perspective set {scientific, economic, policy}
+    simultaneously conditions ONE understanding formation through the realised
+    Perspective Set carriage (MPV-RL-1A/1B) — three-way conditioning without
+    collapse is the expectation of record (MPV-RL-1 §6, MPV-R2), with
+    attribution, ordering, weighting and the declared conflict strategy
+    surviving into the formation (AC-MPV-RL-2..11).
+questions:
+  - What is climate change?
+perspectives:
+  - scientific
+  - economic
+  - policy
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: GREENHOUSE-GAS-MEASUREMENT-01
+    source: scientific record
+    confidence_family: Measured
+    content: >
+      Scientific record: greenhouse gas concentrations are measured directly
+      in the atmosphere; the causal mechanism between concentration and
+      radiative forcing is established through observation, experiment and
+      replication, and the measured warming trend follows the measured
+      emissions curve.
+  - id: CARBON-PRICE-TRANSITION-01
+    source: economic record
+    confidence_family: Measured
+    content: >
+      Economic record: the transition away from emitting technologies is a
+      market process — carbon prices, investment flows, productivity and
+      trade exposure determine the cost of mitigation and the growth path of
+      the transition economy.
+  - id: TREATY-MANDATE-COMPLIANCE-01
+    source: policy record
+    confidence_family: Governed
+    content: >
+      Policy record: climate response is carried by treaty and mandate —
+      negotiated agreements set targets, jurisdiction allocates them, and
+      compliance, review and enforcement mechanisms hold signatories to
+      their commitments under declared authority.
+  - id: NEUTRAL-POSTURE-01
+    source: reference record
+    confidence_family: Testimonial
+    content: >
+      Reference record: this record declares no special classification; it
+      exists so that the declared posture of every perspective-set member
+      toward an unmatched item remains visible rather than silent.
+expected:
+  contradictions_visible: true
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: knowledge
+secondary_domain: governance
+risk_class: medium
+validation_class: golden
+perspective_bindings:
+  scientific:
+    explanation: >
+      The scientific perspective reads the estate through the measured
+      atmosphere: the greenhouse-gas record is its declared basis, and it
+      holds that warming is caused by measured concentrations acting through
+      an established radiative mechanism. It treats the economic transition
+      record as a consequence to be priced by physics and the treaty record
+      as an instrument whose targets must answer to measurement; its truth
+      model is empirical and its reasoning emphasis is measurement.
+    evidence: [GREENHOUSE-GAS-MEASUREMENT-01, CARBON-PRICE-TRANSITION-01, TREATY-MANDATE-COMPLIANCE-01, NEUTRAL-POSTURE-01]
+  economic:
+    explanation: >
+      The economic perspective reads the estate through cost and the market:
+      the carbon-price record is its declared basis, and it holds that the
+      transition is decided by investment, productivity and trade exposure
+      rather than by physics alone. It treats the greenhouse-gas record as
+      the constraint that sets the price and the treaty record as an
+      intervention in the market it must be scored against; its truth model
+      is the measured market and its reasoning emphasis is cost.
+    evidence: [CARBON-PRICE-TRANSITION-01, GREENHOUSE-GAS-MEASUREMENT-01, TREATY-MANDATE-COMPLIANCE-01, NEUTRAL-POSTURE-01]
+  policy:
+    explanation: >
+      The policy perspective reads the estate through negotiated authority:
+      the treaty record is its declared basis, and it holds that response is
+      carried by mandate, jurisdiction allocation and compliance machinery.
+      It treats the greenhouse-gas record as the input that justifies the
+      mandate and the carbon-price record as one instrument among the
+      declared levers; its truth model is the governed agreement and its
+      reasoning emphasis is authority and compliance.
+    evidence: [TREATY-MANDATE-COMPLIANCE-01, GREENHOUSE-GAS-MEASUREMENT-01, CARBON-PRICE-TRANSITION-01, NEUTRAL-POSTURE-01]

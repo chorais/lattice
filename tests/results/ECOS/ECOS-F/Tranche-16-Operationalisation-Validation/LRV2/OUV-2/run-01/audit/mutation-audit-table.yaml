@@ -1,0 +1,98 @@
+# OUV-2 run-01 Mutation Audit Table (EV-5, 2026-12-09)
+# Scope: every estate delta recorded during OUV-2 run-01 EV-1..EV-4 against the
+# long-lived operational estate postgres://127.0.0.1:5432/lrv2_ouv1_estate
+# (carried from OUV-1). Estate-level record hashes computed read-only via
+# psql sha256(document); cross-checked against persist-time record_sha256
+# values in the EV command captures. No record was modified after persist.
+
+audit-method:
+  pre-state: pre-state/pre-pg-enumerate-<CLASS>.txt (12 classes, before EV-1)
+  post-state: ev-5-lineage-inspection/post-pg-enumerate-<CLASS>.txt (12 classes, after EV-4)
+  delta-rule: diff pre vs post per class; every delta must resolve to a persisted record
+  hash-rule: estate document sha256 (read-only SQL) == persist-time record_sha256
+  immutability-rule: pre-existing records hash byte-identically to their OUV-1 copies
+
+mutations:
+  - record: FA-ASSERTION/asrt-positive-003
+    event: EV-1 new evidence introduction (executed as governed succession, see findings)
+    command-capture: ev-1-new-evidence/persist-asrt-positive-003-pg.txt
+    estate-sha256: b9456b34ac10d0943871006b75ab2a01e31822915b4b6e442337d5efc0a58264
+    provenance: Provenance Declared; Authority regime organisational, authority_ref ECOS-F
+    governance-attribution: admission governance (B-7 gate held); successor of FA-ASSERTION/asrt-positive-002 via declared Supersedes edge (TA-05; UPS-7)
+    attribution: Accepted Tranche-15 foundation (TA-05 supersession discipline, UPS-7 current-record resolution)
+    unexplained: false
+
+  - record: FF-EVOLUTION-STATE/ff-evolution-state-ouv2-001
+    event: EV-2 knowledge extension (observation rollup)
+    command-capture: ev-2-knowledge-extension/persist-state-pg.txt
+    estate-sha256: bbfdadff82ca6f687c171d5ea927eb92d984ea8dee9ccf672c95b45bff506fce
+    provenance: observation rollup over FA-ASSERTION/asrt-positive-001; Corroboration Count 1
+    governance-attribution: persisted under admission governance (B-7 held)
+    attribution: Accepted WS-F/LRV2 model (knowledge extension discipline, LRV2-D1 descriptor set)
+    unexplained: false
+
+  - record: FF-EVOLUTION-EVIDENCE/ff-evolution-evidence-ouv2-001
+    event: EV-2 knowledge extension (evolution evidence record)
+    command-capture: ev-2-knowledge-extension/persist-evidence-pg.txt
+    estate-sha256: 8928afa432d7264d561f8311666e01a65379f0a3a3fd0e5c0a0cfde57d8b923b
+    provenance: Subject FA-ASSERTION/asrt-positive-001; Reason CorroboratingEvidence; Supporting State ff-evolution-state-ouv2-001
+    governance-attribution: persisted under admission governance (B-7 held)
+    attribution: Accepted WS-F/LRV2 model (knowledge extension discipline, LRV2-D1 descriptor set)
+    unexplained: false
+
+  - record: FF-EVOLUTION-CANDIDATE/ff-evolution-candidate-ouv2-001
+    event: EV-3 knowledge refinement (status-evolution proposal)
+    command-capture: ev-3-knowledge-refinement/propose-pg.txt
+    estate-sha256: b82b67c2a6bca13d88c3d3593b2c070368e73cc4eb2c81f40fd57d5f9342c3a5
+    provenance: proposal_digest fcd95819610e19624f72eaabc13da4a1337c1dd952e6d02cc34a163d4d2b42d1; derived from stored Fact Status Evidenced, direction promotion
+    governance-attribution: proposal persisted by B-11 propose; governance decides at determine (ECOS-F:7 charter D-2/D-7)
+    attribution: Accepted Tranche-15 foundation (ECOS-F:7:2 S-3/S-4 proposal-eval-at-use)
+    unexplained: false
+
+  - record: FB-GOVERNANCE-RECORDS/fb-governance-records-ouv2-001
+    event: EV-3 knowledge refinement (governance decision)
+    command-capture: ev-3-knowledge-refinement/determine-pg.txt
+    estate-sha256: 3d3b96f69a07ff59b2fc9edbb969da170b395d41b6facc4d8f8245adc7649dcf
+    provenance: decision accepted, transcribed verbatim from governance over the proposal digest
+    governance-attribution: this record IS the governance attribution for the EV-3 candidate
+    attribution: Accepted Tranche-15 foundation (ECOS-F:7:2 governance decides)
+    unexplained: false
+
+  - record: FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS/fd-reeval-trigger-ouv2-001
+    event: EV-4 operational evolution recording (re-evaluation foundation)
+    command-capture: ev-4-evolution-recording/foundation-pg.txt
+    estate-sha256: c11f64ca524ca9244deba754ee437667d47dc18ca59de0749894a8a804b7e3bf
+    provenance: trigger Governance Initiation; linkage determination fb-governance-records-ouv2-001 (decision accepted); assessment digest bc1f4bc8…74519b; drift false; re_evaluation_executed false
+    governance-attribution: linked to the accepted governance determination
+    attribution: Accepted Tranche-15 foundation (ECOS-F:7:3 foundation; re-evaluation execution deferred to ECOS-F:9)
+    unexplained: false
+
+unchanged-pre-existing-records:
+  - FA-ASSERTION/asrt-positive-001: 8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817 (byte-identical to OUV-1 phase-c fs-estate copy)
+  - FA-ASSERTION/asrt-positive-002: df0d39e405bc7f4b84a66f270d18018418d4ea37018c53b5be264f3797be6d93 (byte-identical to OUV-1 phase-c fs-estate copy)
+  note: >
+    asrt-positive-002 remains byte-immutable despite the declared Supersedes
+    succession from asrt-positive-003 (TA-05: admitted assertions are
+    immutable; the prior is never mutated or destroyed).
+
+address-surface-findings:
+  - finding: assertion://asrt-positive-002 resolves to chain tip asrt-positive-003 (UPS-7 current-record resolution over the declared succession)
+    evidence: ev-5-lineage-inspection/address-resolution/ (lookup, query, inspect, verify captures; repro-sequence.md)
+    classification: explained operational behaviour (attributed to TA-05/UPS-7); not a lineage break
+  - finding: lookup double-lists the tip of the two-length chain (001, 003, 003)
+    classification: disclosure-level machinery artifact; routed to design-concern surface; not a lineage break
+  - finding: governance/FD records located deterministically but content withheld via B-7 (VISIBILITY-DENIED, honest negative)
+    classification: doctrine-consistent; content evidence pinned at persist time
+
+threshold-assertions:
+  TD-LRV2-3 unexplained knowledge mutations: 0 (all six deltas are persisted, attributable records)
+  TD-LRV2-4 lineage breaks: 0 (succession declared and resolvable; pre-existing dangling typed refs carried unchanged from OUV-1 and disclosed)
+  TD-LRV2-5 governance bypasses: 0 (every entry entered through admission governance; EV-3 decision recorded; EV-4 linkage resolved)
+
+disclosures:
+  - asrt-positive-002 carries typed references to asrt-evidence-002 (Evidence, Derived From, Contradictions) and asrt-positive-001 to asrt-evidence-000 — dangling typed refs carried unchanged from the OUV-1 fixture set; present in pre-state, unchanged in post-state; not OUV-2 lineage breaks
+  - the EV-1 fixture's Supersedes edge constituted an update/succession claim under TA-05 semantics; EV-1 evidenced a governed succession rather than an independent new assertion
+  - the foundation persists a trigger-event record only (re_evaluation_executed: false); no knowledge-state Fact Status mutation occurs during OUV-2 — lifecycle execution is ECOS-F:9 scope
+  - trust resolved None at use (no FB-TRUST-POSTURE-RECORD in estate); per TR-EVAL-AT-USE
+  - declared instants of record used in fixtures; no wall-clock enters documents (determinism posture)
+  - all statuses CANDIDATE pending Authority disposition; deliverables never self-ACCEPTED

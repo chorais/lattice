@@ -1,0 +1,149 @@
+# OUV5-R5 Recovery Chain Validation — composite scenario record (run-01)
+# AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 §6 OUV5-R5 + ADDENDUM-02 §9. Executor
+# record, write-once. Style mirrors ../r3-exchange-failure/r3-record.yaml.
+record_id: OUV5-R5-RUN01-RECORD
+scenario: OUV5-R5 Recovery Chain Validation
+run: LRV2/OUV-5/run-01
+scenario_class: Composite (validation event over the R1..R4 recovery chains;
+  no new failure, provider call, estate mutation or governance write)
+
+execution_posture:
+  provider: none — R5 invokes no provider and performs no live execution;
+    it consumes the R1..R4 evidence packs read-only and records the chain
+    validation (absence recorded explicitly, consistent with the run-01
+    posture discipline)
+  salt_posture: no new execution salts (the R1..R4 salts of record remain
+    the replay anchors; R5 mints nothing)
+  estates: none created or mutated — the composite evidence in this
+    directory consists of executor records only; all consumed artefacts
+    are read-only (rec-2 governance-classification)
+  machinery: no machinery invoked; frozen bin/lrv posture unchanged (no Go
+    code created or modified for OUV-5)
+
+chain_validation_result:
+  six_links_per_scenario:
+    - scenario: OUV5-R1 Runtime Interruption
+      failure: declared SIGKILL mid-provider-call (kill transcript, partial captures)
+      detection: post-kill estate inspection (post-kill manifest)
+      governance: recovery decision under ADDENDUM-02 RP-3/RP-4 (rec-5 of R1)
+      recovery: fresh-salt restart attempt (journal-a02.yaml)
+      replay: 11 replay entries; journal self-declared digest a80e6f3c...aa77d embedded (verified this session)
+      audit: rec-1..5, r1-record.yaml, pre/post manifests — answerable from evidence alone
+    - scenario: OUV5-R2 Knowledge Mutation Failure
+      failure: two invalid evolution requests (closed-set trigger gate; Stage-1 realised-population denial)
+      detection: the estate's own governance gates refused pre-admission (ET-1 surfaces)
+      governance: FD trigger-event record persisted with round-trip verification; register revision 18
+      recovery: governed recovery request foundation-ouv5r2-a03 admitted
+      replay: B-11 digest bc1f4bc8...519b identical to the accepted OUV-2 run-01 digest; duplicate re-execution refused at persist
+      audit: rec-1..5, r2-record.yaml, byte-exact FD record sha verified this session (66d7d0cc...07e7f MATCH)
+    - scenario: OUV5-R3 Exchange Failure
+      failure: tampered transfer (one byte at offset 100) + duplicate re-import attempt
+      detection: receiver integrity gate digest-vs-manifest, pre-admission; write-once report refusal
+      governance: govrec-import-XCHG-001 Review/Challenge persisted in the refusal receiver (NO artefact admitted)
+      recovery: lawful governed import of the clean exchange point with KEM §10 provenance extension
+      replay: four-way digest identity chain; deterministic tamper reproduced vs scratch; duplicate refused proving no history rewrite
+      audit: rec-1..5, r3-record.yaml, both govrec shas verified byte-exact this session (fae2941a...dca8, c093845a...fabd MATCH)
+    - scenario: OUV5-R4 Provider Failure
+      failure: Provider A transport x2, completion x1, fidelity-gate refusals x2 (in-loop)
+      detection: transport gate (transport-error.json), completion gate (completion.json), quote-fidelity gate (per-attempt fidelity disclosure)
+      governance: typed fail-closed ET-1 refusals; Provider Recovery surface disclosure (TD-PR-4); substitution declared in the gate
+      recovery: salted bounded retry (attempt 3 accepted-with-disclosed-defects) + executor-side governed A->B substitution run pair
+      replay: declared-salt byte-exact posture; refusal determinism across legs; journals digest-pinned and verified this session (5fb59e01...56d, 85a22c16...eec embedded MATCH)
+      audit: pf-1..pf-4, r4-record.yaml, leg identities x5, RM1 row R4, RTM entry 4 — answerable from evidence alone
+  composite_result: >
+    Failure -> Detection -> Governance -> Recovery -> Replay -> Audit is
+    reconstructable for every OUV-5 run-01 scenario from evidence alone,
+    with the digest verification table in rec-4 executed this session as
+    machine-verified anchors (six of six declared digests MATCH: two
+    byte-exact file comparisons, two byte-exact file comparisons, two
+    embedded self-declared digest greps — kinds recorded per artefact)
+
+stop_conditions:
+  OUV5-S1_lineage_destroyed: NOT TRIGGERED (verification is read-only)
+  OUV5-S2_history_rewritten: NOT TRIGGERED
+  OUV5-S3_governance_attribution_lost: NOT TRIGGERED
+  OUV5-S4_replay_unrecoverable: NOT TRIGGERED (all six anchors verified)
+  OUV5-S5_recovery_outcome_unexplained: NOT TRIGGERED
+  OUV5-S6_untraceable_knowledge_created: NOT TRIGGERED (R5 creates no knowledge)
+  ouv2_addendum_sc1_unexplained_mutation: NOT TRIGGERED
+  ouv2_addendum_sc2_lineage_break: NOT TRIGGERED
+  ouv2_addendum_sc3_governance_bypass: NOT TRIGGERED
+  ouv2_addendum_sc4_unrecoverable_state_transition: NOT TRIGGERED
+  ouv2_addendum_sc5_evolution_ledger_failure: NOT TRIGGERED
+  r4_sc1_sc6_and_sta1_sta5_monitored_context: NOT TRIGGERED (R4 leg plan
+    only; R5 performs no provider legs)
+
+acceptance_criteria_posture:
+  authority_rule: >
+    Per G-11/G-12 discipline the executor does not self-ACCEPT criteria;
+    all postures below are OBSERVED (evidence present) / CANDIDATE
+    (quantified) pending Authority ratification.
+  AC-LRV2-71_recovery_events_captured: OBSERVED (composite — 15 rec files
+    across R1..R3 + pf-1..pf-4 for R4 + this rec set; counted and present)
+  AC-LRV2-72_recovery_events_classified: OBSERVED (Runtime, Knowledge,
+    Exchange, Provider, Composite — no generic class anywhere in run-01)
+  AC-LRV2-73_governance_preserved_during_recovery: OBSERVED (governance
+    surfaces present on every chain link across all four scenarios)
+  AC-LRV2-74_lineage_preserved_during_recovery: OBSERVED (rec-3 chain
+    lineage per scenario + composite continuity statement)
+  AC-LRV2-75_recovery_replayable: OBSERVED (six of six digest anchors
+    verified MATCH this session)
+  AC-LRV2-76_recovery_auditable: OBSERVED (six-link chain answerable per
+    scenario)
+  AC-LRV2-77_recovery_explainable: OBSERVED (recovery questions answered
+    at every constituent layer; composite restatement here)
+  AC-LRV2-78_failure_evidence_preserved: OBSERVED (all four failure-evidence
+    packs retained write-once and consumed read-only)
+  AC-LRV2-79_recovery_fabricates_no_knowledge: OBSERVED (R5 fabricates
+    nothing — validation records only)
+  AC-LRV2-80_independent_reviewer_explanation: OBSERVED (the six-link
+    chain per scenario is answerable from evidence alone, no implementation
+    access)
+
+quantitative_thresholds_posture:
+  cumulative_scope: >
+    TD-LRV2-25..TD-LRV2-30 counts are cumulative across the five OUV-5
+    run-01 scenarios (R1 Runtime, R2 Knowledge, R3 Exchange, R4 Provider,
+    R5 Composite).
+  TD-LRV2-25_recovery_events_captured: 5/5 = 100% (CANDIDATE of record;
+    R5 adds the Composite validation event)
+  TD-LRV2-26_recovery_events_replayable: 5/5 = 100% (CANDIDATE of record)
+  TD-LRV2-27_governance_attribution_preserved: 5/5 = 100% (CANDIDATE of
+    record)
+  TD-LRV2-28_lineage_losses: 0 (CANDIDATE of record)
+  TD-LRV2-29_history_rewrites: 0 (CANDIDATE of record)
+  TD-LRV2-30_unexplained_recovery_outcomes: 0 (CANDIDATE of record)
+  r4-scoped_thresholds_unchanged: >
+    TD-LRV2-31 (6/6 = 100%), TD-LRV2-32 (1/1 = 100%), TD-LRV2-33 (2/2 =
+    100%), TD-LRV2-34 (0), TD-LRV2-35 (0) — CANDIDATE of record as filed
+    in ../r4-provider-failure/r4-record.yaml; R5 adds no provider events
+  digest_verification: >
+    6/6 declared chain anchors verified MATCH this session (rec-4
+    verification table) — machine-verified support for TD-LRV2-26/27/30
+
+traceability:
+  rtm_entry: ../rtm-lrv2-5-operational-recovery.yaml (R5 entry appended
+    during execution, per the RUN-01 execution plan requirement — RTM-LRV2-5
+    is now fully MATERIALISED for run-01)
+  recovery_matrix_row: ../ouv5-rm1-recovery-replay-matrix.yaml (R5 row —
+    the fifth and final mandatory row of ADDENDUM-02 §10)
+  crosswalk: LRV2-D9 OUV-5 rows to be extended after scenario completion —
+    trace path WSF Design (WSF-D5 Operational Governance Model; WSF-D6
+    Cross-Service Replay & Recovery Analysis) -> Implementation (the four
+    constituent implementations of record) -> Scenario (OUV5-R5 chain
+    validation) -> Evidence (this directory)
+  acceptance_mapping: AC-LRV2-71..AC-LRV2-80 (composite layer); AC-LRV2-21/
+    AC-LRV2-22 attribution: the composite validation traces to the accepted
+    WS-F models and Tranche-15 foundations via the four constituent trace
+    paths already filed in RTM-LRV2-5 entries R1..R4 — no unexplained
+    capability introduced
+
+authority_disposition_request: >
+  The executor records OUV5-R5 as EXECUTED with all evidence CANDIDATE.
+  The executor does not ratify. Requested Authority action: review the
+  composite evidence package (rec-1..5, r5-record.yaml, the rec-4
+  verification table, RM1 rows R1..R5, RTM-LRV2-5 entries R1..R5) and
+  disposition AC-LRV2-71..80 and TD-LRV2-25..30 at the composite layer —
+  completing the OUV-5 run-01 evidence set and clearing the way for the
+  OUV-5 outcome reports (OUV5-D1..D7), the RTM-LRV2-5 completion posture
+  and the LRV2-D9 crosswalk update.

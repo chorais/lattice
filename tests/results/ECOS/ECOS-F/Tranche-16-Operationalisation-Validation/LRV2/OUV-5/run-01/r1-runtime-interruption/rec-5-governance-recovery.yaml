@@ -1,0 +1,61 @@
+# OUV5-R1 REC-5 Governance Recovery Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-5
+# (Governance Event, Recovery Decision, Steward, Authority Reference)
+# Write-once. Never edited after creation.
+governance_recovery_identifier: OUV5-R1-REC5-01
+scenario: OUV5-R1 Runtime Interruption
+run: LRV2/OUV-5/run-01
+governance_event: >
+  Declared runtime interruption of an in-flight live understanding cycle
+  (OUV5-R1 scenario execution), classified as Operational failure evidence
+  and recovered under the rollback/recovery protocol of
+  AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02.
+governance_events_chain:
+  - event: Attempt-01 launched with declared salt lrv2-ouv5-r1-a01b
+    time: 2026-12-09T23:15:45Z
+  - event: Declared SIGKILL injected while provider call in flight
+    time: 2026-12-09T23:15:46Z
+  - event: Failure classified as Operational FAILURE EVIDENCE before any
+      recovery execution (rec-2-failure-evidence.yaml); stop conditions
+      OUV5-S1..S6 reviewed, none triggered
+    time: between 2026-12-09T23:15:46Z and 2026-12-09T23:15:57Z
+  - event: Recovery decision taken — re-execute from known-valid state
+      (RP-3/RP-4), interrupted estate retained untouched (RP-5)
+    time: before 2026-12-09T23:15:57Z
+  - event: Attempt-02 recovery launched with fresh salt lrv2-ouv5-r1-a02
+      (POSTURE-REVIEW-01 PR-4: recovery attempts always mint fresh salts)
+    time: 2026-12-09T23:15:57Z
+  - event: Recovery completed; journal digest of record
+      a80e6f3c2d0be4ea710d769f007d22c44d7566355837130802b4aef6545aa77d;
+      estates byte-identical; recovery questions answered
+    time: 2026-12-09T23:16:08Z
+recovery_decision: >
+  Re-execute the understanding cycle from the known-valid state in a
+  separate recovery estate with a fresh declared salt. Same-estate
+  re-execution was rejected: the ET-1 fail-closed write-once admission
+  discipline (internal/store/admission; IA-01 no silent overwrite)
+  deterministically refuses re-persist of the already-admitted
+  descriptor-carried records (machine-verified in the disclosed scratch
+  round-trip). No hand edit, no silent repair, no evidence modification
+  (RP-4). Both pre-recovery and post-recovery estates preserved (RP-5).
+steward: LRV2 executor (T16-W2) under ECOS Authority direction
+authority_references:
+  - AUTHORITY-ECOS-F-16-LRV2-COMMISSION-01 (P2 directive; evidence rules;
+    execution gates; write-once evidence model)
+  - AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 (scenario authorisation; recovery
+    classification; recovery evidence capture)
+  - AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 (REC-1..5 schema; event
+    classes; OUV5-RM1; stop conditions OUV5-S1..S6; recovery protocol
+    RP-1..RP-6)
+  - AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-RUN-01-EXECUTION-PLAN (fixed order
+    R1 first; evidence questions of record; RTM-LRV2-5 during execution)
+  - POSTURE-REVIEW-01 (PR-4 fresh salt per recovery attempt; PR-5 bounded
+    recovery attempt ceiling)
+  - Tranche-15 accepted foundations (recovery doctrine, replay doctrine,
+    evidence lineage)
+governance_attribution_preserved: true
+notes: >
+  Governance remained visible at every transition of the recovery chain:
+  the interruption, its classification, the recovery decision, the fresh
+  salt declaration and the recovery outcome are each individually
+  evidenced. OUV5-S3 (governance attribution lost) NOT TRIGGERED.

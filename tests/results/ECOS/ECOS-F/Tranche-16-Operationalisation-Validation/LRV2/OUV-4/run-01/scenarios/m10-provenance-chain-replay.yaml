@@ -1,0 +1,36 @@
+# OUV-4 run-01 scenario record — OUV4-M10 Provenance Chain Replay
+# CANDIDATE operational evidence; disposition belongs to the Authority.
+matrix: OUV4-M10
+method: executable verification of the full round-trip chain A -> transfer -> B -> return path, from evidence files alone
+result: 17/17 checks PASS
+chain:
+  leg-1-origin: A originated at S1/Srv1 (manifest origin_steward steward-s1; provider-A context)
+  leg-2-transfer: A transferred to S2 (exchange keys XCHG-002 + agreement s1-to-s2 on receiver doc)
+  leg-3-derivation: B authored at S2/Srv2 from A (Derived From asrt-s1-sun-star; provider-B context; no exchange keys at creation)
+  leg-4-return: B transferred back to S1 under agreement s2-to-s1 (lineage continuation 941c8ac3e0bf... == transfer sha)
+checks:
+  - PASS A at S1 byte-identical to origin artefact (no overwrite) 02e77f527dad...
+  - PASS A at S1 byte-identical to persisted seed
+  - PASS leg1 origin: manifest origin_steward steward-s1
+  - PASS leg1 provider context = provider A estate
+  - PASS leg2 A at S2 carries exchange keys (XCHG-002, agreement s1-to-s2)
+  - PASS leg3 B at S2 Derived From asrt-s1-sun-star
+  - PASS leg3 B authored at S2/Srv2 (distinct from A's authorship)
+  - PASS leg3 B provider context = provider B estate
+  - PASS leg3 B has NO exchange keys at creation (pre-transfer)
+  - PASS leg4 return manifest origin_steward steward-s2, agreement s2-to-s1
+  - PASS leg4 B lineage continuation matches transfer sha (941c8ac3e0bf...)
+  - PASS leg4 B at S1 carries origin_steward steward-s2 (authorship preserved)
+  - PASS leg4 B at S1 retains Derived From asrt-s1-sun-star (source linkage survives)
+  - PASS leg4 B at S1 retains S2/Srv2 identity
+  - PASS leg4 B at S1 retains provider-B context
+  - PASS leg4 S1 governance record for B: accepted/Acceptance/Visibility
+  - PASS A's refused return import governed as Review/Challenge, A untouched
+provenance-fully-reconstructable: true (origin, transfer, decision, receiver at every leg)
+
+stop-conditions:
+  OUV4-S1..S6: NOT TRIGGERED
+  STA-1..STA-5: NOT TRIGGERED
+  rationale: >-
+    All outcomes carry recorded reasons and governed admission records; provenance,
+    stewardship, governance and replay remain answerable from evidence alone.

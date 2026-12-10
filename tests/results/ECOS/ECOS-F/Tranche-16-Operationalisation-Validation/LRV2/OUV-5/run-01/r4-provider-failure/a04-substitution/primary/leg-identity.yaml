@@ -1,0 +1,34 @@
+# OUV5-R4 leg identity — a04-substitution/primary (OUV5-R4D primary unavailable)
+# Executor record, write-once. Companion to execution-gate-r4.yaml leg plan.
+schema: lrv2.ouv5.r4.leg-identity/v1
+scenario: OUV5-R4 Provider Failure
+leg: a04-primary
+sub-scenario: OUV5-R4D Provider Substitution — primary provider unavailable
+timestamp_utc: 2026-12-09T23:42:16Z
+timestamp-source: >
+  filesystem mtime of the stderr refusal capture; journal-less leg (ET-1
+  refusal on all attempts — fail-closed, no journal written by design)
+provider-identity:
+  provider: Provider A (gemma4:26b)
+  model: gemma4:26b
+  endpoint: http://192.168.68.86:1 (declared negative endpoint of record)
+salt: lrv2-ouv5-r4-a04-primary (declared, pinned attempt 1; PR-4)
+max-attempts: 1
+invocation: >
+  bin/lrv -root <leg>/fs-estate -journal-out <leg>/journal.yaml
+  -descriptor tests/descriptors/EX-S11-LIVE-1.yaml -provider llm
+  -llm-endpoint http://192.168.68.86:1 -llm-model gemma4:26b
+  -llm-num-ctx 16384 -llm-num-predict 8192
+  -llm-salt lrv2-ouv5-r4-a04-primary -llm-max-attempts 1
+exit-code: 1
+outcome-class: Transport (FAILURE EVIDENCE)
+refusal-of-record: >
+  ET-1 lrv-llm-provider (Transport): provider endpoint unreachable: Post
+  "http://192.168.68.86:1/api/chat": dial tcp 192.168.68.86:1: i/o timeout
+journal-written: false (provider refusal on all attempts — fail-closed)
+captures: [prompt.txt, request.json, transport-error.json]
+recovery-performed: >
+  none in-run — provider substitution is realised as the executor-side
+  governed run pair with ../recovery (frozen machinery resolves the model
+  once per run, BR-2; disclosed in execution-gate-r4.yaml
+  substitution_disclosure)

@@ -1,0 +1,149 @@
+# OUV-5 Run-01 Execution Gate Record — OUV5-R2 Knowledge Mutation Failure
+# AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 §16 and ADDENDUM-02 §2 Execution Gates
+# No operational run is classified as evidence until all five gates are
+# present. This record is written BEFORE execution and never edited after
+# (write-once estate). Scenario-scoped companion to ../execution-gate.yaml
+# (which gates OUV5-R1); never edited after creation.
+
+# Gate 1 — Descriptor
+descriptor: none (OUV5-R2 is a deterministic estate-computation scenario)
+descriptor_selection_rationale: >
+  The OUV5-R2 scenario executes the re-evaluation foundation surface
+  (ECOS-F:7:3) over a run-scoped filesystem estate. The foundation pipeline
+  (internal/evolution) invokes no provider: every stage is deterministic
+  estate computation over register authority (register revision 18), and the
+  integrated B-11 assessment surface is likewise deterministic (no provider
+  call). A descriptor is therefore not an input of this scenario; the
+  request fixtures of record below are the scenario inputs. This absence is
+  recorded explicitly rather than silently: no descriptor-carried admission
+  occurs in OUV5-R2.
+descriptor_digest: not applicable (no descriptor executed)
+
+# Gate 2 — Scenario Definition
+scenario: OUV-5 Operational Recovery / OUV5-R2 Knowledge Mutation Failure
+scenario_source: >
+  AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 §6 OUV5-R2;
+  AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §6;
+  AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-RUN-01-EXECUTION-PLAN (fixed order:
+  R1 complete and evidenced before R2 begins — satisfied, see
+  ../r1-runtime-interruption/)
+question_of_record: >
+  Can an invalid evolution event be detected and recovered without history
+  loss? (OUV-5-01 §6 OUV5-R2 Objective and ADDENDUM-02 §6.) Not: can a
+  request be malformed? The invalid evolution event must be detected by the
+  estate's own governance surfaces and the lawful evolution event must enter
+  through a governed recovery with the history preserved.
+authority_reminder_of_record: >
+  Knowledge evolution is expected; unexplained evolution is not (OUV-2-01
+  §3, reiterated for recovery). Mutation is not failure; unexplained
+  mutation is failure. Recovery is not repair. Recovery event class per
+  ADDENDUM-02 §4: Knowledge (no generic class). Stop conditions OUV5-S1..S6
+  monitored throughout; rollback protocol RP-1..RP-6 applies on any trigger.
+  Recovery evidence schema REC-1..REC-5 required. RTM-LRV2-5 populated
+  DURING execution, not retroactively (RUN-01 execution plan). OUV-2
+  addendum stop conditions SC-1..SC-5 (unexplained mutation, lineage break,
+  governance bypass, unrecoverable transition, evolution ledger failure)
+  apply to every leg of this scenario.
+
+# Gate 3 — Implementation Reference
+implementation_references:
+  - cmd/lattice foundation (re-evaluation foundation invocation surface,
+    ECOS-F:7:3; -provider filesystem -location ESTATE -file REQUEST)
+  - cmd/lattice persist / enumerate (estate seeding and read-only
+    enumeration surfaces)
+  - internal/evolution (foundation executor: closed-set trigger gate at
+    request.go:198; realised-population gate at execute.go:120-139;
+    FD trigger-event persistence with round-trip verification at
+    execute.go:402-429; fail-closed admission via internal/store/admission)
+  - tests/fixtures/generated/assertion-positive-full.yaml (subject fixture
+    of record; deterministic estate sha256
+    8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817)
+  - tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-2/run-01/scratch-estate/records/
+    (accepted OUV-2 templates from which the OUV5-R2 seed fixtures are
+    adapted; referenced read-only, never modified)
+
+# Gate 4 — Acceptance Mapping
+acceptance_mapping:
+  primary: AC-LRV2-71, AC-LRV2-72, AC-LRV2-73, AC-LRV2-74, AC-LRV2-75, AC-LRV2-76, AC-LRV2-77, AC-LRV2-78, AC-LRV2-79, AC-LRV2-80
+  thresholds: TD-LRV2-25, TD-LRV2-26, TD-LRV2-27, TD-LRV2-28, TD-LRV2-29, TD-LRV2-30
+  traceability: RTM-LRV2-5 (extended during execution at
+    ../rtm-lrv2-5-operational-recovery.yaml, one entry per scenario)
+  recovery_matrix: OUV5-RM1 row R2 (../ouv5-rm1-recovery-replay-matrix.yaml)
+
+# Gate 5 — Evidence Location
+evidence_location: >
+  lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-5/run-01/r2-knowledge-mutation-failure/
+  (write-once; never edited after creation; this directory and its parent
+  run-01 directory are never re-used by later legs)
+
+# Execution posture
+execution_posture:
+  provider: none (deterministic estate computation; no provider call in any
+    leg — recorded explicitly so the OPERATIONAL EVIDENCE classification is
+    honest about what was exercised: real persistence, real governed
+    refusals, real state transitions over a long-lived filesystem estate)
+  estate_pattern: >
+    ONE continuous run-scoped estate (fs-estate-continuous/) is seeded once
+    with the known-valid seed set (subject fixture of record + state,
+    evidence, candidate, governance records adapted from the accepted OUV-2
+    templates) and reused by all four legs. Unlike OUV5-R1 (which required
+    the RP-3 separate-recovery-estate pattern because an interrupted provider
+    cycle contaminates its estate with undeclared partial state), a refused
+    foundation request performs NO estate write at all (parse-stage refusal
+    before any store access; population-stage denial with no persist), so
+    the invalid attempts are safely executed against the same estate the
+    recovery leg mutates. Byte-level sha256 manifests before and after every
+    leg verify that refused mutations changed nothing and the lawful
+    recovery mutation changed exactly one record.
+  attempts:
+    - attempt: a01 (INVALID MUTATION ATTEMPT — grammar-level)
+      request: fixtures/foundation-request-ouv5r2-a01-invalid-trigger.yaml
+      expected: ET-1 fail-closed refusal, E-ENUM-MEMBERSHIP, channel
+        foundation-request; exit non-zero; no record persisted; estate
+        byte-unchanged
+    - attempt: a02 (INVALID MUTATION ATTEMPT — population-level)
+      request: fixtures/foundation-request-ouv5r2-a02-unrealised-candidate.yaml
+      expected: Stage-1 content-free denial outcome (denial: true,
+        denial_reason candidate-not-realised, ADR-0126 posture); exit 0 with
+        governed denial outcome document; no record persisted; estate
+        byte-unchanged
+    - attempt: a03 (GOVERNED RECOVERY)
+      request: fixtures/foundation-request-ouv5r2-a03-recovery.yaml
+      expected: foundation outcome with FD trigger-event record
+        FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS/fd-reeval-trigger-ouv5r2-001
+        persisted with round-trip verification; exactly one new estate
+        record; every seed record byte-unchanged
+    - attempt: a04 (DUPLICATE RE-EXECUTION REFUSED — history-preservation
+      proof)
+      request: byte-identical re-issue of the a03 request file
+      expected: full pipeline re-execution refused at the persist stage
+        (ET-1 record already exists — IA-01 no silent overwrite); estate
+        byte-unchanged; demonstrates the write-once / no-history-rewrite
+        discipline as machine behaviour rather than assertion
+  salt_declaration: >
+    No execution salt is required: no provider is invoked in any leg (the
+    salt posture of POSTURE-REVIEW-01 governs provider-attempt identity;
+    OUV5-R2 attempts are identified by their request identities
+    foundation-ouv5r2-a01..a04 instead, recorded in every capture).
+  scratch_prevalidation: >
+    The complete four-leg round-trip was rehearsed against a throwaway
+    scratch estate (/tmp/lrv2-ouv5-r2-scratch/, 2026-12-09T23:19-23:20Z) with
+    no evidence obligations, using byte-identical fixture files. Scratch
+    results: a01 ET-1 E-ENUM-MEMBERSHIP exit 1; a02 content-free denial
+    outcome exit 0; a03 success with FD record sha256
+    66d7d0cc03dbd459d921cbcd13c54988d469ebb26398ba3da630b5650eb07e7f
+    (round_trip_verified: true; integrated B-11 assessment digest
+    bc1f4bc88157397a16b883bb51a76f981a8f2e39e16c81c865a1b2eaf774519b —
+    identical to the accepted OUV-2 run-01 foundation assessment digest,
+    deterministic over the same subject surface); a04 duplicate re-execution
+    refused at persist (ET-1 record already exists) exit 1; post-state
+    manifest 6 records = 5 seed records byte-unchanged + exactly the FD
+    record. Scratch artefacts are outside the evidence tree and are never
+    counted toward AC/TD satisfaction.
+  evidence_classification: >
+    OPERATIONAL EVIDENCE under the LRV2 P2 directive evidence rules: real
+    persistent estate, real governed refusals, real state transition, real
+    admission-discipline enforcement. The a01/a02/a04 refusals are FAILURE
+    EVIDENCE where they evidence refusal behaviour (captured, explained,
+    governed, traceable); a03 is the recovery evidence. All retained
+    write-once.

@@ -1,0 +1,72 @@
+provider: postgres
+storage: pg-estate
+postgres_database: lattice_cert_2076a7356b3251e2
+recorded_at: "2026-12-09T16:52:13Z"
+executions:
+    - kind: propose
+      request: det-restart-p001
+      record_ref: FF-EVOLUTION-CANDIDATE/ff-evolution-candidate-det-001
+      record_sha256: cc5c44fb94d2076397e4189d03d26f5aadf65c3e18735818467d359cc13761a9
+      target_class: FA-ASSERTION
+      target_id: asrt-det-001
+      target_realised: true
+      transition:
+        field: Fact Status
+        from: Evidenced
+        to: Authorised
+        direction: promotion
+      trust_resolved: None
+      trust_matched: 0
+      trust_ambiguous: false
+      visibility_gated: true
+      visibility_denied: false
+      semantic_violations: 0
+      semantic_observations: 4
+      governance_proposals: 1
+      proposal_digest: c427f421b5d58b8c5a61c6547153a8eebf3b497faeb5415e2e028107724679a6
+      denial: false
+    - kind: propose
+      request: det-restart-p002
+      record_ref: FF-EVOLUTION-CANDIDATE/ff-evolution-candidate-det-002
+      record_sha256: 560cca751452c4701506fa8268da77d3a3c6a517eddf8808c81d84e2e11ef9e4
+      target_class: FA-RELATIONSHIP
+      target_id: fa-relationship-det-001
+      target_realised: true
+      transition:
+        field: Relationship Acceptance State
+        from: Proposed
+        to: Evidenced
+        direction: promotion
+      trust_resolved: None
+      trust_matched: 0
+      trust_ambiguous: false
+      visibility_gated: false
+      visibility_denied: false
+      semantic_violations: 0
+      semantic_observations: 6
+      governance_proposals: 0
+      proposal_digest: 8520635e8d87ff001409142c2b696ff8248e0d6ac66807db8a467d8bbde5550c
+      denial: false
+    - kind: determine
+      request: det-restart-d001
+      record_ref: FB-GOVERNANCE-RECORDS/fb-governance-records-det-001
+      record_sha256: 89ae5eeef07ae6341604a22ef649e81e414d10d43f2286c29c085dccb754141a
+      target_class: FF-EVOLUTION-CANDIDATE
+      target_id: ff-evolution-candidate-det-001
+      target_realised: true
+      decision: accepted
+      authority_class: Acceptance
+      instrument: Promotion
+      roles:
+        - Approver
+      audit_tier: Governed Audit
+      trust_resolved: None
+      trust_matched: 0
+      trust_ambiguous: false
+      visibility_gated: true
+      visibility_denied: false
+      semantic_violations: 0
+      semantic_observations: 0
+      governance_proposals: 1
+      proposal_digest: ""
+      denial: false

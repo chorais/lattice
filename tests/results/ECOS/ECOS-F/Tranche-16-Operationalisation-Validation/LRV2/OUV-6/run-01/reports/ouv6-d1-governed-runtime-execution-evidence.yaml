@@ -1,0 +1,56 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV6-D1 Governed Runtime Execution Evidence (AUTHORITY-ECOS-F-16-LRV2-OUV-6-01 §15)
+# Evidence pointers are on-disk paths under this run-01 directory.
+composite-journey:
+  order: Persistent State -> Knowledge Evolution -> Knowledge Exchange -> Provider Variance -> Recovery Event -> Further Evolution (OUV-6-01 §4; ADDENDUM-01 §2)
+  estate-of-record: postgres://127.0.0.1:5432/lrv2_ouv1_estate?sslmode=disable (register revision 18, RM-3)
+  descriptor-of-record: tests/descriptors/EX-S11-LIVE-1.yaml (digest a0a4764005348cd5d1f330914999e46f5dca4215c99a5ff1b6a10eb23777d328)
+  endpoint-of-record: http://192.168.68.86:11434 (negative endpoint http://192.168.68.86:1 for the declared failure leg)
+  execution-gate: run-01/execution-gate.yaml (202 lines — leg plan, RB-1 four-capability table, RB-2 verified statement)
+stages:
+  - stage: 1 Persistent State
+    record: run-01/stage-1-persistent-state/stage-1-record.yaml
+    evidence: census pg-status.txt (8 active records, revision 18); 12-class enumerations pre-pg-enumerate-*.txt; address surface pg-lookup-asrt.txt / pg-verify-003.txt; unresolved probe pg-trace-asrt-004-pre-persist.txt; byte-immutability manifest pg-estate-sha256-stage1.txt (all 8 records equal to OUV-2 audit values)
+    outcome: PASS — long-lived OUV-1/OUV-2 estate re-proven byte-immutable at the run boundary; governance discoverable (GOV-X1); OUV-5 recovery and OUV-4 exchange history visible by citation (GOV-X5/X6)
+  - stage: 2 Knowledge Evolution
+    record: run-01/stage-2-knowledge-evolution/stage-2-record.yaml
+    evidence: admission persist-asrt-004-pg.txt (sha 2b5817b7…29524, refused attempt-1 transcription retained); evolution chain persist-state-pg.txt / persist-evidence-pg.txt; propose-pg.txt (proposal_digest 8a8af902…6dfa); determine-pg.txt (accepted/Promotion, sha 1687c830…1dc); duplicate refusal persist-asrt-004-duplicate-refused-pg.txt; foundation-pg.txt (fd-reeval-trigger-ouv6-001, sha f685d74e…0739); post-stage manifest pg-estate-sha256-stage2.txt
+    outcome: PASS — full B-11 evolution chain executed under governance; 4 ledger events (G-E01..G-E04); 6 new records, all 8 pre-existing byte-identical
+  - stage: 3 Knowledge Exchange
+    record: run-01/stage-3-knowledge-exchange/stage-3-record.yaml
+    evidence: export-stdout.txt + manifest-export.yaml (4 exported); import-report-clean.yaml + import-stdout.txt (4 accepted, lineage_continuation == origin sha256); govrec-import-XCHG-004-acceptance-s2.txt; tampered leg import-tampered-stdout.txt + import-tampered-report.yaml + govrec-import-XCHG-002-refusal-receiver.txt (integrity refusal, Review/Challenge, digest mismatch recorded); duplicate refusal import-duplicate-refused-stdout.txt; provenance-extension-diff-004.txt (KEM §10 four fields, nothing rewritten)
+    outcome: PASS — Model-1 Exchange Fabric exercised operationally across three independent estates; 4 ledger events (G-E05..G-E08) + 3 refusals (G-E09..G-E11); EXC-1..EXC-8 captured
+  - stage: 4 Provider Variance
+    record: run-01/stage-4-provider-variance/stage-4-record.yaml
+    evidence: per-leg directories pv-a01 / pv-b01 / pv-a02 / pv-b02 with journals, leg-identity.yaml records, journal-llm-captures*; pv-a02 stderr (sha ccee3e79…6699) + transport-error.json; PV classifications in stage-4-record.yaml variance-classification
+    outcome: PASS — PV-G1/G2 variant comparisons classified (pv-a01↔pv-b01, pv-a01↔pv-b02, pv-b01↔pv-b02 all PV-2/PV-G2 Variant); PV-G4 transport failure fail-closed; PV-G5 substitution recovery completing the arc; governance-drift verdict none; 4 ledger events (G-E12..G-E16, with G-E17 to come in stage 5)
+  - stage: 5 Recovery Event
+    record: run-01/stage-5-recovery/stage-5-record.yaml
+    evidence: rec-1-recovery-event.yaml (OUV6-S5-REC1-01); rec-2-failure-evidence.yaml (REC2-01, Transport/Provider class); rec-3-recovery-lineage.yaml (REC3-01, 4-state lineage, descriptor/salt/provider-attribution continuity); rec-4-replay-verification.yaml (REC4-01, 4 machine-verified datapoints incl. recovery-leg J-14 11/11 Reproduced); rec-5-governance-recovery.yaml (REC5-01, GOV-6 chain, authority refs OUV-5 ADDENDUM-03 §4 OUV5-R4D + OUV-3-01 §3)
+    outcome: PASS — GOV-6 Recovery Decision (G-E17); Provider-class recovery; thresholds TD-LRV2-25..35 supported (0 lineage losses, 0 rewrites, 0 unexplained outcomes)
+  - stage: 6 Further Evolution
+    record: run-01/stage-6-further-evolution/stage-6-record.yaml
+    evidence: persist-asrt-005-pg.txt + exit-code (exit 0, sha 4f7c30ac…e6ab); pg-status-post.txt (15 active records); pg-enumerate-FA-ASSERTION-post.txt (001..005); pg-verify-005.txt (VERIFY PASS) + pg-trace-asrt-005.txt (TRACE DONE); pg-lookup-asrt-005.txt; pg-estate-sha256-stage6.txt (diff vs stage 2 = exactly one new line; all 15 prior records byte-identical); wrong-scheme refusals retained verbatim (pg-verify-005-post.txt, pg-trace-asrt-005-post.txt)
+    outcome: PASS — post-recovery evolution accepted (G-E18); the composite journey closed its loop: the long-lived estate mutated by exactly two governed admissions (asrt-positive-004 stage 2, asrt-positive-005 stage 6) across the entire run
+governance-and-lineage-surfaces:
+  governance-ledger: reports/ouv6-g1-governance-ledger.yaml (18 events, G-E01..G-E18, each exactly once)
+  runtime-behaviour-matrix: reports/ouv6-r1-runtime-behaviour-matrix.yaml (17 transitions, 0 lineage-free, 0 orphan stewardship, 0 bypasses)
+  provider-variance-ledger: reports/ouv6-d7-provider-variance-ledger.yaml
+  governance-drift-assessment: reports/ouv6-d8-governance-drift-assessment.yaml
+  rtm: run-01/rtm-lrv2-6-operational-governance.yaml (6 append-only stage entries)
+stop-conditions-review:
+  OUV6-S1 governance disappears: NOT TRIGGERED (per-stage records; 18/18 events ledgered)
+  OUV6-S2 state changes without governance attribution: NOT TRIGGERED (every estate mutation is G-E01/G-E18 or the G-E17-governed recovery arc)
+  OUV6-S3 lineage breaks: NOT TRIGGERED (byte-identical manifests across stages 1/2/6)
+  OUV6-S4 replay cannot explain a governance outcome: NOT TRIGGERED (every ledger row carries a replay path; journals 11/11 Reproduced; verify/trace resolve-twice determinism)
+  OUV6-S5 stewardship becomes ambiguous: NOT TRIGGERED (stage-6 GOV-X3 statement; 0 stewardship transitions in stages 4-6)
+  OUV6-S6 authority boundary violated: NOT TRIGGERED (no self-authorisation; RS-15 posture in all journals)
+  OUV6-S7 provider variance unclassifiable: NOT TRIGGERED (5/5 comparisons classified)
+  OUV6-S8 behaviour without traceability: NOT TRIGGERED (RTM-LRV2-6 complete; trace paths to accepted foundations)
+rb-1-realisation-boundary:
+  capabilities-of-record: see execution-gate.yaml RB-1 table (4 capabilities: Governed knowledge transfer / Understanding generation under provider variance / Knowledge evolution + governance decision recording / Persistent operational estate) — repeated in reports/ouv6-g1-governance-ledger.yaml rb-1 section with per-capability sources, implementation locations, scenarios and evidence paths
+rb-2-implementation-separation-statement: >
+  No Go implementation was created or modified during the OUV execution
+  sequence. All stages ran the accepted implementation evidence (go run
+  ./cmd/lattice, go run ./cmd/lattice-exchange) and the frozen bin/lrv
+  reference instrument (built Dec 9 13:13). Verified in execution-gate.yaml.

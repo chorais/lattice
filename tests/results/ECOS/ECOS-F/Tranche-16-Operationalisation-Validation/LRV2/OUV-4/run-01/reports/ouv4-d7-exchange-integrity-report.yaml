@@ -1,0 +1,12 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV4-D7 Exchange Integrity Report (ADDENDUM-01 §11)
+integrity-mechanism: sha256 manifest-vs-received verification at import, per entry
+exercised:
+  - M2: single-artefact tamper caught; refusal class integrity; manifest sha unchanged; pre/post sha256 recorded (02e77f52... -> e5363d82...)
+  - per-entry isolation demonstrated: companion entry accepted in same run
+  - M3: composed artefact with correct manifest sha256 passed integrity and was refused at the governance gate instead — integrity and governance gates are independent layers
+fail-closed-properties:
+  - tampered artefact never persisted anywhere
+  - gate-refused artefact never persisted anywhere
+  - collision-refused re-offers never overwrote originals (byte-identical verification)
+conclusion: integrity layer behaved exactly as designed; all failures captured as write-once evidence

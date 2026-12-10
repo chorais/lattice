@@ -1,0 +1,48 @@
+# OUV5-R1 REC-2 Failure Evidence Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-2
+# (Failure Identifier, Failure Class, Failure Cause, Operational Surface,
+# Affected Artefacts, Governance Classification)
+# Write-once. Never edited after creation.
+failure_identifier: OUV5-R1-REC2-01
+scenario: OUV5-R1 Runtime Interruption
+run: LRV2/OUV-5/run-01
+failure_class: Operational
+failure_cause: >
+  Injected process termination (SIGKILL, kill -9) of the attempt-01 bin/lrv
+  live understanding cycle while the live provider call was in flight —
+  after descriptor-carried admission (FA-LENS/lens-iv-elevate.yaml,
+  FA-PERSPECTIVE/fa-perspective-lrv-ex-s11-live-1.yaml admitted by
+  descriptor carry machinery) and after provider request dispatch
+  (prompt.txt and request.json captures present), before any provider
+  response was received (no response.json, no document.json, no
+  completion.json, no thinking.txt capture) and before the journal
+  materialised (no journal file at kill; the journal of record is written
+  only at cycle completion).
+failure_classification_note: >
+  DECLARED FAILURE, not spontaneous: the interruption was injected per the
+  OUV5-R1 execution plan (Runtime Interruption scenario) and is recorded as
+  observed operational reality. Under the LRV2 evidence rules this is
+  FAILURE EVIDENCE — acceptable because captured, explained, governed and
+  traceable.
+operational_surface: cmd/lrv understanding cycle (live provider transport,
+  filesystem estate provider, journal + llm-capture evidence surfaces)
+affected_artefacts:
+  attempt_01_captures: attempt-01-interrupted/journal-a01b-llm-captures/ (prompt.txt, request.json only)
+  attempt_01_journal: ABSENT (no journal-a01b.yaml — cycle did not complete)
+  attempt_01_stdout_stderr: empty (0 bytes each)
+  attempt_01_estate: fs-estate-a01-interrupted/ (3 records at kill; post-kill manifest
+    attempt-01-interrupted/post-kill-estate-sha256-manifest.txt)
+  affected_understanding: none admitted beyond descriptor-carried records
+    (write-once admission ET-1 fail-closed discipline guaranteed no partial
+    understanding artefacts entered the estate)
+governance_classification: FAILURE EVIDENCE (declared, captured, governed, traceable)
+disclosed_mechanics_note: >
+  An earlier launch under salt lrv2-ouv5-r1-a01 (2026-12-09T23:15:14Z) was
+  terminated UNDECLARED by terminal-harness process-group cleanup when the
+  interrupt-driver script aborted on a shell syntax error before the kill
+  step executed. That leg produced no evidence records and is retained
+  verbatim under attempt-00-driver-abort/ (launch transcript, partial
+  captures, contaminated estate, logs) and disclosed here and in
+  r1-record.yaml. It is execution mechanics, not claimed evidence; the
+  declared attempt-01 used fresh salt lrv2-ouv5-r1-a01b against a freshly
+  seeded estate.

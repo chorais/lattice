@@ -1,0 +1,34 @@
+# OUV-4 run-01 scenario record — OUV4-M4 Provenance Extension
+# CANDIDATE operational evidence; disposition belongs to the Authority.
+matrix: OUV4-M4
+method: >-
+  Line-by-line comparison of origin artefact (exchange-points/xp-m1-s1-to-s2/*.artefact.yaml)
+  against the receiver-persisted documents (estates/s2-sqlite/ records table), per the
+  KEM §10 extend-never-replace provenance contract.
+expected: origin preserved; receiver added; nothing rewritten
+observed: PASS for both transferred artefacts
+verification-per-artefact:
+  asrt-s1-sun-star:
+    all-origin-lines-present-in-receiver: true
+    exchange-keys-appended-exactly:
+      - exchange_agreement: lrv2-ouv4-agreement-s1-to-s2
+      - exchange_record: XCHG-002
+      - lineage_continuation: 02e77f527dad40855837f2582d9d33a7e1ea616c07defa2585c53554d508fdea
+      - origin_steward: steward-s1
+    added-lines: exactly the 4 exchange keys; nothing else added, nothing removed, nothing rewritten
+  asrt-s1-disease-micro:
+    all-origin-lines-present-in-receiver: true
+    exchange-keys-appended-exactly:
+      - exchange_agreement: lrv2-ouv4-agreement-s1-to-s2
+      - exchange_record: XCHG-001
+      - lineage_continuation: b070c41c60f8cf717d2b5bab4fe324c3066e6da4fcdde02e94a8ed028589a734
+      - origin_steward: steward-s1
+    added-lines: exactly the 4 exchange keys
+result: PASS
+
+stop-conditions:
+  OUV4-S1..S6: NOT TRIGGERED
+  STA-1..STA-5: NOT TRIGGERED
+  rationale: >-
+    All outcomes carry recorded reasons and governed admission records; provenance,
+    stewardship, governance and replay remain answerable from evidence alone.

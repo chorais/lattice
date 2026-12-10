@@ -1,0 +1,26 @@
+revision: 18
+type: FD-DISCOVERY-RESULT-RECORDS
+object:
+  Id: disc-restart-001
+  Request Linkage:
+    target_class: B-8-DISCOVERY-REQUEST
+    identifier: disc-restart-001
+  Result References:
+    - target_class: FA-ASSERTION
+      identifier: asrt-positive-001
+  Ranking Strategy: null
+  Visibility Context:
+    discipline: VIS-EVAL-AT-ACCESS
+    admissions: 1
+    denials: 0
+    authority: B-7 (ADR-0133); evaluated at access; never cached; runtime proposes, governance decides
+  Materialisation Policy: Transient
+  Expiry: {}
+  Provenance:
+    Match Basis: scoped-enumeration
+    Scope Basis:
+      classes:
+        - FA-ASSERTION
+      enumerated: 1
+    Filter Trail:
+      visibility_denied: 0

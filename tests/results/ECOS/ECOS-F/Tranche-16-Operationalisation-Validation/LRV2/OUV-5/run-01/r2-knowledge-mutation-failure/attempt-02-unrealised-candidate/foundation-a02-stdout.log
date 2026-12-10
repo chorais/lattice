@@ -1,0 +1,34 @@
+LATTICE: foundation
+kind: foundation
+request:
+  id: foundation-ouv5r2-a02
+provenance:
+  discipline: RE-EVALUATION-TRIGGER (ECOS-F:7:3 S-4/S-5)
+  authority: Engines Propose, Governance Decides; Assessment Never Grants (ECOS-F:7 charter D-2/D-7; IA-07 §8.3; IA-08 §7.4)
+  trust: TR-EVAL-AT-USE (ADR-0134 D-4)
+  visibility: VIS-EVAL-AT-ACCESS (ADR-0133 D-3)
+  register_revision: 18
+candidate:
+  target_class: FF-EVOLUTION-CANDIDATE
+  identifier: ff-evolution-candidate-ouv5r2-ghost-001
+  realised: true
+trigger: Governance Initiation
+trust:
+  discipline: TR-EVAL-AT-USE (ADR-0134 D-4)
+  consumed: false
+  matched: 0
+  evaluations: 0
+  resolved: None
+  ambiguous: false
+visibility:
+  discipline: VIS-EVAL-AT-ACCESS (ADR-0133 D-3)
+  gated: false
+  denied: false
+signals:
+  - class: FF-EVOLUTION-CANDIDATE
+    enumerated: 1
+    matched: 0
+governance_proposals: 0
+denial: true
+denial_reason: the referenced evolution candidate is not a realised record; the execution denies content-free (ADR-0126 posture)
+

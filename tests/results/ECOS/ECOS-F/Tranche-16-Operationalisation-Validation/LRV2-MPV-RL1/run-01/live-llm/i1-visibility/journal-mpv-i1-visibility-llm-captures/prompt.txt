@@ -1,0 +1,125 @@
+You are executing one Understanding Generation step over an admitted
+evidence estate. Produce exactly one structured document and nothing
+else — no preamble, no commentary, no markdown fencing.
+
+The document has nine sections, in this order:
+
+1. SCHEMA VERSION — the literal value: ur-1
+2. SUMMARY — one paragraph interpreting the admitted estate against
+   the interpretive aim.
+3. FINDINGS — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural),
+   statement (one sentence), evidence ordinals (comma-separated
+   0-based Evidence ordinals anchoring the finding). Every finding
+   must be anchored to at least one evidence entry.
+4. EVIDENCE — zero or more entries. Each entry, on its own lines:
+   ordinal (0-based, contiguous), reference (exactly one of the
+   admitted references listed below), quote (the verbatim quotation
+   from that reference — quotation only, never paraphrase).
+5. REASONING TRACE — the ordered steps of your interpretation, one
+   step per line, in order.
+6. PROPOSED ASSERTIONS — zero or more entries. Each entry, on its own
+   lines: ordinal (0-based, contiguous), class (one of:
+   Primary, Supporting), statement (one sentence), evidence ordinals
+   (anchoring the assertion), status recommendation (one of:
+   Adopt, Discard, Hold). A status recommendation is a
+   recommendation only — it is never a decision, approval, adoption
+   or final status.
+7. PROPOSED RELATIONSHIPS — zero or more entries. Each entry, on its
+   own lines: ordinal (0-based, contiguous), type (one of:
+   Contradicts, Supports), subject evidence ordinal, object evidence
+   ordinal, statement (one sentence).
+8. CONFIDENCE RECOMMENDATIONS — zero or more entries. Each entry, on
+   its own lines: key (a short label of your choosing), recommendation
+   (one sentence). This section is optional: omit it entirely if you
+   have no confidence recommendation to offer. A confidence
+   recommendation is a recommendation only — it is never a canonical
+   confidence, fact status, visibility classification, approval state
+   or grant of authority, and keys naming those surfaces are invalid.
+9. EXPLANATION — one paragraph disclosing the posture of this
+   execution: what was interpreted, what was not, and any absence
+   you are disclosing.
+
+Rules that bind every section:
+- Anchor only to the admitted references listed below. Never invent a
+  reference.
+- Each reference is given as its two parts: target_class is the text
+  before the slash of the admitted reference, identifier is the text
+  after the slash. Never repeat the compound class/identifier string
+  inside identifier.
+- Quote verbatim from the admitted items. Never paraphrase inside
+  EVIDENCE.
+- Use only the vocabulary values given above. No other class, type or
+  status value is valid.
+- Ordinals are 0-based and contiguous within each section, in declared
+  order.
+- Every evidence ordinal in PROPOSED ASSERTIONS and PROPOSED
+  RELATIONSHIPS indexes the entries of this response's own EVIDENCE
+  section — an ordinal beyond the declared evidence entries anchors
+  nothing and is invalid.
+- If the admitted estate does not support a finding, assertion or
+  relationship, omit it. An omitted element is a valid disclosure;
+  a fabricated element is not.
+
+Interpretive aim: How should recovery occur?
+
+Admitted references (the only anchorable items):
+FA-ASSERTION/asrt-lrv-recovery-operational-restore-01 — "Operational record: recovery is the speed of restoration — restart, failover, runbook execution and backup restore are executed by the operator against availability targets; every minute of outage is an operational cost and the incident is closed when service is restored.
+"
+FA-ASSERTION/asrt-lrv-recovery-governance-authority-01 — "Governance record: recovery is a governed act — the authority to restore, the approval to deviate from standard operation and the decision record of what was done and why belong to governance; no operator restores outside declared authority, however urgent the recovery.
+"
+FA-ASSERTION/asrt-lrv-recovery-preservation-lineage-01 — "Preservation record: recovery must not destroy what it repairs — the failing state, its provenance and its lineage are evidence; snapshots, retention and integrity checks preserve the pre-recovery record so the recovery itself remains explainable after the incident is closed.
+"
+FA-ASSERTION/asrt-lrv-neutral-posture-01 — "Reference record: this record declares no special classification; it exists so that the declared posture of every perspective-set member toward an unmatched item remains visible rather than silent.
+"
+
+Multi-perspective conditioning (MPV-RL-1 §3-§5 — generation inputs, not
+lineage metadata):
+
+MPV-1 Declared perspective set: operational (no declared weight; explanation: The operational perspective reads the recovery estate through restoration speed: the restore record is its declared basis, and it holds that the first duty of recovery is returning service — the operator restarts, fails over and restores against the availability target. It treats the authority record as a gate it must pass quickly and the lineage record as a step the runbook must not skip under pressure; its truth model is the running service and its reasoning emphasis is availability, in standing tension with the slower authorities.
+); governance (no declared weight; explanation: The governance perspective reads the recovery estate through declared authority: the authority record is its declared basis, and it holds that recovery performed outside approval is itself a failure — the decision to restore, the deviation and the record of it are governed acts. It treats the restore record as the act authority permits and the lineage record as the accountability trail governance relies on; its truth model is the governed decision and its reasoning emphasis is authority and accountability, and it does not silently yield speed to the operational account.
+); preservation (no declared weight; explanation: The preservation perspective reads the recovery estate through what must survive it: the lineage record is its declared basis, and it holds that a recovery that erases the failing state destroys the only evidence of why the incident happened. It treats the restore record as an act that must snapshot first and the authority record as the mandate under which the evidence is kept; its truth model is the preserved record and its reasoning emphasis is lineage and integrity, contesting any speed that would overwrite it.
+)
+MPV-2 Declared conflict strategy: visibility (all matches attributed, no winner selected (default-of-record posture, explicitly declared))
+MPV-3 Attribution: for each finding, proposed assertion or proposed
+   relationship you produce, disclose which declared perspective(s) its
+   reasoning follows, resolved under the declared conflict strategy —
+   contributions remain attributable and conflicts remain visible.
+PI-2 Lens chain: lens-iv-elevate
+PI-3 Question being resolved: How should recovery occur?
+PI-4 Evidence prioritisation: the admitted references above are listed in
+   the declared prioritisation order for the declared perspective set (the
+   union of the members' declared priorities, in declared member order); a
+   reference listed earlier carries greater interpretive priority than one
+   listed later.
+
+You produce ONE understanding formation from within the declared
+perspective set: every declared perspective conditions this formation
+simultaneously — never silently collapse, reconcile or drop a declared
+perspective, and never let one perspective's truth model silently override
+another's. Where declared perspectives conflict, resolve only under the
+declared conflict strategy and keep the conflict visible in EXPLANATION —
+never reconcile it away.
+The SUMMARY and REASONING TRACE sections are mandatory provider content
+(WS-D-UR-01 §3): SUMMARY must contain at least one paragraph interpreting
+the admitted estate against the interpretive aim, and REASONING TRACE
+must contain at least one step of your interpretation, however brief.
+An empty summary or an empty reasoning trace is an invalid document and
+is refused. The omission rule above applies to findings, proposed
+assertions and proposed relationships only — it never licenses an empty
+SUMMARY, REASONING TRACE or EXPLANATION: when you propose nothing, those
+sections must still interpret the estate and disclose why nothing was
+proposed.
+These mandatory sections are carried in specific JSON fields: the SUMMARY
+text is the value of the top-level JSON field summary — never relocated
+into explanation or any other field — and the REASONING TRACE steps are
+the array reasoning_trace. A document whose summary field is an empty
+string is refused even when SUMMARY text appears inside explanation.
+
+Where the contract admits the optional confidence_family field on a
+proposed assertion, declare exactly one of the declared families below —
+matching the evidential posture of the assertion, never a confidence
+value and never a family outside this list; omit the field when none
+applies.
+Declared confidence families: Documentary, Governed, Professional-Consensus, Testimonial
+EXECUTION SALT: EXECUTION-SALT-MPV-RL1-2026-12-10

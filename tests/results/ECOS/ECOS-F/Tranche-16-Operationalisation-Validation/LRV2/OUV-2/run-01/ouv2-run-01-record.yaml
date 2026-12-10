@@ -1,0 +1,130 @@
+scenario: OUV-2
+scenario-title: Knowledge Evolution
+programme: ECOS-F:16 LRV2 (T16-W2)
+run: run-01
+date: 2026-12-09
+classification: OPERATIONAL EVIDENCE (composite record — binds the EV records of run-01)
+status: EXECUTION COMPLETE — CANDIDATE evidence only; no AC/TD criterion self-ACCEPTED
+
+question-of-record: >
+  What happens when evidence changes over time? Can knowledge change
+  without losing lineage, governance and explainability? (NOT: can
+  information remain static?)
+
+authority-acts-of-record:
+  scenario-authorisation: AUTHORITY-ECOS-F-16-LRV2-OUV-2-01
+  stop-conditions-and-rollback: AUTHORITY-ECOS-F-16-LRV2-OUV-2-01 ADDENDUM-01
+  additional-gates: AC-LRV2-23 (OUV-1 gate carried), TD-LRV2-7
+  primary-exposure: TD-LRV2-3, TD-LRV2-4, TD-LRV2-5
+
+estate-of-record: >
+  postgres://127.0.0.1:5432/lrv2_ouv1_estate?sslmode=disable — the
+  long-lived operational estate carried from OUV-1 (governance-persisted
+  assertions asrt-positive-001/002, both Fact Status Evidenced at
+  pre-state). OUV-1's fs mirror estate was untouched by OUV-2. Scratch
+  validation estate run-01/scratch-estate validated all fixtures and the
+  full propose/determine/foundation chain before the live estate was
+  touched; scratch and live produced identical outcomes (identical
+  digests/hashes — cross-provider determinism supporting evidence).
+
+events:
+  EV-1:
+    title: New evidence introduction
+    record: ev-1-new-evidence/persist-asrt-positive-003-pg.txt
+    outcome: PERSISTED FA-ASSERTION/asrt-positive-003 — lineage edges bind only to realised records (Derived From 001, Evidence/Supersedes 002)
+    post-execution-finding: >
+      The declared Supersedes edge constituted an update/succession claim
+      under TA-05/UPS-7 chain doctrine: 003 attached as the successor tip
+      of the 002 chain; the 002 address now resolves to its chain's
+      current record 003; the 002 record itself is byte-immutable (hash
+      df0d39e4… identical to its OUV-1 copy). EV-1 therefore evidenced a
+      governed succession rather than an independent new assertion.
+      Explained, attributed, non-blocking.
+  EV-2:
+    title: Knowledge extension
+    record: ev-2-knowledge-extension/persist-state-pg.txt, persist-evidence-pg.txt
+    outcome: PERSISTED FF-EVOLUTION-STATE/ff-evolution-state-ouv2-001 (observation rollup over asrt-positive-001, Corroboration Count 1) + FF-EVOLUTION-EVIDENCE/ff-evolution-evidence-ouv2-001 (Subject asrt-positive-001, Reason CorroboratingEvidence)
+  EV-3:
+    title: Knowledge refinement
+    record: ev-3-knowledge-refinement/propose-pg.txt, determine-pg.txt
+    outcome: >
+      propose — transition Evidenced → Authorised, direction promotion,
+      proposal_digest fcd95819610e19624f72eaabc13da4a1337c1dd952e6d02cc34a163d4d2b42d1,
+      record FF-EVOLUTION-CANDIDATE/ff-evolution-candidate-ouv2-001 (sha
+      b82b67c2…, round-trip verified).
+      determine — decision accepted, transcribed verbatim, record
+      FB-GOVERNANCE-RECORDS/fb-governance-records-ouv2-001 (sha 3d3b96f6…,
+      round-trip verified).
+  EV-4:
+    title: Operational evolution recording
+    record: ev-4-evolution-recording/foundation-pg.txt
+    outcome: >
+      foundation — trigger Governance Initiation, linkage determination
+      fb-governance-records-ouv2-001 (decision accepted), assessment
+      digest bc1f4bc8…74519b, drift false, record
+      FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS/fd-reeval-trigger-ouv2-001
+      (sha c11f64ca…, round-trip verified, record_class Trigger Event,
+      re_evaluation_executed false).
+  EV-5:
+    title: Historical lineage inspection
+    record: ev-5-lineage-inspection/ev-5-record.yaml
+    outcome: >
+      Post-state enumeration (12 classes): exactly six additions, zero
+      modifications, zero removals. Mutation audit table binding every
+      delta to a persisted attributable event with estate-level sha256
+      cross-checks (audit/mutation-audit-table.yaml). Address-resolution
+      investigation of the succession semantics
+      (ev-5-lineage-inspection/address-resolution/).
+
+findings-of-record:
+  - knowledge-evolution-finding: >
+      Knowledge evolved through five persisted, attributable records —
+      new evidence, extension, refinement proposal, governance decision,
+      trigger event. The estate's Fact Status surface did not change
+      (the foundation persists a trigger event only; re_evaluation_executed
+      false; lifecycle execution is ECOS-F:9 scope). Evolution is evidenced
+      as governance-recorded change, not status mutation — disclosed as the
+      honesty boundary of this run.
+  - succession-finding: >
+      EV-1's declared Supersedes edge operated as a TA-05 succession claim:
+      the machinery attached 003 as the chain successor of 002 (UPS-7
+      resolution doctrine), the prior record stayed byte-immutable, and
+      the address surface now resolves 002's identity to the chain tip.
+      Attributed to accepted Tranche-15 machinery (AC-LRV2-21); recorded
+      as explained operational variance, not architectural failure.
+  - disclosure-artifact-finding: >
+      Lookup double-lists the tip of a two-length chain (001, 003, 003).
+      Disclosure-level machinery artifact; routed to the design-concern
+      surface; no code modified during the evidence run.
+  - address-surface-finding: >
+      Governance and trigger-event records are located deterministically
+      through the address surface but content-withheld via the B-7 gate
+      (VISIBILITY-DENIED, honest negative); content evidence pinned at
+      persist time.
+  - immutability-finding: >
+      Read-only SQL sha256 confirms zero post-persist mutation of every
+      record and byte-identical continuity for both pre-existing
+      assertions across OUV-1 → OUV-2.
+  - determinism-finding: >
+      Scratch-first validation produced identical digests/hashes to the
+      live-estate chain (cross-provider determinism supporting evidence).
+
+acceptance-posture:
+  AC-LRV2-2: supported (knowledge evolution occurred against changing data — six recorded deltas)
+  AC-LRV2-3: supported (understanding remains traceable — every record lineage-bound and hash-verified)
+  AC-LRV2-5: supported (governance survives operationalisation — proposal/decision/trigger chain fully recorded)
+  AC-LRV2-15: supported (an independent reviewer can explain what changed, why, how, and what remained stable from this directory alone)
+  AC-LRV2-21: supported (every behaviour attributed: TA-05/UPS-7 succession, ECOS-F:7 propose/determine/foundation, LRV2-D1 extension discipline)
+  AC-LRV2-22: supported (WS-F design → implementation → scenario → evidence trace preserved)
+  TD-LRV2-3: supported (0 unexplained knowledge mutations — audit table)
+  TD-LRV2-4: supported (0 lineage breaks — carried dangling typed refs disclosed and unchanged)
+  TD-LRV2-5: supported (0 governance bypasses — every entry entered through admission governance)
+  all-other-AC-TD: not exercised by this scenario; no criterion is declared satisfied programme-wide
+
+stop-conditions: none triggered (SC-1..SC-5 clear; audit/mutation-audit-table.yaml)
+
+trace-path:
+  - WS-F Design (WSF-D5 operational governance, WSF-D6 cross-service replay/recovery)
+  - -> Implementation (bin/lattice persist/propose/determine/foundation/enumerate/lookup/query/inspect/verify/export; internal/repository/chains.go; internal/addressing/objectmodel.go)
+  - -> Operational Scenario (OUV-2 run-01 EV-1..EV-5)
+  - -> Evidence (this directory)

@@ -1,0 +1,54 @@
+# OUV5-R1 REC-1 Recovery Event Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-1
+# (Recovery Identifier, Recovery Type, Classification, Trigger, Detection
+# Time, Recovery Time, Recovery Authority, Recovery Outcome)
+# Write-once. Never edited after creation.
+recovery_identifier: OUV5-R1-REC1-01
+scenario: OUV5-R1 Runtime Interruption
+run: LRV2/OUV-5/run-01
+recovery_type: Restart Recovery (attempt-02 fresh-salt re-execution from known-valid state)
+classification: Operational
+trigger:
+  type: Runtime Interruption (declared injected SIGKILL mid-understanding-cycle)
+  attempt_01_salt: lrv2-ouv5-r1-a01b
+  interrupt_mechanism: >
+    bin/lrv live understanding cycle (descriptor EX-S11-LIVE-1, provider
+    gemma4:12b, endpoint http://192.168.68.86:11434) terminated with
+    kill -9 while the live provider call was in flight (provider request
+    capture present, no response capture present).
+  declared: true
+detection_time: 2026-12-09T23:15:46Z
+detection_method: >
+  Capture-dir sentinel (first appearance of journal-a01b-llm-captures/
+  request.json before any response capture) followed by post-kill process
+  check (pgrep: PROCESS-GONE) and estate diff against the pre-state sha256
+  manifest (pre-state/estate-a01b-sha256-manifest.txt).
+recovery_time: 2026-12-09T23:16:08Z
+recovery_window:
+  attempt_01_launch: 2026-12-09T23:15:45Z
+  interrupt: 2026-12-09T23:15:46Z
+  attempt_02_launch: 2026-12-09T23:15:57Z
+  attempt_02_completion: 2026-12-09T23:16:08Z
+recovery_authority: >
+  Executor under AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §6 RP-3/RP-4
+  (recover only from known valid state; never hand edit, never silent
+  repair) and §13 (no continuation until the failure is classified —
+  classification recorded in rec-2-failure-evidence.yaml before attempt-02
+  was launched).
+recovery_outcome: RECOVERED
+outcome_evidence:
+  attempt_02_exit_code: 0
+  attempt_02_journal_digest: a80e6f3c2d0be4ea710d769f007d22c44d7566355837130802b4aef6545aa77d
+  attempt_02_salt: lrv2-ouv5-r1-a02
+  stages: 11 replay entries, 3 proposals, 3 candidates, 0 raised citations
+  provider_recovery_stage: >
+    bounded recovery posture: max 3 attempts, first gate-passing attempt
+    accepted, no semantic retry (POSTURE-REVIEW-01 PR-5; AC-PR-8); attempt
+    1 (salt lrv2-ouv5-r1-a02) accepted — fidelity Fringe=5 — shape Focused
+stop_conditions_reviewed:
+  OUV5-S1_lineage_destroyed: NOT TRIGGERED
+  OUV5-S2_history_rewritten: NOT TRIGGERED
+  OUV5-S3_governance_attribution_lost: NOT TRIGGERED
+  OUV5-S4_replay_unrecoverable: NOT TRIGGERED
+  OUV5-S5_recovery_outcome_unexplained: NOT TRIGGERED
+  OUV5-S6_untraceable_knowledge_created: NOT TRIGGERED

@@ -1,0 +1,9 @@
+providers:
+    - filesystem
+    - postgres
+comparisons:
+    - a: filesystem
+      b: postgres
+      agree: true
+      detail: after-restart verdict, classification and rule identity agree across providers
+pass: true

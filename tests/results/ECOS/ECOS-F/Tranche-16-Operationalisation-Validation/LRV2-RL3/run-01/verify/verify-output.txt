@@ -1,0 +1,100 @@
+== R1 Replay integrity (16 arms) ==
+[PASS] dv3-singles/gov: summary 11/11/0 — entries=11 reproduced=11 diverged=0
+[PASS] dv3-singles/gov: J-14 Original==Replay (11 stages)
+[PASS] dv3-singles/op: summary 11/11/0 — entries=11 reproduced=11 diverged=0
+[PASS] dv3-singles/op: J-14 Original==Replay (11 stages)
+[PASS] dv3-singles/pres: summary 11/11/0 — entries=11 reproduced=11 diverged=0
+[PASS] dv3-singles/pres: J-14 Original==Replay (11 stages)
+[PASS] dv3-singles/disc: summary 11/11/0 — entries=11 reproduced=11 diverged=0
+[PASS] dv3-singles/disc: J-14 Original==Replay (11 stages)
+[PASS] dv3-structure/govop: summary 11/11/0 — entries=11 reproduced=11 diverged=0
+[PASS] dv3-structure/govop: J-14 Original==Replay (11 stages)
+[PASS] dv3-structure/opgov: summary 11/11/0 — entries=11 reproduced=11 diverged=0
+[PASS] dv3-structure/opgov: J-14 Original==Replay (11 stages)
+[PASS] dv3-structure/govpres: summary 11/11/0 — entries=11 reproduced=11 diverged=0
+[PASS] dv3-structure/govpres: J-14 Original==Replay (11 stages)
+[PASS] dv3-structure/presgov: summary 11/11/0 — entries=11 reproduced=11 diverged=0
+[PASS] dv3-structure/presgov: J-14 Original==Replay (11 stages)
+[PASS] dv3-structure/depth4: summary 11/11/0 — entries=11 reproduced=11 diverged=0
+[PASS] dv3-structure/depth4: J-14 Original==Replay (11 stages)
+[PASS] dv3-structure/syn: summary 11/11/0 — entries=11 reproduced=11 diverged=0
+[PASS] dv3-structure/syn: J-14 Original==Replay (11 stages)
+[PASS] dv3-structure/reg: summary 11/11/0 — entries=11 reproduced=11 diverged=0
+[PASS] dv3-structure/reg: J-14 Original==Replay (11 stages)
+[PASS] dv3-structure/lat: summary 11/11/0 — entries=11 reproduced=11 diverged=0
+[PASS] dv3-structure/lat: J-14 Original==Replay (11 stages)
+[PASS] dv3-conflict/con-gov: summary 11/11/0 — entries=11 reproduced=11 diverged=0
+[PASS] dv3-conflict/con-gov: J-14 Original==Replay (11 stages)
+[PASS] dv3-conflict/con-op: summary 11/11/0 — entries=11 reproduced=11 diverged=0
+[PASS] dv3-conflict/con-op: J-14 Original==Replay (11 stages)
+[PASS] dv3-conflict/con-govop: summary 11/11/0 — entries=11 reproduced=11 diverged=0
+[PASS] dv3-conflict/con-govop: J-14 Original==Replay (11 stages)
+[PASS] dv3-conflict/con-opgov: summary 11/11/0 — entries=11 reproduced=11 diverged=0
+[PASS] dv3-conflict/con-opgov: J-14 Original==Replay (11 stages)
+== R2 Digest divergence (16 arms) ==
+[PASS] understanding digests all distinct across 16 arms
+[PASS] proposal digests all distinct across 16 arms
+[PASS] candidate digests all distinct across 16 arms
+[PASS] governance digests all distinct across 16 arms
+== R3 Ordering pairs (digest inequality) ==
+[PASS] dv3-structure/govop != dv3-structure/opgov (understanding)
+[PASS] dv3-structure/govop != dv3-structure/opgov (proposal)
+[PASS] dv3-structure/govop != dv3-structure/opgov (candidate)
+[PASS] dv3-structure/govop != dv3-structure/opgov (governance)
+[PASS] dv3-structure/govpres != dv3-structure/presgov (understanding)
+[PASS] dv3-structure/govpres != dv3-structure/presgov (proposal)
+[PASS] dv3-structure/govpres != dv3-structure/presgov (candidate)
+[PASS] dv3-structure/govpres != dv3-structure/presgov (governance)
+[PASS] dv3-conflict/con-govop != dv3-conflict/con-opgov (understanding)
+[PASS] dv3-conflict/con-govop != dv3-conflict/con-opgov (proposal)
+[PASS] dv3-conflict/con-govop != dv3-conflict/con-opgov (candidate)
+[PASS] dv3-conflict/con-govop != dv3-conflict/con-opgov (governance)
+== R4 Cross-RL comparability (gov single arm) ==
+[PASS] gov arm carries RL-2 recorded proposal digest
+== R5 Conflict CR statements (surface captures) ==
+[PASS] contested item: identical salience order in both declared orders (count-driven, CR-2) — govop='lens-operational:restart|failure; lens-governance:approval' opgov='lens-operational:restart|failure; lens-governance:approval'
+[PASS] tie item: flips with declared order (CR-3 tie-break) — govop='lens-governance:review; lens-operational:recovery' opgov='lens-operational:recovery; lens-governance:review'
+[PASS] contested item: both attributions visible (CR-4, no winner)
+[PASS] tie item: both attributions visible (CR-4, no winner)
+== R6 LV-1 ordering formation invisibility (govop vs opgov) ==
+[PASS] govop vs opgov per-item salience sequences byte-equal (8 items, no dual-lens match on disjoint corpus) — items=8
+== R7 Depth carriage ==
+[PASS] depth4 PI-2 declares 4-segment chain in declared order
+[PASS] depth4 distinct from dv3-singles/gov (proposal)
+[PASS] depth4 distinct from dv3-singles/op (proposal)
+[PASS] depth4 distinct from dv3-singles/pres (proposal)
+[PASS] depth4 distinct from dv3-singles/disc (proposal)
+[PASS] depth4 distinct from dv3-structure/govop (proposal)
+[PASS] depth4 distinct from dv3-structure/opgov (proposal)
+[PASS] depth4 distinct from dv3-structure/govpres (proposal)
+[PASS] depth4 distinct from dv3-structure/presgov (proposal)
+[PASS] depth4 distinct from dv3-structure/syn (proposal)
+[PASS] depth4 distinct from dv3-structure/reg (proposal)
+[PASS] depth4 distinct from dv3-structure/lat (proposal)
+[PASS] depth4 distinct from dv3-conflict/con-gov (proposal)
+[PASS] depth4 distinct from dv3-conflict/con-op (proposal)
+[PASS] depth4 distinct from dv3-conflict/con-govop (proposal)
+[PASS] depth4 distinct from dv3-conflict/con-opgov (proposal)
+== R8 Syn/Reg/Lat postures ==
+[PASS] lattice: lens-lattice:assertion universal carriage present — count=28
+[PASS] synaptic: absence disclosures present
+[PASS] registry: absence disclosures present
+== R9 Descriptor binding ==
+[PASS] dv3-singles/gov: journal Descriptor Identity == EX-LV1-GOV and descriptor file exists
+[PASS] dv3-singles/op: journal Descriptor Identity == EX-LV1-OP and descriptor file exists
+[PASS] dv3-singles/pres: journal Descriptor Identity == EX-LV1-PRES and descriptor file exists
+[PASS] dv3-singles/disc: journal Descriptor Identity == EX-RL2-DISC and descriptor file exists
+[PASS] dv3-structure/govop: journal Descriptor Identity == EX-RL3-C-GOVOP and descriptor file exists
+[PASS] dv3-structure/opgov: journal Descriptor Identity == EX-RL3-O-OPGOV and descriptor file exists
+[PASS] dv3-structure/govpres: journal Descriptor Identity == EX-RL3-C-GOVPRES and descriptor file exists
+[PASS] dv3-structure/presgov: journal Descriptor Identity == EX-RL3-O-PRESGOV and descriptor file exists
+[PASS] dv3-structure/depth4: journal Descriptor Identity == EX-RL3-D-DEPTH4 and descriptor file exists
+[PASS] dv3-structure/syn: journal Descriptor Identity == EX-RL3-S-SYN and descriptor file exists
+[PASS] dv3-structure/reg: journal Descriptor Identity == EX-RL3-S-REG and descriptor file exists
+[PASS] dv3-structure/lat: journal Descriptor Identity == EX-RL3-S-LAT and descriptor file exists
+[PASS] dv3-conflict/con-gov: journal Descriptor Identity == EX-RL3-CON-GOV and descriptor file exists
+[PASS] dv3-conflict/con-op: journal Descriptor Identity == EX-RL3-CON-OP and descriptor file exists
+[PASS] dv3-conflict/con-govop: journal Descriptor Identity == EX-RL3-CON-GOVOP and descriptor file exists
+[PASS] dv3-conflict/con-opgov: journal Descriptor Identity == EX-RL3-CON-OPGOV and descriptor file exists
+
+VERIFICATION PASSED: all RL3-D2 evidence checks of record re-derived from persisted evidence

@@ -1,0 +1,95 @@
+# OUV-5 Run-01 · OUV5-R4 Provider Failure · Scratch Rehearsal Verification (SR-4)
+# Authority: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 ADDENDUM-03 §5 (Scratch Rehearsal Protocol)
+# Scratch estate of record: /tmp/lrv2-ouv5-r4-scratch/ (disposable, write-once within itself)
+# Operational estates were not touched: every scratch invocation declared -root and
+# -journal-out exclusively under /tmp/lrv2-ouv5-r4-scratch/ (commands recorded per leg
+# below); no path under tests/results/ was referenced by any scratch run.
+schema: lrv2.ouv5.r4.scratch-verification/v1
+scenario: OUV5-R4 Provider Failure
+authority: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 ADDENDUM-03
+run: run-01
+descriptor: tests/descriptors/EX-S11-LIVE-1.yaml
+descriptor-digest-of-record: a0a4764005348cd5d1f330914999e46f5dca4215c99a5ff1b6a10eb23777d328
+endpoint-of-record: http://192.168.68.86:11434
+machinery: stable bin/lrv (frozen, mtime 13:13 2026-12-09; no Go code created or modified)
+
+sr-1-rehearsed-executions:
+  - leg: a01-transport
+    scenario: OUV5-R4A Transport Failure
+    provider: gemma4:26b
+    endpoint-declared: http://192.168.68.86:1
+    salt: lrv2-ouv5-r4-s-a01
+    max-attempts: 1
+    exit-code: 1
+    refusal-class: Transport
+    refusal: 'ET-1 lrv-llm-provider (Transport): provider endpoint unreachable: Post "http://192.168.68.86:1/api/chat": dial tcp 192.168.68.86:1: i/o timeout'
+    captures: [prompt.txt, request.json, transport-error.json]
+    journal-written: false (provider refusal on all attempts — fail-closed, captures preserved)
+    observation: dial path took the i/o timeout branch rather than connection-refused against the closed port; Transport classification is identical either way — recorded as observed reality, not normalised
+  - leg: a02-completion
+    scenario: OUV5-R4B Completion Failure
+    provider: gemma4:26b
+    endpoint-declared: http://192.168.68.86:11434
+    num-predict-inducer: 32
+    salt: lrv2-ouv5-r4-s-a02
+    max-attempts: 1
+    exit-code: 1
+    refusal-class: Completion
+    refusal: 'ET-1 lrv-llm-provider (Completion): provider completion signal "length" is not "stop" — a non-normal completion is a disclosed failure, never repaired (POSTURE-REVIEW-01 PR-3; TD-PR-3)'
+    captures: [prompt.txt, request.json, response.json, completion.json, thinking.txt, document.json]
+    completion-capture: done_reason=length, done=true, eval_count=32, prompt_eval_count=2432
+    journal-written: false
+    observation: deterministic induction — the structured-output document cannot complete within a 32-token budget; the completion gate refused fail-closed with the full transport captured
+  - leg: a03-fidelity
+    scenario: OUV5-R4C Quote Fidelity Refusal
+    provider: gemma4:26b
+    endpoint-declared: http://192.168.68.86:11434
+    budget: num-ctx 16384, num-predict 8192
+    salt-attempt-1: lrv2-ouv5-r4-s-a03 (declared)
+    max-attempts: 3
+    exit-code: 0
+    attempt-chain: gate-refused (Substituted=2) -> gate-refused (Substituted=2, fresh salt) -> accepted-with-disclosed-defects (Substituted=3, fresh salt)
+    journal-digest: 0d5b2563acd46afdaa921d1b79a7dc05015d96569a39e631c01ba414560ea31b
+    journal-written: true
+    observation: full mechanical-refusal chain reproduced operationally (in-family with OUV-3 run-01 Provider A precedent: gate-refused x2 -> accepted-with-disclosed-defects); recovery = declared-salt attempt 1 pinned, attempts 2-3 minted fresh salts
+  - leg: a04-primary
+    scenario: OUV5-R4D Provider Substitution (primary unavailable)
+    provider: gemma4:26b
+    endpoint-declared: http://192.168.68.86:1
+    salt: lrv2-ouv5-r4-s-a04-primary
+    max-attempts: 1
+    exit-code: 1
+    refusal-class: Transport
+    captures: [prompt.txt, request.json, transport-error.json]
+    journal-written: false
+  - leg: a04-recovery
+    scenario: OUV5-R4D Provider Substitution (recovery provider)
+    provider: gemma4:12b
+    endpoint-declared: http://192.168.68.86:11434
+    budget: num-ctx 16384, num-predict 8192
+    salt-attempt-1: lrv2-ouv5-r4-s-a04-recovery (declared)
+    max-attempts: 3
+    exit-code: 0
+    attempt-chain: accepted attempt 1
+    journal-digest: acf2b989534ba71484854a112399768216fbb6d827a07c2148c620548d3ef917
+    journal-written: true
+    observation: recovery provider succeeded on first attempt; substitution is an executor-side governed run pair (the machinery resolves the model once per run — model-level substitution cannot occur inside one bounded recovery loop; disclosed posture, frozen machinery)
+
+sr-2-failure-classification-verified: true (Transport, Completion, quote-fidelity gate-refused, provider substitution all classified as observed)
+sr-2-recovery-path-verified: true (salted bounded retry per POSTURE-REVIEW-01 PR-5; provider substitution as governed run pair)
+sr-2-evidence-capture-verified: true (transport-error.json, completion.json, full per-attempt capture dirs, journals with Provider Recovery disclosure)
+
+sr-3-no-mutation-verification:
+  long-lived-estates-referenced: none — every -root and -journal-out under /tmp/lrv2-ouv5-r4-scratch/
+  repo-evidence-tree-writes: none — scratch runs wrote nothing under tests/results/
+  persistence-impact: none — lrv crafts its own storage records only under the declared -root (scratch fs-estates)
+  governance-pollution: none — no govrec written anywhere outside scratch estates
+  disclosure: >
+    The isolation evidence is the recorded invocation set itself: all five scratch
+    commands declared /tmp-only paths, and the operational run-01 tree is untouched
+    by rehearsal. No digest-bearing operational artefact existed at rehearsal time
+    to compare against; the isolation posture is declared from the recorded commands
+    rather than asserted from a post-hoc tree comparison.
+
+sr-4-this-file: recorded
+sr-5-gate-to-operational-execution: all rehearsed scenarios PASS — operational execution of OUV5-R4 is cleared to proceed after the execution gate is written

@@ -1,0 +1,196 @@
+# RL1-D4 Differential Analysis — LV-1 Lens Vocabulary Four-Arm Descriptor Run
+# Commission: AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-01-RL1 (+ADDENDUM-01)
+# Deliverable: RL1-D4 Vocabulary Differential Evidence (analysis companion to the four journals)
+# Executor role: proposes; Authority ratifies. Never self-ACCEPTED.
+# Date: 2026-12-10
+# Repository: lattice @ HEAD c071e980301bc976b4f409ac5c6687bd75deff5f (uncommitted RL-1 working tree)
+
+run:
+  commission: AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-01-RL1
+  deliverable: RL1-D4
+  provider: generation-echo v1 (deterministic echo; BS-5 live-LLM capture-and-pin posture unchanged — echo arm sufficient for AC-RL-1..5 determinism)
+  design: four arms, single operative delta = descriptor `lenses:` chain
+  corpus: 7 declared FA-ASSERTION references (declared-reference posture; records not persisted, ids consumed verbatim)
+  perspective: single perspective `lens-observer` (neutral binding explanation) — held constant across all arms
+  question: single reasoning question — held constant across all arms
+  confidence: full PI-4 order; families Professional-Consensus / Observed / Measured / Modelled / Testimonial; expected {false, 0, true}
+  governance: domain knowledge/primary knowledge/secondary governance/risk medium/validation golden
+  arms:
+    - id: NOLENS
+      descriptor: tests/descriptors/EX-LV1-NOLENS.yaml
+      descriptor_sha256: 30ab86b1079a9fb07e40fd1de00d0c821817c50ae767129bfc406965c854b1ba
+      lenses: []
+      journal: journal-lens-observer.yaml
+      journal_sha256: 68ccf652d6928562744e2bd9364df66d4ba70ea7c0017346b8062943e12e09b1
+      journal_digest_harness: 1acd72be58ebbea9665953051ef5be0c86e293a6044084b80dae9e815853145a
+      descriptor_digest_harness: 6c38d34e3843aaaa96058a2d51a81e26147e6f794d9b67253cca9e6bee54e48a
+    - id: GOV
+      descriptor: tests/descriptors/EX-LV1-GOV.yaml
+      descriptor_sha256: 6239abc925097837b179cfdceab2f9c95b8a1fbf552997fa06ae75a962f2272d
+      lenses: [lens-governance]
+      journal: journal-lens-observer.yaml
+      journal_sha256: 4959281c4dd1a1efa070976d5faf74f95388771d4b37402c2b89da1c16524dbb
+      journal_digest_harness: 5773ce30b48a08b685d6d6fb514bca49b53051111c03d850828ea9ce9614fdb4
+      descriptor_digest_harness: 3690d6c9fd56d0569f1d61a339c8f099aab75f0021a1607628f78a60bd61a1e5
+    - id: OP
+      descriptor: tests/descriptors/EX-LV1-OP.yaml
+      descriptor_sha256: fa99a2e4b17d2aa75a0b527b449bff6617cc01f67af5b433fed4ea3f1a74670c
+      lenses: [lens-operational]
+      journal: journal-lens-observer.yaml
+      journal_sha256: e7bcf88995a63f87e0236b8985d4f89934ec22f0a31f3f41d4b713bc8b25100d
+      journal_digest_harness: 2bb31631f740cde43c670fd2498c36a3075b820aad00a35a575372541d38c66e
+      descriptor_digest_harness: 499b971e22aeb6c89e9710b66e95c46f9161a75ef6d8f80207bdb9baa4fb364b
+    - id: PRES
+      descriptor: tests/descriptors/EX-LV1-PRES.yaml
+      descriptor_sha256: 213f7dbabd0268afb7bccfa63fef5f858b8ed8d4f5458d1d49e72318167fc566
+      lenses: [lens-preservation]
+      journal: journal-lens-observer.yaml
+      journal_sha256: c761e76805091123187320b38bfb35842fbbe41413a8754941a57378d33af845
+      journal_digest_harness: 88807edb0613fc72ca7281446249b60ba4fe0c6290397b42d0db6741037f1857
+      descriptor_digest_harness: d03a87f3523030b6630cc591f1a3f35cd32517557245775afd4d6beb5d3322a3
+
+  # Harness-reported digests are canonicalised digests (not raw file sha256); both are recorded.
+  #sha256_note: file sha256 values computed 2026-12-10 over the write-once journals as they exist on disk.
+
+digest_note: >
+  All values below are the harness-reported canonical stage digests read directly from the four
+  journal files. Digest kind: harness canonical stage digest (stable; verifiable by reading the
+  journals themselves).
+
+stage_digests:
+  # 16-char prefixes cross-checked against the recorded run; full values below.
+  Descriptor:
+    NOLENS: 6c38d34e3843aaaa96058a2d51a81e26147e6f794d9b67253cca9e6bee54e48a
+    GOV:    3690d6c9fd56d0569f1d61a339c8f099aab75f0021a1607628f78a60bd61a1e5
+    OP:     499b971e22aeb6c89e9710b66e95c46f9161a75ef6d8f80207bdb9baa4fb364b
+    PRES:   d03a87f3523030b6630cc591f1a3f35cd32517557245775afd4d6beb5d3322a3
+  Perspective:
+    NOLENS: 512c49daa9fe5a1e3af4a802eac0483c3f92604763f7c1faef55c9a9381d19ed
+    GOV:    b43e6264b2fe4924fd08e8307c9bba464d8bd1242bfca30836f8fc11d434ba64
+    OP:     fa5bd1b8186d22048a58ce7628848b040c63e3fda7622881286cc0b7548d9023
+    PRES:   7b0799bbe23de9e8de42668f7fb2ce3545e998270b98b7cf1a13c22cfc8b33e9
+  WorkingSet:
+    NOLENS: 13dca9966e98c083153557274323d0e040ace8e53dc353d9e5bfac4dcad65273
+    GOV:    fb5223570471f0760a239b30f33ff7b2758aae9c3668734377de26af0de8a106
+    OP:     f7e505f57d955db611d3d3e73054ff60ae8815093d684002a4f0678df98930d7
+    PRES:   a793d086da26c0558f3952b67af3a53b5418fbe69457419b02a9ebf693d027ea
+  WeightedEvaluation:
+    NOLENS: 886233c7547af52e153106060a1ee913eecd7ee89a64a9352406757df9883479
+    GOV:    bae474c8fde8528cc476b37c9e3209b2a19d0b6538365315bd37cbe3b5044b88
+    OP:     9dc4df756f2d8a1b58890fef5148a37bb5d9c0f553f5e9b2da3b1009e058e78e
+    PRES:   80928b6866bd6b29e60ff9a1736aaf2923aa1b461ab77e4905b949e5d10b54d3
+  Lens:
+    NOLENS: 57133ec86e4ba5feb4eee297d97c1dbef166c84f2e118f807610c96e7884f246
+    GOV:    f6c8146f48e2bd24f72327d36a8d24196dabfbac2c0da57bc928c7cc61fcb0b8
+    OP:     66fb0acc4beeb8b720a5a1caa1ed84ecfdbb21a2302af21eebdba70548f8ba05
+    PRES:   e5065e1e0b4d4c420cf816611582bc73882d2a324b92f386588df549f12c2dc1
+  InterpretiveEligibilitySet:
+    NOLENS: 4b68213b2cc0c38c2bae9522ece321fd6eaef5a41b6c19e12b92b58023f0059d
+    GOV:    14ae2799f05c8c2c1cbbea5baf48e12139f1e9f40a95a4f255c813987fe57528
+    OP:     b433bc3446519013f6061fcbafb349434c67bb9942b3736264e0464c85df184e
+    PRES:   fe4f29aa45883fe5b9968080efe0ef1e4135867c7ae5e698eb274e26df12bf1f
+  InterpretiveSynthesis:
+    NOLENS: 142957a0ca625e6844c0892dd44674d6d944ddc0cea105cc0ff74d9574d3dfbb
+    GOV:    050ca49b6f233fe4f29c3cc48daa2a281ee20b079e4fc772be19317ed79dec49
+    OP:     aa097354494b98281c23d8b363bff96a6a1133486ed426f3d1288a6ebef227ec
+    PRES:   494724b644af212c2acaa053c6eec80a564e993a7d8779a9cfe7e68a8d75495b
+  ReasoningGoal:
+    NOLENS: df0596688c8f1fc935de3112a95655c6fff96c55a1e2b9c11f526321778e502b
+    GOV:    9a082e2352cbc424ae8225c202609b1d7ab6e4f6b27c6b650f4048d63f544f40
+    OP:     c5edc53657ef6ec0b39caa5a3b15732b7e107f62d7a17c1572a71cab8c9ce857
+    PRES:   cdeea75986d085a46ee857674fd15edb6050fd149091627126d9bee078d3fed9
+  UnderstandingStrategy:
+    NOLENS: dc650343cadf4c0fd1158e8690dd21bfcccf0ea6800cd14df9a8d200427404ce
+    GOV:    31220a8d714ae7adb145ff5b197558a40bcac746e24e8537025e53fba0bb558c
+    OP:     c42860fb049b32394095bc5dd6bdd7718937fbee7370275839ce1a617fb79d04
+    PRES:   3254dffb4e2db9abd6ef07e991d29e639ac922f567b54c8f87ee05dca4a35c64
+  Result:
+    NOLENS: 8d1835309772788e92647c8572b8753520e60827c317bce5a1a6ef9b9bd74614
+    GOV:    4662bb784a423a3a1a08539d694f3541295471a16a981578e8f8973d80641b74
+    OP:     ffa71d923fade27e3dfd733331e9f82d817c4294caa647066c4d6ef6363afa0a
+    PRES:   461466ffda706c6d3b29c6ffad5d5daaeba2870e14c4aa44eb48fe0d3172ecae
+  Proposal:
+    NOLENS: 2f1fbc430b8fb7d4b2e85f46cb336b9b00ce7fb07fd5fbb0fecfd83ad113b285
+    GOV:    462126676080cf9d6bf30a6e0e96d6631a3f9e2daac425b95f26e4a37e2631f6
+    OP:     a83387efb8aa53fd4146cc34a286fc6a3a3536ab17751ad5675900ffc3a58a18
+    PRES:   9b1f2ff438cdb9cd6a41470cf3488114497bbaa3ceeb886786abb5a2d181b8bb
+  Candidate:
+    NOLENS: 9cb7468d07aad6399d044e4bab590b446376ac0d644e3ab5b6fd15978f43cf31
+    GOV:    25514758c62865a258e24451fd4145b3a9e106740e6aa2ecc0264376982fe121
+    OP:     38b66299dba3db05584057c8752bc53f5fc8404754073c6e6d2b8182a6a15c34
+    PRES:   1c4a51f0cda58f5474478d10610289daa308bc4806fdd014a62a12bd2e33b798
+  Engram:
+    NOLENS: a620f32c6cdcff9b9769a24b63e2c7931d8ad85539aa16defe9948e5ea08a836
+    GOV:    56b666fa701cf84ff11805ba4ddaf6e18490c592b1995bbc0fdf4ba4d6710115
+    OP:     71eb82c2fbd0ad43e98a93c829f41ecb816e067a810dd31854dfe7b27e3ac464
+    PRES:   feeaa4ac2e3d766863145f612dd9e39d89baebd7a30c1f81c4dded110a9003d4
+  Governance:
+    NOLENS: f9c6a5b8f42519c94ce203f9889af9e4e84d7f6550dfc2e972e0170a63ad8285
+    GOV:    9d0df635e84a4eccb7c95634dfa1e1e88db53a1f24ccaf7d590ee035b7811a00
+    OP:     9c6fe816d82b0b181e709d006dec448dd4a3902d7f3c6b55b4ee39fcac184b17
+    PRES:   d448a2ea6650c4d42aabf09771f4dee1086e0f502702b4e5c54f1907679d225b
+
+replay:
+  entries_per_arm: 11
+  original_equals_replay: ALL (all four arms, every stage)
+  raised_citations: 0 per arm
+  proposals_per_arm: 7
+  candidates_per_arm: 7
+
+attribution_analysis:
+  # Honest attribution — the Working Set / Weighted Evaluation deltas are NOT lens semantics.
+  perspective_identity_cause: >
+    workingSetDigest includes w.PerspectiveID; descriptor-driven runs name the internal
+    perspective `fa-perspective-lrv-<descriptor-id>-lens-observer`, so the descriptor-id naming
+    alone changes the Perspective, Working Set and Weighted Evaluation digests across arms.
+    Item composition (references, dispositions, order) is identical across arms — verified.
+    Source: internal/perspective/workingset.go:463-474.
+  lens_attributable_from: Lens Digest onward (Lens, Interpretive Eligibility Set, Interpretive
+    Synthesis, Reasoning Goal, Understanding Strategy, Result, Event, Proposal, Candidate,
+    Engram, Governance — all differ across all four arms).
+  vocabulary_carriage_attributable_from: >
+    Understanding Result → Proposal → Candidate → Governance. This is the chain that carries
+    the LV-1 vocabulary conditioning into understanding formation (AC-RL-1 satisfied at these
+    stages).
+  ac_rl_2_by_construction: >
+    Perspective conditioning inputs are byte-identical across arms (same perspective record
+    text, same explanation, same binding); only the lens chain differs. Lens influence is
+    therefore distinguishable from perspective influence by construction.
+  disclosure: >
+    The Working Set / Weighted Evaluation cross-arm deltas are a naming artefact of the
+    descriptor-driven harness (perspective-record naming), NOT lens influence. They are
+    disclosed here rather than hidden. The RL1-O1 operational-surface run (see
+    ../rl1-o1/operational-surface-analysis.yaml) eliminates this artefact entirely: there the
+    perspective record is the same across all four arms and the Working Set digest is
+    byte-identical, so every delta is purely lens-attributable.
+
+findings:
+  - id: LV1-D4-F1
+    statement: >
+      All ten post-Lens stages differ across all four arms; the descriptor-only delta is the
+      lens chain. Lens vocabulary carriage materially changes the understanding pipeline.
+    supports: AC-RL-1, AC-RL-3 (basis for composition/ordering later in RL-2/RL-3)
+  - id: LV1-D4-F2
+    statement: >
+      Vocabulary-carriage divergence is visible from Result → Proposal → Candidate →
+      Governance; the understanding, its proposals, candidates and governance intake all
+      change when the lens changes.
+    supports: AC-RL-1, AC-RL-3 (governance-intake stage), AC-RL-4 (replay entries all
+      Original==Replay)
+  - id: LV1-D4-F3
+    statement: >
+      Lens influence is distinguishable from perspective influence by construction: perspective
+      conditioning inputs are identical across arms; only the lens chain differs.
+    supports: AC-RL-2
+  - id: LV1-D4-F4
+    statement: >
+      All replay entries across all four arms reproduce Original==Replay; lens-conditioned
+      runs are fully replayable and auditable.
+    supports: AC-RL-4, AC-RL-5
+
+limitation_disclosure:
+  - Journals do not embed finding/proposal statements — statement-level evidence is provided
+    by the RL1-O1 operational-surface captures (../rl1-o1/understand-*.txt).
+  - Echo provider used for determinism (BS-5 disclosed posture; live-LLM optional).
+  - Descriptor-arm Working Set / Weighted Evaluation deltas are perspective-naming artefacts
+    (see attribution_analysis) — corrected for in the RL1-O1 surface run.

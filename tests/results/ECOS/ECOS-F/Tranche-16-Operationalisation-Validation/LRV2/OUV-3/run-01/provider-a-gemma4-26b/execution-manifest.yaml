@@ -1,0 +1,26 @@
+schema: lrv2.ouv3.execution-manifest/v1
+scenario: OUV-3 Real Provider Behaviour
+authority: AUTHORITY-ECOS-F-16-LRV2-OUV-3-01 (+ ADDENDUM-01)
+run: run-01
+provider-slot: A
+provider-identity: gemma4:26b
+model-identity: gemma4:26b (authorised-set member 1 of 3)
+endpoint: http://192.168.68.86:11434
+authorised-set-of-record: gemma4:26b | gemma4:12b | gpt-oss:latest
+descriptor: tests/descriptors/EX-S11-LIVE-1.yaml
+descriptor-digest-of-record: a0a4764005348cd5d1f330914999e46f5dca4215c99a5ff1b6a10eb23777d328
+descriptor-validation: PEX-2 evidenced by the journal Descriptor Digest matching the digest of record at load (byte-exact)
+num-ctx: 16384
+num-predict: 8192
+max-attempts: 3
+execution-salt: lrv2-ouv3-exec-a01
+salt-posture: fresh declared salt; no prior completed run has consumed it
+independence: >
+  Provider A executes from the descriptor of record only (PEX-1..PEX-10).
+  No artefact, journal, capture or estate from Provider B, C or D is
+  consumed, read or referenced before this provider's classification is
+  recorded. Cross-provider comparison occurs only at the variance-ledger
+  stage after all provider estates are closed.
+transport: live capture-and-pin (ADDENDUM-05) via stable bin/lrv
+write-once: true
+execution-order-position: 1 of 4 (A -> B -> C -> D)

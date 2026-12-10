@@ -1,0 +1,84 @@
+# EX-LV02-RW2-FOREST-O-SCI-CON — LENS-VALIDATION-02 — real-world ordering + composition arm.
+# ECOS-F:16 LRV2, governed by AUTHORITY-ECOS-F-16-LRV2-LENS-VALIDATION-02
+# (+ COVERAGE-MATRIX-01 + ADDENDUM-01). Live E4 arm of record.
+# Ordering + composition column of the real-world lens coverage matrix; parent corpus EX-LLV2-FOREST-SCI (RL2-P4, byte-identical).
+#
+# Schema of record: LRV-H1-A1-D1 schema v1.
+id: EX-LV02-RW2-FOREST-O-SCI-CON
+schema_version: 1
+title: What Is A Forest? (Scientific → Conservation Arm)
+domain: knowledge
+category: lens-coverage
+purpose: >
+      Real-world ordering + composition arm of the LENS-VALIDATION-02 corpus over the
+      accepted canonical subject corpus of record (a forest;
+      RL2-P4 live corpus reused byte-identically — same declared records,
+      perspective, binding and question; the RL2-D5 live single-lens
+      journals stand as the parent comparators): Scientific → Conservation (forward order; doubles as the Forest composition arm).
+questions:
+  - What does the declared estate establish about a forest as a subject of understanding?
+perspectives:
+  - lens-observer
+lenses:
+  - lens-scientific
+  - lens-conservation
+evidence:
+  - id: FOREST-MEASUREMENT-ECOSYSTEM-OBSERVATION-01
+    source: scientific record
+    confidence_family: Measured
+    content: >
+      Scientific record: the forest is understood through measurement;
+      systematic observation and collected evidence test each hypothesis about
+      how the living ecosystem functions.
+  - id: FOREST-TIMBER-YIELD-HARVEST-01
+    source: commercial record
+    confidence_family: Observed
+    content: >
+      Commercial record: the forest is a timber resource; planned harvest
+      follows projected yield, and the resource's value is realised as
+      harvested timber.
+  - id: FOREST-HABITAT-PROTECTION-RESERVE-01
+    source: conservation record
+    confidence_family: Professional-Consensus
+    content: >
+      Conservation record: the forest is protected habitat within a reserve;
+      protection maintains biodiversity and the species that depend on the
+      habitat.
+  - id: FOREST-ANCESTRAL-TERRITORY-CUSTOM-01
+    source: indigenous record
+    confidence_family: Testimonial
+    content: >
+      Indigenous record: the forest is ancestral territory; custom governs the
+      use of the land, and the territory is held as inheritance.
+  - id: FOREST-ACCESS-LEISURE-TRAIL-01
+    source: recreational record
+    confidence_family: Observed
+    content: >
+      Recreational record: the forest is a public amenity; leisure access
+      follows maintained trails and the public enjoy the amenity.
+  - id: NEUTRAL-POSTURE-01
+    source: reference record
+    confidence_family: Testimonial
+    content: >
+      Reference record: this record declares no special classification; it
+      exists so that the declared posture of every lens toward an unmatched
+      item remains visible rather than silent.
+expected:
+  contradictions_visible: false
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: knowledge
+secondary_domain: governance
+risk_class: medium
+validation_class: golden
+perspective_bindings:
+  lens-observer:
+    explanation: >
+      The lens-observer perspective holds no truth model of its own: it
+      observes the declared estate exactly as admitted, carries every record
+      in declared order and records what the declared lens causes it to
+      notice. It asserts no identity, no cause and no reconciliation; the
+      divergence between lens executions over this identical corpus is the
+      demonstration of record, not a defect to be resolved.
+    evidence: [FOREST-MEASUREMENT-ECOSYSTEM-OBSERVATION-01, FOREST-TIMBER-YIELD-HARVEST-01, FOREST-HABITAT-PROTECTION-RESERVE-01, FOREST-ANCESTRAL-TERRITORY-CUSTOM-01, FOREST-ACCESS-LEISURE-TRAIL-01, NEUTRAL-POSTURE-01]
+

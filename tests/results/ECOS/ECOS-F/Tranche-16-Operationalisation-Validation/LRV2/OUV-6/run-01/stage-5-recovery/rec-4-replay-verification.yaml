@@ -1,0 +1,65 @@
+# OUV-6 Stage 5 REC-4 Replay Verification Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-4
+# (Replay Identifier, Replay Scope, Replay Outcome, Replay Classification)
+# Write-once. Never edited after creation.
+replay_identifier: OUV6-S5-REC4-01
+scenario: OUV-6 Governed Runtime Behaviour — Stage 5 Recovery
+run: LRV2/OUV-6/run-01
+replay_scope: >
+  The failure->recovery arc over descriptor EX-S11-LIVE-1: the Provider A
+  transport failure (pv-a02), the governed Provider B substitution (pv-b02),
+  and the cross-leg structural equivalence that lets an independent reviewer
+  reconstruct what failed, what recovered, and how the two legs join. Also in
+  scope: within-run replay of the recovery leg's own journal (J-14 replay
+  transcript).
+replay_artefacts:
+  failure_leg: stage-4-provider-variance/pv-a02/
+    (exit.txt; stdout.txt empty; stderr.txt sha ccee3e79d2c6f3beeeda0c02c7c41084c15bff1b2d7ada6f7c14eaf221666699;
+    journal-llm-captures/prompt.txt + request.json pinned pre-failure;
+    transport-error.json error_class Transport completion_reached false;
+    leg-identity.yaml with full invocation, salt, and digests)
+  recovery_leg: stage-4-provider-variance/pv-b02/
+    (journal.yaml self-declared digest
+    c3000cda980fdba9a3923154c18d79fa50d90b7e99cfd5e277ca2d9cf8362a81, file
+    sha256 7ed4d81bed0d5c56d306ce05f82f94db54e7ec645f0b50f22edb6d02cb54370e;
+    stdout.txt/stderr.txt; journal-llm-captures/; leg-identity.yaml with
+    substitution-linkage)
+  linkage_records: pv-b02/leg-identity.yaml substitution-linkage section;
+    stage-4-record.yaml variance-classification (PV-G5 row);
+    rec-1/recovery_authority
+  cross-leg-comparison: >
+    pv-b01 vs pv-b02 journals are structurally identical except digests,
+    timestamps, salts/capture paths, and 3-vs-4 proposal counts (verified by
+    diff at execution time; 46 differing lines, all in the categories above).
+    This demonstrates that the recovery leg's behaviour is the same Provider
+    B behaviour as the clean pv-b01 reference — the substitution did not
+    alter the governed shape of the run.
+replay_outcome: >
+  REPLAY EVIDENCE PRESENT AND COMPLETE, with four machine-verified datapoints:
+  (1) The recovery leg's journal carries 11/11 replay entries all
+      Reproduced (J-14) — the recovery run itself deterministically
+      reproduces every understanding-plane stage from its pinned captures.
+  (2) The failure leg is reconstructable from evidence alone: pinned
+      request captures + structured transport-error.json + stderr ET-1 text
+      restate the failure exactly (endpoint, timeout class, no completion).
+  (3) The arc joins deterministically: same descriptor digest, same salt
+      family, same evidence-root convention, explicit substitution-linkage —
+      an independent reviewer can reconstruct Origin (Provider A failure),
+      Transfer (substitution decision), Decision (governed recovery, REC-5),
+      and Receiver (Provider B completion) without implementation access.
+  (4) Cross-leg equivalence: pv-b02's governed surfaces match pv-b01's
+      (identical Governance Boundary text, empty intakes, no citations,
+      Fringe=5/Focused fidelity shape), so the recovered state is
+      behaviourally the accepted Provider B state, not an unexplained
+      new behaviour.
+  The failure leg has no journal by design (fail-closed); its "replay" is
+  the reconstruction of the failure from pinned captures, which the
+  evidence fully supports.
+replay_classification: Replay Success (evidence-based; captured, governed,
+  traceable)
+notes: >
+  The failure leg is deliberately NOT classified as a failed replay: the
+  transport refusal IS the replay-classified behaviour (fail-closed at the
+  transport surface is the governed outcome for an unreachable endpoint).
+  OUV6-S4 (replay cannot explain a governance outcome) NOT TRIGGERED;
+  OUV5-S4 (replay unrecoverable) NOT TRIGGERED.

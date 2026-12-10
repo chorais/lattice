@@ -1,0 +1,16 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV4-D2 Governance Analysis (OUV-4-01 §8; ADDENDUM-01)
+governance-surfaces-exercised:
+  - origin-side Layer A gate at fs persist (seeding refused nothing; seeds gate-passing by construction)
+  - receiver-side Layer A gate AS RECEIVED (M3: refused FF-3/PR-1 before persistence)
+  - integrity gate (M2: refused digest mismatch before provenance extension)
+  - identity collision gate (M9: fail-closed, no overwrite)
+  - admission governance records for every entry (accepted -> Acceptance/Visibility; refused -> Review/Challenge)
+governance-preservation:
+  no-exchange-bypassed-governance: true (AC-LRV2-54)
+  every-admission-attributable: true (AC-LRV2-56; govrec-import-<XCHG-NNN> per entry, steward recorded)
+  equivalent-artefacts-same-governance-posture: true (no governance drift observed across providers/legs)
+  receiver-gate-as-received: exercised operationally via the composed vacuous-Authority point (disclosed §17 technique)
+tier-2-corpus-trace:
+  - governance gates inherit accepted Tranche-15 governance principles (per INPUT-CORPUS-DISPOSITION-01)
+  - admission records are real FB-GOVERNANCE-RECORDS, not log lines

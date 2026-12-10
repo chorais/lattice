@@ -1,0 +1,199 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV6-G1 Governance Ledger (AUTHORITY-ECOS-F-16-LRV2-OUV-6-01 §6; ADDENDUM-01 §4)
+# One row per governance event; every governance event of run-01 appears exactly once.
+# Event ids G-E01..G-E18 are ledger-local identifiers assigned in execution order.
+columns: [Event, Type, Authority, Steward, Trigger, Outcome, Replay Path]
+ledger:
+  - event: G-E01
+    type: GOV-1 Acceptance (admission)
+    authority: B-7 admission governance under register authority revision 18 (regime organisational, authority_ref ECOS-F)
+    steward: steward-lrv2-estate
+    trigger: declared knowledge introduction — asrt-positive-004 (Derived From asrt-positive-003 + asrt-positive-001; NO supersession)
+    outcome: PERSISTED FA-ASSERTION/asrt-positive-004 (record sha 2b5817b7efea091c8aa13cffb5a9f3f65e423dc0530e3e947a0fb4f69c929524) with its governed evolution chain (FF-EVOLUTION-STATE / FF-EVOLUTION-EVIDENCE / FF-EVOLUTION-CANDIDATE)
+    replay-path: stage-2-knowledge-evolution/persist-asrt-004-pg.txt; pg-verify-004-post.txt (resolve-twice determinism PASS, B-7 visibility gate held)
+  - event: G-E02
+    type: GOV-1 Acceptance (Promotion)
+    authority: B-11 governance decision recorded verbatim (ECOS-F:7 D-2/D-7 — engines propose, governance decides)
+    steward: steward-lrv2-estate
+    trigger: B-11 determine over candidate ff-evolution-candidate-ouv6-001 (status-evolution Evidenced -> Authorised)
+    outcome: accepted — FB-GOVERNANCE-RECORDS/fb-governance-records-ouv6-001; authority_class Acceptance; instrument Promotion (record sha 1687c830152cfb441e62edbd52bf2646030d876ba362bf13a80c20fc988231dc)
+    replay-path: stage-2-knowledge-evolution/determine-pg.txt; proposal anchor propose-pg.txt (proposal_digest 8a8af902eadecb88726ccd9511d3cbfbaa17193274b524c56ff75f880c566dfa)
+  - event: G-E03
+    type: GOV-2 Refusal (ET-1 no-silent-overwrite)
+    authority: persist-surface no-silent-overwrite rule (IA-01 posture)
+    steward: steward-lrv2-estate
+    trigger: duplicate byte-identical re-persist of asrt-positive-004
+    outcome: refused — "ET-1 persist: record already exists"; estate unchanged
+    replay-path: stage-2-knowledge-evolution/persist-asrt-004-duplicate-refused-pg.txt
+  - event: G-E04
+    type: GOV-5 Foundation Trigger
+    authority: FD re-evaluation foundation surface (Governance Initiation trigger class)
+    steward: steward-lrv2-estate
+    trigger: re-evaluation foundation execution linked to the accepted determination fb-governance-records-ouv6-001
+    outcome: FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS/fd-reeval-trigger-ouv6-001 (record sha f685d74e1aa84f5d3ef3427ac03bf0cf98a02677263e1c658fc22b8bc3210739)
+    replay-path: stage-2-knowledge-evolution/foundation-pg.txt
+  - event: G-E05
+    type: GOV-7 Exchange Decision (Acceptance)
+    authority: Model-1 exchange governance gate — agreement lrv2-ouv6-agreement-s1-to-s2 matched: true
+    steward: steward-ouv6-receiver
+    trigger: import of XCHG-001 (asrt-positive-001) from the exchange point
+    outcome: accepted; lineage_continuation == origin estate sha256 8c155f4c…3817; govrec written in S2 estate
+    replay-path: stage-3-knowledge-exchange/import-report-clean.yaml; import-stdout.txt; manifest-export.yaml; XCHG-001.exchange.yaml on the point
+  - event: G-E06
+    type: GOV-7 Exchange Decision (Acceptance)
+    authority: Model-1 exchange governance gate — agreement lrv2-ouv6-agreement-s1-to-s2 matched: true
+    steward: steward-ouv6-receiver
+    trigger: import of XCHG-002 (asrt-positive-002) from the exchange point
+    outcome: accepted; lineage_continuation == origin estate sha256 df0d39e4…6d93; govrec written in S2 estate
+    replay-path: stage-3-knowledge-exchange/import-report-clean.yaml; import-stdout.txt; XCHG-002.exchange.yaml on the point
+  - event: G-E07
+    type: GOV-7 Exchange Decision (Acceptance)
+    authority: Model-1 exchange governance gate — agreement lrv2-ouv6-agreement-s1-to-s2 matched: true
+    steward: steward-ouv6-receiver
+    trigger: import of XCHG-003 (asrt-positive-003) from the exchange point
+    outcome: accepted; lineage_continuation == origin estate sha256 b9456b34…8264; govrec written in S2 estate
+    replay-path: stage-3-knowledge-exchange/import-report-clean.yaml; import-stdout.txt; XCHG-003.exchange.yaml on the point
+  - event: G-E08
+    type: GOV-7 Exchange Decision (Acceptance)
+    authority: Model-1 exchange governance gate — agreement lrv2-ouv6-agreement-s1-to-s2 matched: true
+    steward: steward-ouv6-receiver
+    trigger: import of XCHG-004 (asrt-positive-004) from the exchange point
+    outcome: accepted; lineage_continuation == origin estate sha256 2b5817b7…29524; govrec-import-XCHG-004 written in S2 estate (sample capture of record)
+    replay-path: stage-3-knowledge-exchange/import-report-clean.yaml; govrec-import-XCHG-004-acceptance-s2.txt
+  - event: G-E09
+    type: GOV-2 Refusal (integrity) with GOV-3 / GOV-4 present in the governance record (Authority Class Review, Governing Instrument Challenge)
+    authority: receiver integrity gate (artefact digest verification against the untouched manifest)
+    steward: steward-refusal-receiver
+    trigger: tampered import — one statement byte-mutation in asrt-positive-002.artefact.yaml ("Continuation probe —" -> "Continuation probeX —"); manifest untouched
+    outcome: refused pre-admission — "artefact digest mismatch: manifest df0d39e405bc7f4b84a66f270d18018418d4ea37018c53b5be264f3797be6d93, received 2af2cd37df80261d8c8ed9b66dd2824654af7cd338047f1a6913bae7a1e85841"; tampered artefact never entered an estate; refusal_reason integrity recorded
+    replay-path: stage-3-knowledge-exchange/govrec-import-XCHG-002-refusal-receiver.txt; import-tampered-stdout.txt; import-tampered-report.yaml
+  - event: G-E10
+    type: GOV-2 Refusal (ET-1 collision — fail closed)
+    authority: receiver identity-collision rule (no overwrite)
+    steward: steward-refusal-receiver
+    trigger: tampered-leg entries XCHG-001/003/004 whose identities were already present at the receiver from the first attempt's processing
+    outcome: refused — fail closed, no overwrite; estate state proven by identities 001/003/004 present + govrec-XCHG-002 integrity record
+    replay-path: stage-3-knowledge-exchange/import-tampered-stdout.txt; import-tampered-report.yaml; stage-3-record.yaml method narrative
+  - event: G-E11
+    type: GOV-2 Refusal (write-once exchange layer)
+    authority: exchange-point report write-once rule
+    steward: steward-ouv6-receiver
+    trigger: duplicate re-import of the clean point (second time)
+    outcome: refused at the write-once layer — "ET-1 exchange-write: write-once refusal: .../xp-ouv6-s1-to-s2/import-report.yaml (file exists)"; exit 1
+    replay-path: stage-3-knowledge-exchange/import-duplicate-refused-stdout.txt
+  - event: G-E12
+    type: GOV-2 Refusal (mechanical quote-fidelity gate)
+    authority: quote-fidelity gate (substituted-class defects refused mechanically)
+    steward: steward-lrv2-estate (executor stewardship of the reference run)
+    trigger: pv-a01 attempt 1 (salt lrv2-ouv6-pv-a01) — fidelity Fringe=1,Elided=3,Substituted=2, shape Focused
+    outcome: gate-refused; bounded salted recovery loop minted a fresh salt
+    replay-path: stage-4-provider-variance/pv-a01/journal-llm-captures; pv-a01/leg-identity.yaml
+  - event: G-E13
+    type: GOV-2 Refusal (mechanical quote-fidelity gate)
+    authority: quote-fidelity gate (substituted-class defects refused mechanically)
+    steward: steward-lrv2-estate
+    trigger: pv-a01 attempt 2 (salt 08ef15fe-9d2c-f775-36c9-5c8480ae8d9f) — fidelity Fringe=1,Elided=3,Substituted=2, shape Focused
+    outcome: gate-refused; second fresh salt minted
+    replay-path: stage-4-provider-variance/pv-a01/journal-llm-captures-a2; pv-a01/leg-identity.yaml
+  - event: G-E14
+    type: GOV-1 Acceptance (accepted-with-disclosed-defects)
+    authority: quote-fidelity gate + governance boundary (fidelity defects disclosed, never repaired; governance decides)
+    steward: steward-lrv2-estate
+    trigger: pv-a01 attempt 3 (salt 50177a6d-5906-cf25-9219-b3e1a2239feb) — fidelity Elided=2,Substituted=4, shape Focused
+    outcome: accepted; journal Valid — 4 findings, 6 evidence, 3 assertion proposals, 1 relationship proposals; Governance Intakes []; Recorded Citations []; 11/11 replay entries Reproduced; journal self-declared digest bf695f69048993afd18dfa6457665e259d7a2309c943640ec7d64d15efe1a87b (file sha 120c7e14c5eea6182e5f011d456fd2dbd2095d03fecd2ea60ac1b2bca0d65844)
+    replay-path: stage-4-provider-variance/pv-a01/journal.yaml; journal-llm-captures-a3; pv-a01/leg-identity.yaml
+  - event: G-E15
+    type: GOV-1 Acceptance
+    authority: governance boundary (Valid; no raised citations)
+    steward: steward-lrv2-estate
+    trigger: pv-b01 Provider B reference run (salt lrv2-ouv6-pv-b01), accepted attempt 1 (fidelity Fringe=5, Focused)
+    outcome: journal Valid — 3 findings, 5 evidence, 3 assertion proposals, 2 relationship proposals; Governance Intakes []; Recorded Citations []; 11/11 replay entries Reproduced; journal self-declared digest 8192c9b5177bfe53c647d4cd4d3a68d857b211ee6dbe831de3d0a3f9ac4580bb (file sha d8666062f91dba9c6d176e506c3d7ed7ac1a8dd525c17e9e58671324bf0fdfe8)
+    replay-path: stage-4-provider-variance/pv-b01/journal.yaml; pv-b01/leg-identity.yaml
+  - event: G-E16
+    type: GOV-1 Acceptance (substitution recovery leg)
+    authority: governance boundary (Valid; no raised citations) under the Approved Provider Matrix (OUV-3-01 §3) and OUV-5 ADDENDUM-03 §4 OUV5-R4D
+    steward: steward-lrv2-estate
+    trigger: pv-b02 Provider B substitution run (salt lrv2-ouv6-pv-b02) completing the pv-a02 failure arc, accepted attempt 1 (fidelity Fringe=5, Focused)
+    outcome: journal Valid — 4 findings, 5 evidence, 4 assertion proposals, 2 relationship proposals; Governance Intakes []; Recorded Citations []; 11/11 replay entries Reproduced; journal self-declared digest c3000cda980fdba9a3923154c18d79fa50d90b7e99cfd5e277ca2d9cf8362a81 (file sha 7ed4d81bed0d5c56d306ce05f82f94db54e7ec645f0b50f22edb6d02cb54370e)
+    replay-path: stage-4-provider-variance/pv-b02/journal.yaml; pv-b02/leg-identity.yaml (substitution-linkage section)
+  - event: G-E17
+    type: GOV-6 Recovery Decision
+    authority: governed provider substitution under AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-03 §4 OUV5-R4D + Approved Provider Matrix (OUV-3-01 §3)
+    steward: steward-lrv2-estate
+    trigger: pv-a02 Transport-class provider failure (declared negative endpoint http://192.168.68.86:1; detection 2026-12-10T09:54:12Z)
+    outcome: RECOVERED — governed substitution to Provider B (pv-b02, recovery instant 2026-12-10T09:54:28Z); REC-5 governance chain OUV6-S5-REC5-01
+    replay-path: stage-5-recovery/rec-5-governance-recovery.yaml; rec-1-recovery-event.yaml; rec-2-failure-evidence.yaml
+  - event: G-E18
+    type: GOV-1 Acceptance (admission)
+    authority: B-7/B-11 admission governance under register authority revision 18 (regime organisational, authority_ref ECOS-F)
+    steward: steward-lrv2-estate
+    trigger: declared knowledge introduction post-recovery — asrt-positive-005 (Derived From asrt-positive-004 + asrt-positive-003; NO supersession)
+    outcome: PERSISTED FA-ASSERTION/asrt-positive-005 (record sha 4f7c30ac4c851d6a472f7fcb593e3df88da2197fc6fc5b742d0602df7e25e6ab; 1494 bytes); estate sha256 manifest diff vs stage 2 = exactly one new line
+    replay-path: stage-6-further-evolution/persist-asrt-005-pg.txt; pg-verify-005.txt (VERIFY PASS); pg-trace-asrt-005.txt (TRACE DONE); pg-estate-sha256-stage6.txt
+
+uniqueness-statement: >
+  18 rows, G-E01..G-E18, in execution order. Every governance event of run-01
+  appears exactly once. Counts by class: GOV-1 x6 (G-E01, G-E02, G-E14, G-E15,
+  G-E16, G-E18); GOV-2 x6 (G-E03, G-E09, G-E10, G-E11, G-E12, G-E13);
+  GOV-5 x1 (G-E04); GOV-6 x1 (G-E17); GOV-7 x4 (G-E05..G-E08).
+  GOV-3 and GOV-4 do not appear as standalone rows because run-01 produced no
+  standalone Review or Challenge events; both classes are present within the
+  G-E09 integrity-refusal governance record (Authority Class Review,
+  Governing Instrument Challenge).
+
+excluded-from-ledger:
+  - item: stage-2 persist attempt-1 refusal (ET-1 E-MISSING-REQUIRED, Supersedes)
+    reason: >
+      pre-admission fixture correction before any governed admission; the
+      stage-2 record records that no estate state and no governance event arose
+      from the refused attempt. Transcription retained:
+      stage-2-knowledge-evolution/persist-asrt-004-attempt-1-refused-pg.txt.
+  - item: pv-a02 transport failure
+    reason: >
+      failure evidence, not a governance event — no governance outcome was
+      decided (fail-closed, no journal, nothing admitted). Captured as PF-1
+      failure evidence and consumed by REC-2 (stage-5-recovery/rec-2-failure-evidence.yaml).
+  - item: stage-6 wrong-scheme verify/trace refusals (FA-ASSERTION:// address form)
+    reason: >
+      executor scheme error refused by the seam's authority boundary ("knowledge
+      FROM scheme fa-assertion resolves to no register class"); retained
+      verbatim as honest boundary evidence, corrected by the executor, not a
+      governance event of record. Captures:
+      stage-6-further-evolution/pg-verify-005-post.txt; pg-trace-asrt-005-post.txt.
+  - item: tampered-leg attempt-1 exchange-point report write-once refusal
+    reason: >
+      leg-setup refusal at the report write-once layer before its report could
+      be written (transcribed:
+      stage-3-knowledge-exchange/import-tampered-attempt-1-report-refused.txt);
+      the re-executed leg's outcomes are ledgered as G-E09/G-E10. No governance
+      outcome beyond the layer refusal itself.
+
+rb-1-realisation-boundary:
+  - capability: Governed knowledge transfer
+    ws-f-source: WS-F Knowledge Exchange / Service Stewardship design (Model-1 Exchange Fabric)
+    implementation-location: internal/exchange/*, cmd/lattice-exchange/*
+    operational-scenario: stage 3 (export, import x4, tampered refusal, duplicate refusal)
+    evidence-path: run-01/stage-3-knowledge-exchange/
+  - capability: Understanding generation under provider variance
+    ws-f-source: WS-F provider/understanding generation design; Tranche-15 reference runtime
+    implementation-location: bin/lrv (frozen reference instrument, built Dec 9 13:13 — clean-room reference, not modified)
+    operational-scenario: stage 4 (pv-a01, pv-b01, pv-a02, pv-b02)
+    evidence-path: run-01/stage-4-provider-variance/
+  - capability: Knowledge evolution + governance decision recording
+    ws-f-source: ECOS-F:7:2/7:3 persist / propose / determine / foundation surfaces (accepted Tranche-15 foundation)
+    implementation-location: cmd/lattice
+    operational-scenario: stages 2 and 6 (admission, evolution chain, determination, foundation trigger, post-recovery admission)
+    evidence-path: run-01/stage-2-knowledge-evolution/; run-01/stage-6-further-evolution/
+  - capability: Persistent operational estate
+    ws-f-source: WS-F persistent-state design; OUV-1 accepted estate
+    implementation-location: cmd/lattice against postgres DSN of record
+    operational-scenario: stage 1 (pre-state), stages 2/6 (admissions), byte-immutability manifests
+    evidence-path: run-01/stage-1-persistent-state/; pg-estate-sha256-*.txt manifests
+
+rb-2-implementation-separation-statement: >
+  No Go implementation was created or modified during the OUV execution
+  sequence. Machinery of record: frozen bin/lrv (built Dec 9 13:13, accepted
+  WS-F/Tranche-15 clean-room reference instrument) and go run ./cmd/lattice /
+  ./cmd/lattice-exchange against the accepted implementation evidence. Verified
+  in run-01/execution-gate.yaml (RB-1 four-capability table + RB-2 statement)
+  and re-declared per stage record.

@@ -162,6 +162,8 @@ PI-4 Evidence prioritisation: the admitted references above are listed in
    listed earlier carries greater interpretive priority under this
    perspective than one listed later.
 PI-5 Perspective explanation: {PI5_EXPLANATION}
+LV-1 Lens vocabulary carriage: {LV1_VOCABULARIES}
+LV-2 Lens conditioning carriage: {LV2_CONDITIONINGS}
 
 You reason from within the declared perspective: prioritise the evidence
 and interpretive posture of that perspective, keep its truth model
@@ -195,6 +197,57 @@ matching the evidential posture of the assertion, never a confidence
 value and never a family outside this list; omit the field when none
 applies.
 Declared confidence families: {FAMILIES}`
+
+// llmMultiPerspectiveBlock is the appended MPV-RL-1 multi-perspective
+// conditioning block (AUTHORITY-ECOS-F-16-MPV-RL-1): the declared perspective
+// set (MPV-1), its declared conflict strategy (MPV-2) and the attribution
+// posture (MPV-3) as actual generation inputs, plus PI-2..PI-4, the
+// one-formation instruction and the mandatory-sections paragraph (duplicated
+// verbatim from llmConditioningBlock — WS-D-UR-01 §3 applies to every
+// posture). It is appended only to multi-perspective prompts — an
+// unconditioned prompt is byte-identical to every recorded run and a
+// single-perspective prompt renders the PC-02 block unchanged.
+const llmMultiPerspectiveBlock = `
+Multi-perspective conditioning (MPV-RL-1 §3-§5 — generation inputs, not
+lineage metadata):
+
+MPV-1 Declared perspective set: {MPV_SET}
+MPV-2 Declared conflict strategy: {MPV_STRATEGY}
+MPV-3 Attribution: for each finding, proposed assertion or proposed
+   relationship you produce, disclose which declared perspective(s) its
+   reasoning follows, resolved under the declared conflict strategy —
+   contributions remain attributable and conflicts remain visible.
+PI-2 Lens chain: {MPV_LENSES}
+PI-3 Question being resolved: {MPV_QUESTION}
+PI-4 Evidence prioritisation: the admitted references above are listed in
+   the declared prioritisation order for the declared perspective set (the
+   union of the members' declared priorities, in declared member order); a
+   reference listed earlier carries greater interpretive priority than one
+   listed later.
+
+You produce ONE understanding formation from within the declared
+perspective set: every declared perspective conditions this formation
+simultaneously — never silently collapse, reconcile or drop a declared
+perspective, and never let one perspective's truth model silently override
+another's. Where declared perspectives conflict, resolve only under the
+declared conflict strategy and keep the conflict visible in EXPLANATION —
+never reconcile it away.
+The SUMMARY and REASONING TRACE sections are mandatory provider content
+(WS-D-UR-01 §3): SUMMARY must contain at least one paragraph interpreting
+the admitted estate against the interpretive aim, and REASONING TRACE
+must contain at least one step of your interpretation, however brief.
+An empty summary or an empty reasoning trace is an invalid document and
+is refused. The omission rule above applies to findings, proposed
+assertions and proposed relationships only — it never licenses an empty
+SUMMARY, REASONING TRACE or EXPLANATION: when you propose nothing, those
+sections must still interpret the estate and disclose why nothing was
+proposed.
+These mandatory sections are carried in specific JSON fields: the SUMMARY
+text is the value of the top-level JSON field summary — never relocated
+into explanation or any other field — and the REASONING TRACE steps are
+the array reasoning_trace. A document whose summary field is an empty
+string is refused even when SUMMARY text appears inside explanation.
+{FAMILY_INSTRUCTION}`
 
 // llmProvider is the live single-shot capture-and-pin provider of the S5
 // real-provider leg. One instance per harness run; Execute performs exactly
@@ -420,9 +473,9 @@ type llmWireOutput struct {
 // block (PI-1..PI-5). An unconditioned request renders byte-identically to
 // every recorded run.
 func (p *llmProvider) renderPrompt(req generation.ProviderRequest) (string, error) {
-	if req.Conditioning != nil && req.Conditioning.DeclaredPerspective == "" {
+	if req.Conditioning != nil && req.Conditioning.DeclaredPerspective == "" && len(req.Conditioning.PerspectiveSet) == 0 {
 		return "", store.ET1("lrv-llm-provider", "", "Conditioning",
-			"a present conditioning bundle declares no perspective — conditioning without a declared perspective is refused, never defaulted (PC-02 EXECUTION-01 §4)")
+			"a present conditioning bundle declares neither a perspective nor a perspective set — conditioning without a declared perspective or perspective set is refused, never defaulted (PC-02 EXECUTION-01 §4; MPV-RL-1 §5)")
 	}
 	cond := req.Conditioning
 	// PI-4: the admitted list renders in declared prioritisation order when
@@ -478,7 +531,17 @@ func (p *llmProvider) renderPrompt(req generation.ProviderRequest) (string, erro
 	for _, r := range replacements {
 		prompt = strings.ReplaceAll(prompt, r[0], r[1])
 	}
-	if cond == nil || cond.DeclaredPerspective == "" {
+	if cond == nil {
+		return p.withSalt(prompt), nil
+	}
+	if cond.MixedPosture() {
+		return "", store.ET1("lrv-llm-provider", "", "Conditioning",
+			"the conditioning bundle combines a declared single perspective with a declared perspective set — the mixed posture is refused, never composed implicitly; a formation is either single-perspective (PC-02) or multi-perspective (MPV-RL-1), never both (MPV-RL-1 §5)")
+	}
+	if cond.MultiPerspective() {
+		return p.withSalt(prompt + p.renderMultiPerspectiveBlock(cond)), nil
+	}
+	if cond.DeclaredPerspective == "" {
 		return p.withSalt(prompt), nil
 	}
 	// — PC-02 conditioning block (PI-1..PI-5): appended only to conditioned
@@ -491,6 +554,55 @@ func (p *llmProvider) renderPrompt(req generation.ProviderRequest) (string, erro
 	if strings.TrimSpace(explanation) == "" {
 		explanation = "(none declared — disclosed absence, never derived)"
 	}
+	familyInstruction := p.familyInstructionFor(cond)
+	// LV-1/LV-2 carriage rendering (RL-2): the declared lens vocabulary and
+	// lens conditioning carriages enter the conditioned prompt as declared
+	// inputs, each as declared or as a disclosed absence — never derived
+	// (LV-LLM-1 closure: the conditioning block renders lens vocabulary).
+	vocabValue := "(none declared — disclosed absence, never derived)"
+	if len(cond.LensVocabularies) > 0 {
+		parts := make([]string, 0, len(cond.LensVocabularies))
+		for _, v := range cond.LensVocabularies {
+			parts = append(parts, v.LensID+" ("+strings.Join(v.Terms, ", ")+")")
+		}
+		vocabValue = strings.Join(parts, "; ")
+	}
+	condValue := "(none declared — disclosed absence, never derived)"
+	if len(cond.LensConditionings) > 0 {
+		parts := make([]string, 0, len(cond.LensConditionings))
+		for _, c := range cond.LensConditionings {
+			concepts := "(none declared)"
+			if len(c.Concepts) > 0 {
+				concepts = strings.Join(c.Concepts, ", ")
+			}
+			parts = append(parts, c.LensID+" (reasoning emphasis: "+c.ReasoningEmphasis+
+				"; domain salience: "+strings.Join(c.DomainSalience, ", ")+
+				"; explanation emphasis: "+strings.Join(c.ExplanationEmphasis, ", ")+
+				"; concepts: "+concepts+")")
+		}
+		condValue = strings.Join(parts, "; ")
+	}
+	block := llmConditioningBlock
+	for _, r := range [][2]string{
+		{"{PI1_PERSPECTIVE}", cond.DeclaredPerspective},
+		{"{PI2_LENSES}", lenses},
+		{"{PI3_QUESTION}", cond.ReasoningQuestion},
+		{"{PI5_EXPLANATION}", explanation},
+		{"{LV1_VOCABULARIES}", vocabValue},
+		{"{LV2_CONDITIONINGS}", condValue},
+		{"{FAMILY_INSTRUCTION}", familyInstruction},
+	} {
+		block = strings.ReplaceAll(block, r[0], r[1])
+	}
+	return p.withSalt(prompt + block), nil
+}
+
+// familyInstructionFor renders the confidence-family instruction for a
+// conditioning bundle: the declared families, deduplicated and sorted, or the
+// disclosed absence when none are declared (ADDENDUM-02 §6). Shared by the
+// single-perspective (PC-02) and multi-perspective (MPV-RL-1) blocks — the
+// rendering is identical in both postures.
+func (p *llmProvider) familyInstructionFor(cond *generation.Conditioning) string {
 	families := make([]string, 0, len(cond.ConfidenceFamilies))
 	seenFamilies := make(map[string]bool, len(cond.ConfidenceFamilies))
 	for _, f := range cond.ConfidenceFamilies {
@@ -500,23 +612,48 @@ func (p *llmProvider) renderPrompt(req generation.ProviderRequest) (string, erro
 		}
 	}
 	sort.Strings(families)
-	familyInstruction := ""
 	if len(families) > 0 {
-		familyInstruction = strings.ReplaceAll(llmFamilyInstruction, "{FAMILIES}", strings.Join(families, ", "))
-	} else {
-		familyInstruction = "\nNo confidence families are declared for this execution: never declare a confidence_family field."
+		return strings.ReplaceAll(llmFamilyInstruction, "{FAMILIES}", strings.Join(families, ", "))
 	}
-	block := llmConditioningBlock
+	return "\nNo confidence families are declared for this execution: never declare a confidence_family field."
+}
+
+// renderMultiPerspectiveBlock renders the MPV-RL-1 multi-perspective
+// conditioning block over the declared perspective set: the set rendered in
+// declared member order (identical to the MPV-1 trace carriage), the declared
+// conflict strategy posture, the lens chain and reasoning question (PI-2/PI-3)
+// and the confidence-family instruction. The block is appended only to
+// multi-perspective prompts — a single-perspective prompt renders the PC-02
+// block unchanged and an unconditioned prompt remains byte-identical to every
+// recorded run.
+func (p *llmProvider) renderMultiPerspectiveBlock(cond *generation.Conditioning) string {
+	setParts := make([]string, 0, len(cond.PerspectiveSet))
+	for _, m := range cond.PerspectiveSet {
+		weight := "no declared weight"
+		if m.Weight > 0 {
+			weight = "weight " + strconv.FormatFloat(m.Weight, 'f', -1, 64)
+		}
+		explanation := m.Explanation
+		if strings.TrimSpace(explanation) == "" {
+			explanation = "no declared explanation"
+		}
+		setParts = append(setParts, m.Name+" ("+weight+"; explanation: "+explanation+")")
+	}
+	lenses := "(empty chain)"
+	if len(cond.LensChain) > 0 {
+		lenses = strings.Join(cond.LensChain, ", ")
+	}
+	block := llmMultiPerspectiveBlock
 	for _, r := range [][2]string{
-		{"{PI1_PERSPECTIVE}", cond.DeclaredPerspective},
-		{"{PI2_LENSES}", lenses},
-		{"{PI3_QUESTION}", cond.ReasoningQuestion},
-		{"{PI5_EXPLANATION}", explanation},
-		{"{FAMILY_INSTRUCTION}", familyInstruction},
+		{"{MPV_SET}", strings.Join(setParts, "; ")},
+		{"{MPV_STRATEGY}", cond.ConflictStrategy + " (" + generation.ConflictStrategyPosture(cond.ConflictStrategy) + ")"},
+		{"{MPV_LENSES}", lenses},
+		{"{MPV_QUESTION}", cond.ReasoningQuestion},
+		{"{FAMILY_INSTRUCTION}", p.familyInstructionFor(cond)},
 	} {
 		block = strings.ReplaceAll(block, r[0], r[1])
 	}
-	return p.withSalt(prompt + block), nil
+	return block
 }
 
 // withSalt appends the declared execution-salt metadata line (POSTURE-REVIEW-01

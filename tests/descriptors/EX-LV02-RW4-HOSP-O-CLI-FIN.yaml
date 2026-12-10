@@ -1,0 +1,78 @@
+# EX-LV02-RW4-HOSP-O-CLI-FIN — LENS-VALIDATION-02 — real-world ordering + composition arm.
+# ECOS-F:16 LRV2, governed by AUTHORITY-ECOS-F-16-LRV2-LENS-VALIDATION-02
+# (+ COVERAGE-MATRIX-01 + ADDENDUM-01). Live E4 arm of record.
+# Ordering + composition column of the real-world lens coverage matrix; parent corpus EX-LLV4-HOSP-CLI (RL2-P4, byte-identical).
+#
+# Schema of record: LRV-H1-A1-D1 schema v1.
+id: EX-LV02-RW4-HOSP-O-CLI-FIN
+schema_version: 1
+title: What Is A Hospital? (Clinical → Financial Arm)
+domain: knowledge
+category: lens-coverage
+purpose: >
+      Real-world ordering + composition arm of the LENS-VALIDATION-02 corpus over the
+      accepted canonical subject corpus of record (a hospital;
+      RL2-P4 live corpus reused byte-identically — same declared records,
+      perspective, binding and question; the RL2-D5 live single-lens
+      journals stand as the parent comparators): Clinical → Financial (LEN-R6 mandated ordering pair, forward order; doubles as the Hospital composition arm).
+questions:
+  - What does the declared estate establish about a hospital as a subject of understanding?
+perspectives:
+  - lens-observer
+lenses:
+  - lens-clinical
+  - lens-financial
+evidence:
+  - id: HOSP-TREATMENT-DIAGNOSIS-OUTCOME-01
+    source: clinical record
+    confidence_family: Observed
+    content: >
+      Clinical record: the hospital exists for treatment and care; diagnosis
+      precedes treatment, and outcomes measure the care delivered along safe
+      clinical pathways.
+  - id: HOSP-COST-EFFICIENCY-BUDGET-01
+    source: financial record
+    confidence_family: Measured
+    content: >
+      Financial record: the hospital operates under a budget; cost, efficiency
+      and utilisation of capacity are governed by its funding.
+  - id: HOSP-AUTHORITY-REGULATION-REVIEW-01
+    source: governance record
+    confidence_family: Professional-Consensus
+    content: >
+      Governance record: the hospital operates under regulation and
+      accountable authority; stewardship, approval and review govern clinical
+      decisions, and challenge is recorded with preserved lineage.
+  - id: HOSP-EXPERIENCE-TRUST-DIGNITY-01
+    source: patient record
+    confidence_family: Testimonial
+    content: >
+      Patient record: the hospital is experienced through the patient; trust,
+      dignity and access shape the patient's experience, and the patient's
+      sense of safety is part of that experience.
+  - id: NEUTRAL-POSTURE-01
+    source: reference record
+    confidence_family: Testimonial
+    content: >
+      Reference record: this record declares no special classification; it
+      exists so that the declared posture of every lens toward an unmatched
+      item remains visible rather than silent.
+expected:
+  contradictions_visible: false
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: knowledge
+secondary_domain: governance
+risk_class: medium
+validation_class: golden
+perspective_bindings:
+  lens-observer:
+    explanation: >
+      The lens-observer perspective holds no truth model of its own: it
+      observes the declared estate exactly as admitted, carries every record
+      in declared order and records what the declared lens causes it to
+      notice. It asserts no identity, no cause and no reconciliation; the
+      divergence between lens executions over this identical corpus is the
+      demonstration of record, not a defect to be resolved.
+    evidence: [HOSP-TREATMENT-DIAGNOSIS-OUTCOME-01, HOSP-COST-EFFICIENCY-BUDGET-01, HOSP-AUTHORITY-REGULATION-REVIEW-01, HOSP-EXPERIENCE-TRUST-DIGNITY-01, NEUTRAL-POSTURE-01]
+

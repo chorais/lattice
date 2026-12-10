@@ -1,0 +1,96 @@
+# OUV5-R2 REC-5 Governance Recovery Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-5
+# (Governance Event, Recovery Decision, Steward, Authority Reference)
+# Write-once. Never edited after creation.
+governance_recovery_identifier: OUV5-R2-REC5-01
+scenario: OUV5-R2 Knowledge Mutation Failure
+run: LRV2/OUV-5/run-01
+governance_event: >
+  Two invalid knowledge mutation attempts against a long-lived persistent
+  estate were refused by the estate's own governance surfaces (register
+  closed-set trigger gate; Stage-1 realised-population content-free denial),
+  a lawful recovery mutation was then admitted through the same governed
+  surface, and a duplicate re-execution was refused at the write-once
+  admission gate. Every transition is governed and attributed; no mutation
+  entered or altered the estate outside governance.
+governance_events_chain:
+  - event: Execution gate of record written before execution
+      (execution-gate-r2.yaml — five gates: scenario definition, inputs of
+      record, implementation references, acceptance mapping, evidence
+      location; no descriptor and no provider declared explicitly)
+    time: before 2026-12-09T23:20:41Z
+  - event: Seed set persisted into the continuous estate via governed
+      persist surface (five transcripts, exit 0 each); seed manifest
+      captured
+    time: 2026-12-09T23:20:41Z (seed complete) / 2026-12-09T23:20:46Z
+      (manifest capture)
+  - event: Attempt-01 invalid trigger refused at the register closed-set
+      gate (ET-1 foundation-request [E-ENUM-MEMBERSHIP]; ADR-0132 D-4;
+      INV-8) — governance refused the mutation, estate unchanged
+    time: 2026-12-09T23:20:46Z
+  - event: Attempt-02 unrealised candidate denied by the Stage-1
+      realised-population gate (content-free denial, ADR-0126 posture;
+      enumerated 1 / matched 0) — governance denied the mutation with a
+      governed outcome document, estate unchanged
+    time: 2026-12-09T23:20:50Z
+  - event: Recovery decision taken — re-issue a fully valid re-evaluation
+      request through the same foundation surface (RP-4 lawful governed
+      path; no hand edit, no silent repair)
+    time: before 2026-12-09T23:20:51Z
+  - event: Attempt-03 governed recovery admitted — FD trigger-event record
+      FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS/
+      fd-reeval-trigger-ouv5r2-001 persisted with round-trip verification;
+      provenance register revision 18; authority posture "Engines Propose,
+      Governance Decides; Assessment Never Grants" (ECOS-F:7 charter
+      D-2/D-7); trust TR-EVAL-AT-USE (ADR-0134 D-4, resolved None);
+      visibility VIS-EVAL-AT-ACCESS (ADR-0133 D-3, gated true / denied
+      false); linkage determination 1 (fb-governance-records-ouv5r2-001,
+      decision accepted); transition drift false
+    time: 2026-12-09T23:20:51Z
+  - event: Attempt-04 byte-identical duplicate re-execution refused at
+      persist (ET-1 record already exists; IA-01 no silent overwrite) —
+      write-once history-preservation enforced as machine behaviour; final
+      manifest captured
+    time: 2026-12-09T23:20:56Z
+recovery_decision: >
+  Recover by lawful governed re-execution: the invalid attempts were never
+  "fixed" — a distinct, fully valid request (foundation-ouv5r2-a03,
+  trigger Governance Initiation within the register-declared closed set,
+  realised candidate ff-evolution-candidate-ouv5r2-001) entered through
+  the identical foundation surface and was admitted under the identical
+  governance posture. No hand edit, no silent repair, no evidence
+  modification (RP-4). The refused attempts and their estates are retained
+  verbatim (RP-5 posture: the pre-mutation and post-mutation states are
+  preserved as separate manifest evidence objects).
+steward: LRV2 executor (T16-W2) under ECOS Authority direction
+authority_references:
+  - AUTHORITY-ECOS-F-16-LRV2-COMMISSION-01 (P2 directive; evidence rules;
+    execution gates; write-once evidence model)
+  - AUTHORITY-ECOS-F-16-LRV2-OUV-2-01 (knowledge evolution authorisation;
+    evolution gates §7: evolution record, lineage record, governance
+    attribution, timestamped history) and ADDENDUM-01 (stop conditions
+    SC-1..SC-5 — all reviewed, none triggered)
+  - AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 (scenario authorisation; recovery
+    classification; recovery evidence capture) and ADDENDUM-02 (REC-1..5
+    schema; event classes; OUV5-RM1; stop conditions OUV5-S1..S6;
+    recovery protocol RP-1..RP-6)
+  - AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-RUN-01-EXECUTION-PLAN (fixed order —
+    R1 complete and evidenced before R2 began; OUV5-R2 objective and
+    evidence questions of record)
+  - ADR-0126 (content-free denial posture); ADR-0132 D-4 / INV-8
+    (register-declared closed trigger set); ADR-0133 D-3
+    (VIS-EVAL-AT-ACCESS); ADR-0134 D-4 (TR-EVAL-AT-USE); ECOS-F:7:3
+    S-4/S-5 (RE-EVALUATION-TRIGGER discipline); IA-01 (no silent
+    overwrite)
+  - Tranche-15 accepted foundations (evolution closed-set governance;
+    write-once / no-rewrite discipline; evidence lineage)
+governance_attribution_preserved: true
+notes: >
+  Governance remained visible at every transition: each refusal is
+  attributable to a named gate and accepted ADR posture, the recovery
+  mutation carries full provenance (register revision, authority posture,
+  trust, visibility, linkage determination), and the duplicate refusal
+  demonstrates the write-once discipline as runtime behaviour rather than
+  assertion. OUV5-S3 (governance attribution lost) and OUV-2 addendum SC-3
+  (governance bypass) NOT TRIGGERED. TD-LRV2-5 exposure (0 governance
+  bypasses) supported by this evidence.

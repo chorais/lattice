@@ -1,0 +1,77 @@
+# OUV5-R4 PF-3 Replay Records (run-01)
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-03 §3 PF-3
+# Executor record, write-once.
+schema: lrv2.ouv5.r4.pf3/v1
+scenario: OUV5-R4 Provider Failure
+run: LRV2/OUV-5/run-01
+replay_posture: >
+  Declared salts pin attempt 1 of each leg for byte-exact replay at
+  temperature 0 (POSTURE-REVIEW-01 PR-4); recovery attempts mint fresh
+  recorded salts; the sampler is frozen at temperature 0 throughout.
+  Replay capability is recorded from the salt posture, the journal digest
+  surfaces and the scratch/operational comparability datapoints below. No
+  leg was re-executed into the evidence tree after the run (the gate leg
+  plan of record contains exactly five legs; write-once discipline).
+replay_records:
+  - replay-identifier: PF3-R4-REPLAY-01-TRANSPORT-REFUSAL-DETERMINISM
+    failure-identifier: PF1-R4-A01-TRANSPORT / PF1-R4-A04P-TRANSPORT
+    replay-result: >
+      Transport refusal byte-identical across two independent legs (a01
+      and a04-primary): both ET-1 refusals carry the identical message
+      "provider endpoint unreachable: Post \"http://192.168.68.86:1/api/
+      chat\": dial tcp 192.168.68.86:1: i/o timeout" with identical
+      capture sets (prompt.txt, request.json, transport-error.json) and
+      identical exit posture (1, stderr sole surface, no journal)
+    replay-classification: deterministic refusal surface — the failure
+      classification and refusal text are machine-reproducible inputs to
+      replay; the refusal does not depend on sampler state
+  - replay-identifier: PF3-R4-REPLAY-02-COMPLETION-SCRATCH-COMPARABILITY
+    failure-identifier: PF1-R4-A02-COMPLETION
+    replay-result: >
+      comparability with the scratch rehearsal (SR-1, /tmp/lrv2-ouv5-r4-
+      scratch/, referenced by digest identity in scratch-verification.yaml):
+      done_reason "length" identical, eval_count 32 identical, refusal
+      class and refusal text identical. ONE observed variance: prompt_
+      eval_count 2430 (operational) vs 2432 (scratch) — a provider-side
+      tokenizer/evaluation statistic reported by the serving stack; it is
+      not pinned by the execution salt (which pins the sampler, not
+      server-side evaluation accounting) and does not affect the completion
+      gate outcome. Recorded as an operational observation (IC-class),
+      explained, not normalised — no stop condition
+    replay-classification: failure classification deterministic;
+      completion posture reproducible; the variance is explained and
+      attributable to the provider serving stack, not to machinery drift
+  - replay-identifier: PF3-R4-REPLAY-03-FIDELITY-CHAIN-SHAPE-COMPARABILITY
+    failure-identifier: a03 gate-refused chain (in-run recovery events)
+    replay-result: >
+      chain SHAPE identical to the scratch rehearsal and to the in-family
+      OUV-3 run-01 Provider A precedent (gate-refused x2 -> accepted-with-
+      disclosed-defects, max-attempts 3); per-attempt fidelity COUNTS are
+      legitimately different (attempt 1 Substituted=3/Elided=2/Fringe=1,
+      attempt 2 Substituted=2/Elided=3/Fringe=1, attempt 3 Substituted=3/
+      Elided=3) because each attempt is pinned by a distinct salt — the
+      declared operational salt lrv2-ouv5-r4-a03 differs from the scratch
+      salt lrv2-ouv5-r4-s-a03, so attempt-1 outputs are different pinned
+      generations by design, not drift
+    replay-classification: >
+      byte-exact replay of attempt 1 is available at any time by
+      re-declaring the recorded salt at temperature 0; the chain-shape
+      determinism of the recovery loop (gate-refused attempts recorded and
+      retried within the bound; first gate-passing attempt accepted) is
+      demonstrated across two independent operational-family executions
+  - replay-identifier: PF3-R4-REPLAY-04-JOURNAL-DIGESTS
+    failure-identifier: a03-fidelity and a04-substitution/recovery journals
+    replay-result: >
+      both journals carry self-declared digests of record (a03:
+      5fb59e01c41c5af4fd0e9a5b4d08c4d7069a45f026fb5a556e15bfe9b5c4156d;
+      a04-recovery: 85a22c16e68258d1d05dc4ac7cf8638777cdc72e6325d660ca43ae
+      1b0c3b9eec) and file-byte sha256 (a03:
+      17c1b9eff338571b22decc7d079f9272050a8d877978c952d019b2f3a23aca34;
+      a04-recovery: 1cb6fdffefe6a8d63b8e75c7bea8c88e9e3a87544aa94eaafc74a5
+      c66fbe0e0a); both digest kinds are recorded per the established
+      self-declared-vs-file-byte distinction
+    replay-classification: journals are digest-pinned replay anchors for
+      the Provider Recovery surfaces
+replay_summary:
+  replayable-recovery-events: 2 of 2 (CANDIDATE — TD-LRV2-33 posture)
+  unexplained-replay-outcomes: 0

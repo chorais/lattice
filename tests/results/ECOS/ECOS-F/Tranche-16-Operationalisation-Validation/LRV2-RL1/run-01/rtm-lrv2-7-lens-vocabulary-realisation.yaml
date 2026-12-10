@@ -1,0 +1,47 @@
+# RTM-LRV2-7 Lens Vocabulary Realisation — materialisation ledger (run-01)
+# Commission: AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-01-RL1 §4 (Traceability
+# Requirements): "Every lens capability shall trace Lens Design → Implementation
+# → Scenario → Evidence and be added to RTM, CEM, LRV2-D9."
+# Materialisation approach: follows the RTM-LRV2-5 precedent (session-log §31) —
+# a NEW append-only write-once file; the authority-accepted master lineage estate
+# lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/
+# LRV2/rtm-lrv2-operational-lineage.yaml and RTM-LRV2-1..6 are NOT touched.
+# A pointer row is added to LRV2-D9 at crosswalk-update time (chorais
+# .fugue/work/tranche-candidates/ECOS-F-16/LRV2/LRV2-D9-operational-realisation-crosswalk.md).
+# Written DURING RL-1 execution (not retroactively). Executor observations are
+# CANDIDATE of record pending Authority ratification; never self-ACCEPTED.
+entries:
+  - id: RTM-LRV2-7
+    scenario: LV-1 Lens Vocabulary Realisation (RL-1 scope: vocabulary only — composition/ordering/stacking remain RL-2/RL-3 concerns)
+    source: AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-01-RL1 (§2 Scope; §8 Vocabulary Requirement; §9 Differential Validation Requirement; §10 AC-RL-1..7); AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-01-ADDENDUM-01 (§2 Runtime Placement Review; §6 Non-LRV Validation; §7 Operational Surface Test; §8 AC-RL-8..14); AUTHORITY-ECOS-F-16-LRV2-LENS-VALIDATION-01 (execution-plane coverage finding); AUTHORITY-ECOS-F-16-LRV2-SEQUENCING-DETERMINATION-01 (Lens Realisation before LRV2 assessment resumption)
+    tranche15-foundations: Lens Chain + Interpretive Eligibility Set (RS-5/RS-6, CEM-D1 B4); Perspective Conditioning (PC-02 — structural pattern mirrored for lenses); Replay Doctrine (all replay entries Original==Replay); Evidence Lineage (write-once journals; D-L3 amendment pre-run under RB-2 gate)
+    implementation:
+      - lattice/internal/lens/vocabulary.go (LensVocabulary type; lens.Load; ResolveVocabulary — runtime owner of lens vocabulary semantics)
+      - lattice/internal/generation/provider.go:111-122 (Conditioning.LensVocabularies — LV-1 carriage field)
+      - lattice/internal/generation/echo.go:202-235 (LV-1 carriage trace line; gated inside len(cond.LensVocabularies) > 0 so recorded postures are untouched by construction) and echo.go:270-290 (lensVocabularyNotices — matched notice "lens-id:term|term" vs absence disclosure; notice basis = compound reference class/identifier + selection explanation, both disclosed verbatim — AC-RL-7 preserved; D-L3 amendment provenance recorded)
+      - lattice/cmd/lrv/main.go (harness -lenses flag; lensVocabularyTerms declaration table — record declaration only, semantics not trapped in harness; FA-LENS record persistence with Vocabulary sections)
+      - lattice/cmd/lattice/understand.go (operational command surface: -lenses flag; lens.Load + lens.Execute/Synthesise (RS-5/RS-6); ResolveVocabulary → Conditioning; no lens semantics defined here)
+      - tests: lattice/internal/lens/vocabulary_test.go; lattice/internal/generation/lens_vocab_test.go (incl. TestLV1_VocabularyNoticeMatchesDeclaredReference — matched+absent must cover all findings)
+    operational-scenario: >
+      LV-1 four-arm vocabulary differential (RL1-D4): identical corpus/perspective/question,
+      single operative delta = lens chain — No Lens / lens-governance / lens-operational /
+      lens-preservation; plus RL1-O1 operational-surface four-arm run through cmd/lattice
+      understand against a shared estate (ADDENDUM-01 §6/§7 non-LRV validation).
+    evidence-pack: >
+      lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2-RL1/run-01/
+      — lv1-d4-differential/ (four descriptors + four journals + differential-analysis.yaml);
+      rl1-o1/ (estate/ with persisted FA-PERSPECTIVE + three FA-LENS Vocabulary-bearing records;
+      estate-craft-journal.yaml; understand-{nolens,governance,operational,preservation}.txt;
+      operational-surface-analysis.yaml)
+    key-evidence: >
+      RL1-D4 — all ten post-Lens stage digests differ across all four arms; replay entries all
+      Original==Replay; vocabulary-carriage divergence Result→Proposal→Candidate→Governance;
+      Working Set/Weighted Eval deltas attributed to perspective-record naming (disclosed,
+      internal/perspective/workingset.go:463-474), item composition identical.
+      RL1-O1 — Goal/Strategy/Working-Set digests IDENTICAL across arms (perspective record
+      held byte-identical), Result+Document digests differ per arm (purely lens-attributable);
+      notices in findings and proposals with absence disclosure; estate craft journal digest
+      0ea1f38a1954b48af5dc4a6b1fb6b32710a77c9e6674f5faebe45817f8ce8db4.
+    acceptance-criteria: AC-RL-1..AC-RL-14 (executor observation: all OBSERVED, CANDIDATE of record pending Authority ratification — see RL1-D6)
+    thresholds-supported: none numeric declared for RL-1; differential determinism evidenced (echo provider; all replay entries reproduce)
+    status: MATERIALISED (run-01 executed 2026-12-10; evidence filed CANDIDATE; HEAD c071e980)

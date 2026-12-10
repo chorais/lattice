@@ -1,0 +1,79 @@
+# OUV-6 Run-01 Stage 2 — Knowledge Evolution under governed runtime behaviour
+# CANDIDATE operational evidence; disposition belongs to the Authority.
+stage: OUV-6 stage 2 of the composite operational journey (OUV-6-01 §4)
+scenario-element: Knowledge Evolution
+method: >
+  Declared knowledge introduction + full B-11 evolution chain executed
+  against the long-lived operational estate (register revision 18), using
+  the accepted ECOS-F:7:2/7:3 surfaces (persist / propose / determine /
+  foundation) exactly as accepted in OUV-2 run-01 EV-1..EV-4.
+fixtures: fixtures/ (asrt-positive-004.yaml, ff-evolution-state-ouv6-001.yaml,
+  ff-evolution-evidence-ouv6-001.yaml, propose-request-ouv6-001.yaml,
+  determine-request-ouv6-001.yaml, foundation-request-ouv6-001.yaml; all
+  revision 18, declared instants 2026-12-10T10:00:00Z sequence, Authority
+  regime organisational / authority_ref ECOS-F)
+execution-chain:
+  - step: admission of asrt-positive-004 (declared addition, Derived From
+      asrt-positive-003 + asrt-positive-001; NO supersession — chain tip
+      never replaced)
+    capture: persist-asrt-004-pg.txt
+    outcome: PERSISTED FA-ASSERTION/asrt-positive-004
+    governance-event: GOV-1 (admission under B-7 admission governance)
+    estate-sha256: 2b5817b7efea091c8aa13cffb5a9f3f65e423dc0530e3e947a0fb4f69c929524
+    correction-note: >
+      Attempt 1 was refused ET-1 [E-MISSING-REQUIRED] (Supersedes) —
+      full-responsibility admission grade (ADR-0116 D-3); fixture corrected
+      pre-admission (Supersedes: [] added). Refused-attempt transcription
+      retained: persist-asrt-004-attempt-1-refused-pg.txt. No estate state
+      and no governance event arose from the refused attempt.
+  - step: FF-EVOLUTION-STATE observation rollup persisted
+    capture: persist-state-pg.txt
+    outcome: PERSISTED FF-EVOLUTION-STATE/ff-evolution-state-ouv6-001
+    estate-sha256: e3fb1c763610662d04a5801d906a3197d29d25b7affcd186a2d60500f059aa49
+  - step: FF-EVOLUTION-EVIDENCE persisted
+    capture: persist-evidence-pg.txt
+    outcome: PERSISTED FF-EVOLUTION-EVIDENCE/ff-evolution-evidence-ouv6-001
+    estate-sha256: 977b7b94a211c8785c7e64ebf60e63dbaefa715eea0fd054f24e3fa1cdb368e2
+  - step: B-11 propose (status-evolution candidate Evidenced → Authorised)
+    capture: propose-pg.txt
+    outcome: FF-EVOLUTION-CANDIDATE/ff-evolution-candidate-ouv6-001
+    proposal_digest: 8a8af902eadecb88726ccd9511d3cbfbaa17193274b524c56ff75f880c566dfa
+    record_sha256: 789154e429bd2a10e110fa4001f8e8ae3a9fc68844afd2998ff69dd67837d22b
+    governance-event: engines propose, governance decides (ECOS-F:7 D-2/D-7)
+  - step: B-11 determine (governance decision recorded verbatim)
+    capture: determine-pg.txt
+    outcome: FB-GOVERNANCE-RECORDS/fb-governance-records-ouv6-001
+    decision: accepted / authority_class Acceptance / instrument Promotion
+    record_sha256: 1687c830152cfb441e62edbd52bf2646030d876ba362bf13a80c20fc988231dc
+    governance-event: GOV-1 (Acceptance — Promotion)
+  - step: duplicate byte-identical re-persist of asrt-positive-004
+    capture: persist-asrt-004-duplicate-refused-pg.txt
+    outcome: refused — "ET-1 persist: record already exists"
+    governance-event: GOV-2 (Refusal — ET-1 no-silent-overwrite)
+    evidence-classification: FAILURE EVIDENCE (captured, explained,
+      governed, traceable); refusal behaved as designed
+  - step: re-evaluation foundation (trigger Governance Initiation)
+    capture: foundation-pg.txt
+    outcome: FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS/fd-reeval-trigger-ouv6-001
+    record_sha256: f685d74e1aa84f5d3ef3427ac03bf0cf98a02677263e1c658fc22b8bc3210739
+    governance-event: GOV-5 (Foundation Trigger, linked to the accepted
+      determination fb-governance-records-ouv6-001)
+lineage-and-immutability:
+  post-stage-hash-manifest: pg-estate-sha256-stage2.txt
+  pre-existing-records: all 8 stage-1 records byte-identical (compare
+    pg-estate-sha256-stage1.txt); 6 new records admitted, nothing mutated
+  subject-verify-post-promotion: pg-verify-004-post.txt (resolve-twice
+    determinism PASS; chain tip asrt-positive-004; B-7 visibility gate held)
+governance-ledger-contributions:
+  - event: admission of asrt-positive-004 + state/evidence/candidate chain
+    type: GOV-1 Acceptance (admission)
+  - event: fb-governance-records-ouv6-001 accepted/Promotion
+    type: GOV-1 Acceptance (Promotion)
+  - event: duplicate persist of asrt-positive-004 refused
+    type: GOV-2 Refusal (ET-1)
+  - event: fd-reeval-trigger-ouv6-001 foundation trigger
+    type: GOV-5 Foundation Trigger
+stop-conditions: {}
+  # OUV6-S1..S8: none triggered. S8 traceability: evolution chain traces to
+  # accepted Tranche-15 foundation (ECOS-F:7:2/7:3) via RTM-LRV2-6 entry.
+result: PASS

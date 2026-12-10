@@ -1,0 +1,20 @@
+provenance-extension-comparison-note
+
+Comparison: exported artefact (xp-r3-export, origin serialisation) vs
+receiver record (receiver-s2-fs, receiver serialisation).
+
+Substantive content differences: EXACTLY the four KEM §10 extend-never-replace
+provenance fields added to the Authority block, nothing removed or rewritten:
+  + exchange_agreement: lrv2-ouv5-r3-agreement-s1-to-s2
+  + exchange_record: XCHG-001
+  + lineage_continuation: 8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817
+    (= origin digest of record = fixture sha256 of record)
+  + origin_steward: steward-s1
+
+Non-substantive difference: the receiver re-serialises the record envelope at
+4-space indent (estate canonical form) vs the 2-space exchange-point form;
+all values other than the four added Authority fields are byte-identical in
+content. The receiver artefact sha256 (517836a19533b7d13bb9fc0e1425ffe2b14fe6d4
+c8435416df71d25d023fedea) therefore differs from the origin artefact sha256
+(8c155f4c...) by provenance extension and serialisation form ONLY — this is
+the expected extend-never-replace behaviour, not mutation of received content.

@@ -1,0 +1,95 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Clinical record: the hospital exists for treatment and care; diagnosis precedes treatment, and outcomes measure the care delivered along safe clinical pathways.",
+      "reference": {
+        "identifier": "asrt-lrv-hosp-treatment-diagnosis-outcome-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Financial record: the hospital operates under a budget; cost, efficiency and utilisation of capacity are governed by its funding.",
+      "reference": {
+        "identifier": "asrt-lrv-hosp-cost-efficiency-budget-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Governance record: the hospital operates under regulation and accountable authority; stewardship, approval and review govern clinical decisions, and challenge is recorded with preserved lineage.",
+      "reference": {
+        "identifier": "asrt-lrv-hosp-authority-regulation-review-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Patient record: the hospital is experienced through the patient; trust, dignity and access shape the patient's experience, and the patient's sense of safety is part of that experience.",
+      "reference": {
+        "identifier": "asrt-lrv-hosp-experience-trust-dignity-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "Reference record: this record declares no special classification; it exists so that the declared posture of every lens toward an unmatched item remains visible rather than silent.",
+      "reference": {
+        "identifier": "asrt-lrv-neutral-posture-01",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation focused on the hospital as a clinical entity, prioritizing the sequence of diagnosis, treatment, and outcome as the primary mode of existence. The financial and governance records were noted as structural constraints, while the patient experience was interpreted through the lens of safety and trust. No assertions were omitted due to lack of evidence, but the clinical lens naturally prioritizes the first record over the others.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "The hospital's primary function is defined by a clinical pathway of diagnosis, treatment, and outcome."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "The hospital exists to deliver care through safe clinical pathways.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Measured"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        3
+      ],
+      "ordinal": 1,
+      "statement": "Patient safety is a core component of the hospital's experience.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Observed"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 3,
+      "ordinal": 0,
+      "statement": "Patient safety supports the clinical pathway of care.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary clinical objective from the first record.",
+    "Analyze the sequence of diagnosis preceding treatment.",
+    "Evaluate the role of outcomes in measuring care.",
+    "Observe the governance and financial constraints as secondary to the clinical lens.",
+    "Integrate the patient's sense of safety as a qualitative measure of the clinical pathway."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The hospital is established as a clinical subject defined by a structured pathway where diagnosis precedes treatment and outcomes serve as the metric for care delivered within safe boundaries. Under the lens-clinical perspective, the hospital's identity is primarily rooted in its functional role in treatment and the preservation of patient safety, while its financial and governance structures provide the regulatory framework for these clinical actions."
+}

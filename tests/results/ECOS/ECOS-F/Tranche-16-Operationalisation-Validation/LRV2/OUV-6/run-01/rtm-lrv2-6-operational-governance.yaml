@@ -1,0 +1,87 @@
+# RTM-LRV2-6 Governed Runtime Behaviour — materialisation ledger (run-01)
+# Materialisation-approach decision of record (session-log §31 pattern,
+# inherited from RTM-LRV2-1..5): this file is a NEW append-only write-once
+# file, one entry per OUV-6 composite-journey stage, written as each stage
+# completes (DURING execution, not retroactively). The authority-accepted
+# master lineage estate
+# lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/
+# LRV2/rtm-lrv2-operational-lineage.yaml is NOT touched by this file; a
+# pointer entry is added to LRV2-D9 at crosswalk-update time.
+entries:
+  - id: RTM-LRV2-6
+    scenario: OUV-6 Stage 1 Persistent State (composite journey opening)
+    source: WSF-D5 Operational Governance Model; WSF-D4 Stewardship & Continuity Model (AC-LRV2-21/AC-LRV2-22 attribution path)
+    tranche15-foundations: persistent estate foundations (OUV-1); Evidence Lineage; register revision 18 authority posture
+    implementation:
+      - lattice/cmd/lattice (status/enumerate/lookup/verify/trace read surfaces over the long-lived postgres estate)
+      - lattice/internal/store (postgres storage provider of record; sha256(document) estate manifests)
+    operational-scenario: OUV-6 Stage 1 (register read at rev 18; 8 active register records; 12 pre-journey enumerations; lookup disclosure of record; verify PASS on chain tip 003; trace proving 004 not-yet-realised; full estate sha256 manifest byte-identical to the OUV-2 mutation-audit table)
+    evidence-pack: lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-6/run-01/stage-1-persistent-state/
+    key-evidence: stage-1-record.yaml; pg-status.txt; pg-estate-sha256-stage1.txt; pg-verify-003.txt; pg-trace-asrt-004-pre-persist.txt; pre-pg-enumerate-*.txt (12 classes); pg-lookup-asrt.txt
+    acceptance-criteria: AC-LRV2-81..AC-LRV2-95 exposure (governance visibility of the standing estate; stewardship continuity baseline)
+    thresholds-supported: TD-LRV2-36 exposure (transitions attributable from the pre-journey baseline), TD-LRV2-40 (0 lineage-free transitions at baseline) — CANDIDATE of record
+    status: MATERIALISED (run-01 stage 1 executed 2026-12-10; evidence filed CANDIDATE)
+  - id: RTM-LRV2-6
+    scenario: OUV-6 Stage 2 Knowledge Evolution
+    source: WSF-D5 Operational Governance Model; WSF-D3 Knowledge Evolution Model (AC-LRV2-21/AC-LRV2-22 attribution path)
+    tranche15-foundations: evolution closed-set governance (ADR-0132 D-4/INV-8); B-11 evolution chain; FD re-evaluation trigger discipline (ECOS-F:7:3); write-once admission (IA-01)
+    implementation:
+      - lattice/cmd/lattice persist/propose/determine/foundation (accepted ECOS-F:7:2/7:3 surfaces over postgres)
+      - lattice/internal/store/admission (ET-1 fail-closed write-once admission)
+    operational-scenario: OUV-6 Stage 2 (six-fixture chain: asrt-positive-004 admitted GOV-1; duplicate persist refused GOV-2 (ET-1 record already exists); FF-EVOLUTION-STATE/EVIDENCE persisted; propose -> FF-EVOLUTION-CANDIDATE; determine -> FB-GOVERNANCE-RECORDS accepted/Acceptance/Promotion (GOV-1); foundation -> FD re-eval trigger (GOV-5))
+    evidence-pack: lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-6/run-01/stage-2-knowledge-evolution/
+    key-evidence: stage-2-record.yaml; fixtures/ (6 revision-18 fixtures); persist-asrt-004-pg.txt; persist-asrt-004-attempt-1-refused-pg.txt (transcription); persist-asrt-004-duplicate-refused-pg.txt; pg-estate-sha256-stage2.txt; pg-verify-004-post.txt
+    acceptance-criteria: AC-LRV2-81..AC-LRV2-95 exposure (GOV-1/GOV-2/GOV-5 events captured, classified, attributable, replayable)
+    thresholds-supported: TD-LRV2-36 exposure; TD-LRV2-39 (0 governance bypasses); TD-LRV2-40 (0 lineage-free transitions) — CANDIDATE of record
+    status: MATERIALISED (run-01 stage 2 executed 2026-12-10; evidence filed CANDIDATE)
+  - id: RTM-LRV2-6
+    scenario: OUV-6 Stage 3 Knowledge Exchange
+    source: WSF-D7-OD1 Model-1 Exchange Fabric; WSF-D4 Stewardship & Continuity Model (AC-LRV2-21/AC-LRV2-22 attribution path)
+    tranche15-foundations: KEM §10 extend-never-replace provenance; governance-gated exchange; write-once exchange reports; stewardship attribution (OUV-4 ADDENDUM-02/03)
+    implementation:
+      - lattice/cmd/lattice-exchange (export/import over postgres origin and sqlite receiving estates)
+      - lattice/internal/exchange (integrity digest gate; agreement match; Layer A governance gate; provenance extension; fail-closed collision; FB-GOVERNANCE-RECORDS govrec persistence)
+    operational-scenario: OUV-6 Stage 3 (export 4 artefacts S1->S2; 4 imports accepted 0 refused (GOV-7); tampered leg refused with Authority Class Review / Governing Instrument Challenge (GOV-2/GOV-3/GOV-4); provenance extension proven (4 fields added, nothing rewritten); duplicate re-import refused at write-once report layer)
+    evidence-pack: lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-6/run-01/stage-3-knowledge-exchange/
+    key-evidence: stage-3-record.yaml; manifest-export.yaml; exchange-points/xp-ouv6-s1-to-s2/; govrec-import-XCHG-004-acceptance-s2.txt; govrec-import-XCHG-002-refusal-receiver.txt; provenance-extension-diff-004.txt; import-duplicate-refused-stdout.txt; import-tampered-attempt-1-report-refused.txt (transcription)
+    acceptance-criteria: AC-LRV2-81..AC-LRV2-95 exposure (GOV-7 exchange decisions; stewardship continuity across transfer)
+    thresholds-supported: TD-LRV2-36/38 exposure; TD-LRV2-41 (orphan stewardship transitions = 0) — CANDIDATE of record
+    status: MATERIALISED (run-01 stage 3 executed 2026-12-10; evidence filed CANDIDATE)
+  - id: RTM-LRV2-6
+    scenario: OUV-6 Stage 4 Provider Variance
+    source: WSF-D5 Operational Governance Model; OUV-3-01 Approved Provider Matrix + PV classes (AC-LRV2-21/AC-LRV2-22 attribution path)
+    tranche15-foundations: POSTURE-REVIEW-01 (PR-1 quote-fidelity gate; PR-3 non-normal completion disclosed; PR-4 declared salts; PR-5 bounded attempts); Replay Doctrine; OUV-3 provider variance closed set
+    implementation:
+      - lattice/bin/lrv (frozen clean-room reference instrument, built Dec 9 13:13 — no Go modification during OUV execution, RB-2)
+      - lattice/tests/descriptors/EX-S11-LIVE-1.yaml (descriptor of record, digest a0a4764005348cd5d1f330914999e46f5dca4215c99a5ff1b6a10eb23777d328)
+    operational-scenario: OUV-6 Stage 4 (pv-a01 Provider A live reference: gate-refused x2 -> accepted-with-disclosed-defects attempt 3; pv-b01 Provider B live reference: accepted attempt 1 Fringe=5; pv-a02 declared transport failure: ET-1 Transport, exit 1, no journal, fail-closed; pv-b02 Provider B substitution recovery: accepted attempt 1; variance classified PV-2/PV-G2 (cross-provider and within-provider), PV-4/PV-G4 failure, PV-G5 substitution)
+    evidence-pack: lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-6/run-01/stage-4-provider-variance/
+    key-evidence: stage-4-record.yaml; pv-a01/ (journal self-declared digest bf695f69048993afd18dfa6457665e259d7a2309c943640ec7d64d15efe1a87b, file sha 120c7e14c5eea6182e5f011d456fd2dbd2095d03fecd2ea60ac1b2bca0d65844, leg-identity.yaml); pv-b01/ (digest 8192c9b5177bfe53c647d4cd4d3a68d857b211ee6dbe831de3d0a3f9ac4580bb, file sha d8666062f91dba9c6d176e506c3d7ed7ac1a8dd525c17e9e58671324bf0fdfe8); pv-a02/ (stderr sha ccee3e79d2c6f3beeeda0c02c7c41084c15bff1b2d7ada6f7c14eaf221666699; transport-error.json; no journal); pv-b02/ (digest c3000cda980fdba9a3923154c18d79fa50d90b7e99cfd5e277ca2d9cf8362a81, file sha 7ed4d81bed0d5c56d306ce05f82f94db54e7ec645f0b50f22edb6d02cb54370e, substitution-linkage)
+    acceptance-criteria: AC-LRV2-81..AC-LRV2-95 exposure (provider variance classified and explained; substitution visible; governance outcome equivalence across providers)
+    thresholds-supported: TD-LRV2-42 (100% provider-variance outcomes classified), TD-LRV2-43 (0 unexplained governance drift), TD-LRV2-31/32/35 exposure — CANDIDATE of record
+    status: MATERIALISED (run-01 stage 4 executed 2026-12-10; evidence filed CANDIDATE)
+  - id: RTM-LRV2-6
+    scenario: OUV-6 Stage 5 Recovery
+    source: WSF-D5 Operational Governance Model; WSF-D6 Cross-Service Replay & Recovery Analysis; OUV-5 ADDENDUM-03 provider-failure gate (AC-LRV2-21/AC-LRV2-22 attribution path)
+    tranche15-foundations: Recovery Doctrine (recover only through lawful governed paths; recovery extends history); failure-evidence model; OUV-5 recovery evidence schema (REC-1..REC-5)
+    implementation:
+      - lattice/bin/lrv llm-provider transport surface (ET-1 Transport classification; fail-closed no-journal posture)
+    operational-scenario: OUV-6 Stage 5 (REC-1..REC-5 authored over the pv-a02 -> pv-b02 arc: failure detected 09:54:12Z classified Transport; GOV-6 Recovery Decision — governed provider substitution under OUV-5 ADDENDUM-03 §4 OUV5-R4D and the Approved Provider Matrix; recovery completed 09:54:28Z; replay verified via four machine-verified datapoints)
+    evidence-pack: lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-6/run-01/stage-5-recovery/
+    key-evidence: stage-5-record.yaml; rec-1-recovery-event.yaml; rec-2-failure-evidence.yaml; rec-3-recovery-lineage.yaml; rec-4-replay-verification.yaml; rec-5-governance-recovery.yaml
+    acceptance-criteria: AC-LRV2-81..AC-LRV2-95 exposure (GOV-6 recovery decision captured/attributed/replayable; R4-S1..S6 not triggered)
+    thresholds-supported: TD-LRV2-25..TD-LRV2-35 exposure (recovery captured/replayable/attributed; 0 lineage losses; 0 history rewrites; 0 unexplained outcomes; provider failure classified; substitution visible) — CANDIDATE of record
+    status: MATERIALISED (run-01 stage 5 executed 2026-12-10; evidence filed CANDIDATE)
+  - id: RTM-LRV2-6
+    scenario: OUV-6 Stage 6 Further Evolution
+    source: WSF-D5 Operational Governance Model; WSF-D3 Knowledge Evolution Model (AC-LRV2-21/AC-LRV2-22 attribution path)
+    tranche15-foundations: B-7/B-11 admission governance; write-once admission (IA-01); register revision 18 authority posture
+    implementation:
+      - lattice/cmd/lattice persist (accepted ECOS-F:7:2 surface over postgres)
+      - lattice/cmd/lattice status/enumerate/verify/trace/lookup (post-journey read surfaces)
+    operational-scenario: OUV-6 Stage 6 (asrt-positive-005 admitted post-recovery: PERSISTED, sha 4f7c30ac4c851d6a472f7fcb593e3df88da2197fc6fc5b742d0602df7e25e6ab; VERIFY PASS; TRACE DONE; estate manifest diff vs stage 2 = exactly one new line; all 15 prior records byte-identical; wrong-scheme verify/trace refusals retained as authority-boundary evidence)
+    evidence-pack: lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-6/run-01/stage-6-further-evolution/
+    key-evidence: stage-6-record.yaml; fixtures/asrt-positive-005.yaml; persist-asrt-005-pg.txt; persist-asrt-005-exit-code.txt; pg-status-post.txt; pg-enumerate-FA-ASSERTION-post.txt; pg-verify-005.txt; pg-trace-asrt-005.txt; pg-lookup-asrt-005.txt; pg-estate-sha256-stage6.txt; pg-verify-005-post.txt + pg-trace-asrt-005-post.txt (wrong-scheme refusals, retained verbatim)
+    acceptance-criteria: AC-LRV2-81..AC-LRV2-95 (governance visibility, runtime attribution, stewardship continuity, authority boundaries, recovery integration, exchange integration — GOV-X1..X6 all observed)
+    thresholds-supported: TD-LRV2-36 (100% operational transitions attributable — composite journey closed-loop), TD-LRV2-37..TD-LRV2-41 exposure — CANDIDATE of record
+    status: MATERIALISED (run-01 stage 6 executed 2026-12-10; evidence filed CANDIDATE)

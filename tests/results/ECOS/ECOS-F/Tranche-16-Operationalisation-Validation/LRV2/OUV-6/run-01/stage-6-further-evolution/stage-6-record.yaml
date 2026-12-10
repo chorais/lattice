@@ -1,0 +1,115 @@
+# OUV-6 Run-01 Stage 6 — Further Evolution after recovery
+# CANDIDATE operational evidence; disposition belongs to the Authority.
+stage: OUV-6 stage 6 of the composite operational journey (OUV-6-01 §4 — the final stage closing the loop: Persistent State -> Evolution -> Exchange -> Provider Variance -> Recovery -> Further Evolution)
+scenario-element: Further Evolution
+method: >
+  One declared knowledge introduction executed against the long-lived
+  operational estate (register revision 18) AFTER the stage-5 recovery,
+  using the accepted ECOS-F:7:2 persist surface exactly as accepted in
+  OUV-2 run-01 EV-1 and stage-2. The addition is derived-from
+  asrt-positive-004 (the stage-2 addition) and asrt-positive-003 (the chain
+  tip); NO supersession — the chain is extended, never replaced.
+fixtures: fixtures/asrt-positive-005.yaml (revision 18; declared instant
+  posture — no wall-clock in document; Authority regime organisational /
+  authority_ref ECOS-F; Supersedes: [] present — admission requirement)
+execution-chain:
+  - step: admission of asrt-positive-005
+    capture: persist-asrt-005-pg.txt
+    exit-code: persist-asrt-005-exit-code.txt (exit 0)
+    outcome: PERSISTED FA-ASSERTION/asrt-positive-005
+    governance-event: GOV-1 (admission under B-7/B-11 admission governance)
+    estate-sha256: 4f7c30ac4c851d6a472f7fcb593e3df88da2197fc6fc5b742d0602df7e25e6ab
+    length: 1494 bytes
+post-state-captures:
+  pg-status-post.txt: >
+    STATUS exit 0 — register revision 18 (RM-3); estate total 15 active
+    addressable records (AUTHORITY 5, IDENTITY 2, REG-18-UNSCOPED 6,
+    ROUTING 2)
+  pg-enumerate-FA-ASSERTION-post.txt: >
+    5 records — asrt-positive-001..005 (chain extended by exactly one tip;
+    002 retired-in-chain, listed by enumeration)
+  pg-verify-005.txt: >
+    VERIFY PASS — parse and designation validity PASS; resolve-twice
+    determinism PASS; seam RG-1 scheme assertion -> FA-ASSERTION (revision
+    18, regime RG-1); chain located; state ACTIVE; tip
+    FA-ASSERTION/asrt-positive-005; layer-1 revalidation held; B-7
+    visibility gate held; content delivered
+  pg-trace-asrt-005.txt: >
+    TRACE DONE — 6-step identity-first procedure; authority consulted
+    before lookup (RG-1); chain located; ACTIVE tip; B-7 gate held
+  pg-lookup-asrt-005.txt: >
+    MATCHED 5 of 5 addressable records (active tips; 003 disclosed twice —
+    known EV-5 lookup artifact of record, disclosed and NOT corrected)
+  pg-estate-sha256-stage6.txt: >
+    full estate sha256 manifest (16 records). diff against
+    stage-2-knowledge-evolution/pg-estate-sha256-stage2.txt: exactly one
+    line added — asrt-positive-005 (sha 4f7c30ac4c851d6a472f7fcb593e3df88da2197fc6fc5b742d0602df7e25e6ab).
+    ALL 15 pre-existing records byte-identical across stages 1, 2 and 6 —
+    the entire composite journey (evolution, exchange legs, provider
+    variance, recovery) mutated the long-lived estate by exactly two
+    governed admissions: asrt-positive-004 (stage 2) and
+    asrt-positive-005 (stage 6).
+refused-attempt-disclosures:
+  - capture: pg-verify-005-post.txt (retained verbatim)
+    note: >
+      First verify attempt used the address form FA-ASSERTION://asrt-positive-005
+      — refused by the seam ("knowledge FROM scheme fa-assertion resolves to
+      no register class"); the correct register address form of record is
+      assertion://asrt-positive-005 (per the stage-1 precedent pg-verify-003).
+      A matching wrong-scheme trace refusal is retained as
+      pg-trace-asrt-005-post.txt. Both refusals are honest authority-boundary
+      evidence (the seam refuses unregistered knowledge schemes); the
+      correct-scheme captures are the of-record ones. No evidence was
+      edited — the refused captures stand verbatim.
+stewardship-continuity:
+  governing-requirement: OUV-6-01 §8 / ADDENDUM-01 GOV-X3
+  origin-steward: steward-lrv2-estate (S1/Srv1) — stewards the long-lived
+    postgres estate; provenance of both stage-2 and stage-6 admissions
+    carries the estate's authority posture (regime organisational /
+    authority_ref ECOS-F, register revision 18)
+  receiving-steward: steward-ouv6-receiver (S2/Srv2) — received the
+    stage-3 exchange imports (XCHG-001..004) and stewards the sqlite
+    receiving estate; its provenance extensions (exchange_agreement,
+    exchange_record, lineage_continuation, origin_steward fields) are
+    preserved in stage-3 evidence (provenance-extension-diff-004.txt)
+  current-steward: unchanged by stages 4-6 — no transfer occurred after
+    the stage-3 exchange; asrt-positive-005 was created and stewarded
+    solely by the origin steward S1
+  steward-transitions: exactly the stage-3 transfer events (governed,
+    recorded); zero stewardship transitions in stages 4, 5 and 6 —
+    TD-LRV2-41 orphan stewardship transitions = 0
+  authorship-distinction: >
+    Authorship of asrt-positive-004 remains attributed to the stage-2
+    governed admission; authorship of asrt-positive-005 is attributed to
+    this stage-6 admission; both remain distinct from stewardship of the
+    estates (S1 origin / S2 receiver), which never merged (inherited from
+    OUV-4 ADDENDUM-02 AC-LRV2-67 posture)
+governance-integration:
+  governing-requirement: OUV-6-01 §4 (composite journey closure); ADDENDUM-01 GOV-X1..X6
+  gov-x1-governance-visibility: admission governed and recorded (GOV-1)
+  gov-x2-runtime-attribution: admission attributable to the persist surface
+    of record (ECOS-F:7:2) under register authority revision 18
+  gov-x3-stewardship-continuity: statement above
+  gov-x4-authority-boundaries: no self-authorisation — the runtime
+    performed governed admission only; no governance outcome was decided
+    by the runtime (RS-15 posture inherited from the journals)
+  gov-x5-recovery-integration: stage-5 recovery records visible in the
+    run directory; the stage-6 admission occurred after recovery, proving
+    the estate accepts further evolution post-recovery (the stage-5 ->
+    stage-6 seam of the composite journey)
+  gov-x6-exchange-integration: exchange history (stage 3) untouched and
+    visible; asrt-positive-005 has not been exchanged (no transfer claimed)
+stop-conditions:
+  OUV6-S1 governance disappears: NOT TRIGGERED
+  OUV6-S2 state changes without governance attribution: NOT TRIGGERED
+  OUV6-S3 lineage breaks: NOT TRIGGERED (byte-identical prior records)
+  OUV6-S4 replay cannot explain outcome: NOT TRIGGERED (verify/trace captures)
+  OUV6-S5 stewardship ambiguous: NOT TRIGGERED (statement above)
+  OUV6-S6 authority boundary violated: NOT TRIGGERED
+  OUV6-S7 provider variance unclassifiable: NOT TRIGGERED (stage-4 record)
+  OUV6-S8 behaviour without traceability: NOT TRIGGERED (RTM-LRV2-6)
+cross-references:
+  matrix: stage-6 transitions enter OUV6-R1 (Runtime Behaviour Matrix)
+  ledger: GOV-1 admission enters OUV6-G1 (Governance Ledger)
+  rtm: RTM-LRV2-6 row for stage 6
+  rb: RB-1/RB-2 sections in reports; no Go code created or modified

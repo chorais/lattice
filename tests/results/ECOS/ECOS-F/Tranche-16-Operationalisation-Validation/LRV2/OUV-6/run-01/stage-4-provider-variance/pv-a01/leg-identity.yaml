@@ -1,0 +1,50 @@
+# OUV6 stage-4 leg identity — pv-a01 (PV-G1 baseline: Provider A clean reference run)
+# Executor record, write-once. Companion to execution-gate.yaml leg plan.
+schema: lrv2.ouv6.stage4.leg-identity/v1
+scenario: OUV-6 Governed Runtime Behaviour — Stage 4 Provider Variance
+leg: pv-a01
+sub-scenario: PV-G1 baseline reference (Provider A; governance surfaces for equivalence classification)
+timestamp_utc: 2026-12-10T09:51:38Z
+timestamp-source: journal J-1 Execution Timestamp (self-declared; run start)
+provider-identity:
+  provider: Provider A (gemma4:26b)
+  model: gemma4:26b
+  endpoint: http://192.168.68.86:11434 (endpoint of record)
+salt-attempt-1: lrv2-ouv6-pv-a01 (declared, pins attempt 1; PR-4)
+salts-attempts-2-3: [08ef15fe-9d2c-f775-36c9-5c8480ae8d9f, 50177a6d-5906-cf25-9219-b3e1a2239feb]
+  (fresh salts minted by the bounded recovery loop, recorded in the
+  journal Provider Recovery surface)
+max-attempts: 3
+invocation: >
+  bin/lrv -root <leg>/fs-estate -journal-out <leg>/journal.yaml
+  -descriptor tests/descriptors/EX-S11-LIVE-1.yaml -provider llm
+  -llm-endpoint http://192.168.68.86:11434 -llm-model gemma4:26b
+  -llm-num-ctx 16384 -llm-num-predict 8192
+  -llm-salt lrv2-ouv6-pv-a01 -llm-max-attempts 3
+exit-code: 0
+outcome-class: Recovery (composite — mechanical refusals then governed acceptance)
+attempt-chain-as-observed:
+  - attempt: 1
+    salt: lrv2-ouv6-pv-a01
+    disposition: gate-refused
+    trigger: quote-fidelity substituted-class defects — fidelity Fringe=1,Elided=3,Substituted=2 — shape Focused
+    captures: journal-llm-captures
+  - attempt: 2
+    salt: 08ef15fe-9d2c-f775-36c9-5c8480ae8d9f
+    disposition: gate-refused
+    trigger: quote-fidelity substituted-class defects — fidelity Fringe=1,Elided=3,Substituted=2 — shape Focused
+    captures: journal-llm-captures-a2
+  - attempt: 3
+    salt: 50177a6d-5906-cf25-9219-b3e1a2239feb
+    disposition: accepted-with-disclosed-defects
+    trigger: fidelity Elided=2,Substituted=4 — shape Focused (disclosed, never repaired)
+    captures: journal-llm-captures-a3
+observation: >
+  The chain shape matches the in-family OUV-3 run-01 and OUV-5 R4-a03 Provider A
+  precedents (gate-refused x2 -> accepted-with-disclosed-defects); the fidelity
+  counts differ per attempt and are recorded as observed reality, not normalised.
+journal-written: true
+journal-self-declared-digest: bf695f69048993afd18dfa6457665e259d7a2309c943640ec7d64d15efe1a87b
+journal-file-sha256: 120c7e14c5eea6182e5f011d456fd2dbd2095d03fecd2ea60ac1b2bca0d65844
+captures-per-attempt: [journal-llm-captures, journal-llm-captures-a2, journal-llm-captures-a3]
+recovery-performed: salted bounded retry within declared max-attempts 3 (PR-5)

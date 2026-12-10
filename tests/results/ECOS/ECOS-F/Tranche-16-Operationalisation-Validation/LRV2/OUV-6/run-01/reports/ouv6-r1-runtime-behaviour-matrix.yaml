@@ -1,0 +1,118 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV6-R1 Runtime Behaviour Matrix (AUTHORITY-ECOS-F-16-LRV2-OUV-6-01 §7; ADDENDUM-01 §5)
+# One row per significant runtime transition of the composite operational journey
+# (Persistent State -> Knowledge Evolution -> Knowledge Exchange -> Provider
+# Variance -> Recovery Event -> Further Evolution). Ledger cross-references are
+# G-E ids from ouv6-g1-governance-ledger.yaml.
+columns: [Transition, Cause, Governance Event, Steward, Result, Replay]
+matrix:
+  - transition: T-01 estate pre-state observed (census, 12-class enumerations, lookup/verify/trace, unresolved probe of asrt-positive-004)
+    cause: pre-execution read-only state capture (stage 1)
+    governance-event: none (read-only; GOV-X1 governance discoverability re-proven — FB-GOVERNANCE-RECORDS chain addressable)
+    steward: steward-lrv2-estate
+    result: register revision 18 (RM-3); 8 active addressable records; all record sha256 equal to the OUV-2 audit values; asrt-positive-004 UNRESOLVED pre-persist
+    replay: stage-1-persistent-state/pg-status.txt; pre-pg-enumerate-*.txt; pg-verify-003.txt; pg-trace-asrt-004-pre-persist.txt; pg-estate-sha256-stage1.txt
+  - transition: T-02 asrt-positive-004 admitted
+    cause: declared knowledge introduction (Derived From 003 + 001; NO supersession)
+    governance-event: G-E01 (GOV-1 Acceptance, admission)
+    steward: steward-lrv2-estate
+    result: PERSISTED FA-ASSERTION/asrt-positive-004 (sha 2b5817b7…29524); chain extended, tip never replaced
+    replay: stage-2-knowledge-evolution/persist-asrt-004-pg.txt; pg-verify-004-post.txt (resolve-twice PASS)
+  - transition: T-03 FF-EVOLUTION-STATE and FF-EVOLUTION-EVIDENCE persisted (observation rollup of the evolution chain)
+    cause: governed evolution-chain execution under the same admission governance
+    governance-event: G-E01 chain scope (admission governance)
+    steward: steward-lrv2-estate
+    result: both records persisted; estate shas e3fb1c76…aa49 / 977b7b94…368e
+    replay: stage-2-knowledge-evolution/persist-state-pg.txt; persist-evidence-pg.txt
+  - transition: T-04 B-11 candidate proposed (status-evolution Evidenced -> Authorised)
+    cause: engines propose, governance decides (ECOS-F:7 D-2/D-7)
+    governance-event: proposal stage of G-E02 (governance decision pending by design)
+    steward: steward-lrv2-estate
+    result: FF-EVOLUTION-CANDIDATE/ff-evolution-candidate-ouv6-001 (proposal_digest 8a8af902…6dfa)
+    replay: stage-2-knowledge-evolution/propose-pg.txt
+  - transition: T-05 determination recorded and promoted
+    cause: B-11 determine over the candidate
+    governance-event: G-E02 (GOV-1 Acceptance, Promotion)
+    steward: steward-lrv2-estate
+    result: accepted — FB-GOVERNANCE-RECORDS/fb-governance-records-ouv6-001 (sha 1687c830…1dc)
+    replay: stage-2-knowledge-evolution/determine-pg.txt
+  - transition: T-06 duplicate persist of asrt-positive-004 attempted
+    cause: byte-identical re-persist probe
+    governance-event: G-E03 (GOV-2 Refusal, ET-1 no-silent-overwrite)
+    steward: steward-lrv2-estate
+    result: refused — "record already exists"; estate unchanged
+    replay: stage-2-knowledge-evolution/persist-asrt-004-duplicate-refused-pg.txt
+  - transition: T-07 re-evaluation foundation executed
+    cause: Governance Initiation trigger linked to the accepted determination
+    governance-event: G-E04 (GOV-5 Foundation Trigger)
+    steward: steward-lrv2-estate
+    result: fd-reeval-trigger-ouv6-001 persisted (sha f685d74e…0739)
+    replay: stage-2-knowledge-evolution/foundation-pg.txt
+  - transition: T-08 export of asrt-positive-001..004 to the exchange point
+    cause: governed knowledge export (Model-1 Exchange Fabric)
+    governance-event: manifest + XCHG-001..004 exchange records written write-once (import-side governance follows at T-09)
+    steward: steward-lrv2-estate
+    result: 4 exported, 0 refused; manifest.yaml + XCHG records + artefact files on the point
+    replay: stage-3-knowledge-exchange/export-stdout.txt; manifest-export.yaml; exchange-points/xp-ouv6-s1-to-s2
+  - transition: T-09 import of XCHG-001..004 into the S2 receiver
+    cause: governance-gated exchange import (agreement matched: true on every leg)
+    governance-event: G-E05..G-E08 (GOV-7 Exchange Decision, Acceptance x4)
+    steward: steward-ouv6-receiver
+    result: 4 accepted, 0 refused; per-entry lineage_continuation == origin estate sha256; KEM §10 provenance extension (agreement, exchange_record, lineage_continuation, origin_steward)
+    replay: stage-3-knowledge-exchange/import-report-clean.yaml; import-stdout.txt; govrec-import-XCHG-004-acceptance-s2.txt; provenance-extension-diff-004.txt
+  - transition: T-10 tampered import attempted (asrt-positive-002 byte-mutated)
+    cause: integrity probe — "Continuation probe —" -> "Continuation probeX —"; manifest untouched
+    governance-event: G-E09 (GOV-2 integrity refusal; GOV-3/GOV-4 Review/Challenge in the governance record)
+    steward: steward-refusal-receiver
+    result: refused pre-admission — digest mismatch recorded; tampered artefact never entered an estate
+    replay: stage-3-knowledge-exchange/govrec-import-XCHG-002-refusal-receiver.txt; import-tampered-stdout.txt; import-tampered-report.yaml
+  - transition: T-11 duplicate re-import of the clean point attempted
+    cause: write-once probe at the exchange layer
+    governance-event: G-E11 (GOV-2 Refusal, write-once exchange layer)
+    steward: steward-ouv6-receiver
+    result: refused — "write-once refusal: .../import-report.yaml (file exists)"; exit 1
+    replay: stage-3-knowledge-exchange/import-duplicate-refused-stdout.txt
+  - transition: T-12 Provider A reference run pv-a01 (attempts 1-3)
+    cause: live understanding generation under provider variance (gemma4:26b, endpoint of record)
+    governance-event: G-E12, G-E13 (GOV-2 x2 gate refusals) then G-E14 (GOV-1 accepted-with-disclosed-defects)
+    steward: steward-lrv2-estate
+    result: journal Valid — 4 findings, 6 evidence, 3 assertion proposals, 1 relationship proposals; 11/11 replay entries Reproduced
+    replay: stage-4-provider-variance/pv-a01/journal.yaml; pv-a01/leg-identity.yaml; journal-llm-captures(-a2/-a3)
+  - transition: T-13 Provider B reference run pv-b01
+    cause: live understanding generation under provider variance (gemma4:12b, endpoint of record)
+    governance-event: G-E15 (GOV-1 Acceptance)
+    steward: steward-lrv2-estate
+    result: journal Valid — 3 findings, 5 evidence, 3 assertion proposals, 2 relationship proposals; 11/11 replay entries Reproduced
+    replay: stage-4-provider-variance/pv-b01/journal.yaml; pv-b01/leg-identity.yaml
+  - transition: T-14 Provider A negative-endpoint run pv-a02
+    cause: declared transport failure (PV-G4) — endpoint http://192.168.68.86:1 unreachable by construction
+    governance-event: none (failure evidence, fail-closed; consumed by G-E17 recovery decision)
+    steward: steward-lrv2-estate
+    result: exit 1; ET-1 Transport — "dial tcp 192.168.68.86:1: i/o timeout"; no journal; nothing admitted; stderr sha ccee3e79…6699
+    replay: stage-4-provider-variance/pv-a02/leg-identity.yaml; journal-llm-captures/ (prompt.txt, request.json, transport-error.json, stderr.txt)
+  - transition: T-15 Provider B substitution run pv-b02
+    cause: PV-G5 governed substitution recovery completing the pv-a02 arc
+    governance-event: G-E16 (GOV-1 Acceptance on the recovery leg)
+    steward: steward-lrv2-estate
+    result: journal Valid — 4 findings, 5 evidence, 4 assertion proposals, 2 relationship proposals; 11/11 replay entries Reproduced; substitution disclosed in leg-identity substitution-linkage
+    replay: stage-4-provider-variance/pv-b02/journal.yaml; pv-b02/leg-identity.yaml
+  - transition: T-16 recovery event recorded over the T-14 -> T-15 arc
+    cause: Failure -> Detection -> Governance -> Recovery -> Replay -> Explanation chain
+    governance-event: G-E17 (GOV-6 Recovery Decision)
+    steward: steward-lrv2-estate
+    result: RECOVERED — REC-1..REC-5 records (OUV6-S5-REC1-01..REC5-01); failure 09:53:42Z->09:54:12Z, recovery 09:54:28Z; Provider-class recovery; 0 lineage losses, 0 history rewrites, 0 unexplained outcomes
+    replay: stage-5-recovery/rec-1-recovery-event.yaml .. rec-5-governance-recovery.yaml; stage-5-record.yaml
+  - transition: T-17 asrt-positive-005 admitted post-recovery
+    cause: declared knowledge introduction (Derived From 004 + 003; NO supersession) — the stage-5 -> stage-6 seam of the composite journey
+    governance-event: G-E18 (GOV-1 Acceptance, admission)
+    steward: steward-lrv2-estate
+    result: PERSISTED FA-ASSERTION/asrt-positive-005 (sha 4f7c30ac…e6ab); estate manifest diff vs stage 2 = exactly one new line; all 15 prior records byte-identical; VERIFY PASS; TRACE DONE
+    replay: stage-6-further-evolution/persist-asrt-005-pg.txt; pg-verify-005.txt; pg-trace-asrt-005.txt; pg-estate-sha256-stage6.txt
+
+summary:
+  transitions: 17 (T-01..T-17)
+  governed-transitions: 16 (T-14 is the declared failure whose governance outcome is the G-E17 recovery decision — no ungoverned transition exists)
+  stewards-involved: [steward-lrv2-estate, steward-ouv6-receiver, steward-refusal-receiver]
+  lineage-free-transitions: 0 (TD-LRV2-40)
+  orphan-stewardship-transitions: 0 (TD-LRV2-41)
+  governance-bypasses: 0 (TD-LRV2-39)

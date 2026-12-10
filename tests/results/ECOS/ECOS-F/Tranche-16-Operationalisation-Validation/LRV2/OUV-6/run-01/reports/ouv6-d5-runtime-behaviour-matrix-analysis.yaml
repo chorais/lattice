@@ -1,0 +1,39 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV6-D5 Runtime Behaviour Matrix Analysis (AUTHORITY-ECOS-F-16-LRV2-OUV-6-01 §15; ADDENDUM-01 §5)
+subject: reports/ouv6-r1-runtime-behaviour-matrix.yaml (OUV6-R1)
+matrix-inventory:
+  transitions: 17 (T-01..T-17), one row per significant runtime transition across the composite journey
+  governed: 16 transitions carry a governance event or governance-stage linkage; T-14 (declared transport failure) is the one transition with no governance outcome — fail-closed failure evidence whose governance outcome is the G-E17 recovery decision
+  ungoverned-transitions: 0
+  lineage-free-transitions: 0 (TD-LRV2-40)
+  orphan-stewardship-transitions: 0 (TD-LRV2-41)
+behaviour-across-time-analysis:
+  - phase: persistence (T-01)
+    observation: the estate arrives governed — governance records discoverable, lineage byte-immutable, prior recovery/exchange history visible by citation
+  - phase: evolution (T-02..T-07)
+    observation: the full B-11 chain (admission -> rollup -> propose -> determine -> foundation) is individually governed; a byte-identical duplicate is refused at the machinery layer, proving history cannot be overwritten
+  - phase: exchange (T-08..T-11)
+    observation: export/import/refusal all operate through the governance gate; integrity mutation is refused pre-admission with Review/Challenge; the write-once exchange layer refuses duplicate reports
+  - phase: provider variance (T-12..T-15)
+    observation: understanding generation runs under the same governance boundary across providers and attempts; gate refusals are mechanical and attributed; the failure leg retains its true provider identity and admits nothing
+  - phase: recovery (T-16)
+    observation: the failure becomes evidence and the recovery is a distinct governed decision (GOV-6), not a repair — no re-execution of the failed leg, no history rewrite
+  - phase: further evolution (T-17)
+    observation: post-recovery admission succeeds on the same estate under the same governance — the loop closes with the estate mutated by exactly two governed admissions across the whole run
+cause-attribution-analysis:
+  every-transition-attributable: yes (AC-LRV2-85 / TD-LRV2-36 — each row carries Cause, Governance Event and Steward)
+  estate-mutation-inventory: exactly two admissions (asrt-positive-004, asrt-positive-005) plus the S2 sqlite receiving estate's four governed imports; everything else in the long-lived estate is byte-frozen
+acceptance-criteria-exposure:
+  AC-LRV2-85 runtime transitions governed: SATISFIED
+  AC-LRV2-92 every operational transition mapped to lineage: SATISFIED (each row's Result carries record shas / lineage continuations / manifest references)
+  AC-LRV2-93 no operational behaviour bypasses governance: SATISFIED (TD-LRV2-39 = 0)
+  TD-LRV2-36 operational transitions attributable: 100%
+conclusion-candidate: >
+  The runtime behaviour matrix demonstrates governance as a property of
+  continued operation, not an event: across 17 transitions spanning all six
+  journey phases, no transition occurred without governance attribution,
+  lineage, stewardship and a replay path.
+rb-1-realisation-boundary: see reports/ouv6-g1-governance-ledger.yaml rb-1 section (carried by reference)
+rb-2-implementation-separation-statement: >
+  No Go implementation was created or modified during the OUV execution
+  sequence (execution-gate.yaml RB-2; re-verified per stage record).

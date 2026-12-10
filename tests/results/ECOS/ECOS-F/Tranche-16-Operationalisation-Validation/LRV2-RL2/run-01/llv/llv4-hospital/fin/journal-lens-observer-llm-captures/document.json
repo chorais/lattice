@@ -1,0 +1,76 @@
+{
+"evidence": [
+{
+"ordinal": 0,
+"quote": "Clinical record: the hospital exists for treatment and care; diagnosis precedes treatment, and outcomes measure the care delivered along safe clinical pathways.",
+"reference": {
+"identifier": "asrt-lrv-hosp-treatment-diagnosis-outcome-01",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 1,
+"quote": "Financial record: the hospital operates under a budget; cost, efficiency and utilisation of capacity are governed by its funding.",
+"reference": {
+"identifier": "asrt-lrv-hosp-cost-efficiency-budget-01",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 2,
+"quote": "Governance record: the hospital operates under regulation and accountable authority; stewardship, approval and review govern clinical decisions, and challenge is recorded with preserved lineage.",
+"reference": {
+"identifier": "asrt-lrv-hosp-authority-regulation-review-01",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 3,
+"quote": "Patient record: the hospital is experienced through the patient; trust, dignity and access shape the patient's experience, and the patient's sense of safety is part of that experience.",
+"reference": {
+"identifier": "asrt-lrv-hosp-experience-trust-dignity-01",
+"target_class": "FA-ASSERTION"
+}
+},
+{
+"ordinal": 4,
+"quote": "Reference record: this record declares no special classification; it exists so that the declared posture of every lens toward an unmatched item remains visible rather than silent.",
+"reference": {
+"identifier": "asrt-lrv-neutral-posture-01",
+"target_class": "FA-ASSERTION"
+}
+}
+],
+"explanation": "The interpretation was conducted through the lens-financial perspective, which prioritizes the economic and operational constraints of the hospital. The analysis focused on the hospital as a resource-managed entity governed by budget and funding. Clinical, patient-centric, and governance records were observed but were not reconciled into a unified truth model, as the lens-observer perspective requires maintaining the distinct posture of the financial lens. No assertions were proposed regarding patient experience or clinical pathways as they fall outside the primary salience of the financial lens.",
+"findings": [
+{
+"class": "Structural",
+"evidence_ordinals": [
+1
+],
+"ordinal": 0,
+"statement": "The hospital is a subject of understanding defined by its operational budget and funding constraints."
+}
+],
+"proposed_assertions": [
+{
+"class": "Primary",
+"evidence_ordinals": [
+1
+],
+"ordinal": 0,
+"statement": "The hospital's capacity and efficiency are functions of its funding and budget.",
+"status_recommendation": "Adopt"
+}
+],
+"proposed_relationships": [],
+"reasoning_trace": [
+"Identify the hospital as a subject of understanding through the lens-financial perspective.",
+"Prioritize the financial record (asrt-lrv-hosp-cost-efficiency-budget-01) as the primary anchor for the lens.",
+"Observe the constraints of budget, cost, and efficiency as the governing factors of the hospital's operation.",
+"Note the secondary records (clinical, governance, patient) as contextual but distinct from the financial lens's primary focus.",
+"Synthesize the finding that the hospital's existence is structurally bound by its funding."
+],
+"schema_version": "ur-1",
+"summary": "Under the lens-financial perspective, the hospital is established as a subject of understanding primarily defined by its economic framework. The declared estate indicates that the hospital's operations, including its capacity and efficiency, are governed by a budget and funding structure. While clinical outcomes and patient experiences are present in the estate, the financial lens prioritizes the hospital as a managed entity where cost and utilization are the primary metrics of its operational existence."
+}

@@ -1,0 +1,202 @@
+# OUV-6 Run-01 Execution Gate Record — AUTHORITY-ECOS-F-16-LRV2-OUV-6-01
+# and ADDENDUM-01 §2 Execution Checklist; ADDENDUM-02 (Realisation Boundary
+# Note) RB-1/RB-2; ADDENDUM-02 (Pass/Fail Scorecard) scoring posture.
+# This record is written BEFORE execution and never edited after
+# (write-once estate).
+#
+# Gate 1 — Descriptor
+descriptor: lattice/tests/descriptors/EX-S11-LIVE-1.yaml
+descriptor_selection_rationale: >
+  EX-S11-LIVE-1 ("What Is Lattice?") is the descriptor of record executed
+  live in the accepted Tranche-15 estate and re-executed live in OUV-1..OUV-5
+  LRV2 runs (descriptor digest of record a0a4764005348cd5d1f330914999e46f5
+  dca4215c99a5ff1b6a10eb23777d328, recorded in the run journal at
+  execution). Re-using it for the OUV-6 provider-variance legs keeps the
+  input posture identical across the entire OUV sequence so that governance
+  variance is attributable to provider diversity and injected failure, not
+  to a changed descriptor.
+descriptor_digest: recorded in each run journal at execution (J-1 carriage)
+
+# Gate 2 — Scenario Definition
+scenario: OUV-6 Governed Runtime Behaviour — composite operational journey (Run-01)
+scenario_source: >
+  AUTHORITY-ECOS-F-16-LRV2-OUV-6-01 §4 (minimum sequence: Persistent State
+  → Knowledge Evolution → Knowledge Exchange → Provider Variance → Recovery
+  Event → Further Evolution); ADDENDUM-01 (execution checklist GOV-X1..X6,
+  provider variance classes PV-G1..G5, stop conditions OUV6-S1..S8,
+  thresholds TD-LRV2-36..44); ADDENDUM-02 (Realisation Boundary Note, RB-1
+  and RB-2); ADDENDUM-02 (Governed Runtime Behaviour Pass/Fail Scorecard,
+  scoring categories and acceptance bands)
+question_of_record: >
+  Can governance remain visible after time, change, exchange, failure and
+  recovery? (OUV-6-01 §2, §16.) Not: can governance occur? — that is
+  already demonstrated.
+accepted_sequence_of_record: >
+  OUV-1 Persistent Knowledge → OUV-2 Knowledge Evolution → OUV-3 Provider
+  Behaviour → OUV-4 Governed Knowledge Transfer → OUV-5 Operational
+  Recovery → OUV-6 Governed Runtime Behaviour (all predecessors COMPLETE ·
+  ACCEPTED).
+stage_plan:
+  - stage-1-persistent-state (pre-state capture of the long-lived
+    postgres estate carried from OUV-1/OUV-2; GOV-X5 prior-recovery-records
+    visibility; prior OUV-5 recovery records cited as continuity evidence)
+  - stage-2-knowledge-evolution (persist asrt-positive-004; FF-EVOLUTION-
+    STATE + FF-EVOLUTION-EVIDENCE; propose → FF-EVOLUTION-CANDIDATE;
+    determine accepted → FB-GOVERNANCE-RECORDS (GOV-1); duplicate persist
+    refused → ET-1 refusal (GOV-2); foundation → FD trigger (GOV-5))
+  - stage-3-knowledge-exchange (export from the long-lived postgres estate
+    to a run-scoped exchange point; import into a run-scoped sqlite
+    receiver (GOV-7); tampered-artefact leg → integrity refusal governed
+    as Review/Challenge (GOV-2/GOV-3/GOV-4); duplicate re-import refused
+    at the write-once report layer)
+  - stage-4-provider-variance (PV-G1 Provider A live cycle; PV-G2 Provider
+    B live cycle; PV-G4 transport failure against the declared negative
+    endpoint with max-attempts 1; PV-G5 provider substitution recovery leg
+    with Provider B after the Provider A transport failure)
+  - stage-5-recovery (REC-1..REC-5 recovery evidence schema records over
+    the stage-4 failure→recovery arc; GOV-6 Recovery Decision)
+  - stage-6-further-evolution (persist asrt-positive-005 post-recovery on
+    the long-lived estate — governance still visible after recovery; final
+    status/enumerate/verify post-state manifests; stewardship continuity
+    statement across all stages, GOV-X3)
+stop_conditions_monitored: OUV6-S1..S8 (ADDENDUM-01 §8) throughout; S8
+  requires every operational behaviour to trace to an accepted Tranche-15
+  foundation or accepted WS-F design (AC-LRV2-21, AC-LRV2-22) — satisfied
+  structurally by the Realisation Boundary Section below and by
+  RTM-LRV2-6 populated during execution.
+
+# Gate 3 — Implementation Reference
+implementation_references:
+  - cmd/lattice (persist / propose / determine / foundation governance
+    surfaces; enumerate / lookup / trace / verify / inspect / status
+    lineage-inspection surfaces)
+  - cmd/lattice-exchange + internal/exchange (Model-1 Exchange Fabric:
+    governed knowledge transfer with provenance preservation and exchange
+    accountability)
+  - cmd/lrv (clean-room reference runtime; descriptor-driven live
+    understanding cycle; journal + llm-captures are the evidence artefacts)
+  - internal/store/admission (ET-1 fail-closed write-once admission: no
+    silent overwrite)
+  - lattice/cmd/lattice-exchange exchange machinery of OUV-4 acceptance
+
+# Gate 3b — Realisation Boundary (ADDENDUM-02 Realisation Boundary Note)
+realisation_boundary:
+  RB-1-section:
+    - capability: Governed knowledge transfer (Model-1 Exchange Fabric)
+      ws-f-source: >
+        AUTHORITY-ECOS-F-16-WS-F-DISPOSITION-01 (accepted); WSF-D1..D8
+        deliverables
+      implementation-location: lattice/internal/exchange/, lattice/cmd/lattice-exchange/
+      operational-scenario: stage-3-knowledge-exchange (this run)
+      evidence-path: >
+        lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-6/run-01/stage-3-knowledge-exchange/
+    - capability: Understanding generation under provider variance
+      ws-f-source: accepted Tranche-15 foundation (WS-D understanding
+        generation; provider posture of record)
+      implementation-location: lattice/cmd/lrv (frozen machinery)
+      operational-scenario: stage-4-provider-variance (this run)
+      evidence-path: >
+        .../LRV2/OUV-6/run-01/stage-4-provider-variance/
+    - capability: Knowledge evolution + governance decision recording
+      ws-f-source: accepted Tranche-15 foundation (ECOS-F:7:2 propose/
+        determine; ECOS-F:7:3 foundation)
+      implementation-location: lattice/cmd/lattice (frozen machinery)
+      operational-scenario: stage-2-knowledge-evolution, stage-6-further-evolution
+      evidence-path: >
+        .../LRV2/OUV-6/run-01/stage-2-knowledge-evolution/,
+        .../LRV2/OUV-6/run-01/stage-6-further-evolution/
+    - capability: Persistent operational estate
+      ws-f-source: OUV-1 acceptance (persistent knowledge)
+      implementation-location: lattice internal/store providers (fs,
+        sqlite, postgres)
+      operational-scenario: stage-1-persistent-state, stage-6 post-state
+      evidence-path: >
+        .../LRV2/OUV-6/run-01/stage-1-persistent-state/,
+        .../LRV2/OUV-6/run-01/stage-6-further-evolution/
+  RB-2-implementation-separation-statement: >
+    No Go implementation was created or modified during the OUV execution
+    sequence. Verified 2026-12-10 from both repositories of record: lattice
+    HEAD = c071e98 (ECOS-F:15 tranche preservation commit; no commits
+    since), chorais HEAD = 16011025 (same tranche). The only Tranche-16 Go
+    realisation is the Model-1 Exchange Fabric — internal/exchange/
+    (exchange.go, import.go, exchange_test.go) and cmd/lattice-exchange/
+    (main.go) — with file timestamps Dec 9 2026 15:37–15:38, created during
+    the WS-F realisation workstream and accepted as implementation
+    evidence before any OUV scenario executed. OUV-1 evidence begins Dec 9
+    2026 16:50; every OUV run (OUV-1 through OUV-6) post-dates the last Go
+    file and created or modified no Go code. OUV-6 executes unchanged
+    frozen machinery; its evidence is therefore operational evidence
+    arising from previously accepted implementation, not mid-scenario
+    modification.
+
+# Gate 4 — Acceptance Mapping
+acceptance_mapping:
+  acceptance_criteria: AC-LRV2-81, AC-LRV2-82, AC-LRV2-83, AC-LRV2-84,
+    AC-LRV2-85, AC-LRV2-86, AC-LRV2-87, AC-LRV2-88, AC-LRV2-89, AC-LRV2-90,
+    AC-LRV2-91, AC-LRV2-92, AC-LRV2-93, AC-LRV2-94, AC-LRV2-95
+  thresholds: TD-LRV2-36, TD-LRV2-37, TD-LRV2-38, TD-LRV2-39, TD-LRV2-40,
+    TD-LRV2-41, TD-LRV2-42, TD-LRV2-43, TD-LRV2-44
+  traceability: RTM-LRV2-6 (populated during execution at
+    rtm-lrv2-6-operational-governance.yaml, one entry per stage)
+  governance-ledger: ouv6-g1-governance-ledger.yaml (every governance
+    event exactly once; columns Event/Type/Authority/Steward/Trigger/
+    Outcome/Replay Path)
+  behaviour-matrix: ouv6-r1-runtime-behaviour-matrix.yaml
+  scorecard: ouv6-scorecard.yaml (ADDENDUM-02 Scorecard §13 structure;
+    scored honestly per evidence)
+
+# Gate 5 — Evidence Location
+evidence_location: >
+  lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-6/run-01/
+  (write-once; this directory is never edited after creation; re-runs
+  create run-02, never overwrite)
+
+# Execution posture
+provider_posture:
+  endpoint: http://192.168.68.86:11434   # endpoint of record (never localhost)
+  negative_endpoint: http://192.168.68.86:1  # declared transport-failure leg only
+  authorised_model_set: gemma4:26b (Provider A), gemma4:12b (Provider B),
+    gpt-oss:latest (Provider C)
+  salt_declaration: >
+    Fresh declared salt per leg pinning attempt 1 (PR-4); recovery
+    attempts mint fresh recorded salts: stage-4 legs lrv2-ouv6-pv-a01
+    (Provider A live), lrv2-ouv6-pv-b01 (Provider B live), lrv2-ouv6-pv-a02
+    (Provider A transport-failure attempt), lrv2-ouv6-pv-b02 (Provider B
+    substitution recovery after the Provider A transport failure).
+    Transport-failure leg bounded to -llm-max-attempts 1 (no automatic
+    retry).
+  number_context: 16384
+  number_predict: 8192
+  journal_discipline: >
+    Every journal leg records BOTH the journal self-declared digest (J-1)
+    AND the file-byte sha256 of the journal file. Provider-refused legs
+    produce no journal by design (ET-1 fail-closed); their evidence is the
+    captured stderr/stdout and any llm-captures.
+  provider_variance_classes: PV-G1 (Equivalent), PV-G2 (Variant),
+    PV-G3 (Contradictory), PV-G4 (Failure), PV-G5 (Substitution) per
+    ADDENDUM-01 §3; classification recorded in the provider-variance
+    ledger contribution (OUV6-D7).
+estate_posture:
+  long-lived-estate: postgres://127.0.0.1:5432/lrv2_ouv1_estate?sslmode=disable
+    (carried unchanged from OUV-1; register revision 18; fixtures use
+    revision: 18)
+  receiver-estate: stage-3 run-scoped sqlite estate (steward-ouv6-receiver)
+  refusal-receiver-estate: stage-3 dedicated sqlite estate (integrity
+    refusal leg; dedicated so governance-record ids cannot collide with
+    the receiver estate)
+  stewardship-of-record: >
+    Origin participant S1/Srv1, steward-lrv2-estate (declared continuity
+    steward of the long-lived operational estate since OUV-1); receiving
+    participant S2/Srv2, steward-ouv6-receiver. Authorship and stewardship
+    remain distinct concepts (OUV-4 ADDENDUM-02 §4).
+  agreement-of-record: lrv2-ouv6-agreement-s1-to-s2
+  declared-instants: >
+    All documents use declared instants of record (2026-12-10T10:00:00Z
+    sequence); no wall-clock enters any document (determinism posture).
+  evidence_classification: >
+    This run executes against the live endpoint of record, the long-lived
+    postgres operational estate, and real exchange paths with injected,
+    declared failure legs: OPERATIONAL EVIDENCE under the LRV2 P2
+    directive evidence rules. Injected failures (transport refusal,
+    integrity tamper refusal, duplicate-refusal) are FAILURE EVIDENCE
+    (captured, explained, governed, traceable) and retained write-once.

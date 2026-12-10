@@ -1,0 +1,88 @@
+# OUV5-R3 REC-3 Recovery Lineage Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-3
+# (Pre-Failure State, Failure State, Recovery State, Post-Recovery State)
+# Write-once. Never edited after creation.
+recovery_lineage_identifier: OUV5-R3-REC3-01
+scenario: OUV5-R3 Exchange Failure
+run: LRV2/OUV-5/run-01
+pre_failure_state:
+  definition: >
+    The state after the governed a01 export and before the tampered a02
+    import: origin estate seeded and exported; exchange point xp-r3-export
+    created clean; both receivers empty.
+  origin_estate:
+    manifest: pre-state/manifest-origin-s1-fs.txt (seed state, 1 record)
+    post_export_manifest: attempt-01-clean-export/origin-after-export-manifest.txt
+    byte_identical_to_seed: true (diff exit 0 — export writes no estate
+      state; origin unchanged for the ENTIRE run, verified again at
+      post-state: pre vs post diff exit 0)
+  exchange_point_clean:
+    files: manifest.yaml, XCHG-001.exchange.yaml,
+      asrt-positive-001.artefact.yaml
+    shas: attempt-01-clean-export/exchange-point-shas.txt
+    artefact_sha256: 8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817
+      (= fixture sha256 of record — cross-scenario continuity with OUV-1,
+      OUV-2, OUV5-R1, OUV5-R2)
+  receivers: both empty (0-record manifests in pre-state/)
+failure_state:
+  definition: >
+    The tampered transfer offered to the dedicated refusal receiver: the
+    receiver estate holds exactly one record — the refusal governance
+    record — and nothing else. The tampered artefact was refused at the
+    integrity stage and never persisted.
+  refusal_receiver_estate:
+    manifest: attempt-02-tampered-refusal/refusal-receiver-after-a02-manifest.txt
+    records: exactly 1 (FB-GOVERNANCE-RECORDS/govrec-import-XCHG-001,
+      sha256 fae2941a1900452d4d0538e9370174dc8dcfac5e3d90843b593afee3d408d
+      ca8, Authority Class Review, Governing Instrument Challenge)
+    no_artefact_persisted: true
+  tampered_exchange_point:
+    preserved_write_once: true (RP-5 preserve both sides)
+    manifest: post-state/manifest-xp-r3-tampered.txt (4 files: manifest,
+      XCHG-001.exchange.yaml, tampered artefact, import-report)
+    tampered_artefact_sha256: d06531363c3cea8197bfcc7974f0b34f82de23748a2d639dbb0e7c039cd27905
+recovery_state:
+  definition: >
+    The governed recovery import of the CLEAN point xp-r3-export into the
+    recovery receiver: the receiver estate holds exactly the two lawful
+    records — the imported artefact with extended provenance and the
+    accepted governance record.
+  receiver_estate:
+    manifest: attempt-03-governed-recovery/receiver-after-a03-manifest.txt
+    records: exactly 2
+    artefact_ref: FA-ASSERTION/asrt-positive-001 (sha256
+      517836a19533b7d13bb9fc0e1425ffe2b14fe6d4c8435416df71d25d023fedea;
+      differs from origin artefact sha by declared provenance extension
+      and estate serialisation form ONLY — see
+      attempt-03-governed-recovery/provenance-extension-note.txt)
+    governance_record_ref: FB-GOVERNANCE-RECORDS/govrec-import-XCHG-001
+      (sha256 c093845a2687221f6797846faa863785cd450051391f97d53434f33b51c6
+      fabd, decision accepted)
+  lineage_continuity:
+    lineage_continuation_field: 8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817
+    equals_origin_digest_of_record: true
+    equals_fixture_sha256_of_record: true
+    origin_steward_preserved: steward-s1
+    exchange_record_preserved: XCHG-001
+    exchange_agreement_preserved: lrv2-ouv5-r3-agreement-s1-to-s2
+post_recovery_state:
+  definition: >
+    The final state after the duplicate a04 refusal: byte-identical to the
+    recovery state. The duplicate re-import entered nothing.
+  receiver_estate_byte_identical_pre_post_a04: true
+    (attempt-04-duplicate-refusal/receiver-unchanged-proof.txt, diff exit 0)
+  final_manifests: post-state/manifest-{origin-s1-fs,receiver-s2-fs,
+    refusal-receiver-r3,xp-r3-export,xp-r3-tampered}.txt
+  origin_unchanged_entire_run: true (pre-state vs post-state diff exit 0)
+  refusal_receiver_final: exactly 1 record (the integrity-refusal
+    governance record) — unchanged since a02
+lineage_path_of_record: >
+  Fixture of record (sha 8c155f4c...) -> origin estate record -> a01
+  governed export (manifest artefact_sha256 8c155f4c..., XCHG-001) ->
+  [a02 tampered copy REFUSED, lineage NOT extended into any estate] ->
+  a03 governed recovery import (lineage_continuation 8c155f4c...,
+  origin_steward steward-s1, exchange_record XCHG-001) -> [a04 duplicate
+  REFUSED, estate byte-unchanged]. The tampered branch terminates at its
+  own refusal governance record and contributes nothing to the lawful
+  lineage; the lawful lineage is unbroken from origin digest to receiver
+  record.

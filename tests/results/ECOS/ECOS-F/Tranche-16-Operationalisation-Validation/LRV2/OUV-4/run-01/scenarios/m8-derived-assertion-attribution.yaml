@@ -1,0 +1,28 @@
+# OUV-4 run-01 scenario record — OUV4-M8 Derived Assertion Attribution
+# CANDIDATE operational evidence; disposition belongs to the Authority.
+matrix: OUV4-M8
+method: S2 creates derived assertions via lattice persist (operational seeding surface), referencing imported parents through the FA-ASSERTION 'Derived From' contract field (META-5).
+seeds:
+  - id: asrt-s2-sun-fusion
+    statement: The Sun's energy comes from fusion.
+    derived-from: asrt-s1-sun-star
+    identity: S2/Srv2 receiving-steward; provider-B context (gemma4:12b, journal 9ea8158f..., understanding 670ae6ba...)
+    persisted: true
+  - id: asrt-s2-antibiotics
+    statement: Antibiotics target microorganisms.
+    derived-from: asrt-s1-disease-micro
+    identity: S2/Srv2 receiving-steward; provider-B context
+    persisted: true
+verified-at-receiver-estate:
+  derived-from-preserved: true (both)
+  s2-srv2-identity-present: true (both)
+  provider-b-context-present: true (both)
+  no-exchange-keys-at-creation: true (authored locally at S2 before any transfer)
+result: PASS — Assertion B retains relationship to A, origin history of A, and current S2 stewardship simultaneously
+
+stop-conditions:
+  OUV4-S1..S6: NOT TRIGGERED
+  STA-1..STA-5: NOT TRIGGERED
+  rationale: >-
+    All outcomes carry recorded reasons and governed admission records; provenance,
+    stewardship, governance and replay remain answerable from evidence alone.

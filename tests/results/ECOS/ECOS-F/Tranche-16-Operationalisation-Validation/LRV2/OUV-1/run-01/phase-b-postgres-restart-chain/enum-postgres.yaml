@@ -1,0 +1,303 @@
+provider: postgres
+manifest_storage: pg-estate
+process_restart: persist and verify executed in separate OS processes
+verified_at: "2026-12-09T16:52:11Z"
+classes:
+    - class: ECOS-LIFECYCLE
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: ECOS-REEVAL
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: ECOS-UNDERSTANDING
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FA-ASSERTION
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FA-COLLECTION
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FA-ENGRAM
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FA-LENS
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FA-PERSPECTIVE
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FA-RELATIONSHIP
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FA-RELATIONSHIP-AGGREGATE
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FA-UNDERSTANDING-EVENT
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FABRIC-FF-B
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FABRIC-FF-C
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FB-ALIGNMENT-RECORD
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FB-BRIDGE-GOVERNANCE-AND-LIFECYCLE-RECORDS
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FB-BRIDGE-LATTICE-AGREEMENT
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FB-BRIDGE-PER-LEG-POSTURE-RECORDS
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FB-GOVERNANCE-AUTHORITY-BINDING
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FB-GOVERNANCE-OPERATION-PERMISSION
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FB-GOVERNANCE-RECORDS
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FB-GOVERNANCE-ROLE
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FB-GOVERNANCE-ROLE-ASSIGNMENT
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FB-TRUST-EVENT-RECORDS
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FB-TRUST-POSTURE-RECORD
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FC-DARK-TIER-DELETION-RECORDS
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FC-DRIFT-OBSERVATION-RECORDS
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FC-LIFECYCLE-STATE-RECORDS
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FC-RECOVERY-OUTCOME-RECORDS
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FC-REHYDRATION-RECORDS
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FC-RETENTION-ENFORCEMENT-RECORDS
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FC-SNAPSHOT-LAYER-RECORDS
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FC-SNAPSHOT-MANIFEST
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FC-VERIFICATION-GATE-RECORDS
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FD-DISCOVERY-CONTEXT-RECORDS
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FD-DISCOVERY-RESULT-RECORDS
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FD-DISTRIBUTED-DISCOVERY-RECORDS
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FD-EXCHANGE-RECORDS
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FD-RANKING-SELECTION-RECORDS
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FE-AGGREGATE-OBSERVATION-RECORDS
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FE-ANALYTICS-OBSERVATION-RECORDS
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FE-HEALTH-RECORDS
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FF-DISSONANCE-CANDIDATE
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FF-DISSONANCE-EVIDENCE
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FF-EVOLUTION-CANDIDATE
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FF-EVOLUTION-EVIDENCE
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FF-EVOLUTION-STATE
+      expected: 1
+      enumerated: 1
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FF-MATURITY-CANDIDATE
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+    - class: FF-MATURITY-EVIDENCE
+      expected: 2
+      enumerated: 2
+      canonical_order: true
+      matches_manifest: true
+      pass: true
+absent_probe_pass: true
+digest: 259c111fe6f71b4f2a4349646c218a04b330f0fbdd3e700ce3f38afbcdfcf1ad
+pass: true
+failed: 0

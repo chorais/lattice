@@ -1,0 +1,103 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Stewardship record: understanding is held in custody, not owned — curation, duty of care and transfer of custody define how knowledge moves; the receiving steward inherits the curation duty the sending steward exercised, and the record of custody is part of the estate.",
+      "reference": {
+        "identifier": "asrt-lrv-custody-curation-duty-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Governance record: knowledge crosses a boundary only with declared consent — the authority to share, the delegation that permits it and the boundary that limits it are governance acts; transfer without recorded authority is bypass, whatever the transport achieves.",
+      "reference": {
+        "identifier": "asrt-lrv-consent-delegation-boundary-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Operational record: movement is a transport problem — interface contracts, payload fidelity, delivery reliability and protocol discipline determine whether what arrives is what was sent; the operational surface measures exchange by successful, faithful delivery.",
+      "reference": {
+        "identifier": "asrt-lrv-transport-contract-payload-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Reference record: this record declares no special classification; it exists so that the declared posture of every perspective-set member toward an unmatched item remains visible rather than silent.",
+      "reference": {
+        "identifier": "asrt-lrv-neutral-posture-01",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation addresses how understanding moves between services by synthesizing three distinct perspectives: stewardship (duty of care), governance (consent/authority), and operational (fidelity/delivery). The movement is interpreted as a multi-layered event where custody is transferred, authority is exercised, and transport is executed. The conflict between the operational focus on 'successful delivery' and the governance focus on 'recorded authority' is maintained as visible; a successful transport does not validate a bypass of governance. No findings were proposed as the estate provides a complete framework for the movement of understanding across these three dimensions.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        1,
+        2
+      ],
+      "ordinal": 0,
+      "statement": "Movement of understanding is a composite of custody transfer, governance consent, and operational transport."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "Understanding moves as a transfer of curation duty between stewards.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        1
+      ],
+      "ordinal": 1,
+      "statement": "Knowledge movement requires declared consent to avoid being classified as a bypass.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 2,
+      "statement": "The success of movement is measured by payload fidelity and protocol discipline.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "Governance consent acts as a prerequisite for the movement of custody.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    },
+    {
+      "object_evidence_ordinal": 2,
+      "ordinal": 1,
+      "statement": "Operational transport is the mechanism through which custody and consent are realized.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the stewardship perspective: movement is a duty of care handover.",
+    "Identify the governance perspective: movement is a boundary crossing requiring consent.",
+    "Identify the operational perspective: movement is a transport problem of fidelity.",
+    "Synthesize the three perspectives to define movement as a multi-layered process.",
+    "Apply the visibility conflict strategy to maintain the distinction between transport success and governance authority."
+  ],
+  "schema_version": "ur-1",
+  "summary": "Understanding moves between services through a tripartite framework of stewardship, governance, and operations. From a stewardship perspective, movement is the inheritance of curation duties and the preservation of a custody record. From a governance perspective, movement is only valid when it occurs within declared consent boundaries, where any movement without authority is a bypass. From an operational perspective, movement is defined by the fidelity of the payload and the reliability of the transport protocol. Therefore, understanding moves when a steward transfers custody under a governance-approved delegation via a high-fidelity transport mechanism."
+}

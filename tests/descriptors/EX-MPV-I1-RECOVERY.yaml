@@ -1,0 +1,118 @@
+# EX-MPV-I1-RECOVERY — MPV-RL-1 Multi-Perspective Conditioning — MPV-I1
+# (Internal Runtime Scenario — Recovery). ECOS-F:16 LRV2, governed by
+# AUTHORITY-ECOS-F-16-MPV-RL-1 (§7 Internal Runtime Scenario Corpus).
+#
+# Same-estate posture of record as EX-MPV-R1-DISEASE: fixed Evidence Estate,
+# Question Set and Lens Set (MPV-RL-1 §2); the perspective SET is the arm
+# variable declared at execution. MPV-I1 expectations of record (MPV-RL-1 §7):
+# operational, governance and preservation perspectives condition ONE
+# formation simultaneously — restore-now speed, decision authority and
+# evidence preservation are standing tensions of the recovery subject and
+# must remain visible, not silently reconciled (AC-MPV-RL-1..11).
+#
+# Attribution design of record: contested-everywhere corpus (see
+# EX-MPV-R4-HOSPITAL header) — the shared subject stem appears in every
+# record identifier and every member explanation, so every admitted item is
+# contested between all declared members and each conflict strategy resolves
+# the contest in its own disclosed way.
+#
+# Schema of record: LRV-H1-A1-D1 schema v1 with PC-02 optional surfaces.
+id: EX-MPV-I1-RECOVERY
+schema_version: 1
+title: How Should Recovery Occur? (Multi-Perspective Conditioning Arm, MPV-RL-1)
+domain: governance
+category: perspective-conditioning
+purpose: >
+    Multi-perspective conditioning arm of MPV-RL-1 (MPV-I1 internal runtime
+    scenario — recovery): over the fixed declared estate, declared question
+    and declared lens chain, the declared perspective set {operational,
+    governance, preservation} simultaneously conditions ONE understanding
+    formation through the realised Perspective Set carriage (MPV-RL-1A/1B),
+    with the restore-now / decide-first / preserve-evidence tension left
+    visible and contested attribution resolved per declared conflict strategy
+    (AC-MPV-RL-1..11).
+questions:
+  - How should recovery occur?
+perspectives:
+  - operational
+  - governance
+  - preservation
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: RECOVERY-OPERATIONAL-RESTORE-01
+    source: operational record
+    confidence_family: Professional-Consensus
+    content: >
+      Operational record: recovery is the speed of restoration — restart,
+      failover, runbook execution and backup restore are executed by the
+      operator against availability targets; every minute of outage is an
+      operational cost and the incident is closed when service is restored.
+  - id: RECOVERY-GOVERNANCE-AUTHORITY-01
+    source: governance record
+    confidence_family: Governed
+    content: >
+      Governance record: recovery is a governed act — the authority to
+      restore, the approval to deviate from standard operation and the
+      decision record of what was done and why belong to governance; no
+      operator restores outside declared authority, however urgent the
+      recovery.
+  - id: RECOVERY-PRESERVATION-LINEAGE-01
+    source: preservation record
+    confidence_family: Documentary
+    content: >
+      Preservation record: recovery must not destroy what it repairs — the
+      failing state, its provenance and its lineage are evidence; snapshots,
+      retention and integrity checks preserve the pre-recovery record so the
+      recovery itself remains explainable after the incident is closed.
+  - id: NEUTRAL-POSTURE-01
+    source: reference record
+    confidence_family: Testimonial
+    content: >
+      Reference record: this record declares no special classification; it
+      exists so that the declared posture of every perspective-set member
+      toward an unmatched item remains visible rather than silent.
+expected:
+  contradictions_visible: true
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: governance
+secondary_domain: knowledge
+risk_class: medium
+validation_class: golden
+perspective_bindings:
+  operational:
+    explanation: >
+      The operational perspective reads the recovery estate through
+      restoration speed: the restore record is its declared basis, and it
+      holds that the first duty of recovery is returning service — the
+      operator restarts, fails over and restores against the availability
+      target. It treats the authority record as a gate it must pass quickly
+      and the lineage record as a step the runbook must not skip under
+      pressure; its truth model is the running service and its reasoning
+      emphasis is availability, in standing tension with the slower
+      authorities.
+    evidence: [RECOVERY-OPERATIONAL-RESTORE-01, RECOVERY-GOVERNANCE-AUTHORITY-01, RECOVERY-PRESERVATION-LINEAGE-01, NEUTRAL-POSTURE-01]
+  governance:
+    explanation: >
+      The governance perspective reads the recovery estate through declared
+      authority: the authority record is its declared basis, and it holds
+      that recovery performed outside approval is itself a failure — the
+      decision to restore, the deviation and the record of it are governed
+      acts. It treats the restore record as the act authority permits and
+      the lineage record as the accountability trail governance relies on;
+      its truth model is the governed decision and its reasoning emphasis is
+      authority and accountability, and it does not silently yield speed to
+      the operational account.
+    evidence: [RECOVERY-GOVERNANCE-AUTHORITY-01, RECOVERY-OPERATIONAL-RESTORE-01, RECOVERY-PRESERVATION-LINEAGE-01, NEUTRAL-POSTURE-01]
+  preservation:
+    explanation: >
+      The preservation perspective reads the recovery estate through what
+      must survive it: the lineage record is its declared basis, and it
+      holds that a recovery that erases the failing state destroys the only
+      evidence of why the incident happened. It treats the restore record as
+      an act that must snapshot first and the authority record as the
+      mandate under which the evidence is kept; its truth model is the
+      preserved record and its reasoning emphasis is lineage and integrity,
+      contesting any speed that would overwrite it.
+    evidence: [RECOVERY-PRESERVATION-LINEAGE-01, RECOVERY-OPERATIONAL-RESTORE-01, RECOVERY-GOVERNANCE-AUTHORITY-01, NEUTRAL-POSTURE-01]

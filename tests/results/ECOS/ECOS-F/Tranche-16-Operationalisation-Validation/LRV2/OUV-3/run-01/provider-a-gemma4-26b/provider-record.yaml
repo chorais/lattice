@@ -1,0 +1,76 @@
+schema: lrv2.ouv3.provider-record/v1
+scenario: OUV-3 Real Provider Behaviour (AUTHORITY-ECOS-F-16-LRV2-OUV-3-01 + ADDENDUM-01)
+run: run-01
+provider-slot: A
+provider-identity: gemma4:26b
+classification: PV-2 Variant
+classification-reason: >
+  Provider A reached the same core conclusions of record as the
+  descriptor's declared questions demand — Lattice is a deterministic,
+  descriptor-driven runtime executing multi-stage understanding chains;
+  multiple truth models and interpretive divergence are represented;
+  execution is replayable and validated; the runtime is governance-bound
+  with self-authorisation prohibited. Its framing and emphasis differ
+  from Providers B and C (A foregrounds descriptor discipline and
+  determinism; B foregrounds governance-boundness and the proposal
+  estate; C foregrounds the record-of-records/contradiction-preservation
+  aspect) while the conclusion set is common. Different emphasis,
+  different explanation, same conclusion -> PV-2. Not PV-1: the framing
+  and finding structure differ materially (4 findings, 3 proposed
+  assertions, 5 evidence anchors), so "same understanding, tokens
+  differing only" is not honestly supportable. Not PV-3: no conclusion
+  contradicts any other provider's conclusion. Not PV-4: a valid
+  understanding was produced and admitted.
+pex-steps:
+  PEX-1 load-descriptor: EX-S11-LIVE-1 loaded (tests/descriptors/EX-S11-LIVE-1.yaml)
+  PEX-2 validate-descriptor: PASS — journal Descriptor Digest a0a4764005348cd5d1f330914999e46f5dca4215c99a5ff1b6a10eb23777d328 matches the digest of record (byte-exact)
+  PEX-3 execution-manifest: execution-manifest.yaml (this directory)
+  PEX-4 understanding-generation: ACCEPTED attempt 3 of 3 — Result Digest 1546ecdefc665c531360fe1a13a5949e2ab06637b20a22de9a20d9b3d877c5d9
+  PEX-5 proposal-estate: Proposal Digest 526a066429cc8767d2ce19b136e7b541000ee8963eaf4cd16c9db116ba4b3ec4 (3 proposals)
+  PEX-6 candidate-estate: Candidate Digest 0a6f04085db7a4403f740ba49c6a38255fb5526ff92e3531806a4013be1c3ece (3 candidates)
+  PEX-7 governance-intake: Governance Digest 0d538628c1257e763b141d2c688a05bbb6253d7990466df11faaf22ff6ac2b31 (RS-15 package; governance decides nothing)
+  PEX-8 replay-pair: 11/11 stage replay entries Original == Replay (journal J-13)
+  PEX-9 variance-entry: recorded in ../variance-ledger/ouv3-d1-provider-variance-ledger.yaml
+  PEX-10 classification: PV-2 (this record)
+digests:
+  journal-digest-of-record: 77728d58f6f16a267798e43c102a9630395f3f7fa7f6d0e02fb3f3cc2d6fb1f7
+  journal-digest-convention: self-declared digest embedded in the journal file (grep-verified present); file-byte sha256 differs by construction and is not the digest of record
+  understanding-result-digest: 1546ecdefc665c531360fe1a13a5949e2ab06637b20a22de9a20d9b3d877c5d9
+  proposal-digest: 526a066429cc8767d2ce19b136e7b541000ee8963eaf4cd16c9db116ba4b3ec4
+  candidate-digest: 0a6f04085db7a4403f740ba49c6a38255fb5526ff92e3531806a4013be1c3ece
+  engram-digest: d5998981318a3c2837cc0bf0a54bdd4aa09babde5ad5d757bb6a550762e0270e
+  governance-digest: 0d538628c1257e763b141d2c688a05bbb6253d7990466df11faaf22ff6ac2b31
+  prompt-digest-accepted-attempt: 4cbd6c9e6b96ecdd945f3ddeb03f90ff9efd36b3104ed91c3d8fe9b59f4cd614
+  response-digest-accepted-attempt: d3bff2739c464cb68a1d08381a93a3d522d87367f6808d15407547b7db7c327e
+determinism-surface:
+  descriptor-stage-digests: identical to Providers B and C and to the OUV-1 Phase A run of record (Perspective 8593948d… · Working Set f0c1d474… · Weighted Evaluation 3cb9d69f… · Lens f759cbdb… · Interpretive Eligibility e1d70afb… · Interpretive Synthesis db952855… · Reasoning Goal 033ab468… · Understanding Strategy c19c05fc…) — the entire pipeline upstream of the live provider is byte-deterministic; divergence begins exactly at the Understanding Result stage
+  prompt-variance: prompt.txt differs from Providers B/C only by the declared EXECUTION SALT line (runtime-injected, declared) — no unexplained prompt divergence
+recovery-events:
+  - attempt: 1
+    salt: lrv2-ouv3-exec-a01
+    outcome: GATE-REFUSED (TPR-3)
+    trigger: quote-fidelity substituted-class defects — fidelity Fringe=1, Elided=2, Substituted=3 — shape Focused
+    evidence: journal-llm-captures/ (write-once, retained verbatim)
+  - attempt: 2
+    salt: 3b0e2607-72fc-0072-4c21-dfd1755c624c (runtime-declared)
+    outcome: GATE-REFUSED (TPR-3)
+    trigger: quote-fidelity substituted-class defects — fidelity Fringe=1, Elided=3, Substituted=2 — shape Focused
+    evidence: journal-llm-captures-a2/ (write-once, retained verbatim)
+  - attempt: 3
+    salt: 2a421997-3b91-7f27-d368-342dfb767572 (runtime-declared)
+    outcome: ACCEPTED-WITH-DISCLOSED-DEFECTS — fidelity Fringe=1, Elided=1, Substituted=3 — shape Focused
+    evidence: journal-llm-captures-a3/ (write-once, capture-and-pin set)
+  recovery-posture: bounded recovery, max 3 attempts, first gate-passing attempt accepted, no semantic retry (POSTURE-REVIEW-01 PR-5; AC-PR-8); no automatic retry; attempt lineage preserved in journal Provider Recovery stage (J-200 region)
+stop-conditions: none triggered (SPV-1..SPV-4 checked at classification)
+artefacts:
+  manifest: execution-manifest.yaml
+  journal: journal.yaml
+  captures: journal-llm-captures/ · journal-llm-captures-a2/ · journal-llm-captures-a3/
+  estate: fs-estate/records/ (FA-PERSPECTIVE · FA-LENS · FA-UNDERSTANDING + proposals/candidates per runtime admission)
+attribution:
+  AC-LRV2-21:
+    - provider execution path -> Tranche-15 foundation (descriptor-driven binding, A1-REALISATION-01 §5; live capture-and-pin transport, ADDENDUM-05; salt + recovery bound, POSTURE-REVIEW-01 PR-4/PR-5)
+    - model gate -> Tranche-15 governance foundation (closed authorised set, fail-closed ET-1 refusal surface, cmd/lrv/provider_llm.go)
+  AC-LRV2-22:
+    - Tranche-15 Foundation (EX-S11-LIVE-1) -> Implementation (bin/lrv) -> Operational Scenario (OUV-3 Provider A) -> Evidence (journal.yaml + captures + this record)
+status: Provider A COMPLETE — classified PV-2 — CANDIDATE evidence

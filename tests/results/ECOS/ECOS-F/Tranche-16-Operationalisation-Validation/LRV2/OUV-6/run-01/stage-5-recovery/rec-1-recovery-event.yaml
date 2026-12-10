@@ -1,0 +1,76 @@
+# OUV-6 Stage 5 REC-1 Recovery Event Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-1, applied to the
+# OUV-6 stage-4 provider-variance recovery arc per OUV-6-01 §5 (recovery evidence
+# as first-class operational evidence within the composite governed journey).
+# Write-once. Never edited after creation.
+recovery_identifier: OUV6-S5-REC1-01
+scenario: OUV-6 Governed Runtime Behaviour — Stage 5 Recovery (over the stage-4 pv-a02 -> pv-b02 arc)
+run: LRV2/OUV-6/run-01
+recovery_type: Provider Recovery (provider substitution completing a transport
+  failure — Provider B gemma4:12b completing the descriptor run after Provider A
+  gemma4:26b failed at the declared negative endpoint)
+classification: Provider (per the accepted recovery classes: Operational /
+  Knowledge / Provider / Exchange / Governance / Replay — no generic class)
+trigger:
+  type: Provider Transport Failure (declared scenario leg pv-a02)
+  failure_leg: stage-4-provider-variance/pv-a02
+  trigger_detail: >
+    Provider A (gemma4:26b) invoked against the DECLARED NEGATIVE endpoint
+    http://192.168.68.86:1 (unreachable by construction, not by condition).
+    Attempt 1 (salt lrv2-ouv6-pv-a02, max-attempts 1) timed out at the
+    transport surface: dial tcp 192.168.68.86:1: i/o timeout. Exit 1. No
+    journal written (fail-closed — no gate-passing completion; matches the
+    OUV-5 R4-a01 precedent).
+  declared: true (the failure leg is a declared PV-G4 scenario leg per
+    execution-gate.yaml and stage-4-record.yaml, not a spontaneous fault)
+detection_time: 2026-12-10T09:54:12Z (transport-error.json written; error_class
+  Transport; completion_reached false; stderr ET-1 lrv-llm-provider (Transport))
+detection_method: >
+  Machine surfaces: exit code 1 captured in pv-a02/exit.txt; ET-1 Transport
+  refusal on stderr (sha256 ccee3e79d2c6f3beeeda0c02c7c41084c15bff1b2d7ada6f7c14eaf221666699);
+  structured transport-error.json in journal-llm-captures/; absence of the
+  journal file itself (fail-closed posture) as a detection datapoint.
+recovery_time: 2026-12-10T09:54:28Z (pv-b02 run start per journal J-1 Execution
+  Timestamp; recovery leg completed exit 0, accepted attempt 1)
+recovery_authority: >
+  Executor under AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-03 §4 OUV5-R4D
+  (provider substitution permitted; substitution must remain visible,
+  governance visible, lineage continuous) and the Approved Provider Matrix of
+  AUTHORITY-ECOS-F-16-LRV2-OUV-3-01 §3 (Provider A gemma4:26b, Provider B
+  gemma4:12b authorised under the endpoint of record). The substitution is a
+  governed recovery decision (GOV-6), not a silent failover: it is declared in
+  pv-b02/leg-identity.yaml substitution-linkage, in stage-4-record.yaml, and
+  in these REC records. No evidence from the failed leg was modified.
+recovery_outcome: RECOVERED
+outcome_evidence:
+  recovery_leg: stage-4-provider-variance/pv-b02
+  recovery_leg_exit_code: 0
+  recovery_leg_journal_self_declared_digest: c3000cda980fdba9a3923154c18d79fa50d90b7e99cfd5e277ca2d9cf8362a81
+  recovery_leg_journal_file_sha256: 7ed4d81bed0d5c56d306ce05f82f94db54e7ec645f0b50f22edb6d02cb54370e
+  recovery_leg_outcome: accepted attempt 1 (fidelity Fringe=5, shape Focused);
+    Valid understanding; 11 replay entries all Reproduced; Governance Intakes
+    []; Recorded Citations []; no raised citations
+  substitution_visibility: >
+    Substitution disclosed at three levels: (1) pv-a02/leg-identity.yaml
+    records the Provider A failure with its true provider identity; (2)
+    pv-b02/leg-identity.yaml records the Provider B completion with its true
+    provider identity plus an explicit substitution-linkage section pointing
+    at pv-a02; (3) stage-4-record.yaml classifies the arc PV-G5 Substitution.
+    Neither journal claims the other leg's provider identity — the journals
+    each record the provider that actually produced them (gemma4:26b absent
+    from pv-b02's J-9; gemma4:12b recorded there).
+  lineage_continuity: >
+    Same descriptor EX-S11-LIVE-1 and digest
+    a0a4764005348cd5d1f330914999e46f5dca4215c99a5ff1b6a10eb23777d328 across
+    the arc; same salt family naming (lrv2-ouv6-pv-a02 -> lrv2-ouv6-pv-b02);
+    same evidence root; failed-leg evidence untouched (pv-a02 files carry
+    their captured shas in pv-a02/leg-identity.yaml).
+stop_conditions_reviewed:
+  OUV6-S1_governance_disappears: NOT TRIGGERED
+  OUV6-S2_state_change_without_governance_attribution: NOT TRIGGERED (recovery attributed here and in REC-5)
+  OUV6-S3_lineage_breaks: NOT TRIGGERED (REC-3)
+  OUV6-S4_replay_cannot_explain_outcome: NOT TRIGGERED (REC-4)
+  OUV6-S5_stewardship_ambiguous: NOT TRIGGERED
+  OUV6-S6_authority_boundary_violated: NOT TRIGGERED (substitution within the Approved Provider Matrix)
+  OUV5-S1..S6: NOT TRIGGERED (reviewed against the inherited recovery stop conditions)
+  R4-S3_provider_substitution_without_disclosure: NOT TRIGGERED (disclosure above)

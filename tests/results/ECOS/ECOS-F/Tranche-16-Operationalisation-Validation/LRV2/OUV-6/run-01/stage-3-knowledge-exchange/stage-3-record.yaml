@@ -1,0 +1,112 @@
+# OUV-6 Run-01 Stage 3 — Knowledge Exchange (governed knowledge transfer)
+# CANDIDATE operational evidence; disposition belongs to the Authority.
+stage: OUV-6 stage 3 of the composite operational journey (OUV-6-01 §4)
+scenario-element: Knowledge Exchange (Model-1 Exchange Fabric, operationally)
+participants-of-record:
+  origin: S1/Srv1 — long-lived postgres operational estate, steward-lrv2-estate
+  receiver: S2/Srv2 — run-scoped sqlite estate, steward-ouv6-receiver
+  refusal-receiver: dedicated sqlite estate, steward-refusal-receiver
+    (separate estate so governance-record ids cannot collide across legs —
+    OUV-5 R3 accepted pattern)
+agreement: lrv2-ouv6-agreement-s1-to-s2 (matched: true on every leg)
+execution-chain:
+  - leg: export (S1 → exchange point)
+    command-shape: >
+      go run ./cmd/lattice-exchange -mode export -provider postgres
+      -pg-dsn <estate DSN> -class FA-ASSERTION
+      -exchange-point exchange-points/xp-ouv6-s1-to-s2
+      -steward steward-lrv2-estate
+      -agreement lrv2-ouv6-agreement-s1-to-s2
+      -replay-reference lrv2-ouv6-replay-s1-to-s2
+    capture: export-stdout.txt
+    outcome: 4 exported, 0 refused (asrt-positive-001..004; manifest.yaml +
+      XCHG-001..004.exchange.yaml + artefact files on the point)
+  - leg: import (exchange point → S2 sqlite receiver)
+    capture: import-stdout.txt; import-report-clean.yaml (copy of the
+      write-once report on the point; original retained on the point)
+    outcome: 4 accepted, 0 refused (agreement matched: true); per-entry
+      lineage_continuation == origin estate sha256 (8c155f4c…, df0d39e4…,
+      b9456b34…, 2b5817b7…); govrec-import-XCHG-001..004 written in the S2
+      estate (acceptance/Visibility)
+    governance-event: GOV-7 (Exchange Decision — 4x Acceptance)
+    governance-record-sample: govrec-import-XCHG-004-acceptance-s2.txt
+  - leg: tampered integrity import (tampered point → refusal receiver)
+    method: >
+      cp -R copy of the clean point to exchange-points/xp-ouv6-tampered/
+      with one statement byte-mutation in asrt-positive-002.artefact.yaml
+      ("Continuation probe —" → "Continuation probeX —"); manifest
+      untouched. Setup note: the copy initially carried the clean point's
+      import-report.yaml; the first import attempt was refused at the
+      exchange-point report write-once layer BEFORE its report could be
+      written (transcribed capture: import-tampered-attempt-1-report-refused.txt)
+      while its entry processing had already admitted the three untampered
+      artefacts into the refusal receiver (proven by estate state:
+      identities 001/003/004 present, govrec-XCHG-002 integrity record
+      present — see below). The carried report was then removed (leg
+      setup, documented) and the import re-executed with an explicit
+      report path.
+    capture: import-tampered-stdout.txt; import-tampered-report.yaml
+    outcome: 0 accepted, 4 refused (agreement matched: true)
+    refused-XCHG-002: integrity — "artefact digest mismatch: manifest
+      df0d39e405bc7f4b84a66f270d18018418d4ea37018c53b5be264f3797be6d93,
+      received 2af2cd37df80261d8c8ed9b66dd2824654af7cd338047f1a6913bae7a1e85841"
+    governance: govrec-import-XCHG-002 in the refusal receiver — Authority
+      Class Review, Governing Instrument Challenge (GOV-3/GOV-4),
+      refusal_reason integrity; captured:
+      govrec-import-XCHG-002-refusal-receiver.txt
+    refused-XCHG-001/003/004: collision — identities already present at
+      receiver from the first attempt's processing; fail closed, no
+      overwrite (ET-1)
+    governance-event: GOV-2 (integrity refusal) + GOV-3/GOV-4
+      (Review/Challenge)
+    evidence-classification: FAILURE EVIDENCE (captured, explained,
+      governed, traceable); tampered artefact never entered an estate
+    integrity-capture:
+      pre-tamper-sha256: df0d39e405bc7f4b84a66f270d18018418d4ea37018c53b5be264f3797be6d93
+      post-tamper-sha256: 2af2cd37df80261d8c8ed9b66dd2824654af7cd338047f1a6913bae7a1e85841
+      manifest-sha256-unchanged: true
+  - leg: duplicate re-import (clean point → S2 receiver, second time)
+    capture: import-duplicate-refused-stdout.txt
+    outcome: refused at the exchange-point report write-once layer —
+      "ET-1 exchange-write: write-once refusal: .../xp-ouv6-s1-to-s2/
+      import-report.yaml (file exists)"; exit 1
+    governance-event: GOV-2 (Refusal — write-once exchange layer)
+    evidence-classification: FAILURE EVIDENCE (captured, explained,
+      governed, traceable)
+provenance-extension (KEM §10 four fields):
+  evidence: provenance-extension-diff-004.txt
+  method: receiver document (sqlite records, extracted read-only) diffed
+    against the exchange-point origin artefact for asrt-positive-004
+  observed-extensions: Authority block gained exactly
+    exchange_agreement (lrv2-ouv6-agreement-s1-to-s2),
+    exchange_record (XCHG-004),
+    lineage_continuation (2b5817b7…29524 — equal to the origin estate
+    sha256 of record; origin preserved),
+    origin_steward (steward-lrv2-estate)
+  nothing-rewritten: all pre-existing fields byte-equal (indentation
+    normalisation only); no origin field replaced
+exc-capture:
+  EXC-1-source-participant: S1/Srv1, steward-lrv2-estate (manifest
+    origin_steward)
+  EXC-2-target-participant: S2/Srv2, steward-ouv6-receiver (import report
+    importing_steward)
+  EXC-3-exchange-record: XCHG-001..004.exchange.yaml (write-once on point)
+  EXC-4-governance-decision: 4x accepted (s2) + integrity/Review/Challenge
+    refusal (refusal receiver) + collision/write-once refusals; all with
+    recorded reasons
+  EXC-5-lineage-before: origin artefact sha256 values (equal to origin
+    estate documents)
+  EXC-6-lineage-after: lineage_continuation values == origin sha256;
+    provenance extended, nothing replaced
+  EXC-7-replay-evidence: manifest.yaml + XCHG exchange records + import
+    reports + govrecs; replay-reconstruction demonstrated in the OUV6-R1
+    behaviour matrix (stage-3 rows)
+  EXC-8-provider-context: exchanged artefacts are the governed evolution
+    products of stage 2 (asrt-positive-004 carries the OUV-6 stage-2
+    provenance); exchange preserved them unchanged
+stop-conditions: {}
+  # OUV6-S1..S8: none triggered. The integrity refusal is classified,
+  # explained and governed (no OUV4-S5-class mutation without explanation).
+  # S8 traceability: exchange behaviour traces to accepted WS-F design +
+  # internal/exchange implementation via RTM-LRV2-6.
+result: PASS

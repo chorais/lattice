@@ -1,0 +1,124 @@
+# OUV5-R2 REC-2 Failure Evidence Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-2
+# (Failure Identifier, Failure Class, Failure Cause, Operational Surface,
+# Affected Artefacts, Governance Classification)
+# Write-once. Never edited after creation.
+failure_identifier: OUV5-R2-REC2-01
+scenario: OUV5-R2 Knowledge Mutation Failure
+run: LRV2/OUV-5/run-01
+failure_class: Knowledge
+failure_events:
+  - failure_id: OUV5-R2-REC2-01-A01
+    leg: attempt-01-invalid-trigger
+    failure_type: Grammar-level invalid mutation attempt (trigger outside
+      register-declared closed set)
+    failure_cause: >
+      Request foundation-ouv5r2-a01 supplied trigger "Provider Escalation",
+      which is outside the register-declared closed trigger set of
+      FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS (ADR-0132 D-4; INV-8;
+      closed set: Import, Node Reconnection, Explicit Submission,
+      Governance Initiation, Understanding Events). Refused at the
+      closed-set gate (internal/evolution request.go:198) at dispatch,
+      before any store access.
+    observed: >
+      exit 1; stderr: "LATTICE: FAIL (dispatch foundation): ET-1
+      foundation-request [E-ENUM-MEMBERSHIP] (trigger): trigger Provider
+      Escalation is outside the register-declared closed trigger set of
+      FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS (ADR-0132 D-4; INV-8)";
+      stdout empty; no outcome document; no estate write (ESTATE
+      BYTE-UNCHANGED after the leg — machine-proven by
+      attempt-02-unrealised-candidate/estate-after-a02-sha256-manifest.txt
+      being byte-identical to
+      pre-state/estate-seed-sha256-manifest.txt, since both refused legs
+      perform zero estate writes and were executed before any successful
+      leg).
+    failure_classification_note: DECLARED scenario leg (execution-gate-r2.yaml
+      attempt a01), recorded as observed operational reality — FAILURE
+      EVIDENCE, not programme failure.
+  - failure_id: OUV5-R2-REC2-01-A02
+    leg: attempt-02-unrealised-candidate
+    failure_type: Population-level invalid mutation attempt (referenced
+      candidate not a realised record)
+    failure_cause: >
+      Request foundation-ouv5r2-a02 supplied a valid closed-set trigger
+      (Governance Initiation) but referenced ghost candidate
+      ff-evolution-candidate-ouv5r2-ghost-001, which is not a realised
+      estate record. The Stage-1 realised-population gate
+      (internal/evolution execute.go:120-139) produced a content-free
+      denial outcome under the ADR-0126 posture.
+    observed: >
+      exit 0 with a governed denial outcome document on stdout (denial:
+      true; denial_reason "the referenced evolution candidate is not a
+      realised record; the execution denies content-free (ADR-0126
+      posture)"; signals FF-EVOLUTION-CANDIDATE enumerated: 1 / matched: 0;
+      trust matched 0 / resolved None; visibility gated false / denied
+      false); stderr empty; no record persisted; estate byte-unchanged
+      (attempt-02-unrealised-candidate/estate-after-a02-sha256-manifest.txt
+      byte-identical to the seed manifest).
+    reviewer_disclaimer_of_record: >
+      The denial outcome document prints candidate "realised: true" — a
+      known denial-builder presentation quirk (execute.go:505-509), NOT an
+      estate inconsistency. The authoritative denial determination is
+      denial: true + matched: 0 + denial_reason. Recorded verbatim so an
+      independent reviewer reads the artefact correctly.
+    failure_classification_note: DECLARED scenario leg (execution-gate-r2.yaml
+      attempt a02) — FAILURE EVIDENCE.
+  - failure_id: OUV5-R2-REC2-01-A04
+    leg: attempt-04-duplicate-refused
+    failure_type: Duplicate re-execution refusal (write-once /
+      no-history-rewrite discipline as machine behaviour)
+    failure_cause: >
+      The a03 request file was re-issued byte-identical
+      (attempt-04-duplicate-refused/request-reissued-identical.yaml; sha256
+      6846002460427047268e630ff20ac52b6253cde0a8969b55e0b6ddf5dab7407e —
+      identical to the a03 fixture sha, dual-shasum captured). The full
+      pipeline re-executed deterministically and was refused at the persist
+      stage: the FD trigger-event record already exists (ET-1; IA-01 no
+      silent overwrite).
+    observed: >
+      exit 1; stderr: "LATTICE: FAIL (dispatch foundation): evolution:
+      persist FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS
+      fd-reeval-trigger-ouv5r2-001: ET-1 persist: record already exists:
+      FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS/
+      fd-reeval-trigger-ouv5r2-001"; stdout empty; estate byte-unchanged
+      (attempt-04-duplicate-refused/estate-after-a04-sha256-manifest.txt
+      differs from the seed manifest only by the FD line introduced by
+      attempt-03 — no a04 change).
+    failure_classification_note: DECLARED scenario leg (execution-gate-r2.yaml
+      attempt a04) — FAILURE EVIDENCE functioning as history-preservation
+      proof: the estate refuses to rewrite its own history.
+operational_surface: >
+  cmd/lattice foundation (re-evaluation foundation invocation surface,
+  ECOS-F:7:3) over the continuous run-scoped filesystem estate
+  fs-estate-continuous/; internal/evolution foundation executor
+  (closed-set trigger gate, realised-population gate, FD trigger-event
+  persistence with round-trip verification); fail-closed admission via
+  internal/store/admission. No provider is invoked anywhere in this
+  scenario (deterministic estate computation; recorded explicitly in
+  execution-gate-r2.yaml).
+affected_artefacts:
+  estate_records_affected: none by any refusal leg; exactly one record added
+    by the recovery leg (FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS/
+    fd-reeval-trigger-ouv5r2-001.yaml, sha256
+    66d7d0cc03dbd459d921cbcd13c54988d469ebb26398ba3da630b5650eb07e7f)
+  five_seed_records: byte-unchanged across all four legs (seed manifest
+    lines identical in every after-leg manifest)
+  no_partial_or_ghost_record_admitted: true (the ghost candidate identifier
+    never entered the estate; verified by manifests)
+governance_classification: >
+  FAILURE EVIDENCE (declared, captured, explained, governed, traceable) —
+  acceptable evidence under the LRV2 P2 evidence rules.
+disclosed_inspection_note: >
+  post-state/fd-record-retrieval.txt records a lattice inspect usage
+  refusal (inspect requires exactly one address of form scheme://id). A
+  subsequent session verification with the correct address form
+  (FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS://fd-reeval-trigger-ouv5r2-001)
+  was refused at the knowledge-plane seam ("knowledge FROM scheme
+  fd-re-evaluation-trigger-and-outcome-records resolves to no register
+  class") — the FD scheme is not a seam-resolvable register knowledge
+  class. Both inspection refusals are retained as disclosed mechanics; the
+  FD record of record is the estate file itself
+  (fs-estate-continuous/records/FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS/
+  fd-reeval-trigger-ouv5r2-001.yaml), whose sha256
+  66d7d0cc03dbd459d921cbcd13c54988d469ebb26398ba3da630b5650eb07e7f matches
+  the attempt-03 outcome document foundation_record.sha256 exactly.

@@ -1,0 +1,61 @@
+schema: lrv2.ouv3-d2.provider-behaviour-analysis/v1
+deliverable: OUV3-D2 Provider Behaviour Analysis (AUTHORITY-ECOS-F-16-LRV2-OUV-3-01 §11)
+question: How did each provider reason?
+status: CANDIDATE — executor evidence; never self-ACCEPTED (G-11)
+basis: accepted-attempt understanding documents (write-once capture sets document.json) + journals
+
+provider-a-gemma4-26b:
+  reasoning-shape: >
+    Structural-first reasoning. A anchored its account in the descriptor
+    discipline: data declared as corpus example, processed through a
+    Load-Validate-Digest-bound harness, executed along a multi-stage
+    understanding chain ending in governance handoff. It characterised
+    Lattice as deterministic and descriptor-driven, foregrounded the
+    representation of multiple truth models and interpretive divergence
+    as a capability, and closed on the governance boundary
+    (self-authorisation prohibited; provider-legitimate authority
+    external). One finding was classed Anomaly (the divergent-truth-model
+    capability), the rest Structural/Procedural. 4 findings · 3 proposed
+    assertions · 1 relationship · 5 evidence anchors.
+  evidence-posture: every finding bound to descriptor-declared evidence ordinals
+
+provider-b-gemma4-12b:
+  reasoning-shape: >
+    Governance-first reasoning. B framed Lattice as a governance-bound
+    runtime transforming data-as-descriptors into a proposal estate, and
+    organised its account around the purpose-of-record language:
+    replayable, auditable, bounded execution preserving interpretive
+    divergence and evidence lineage, with strict separation of runtime
+    capabilities from external authority. 3 findings · 3 proposed
+    assertions · 2 relationships · 5 evidence anchors.
+  evidence-posture: findings bound to descriptor-declared evidence ordinals; disclosed-limitations posture named explicitly
+
+provider-c-gpt-oss:
+  reasoning-shape: >
+    Record-first reasoning. C framed Lattice as a record of records:
+    it stores multiple truth models, preserves contradictions, and
+    provides a replayable, auditable record of understanding and decision
+    support — explicitly without automatic reconciliation. Its
+    distinguishing behaviour was evidentiary anchoring discipline: it
+    bound every finding and assertion to admitted references (11 evidence
+    anchors, the widest binding of the three) and volunteered that no
+    fabricated evidence was disclosed. As a reasoning model its thinking
+    trace is captured separately (thinking.txt) and was not treated as
+    understanding output. 2 findings · 2 proposed assertions · 1
+    relationship · 11 evidence anchors — the structural variance of
+    record (2 vs 3 proposals/candidates) derives deterministically from
+    its 2 declared assertions.
+  evidence-posture: all claims anchored to admitted references; anti-fabrication volunteered
+
+common-conclusion-set:
+  - Lattice is an understanding/record system driven by declared evidence (A: descriptor-driven runtime · B: data-as-descriptors runtime · C: record of records anchored to admitted references)
+  - Multiple truth models / interpretive divergence are represented and preserved (A, B, C)
+  - Execution is replayable and auditable (A, B, C)
+  - Governance bounds the runtime; authority is external; no self-authorisation / no automatic reconciliation (A, B, C)
+  - Contradictions are preserved rather than resolved away (C explicit; A/B implicit in divergence preservation)
+
+behaviour-differences-explained:
+  - framing metaphor differs (runtime vs record-of-records) — aspect emphasis, not contradiction
+  - finding/assertion counts differ (4/3/2) — provider verbosity and anchoring style; content-derived
+  - C bound more evidence references (11 vs 5) — anchoring style, content-derived
+  - A required quote-fidelity recovery (2 gate refusals) — provider token-fidelity behaviour; B and C passed first attempt — provider-specific, explained by TPR-3 classification

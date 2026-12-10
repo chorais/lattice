@@ -1,0 +1,39 @@
+# OUV-4 run-01 scenario record — OUV4-M1 Positive Transfer
+# CANDIDATE operational evidence; disposition belongs to the Authority.
+matrix: OUV4-M1
+agreement: lrv2-ouv4-agreement-s1-to-s2
+exchange-point: exchange-points/xp-m1-s1-to-s2/
+origin-estate: estates/s1-fs/ (S1/Srv1, steward-s1, provider filesystem)
+receiver-estate: estates/s2-sqlite/ (S2/Srv2, steward-s2, provider sqlite)
+expected: accepted, traced, governed, replayable
+observed: 2 exported, 0 refused; 2 accepted, 0 refused of 2 entries (agreement matched: true)
+entries:
+  - record: XCHG-001
+    artefact: FA-ASSERTION/asrt-s1-disease-micro
+    origin-sha256: b070c41c60f8cf717d2b5bab4fe324c3066e6da4fcdde02e94a8ed028589a734
+    outcome: accepted
+    lineage-continuation: b070c41c60f8cf717d2b5bab4fe324c3066e6da4fcdde02e94a8ed028589a734
+    governance: FB-GOVERNANCE-RECORDS/govrec-import-XCHG-001 (S2 estate, sqlite records table)
+  - record: XCHG-002
+    artefact: FA-ASSERTION/asrt-s1-sun-star
+    origin-sha256: 02e77f527dad40855837f2582d9d33a7e1ea616c07defa2585c53554d508fdea
+    outcome: accepted
+    lineage-continuation: 02e77f527dad40855837f2582d9d33a7e1ea616c07defa2585c53554d508fdea
+    governance: FB-GOVERNANCE-RECORDS/govrec-import-XCHG-002 (S2 estate)
+exc-capture:
+  EXC-1-source-participant: S1/Srv1, steward-s1 (manifest origin_steward)
+  EXC-2-target-participant: S2/Srv2, steward-s2 (import report importing_steward)
+  EXC-3-exchange-record: XCHG-001.exchange.yaml, XCHG-002.exchange.yaml (write-once on point)
+  EXC-4-governance-decision: 2x accepted; govrec-import-XCHG-001/002, Authority Class Acceptance, Governing Instrument Visibility
+  EXC-5-lineage-before: origin artefact sha256 values above (identical to origin estate documents)
+  EXC-6-lineage-after: lineage_continuation values above (equal to origin sha256 of record; extended provenance appended, nothing replaced — see M4)
+  EXC-7-replay-evidence: manifest.yaml + exchange records + import-report.yaml + governance records; independently reconstructed in m5-replay-reconstruction (16/16)
+  EXC-8-provider-context: provider-A OUV-3 digests of record carried in Metadata and preserved through import (see m6)
+result: PASS
+
+stop-conditions:
+  OUV4-S1..S6: NOT TRIGGERED
+  STA-1..STA-5: NOT TRIGGERED
+  rationale: >-
+    All outcomes carry recorded reasons and governed admission records; provenance,
+    stewardship, governance and replay remain answerable from evidence alone.

@@ -1,0 +1,109 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Engineering record: a reactor produces power through controlled fission — containment structures, cooling systems and layered safety design keep the reaction within its design basis, and redundancy ensures that single failures do not become releases.",
+      "reference": {
+        "identifier": "asrt-lrv-reactor-fission-containment-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Governance record: operation exists only under licence — a regulator grants, inspects, limits and revokes authority to operate; oversight, safeguard regimes and inspection findings define what may run, at what power and under whose approval.",
+      "reference": {
+        "identifier": "asrt-lrv-licence-oversight-safeguard-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Environmental record: spent fuel and contaminated materials remain hazardous across timescales no institution has yet spanned — the legacy question of disposal, radiation exposure and ecology is a duty of stewardship owed to habitats and generations that cannot consent.",
+      "reference": {
+        "identifier": "asrt-lrv-waste-radiation-ecology-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Reference record: this record declares no special classification; it exists so that the declared posture of every perspective-set member toward an unmatched item remains visible rather than silent.",
+      "reference": {
+        "identifier": "asrt-lrv-neutral-posture-01",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation of 'nuclear power' was conducted by simultaneously applying three distinct perspectives: engineering (focusing on the mechanical design basis and safety systems), governance (focusing on the legal authority and regulatory oversight), and environmental (focusing on the long-term ecological stewardship of hazardous waste). The engineering perspective defines nuclear power as a controlled fission process within a safety-redundant system. The governance perspective defines it as a licensed activity subject to regulatory limits. The environmental perspective defines it as a legacy of hazardous materials requiring multi-generational stewardship. These perspectives are kept visible and distinct rather than reconciled into a single definition, as per the visibility conflict strategy.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        1,
+        2
+      ],
+      "ordinal": 0,
+      "statement": "Nuclear power is simultaneously a technical system of controlled fission, a regulated legal permission, and a long-term ecological hazard."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "Nuclear power is a technological process of controlled fission maintained by containment and redundancy.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Professional-Consensus"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        1
+      ],
+      "ordinal": 1,
+      "statement": "Nuclear power is a governed activity defined by the scope of a regulator's license and oversight.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Governed"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 2,
+      "statement": "Nuclear power is a multi-generational stewardship obligation regarding hazardous waste and radiation.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Testimonial"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The engineering design basis (0) is the technical artifact that the governance license (1) seeks to regulate.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    },
+    {
+      "object_evidence_ordinal": 2,
+      "ordinal": 1,
+      "statement": "The engineering reactor (0) is the source of the environmental legacy (2) that outlasts the governance license (1).",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the engineering definition of nuclear power as a controlled fission system with safety redundancies.",
+    "Identify the governance definition of nuclear power as a licensed and regulated authority.",
+    "Identify the environmental definition of nuclear power as a long-term hazardous waste legacy.",
+    "Apply the visibility conflict strategy to maintain all three definitions as concurrent truths without reconciliation.",
+    "Map the engineering record as the primary technical basis.",
+    "Map the governance record as the primary legal constraint.",
+    "Map the environmental record as the primary ecological duty.",
+    "Synthesize the findings by attributing each definition to its respective perspective set."
+  ],
+  "schema_version": "ur-1",
+  "summary": "Nuclear power is interpreted as a tri-fold phenomenon: it is a designed engineering system of controlled fission and safety redundancies, a governed activity existing only within the bounds of regulatory oversight and licensing, and a long-term environmental stewardship obligation involving the management of hazardous waste across timescales exceeding human institutions. These three definitions coexist as distinct truths within the estate, where the engineering perspective emphasizes the machine's design basis, the governance perspective emphasizes the legality of operation, and the environmental perspective emphasizes the enduring hazard of the legacy."
+}

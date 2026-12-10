@@ -1,0 +1,103 @@
+# OUV-5 Run-01 Execution Gate Record — AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 §16
+# and ADDENDUM-02 §2 Execution Gates
+# No operational run is classified as evidence until all five gates are
+# present. This record is written BEFORE execution and never edited after
+# (write-once estate).
+#
+# Gate 1 — Descriptor
+descriptor: lattice/tests/descriptors/EX-S11-LIVE-1.yaml
+descriptor_selection_rationale: >
+  EX-S11-LIVE-1 ("What Is Lattice?") is the same descriptor of record
+  executed live in the accepted Tranche-15 estate and re-executed live in
+  OUV-1..OUV-4 LRV2 runs (descriptor digest of record a0a4764005348cd5d1f
+  330914999e46f5dca4215c99a5ff1b6a10eb23777d328, recorded in the run
+  journal at execution). Re-using it for OUV5-R1 keeps the provider, input
+  and estate posture identical across all OUV scenarios so that recovery
+  variance is attributable to the injected interruption, not to a changed
+  descriptor or provider posture.
+descriptor_digest: recorded in the run journal at execution (J-1 carriage)
+
+# Gate 2 — Scenario Definition
+scenario: OUV-5 Operational Recovery / OUV5-R1 Runtime Interruption
+scenario_source: >
+  AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 §4 OUV5-R1;
+  AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §5;
+  AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-RUN-01-EXECUTION-PLAN (fixed order
+  R1 first, completed and evidenced before R2 begins)
+question_of_record: >
+  Can understanding survive unexpected process termination? (OUV-5-01 §4
+  OUV5-Q1 and ADDENDUM-02 §5 Objective.) Not: can a process be killed?
+authority_reminder_of_record: >
+  Recovery is not repair. Evidence must demonstrate State Before, Runtime
+  Stop, Restart, Recovered State, Replay Evidence with explicit comparison
+  (OUV-5-01 §4). Success is Lineage Preserved, Recovery Recorded,
+  Understanding Intact. Recovery event classes per ADDENDUM-02 §4 (no
+  generic class). Stop conditions OUV5-S1..S6 (ADDENDUM-02 §12) monitored
+  throughout. Rollback protocol RP-1..RP-6 (ADDENDUM-02 §13) applies on
+  any stop-condition trigger. Recovery evidence schema REC-1..REC-5
+  (ADDENDUM-02 §3) required per recovery event. RTM-LRV2-5 populated
+  DURING execution, not retroactively (RUN-01 execution plan).
+
+# Gate 3 — Implementation Reference
+implementation_references:
+  - cmd/lrv (understanding-chain harness of record; descriptor-driven
+    live cycle; journal + llm-captures are the evidence artefacts;
+    journal materialises only at cycle completion)
+  - cmd/lattice (persist / enumerate operators over run-scoped fs estates)
+  - internal/store/admission (ET-1 fail-closed write-once admission: no
+    silent overwrite — the discipline that guarantees an interrupted
+    cycle admits no partial understanding artefacts)
+  - internal/restart + cmd/restartcheck (restart/reload machinery of
+    record from OUV-1 Phase B; referenced posture for process-boundary
+    continuity)
+  - tests/fixtures/generated/assertion-positive-full.yaml (fixture of
+    record for seeding the known-valid estate state)
+
+# Gate 4 — Acceptance Mapping
+acceptance_mapping:
+  primary: AC-LRV2-71, AC-LRV2-72, AC-LRV2-73, AC-LRV2-74, AC-LRV2-75, AC-LRV2-76, AC-LRV2-77, AC-LRV2-78, AC-LRV2-79, AC-LRV2-80
+  thresholds: TD-LRV2-25, TD-LRV2-26, TD-LRV2-27, TD-LRV2-28, TD-LRV2-29, TD-LRV2-30
+  traceability: RTM-LRV2-5 (populated during execution at
+    rtm-lrv2-5-operational-recovery.yaml, one entry per scenario)
+  recovery_matrix: OUV5-RM1 row R1 (ouv5-rm1-recovery-replay-matrix.yaml)
+
+# Gate 5 — Evidence Location
+evidence_location: >
+  lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-5/run-01/
+  (write-once; this directory is never edited after creation; re-runs
+  create run-02, never overwrite)
+
+# Execution posture
+provider_posture:
+  endpoint: http://192.168.68.86:11434   # endpoint of record (never localhost)
+  model: gemma4:12b                      # model of the accepted S11 live estate
+  authorised_model_set: gemma4:26b, gemma4:12b, gpt-oss:latest
+  salt_declaration: >
+    Fresh salt per attempt (POSTURE-REVIEW-01 PR-4; recovery attempts
+    always mint fresh salts): attempt-01 lrv2-ouv5-r1-a01, attempt-02
+    lrv2-ouv5-r1-a02. Recorded in the journals and in the REC records.
+  interruption_method: >
+    Attempt-01 is launched against the run-scoped estate and terminated
+    with SIGKILL while the live provider call is in flight (detected by
+    first appearance of the provider request capture before any response
+    capture). The kill is injected and declared, not spontaneous.
+  estate_pattern: >
+    Attempt-01 runs against fs-estate-a01-interrupted (seeded with the
+    known-valid state fixture). Attempt-02 recovery re-executes from the
+    known-valid state in fs-estate-a02-recovered per ADDENDUM-02 §6 RP-3
+    (recover only from known valid state) with the interrupted estate
+    retained untouched as failure evidence per RP-5. Scratch round-trip
+    validated this mechanism before the evidence run (scratch salts
+    lrv2-scratch-ouv5-interrupt-01/-02/-recover-01, throwaway, no
+    evidence obligations); the scratch run also demonstrated the ET-1
+    fail-closed refusal when a completed cycle's descriptor-carried
+    records are re-persisted against the same estate (IA-01 no silent
+    overwrite), which is the root-cause justification for the RP-3
+    known-valid-state recovery estate pattern.
+  evidence_classification: >
+    This run executes against the live endpoint with real persistence and
+    a real injected interruption: OPERATIONAL EVIDENCE under the LRV2 P2
+    directive evidence rules. The attempt-01 interruption itself is
+    FAILURE EVIDENCE (captured, explained, governed, traceable); the
+    attempt-02 completion is the recovery evidence. Both are retained
+    write-once.

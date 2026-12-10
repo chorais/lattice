@@ -1,0 +1,45 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV5-D4 Lineage Preservation Analysis (AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 §14;
+# disposition AUTHORITY-ECOS-F-16-LRV2-OUV-5-DISPOSITION-01 §11: Recovery Lineage = Realised)
+question: did recovery preserve lineage and extend — never rewrite — history?
+determination-candidate: YES — every recovery preserved the lineage of record and extended the explainable record; zero history rewrites; zero lineage losses
+lineage-preservation-findings:
+  - scenario: OUV5-R1
+    finding: >
+      seeded assertion of record sha256 8c155f4c7f592a9e0a3a06608e72ca592fc
+      86059a773d2dec1985b876ae33817 identical across pre-state, failure
+      state, recovery seed and post-recovery state; interrupted and recovered
+      estates byte-identical (post-state manifests diff-verified:
+      ESTATES-BYTE-IDENTICAL); the interrupted attempt retained write-once
+      as failure evidence (RP-5)
+  - scenario: OUV5-R2
+    finding: >
+      seed digests continuity across the continuous estate; FD trigger-event
+      record persisted (fd-reeval-trigger-ouv5r2-001.yaml, sha256
+      66d7d0cc03dbd459d921cbcd13c54988d469ebb26398ba3da630b5650eb07e7f) with
+      round-trip verification true; the duplicate re-execution refusal is the
+      history-preservation proof — re-execution cannot rewrite history
+      because the machinery itself refuses it (IA-01)
+  - scenario: OUV5-R3
+    finding: >
+      four-way digest identity lineage_continuation = origin digest of record
+      = fixture sha256 of record = manifest artefact_sha256; provenance
+      extended under KEM §10 with origin preserved and receiver added and
+      nothing rewritten (provenance-extension-diff.txt); receiver estate
+      byte-identical pre/post the duplicate refusal (receiver-unchanged-proof.txt)
+  - scenario: OUV5-R4
+    finding: >
+      descriptor of record and declared salts pin attempt 1 of every leg for
+      byte-exact replay at temperature 0 (PR-4); the provider substitution
+      A->B is declared and visible — lineage continuous across the
+      substitution; journals digest-pinned (a03 self-declared 5fb59e01c41c5
+      af4fd0e9a5b4d08c4d7069a45f026fb5a556e15bfe9b5c4156d; a04-recovery
+      self-declared 85a22c16e68258d1d05dc4ac7cf8638777cdc72e6325d660ca43ae1b0c
+      3b9eec)
+  - scenario: OUV5-R5
+    finding: >
+      machine digest verification pass 6/6 declared chain anchors MATCH —
+      the recovery chain itself is reconstructable from evidence alone; 15
+      rec files across R1..R3 counted present
+history-rewrite-events: 0 (TD-LRV2-29 posture; every recovery extended the record: new journals, new FD records, new governance records, new manifest captures — never edits)
+lineage-loss-events: 0 (TD-LRV2-28 posture; TD-LRV2-4 exposure 0 lineage breaks — all CANDIDATE of record)

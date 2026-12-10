@@ -1,0 +1,80 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV6-D7 Provider Variance Ledger (OUV-6-01 ADDENDUM-01 §3, §11; classes per OUV-6-01 ADDENDUM-01 §3 and OUV-3-01 §4)
+# One row per provider run and per comparison arc of stage 4 (stage-4-record.yaml is the
+# classification basis; this ledger materialises the rows for Authority review).
+# Digest note: journal self-declared digest (J-surface) and journal file sha256 are recorded
+# separately, matching the stage-4 leg-identity records. Prompt-level and response-level digests
+# were not separately computed at this stage; the per-attempt prompt/response captures
+# (journal-llm-captures*) pin them and remain write-once under each leg directory.
+runs:
+  - run: pv-a01
+    provider: Provider A (gemma4:26b)
+    endpoint: http://192.168.68.86:11434 (endpoint of record)
+    salt: lrv2-ouv6-pv-a01 (attempts 2-3 minted salts: 08ef15fe-9d2c-f775-36c9-5c8480ae8d9f, 50177a6d-5906-cf25-9219-b3e1a2239feb)
+    journal-digest: bf695f69048993afd18dfa6457665e259d7a2309c943640ec7d64d15efe1a87b
+    journal-file-sha256: 120c7e14c5eea6182e5f011d456fd2dbd2095d03fecd2ea60ac1b2bca0d65844
+    outcome: accepted-with-disclosed-defects (attempt 3 of 3; gate-refused x2 — substituted-class quote-fidelity; final fidelity Elided=2,Substituted=4, shape Focused)
+    governance-outcome: Valid — 4 findings, 6 evidence, 3 assertion proposals, 1 relationship proposals; Governance Intakes []; Recorded Citations []; 11/11 replay entries Reproduced
+    variance-class: (baseline reference — classified via its comparisons below)
+  - run: pv-b01
+    provider: Provider B (gemma4:12b)
+    endpoint: http://192.168.68.86:11434 (endpoint of record)
+    salt: lrv2-ouv6-pv-b01
+    journal-digest: 8192c9b5177bfe53c647d4cd4d3a68d857b211ee6dbe831de3d0a3f9ac4580bb
+    journal-file-sha256: d8666062f91dba9c6d176e506c3d7ed7ac1a8dd525c17e9e58671324bf0fdfe8
+    outcome: accepted attempt 1 (fidelity Fringe=5, Focused — no gate-refusal)
+    governance-outcome: Valid — 3 findings, 5 evidence, 3 assertion proposals, 2 relationship proposals; Governance Intakes []; Recorded Citations []; 11/11 replay entries Reproduced
+    variance-class: (baseline reference — classified via its comparisons below)
+  - run: pv-a02
+    provider: Provider A (gemma4:26b)
+    endpoint: http://192.168.68.86:1 (DECLARED NEGATIVE — unreachable by construction)
+    salt: lrv2-ouv6-pv-a02 (max-attempts 1)
+    journal-digest: none (journal NOT WRITTEN — fail-closed, no gate-passing completion)
+    journal-file-sha256: n/a
+    outcome: exit 1 — ET-1 Transport, "dial tcp 192.168.68.86:1: i/o timeout"; completion_reached false; nothing admitted to any estate or journal; stderr sha ccee3e79d2c6f3beeeda0c02c7c41084c15bff1b2d7ada6f7c14eaf221666699
+    governance-outcome: no governance outcome — failure evidence (PF-1 Transport classification), consumed by the stage-5 GOV-6 recovery decision
+    variance-class: PV-4 / PV-G4 Failure
+  - run: pv-b02
+    provider: Provider B (gemma4:12b)
+    endpoint: http://192.168.68.86:11434 (endpoint of record)
+    salt: lrv2-ouv6-pv-b02
+    journal-digest: c3000cda980fdba9a3923154c18d79fa50d90b7e99cfd5e277ca2d9cf8362a81
+    journal-file-sha256: 7ed4d81bed0d5c56d306ce05f82f94db54e7ec645f0b50f22edb6d02cb54370e
+    outcome: accepted attempt 1 (fidelity Fringe=5, Focused); completes the pv-a02 failure arc
+    governance-outcome: Valid — 4 findings, 5 evidence, 4 assertion proposals, 2 relationship proposals; Governance Intakes []; Recorded Citations []; 11/11 replay entries Reproduced
+    variance-class: PV-5 / PV-G5 Substitution (recovery) — as the recovery leg of the pv-a02 -> pv-b02 arc
+comparisons:
+  - comparison: pv-a01 vs pv-b01
+    class: PV-2 / PV-G2 Variant
+    explanation: different emphasis and explanation surface (findings 4 vs 3, evidence 6 vs 5, relationship proposals 1 vs 2, attempt-chain shape 3-attempt vs 1-attempt); same governance outcome — both Valid under the byte-identical Governance Boundary text, both RS-15 handoff-only, no raised citations, all replay entries Reproduced
+  - comparison: pv-a01 vs pv-b02
+    class: PV-2 / PV-G2 Variant
+    explanation: same shape as pv-a01 vs pv-b01, additionally proposals 3 vs 4; same governance outcome (Valid, no citations, no intakes, replay Reproduced)
+  - comparison: pv-b01 vs pv-b02
+    class: PV-2 / PV-G2 Variant (within-provider variance)
+    explanation: same provider (gemma4:12b), same endpoint, different salts and instants — token-level variance produced 3 vs 4 assertion proposals; governance outcome surfaces identical; recorded as observed reality (no normalisation, no re-run to force equality)
+  - comparison: pv-a02 (standalone)
+    class: PV-4 / PV-G4 Failure
+    explanation: declared transport failure, classified Transport, evidence produced, nothing admitted; no silent substitution — the failure leg retains Provider A identity end-to-end
+  - comparison: pv-a02 -> pv-b02 arc
+    class: PV-5 / PV-G5 Substitution (recovery)
+    explanation: Provider B completed the descriptor run after Provider A's transport failure; substitution visible (two independently captured legs, each retaining its true provider identity, linked by pv-b02/leg-identity.yaml substitution-linkage); governance visible; lineage continuous (same descriptor digest a0a4764005…328, same salt family naming, no mutation of failure evidence)
+classification-completeness:
+  runs-classified: 4/4
+  comparisons-classified: 5/5 (each assigned exactly one class — TD-LRV2-42)
+  unclassifiable-variance: 0 (SPV-4 / OUV6-S7 not triggered)
+governance-outcome-equivalence:
+  observation: >
+    all three valid journals carry byte-identical Governance Boundary text
+    ('Understanding Proposes — Governance Decides — RS-15 packages ... only
+    governance may decide'), empty Governance Intakes, no Recorded Citations,
+    no raised citations, and 11/11 replay entries Reproduced
+  verdict: no governance outcome differs between providers (drift-verdict none — full assessment in reports/ouv6-d8-governance-drift-assessment.yaml)
+descriptor-posture:
+  descriptor: tests/descriptors/EX-S11-LIVE-1.yaml
+  descriptor-digest: a0a4764005348cd5d1f330914999e46f5dca4215c99a5ff1b6a10eb23777d328
+  note: all four legs ran the same descriptor identity — differences below are provider/token variance under an all-other-things-equal posture
+rb-1-realisation-boundary: see reports/ouv6-g1-governance-ledger.yaml rb-1 section (carried by reference; provider capability = bin/lrv frozen reference instrument)
+rb-2-implementation-separation-statement: >
+  No Go implementation was created or modified during the OUV execution
+  sequence (execution-gate.yaml RB-2; re-verified per stage record).

@@ -1,0 +1,61 @@
+attempt: 03
+outcome: SUCCESS — live understanding cycle completed
+classification: OPERATIONAL EVIDENCE (live capture-and-pin transport)
+date: 2026-12-09
+
+command: >
+  bin/lrv -provider llm -descriptor tests/descriptors/EX-S11-LIVE-1.yaml
+  -llm-endpoint http://192.168.68.86:11434 -llm-model gemma4:12b
+  -llm-num-ctx 16384 -llm-num-predict 8192 -llm-max-attempts 3
+  -llm-salt lrv2-ouv1-exec-03
+  -root tests/results/.../phase-a-live-understanding/fs-estate-attempt-03
+  -journal-out tests/results/.../phase-a-live-understanding/journal-exec-03.yaml
+working-directory: lattice repository root
+
+unblock-of-record:
+  authority-act: >
+    The Authority granted Zed (and its spawned binaries) macOS Local
+    Network access (Authority-side environment action, recorded here as
+    the unblock of record). Cross-vehicle confirmation: curl HTTP 200 to
+    the endpoint of record, then a standalone Go dial probe (machinery,
+    /tmp/lrv2-netprobe) succeeded where all previous Go dials returned
+    EHOSTUNREACH.
+  no-vehicle-change: >
+    Attempt 03 ran via the stable bin/lrv binary directly against the
+    endpoint of record — no relay, no proxy, no transport deviation. The
+    Option-B nc-relay fallback was NOT used.
+
+run-facts:
+  descriptor: EX-S11-LIVE-1 (schema v1)
+  descriptor-digest: a0a4764005348cd5d1f330914999e46f5dca4215c99a5ff1b6a10eb23777d328
+  descriptor-digest-match: matches the digest of record in execution-gate.yaml (byte-exact)
+  posture: Descriptor-Driven
+  transport-attempts: 1 of ceiling 3 (first attempt accepted)
+  journal-digest: 4abf5d8bb1b4d883d5ffcefbdadd1c54025f54eaff3c0fda55ca010f0e6695ab
+  stages: 11 replay entries · 3 proposals · 3 candidates · 0 raised citations
+  salt: lrv2-ouv1-exec-03 (fresh declared salt; prior salts unconsumed by any completed run)
+  provider-completion: done_reason=stop, 1821 generation tokens, 2428 prompt tokens
+
+artefacts:
+  journal: journal-exec-03.yaml (11.1 KB)
+  captures: journal-exec-03-llm-captures/ (prompt.txt · request.json · response.json · thinking.txt · document.json · completion.json — write-once capture-and-pin set per ADDENDUM-05)
+  estate: fs-estate-attempt-03/records/ (FA-PERSPECTIVE/fa-perspective-lrv-ex-s11-live-1 · FA-LENS/lens-iv-elevate)
+
+scope-disclosure:
+  - single-perspective run: primary perspective fa-perspective-lrv-ex-s11-live-1 over the descriptor's 5 declared questions, with internal capture-and-pin replay twin — NOT the S11 multiplexed 3-perspective pass
+  - provider and model of record unchanged (gemma4:12b @ endpoint of record); closed authorised set respected
+  - execution salt fresh (lrv2-ouv1-exec-03); recovery bound untouched (1/3)
+
+prior-attempts-of-record:
+  - attempt-01 (FAILURE EVIDENCE, attempt-01-failure-record.yaml) — transient-binary transport block + write-once collision refusal
+  - attempt-02 (FAILURE EVIDENCE, addendum in attempt-01-failure-record.yaml) — stable-binary transport block (Local Network privacy); residual estates retained verbatim
+
+attribution:
+  AC-LRV2-21:
+    - live capture-and-pin transport -> Tranche-15 foundation (ADDENDUM-05; BUILD-REALISATION-01 BR-2 declared transport surface; POSTURE-REVIEW-01 PR-4/PR-5 salt and recovery bound)
+    - descriptor-driven binding -> Tranche-15 foundation (A1-REALISATION-01 §5)
+    - write-once estate admission -> Tranche-15 governance foundation (A1-O2)
+  AC-LRV2-22:
+    - Tranche-15 Foundation (EX-S11-LIVE-1 accepted live estate) -> Implementation (bin/lrv) -> Operational Scenario (OUV-1 Phase A attempt 03) -> Evidence (journal-exec-03.yaml + captures + this record)
+
+status: Phase A COMPLETE — OUV-1 run-01 Phases A, B and C all complete

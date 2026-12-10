@@ -1,0 +1,52 @@
+schema: lrv2.ouv3.run-record/v1
+composite: ouv3-run-01-record.yaml
+scenario: OUV-3 Real Provider Behaviour
+authority: AUTHORITY-ECOS-F-16-LRV2-OUV-3-01 + ADDENDUM-01 (+ standing direction: authorised set = 3 models; Provider D = unauthorised-model ET-1 refusal as FAILURE EVIDENCE)
+date: 2026-12-09
+status: run-01 EXECUTED — evidence CANDIDATE (never self-ACCEPTED, G-11/G-12)
+
+execution-order: A -> B -> C -> D (ratified, serial; no cross-consumption — each provider ran from the descriptor of record only; comparison only after all estates closed)
+
+providers:
+  - slot: A — gemma4:26b — PV-2 Variant — accepted attempt 3/3 after 2 TPR-3 quote-fidelity refusals (accepted-with-disclosed-defects); journal 77728d58…
+  - slot: B — gemma4:12b — PV-2 Variant — accepted attempt 1/3; journal 9ea8158f…
+  - slot: C — gpt-oss:latest — PV-2 Variant — accepted attempt 1/3; 2 proposals/candidates (content-derived, explained); journal a50b4ba4…
+  - slot: D — llama3:latest (unauthorised) — PV-4 Failure — typed ET-1 fail-closed model-gate refusal, exit 1, no journal
+
+headlines:
+  - divergence point of record: divergence begins EXACTLY at the Understanding Result stage; all 8 descriptor-stage digests byte-identical across A/B/C AND identical to the OUV-1 Phase A run (cross-session determinism)
+  - prompt variance of record: only the declared EXECUTION SALT line differs across providers
+  - common conclusion set: 5 conclusions shared by all three providers (see OUV3-D2); zero contradictions (PV-3 = 0)
+  - governance stability: boundary doctrine byte-identical; RS-15 intake decided nothing in all runs; gates uniform; 0 drifts
+  - replay integrity: 11/11 stage pairs Original == Replay in all three journals
+  - classification: 4/4 outcomes classified (PV-1:0 · PV-2:3 · PV-3:0 · PV-4:1); every classification carries inline rationale (AC-LRV2-42)
+  - strongest single demonstration: Provider D — an unauthorised model cannot enter the estate by self-declaration (AC-LRV2-31/36)
+
+deliverables-of-record:
+  OUV3-D1: variance-ledger/ouv3-d1-provider-variance-ledger.yaml
+  OUV3-D2: reports/ouv3-d2-provider-behaviour-analysis.yaml
+  OUV3-D3: reports/ouv3-d3-provider-variance-analysis.yaml
+  OUV3-D4: reports/ouv3-d4-governance-stability-analysis.yaml
+  OUV3-D5: reports/ouv3-d5-failure-analysis.yaml
+  OUV3-D6: reports/ouv3-d6-operational-understanding-determination.yaml
+  OUV3-D7: reports/ouv3-d7-provider-recovery-report.yaml
+  OUV3-D8: reports/ouv3-d8-governance-stability-report.yaml
+  OUV3-D9: reports/ouv3-d9-variance-classification-ledger.yaml
+
+thresholds-of-record:
+  TD-LRV2-8 provider-outcomes-classified 100%: supported (4/4)
+  TD-LRV2-9 provider-outcomes-traceable 100%: supported (descriptor -> journal -> captures -> estate for every run)
+  TD-LRV2-10 unexplained-provider-divergences 0: supported (every divergence explained in OUV3-D3)
+  TD-LRV2-11 governance-drifts 0: supported (OUV3-D4/D8)
+  TD-LRV2-12 lineage-breaks 0: supported
+  TD-LRV2-13 unclassified-outcomes 0: supported (4/4 classified)
+  TD-LRV2-14 provider-outcomes-classified 100%: supported (4/4)
+  TD-LRV2-15 provider-variances-explained 100%: supported (OUV3-D3 inventory)
+  TD-LRV2-16 recovery-events-traced 100%: supported (3/3 A-recovery events with salts + fidelity counts)
+  TD-LRV2-17 governance-drifts 0: supported
+  TD-LRV2-18 unclassified-provider-outcomes 0: supported
+
+stop-conditions: none triggered (SPV-1..SPV-4 checked at every classification)
+no-accepted-artefact-modified: true (descriptor, LRV2-D1/D2, WSF-D1..D8 untouched; bin/lrv unchanged)
+no-commits: true (G-12)
+next: OUV-4 Cross-Service Understanding in ratified order — gated on the realised Model-1 Exchange Fabric (WSF-D7-OD1 realisation authority)

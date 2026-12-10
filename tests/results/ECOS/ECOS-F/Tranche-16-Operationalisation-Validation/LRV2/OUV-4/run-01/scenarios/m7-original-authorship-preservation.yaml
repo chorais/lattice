@@ -1,0 +1,24 @@
+# OUV-4 run-01 scenario record — OUV4-M7 Original Authorship Preservation
+# CANDIDATE operational evidence; disposition belongs to the Authority.
+matrix: OUV4-M7
+question: can S2 determine origin service, origin provenance and original steward from transferred evidence alone?
+evidence-sources: manifest OriginSteward + exchange record + imported Authority origin_steward + import report (no implementation access)
+observed: PASS (checks executed with m6)
+checks:
+  - PASS M7 Q1 who created: exchange record origin_steward == steward-s1
+  - PASS M7 Q2 where originated: manifest origin steward + provider context = S1/Srv1 estate
+  - PASS M7 Q3 which steward owns now: import report importing_steward == steward-s2
+  - PASS M7 Q4 receiver doc: authorship (S1/Srv1 context) and stewardship (S2 import) simultaneously distinct
+  - PASS authorship/stewardship distinction visible in one document (provenance-identifier Srv1 + origin_steward steward-s1 + exchange_agreement on the same receiver doc)
+answers-from-evidence-alone:
+  who-created-this: steward-s1 at S1/Srv1 (origin)
+  where-did-it-originate: S1/Srv1, provider-A operational lineage
+  who-owns-it-now: steward-s2 at S2/Srv2 (receiver)
+result: PASS
+
+stop-conditions:
+  OUV4-S1..S6: NOT TRIGGERED
+  STA-1..STA-5: NOT TRIGGERED
+  rationale: >-
+    All outcomes carry recorded reasons and governed admission records; provenance,
+    stewardship, governance and replay remain answerable from evidence alone.

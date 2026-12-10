@@ -34,9 +34,11 @@ package generation
 import (
 	"crypto/sha256"
 	"encoding/hex"
+	"strconv"
 
 	"github.com/chorais/lattice/internal/confidence"
 	gen "github.com/chorais/lattice/internal/contract/gen"
+	"github.com/chorais/lattice/internal/lens"
 	"github.com/chorais/lattice/internal/perspective"
 	"github.com/chorais/lattice/internal/store"
 	"github.com/chorais/lattice/internal/understandingevent"
@@ -107,13 +109,125 @@ type Conditioning struct {
 	// otherwise, RAT-PCX-F3); the family is independent of any confidence
 	// value (ADDENDUM-02 §6).
 	ConfidenceFamilies map[string]string
+	// LensVocabularies is LV-1 (RL-1, AUTHORITY-ECOS-F-16-LRV2-LENS-
+	// REALISATION-01-RL1): the declared lens vocabulary carriage — one entry
+	// per vocabulary-carrying lens in the declared chain, resolved at binding
+	// time from the FA-LENS records of record by lens.ResolveVocabulary (the
+	// runtime placement D-L1; internal/lens owns lens vocabulary semantics).
+	// Every entry and term is consumed exactly as declared, in declared order,
+	// never repaired, re-ordered or de-duplicated. Absent or empty means the
+	// execution carries no lens vocabulary: the conditioned derivation then
+	// stays byte-identical to every recorded PC-02 conditioned run (RL1 §11
+	// architecture protection — present conditioning without lens vocabulary
+	// is unchanged).
+	LensVocabularies []lens.LensVocabulary
+	// LensConditionings is LV-2 (RL-2, AUTHORITY-ECOS-F-16-LRV2-LENS-
+	// REALISATION-02): the declared lens conditioning carriage — one entry
+	// per vocabulary-carrying lens in the declared chain, resolved at binding
+	// time from the FA-LENS records of record by lens.ResolveConditioning (the
+	// runtime placement, beside the RL-1 D-L1 vocabulary resolution). Every
+	// entry is the canonical projection of the declared lens record consumed
+	// exactly as declared, in declared order, never repaired, re-ordered or
+	// de-duplicated. Absent or empty means the execution carries no lens
+	// conditioning: the conditioned derivation then stays byte-identical to
+	// every recorded run (RL1 §11 architecture protection — present
+	// conditioning without lens conditioning is unchanged).
+	LensConditionings []lens.LensConditioning
+	// PerspectiveSet is MPV-1 (MPV-RL-1A/1B, AUTHORITY-ECOS-F-16-MPV-RL-1):
+	// the declared perspective set carriage — multiple declared perspectives
+	// simultaneously conditioning ONE understanding formation. Every member is
+	// consumed exactly as declared, in declared order, never repaired,
+	// re-ordered or de-duplicated. Absent or empty means the execution is not a
+	// multi-perspective formation: the conditioned derivation then stays
+	// byte-identical to every recorded single-perspective run (RL1 §11
+	// architecture protection carried forward — present conditioning without a
+	// perspective set is unchanged). A set combined with a non-empty
+	// DeclaredPerspective is the mixed posture and is refused everywhere — no
+	// implicit composition exists (MPV-RL-1 §5).
+	PerspectiveSet []PerspectiveCarriage
+	// ConflictStrategy is MPV-2 (MPV-RL-1 §4/§5): the declared conflict
+	// strategy of the perspective set — how competing perspective intentions
+	// are resolved. It is declared, never defaulted: an empty strategy on a
+	// non-empty set is refused everywhere ("no implicit conflict behaviour
+	// permitted"). The default-of-record posture is "visibility" but it must
+	// be explicitly declared (MPV-RL-1 §5). Vocabulary and postures of record:
+	// ConflictStrategyVocabulary / ConflictStrategyPosture.
+	ConflictStrategy string
+}
+
+// PerspectiveCarriage is one declared member of a multi-perspective
+// conditioning set (MPV-RL-1A): a declared perspective name, its declared
+// explanation (consumed verbatim, never derived) and its declared weight. A
+// Weight of 0 means no declared weight — lawful under every strategy except
+// "weighted", which requires every member to declare a positive weight.
+type PerspectiveCarriage struct {
+	Name        string
+	Explanation string
+	Weight      float64
+}
+
+// ConflictStrategyVocabulary is the closed conflict-strategy vocabulary of
+// record (MPV-RL-1 §4): five declared strategies. No implicit conflict
+// behaviour exists — every strategy is explicitly declared and its posture is
+// disclosed through ConflictStrategyPosture.
+var ConflictStrategyVocabulary = []string{"priority", "weighted", "ordered", "visibility", "hybrid"}
+
+// ConflictStrategyMember reports membership in the conflict-strategy
+// vocabulary of record (MPV-RL-1 §5). Unknown strategies are refused, never
+// coerced.
+func ConflictStrategyMember(strategy string) bool {
+	for _, s := range ConflictStrategyVocabulary {
+		if s == strategy {
+			return true
+		}
+	}
+	return false
+}
+
+// ConflictStrategyPosture is the disclosed explanatory posture of each
+// declared conflict strategy of record (MPV-RL-1 §5 mandatory determination:
+// which strategies exist, which posture each carries). Unknown strategies
+// disclose an absence — the caller is responsible for membership validation.
+func ConflictStrategyPosture(strategy string) string {
+	switch strategy {
+	case "priority":
+		return "first declared-order match wins; overridden matches disclosed"
+	case "weighted":
+		return "weight-ranked, declared-order tie-break"
+	case "ordered":
+		return "declared-order precedence; A→B is not B→A"
+	case "visibility":
+		return "all matches attributed, no winner selected (default-of-record posture, explicitly declared)"
+	case "hybrid":
+		return "weight-ranked, equal-weight ties resolve to visibility"
+	default:
+		return "(undeclared strategy)"
+	}
 }
 
 // conditioned reports whether the request carries the conditioned execution
-// posture. Zero-value structs are unconditioned (defensive: a non-nil
-// Conditioning with no declared perspective is refused by providers).
+// posture — a declared single perspective (PC-02) or a declared perspective
+// set (MPV-RL-1). Zero-value structs are unconditioned (defensive: a non-nil
+// Conditioning with neither a declared perspective nor a declared set is
+// refused by providers).
 func (c *Conditioning) conditioned() bool {
-	return c != nil && c.DeclaredPerspective != ""
+	return c != nil && (c.DeclaredPerspective != "" || len(c.PerspectiveSet) > 0)
+}
+
+// MultiPerspective reports whether the conditioning carries the
+// multi-perspective formation posture of record (MPV-RL-1): a declared
+// perspective set without a declared single perspective. A set combined with
+// a declared single perspective is the mixed posture — refused everywhere
+// (MixedPosture), never composed implicitly.
+func (c *Conditioning) MultiPerspective() bool {
+	return c != nil && c.DeclaredPerspective == "" && len(c.PerspectiveSet) > 0
+}
+
+// MixedPosture reports whether the conditioning illegally combines a declared
+// single perspective with a declared perspective set — a fail-closed refusal
+// everywhere (ET-1: no implicit composition; MPV-RL-1 §5).
+func (c *Conditioning) MixedPosture() bool {
+	return c != nil && c.DeclaredPerspective != "" && len(c.PerspectiveSet) > 0
 }
 
 // Provider is a declared generation provider (RS-9). Implementations are
@@ -151,6 +265,20 @@ type ProviderExecution struct {
 	RequestedBy    string
 	ExecutedBy     string
 	KnowledgeState string
+	// LensConditioningDigest is LV-2 (RL-2): the canonical digest of the
+	// declared lens conditioning carriage of this execution. Empty — and
+	// carriage-free — for every execution without lens conditioning, so the
+	// unconditioned and vocabulary-only postures of record stay byte-identical
+	// (RL1 §11 protection; no invariant shift).
+	LensConditioningDigest string
+	// PerspectiveSetDigest is MPV-1 (MPV-RL-1A/1B): the canonical digest of
+	// the declared perspective set conditioning of this execution — members,
+	// explanations, weights and the declared conflict strategy, in declared
+	// order. Empty — and carriage-free — for every execution without a
+	// declared perspective set, so the unconditioned, single-perspective and
+	// lens-conditioned postures of record stay byte-identical (RL1 §11
+	// protection; no invariant shift).
+	PerspectiveSetDigest string
 	// Result is the validated RS-10 Understanding Result.
 	Result *UnderstandingResult
 	// Digest is the canonical execution digest (deterministic, UR-F3).
@@ -163,7 +291,7 @@ type ProviderExecution struct {
 // (RAT-D-G3) and pins the validated result; it names no governance-decision
 // surface.
 func (x *ProviderExecution) Carriage() map[string]any {
-	return map[string]any{
+	carriage := map[string]any{
 		"Provider Key":       x.ProviderKey,
 		"Provider Version":   x.ProviderVersion,
 		"Posture":            x.Posture,
@@ -177,6 +305,19 @@ func (x *ProviderExecution) Carriage() map[string]any {
 		"Knowledge State":    x.KnowledgeState,
 		"Digest":             x.Digest,
 	}
+	// RL-2 (LV-2): the lens conditioning digest is disclosed only when carried
+	// — the unconditioned and vocabulary-only carriages of record are
+	// unchanged (no invariant shift; RL1 §11 protection).
+	if x.LensConditioningDigest != "" {
+		carriage["Lens Conditioning Digest"] = x.LensConditioningDigest
+	}
+	// MPV-RL-1: the perspective set digest is disclosed only when carried —
+	// every posture of record without a declared perspective set is unchanged
+	// (no invariant shift; RL1 §11 protection carried forward).
+	if x.PerspectiveSetDigest != "" {
+		carriage["Perspective Set Digest"] = x.PerspectiveSetDigest
+	}
+	return carriage
 }
 
 // ExecuteProvider executes a declared provider over the pinned generation
@@ -236,6 +377,22 @@ func ExecuteProvider(p Provider, req ProviderRequest) (*ProviderExecution, error
 		KnowledgeState:   req.Goal.KnowledgeState,
 		Result:           result,
 	}
+	// RL-2 (LV-2): the declared lens conditioning carriage enters the
+	// execution of record only when present — an execution without lens
+	// conditioning carries no conditioning digest at all, so the unconditioned
+	// and vocabulary-only postures of record stay byte-identical (RL1 §11
+	// protection; no invariant shift).
+	if req.Conditioning != nil && len(req.Conditioning.LensConditionings) > 0 {
+		x.LensConditioningDigest = lens.ConditioningDigest(req.Conditioning.LensConditionings)
+	}
+	// MPV-RL-1: the declared perspective set conditioning enters the execution
+	// of record only when present — an execution without a declared set carries
+	// no set digest at all, so the unconditioned, single-perspective and
+	// lens-conditioned postures of record stay byte-identical (RL1 §11
+	// protection; no invariant shift).
+	if req.Conditioning != nil && len(req.Conditioning.PerspectiveSet) > 0 {
+		x.PerspectiveSetDigest = PerspectiveSetConditioningDigest(req.Conditioning.PerspectiveSet, req.Conditioning.ConflictStrategy)
+	}
 	x.Digest = providerExecutionDigest(x)
 	return x, nil
 }
@@ -267,5 +424,36 @@ func providerExecutionDigest(x *ProviderExecution) string {
 	writeDigestLine(h, "executed-by", x.ExecutedBy)
 	writeDigestLine(h, "knowledge-state", x.KnowledgeState)
 	writeDigestLine(h, "result-digest", x.Result.Digest)
+	// RL-2 (LV-2): the lens conditioning digest enters the execution digest
+	// only when present — the unconditioned and vocabulary-only postures of
+	// record digest byte-identically (no invariant shift; RL1 §11 protection).
+	if x.LensConditioningDigest != "" {
+		writeDigestLine(h, "lens-conditioning-digest", x.LensConditioningDigest)
+	}
+	// MPV-RL-1: the perspective set digest enters the execution digest only
+	// when present — the postures of record without a declared set digest
+	// byte-identically (no invariant shift; RL1 §11 protection).
+	if x.PerspectiveSetDigest != "" {
+		writeDigestLine(h, "perspective-set-digest", x.PerspectiveSetDigest)
+	}
+	return hex.EncodeToString(h.Sum(nil))
+}
+
+// PerspectiveSetConditioningDigest derives the canonical perspective-set
+// conditioning digest (MPV-RL-1A/1B): a SHA-256 over every declared member in
+// declared order — name, explanation and weight — followed by the declared
+// conflict strategy. Deterministic, wall-clock-free (UR-F3), pure and
+// error-free: the digest is a function of the declared set and strategy alone,
+// mirroring lens.ConditioningDigest style. Determinism here is what makes
+// perspective-set ordering replayable: A→B and B→A digest differently
+// (MPV-RL-1D).
+func PerspectiveSetConditioningDigest(set []PerspectiveCarriage, strategy string) string {
+	h := sha256.New()
+	for _, m := range set {
+		writeDigestLine(h, "perspective-set-member", m.Name)
+		writeDigestLine(h, "perspective-explanation", m.Explanation)
+		writeDigestLine(h, "perspective-weight", strconv.FormatFloat(m.Weight, 'f', -1, 64))
+	}
+	writeDigestLine(h, "conflict-strategy", strategy)
 	return hex.EncodeToString(h.Sum(nil))
 }

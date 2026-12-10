@@ -1,0 +1,34 @@
+schema: lrv2.ouv3-d7.provider-recovery-report/v1
+deliverable: OUV3-D7 Provider Recovery Report (AUTHORITY-ECOS-F-16-LRV2-OUV-3-01 ADDENDUM-01 §9)
+question-set: What differed? Why did it differ? Was the difference expected? Did governance remain stable?
+status: CANDIDATE — executor evidence; never self-ACCEPTED (G-11)
+
+recovery-events-of-record:
+  - event: A-recovery-1
+    what-differed: attempt 1 produced a document whose quoted material contained substituted-class defects (Substituted=3, Elided=2, Fringe=1)
+    why-differ: provider token-fidelity behaviour — gemma4:26b paraphrase drift inside quoted spans under the Focused shape
+    was-expected: YES in kind (quote-fidelity gate exists for exactly this provider behaviour); not pre-declared in count
+    governance-stable: YES — gate refused mechanically, no semantic judgement, no authority exercised by runtime
+  - event: A-recovery-2
+    what-differed: attempt 2 again substituted-class defects (Substituted=2, Elided=3, Fringe=1)
+    why-differ: same provider characteristic; retry with runtime-declared salt
+    was-expected: YES in kind
+    governance-stable: YES
+  - event: A-accept-3
+    what-differed: attempt 3 accepted WITH disclosed defects (Substituted=3, Elided=1, Fringe=1)
+    why-differ: gate's acceptance-with-disclosure posture — defects disclosed in the journal rather than silently normalised
+    was-expected: YES — bounded recovery consumed fully (3/3); first gate-passing attempt accepted per PR-5
+    governance-stable: YES — disclosure, not concealment
+
+recovery-traceability:
+  - every attempt's capture set retained write-once with its salt (declared lrv2-ouv3-exec-a01 for attempt 1; runtime-declared salts for attempts 2–3, recorded in journal)
+  - journal Provider Recovery stage carries the complete per-attempt refusal/acceptance chain with triggers and fidelity counts
+  - recovery events traced: 3 of 3 (100%) — TD-LRV2-16 supported
+  - no automatic retry occurred; no recovery erased evidence
+
+providers-without-recovery:
+  - B: accepted attempt 1 (0/3 recovery bound)
+  - C: accepted attempt 1 (0/3 recovery bound)
+  - D: fail-closed refusal required no recovery — governed refusal, not recoverable failure
+
+posture: recovery behaved as doctrine — bounded, declared, traceable, evidence-preserving; no recovery altered any accepted artefact

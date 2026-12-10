@@ -1,0 +1,26 @@
+# OUV-2 run-01 EV-2 fixture — FF-EVOLUTION-EVIDENCE explaining why the
+# evolution candidate exists (register class FF-EVOLUTION-EVIDENCE; fields Id,
+# Subject, Reason, Summary, Supporting State, Created At, Metadata). The
+# Subject surface binds the evidence to the artefact it evidences
+# (asrt-positive-001); Reason is recorded-not-enumerated text. Declared
+# instant of record.
+revision: 18
+type: FF-EVOLUTION-EVIDENCE
+object:
+  Id: ff-evolution-evidence-ouv2-001
+  Subject:
+    target_class: FA-ASSERTION
+    identifier: asrt-positive-001
+  Reason: CorroboratingEvidence
+  Summary: >-
+    New declared evidence asrt-positive-003 entered the long-lived estate and
+    corroborates the subject assertion; the observation rollup
+    ff-evolution-state-ouv2-001 records the aggregated posture. This evidence
+    explains the status-evolution candidate proposed over the subject.
+  Supporting State:
+    target_class: FF-EVOLUTION-STATE
+    identifier: ff-evolution-state-ouv2-001
+  Created At: 2026-12-09T09:10:00Z
+  Metadata:
+    scenario: OUV-2
+    run: run-01

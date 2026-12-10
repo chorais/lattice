@@ -1,0 +1,51 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV6-D4 Replay & Governance Analysis (AUTHORITY-ECOS-F-16-LRV2-OUV-6-01 §15; ADDENDUM-01 GOV-X1)
+replay-surface-inventory:
+  provider-journals:
+    - leg: pv-a01
+      replay-entries: 11/11 Reproduced
+      digests: journal self-declared digest bf695f69048993afd18dfa6457665e259d7a2309c943640ec7d64d15efe1a87b; file sha 120c7e14c5eea6182e5f011d456fd2dbd2095d03fecd2ea60ac1b2bca0d65844
+    - leg: pv-b01
+      replay-entries: 11/11 Reproduced
+      digests: journal self-declared digest 8192c9b5177bfe53c647d4cd4d3a68d857b211ee6dbe831de3d0a3f9ac4580bb; file sha d8666062f91dba9c6d176e506c3d7ed7ac1a8dd525c17e9e58671324bf0fdfe8
+    - leg: pv-b02
+      replay-entries: 11/11 Reproduced
+      digests: journal self-declared digest c3000cda980fdba9a3923154c18d79fa50d90b7e99cfd5e277ca2d9cf8362a81; file sha 7ed4d81bed0d5c56d306ce05f82f94db54e7ec645f0b50f22edb6d02cb54370e
+    - leg: pv-a02
+      replay-entries: no journal (fail-closed); failure reconstructable from pinned captures (prompt.txt + request.json pinned pre-failure, transport-error.json, stderr sha ccee3e79…6699)
+  estate-verification-surfaces:
+    - surface: verify (resolve-twice determinism)
+      results: pg-verify-003.txt (stage 1, PASS); pg-verify-004-post.txt (stage 2, PASS post-promotion); pg-verify-005.txt (stage 6, VERIFY PASS — chain tip asrt-positive-005, B-7 visibility gate held, layer-1 revalidation held)
+    - surface: trace (identity-first procedure)
+      results: pg-trace-asrt-004-pre-persist.txt (stage 1, UNRESOLVED pre-evolution — proves subject absence); pg-trace-asrt-005.txt (stage 6, TRACE DONE — authority consulted before lookup, RG-1)
+    - surface: estate hash manifests
+      results: pg-estate-sha256-stage1.txt / stage2 / stage6 — whole-estate reconstruction checks; stage-6 diff vs stage 2 = exactly one new line; all 15 prior records byte-identical
+  exchange-replay-surfaces:
+    - manifest.yaml + XCHG-001..004.exchange.yaml (write-once on the exchange point) + import reports + govrecs: the full export -> transfer -> decision -> receiver chain reconstructable from evidence alone (EXC-3/EXC-4/EXC-7)
+    - provenance-extension-diff-004.txt: receiver document diffable against the exchange-point origin artefact; lineage_continuation == origin estate sha256 for all four imports
+  recovery-replay-surfaces:
+    - rec-4-replay-verification.yaml (OUV6-S5-REC4-01): 4 machine-verified datapoints — recovery-leg J-14 11/11 Reproduced; failure reconstruction from pinned captures; deterministic arc linkage (pv-a02 -> pv-b02 via leg-identity substitution-linkage); cross-leg behavioural equivalence pv-b02 vs pv-b01
+governance-replay-analysis:
+  claim: every governance outcome in the ledger can be replayed to its evidence
+  basis:
+    - OUV6-G1 rows G-E01..G-E18 each carry a Replay Path to write-once on-disk captures
+    - acceptances replay to persist/determine/journal captures with digests; refusals replay to retained refusal transcriptions and govrecs; the recovery decision replays to the REC-1..REC-5 chain
+    - the G-E17 recovery decision replays across BOTH legs: the failure leg (no journal — pinned captures prove no completion was reached) and the recovery leg (journal 11/11 Reproduced) — the provider path is reconstructable end-to-end
+determinism-observations:
+  - same descriptor EX-S11-LIVE-1 (digest a0a4764005…328) across all four provider legs; salts and instants differ by design (declared salt posture)
+  - within-provider variance observed (pv-b01 vs pv-b02: 3 vs 4 assertion proposals) and recorded as reality — replay means evidence-level reconstructability, not token-identical repetition (Replay Doctrine)
+  - resolve-twice determinism held on every verify surface exercised
+acceptance-criteria-exposure:
+  AC-LRV2-83 governance events replayable: SATISFIED
+  AC-LRV2-94 no operational behaviour bypasses replay: SATISFIED
+  TD-LRV2-37 governance events replayable: 100%
+  TD-LRV2-33 recoveries replayable: 1/1
+conclusion-candidate: >
+  Replay survived governance, exchange, provider variance and recovery: every
+  governance outcome is reconstructable from write-once evidence, every journal
+  replays 11/11, and the one fail-closed failure leg is reconstructable from its
+  pinned captures without any journal to contradict.
+rb-1-realisation-boundary: see reports/ouv6-g1-governance-ledger.yaml rb-1 section (carried by reference)
+rb-2-implementation-separation-statement: >
+  No Go implementation was created or modified during the OUV execution
+  sequence (execution-gate.yaml RB-2; re-verified per stage record).

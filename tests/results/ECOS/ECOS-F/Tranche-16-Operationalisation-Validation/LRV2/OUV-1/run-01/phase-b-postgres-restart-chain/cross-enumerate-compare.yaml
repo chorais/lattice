@@ -1,0 +1,9 @@
+providers:
+    - filesystem
+    - postgres
+comparisons:
+    - a: filesystem
+      b: postgres
+      agree: true
+      detail: 'enumeration agrees after restart: 49 classes, identical canonical order'
+pass: true

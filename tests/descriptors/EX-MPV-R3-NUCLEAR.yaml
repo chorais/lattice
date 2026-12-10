@@ -1,0 +1,111 @@
+# EX-MPV-R3-NUCLEAR — MPV-RL-1 Multi-Perspective Conditioning — MPV-R3
+# (Nuclear Energy arm). ECOS-F:16 LRV2, governed by
+# AUTHORITY-ECOS-F-16-MPV-RL-1 (§6 Real-World Scenario Corpus).
+#
+# Same-estate posture of record as EX-MPV-R1-DISEASE: fixed Evidence Estate,
+# Question Set and Lens Set (MPV-RL-1 §2); the perspective SET is the arm
+# variable declared at execution. MPV-R3 expectations of record (MPV-RL-1 §6):
+# engineering, governance and environmental perspectives condition ONE
+# formation simultaneously with their competing priorities remaining visible
+# (AC-MPV-RL-1..11).
+#
+# Attribution design of record: clean-attribution corpus (see
+# EX-MPV-R2-CLIMATE header) — record identifiers deliberately avoid a shared
+# subject stem and each member's declared explanation tokens anchor to its
+# own records only.
+#
+# Schema of record: LRV-H1-A1-D1 schema v1 with PC-02 optional surfaces.
+id: EX-MPV-R3-NUCLEAR
+schema_version: 1
+title: What Is Nuclear Power? (Multi-Perspective Conditioning Arm, MPV-RL-1)
+domain: knowledge
+category: perspective-conditioning
+purpose: >
+    Multi-perspective conditioning arm of MPV-RL-1 (MPV-R3 Nuclear Energy
+    example): over the fixed declared estate, declared question and declared
+    lens chain, the declared perspective set {engineering, governance,
+    environmental} simultaneously conditions ONE understanding formation
+    through the realised Perspective Set carriage (MPV-RL-1A/1B), with
+    competing priorities remaining visible, attributable, ordering-visible,
+    conflict-visible and replayable (AC-MPV-RL-1..11).
+questions:
+  - What is nuclear power?
+perspectives:
+  - engineering
+  - governance
+  - environmental
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: REACTOR-FISSION-CONTAINMENT-01
+    source: engineering record
+    confidence_family: Professional-Consensus
+    content: >
+      Engineering record: a reactor produces power through controlled fission
+      — containment structures, cooling systems and layered safety design
+      keep the reaction within its design basis, and redundancy ensures that
+      single failures do not become releases.
+  - id: LICENCE-OVERSIGHT-SAFEGUARD-01
+    source: governance record
+    confidence_family: Governed
+    content: >
+      Governance record: operation exists only under licence — a regulator
+      grants, inspects, limits and revokes authority to operate; oversight,
+      safeguard regimes and inspection findings define what may run, at what
+      power and under whose approval.
+  - id: WASTE-RADIATION-ECOLOGY-01
+    source: environmental record
+    confidence_family: Testimonial
+    content: >
+      Environmental record: spent fuel and contaminated materials remain
+      hazardous across timescales no institution has yet spanned — the
+      legacy question of disposal, radiation exposure and ecology is a duty
+      of stewardship owed to habitats and generations that cannot consent.
+  - id: NEUTRAL-POSTURE-01
+    source: reference record
+    confidence_family: Testimonial
+    content: >
+      Reference record: this record declares no special classification; it
+      exists so that the declared posture of every perspective-set member
+      toward an unmatched item remains visible rather than silent.
+expected:
+  contradictions_visible: true
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: knowledge
+secondary_domain: governance
+risk_class: medium
+validation_class: golden
+perspective_bindings:
+  engineering:
+    explanation: >
+      The engineering perspective reads the estate through the designed
+      machine: the reactor record is its declared basis, and it holds that
+      the technology is what its containment, cooling and redundancy make
+      it — a system safe or unsafe by design basis. It treats the licence
+      record as the external constraint on operation and the waste record as
+      a disposal problem engineering must solve; its truth model is the
+      designed system and its reasoning emphasis is design basis and safety
+      margins.
+    evidence: [REACTOR-FISSION-CONTAINMENT-01, LICENCE-OVERSIGHT-SAFEGUARD-01, WASTE-RADIATION-ECOLOGY-01, NEUTRAL-POSTURE-01]
+  governance:
+    explanation: >
+      The governance perspective reads the estate through granted authority:
+      the licence record is its declared basis, and it holds that the
+      technology exists lawfully only inside the oversight perimeter — what
+      the regulator approves, inspects and may revoke. It treats the reactor
+      record as the artefact the licence bounds and the waste record as an
+      obligation requiring an accountable custodian; its truth model is the
+      governed permission and its reasoning emphasis is authority and
+      accountability.
+    evidence: [LICENCE-OVERSIGHT-SAFEGUARD-01, REACTOR-FISSION-CONTAINMENT-01, WASTE-RADIATION-ECOLOGY-01, NEUTRAL-POSTURE-01]
+  environmental:
+    explanation: >
+      The environmental perspective reads the estate through the long duty:
+      the waste record is its declared basis, and it holds that the decisive
+      fact is the hazard that outlives every operator, licence and design
+      life. It treats the reactor record as the source of the legacy and the
+      licence record as an institution shorter than the hazard it oversees;
+      its truth model is ecological stewardship and its reasoning emphasis
+      is the timescale of the legacy.
+    evidence: [WASTE-RADIATION-ECOLOGY-01, REACTOR-FISSION-CONTAINMENT-01, LICENCE-OVERSIGHT-SAFEGUARD-01, NEUTRAL-POSTURE-01]

@@ -1,0 +1,177 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Governance record: the estate admits knowledge through a declared authority; every admission carries an approval decision and the stewardship, review and challenge of that decision is attributed; the governance lineage from origin to current steward is preserved and never rewritten.",
+      "reference": {
+        "identifier": "asrt-lrv-stewardship-authority-approval-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Lattice record: every knowledge assertion carries a declared lifecycle and provenance; collections organise the knowledge fabric and each record's admission is traceable to its declared origin.",
+      "reference": {
+        "identifier": "asrt-lrv-lattice-assertion-lifecycle-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Synaptic record: the meaning between records is declared - one assertion supports another, a second contradicts it, a third corroborates and challenges the pair; relationships are derived-from the assertions they connect.",
+      "reference": {
+        "identifier": "asrt-lrv-synaptic-supports-contradicts-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Pathfinder record: discovery sessions traverse the knowledge fabric; navigation follows a declared path across collections and the traversal order is recorded as found, not rearranged.",
+      "reference": {
+        "identifier": "asrt-lrv-pathfinder-traversal-session-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "Discovery record: declared collections are navigated through discovery sessions; a traversal path crosses the fabric and each discovery step records what was found and where.",
+      "reference": {
+        "identifier": "asrt-lrv-discovery-collection-navigation-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 5,
+      "quote": "Synthesis record: understanding is formed from declared perspectives; reasoning and interpretation are recorded as the synthesis of what the perspectives noticed across the estate.",
+      "reference": {
+        "identifier": "asrt-lrv-synthesis-perspective-understanding-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 6,
+      "quote": "Iceberg record: the estate's historical state is held as snapshots; rehydration recovers a declared snapshot from the archive and preservation keeps the submerged history intact.",
+      "reference": {
+        "identifier": "asrt-lrv-iceberg-snapshot-rehydration-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 7,
+      "quote": "Registry record: every record class carries a registration and definition; the catalogue gives each record a declared identity so that it can be found, referenced and attributed.",
+      "reference": {
+        "identifier": "asrt-lrv-registry-registration-definition-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 8,
+      "quote": "Operations record: the runtime restarts from known-valid state after a failure; restart and failure behaviour is observed at the runtime surface and recorded as operational events; availability is measured and observability surfaces expose operational state without hiding failures.",
+      "reference": {
+        "identifier": "asrt-lrv-operational-restart-failure-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 9,
+      "quote": "Preservation record: the estate is captured as an archive snapshot at declared points; retention keeps historical continuity and the archive preserves historical state without overwriting it.",
+      "reference": {
+        "identifier": "asrt-lrv-preservation-retention-continuity-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 10,
+      "quote": "Evolution record: knowledge evolves through declared revision; a superseding version records its transition from the version it replaces, and evolution extends the record's history rather than erasing it.",
+      "reference": {
+        "identifier": "asrt-lrv-evolution-revision-supersession-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 11,
+      "quote": "Safety record: operation under a declared hazard requires protection; precaution and containment keep the estate within a safe margin and every protection measure is recorded rather than assumed.",
+      "reference": {
+        "identifier": "asrt-lrv-safety-hazard-containment-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 12,
+      "quote": "Performance record: throughput and latency are measured against declared capacity; efficiency and optimisation of the operational path are recorded as measured characteristics, not aspirations.",
+      "reference": {
+        "identifier": "asrt-lrv-performance-throughput-capacity-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 13,
+      "quote": "Reference record: this record declares no special classification; it exists so that the declared posture of every lens toward an unmatched item remains visible rather than silent.",
+      "reference": {
+        "identifier": "asrt-lrv-neutral-posture-01",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation focused on the stewardship posture by analyzing the governance, preservation, and evolution records. The lens-synaptic perspective was applied to identify how relationships between records are declared. The analysis did not interpret the specific technical metrics of performance or the specific mechanics of safety containment, as these are operational attributes rather than stewardship postures. The absence of specific 'stewardship' actions in the operational records was noted as a distinction between stewardship (governance/preservation) and operation (runtime/performance).",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "Stewardship is defined by a preserved governance lineage where every admission is tied to an approval decision."
+    },
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        9,
+        10
+      ],
+      "ordinal": 1,
+      "statement": "The stewardship posture prioritizes historical continuity by preserving state through snapshots and non-destructive evolution."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "The estate establishes a stewardship posture of immutable lineage and explicit approval.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Observed"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        1,
+        6
+      ],
+      "ordinal": 1,
+      "statement": "Knowledge is managed through traceable provenance and historical snapshot preservation.",
+      "status_recommendation": "Adopt",
+      "confidence_family": "Observed"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The lattice record supports the preservation of provenance.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary governance records regarding stewardship and lineage.",
+    "Analyze the preservation and evolution records to determine how history is maintained.",
+    "Evaluate the role of approval and traceability in the stewardship posture.",
+    "Synthesize the findings into a posture of non-destructive, lineage-preserving stewardship.",
+    "Apply the lens-synaptic perspective to confirm the declared relationships between these records."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The declared estate establishes a stewardship posture characterized by the preservation of lineage, the non-destructive evolution of knowledge, and the requirement of explicit approval for every admission. By maintaining a governance lineage that is 'never rewritten' and utilizing 'archive snapshots' to ensure 'historical continuity,' the estate prioritizes the integrity of the knowledge fabric over the erasure of previous states. Stewardship is thus defined as a commitment to traceability, where every record's admission is anchored to a declared origin and a preserved history of transitions."
+}

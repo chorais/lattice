@@ -1,0 +1,81 @@
+# OUV-6 Stage 5 REC-5 Governance Recovery Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-5
+# (Governance Event, Recovery Decision, Steward, Authority Reference)
+# Write-once. Never edited after creation.
+governance_recovery_identifier: OUV6-S5-REC5-01
+scenario: OUV-6 Governed Runtime Behaviour — Stage 5 Recovery
+run: LRV2/OUV-6/run-01
+governance_event: >
+  A declared provider transport failure (pv-a02) was detected, classified
+  (Transport), and left fail-closed with full evidence; a provider
+  substitution recovery (pv-b02) was then executed under the Approved
+  Provider Matrix with the substitution disclosed, governance surfaces
+  preserved, and lineage continuous. Every transition in the arc is
+  governed and attributed; no silent failover, no evidence rewrite, no
+  governance bypass occurred at any point.
+governance_events_chain:
+  - event: Execution gate of record written before execution
+      (execution-gate.yaml — stage-4 legs declared; RB-1/RB-2 recorded)
+    time: before 2026-12-10T09:51:38Z
+  - event: pv-a01 / pv-b01 healthy reference legs completed under the
+      endpoint of record (governance surfaces Valid; journals pinned)
+    time: 2026-12-10T09:51:38Z (pv-a01 J-1) / 2026-12-10T09:53:14Z (pv-b01 J-1)
+  - event: pv-a02 Provider A transport failure detected and classified —
+      ET-1 lrv-llm-provider (Transport); fail-closed: exit 1, no journal,
+      no estate records, evidence captured (prompt/request/error captures)
+    time: 2026-12-10T09:53:42Z (request pinned) -> 09:54:12Z (failure closed)
+  - event: Recovery decision taken (GOV-6 Recovery Decision) — substitute
+      Provider B for the completion of the descriptor run, per
+      AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-03 §4 OUV5-R4D (provider
+      replacement may occur; substitution must remain visible) and the
+      Approved Provider Matrix (OUV-3-01 §3); the failed leg's evidence is
+      preserved verbatim (RP-4/RP-5 posture)
+    time: between 09:54:12Z and 09:54:28Z (executor decision between legs)
+  - event: pv-b02 Provider B recovery leg admitted — exit 0, journal
+      written and pinned (self-declared digest
+      c3000cda980fdba9a3923154c18d79fa50d90b7e99cfd5e277ca2d9cf8362a81),
+      accepted attempt 1 under the identical mechanical gate posture;
+      substitution disclosed in leg-identity and stage-4 records
+    time: 2026-12-10T09:54:28Z (J-1) -> run completed
+  - event: Stage-5 recovery records authored over the arc (REC-1..REC-5,
+      this record set) — recovery becomes part of the explainable history
+    time: after 2026-12-10T09:54:28Z (this session)
+recovery_decision: >
+  Recover by governed provider substitution: the transport failure was
+  never repaired, retried against, or hidden — a distinct recovery run
+  (pv-b02) was executed with Provider B under the same descriptor and the
+  endpoint of record, with the substitution disclosed at every level
+  (leg-identity substitution-linkage, stage-4 classification, these REC
+  records). No hand edit, no silent repair, no evidence modification. The
+  failure evidence (pv-a02) is retained verbatim as a permanent part of
+  the history (recovery-doctrine RDV-2: recovery extends history, never
+  rewrites it).
+steward: LRV2 executor (T16-W2) under ECOS Authority direction
+authority_references:
+  - AUTHORITY-ECOS-F-16-LRV2-OUV-6-01 (governed runtime behaviour
+    authorisation; §5 recovery evidence as distinct evidence objects;
+    GOV-6 Recovery Decision class) and ADDENDUM-01 (execution checklist
+    GOV-X1..X6; stop conditions OUV6-S1..S8) and ADDENDUM-02 (Realisation
+    Boundary Note — RB-1/RB-2; no Go implementation during OUV execution)
+  - AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 and ADDENDUM-02 (recovery schema
+    REC-1..REC-5; event classes; recovery doctrine) and ADDENDUM-03
+    (provider-failure execution gate PG-1..PG-4; provider failure schema
+    PF-1..PF-4; OUV5-R4D substitution scenario; scratch rehearsal SR-1..SR-5)
+  - AUTHORITY-ECOS-F-16-LRV2-OUV-3-01 §3 (Approved Provider Matrix —
+    Provider A gemma4:26b, Provider B gemma4:12b under the endpoint of record)
+  - AUTHORITY-ECOS-F-16-LRV2-OUV-6-01-RUN-01 (composite journey stage 5;
+    write-once evidence model; stop conditions as operational evidence)
+  - Tranche-15 accepted foundations (recovery doctrine, execution salt
+    posture, replay doctrine, failure-evidence model)
+governance_attribution_preserved: true
+notes: >
+  Governance remained visible at every transition: the failure is
+  attributable to a named surface (ET-1 lrv-llm-provider, Transport class),
+  the substitution is attributable to a named authority act (OUV-5
+  ADDENDUM-03 OUV5-R4D posture under the Approved Provider Matrix), and the
+  recovery outcome is attributable to a named leg with pinned journal
+  digests. Provider substitution is visible, not silent (R4-S3 NOT
+  TRIGGERED). OUV6-S6 (authority boundary violated) NOT TRIGGERED — the
+  substituted provider is within the authorised matrix. TD-LRV2-34 (0
+  governance drifts) supported: the Governance Boundary text is
+  byte-identical across all three valid stage-4 journals.

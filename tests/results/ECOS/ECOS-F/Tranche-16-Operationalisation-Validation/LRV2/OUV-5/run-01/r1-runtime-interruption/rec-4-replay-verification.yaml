@@ -1,0 +1,45 @@
+# OUV5-R1 REC-4 Replay Verification Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-4
+# (Replay Identifier, Replay Scope, Replay Outcome, Replay Classification)
+# Write-once. Never edited after creation.
+replay_identifier: OUV5-R1-REC4-01
+scenario: OUV5-R1 Runtime Interruption
+run: LRV2/OUV-5/run-01
+replay_scope: >
+  The attempt-02 recovered understanding cycle for descriptor EX-S11-LIVE-1
+  (descriptor digest of record
+  a0a4764005348cd5d1f330914999e46f5dca4215c99a5ff1b6a10eb23777d328),
+  covering: descriptor load/validate/digest/bind, descriptor-carried
+  admission, live provider understanding generation, proposal estate,
+  candidate estate, governance intake, and the 11 replay entries of the
+  journal of record.
+replay_artefacts:
+  journal_of_record: attempt-02-recovered/journal-a02.yaml
+  journal_digest_of_record: a80e6f3c2d0be4ea710d769f007d22c44d7566355837130802b4aef6545aa77d
+  journal_sha256: cc5837f673363945c62dd3a8bc125faa6f1d589c32f9bb93e8a7a3b2ed37d9cd
+  replay_entries: 11
+  llm_captures: attempt-02-recovered/journal-a02-llm-captures/ (prompt.txt,
+    request.json, response.json, document.json, completion.json,
+    thinking.txt — complete capture set)
+  interrupted_attempt_partial_captures: attempt-01-interrupted/journal-a01b-llm-captures/
+    (prompt.txt, request.json — the in-flight request of the interrupted
+    attempt, retained as failure-evidence replay input)
+  declared_salt_of_record: lrv2-ouv5-r1-a02
+replay_outcome: >
+  REPLAY EVIDENCE PRESENT AND COMPLETE. The journal of record materialised
+  at cycle completion with its digest of record
+  (a80e6f3c2d0be4ea710d769f007d22c44d7566355837130802b4aef6545aa77d) and
+  carries the full 11-stage replay chain with the declared execution salt
+  traced in the Provider Recovery stage. The complete capture set pins the
+  live provider exchange, enabling replay reconstruction of the recovered
+  cycle. The interrupted attempt left no journal (the journal materialises
+  only at completion) — its partial capture set is the retained in-flight
+  evidence, which is the expected replay posture for a killed cycle.
+replay_classification: Replay Success (evidence-based; captured, governed,
+  traceable)
+notes: >
+  The interrupted attempt-01 is deliberately NOT replay-classified as
+  success: its replay posture is the partial-capture failure evidence
+  recorded in rec-2-failure-evidence.yaml. Attempt-02 is the recovery
+  cycle whose replay evidence is complete. OUV5-S4 (replay unrecoverable)
+  NOT TRIGGERED.

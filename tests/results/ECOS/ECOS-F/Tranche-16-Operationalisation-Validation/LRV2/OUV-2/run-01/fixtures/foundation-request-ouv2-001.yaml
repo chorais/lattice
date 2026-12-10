@@ -1,0 +1,18 @@
+# OUV-2 run-01 EV-4 fixture — re-evaluation foundation request (ECOS-F:7:3):
+# consumes the realised FF-EVOLUTION-CANDIDATE, resolves determination
+# linkage, integrates the B-11 assessment and persists one
+# FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS trigger-event record carrying
+# re_evaluation_executed: false. Trigger Governance Initiation is a member of
+# the register-declared closed positive trigger set (ADR-0132 D-4): the
+# trigger event follows the recorded governance acceptance of the candidate.
+# Declared instant of record.
+request:
+  id: foundation-ouv2-001
+  foundation:
+    candidate:
+      target_class: FF-EVOLUTION-CANDIDATE
+      identifier: ff-evolution-candidate-ouv2-001
+    trigger: Governance Initiation
+    record:
+      id: fd-reeval-trigger-ouv2-001
+      recorded_at: 2026-12-09T09:25:00Z

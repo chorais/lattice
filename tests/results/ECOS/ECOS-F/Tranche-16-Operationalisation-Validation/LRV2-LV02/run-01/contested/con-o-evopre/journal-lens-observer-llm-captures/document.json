@@ -1,0 +1,38 @@
+{
+"evidence": [
+{"ordinal": 0, "quote": "Preservation-majority record: the contested priority declares that historic state is retained - the archive snapshot and retention of every version keep continuity; nothing is superseded while the retention decision stands.", "reference": {"identifier": "asrt-lrv-pres-retain-everything-01", "target_class": "FA-ASSERTION"}},
+{"ordinal": 1, "quote": "Evolution-majority record: the competing priority declares that knowledge evolves - revision and supersession move the record forward; each version transition records what changed and why.", "reference": {"identifier": "asrt-lrv-evo-supersede-forward-01", "target_class": "FA-ASSERTION"}},
+{"ordinal": 2, "quote": "Contested record: the retention decision requires the archive to hold every snapshot, while the evolution decision requires revision and supersession to move the record forward - the record carries both competing priorities without reconciling them.", "reference": {"identifier": "asrt-lrv-presvs-evo-contested-01", "target_class": "FA-ASSERTION"}},
+{"ordinal": 3, "quote": "Contested tie record: the record is subject to a continuity review and to an evolution event; each family declares exactly one vocabulary stem against it.", "reference": {"identifier": "asrt-lrv-presvs-evo-tie-01", "target_class": "FA-ASSERTION"}},
+{"ordinal": 4, "quote": "Safety-majority record: the contested priority declares protection first - the declared hazard is contained by precaution, and the safe margin is never traded away.", "reference": {"identifier": "asrt-lrv-saf-protect-first-01", "target_class": "FA-ASSERTION"}},
+{"ordinal": 5, "quote": "Performance-majority record: the competing priority declares that the runtime is optimised - throughput and capacity are maximised, latency is reduced and efficiency governs the operational path.", "reference": {"identifier": "asrt-lrv-perf-optimise-runtime-01", "target_class": "FA-ASSERTION"}},
+{"ordinal": 6, "quote": "Contested record: the protection decision requires precaution and containment around the declared hazard, while the optimisation decision requires throughput and efficiency at capacity - the record carries both competing priorities without reconciling them.", "reference": {"identifier": "asrt-lrv-safvs-prf-contested-01", "target_class": "FA-ASSERTION"}},
+{"ordinal": 7, "quote": "Contested tie record: the record is subject to a protection margin and to a capacity measure; each family declares exactly one vocabulary stem against it.", "reference": {"identifier": "asrt-lrv-safvs-prf-tie-01", "target_class": "FA-ASSERTION"}},
+{"ordinal": 8, "quote": "Reference record: this record declares no special classification; it exists so that the declared posture of every lens toward an unmatched item remains visible rather than silent.", "reference": {"identifier": "asrt-lrv-neutral-con-01", "target_class": "FA-ASSERTION"}}
+],
+"explanation": "The interpretation was conducted under the lens-observer perspective, which prioritizes the preservation and evolution lenses. The estate establishes a state of unresolved tension where preservation (archive, snapshot, retention) and evolution (revision, supersession, transition) coexist as competing priorities. The records explicitly state that these priorities are carried without reconciliation. No reconciliation was performed as per the lens-observer's truth model, which treats divergence as a demonstration of record rather than a defect.",
+"findings": [
+{"class": "Structural", "evidence_ordinals": [2, 6], "ordinal": 0, "statement": "The estate contains records that explicitly carry competing priorities without reconciliation."},
+{"class": "Procedural", "evidence_ordinals": [3, 7], "ordinal": 1, "statement": "Specific records are subject to dual-family vocabulary stems representing distinct priorities."},
+{"class": "Structural", "evidence_ordinals": [0, 1], "ordinal": 2, "statement": "The estate establishes a fundamental conflict between retention of historic state and the supersession of knowledge."}
+],
+"proposed_assertions": [
+{"class": "Primary", "evidence_ordinals": [2], "ordinal": 0, "statement": "The record carries both retention and evolution priorities without reconciliation.", "status_recommendation": "Adopt", "confidence_family": "Observed"},
+{"class": "Supporting", "evidence_ordinals": [0, 1], "ordinal": 1, "statement": "Preservation and evolution are the primary competing lenses identified in the estate.", "status_recommendation": "Adopt", "confidence_family": "Observed"},
+{"class": "Supporting", "evidence_ordinals": [6], "ordinal": 2, "statement": "Safety and performance priorities are also recorded as unreconciled competing priorities.", "status_recommendation": "Hold", "confidence_family": "Observed"}
+],
+"proposed_relationships": [
+{"object_evidence_ordinal": 1, "ordinal": 0, "statement": "The evolution priority contradicts the preservation priority.", "subject_evidence_ordinal": 0, "type": "Contradicts"},
+{"object_evidence_ordinal": 2, "ordinal": 1, "statement": "The contested record supports the existence of both preservation and evolution priorities.", "subject_evidence_ordinal": 0, "type": "Supports"}
+],
+"reasoning_trace": [
+"Identify the primary lenses: preservation and evolution.",
+"Analyze the preservation-majority record to establish the retention priority.",
+"Analyze the evolution-majority record to establish the supersession priority.",
+"Observe the contested records to identify the lack of reconciliation between these priorities.",
+"Observe the safety and performance records to identify secondary competing priorities.",
+"Synthesize the findings into a state of unreconciled divergence as required by the lens-observer perspective."
+],
+"schema_version": "ur-1",
+"summary": "The declared estate establishes a state of persistent divergence where competing priorities—specifically preservation versus evolution and safety versus performance—are recorded as simultaneous but unreconciled requirements. The estate does not resolve these tensions; instead, it maintains the archive of historic state (retention) alongside the necessity of knowledge transition (supersession). Under the lens-observer perspective, the estate is defined by this lack of reconciliation, where the record serves as a container for both competing priorities without a unified operational path."
+}

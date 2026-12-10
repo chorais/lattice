@@ -1,0 +1,59 @@
+# OUV5-R5 REC-4 Replay Verification Record — composite chain validation (run-01)
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-4
+# Executor record, write-once. Machine digest verification pass executed
+# this session over the chain anchors of R1..R4 (shasum -a 256 + embedded
+# self-declared digest grep). All values as computed, none copied.
+schema: lrv2.ouv5.r5.rec4/v1
+scenario: OUV5-R5 Recovery Chain Validation
+run: LRV2/OUV-5/run-01
+replay-identifier: REC4-R5-CHAIN-ANCHOR-VERIFICATION
+replay-scope: >
+  six-link chain reconstruction (Failure -> Detection -> Governance ->
+  Recovery -> Replay -> Audit) per constituent scenario, anchored by
+  digest verification of the key artefacts
+replay-outcome: all four chains reconstructable; all digest checks match
+replay-classification: PASS (composite — subject to Authority ratification)
+verification_table:
+  - scenario: OUV5-R1
+    artefact: r1-runtime-interruption/attempt-02-recovered/journal-a02.yaml
+    check: self-declared digest embedded in the journal
+    declared: a80e6f3c2d0be4ea710d769f007d22c44d7566355837130802b4aef6545aa77d
+    result: MATCH (grep at Journal Digest line; file-byte sha256 cc5837f673363945c62dd3a8bc125faa6f1d589c32f9bb93e8a7a3b2ed37d9cd recorded alongside per the established self-declared-vs-file-byte distinction)
+  - scenario: OUV5-R2
+    artefact: r2-knowledge-mutation-failure/fs-estate-continuous/records/FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS/fd-reeval-trigger-ouv5r2-001.yaml
+    check: file-byte sha256 vs declared record sha
+    declared: 66d7d0cc03dbd459d921cbcd13c54988d469ebb26398ba3da630b5650eb07e7f
+    result: MATCH (byte-exact)
+  - scenario: OUV5-R3 (refusal governance record)
+    artefact: r3-exchange-failure/estates/refusal-receiver-r3/records/FB-GOVERNANCE-RECORDS/govrec-import-XCHG-001.yaml
+    check: file-byte sha256 vs declared
+    declared: fae2941a1900452d4d0538e9370174dc8dcfac5e3d90843b593afee3d408dca8
+    result: MATCH (byte-exact)
+  - scenario: OUV5-R3 (acceptance governance record)
+    artefact: r3-exchange-failure/estates/receiver-s2-fs/records/FB-GOVERNANCE-RECORDS/govrec-import-XCHG-001.yaml
+    check: file-byte sha256 vs declared
+    declared: c093845a2687221f6797846faa863785cd450051391f97d53434f33b51c6fabd
+    result: MATCH (byte-exact)
+  - scenario: OUV5-R4 (a03 journal)
+    artefact: r4-provider-failure/a03-fidelity/journal.yaml
+    check: self-declared digest embedded; file-byte sha256 recorded
+    declared: 5fb59e01c41c5af4fd0e9a5b4d08c4d7069a45f026fb5a556e15bfe9b5c4156d
+    result: MATCH (embedded grep; file-byte sha256 17c1b9eff338571b22decc7d079f9272050a8d877978c952d019b2f3a23aca34)
+  - scenario: OUV5-R4 (a04-recovery journal)
+    artefact: r4-provider-failure/a04-substitution/recovery/journal.yaml
+    check: self-declared digest embedded; file-byte sha256 recorded
+    declared: 85a22c16e68258d1d05dc4ac7cf8638777cdc72e6325d660ca43ae1b0c3b9eec
+    result: MATCH (embedded grep; file-byte sha256 1cb6fdffefe6a8d63b8e75c7bea8c88e9e3a87544aa94eaafc74a5c66fbe0e0a)
+structural_verification:
+  rec-records: 15 rec-*.yaml files across R1..R3 (five per scenario, REC-1..REC-5 schema of ADDENDUM-02 §3) — present and counted this session
+  rm1-matrix: ../ouv5-rm1-recovery-replay-matrix.yaml rows R1..R4 present (R5 appended after this record set)
+  rtm: ../rtm-lrv2-5-operational-recovery.yaml entries R1..R4 MATERIALISED (R5 appended after this record set)
+  six-link-answerability: >
+    per scenario: Failure (attempt/failure evidence packs) -> Detection
+    (gate/kill/digest surfaces in the captures) -> Governance (governance
+    records, governance-event columns, Provider Recovery surfaces) ->
+    Recovery (recovery attempt records and journals) -> Replay (journal
+    digests, determinism datapoints, RM1 replay_result column) -> Audit
+    (records, manifests, this verification pass) — every link answerable
+    from evidence alone, no implementation access required (AC-LRV2-80/88
+    posture at the composite layer)

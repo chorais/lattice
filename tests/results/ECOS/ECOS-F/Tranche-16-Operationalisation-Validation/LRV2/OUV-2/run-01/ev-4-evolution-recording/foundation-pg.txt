@@ -1,0 +1,67 @@
+LATTICE: foundation
+kind: foundation
+request:
+  id: foundation-ouv2-001
+provenance:
+  discipline: RE-EVALUATION-TRIGGER (ECOS-F:7:3 S-4/S-5)
+  authority: Engines Propose, Governance Decides; Assessment Never Grants (ECOS-F:7 charter D-2/D-7; IA-07 §8.3; IA-08 §7.4)
+  trust: TR-EVAL-AT-USE (ADR-0134 D-4)
+  visibility: VIS-EVAL-AT-ACCESS (ADR-0133 D-3)
+  register_revision: 18
+candidate:
+  target_class: FF-EVOLUTION-CANDIDATE
+  identifier: ff-evolution-candidate-ouv2-001
+  realised: true
+subject:
+  target_class: FA-ASSERTION
+  identifier: asrt-positive-001
+  realised: true
+evidence:
+  target_class: FF-EVOLUTION-EVIDENCE
+  identifier: ff-evolution-evidence-ouv2-001
+  realised: true
+transition:
+  field: Fact Status
+  from: Evidenced
+  to: Authorised
+  stored: Evidenced
+  direction: promotion
+  drift: false
+trigger: Governance Initiation
+linkage:
+  determinations: 1
+  refs:
+    - FB-GOVERNANCE-RECORDS/fb-governance-records-ouv2-001
+  decisions:
+    - accepted
+assessment:
+  surface: B-11 evolution assessment (ECOS-F:7:1)
+  request: foundation-ouv2-001-assessment
+  digest: bc1f4bc88157397a16b883bb51a76f981a8f2e39e16c81c865a1b2eaf774519b
+  proposals: 1
+  trust_resolved: None
+trust:
+  discipline: TR-EVAL-AT-USE (ADR-0134 D-4)
+  consumed: true
+  matched: 0
+  evaluations: 0
+  resolved: None
+  ambiguous: false
+visibility:
+  discipline: VIS-EVAL-AT-ACCESS (ADR-0133 D-3)
+  gated: true
+  denied: false
+signals:
+  - class: FF-EVOLUTION-CANDIDATE
+    enumerated: 1
+    matched: 1
+  - class: FB-GOVERNANCE-RECORDS
+    enumerated: 1
+    matched: 1
+foundation_record:
+  ref: FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS/fd-reeval-trigger-ouv2-001
+  sha256: c11f64ca524ca9244deba754ee437667d47dc18ca59de0749894a8a804b7e3bf
+  record_class: Trigger Event
+  round_trip_verified: true
+governance_proposals: 1
+

@@ -1,0 +1,208 @@
+Schema: lattice.journal/v1
+J-1 Example Identity:
+    Example Identity: EX-LV02-CON-O-PREEVO
+    Corpus Version: lrv-corpus-v1
+    Execution Timestamp: "2026-12-10T13:39:04Z"
+Descriptor Posture: Descriptor-Driven
+Descriptor Provenance:
+    Descriptor Identity: EX-LV02-CON-O-PREEVO
+    Schema Version: 1
+    Descriptor Digest: 31588561595a06b77e52a35f2ad444fbb32eb126b8dd547e7c7fb4f327c40859
+    Title: What Do The Contested Records Establish? (Preservation + Evolution Arm)
+    Domain: knowledge
+    Category: lens-coverage
+    Purpose: |
+        Contested-corpus arm of the LENS-VALIDATION-02 corpus (composition-corpus pair 4 (Preservation + Evolution) and conflict-corpus pair 2 (Preservation vs Evolution) over the contested corpus: the competing retention and supersession priorities must remain visible without silent reconciliation (LEN-F2). Composition pass: differs from both contested parents; conflict pass: conflict remains visible.): the declared chain lens-preservation → lens-evolution executes over the shared contested corpus of record under a live provider.
+    Questions:
+        - What does the declared estate establish about the competing priorities recorded across its contested records?
+    Perspectives:
+        - lens-observer
+    Lenses:
+        - lens-preservation
+        - lens-evolution
+    Evidence Records: 9
+    Evidence Posture: declared
+J-4 Input Artefacts:
+    Input Artefacts:
+        - Class: FA-PERSPECTIVE
+          Identifier: fa-perspective-lrv-ex-lv02-con-o-preevo-lens-observer
+          Role: Driving Perspective
+        - Class: FA-LENS
+          Identifier: lens-preservation
+          Role: Lens Chain Entry
+        - Class: FA-LENS
+          Identifier: lens-evolution
+          Role: Lens Chain Entry
+        - Class: Declared Perspective
+          Identifier: lens-observer
+          Role: Perspective Conditioning (PI-1)
+        - Class: Reasoning Question
+          Identifier: What does the declared estate establish about the competing priorities recorded across its contested records?
+          Role: Perspective Conditioning (PI-3)
+        - Class: Perspective Explanation
+          Identifier: lens-observer
+          Role: |
+            Perspective Conditioning (PI-5): The lens-observer perspective holds no truth model of its own: it observes the declared estate exactly as admitted, carries every record in declared order and records what each declared lens causes it to notice. It asserts no identity, no cause and no reconciliation; the divergence between lens executions over this identical corpus is the demonstration of record, not a defect to be resolved.
+        - Class: Lens Vocabulary
+          Identifier: lens-preservation
+          Role: 'Lens Vocabulary Conditioning (LV-1): archive, snapshot, retention, recovery, continuity'
+        - Class: Lens Vocabulary
+          Identifier: lens-evolution
+          Role: 'Lens Vocabulary Conditioning (LV-1): revision, supersession, version, evolution, transition'
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-pres-retain-everything-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 1)
+          Confidence Family: Modelled
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-evo-supersede-forward-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 2)
+          Confidence Family: Modelled
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-presvs-evo-contested-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 3)
+          Confidence Family: Modelled
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-presvs-evo-tie-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 4)
+          Confidence Family: Modelled
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-saf-protect-first-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 5)
+          Confidence Family: Observed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-perf-optimise-runtime-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 6)
+          Confidence Family: Measured
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-safvs-prf-contested-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 7)
+          Confidence Family: Observed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-safvs-prf-tie-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 8)
+          Confidence Family: Measured
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-neutral-con-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 9)
+          Confidence Family: Testimonial
+        - Class: Strategy Declaration
+          Identifier: lrv-harness-strategy
+          Role: Strategy Declaration
+    Working Set Digest: 50fe2c82f27846bbeac4b53461aa423b3d2159d84acd0ae0c8bc488740aae531
+J-5 Perspective:
+    Perspective: fa-perspective-lrv-ex-lv02-con-o-preevo-lens-observer
+    Perspective Version: v1
+    Perspective Digest: b534f54a123e5f5c1f17fcdc397fb7439d25ae2561dab38e12a9bba620512de1
+    Working Set Digest: 50fe2c82f27846bbeac4b53461aa423b3d2159d84acd0ae0c8bc488740aae531
+    Weighted Evaluation Digest: 963c3502939798861715e7a99c4b20e85615eafcf8a58a77e02f393dcb6b20c2
+J-6 Lens Chain:
+    Flow Type: Serial
+    Status: Completed
+    Lens Digest: eccfafebd30964780e8ea6c3adb59f1dce6bcd738e99f127756742f875ce21c4
+    Interpretive Eligibility Set Digest: df7d888b69a379d3db630ddd9126f9806a1059cd95a41565e65a1b0a5140d597
+    Interpretive Synthesis Digest: 797ea2c2897eb68ef1a8b1f27b95b73d75605fa93ef50ea0c396be8b5194cef9
+    Lens Stages:
+        - Position: 0
+          Lens: lens-preservation
+          Lens Version: v1
+          Participation: Production
+        - Position: 1
+          Lens: lens-evolution
+          Lens Version: v1
+          Participation: Production
+J-7 Reasoning Goal:
+    Aim: What does the declared estate establish about the competing priorities recorded across its contested records?
+    Reasoning Goal Digest: f844ed69fe8cf9f06cb05ad23b58c00db8c56cedb3ce1bbcb32bddfd0a8a89a2
+J-8 Strategy:
+    Strategy: lrv-harness-strategy
+    Strategy Version: v1
+    Understanding Strategy Digest: dffee9452872605980587fe6fff652a9f3a7e529bf5a883834391d723318a054
+J-9 Understanding Result:
+    Provider: ollama
+    Provider Version: gemma4:12b
+    Provider Posture: Live single-shot capture-and-pin (LRV S5 real-provider leg; AUTHORITY-ECOS-F-15-LRV-ADDENDUM-05 §3 scoped validation authorisation); separate thinking channel disabled — disclosed reasoning carried by the in-document Reasoning Trace
+    Result Digest: 8d442f0ad1761e423a5202a1acc358f6cbeb98eeb9ba307e96aee93ed373e81d
+    Event Digest: 6aceefd5c3c937ae1adcd628e44db7250ab40780a7941d99e2ef5c32ab7a5ecf
+    Validation Outcome: Valid · 1 findings · 9 evidence references · 2 assertion proposals · 1 relationship proposals · confidence recommendations absent
+    Findings: 1
+    Evidence: 9
+    Proposed Assertions: 2
+    Proposed Relationships: 1
+    Confidence Recommendations: 0
+J-10 Proposal Estate:
+    Proposal Digest: 775ac3bc024594cea0d24e6379339547c9e24d10e1013d6239c637f01245c2f5
+    Proposals: 2
+J-11 Candidate Estate:
+    Candidate Digest: 1f89ce67bbc313e32bb494ed3f7ae9ad61ce7c70509c112d0ad3d77164e9e387
+    Candidates: 2
+J-12 Engram Candidate Estate:
+    Engram Digest: 6ed6d86cfa6ad46641d8d5758c728970ecbac7b29ce27b5ee22ba0e1787ddd7b
+J-13 Governance Intake:
+    Governance Digest: 96708fb616bbeccc36d08de9ceaba6365b16247700bd1c2fdb28cbbdb7cd3957
+    Governance Boundary: 'Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing: no approval, no promotion, no adoption, no assertion, no knowledge status, no governance outcome; the runtime may package, and only governance may decide'
+    Governance Intakes: []
+    Recorded Citations: []
+J-14 Replay Transcript:
+    - Stage: Perspective Execution
+      Original Digest: b534f54a123e5f5c1f17fcdc397fb7439d25ae2561dab38e12a9bba620512de1
+      Replay Digest: b534f54a123e5f5c1f17fcdc397fb7439d25ae2561dab38e12a9bba620512de1
+      Replay Result: Reproduced
+    - Stage: Working Set
+      Original Digest: 50fe2c82f27846bbeac4b53461aa423b3d2159d84acd0ae0c8bc488740aae531
+      Replay Digest: 50fe2c82f27846bbeac4b53461aa423b3d2159d84acd0ae0c8bc488740aae531
+      Replay Result: Reproduced
+    - Stage: Weighted Evaluation
+      Original Digest: 963c3502939798861715e7a99c4b20e85615eafcf8a58a77e02f393dcb6b20c2
+      Replay Digest: 963c3502939798861715e7a99c4b20e85615eafcf8a58a77e02f393dcb6b20c2
+      Replay Result: Reproduced
+    - Stage: Lens Chain Execution
+      Original Digest: eccfafebd30964780e8ea6c3adb59f1dce6bcd738e99f127756742f875ce21c4
+      Replay Digest: eccfafebd30964780e8ea6c3adb59f1dce6bcd738e99f127756742f875ce21c4
+      Replay Result: Reproduced
+    - Stage: Reasoning Goal
+      Original Digest: f844ed69fe8cf9f06cb05ad23b58c00db8c56cedb3ce1bbcb32bddfd0a8a89a2
+      Replay Digest: f844ed69fe8cf9f06cb05ad23b58c00db8c56cedb3ce1bbcb32bddfd0a8a89a2
+      Replay Result: Reproduced
+    - Stage: Understanding Strategy
+      Original Digest: dffee9452872605980587fe6fff652a9f3a7e529bf5a883834391d723318a054
+      Replay Digest: dffee9452872605980587fe6fff652a9f3a7e529bf5a883834391d723318a054
+      Replay Result: Reproduced
+    - Stage: Understanding Result
+      Original Digest: 8d442f0ad1761e423a5202a1acc358f6cbeb98eeb9ba307e96aee93ed373e81d
+      Replay Digest: 8d442f0ad1761e423a5202a1acc358f6cbeb98eeb9ba307e96aee93ed373e81d
+      Replay Result: Reproduced
+    - Stage: Proposal Estate
+      Original Digest: 775ac3bc024594cea0d24e6379339547c9e24d10e1013d6239c637f01245c2f5
+      Replay Digest: 775ac3bc024594cea0d24e6379339547c9e24d10e1013d6239c637f01245c2f5
+      Replay Result: Reproduced
+    - Stage: Candidate Estate
+      Original Digest: 1f89ce67bbc313e32bb494ed3f7ae9ad61ce7c70509c112d0ad3d77164e9e387
+      Replay Digest: 1f89ce67bbc313e32bb494ed3f7ae9ad61ce7c70509c112d0ad3d77164e9e387
+      Replay Result: Reproduced
+    - Stage: Engram Candidate
+      Original Digest: 6ed6d86cfa6ad46641d8d5758c728970ecbac7b29ce27b5ee22ba0e1787ddd7b
+      Replay Digest: 6ed6d86cfa6ad46641d8d5758c728970ecbac7b29ce27b5ee22ba0e1787ddd7b
+      Replay Result: Reproduced
+    - Stage: Governance Handoff
+      Original Digest: 96708fb616bbeccc36d08de9ceaba6365b16247700bd1c2fdb28cbbdb7cd3957
+      Replay Digest: 96708fb616bbeccc36d08de9ceaba6365b16247700bd1c2fdb28cbbdb7cd3957
+      Replay Result: Reproduced
+J-15 Behaviour Outputs:
+    Behaviour Plane Present: false
+    Behaviour Plane Absence Reason: the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only
+    Behaviour Candidates: []
+    Behaviour Candidate Absence Reason: ""
+Disclosed Optional Stages:
+    - Stage: Understanding Confidence
+      Disposition: Absent
+      Reason: the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)
+    - Stage: Understanding Event Persistence
+      Disposition: Absent
+      Reason: the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)
+    - Stage: Question Coverage
+      Disposition: Present
+      Reason: 'question of record: What does the declared estate establish about the competing priorities recorded across its contested records?; descriptor declares 1 question(s); declared contradiction posture: contradictions_visible=false'
+    - Stage: Provider Recovery
+      Disposition: Present
+      Reason: 'bounded recovery posture: max 3 attempts, first gate-passing attempt accepted, no semantic retry (POSTURE-REVIEW-01 PR-5; AC-PR-8); attempt 1 (salt EXECUTION-SALT-LV02-2026-12-10, captures tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2-LV02/run-01/contested/con-o-preevo/journal-lens-observer-llm-captures): accepted — fidelity Fringe=9 — shape Focused'
+Journal Digest: affd68353030ffa0494a947c55c30f1bfb3b8c00d96c241ca61c3f3c4239f9af

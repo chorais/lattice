@@ -1,0 +1,49 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV5-D5 Replay & Recovery Analysis (AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 §14;
+# disposition AUTHORITY-ECOS-F-16-LRV2-OUV-5-DISPOSITION-01 §6: Replay survives Recovery)
+question: can every recovery be replayed, and does replay survive recovery?
+determination-candidate: YES — every recovery event is replayable from declared salts, digest-pinned journals, sha-pinned fixtures and retained manifests; replay verification itself survived as evidence (R5)
+replay-findings-per-scenario:
+  - scenario: OUV5-R1
+    replay: >
+      journal of record attempt-02-recovered/journal-a02.yaml (11 replay
+      entries; self-declared digest a80e6f3c2d0be4ea710d769f007d22c44d756635
+      5837130802b4aef6545aa77d, file-byte sha256 cc5837f673363945c62dd3a8bc
+      125faa6f1d589c32f9bb93e8a7a3b2ed37d9cd) + complete llm-capture set;
+      the interrupted attempt's partial captures retained as failure-evidence
+      replay input
+  - scenario: OUV5-R2
+    replay: >
+      deterministic estate computation (no provider call, recorded in
+      execution-gate-r2.yaml); FD record round_trip_verified true; integrated
+      B-11 assessment digest bc1f4bc88157397a16b883bb51a76f981a8f2e39e16c81c
+      865a1b2eaf774519b identical to the accepted OUV-2 run-01 digest —
+      deterministic over the same subject surface; byte-identical duplicate
+      re-execution refused at persist proving re-execution determinism up to
+      the write-once gate
+  - scenario: OUV5-R3
+    replay: >
+      deterministic tamper reproduced (post-tamper received digest d0653136
+      3c3cea8197bfcc7974f0b34f82de23748a2d639dbb0e7c039cd27905 identical to
+      the scratch rehearsal); four-way digest identity on the lawful leg;
+      the machinery's own refusal of the byte-identical duplicate proves
+      re-execution cannot rewrite history; agreement matched: true on every leg
+  - scenario: OUV5-R4
+    replay: >
+      declared salts pin attempt 1 of every leg for byte-exact replay at
+      temperature 0 (PR-4); transport refusal text byte-identical across two
+      independent legs (a01, a04-primary); a03 and a04-recovery journals
+      digest-pinned; fidelity chain SHAPE identical to scratch and the OUV-3
+      Provider A precedent; one explained provider-side variance recorded
+      honestly (prompt_eval_count 2430 vs 2432, IC-class observation —
+      provider-side stat not pinned by salt)
+  - scenario: OUV5-R5
+    replay: >
+      composite machine digest verification 6/6 declared chain anchors MATCH
+      (R1 journal embedded; R2 FD record byte-exact; R3 refusal and
+      acceptance govrecs byte-exact; R4 a03 and a04-recovery journals
+      embedded); digest kind recorded per artefact (self-declared embedded vs
+      file-byte)
+replay-matrix-of-record: ouv5-rm1-recovery-replay-matrix.yaml (OUV5-RM1, 5/5 rows, no blank classifications)
+recovery-chain-of-record: Failure -> Detection -> Governance -> Recovery -> Replay -> Explanation (OUV-5-DISPOSITION-01 §7)
+unreplayable-recoveries: 0 (TD-LRV2-26 posture 5/5 = 100%; TD-LRV2-33 posture 2/2 provider recoveries replayable — all CANDIDATE of record)

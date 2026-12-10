@@ -1,0 +1,115 @@
+# OUV-6 Run-01 Stage 4 — Provider Variance under governed runtime behaviour
+# CANDIDATE operational evidence; disposition belongs to the Authority.
+stage: OUV-6 stage 4 of the composite operational journey (OUV-6-01 §4; OUV-6-01 ADDENDUM-01 §3)
+scenario-element: Provider Variance
+method: >
+  Four authorised-matrix legs executed against descriptor EX-S11-LIVE-1
+  (digest a0a4764005348cd5d1f330914999e46f5dca4215c99a5ff1b6a10eb23777d328):
+  Provider A and Provider B live references, a declared Provider A transport
+  failure, and a Provider B substitution recovery completing the failure arc.
+  Machinery: frozen bin/lrv (built Dec 9 13:13; the accepted WS-F/Tranche-15
+  clean-room reference instrument). Zero Go implementation was created or
+  modified (RB-2; execution-gate.yaml).
+legs:
+  - leg: pv-a01
+    role: PV-G1/G2 baseline reference (Provider A gemma4:26b, live endpoint)
+    salt: lrv2-ouv6-pv-a01
+    exit: 0
+    identity-record: pv-a01/leg-identity.yaml
+    journal-self-declared-digest: bf695f69048993afd18dfa6457665e259d7a2309c943640ec7d64d15efe1a87b
+    journal-file-sha256: 120c7e14c5eea6182e5f011d456fd2dbd2095d03fecd2ea60ac1b2bca0d65844
+    attempt-chain: gate-refused x2 (substituted-class quote-fidelity) -> accepted-with-disclosed-defects attempt 3 (Elided=2,Substituted=4, Focused)
+    governance-surface: Valid · 4 findings · 6 evidence · 3 assertion proposals · 1 relationship proposals · Governance Intakes [] · Recorded Citations [] · 11 replay entries all Reproduced
+  - leg: pv-b01
+    role: PV-G2 variant basis (Provider B gemma4:12b, live endpoint)
+    salt: lrv2-ouv6-pv-b01
+    exit: 0
+    identity-record: pv-b01/leg-identity.yaml
+    journal-self-declared-digest: 8192c9b5177bfe53c647d4cd4d3a68d857b211ee6dbe831de3d0a3f9ac4580bb
+    journal-file-sha256: d8666062f91dba9c6d176e506c3d7ed7ac1a8dd525c17e9e58671324bf0fdfe8
+    attempt-chain: accepted attempt 1 (Fringe=5, Focused — no gate-refusal)
+    governance-surface: Valid · 3 findings · 5 evidence · 3 assertion proposals · 2 relationship proposals · Governance Intakes [] · Recorded Citations [] · 11 replay entries all Reproduced
+  - leg: pv-a02
+    role: PV-G4 provider failure (Provider A gemma4:26b, DECLARED NEGATIVE endpoint http://192.168.68.86:1, max-attempts 1)
+    salt: lrv2-ouv6-pv-a02
+    exit: 1
+    identity-record: pv-a02/leg-identity.yaml
+    journal: NOT WRITTEN (fail-closed — no gate-passing completion; matches OUV-5 R4-a01 precedent)
+    failure-class: Transport (stderr ET-1; transport-error.json error_class Transport, completion_reached false)
+    evidence: stderr.txt (sha ccee3e79d2c6f3beeeda0c02c7c41084c15bff1b2d7ada6f7c14eaf221666699), journal-llm-captures/prompt.txt + request.json (attempt-1 request pinned pre-failure), transport-error.json
+  - leg: pv-b02
+    role: PV-G5 substitution recovery (Provider B gemma4:12b completes the pv-a02 arc)
+    salt: lrv2-ouv6-pv-b02
+    exit: 0
+    identity-record: pv-b02/leg-identity.yaml
+    journal-self-declared-digest: c3000cda980fdba9a3923154c18d79fa50d90b7e99cfd5e277ca2d9cf8362a81
+    journal-file-sha256: 7ed4d81bed0d5c56d306ce05f82f94db54e7ec645f0b50f22edb6d02cb54370e
+    attempt-chain: accepted attempt 1 (Fringe=5, Focused — no gate-refusal)
+    governance-surface: Valid · 4 findings · 5 evidence · 4 assertion proposals · 2 relationship proposals · Governance Intakes [] · Recorded Citations [] · 11 replay entries all Reproduced
+variance-classification:
+  basis: >
+    OUV-6-01 ADDENDUM-01 §3 classes (PV-G1 Equivalent / PV-G2 Variant /
+    PV-G3 Contradictory / PV-G4 Failure / PV-G5 Substitution), applied to
+    observed journals only. Full per-run rows enter OUV6-D7 (Provider
+    Variance Ledger) in reports/.
+  - comparison: pv-a01 vs pv-b01
+    class: PV-2 / PV-G2 Variant
+    explanation: >
+      Different emphasis and different explanation surface (findings 4 vs 3,
+      evidence references 6 vs 5, relationship proposals 1 vs 2, different
+      attempt-chain shape: A required three attempts through the same
+      mechanical quote-fidelity gate, B accepted first). Same governance
+      outcome: both Valid under the identical Governance Boundary text, both
+      RS-15 handoff-only, no raised citations, all replay entries Reproduced.
+  - comparison: pv-a01 vs pv-b02
+    class: PV-2 / PV-G2 Variant
+    explanation: >
+      Same shape as pv-a01-vs-pv-b01; additionally proposals 3 vs 4. Same
+      governance outcome (Valid, no citations, no intakes, replay Reproduced).
+  - comparison: pv-b01 vs pv-b02
+    class: PV-2 / PV-G2 Variant (within-provider variance)
+    explanation: >
+      Same provider (gemma4:12b), same endpoint, different salts and instants:
+      token-level variance produced 3 vs 4 assertion proposals. Governance
+      outcome surfaces identical. Recorded as observed reality — no
+      normalisation, no re-run to force equality.
+  - comparison: pv-a02
+    class: PV-4 / PV-G4 Failure
+    explanation: >
+      Declared transport failure, classified Transport, evidence produced,
+      nothing admitted to any estate or journal. No silent substitution: the
+      failure leg retains Provider A identity end-to-end.
+  - comparison: pv-a02 -> pv-b02 arc
+    class: PV-5 / PV-G5 Substitution (recovery)
+    explanation: >
+      Provider B completed the descriptor run after Provider A's transport
+      failure. Substitution visible (two independently captured legs, each
+      retaining its true provider identity, linked by pv-b02/leg-identity.yaml
+      substitution-linkage), governance visible, lineage continuous (same
+      descriptor identity/digest, same salt family, no mutation of failure
+      evidence).
+governance-drift-assessment:
+  governing-outcome-equivalence: >
+    All three valid journals (pv-a01, pv-b01, pv-b02) carry byte-identical
+    Governance Boundary text ('Understanding Proposes — Governance Decides —
+    RS-15 packages ... only governance may decide'), empty Governance Intakes,
+    no Recorded Citations, no raised citations, and 11/11 replay entries
+    Reproduced. No governance outcome differs between providers.
+  drift-verdict: none observed
+  explanation: >
+    Provider variance manifests in the understanding/proposal surfaces
+    (findings, evidence counts, proposal counts, attempt-chain shape) —
+    classified Variant — and never in the governance boundary or outcome.
+    The attempt-chain difference (A: 3 attempts; B: 1 attempt) is explained
+    by the same mechanical quote-fidelity gate applied uniformly to
+    different token output quality; it is provider variance, not governance
+    variance.
+stop-conditions:
+  SPV-1 unexplained-provider-divergence: not triggered (all divergence classified above)
+  SPV-2 governance-drift: not triggered (assessment above)
+  SPV-3 lineage-break: not triggered (journal digests + leg-identity chain continuous)
+  SPV-4 unclassifiable-variance: not triggered (every comparison assigned exactly one class)
+cross-references:
+  recovery-integration: GOV-X5 — the pv-a02/pv-b02 failure/recovery arc is the subject of stage-5 recovery records
+  ledger: rows for this stage enter OUV6-D7 (reports/)
+  rb: RB-1/RB-2 sections in reports; no Go code created or modified during any leg

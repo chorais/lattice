@@ -1,0 +1,9 @@
+providers:
+    - filesystem
+    - postgres
+comparisons:
+    - a: filesystem
+      b: postgres
+      agree: true
+      detail: 'discovery estate agrees after restart: 3 requests, identical reproduction and persistence'
+pass: true

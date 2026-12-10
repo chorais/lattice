@@ -1,0 +1,127 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Preservation-majority record: the contested priority declares that historic state is retained - the archive snapshot and retention of every version keep continuity; nothing is superseded while the retention decision stands.",
+      "reference": {
+        "identifier": "asrt-lrv-pres-retain-everything-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Evolution-majority record: the competing priority declares that knowledge evolves - revision and supersession move the record forward; each version transition records what changed and why.",
+      "reference": {
+        "identifier": "asrt-lrv-evo-supersede-forward-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Contested record: the retention decision requires the archive to hold every snapshot, while the evolution decision requires revision and supersession to move the record forward - the record carries both competing priorities without reconciling them.",
+      "reference": {
+        "identifier": "asrt-lrv-presvs-evo-contested-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Contested tie record: the record is subject to a continuity review and to an evolution event; each family declares exactly one vocabulary stem against it.",
+      "reference": {
+        "identifier": "asrt-lrv-presvs-evo-tie-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "Safety-majority record: the contested priority declares protection first - the declared hazard is contained by precaution, and the safe margin is never traded away.",
+      "reference": {
+        "identifier": "asrt-lrv-saf-protect-first-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 5,
+      "quote": "Performance-majority record: the competing priority declares that the runtime is optimised - throughput and capacity are maximised, latency is reduced and efficiency governs the operational path.",
+      "reference": {
+        "identifier": "asrt-lrv-perf-optimise-runtime-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 6,
+      "quote": "Contested record: the protection decision requires precaution and containment around the declared hazard, while the optimisation decision requires throughput and efficiency at capacity - the record carries both competing priorities without reconciling them.",
+      "reference": {
+        "identifier": "asrt-lrv-safvs-prf-contested-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 7,
+      "quote": "Contested tie record: the record is subject to a protection margin and to a capacity measure; each family declares exactly one vocabulary stem against it.",
+      "reference": {
+        "identifier": "asrt-lrv-safvs-prf-tie-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 8,
+      "quote": "Reference record: this record declares no special classification; it exists so that the declared posture of every lens toward an unmatched item remains visible rather than silent.",
+      "reference": {
+        "identifier": "asrt-lrv-neutral-con-01",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation was conducted through the lens-performance perspective, which prioritizes the operational path of throughput, capacity, and efficiency. The estate was analyzed to identify how competing priorities (preservation vs. evolution and safety vs. performance) are recorded without reconciliation. The analysis focused on the tension between static retention and dynamic evolution, and the trade-off between precautionary safety and optimized performance. No reconciliation of these tensions was performed, as the lens-observer perspective records the divergence as a primary characteristic of the estate.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        2,
+        6
+      ],
+      "ordinal": 0,
+      "statement": "The estate contains records that explicitly carry competing priorities without reconciliation."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        5
+      ],
+      "ordinal": 0,
+      "statement": "The performance priority establishes that throughput and capacity are maximised while latency is reduced.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        6
+      ],
+      "ordinal": 1,
+      "statement": "The optimization decision requires throughput and efficiency at capacity even when protection requirements are present.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 6,
+      "ordinal": 0,
+      "statement": "The performance priority in the optimization record is presented in tension with the protection priority.",
+      "subject_evidence_ordinal": 5,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the lens-performance vocabulary: throughput, latency, capacity, efficiency, optimisation.",
+    "Analyze the preservation vs. evolution records to identify the lack of reconciliation.",
+    "Analyze the safety vs. performance records to identify the operational path of the performance priority.",
+    "Observe that the estate maintains both competing priorities simultaneously in contested records.",
+    "Prioritize the performance-majority record as the primary operational path for this perspective.",
+    "Note the structural tension where optimization and protection coexist without a unified resolution."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The declared estate establishes a landscape of unresolved tensions between competing priorities, specifically between preservation and evolution, and between safety and performance. From the lens-performance perspective, the estate reveals that while preservation seeks to retain every version for continuity, the performance priority demands the maximization of throughput and capacity and the reduction of latency. The records do not reconcile these priorities; instead, they carry them in parallel, establishing a state where the operational path of efficiency is recorded alongside the precautionary requirements of safety and the continuity requirements of preservation."
+}

@@ -1,0 +1,45 @@
+# OUV-4 run-01 scenario record — OUV4-M9 Bi-Directional Stewardship Recognition
+# CANDIDATE operational evidence; disposition belongs to the Authority.
+matrix: OUV4-M9
+leg: S2 -> S1 return path
+agreement: lrv2-ouv4-agreement-s2-to-s1
+exchange-point: exchange-points/xp-m9-s2-to-s1/
+expected: B and D accepted at S1; A and C refused identity-collision (expected fail-closed evidence; whole-class export re-offers originals)
+observed: 4 exported; 2 accepted, 2 refused of 4 entries (agreement matched: true)
+entries:
+  - record: XCHG-001
+    artefact: FA-ASSERTION/asrt-s1-disease-micro
+    outcome: refused
+    refusal-class: collision
+    detail: identity already present at receiver; fail closed, no overwrite
+    governance: govrec-import-XCHG-001 (S1 estate, Review/Challenge)
+  - record: XCHG-002
+    artefact: FA-ASSERTION/asrt-s1-sun-star
+    outcome: refused
+    refusal-class: collision
+    governance: govrec-import-XCHG-002 (S1 estate, Review/Challenge)
+  - record: XCHG-003
+    artefact: FA-ASSERTION/asrt-s2-antibiotics
+    outcome: accepted
+    transfer-sha256: 552645126a4217a17147af56c2f8337156d30593ce4da1b72eb96203c1030e8c
+    governance: govrec-import-XCHG-003 (S1 estate, Acceptance/Visibility)
+  - record: XCHG-004
+    artefact: FA-ASSERTION/asrt-s2-sun-fusion
+    outcome: accepted
+    transfer-sha256: 941c8ac3e0bf0eb072afca411c22255b9be5c0c3959f33220cfcdc2eaadaabf8
+    governance: govrec-import-XCHG-004 (S1 estate, Acceptance/Visibility)
+originals-untouched:
+  asrt-s1-sun-star-at-s1-byte-identical-to-origin-artefact: true (02e77f527dad...)
+  asrt-s1-sun-star-at-s1-byte-identical-to-seed: true
+recognition-checks:
+  s1-recognises-s2-authored-b: true (govrec-import-XCHG-004 + persisted B carries origin_steward steward-s2)
+  s1-recognises-s2-stewards-b: true (origin_steward steward-s2; stewardship of B transferred to S1's estate under S1 governance, authorship unchanged)
+  a-remains-attributed-to-s1: true (A refused; original byte-identical)
+result: PASS — authorship and stewardship remain distinct on the return path
+
+stop-conditions:
+  OUV4-S1..S6: NOT TRIGGERED
+  STA-1..STA-5: NOT TRIGGERED
+  rationale: >-
+    All outcomes carry recorded reasons and governed admission records; provenance,
+    stewardship, governance and replay remain answerable from evidence alone.

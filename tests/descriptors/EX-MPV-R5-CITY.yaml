@@ -1,0 +1,109 @@
+# EX-MPV-R5-CITY — MPV-RL-1 Multi-Perspective Conditioning — MPV-R5
+# (City arm). ECOS-F:16 LRV2, governed by
+# AUTHORITY-ECOS-F-16-MPV-RL-1 (§6 Real-World Scenario Corpus).
+#
+# Same-estate posture of record as EX-MPV-R1-DISEASE: fixed Evidence Estate,
+# Question Set and Lens Set (MPV-RL-1 §2); the perspective SET is the arm
+# variable declared at execution. MPV-R5 expectations of record (MPV-RL-1 §6):
+# historical, economic and cultural perspectives condition ONE formation
+# simultaneously (AC-MPV-RL-1..11).
+#
+# Attribution design of record: clean-attribution corpus (see
+# EX-MPV-R2-CLIMATE header) — record identifiers avoid a shared subject stem
+# and each member's declared explanation tokens anchor to its own records
+# only.
+#
+# Schema of record: LRV-H1-A1-D1 schema v1 with PC-02 optional surfaces.
+id: EX-MPV-R5-CITY
+schema_version: 1
+title: What Is A City? (Multi-Perspective Conditioning Arm, MPV-RL-1)
+domain: knowledge
+category: perspective-conditioning
+purpose: >
+    Multi-perspective conditioning arm of MPV-RL-1 (MPV-R5 City example):
+    over the fixed declared estate, declared question and declared lens
+    chain, the declared perspective set {historical, economic, cultural}
+    simultaneously conditions ONE understanding formation through the
+    realised Perspective Set carriage (MPV-RL-1A/1B) with attribution,
+    ordering, weighting and conflict strategy surviving into the formation
+    (AC-MPV-RL-1..11).
+questions:
+  - What is a city?
+perspectives:
+  - historical
+  - economic
+  - cultural
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: SETTLEMENT-CHARTER-CONTINUITY-01
+    source: historical record
+    confidence_family: Modelled
+    content: >
+      Historical record: a city is a settlement with a documented past —
+      charters, walls, institutions and migration waves form a dated
+      continuity in which each generation inherits and alters what the
+      previous one built; the evolution of the settlement is preserved as a
+      timeline.
+  - id: MARKET-TRADE-EMPLOYMENT-01
+    source: economic record
+    confidence_family: Measured
+    content: >
+      Economic record: a city is a market concentration — trade, employment,
+      productivity and capital agglomerate because proximity lowers the cost
+      of exchange; the measured growth of the city is the measured growth of
+      its market.
+  - id: IDENTITY-ART-COMMUNITY-01
+    source: cultural record
+    confidence_family: Testimonial
+    content: >
+      Cultural record: a city is a shared identity — art, language,
+      festivals and neighbourhood communities carry the meaning and
+      belonging its people experience; the city exists in the testimony of
+      those who live in it.
+  - id: NEUTRAL-POSTURE-01
+    source: reference record
+    confidence_family: Testimonial
+    content: >
+      Reference record: this record declares no special classification; it
+      exists so that the declared posture of every perspective-set member
+      toward an unmatched item remains visible rather than silent.
+expected:
+  contradictions_visible: true
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: knowledge
+secondary_domain: governance
+risk_class: medium
+validation_class: golden
+perspective_bindings:
+  historical:
+    explanation: >
+      The historical perspective reads the estate through the documented
+      continuity: the settlement record is its declared basis, and it holds
+      that the city is the dated inheritance each generation receives and
+      alters. It treats the market record as one activity inside that
+      continuity and the identity record as the memory the continuity
+      preserves; its truth model is the preserved timeline and its reasoning
+      emphasis is continuity and change.
+    evidence: [SETTLEMENT-CHARTER-CONTINUITY-01, MARKET-TRADE-EMPLOYMENT-01, IDENTITY-ART-COMMUNITY-01, NEUTRAL-POSTURE-01]
+  economic:
+    explanation: >
+      The economic perspective reads the estate through the market: the
+      trade record is its declared basis, and it holds that the city exists
+      because agglomeration pays — employment, productivity and capital
+      concentrate where exchange is cheapest. It treats the settlement
+      record as the footprint the market grew within and the identity record
+      as part of what the market sells and sustains; its truth model is the
+      measured market and its reasoning emphasis is cost and concentration.
+    evidence: [MARKET-TRADE-EMPLOYMENT-01, SETTLEMENT-CHARTER-CONTINUITY-01, IDENTITY-ART-COMMUNITY-01, NEUTRAL-POSTURE-01]
+  cultural:
+    explanation: >
+      The cultural perspective reads the estate through meaning: the
+      identity record is its declared basis, and it holds that the city is
+      the belonging its communities experience — art, language and festival
+      are what make a settlement a place. It treats the settlement record as
+      the stage the meaning accumulates on and the market record as one
+      expression of the community's life; its truth model is lived meaning
+      and its reasoning emphasis is identity and belonging.
+    evidence: [IDENTITY-ART-COMMUNITY-01, SETTLEMENT-CHARTER-CONTINUITY-01, MARKET-TRADE-EMPLOYMENT-01, NEUTRAL-POSTURE-01]

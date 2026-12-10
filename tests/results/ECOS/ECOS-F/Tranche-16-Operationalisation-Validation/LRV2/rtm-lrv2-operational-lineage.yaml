@@ -1,0 +1,69 @@
+# RTM-LRV2 operational lineage — materialised under AUTHORITY-ECOS-F-16-LRV2-OUV-4-01-RUN-01 §12
+# Write-once. CANDIDATE operational evidence; disposition belongs to the Authority.
+# Scope: entries materialised only "where evidence becomes available" (act §12).
+# RTM-LRV2-5 and RTM-LRV2-6 remain commissioned but NOT materialised: OUV-5 and OUV-6
+# have not yet run, so no evidence packs exist for them.
+materialised-at: OUV-4 run-01 act receipt discharge
+parent-act: AUTHORITY-ECOS-F-16-LRV2-OUV-4-01-RUN-01
+
+entries:
+  - id: RTM-LRV2-1
+    capability: Model-1 Exchange Fabric
+    source: WSF-D7-OD1 (disposition IMPLEMENT IN LATTICE; LRV2 realisation authority)
+    secondary-sources: WSF-D3 Distributed Fabric Model; WSF-D4 Knowledge Exchange Matrix; WSF-D5 Operational Governance Model; WSF-D6 Cross-Service Replay & Recovery Analysis (AC-LRV2-21 attribution path)
+    implementation:
+      - lattice/internal/exchange/exchange.go
+      - lattice/internal/exchange/import.go
+      - lattice/cmd/lattice-exchange/main.go
+    operational-scenario: OUV-4 run-01 matrix OUV4-M1..OUV4-M10
+    evidence-pack: lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-4/run-01/
+    key-evidence: execution-gate.yaml; ouv4-run-01-record.yaml; exchange-points/*; matrices/ouv4-sa1-steward-attribution-matrix.yaml; matrices/ouv4-sa2-assertion-derivation-matrix.yaml; reports/ouv4-d1..d9
+    acceptance-criteria: AC-LRV2-48..60, AC-LRV2-61 (Addendum-01, stays operative), AC-LRV2-62..70
+    thresholds-supported: TD-LRV2-19..TD-LRV2-24 (4/4 = 100%; 0 losses; CANDIDATE of record)
+    status: MATERIALISED (run-01 executed, all matrix rows PASS, zero stop conditions)
+
+  - id: RTM-LRV2-2
+    capability: Persistent Understanding
+    source: Accepted Tranche-15 foundations (replay doctrine, evidence lineage) + WS-F operational-model input; LRV2-D2 scenario corpus OUV-1
+    implementation:
+      - lattice/cmd/lattice (persist subcommand; invoked as `go run ./cmd/lattice persist`)
+    operational-scenario: OUV-1 run-01 (persistence, restart, reload, continuation, lineage preservation)
+    evidence-pack: lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-1/run-01/
+    acceptance-criteria: AC-LRV2-6 (persistent storage does not invalidate lineage), AC-LRV2-23 (persistent knowledge remains explainable after restart and reload)
+    thresholds-supported: TD-LRV2-7 (0 unexplained persistence transitions; CANDIDATE of record)
+    status: MATERIALISED (run-01 executed; evidence filed CANDIDATE)
+
+  - id: RTM-LRV2-3
+    capability: Knowledge Evolution Under Change
+    source: Accepted Tranche-15 foundation (Knowledge Evolution Model) + WS-F operational-model input; LRV2-D2 scenario corpus OUV-2
+    implementation:
+      - lattice/internal/evolution/ (record.go, execute.go, foundation.go, request.go, outcome.go)
+    operational-scenario: OUV-2 run-01 (evidence addition, evidence mutation, version history, evolution audit; EV-1..EV-5)
+    evidence-pack: lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-2/run-01/
+    acceptance-criteria: AC-LRV2-2, AC-LRV2-3, AC-LRV2-5, AC-LRV2-15, AC-LRV2-21, AC-LRV2-22
+    thresholds-supported: TD-LRV2-3, TD-LRV2-4, TD-LRV2-5 (0 unexplained mutations, 0 lineage breaks, 0 governance bypasses; CANDIDATE of record)
+    status: MATERIALISED (run-01 executed; evidence filed CANDIDATE)
+
+  - id: RTM-LRV2-4
+    capability: Provider Diversity
+    source: LRV2-D1-OD2 (disposition APPROVED, four-provider matrix) + accepted Tranche-15 foundations (perspective conditioning, confidence families); OUV-3-01 approved provider matrix
+    implementation:
+      - lattice/cmd/lrv (provider execution machinery; clean-room reference instrument retained per AUTHORITY-ECOS-F-16-LRV2-ADDENDUM-01)
+    operational-scenario: OUV-3 run-01 (provider diversity, provider failure, provider recovery, provider replacement; PEX-1..PEX-10)
+    evidence-pack: lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-3/run-01/
+    key-evidence: includes OUV3-D1 provider variance ledger (extended under OUV-4 as variance-ledger/ouv3-d1-extension.yaml, 9 entries, 0 unclassified)
+    acceptance-criteria: AC-LRV2-27..36, AC-LRV2-37..42
+    thresholds-supported: TD-LRV2-8..13, TD-LRV2-14..18 (100% classified/traceable/explained; 0 drifts, 0 breaks, 0 unclassified; CANDIDATE of record)
+    status: MATERIALISED (run-01 executed; evidence filed CANDIDATE)
+
+  - id: RTM-LRV2-5
+    capability: Operational Recovery
+    source: LRV2-D2 scenario corpus OUV-5; accepted Tranche-15 recovery doctrine
+    status: COMMISSIONED, NOT MATERIALISED — OUV-5 has not yet run; no evidence pack exists.
+      Materialisation deferred until OUV-5 execution produces evidence.
+
+  - id: RTM-LRV2-6
+    capability: Governed Runtime Behaviour
+    source: LRV2-D2 scenario corpus OUV-6; WSF-D5 Operational Governance Model
+    status: COMMISSIONED, NOT MATERIALISED — OUV-6 has not yet run; no evidence pack exists.
+      Materialisation deferred until OUV-6 execution produces evidence.

@@ -1,0 +1,36 @@
+importing_steward: steward-s1
+exchange_point: tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-4/run-01/exchange-points/xp-m9-s2-to-s1
+origin_steward: steward-s2
+agreement_reference: lrv2-ouv4-agreement-s2-to-s1
+agreement_matched: true
+register_revision: 18
+completed_at: "2026-12-09T22:37:01Z"
+entries:
+    - record: XCHG-001
+      artefact_class: FA-ASSERTION
+      artefact_id: asrt-s1-disease-micro
+      outcome: refused
+      reason: collision
+      detail: identity FA-ASSERTION/asrt-s1-disease-micro already present at receiver; fail closed, no overwrite
+      governance_record: FB-GOVERNANCE-RECORDS/govrec-import-XCHG-001
+    - record: XCHG-002
+      artefact_class: FA-ASSERTION
+      artefact_id: asrt-s1-sun-star
+      outcome: refused
+      reason: collision
+      detail: identity FA-ASSERTION/asrt-s1-sun-star already present at receiver; fail closed, no overwrite
+      governance_record: FB-GOVERNANCE-RECORDS/govrec-import-XCHG-002
+    - record: XCHG-003
+      artefact_class: FA-ASSERTION
+      artefact_id: asrt-s2-antibiotics
+      outcome: accepted
+      lineage_continuation: 552645126a4217a17147af56c2f8337156d30593ce4da1b72eb96203c1030e8c
+      persisted_ref: FA-ASSERTION/asrt-s2-antibiotics
+      governance_record: FB-GOVERNANCE-RECORDS/govrec-import-XCHG-003
+    - record: XCHG-004
+      artefact_class: FA-ASSERTION
+      artefact_id: asrt-s2-sun-fusion
+      outcome: accepted
+      lineage_continuation: 941c8ac3e0bf0eb072afca411c22255b9be5c0c3959f33220cfcdc2eaadaabf8
+      persisted_ref: FA-ASSERTION/asrt-s2-sun-fusion
+      governance_record: FB-GOVERNANCE-RECORDS/govrec-import-XCHG-004

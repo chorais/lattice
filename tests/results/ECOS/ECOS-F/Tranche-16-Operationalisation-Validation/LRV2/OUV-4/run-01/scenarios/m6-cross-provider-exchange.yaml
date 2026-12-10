@@ -1,0 +1,26 @@
+# OUV-4 run-01 scenario record — OUV4-M6 Cross-Provider Exchange
+# CANDIDATE operational evidence; disposition belongs to the Authority.
+matrix: OUV4-M6
+method: >-
+  Provider diversity is carried as provenance metadata embedded in the transferred
+  assertions, referencing the real OUV-3 run-01 digests of record (no live provider calls
+  — OUV-4 exchange requires none per commission). Verification checks that provider-diverse
+  context survives the exchange and coexists with receiver provenance.
+provider-context-of-record:
+  provider-a: gemma4:26b (journal 77728d58..., understanding 1546ecde...) — S1 estate knowledge
+  provider-b: gemma4:12b (journal 9ea8158f..., understanding 670ae6ba...) — S2 estate knowledge (M8 seeds)
+observed: 10/10 checks PASS (M6+M7 combined execution)
+checks:
+  - PASS provider-context block survives exchange at S2
+  - PASS provider identity gemma4:26b preserved
+  - PASS OUV-3 journal digest of record preserved (77728d58f6f16a267798e43c102a9630395f3f7fa7f6d0e02fb3f3cc2d6fb1f7)
+  - PASS OUV-3 understanding digest of record preserved (1546ecdefc665c531360fe1a13a5949e2ab06637b20a22de9a20d9b3d877c5d9)
+  - PASS provider-A context coexists with S2 receiver provenance (origin_steward + exchange_record)
+result: PASS — provider diversity does not break exchange lineage (AC-LRV2-21/22 attribution intact)
+
+stop-conditions:
+  OUV4-S1..S6: NOT TRIGGERED
+  STA-1..STA-5: NOT TRIGGERED
+  rationale: >-
+    All outcomes carry recorded reasons and governed admission records; provenance,
+    stewardship, governance and replay remain answerable from evidence alone.

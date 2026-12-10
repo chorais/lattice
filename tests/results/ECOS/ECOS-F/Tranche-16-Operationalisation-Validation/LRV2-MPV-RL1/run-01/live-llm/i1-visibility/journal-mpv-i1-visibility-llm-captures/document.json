@@ -1,0 +1,97 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Operational record: recovery is the speed of restoration — restart, failover, runbook execution and backup restore are executed by the operator against availability targets; every minute of outage is an operational cost and the incident is closed when service is restored.",
+      "reference": {
+        "identifier": "asrt-lrv-recovery-operational-restore-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Governance record: recovery is a governed act — the authority to restore, the approval to deviate from standard operation and the decision record of what was done and why belong to governance; no operator restores outside declared authority, however urgent the recovery.",
+      "reference": {
+        "identifier": "asrt-lrv-recovery-governance-authority-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Preservation record: recovery must not destroy what it repairs — the failing state, its provenance and its lineage are evidence; snapshots, retention and integrity checks preserve the pre-recovery record so the recovery itself remains explainable after the incident is closed.",
+      "reference": {
+        "identifier": "asrt-lrv-recovery-preservation-lineage-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Reference record: this record declares no special classification; it exists so that the declared posture of every perspective-set member toward an unmatched item remains visible rather than silent.",
+      "reference": {
+        "identifier": "asrt-lrv-neutral-posture-01",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation of 'How should recovery occur?' was conducted by simultaneously applying the operational, governance, and preservation perspectives. The operational perspective emphasizes speed and restoration of service; the governance perspective emphasizes authority and the record of decisions; the preservation perspective emphasizes the integrity of the failing state's lineage. These perspectives are in tension regarding the trade-off between speed and the preservation of evidence. No single perspective was prioritized over the others, and the conflict between operational speed and preservation integrity remains visible as per the visibility conflict strategy. No items were omitted from the evidence estate.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        1,
+        2
+      ],
+      "ordinal": 0,
+      "statement": "Recovery is defined by three concurrent requirements: operational speed, governed authority, and preservation of lineage."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "Recovery should occur as a rapid restoration of service to minimize operational costs.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        1
+      ],
+      "ordinal": 1,
+      "statement": "Recovery must occur within the bounds of declared authority and approved deviations.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 2,
+      "statement": "Recovery must occur in a manner that preserves the lineage and provenance of the failing state.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 2,
+      "ordinal": 0,
+      "statement": "The operational speed of restoration may conflict with the preservation of the failing state's lineage.",
+      "subject_evidence_ordinal": 0,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the operational requirement for speed and restoration.",
+    "Identify the governance requirement for authority and decision records.",
+    "Identify the preservation requirement for lineage and integrity.",
+    "Analyze the tension between speed (operational) and preservation (preservation).",
+    "Analyze the tension between speed (operational) and authority (governance).",
+    "Synthesize the three requirements into a multi-perspective recovery model where all three must be satisfied simultaneously."
+  ],
+  "schema_version": "ur-1",
+  "summary": "Recovery should occur as a multi-dimensional process where the operational goal of rapid service restoration is balanced against the governance requirement for authorized actions and the preservation requirement for maintaining the integrity of the failing state's lineage. The estate indicates that recovery is not merely a technical act of restoration but a governed process that must ensure the pre-recovery state remains explainable while minimizing the operational cost of downtime."
+}

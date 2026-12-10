@@ -1,0 +1,70 @@
+# OUV5-RM1 Recovery Replay Matrix (run-01)
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §10 — five mandatory
+# rows, one per scenario, appended as each scenario completes (write-once;
+# every row mandatory; Classification column required).
+rows:
+  - scenario: OUV5-R1
+    failure_class: Runtime
+    recovery_class: Restart Recovery
+    governance_event: Recorded (declared SIGKILL classified Operational FAILURE EVIDENCE; recovery decision under ADDENDUM-02 RP-3/RP-4; fresh salt lrv2-ouv5-r1-a02 declared per POSTURE-REVIEW-01 PR-4; REC-5 chain)
+    replay_result: Replay Success (journal of record attempt-02-recovered/journal-a02.yaml, digest a80e6f3c2d0be4ea710d769f007d22c44d7566355837130802b4aef6545aa77d, 11 replay entries, complete capture set; interrupted-attempt partial captures retained as failure-evidence replay input)
+    classification: PASS
+    evidence: r1-runtime-interruption/ (rec-1..rec-5, r1-record.yaml, pre-state/ and post-state/ manifests, attempt-01-interrupted/, attempt-02-recovered/)
+  - scenario: OUV5-R2
+    failure_class: Knowledge
+    recovery_class: Evolution Recovery
+    governance_event: Recorded (two invalid mutation attempts refused by the estate's own governance surfaces — register closed-set trigger gate ET-1 E-ENUM-MEMBERSHIP per ADR-0132 D-4/INV-8; Stage-1 realised-population content-free denial per ADR-0126 — then governed recovery request foundation-ouv5r2-a03 admitted with full provenance register revision 18, linkage determination accepted, transition drift false; byte-identical duplicate re-execution refused at persist ET-1 record already exists per IA-01; REC-5 chain)
+    replay_result: Replay Success (FD trigger-event record round_trip_verified true; sha-pinned request fixtures; integrated B-11 assessment digest bc1f4bc88157397a16b883bb51a76f981a8f2e39e16c81c865a1b2eaf774519b identical to the accepted OUV-2 run-01 digest — deterministic over the same subject surface; byte-identical re-execution refused at persist proving re-execution determinism up to the write-once gate; every leg's stdout/stderr and estate manifests retained)
+    classification: PASS
+    evidence: r2-knowledge-mutation-failure/ (rec-1..rec-5, r2-record.yaml, execution-gate-r2.yaml, fixtures/, seeding/, pre-state/, per-attempt after-leg manifests, post-state/, attempt-01..04/ captures)
+  - scenario: OUV5-R3
+    failure_class: Exchange
+    recovery_class: Exchange Recovery
+    governance_event: Recorded (tampered transfer refused at the receiving integrity gate pre-admission and governed by FB-GOVERNANCE-RECORDS/govrec-import-XCHG-001 Review/Challenge persisted into the dedicated refusal receiver with NO artefact persisted; governed recovery import admitted with acceptance governance record and KEM §10 provenance extension; duplicate re-import refused at the write-once report layer ET-1 with the receiver estate byte-identical pre/post — REC-5 chain, agreement matched: true on every leg)
+    replay_result: Replay Success (deterministic tamper reproduced — post-tamper received digest d06531363c3cea8197bfcc7974f0b34f82de23748a2d639dbb0e7c039cd27905 identical to scratch rehearsal; four-way digest identity lineage_continuation = origin digest of record = fixture sha256 of record = manifest artefact_sha256; byte-identical duplicate refused by the machinery itself proving re-execution cannot rewrite history; every leg's stdout/stderr/exit and all estate/exchange-point sha256 manifests retained)
+    classification: PASS
+    evidence: r3-exchange-failure/ (rec-1..rec-5, r3-record.yaml, execution-gate-r3.yaml, attempt-01..04/ captures, pre-state/ and post-state/ manifests for three estates and two exchange points, tamper-record.yaml, provenance-extension-diff.txt, receiver-unchanged-proof.txt)
+  - scenario: OUV5-R4
+    failure_class: Provider
+    provider: >
+      Provider A gemma4:26b (all five legs) -> Provider B gemma4:12b
+      (a04-recovery) — ADDENDUM-03 §7 provider column; substitution A->B
+      declared and visible (TD-LRV2-32 posture)
+    recovery_class: Provider Recovery
+    recovery_type: >
+      salted bounded in-loop retry (a03: gate-refused attempts recorded,
+      fresh salts, first gate-passing attempt accepted — POSTURE-REVIEW-01
+      PR-1/PR-4/PR-5) plus executor-side governed provider substitution run
+      pair (a04: primary A transport refusal -> recovery B accepted
+      attempt 1; frozen machinery resolves the model once per run, BR-2 —
+      disclosed posture); refusal legs a01/a02 declared no-recovery
+      (refusals are the evidence)
+    governance_event: Recorded (every refusal is a typed fail-closed ET-1
+      outcome — Transport x2, Completion x1; the in-run gate-refused
+      attempts are recorded attempts with per-attempt fidelity disclosure
+      in the journal Provider Recovery surface (TD-PR-4); the substitution
+      is declared in the execution gate substitution_disclosure, leg
+      identities and PF-4 — no governance state change, no drift
+      (TD-LRV2-34 posture))
+    replay_result: Replay Success (declared salts pin attempt 1 of every
+      leg for byte-exact replay at temperature 0 (PR-4); transport refusal
+      text byte-identical across two independent legs (a01, a04-primary);
+      completion posture comparable to scratch — done_reason length and
+      eval_count 32 identical, one explained provider-side variance
+      (prompt_eval_count 2430 vs 2432, IC-class observation); fidelity
+      chain SHAPE identical to scratch and the OUV-3 Provider A precedent
+      with per-attempt counts legitimately salt-pinned; both journals
+      digest-pinned — a03 self-declared 5fb59e01c41c5af4fd0e9a5b4d08c4d706
+      9a45f026fb5a556e15bfe9b5c4156d, a04-recovery self-declared
+      85a22c16e68258d1d05dc4ac7cf8638777cdc72e6325d660ca43ae1b0c3b9eec)
+    classification: PASS
+    evidence: r4-provider-failure/ (execution-gate-r4.yaml; scratch-verification.yaml; pf-1..pf-4; r4-record.yaml; a01-transport/, a02-completion/, a03-fidelity/ (3 per-attempt capture dirs + journal), a04-substitution/primary/ + recovery/; leg-identity.yaml per leg)
+  - scenario: OUV5-R5
+    failure_class: Composite
+    provider: none (R5 invokes no provider — the R1..R4 provider posture of record is consumed read-only; absence recorded explicitly per the run-01 posture discipline)
+    recovery_class: Full Chain Recovery
+    recovery_type: composite chain validation — the six links (Failure -> Detection -> Governance -> Recovery -> Replay -> Audit) reconstructed for each of the four constituent scenarios from evidence alone; no new recovery action performed, no estate mutation, no provider call (validation event over retained evidence)
+    governance_event: Recorded (composite validation governed under the ratified fixed order R1..R5; the four substantive recovery decisions remain of record in the constituent rec-5/pf-2 files; R5 records the validation outcome only — steward executor, G-11/G-12 no-self-acceptance discipline)
+    replay_result: Replay Success (machine digest verification pass executed this session — 6/6 declared chain anchors MATCH: R1 journal-a02 self-declared a80e6f3c2d0be4ea710d769f007d22c44d7566355837130802b4aef6545aa77d embedded; R2 FD record byte-exact 66d7d0cc03dbd459d921cbcd13c54988d469ebb26398ba3da630b5650eb07e7f; R3 refusal govrec byte-exact fae2941a1900452d4d0538e9370174dc8dcfac5e3d90843b593afee3d408dca8; R3 acceptance govrec byte-exact c093845a2687221f6797846faa863785cd450051391f97d53434f33b51c6fabd; R4 a03 journal embedded 5fb59e01c41c5af4fd0e9a5b4d08c4d7069a45f026fb5a556e15bfe9b5c4156d; R4 a04-recovery journal embedded 85a22c16e68258d1d05dc4ac7cf8638777cdc72e6325d660ca43ae1b0c3b9eec — digest kinds recorded per artefact; 15 rec files across R1..R3 counted present)
+    classification: PASS
+    evidence: r5-recovery-chain/ (rec-1..rec-5 composite chain-validation records incl. rec-4 verification table; r5-record.yaml)

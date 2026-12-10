@@ -1,0 +1,46 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV6-D2 Governance Ledger Analysis (AUTHORITY-ECOS-F-16-LRV2-OUV-6-01 §15; ADDENDUM-01 §4)
+subject: reports/ouv6-g1-governance-ledger.yaml (OUV6-G1)
+event-inventory:
+  total: 18 (G-E01..G-E18, execution order, each exactly once)
+  by-class:
+    GOV-1_Acceptance: 6 (G-E01 admission 004; G-E02 Promotion; G-E14 pv-a01 accepted-with-disclosed-defects; G-E15 pv-b01; G-E16 pv-b02 substitution leg; G-E18 admission 005)
+    GOV-2_Refusal: 6 (G-E03 duplicate persist ET-1; G-E09 tampered import integrity; G-E10 collision fail-closed; G-E11 write-once exchange layer; G-E12/G-E13 quote-fidelity gate refusals)
+    GOV-5_Foundation_Trigger: 1 (G-E04 fd-reeval-trigger-ouv6-001)
+    GOV-6_Recovery_Decision: 1 (G-E17 governed provider substitution)
+    GOV-7_Exchange_Decision: 4 (G-E05..G-E08, XCHG-001..004 acceptances)
+  standalone-GOV-3-or-GOV-4: 0 (both classes present within the G-E09 governance record: Authority Class Review, Governing Instrument Challenge)
+attribution-analysis:
+  every-event-attributed: yes (AC-LRV2-84 / TD-LRV2-38 — all 18 rows carry Authority, Steward, Trigger and Outcome columns)
+  stewards-of-record:
+    - steward-lrv2-estate (S1/Srv1) — 14 events (all estate, evolution, provider and recovery events)
+    - steward-ouv6-receiver (S2/Srv2) — 5 events (4 exchange acceptances + the write-once duplicate refusal G-E11)
+    - steward-refusal-receiver — 2 events (G-E09 integrity refusal, G-E10 collision refusals)
+    (G-E09/G-E11 counted once each; steward counts sum to 18 rows by ledger row)
+  runtime-self-authorisation: none (GOV-X4 — the runtime performed governed admission only; every acceptance/refusal/recovery decision carries a governance record or gate of record)
+replayability-analysis:
+  every-event-replayable: yes (AC-LRV2-83 / TD-LRV2-37 — all 18 rows carry a Replay Path to write-once captures: stage journals, reports, govrecs, manifests, refused-attempt transcriptions)
+  replay-quality-evidence:
+    - provider journals 11/11 replay entries Reproduced (pv-a01, pv-b01, pv-b02)
+    - resolve-twice determinism PASS on verify surfaces (pg-verify-004-post.txt, pg-verify-005.txt, pg-verify-003.txt)
+    - REC-4 four machine-verified replay datapoints over the recovery arc
+    - estate sha256 manifests allow whole-estate reconstruction checks across stages 1/2/6
+acceptance-criteria-exposure:
+  AC-LRV2-81 governance events captured: SATISFIED (18/18 ledgered; excluded-events section accounts for the four non-governance refusals/failures)
+  AC-LRV2-82 governance events classified: SATISFIED (every row one GOV class; no generic class)
+  AC-LRV2-83 governance events replayable: SATISFIED (18/18 replay paths)
+  AC-LRV2-84 governance events attributable: SATISFIED (Authority + Steward on every row)
+  AC-LRV2-91 every operational decision mapped to an accepted governance event: SATISFIED (OUV6-R1 cross-references G-E ids; T-14 failure maps to G-E17 via failure evidence)
+  AC-LRV2-89 no governance event becomes untraceable: SATISFIED (all paths on disk, write-once, digests pinned in stage records)
+  TD-LRV2-37 / TD-LRV2-38: 100% / 100%
+thresholds: TD-LRV2-36..44 exposure carried by reports/ouv6-scorecard.yaml and ouv6-r1 summary
+conclusion-candidate: >
+  Governance across time is visible: the ledger shows the same governance
+  machinery (acceptance, refusal, foundation, recovery, exchange decisions)
+  operating unchanged across persistence, evolution, exchange, provider
+  variance, recovery and further evolution — 18 events, zero bypasses,
+  zero unattributed transitions, zero untraceable outcomes.
+rb-1-realisation-boundary: see reports/ouv6-g1-governance-ledger.yaml rb-1 section (carried by reference; identical four-capability table)
+rb-2-implementation-separation-statement: >
+  No Go implementation was created or modified during the OUV execution
+  sequence (execution-gate.yaml RB-2; re-verified per stage record).

@@ -1,0 +1,17 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV5-D7 Recovery Replay Matrix (AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 §14 OUV5-D7)
+# This file is a DELIVERABLE POINTER, not a copy: OUV5-RM1 is the matrix of
+# record and is write-once at its original location. The accepted convention
+# keeps ledgers/matrices at their execution-time paths (cf. OUV-4
+# variance-ledger/ouv3-d1-extension.yaml) with deliverables pointing at them.
+deliverable-of-record: ../ouv5-rm1-recovery-replay-matrix.yaml
+matrix-id: OUV5-RM1
+schema-source: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §10
+row-completeness-observation:
+  rows-present: [OUV5-R1, OUV5-R2, OUV5-R3, OUV5-R4, OUV5-R5]
+  rows-expected: 5
+  blank-classifications: 0
+  unexplained-outcomes: 0
+  classification-values: [PASS, PASS, PASS, PASS, PASS]
+  provider-column-addition: OUV5-R4 row carries the ADDENDUM-03 §7 provider column (Provider A gemma4:26b -> Provider B gemma4:12b, declared and visible)
+status: COMPLETE (5/5 rows; CANDIDATE of record pending Authority ratification)

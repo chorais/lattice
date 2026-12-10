@@ -1,0 +1,53 @@
+# OUV-1 Phase B — Persistent Estate Restart Chain (OPERATIONAL EVIDENCE)
+#
+# The realised restart/reload machinery of record (internal/restart via
+# cmd/restartcheck) executed over the postgres persistent-storage provider
+# with the filesystem provider as the comparison baseline (F:15 posture
+# carried per LRV2-D2 §2 OUV-1). Every phase is a separate OS process —
+# the Terminate Process step is a fact of the evidence, not a simulation.
+#
+# Chain of record: persist → enumerate-verify → discovery-persist →
+# discovery-verify → determination-persist → determination-verify →
+# foundation-persist → foundation-verify → query-persist → query-verify
+# → verify (verify disposes the provider-owned certification database).
+#
+# Results of record (all PASS):
+#   postgres:  enum-postgres.yaml PASS · disc-postgres.yaml PASS ·
+#              det-postgres.yaml PASS · fnd-postgres.yaml PASS ·
+#              qry-postgres.yaml PASS · report-postgres.yaml PASS
+#              (incl. ET-2 absent + ET-1 duplicate fail-closed refusals)
+#   filesystem: enum/disc/det/fnd/qry/report — all PASS
+#   cross-provider equivalence (compare phase):
+#     cross-restart-compare.yaml      AGREE — verdict/classification/rule
+#                                     identity agree across providers
+#     cross-enumerate-compare.yaml    AGREE — 49 classes, identical
+#                                     canonical order after restart
+#     cross-discovery-compare.yaml    AGREE — 3 requests, identical
+#                                     reproduction and persistence
+#     cross-determination-compare.yaml AGREE — 3 executions, identical
+#                                     reproduction and persistence
+#     cross-foundation-compare.yaml   AGREE — 2 executions, identical
+#                                     reproduction and persistence
+#     cross-query-compare.yaml        AGREE — 3 requests, byte-identical
+#                                     reproduction, unchanged populations
+#
+# Estate surfaces exercised (population-mutating phases in chain order):
+#   discovery reproduction + persistence records; determination
+#   executions + FB-GOVERNANCE-RECORDS (fb-governance-records-det-001,
+#   denial=false); foundation re-evaluation trigger/outcome records;
+#   query executions; plus the sealed positive corpus (FF-MATURITY,
+#   FF-DISSONANCE, FABRIC-FF-B/C classes among the persisted fixtures).
+#
+# Governance events recorded: the verify phase's ET-2 (retrieve-absent)
+# and ET-1 (duplicate identity) fail-closed refusals are captured in
+# report-postgres.yaml / report-filesystem.yaml as PASS rows — typed
+# refusals are governed outcomes, not errors.
+#
+# Reading against OUV-1: this demonstrates that knowledge surfaces
+# (enumeration order, discovery, determination, foundation, query
+# estates) survive process termination on the postgres persistent store
+# with cross-provider agreement — the machinery component of "knowledge
+# survives beyond a single runtime execution". The knowledge-estate
+# component (FA-ASSERTION knowledge, lineage, governance behaviour on a
+# long-lived estate) is Phase C.
+classification: OPERATIONAL EVIDENCE (machinery surfaces)

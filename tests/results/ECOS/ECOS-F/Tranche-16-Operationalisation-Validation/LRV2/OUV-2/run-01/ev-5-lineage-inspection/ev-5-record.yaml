@@ -1,0 +1,113 @@
+event: EV-5
+title: Historical Lineage Inspection
+scenario: OUV-2
+scenario-title: Knowledge Evolution
+programme: ECOS-F:16 LRV2 (T16-W2)
+run: run-01
+date: 2026-12-09
+classification: OPERATIONAL EVIDENCE
+status: EXECUTION COMPLETE — CANDIDATE evidence only; no AC/TD criterion self-ACCEPTED
+
+purpose: >
+  Inspect the full lineage estate after EV-1..EV-4: per-class post-state
+  enumeration, byte-level record hashing with cross-estate immutability
+  comparison, inspection of the governance and trigger-event records through
+  the address surface, and a mutation audit binding every estate delta to a
+  persisted, attributable event.
+
+captures:
+  post-state-enumeration:
+    - ev-5-lineage-inspection/post-pg-enumerate-FA-ASSERTION.txt (3 records)
+    - ev-5-lineage-inspection/post-pg-enumerate-FA-COLLECTION.txt (0)
+    - ev-5-lineage-inspection/post-pg-enumerate-FA-ENGRAM.txt (0)
+    - ev-5-lineage-inspection/post-pg-enumerate-FA-LENS.txt (0)
+    - ev-5-lineage-inspection/post-pg-enumerate-FA-PERSPECTIVE.txt (0)
+    - ev-5-lineage-inspection/post-pg-enumerate-FA-RELATIONSHIP.txt (0)
+    - ev-5-lineage-inspection/post-pg-enumerate-FB-GOVERNANCE-RECORDS.txt (1)
+    - ev-5-lineage-inspection/post-pg-enumerate-FB-TRUST-POSTURE-RECORD.txt (0)
+    - ev-5-lineage-inspection/post-pg-enumerate-FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS.txt (1)
+    - ev-5-lineage-inspection/post-pg-enumerate-FF-EVOLUTION-CANDIDATE.txt (1)
+    - ev-5-lineage-inspection/post-pg-enumerate-FF-EVOLUTION-EVIDENCE.txt (1)
+    - ev-5-lineage-inspection/post-pg-enumerate-FF-EVOLUTION-STATE.txt (1)
+  delta-vs-pre-state: >
+    Exactly six additions (asrt-positive-003, ff-evolution-state-ouv2-001,
+    ff-evolution-evidence-ouv2-001, ff-evolution-candidate-ouv2-001,
+    fb-governance-records-ouv2-001, fd-reeval-trigger-ouv2-001); zero
+    modifications and zero removals in every other class. Every estate
+    delta is a persisted record.
+  record-hashing: >
+    Read-only SQL sha256 over the estate document bytes
+    (address-resolution/immutability-pg-sha256.txt), cross-checked against
+    persist-time record_sha256 values captured at EV-3 (candidate
+    b82b67c2…, governance 3d3b96f6…) and EV-4 (trigger event c11f64ca…) —
+    all match; zero post-persist mutation of any record.
+  cross-estate-immutability: >
+    pg asrt-positive-001 (8c155f4c…) and pg asrt-positive-002 (df0d39e4…)
+    hash byte-identically to their OUV-1 phase-c fs-estate copies — the
+    pre-existing knowledge estate was untouched by OUV-2.
+  governance-and-fd-inspection: >
+    inspect/verify on governance-records://fb-governance-records-ouv2-001
+    and re-evaluation-trigger-and-outcome-records://fd-reeval-trigger-ouv2-001:
+    both located deterministically (verify PASS, resolve-twice determinism),
+    content withheld through the B-7 visibility gate (VISIBILITY-DENIED,
+    honest negative, nothing synthesised). Content evidence exists in the
+    persist-time captures (EV-3 determine transcription, EV-4 foundation
+    transcription, both round_trip_verified: true).
+  address-resolution-investigation: address-resolution/repro-sequence.md
+
+findings-of-record:
+  - finding: UPS-7 chain succession applied to the EV-1 Supersedes edge
+    detail: >
+      The EV-1 fixture declared Supersedes: asrt-positive-002. Under the
+      machinery's chain doctrine (TA-05 supersession; UPS-7 current-record
+      resolution) the persist constituted an update/succession claim:
+      asrt-positive-003 attached as the successor tip of the
+      asrt-positive-002 chain, and the address
+      assertion://asrt-positive-002 now resolves to its chain's current
+      record (asrt-positive-003). The prior record is immutable and
+      byte-identical to its pre-OUV-2 state. EV-1 therefore evidenced a
+      governed succession, not an independent new assertion. The fixture's
+      declared intent ("lineage edges bind only to realised records") did
+      not anticipate the chain-succession consequence; the behaviour is
+      explainable, governed and traceable (AC-LRV2-21 attribution: TA-05 and
+      UPS-7 are accepted Tranche-15 machinery doctrine).
+  - finding: lookup disclosure artifact (tip double-listing)
+    detail: >
+      LookupAddresses walks every class ref and discloses each chain's tip,
+      so the two-length chain (002 → 003) lists tip 003 twice
+      (001, 003, 003). Disclosure-level artifact, not a second record and
+      not a lineage break. Routed to the design-concern surface; no code
+      modified during the evidence run.
+  - finding: export container shape
+    detail: >
+      Export writes a JSON container (class/id/document); the embedded
+      document is byte-exact (embedded-document hashes match the estate
+      record hashes), while the container file itself is not the raw record.
+      Export is lifecycle-realised schemes only (assertion, perspective,
+      lens, engram); FF/FB/FD classes are export-ineligible.
+  - finding: governance-plane address surface withholds content
+    detail: >
+      Governance (FB) and trigger-event (FD) records are located
+      deterministically through the address surface but their content is
+      withheld through the B-7 visibility gate (VISIBILITY-DENIED, honest
+      negative). Content evidence is pinned at persist time instead.
+  - finding: carried dangling typed references
+    detail: >
+      asrt-positive-002 carries typed references to asrt-evidence-002
+      (Evidence, Derived From, Contradictions), and asrt-positive-001 to
+      asrt-evidence-000 — dangling typed refs carried unchanged from the
+      OUV-1 phase-c fixture set. They were present in the pre-state, are
+      unchanged in the post-state, and are not OUV-2 lineage breaks.
+
+stop-conditions:
+  SC-1 unexplained mutation: not triggered (0 — every delta is a persisted record)
+  SC-2 lineage break: not triggered (0 — lineage intact and richer; succession declared)
+  SC-3 governance bypass: not triggered (0 — all entries governance-attributed)
+  SC-4 unrecoverable transition: not triggered
+  SC-5 evolution ledger failure: not triggered (0 — mutations carry mutation history)
+
+trace-path:
+  - WS-F Design (WSF-D5 operational governance, WSF-D6 cross-service replay/recovery)
+  - -> Implementation (bin/lattice enumerate/lookup/query/inspect/verify/export; repository chain graph internal/repository/chains.go; addressing surface internal/addressing/objectmodel.go)
+  - -> Operational Scenario (OUV-2 run-01 EV-5)
+  - -> Evidence (this directory, audit/mutation-audit-table.yaml, address-resolution captures)

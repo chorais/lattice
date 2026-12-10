@@ -1,0 +1,67 @@
+# OUV5-R1 REC-3 Recovery Lineage Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-3
+# (Pre-Failure State, Failure State, Recovery State, Post-Recovery State)
+# Write-once. Never edited after creation.
+recovery_lineage_identifier: OUV5-R1-REC3-01
+scenario: OUV5-R1 Runtime Interruption
+run: LRV2/OUV-5/run-01
+pre_failure_state:
+  estate: fs-estate-a01-interrupted (seeded known-valid state)
+  manifest: pre-state/estate-a01b-sha256-manifest.txt
+  seeded_timestamp: pre-state/estate-a01b-seed-timestamp.txt
+  records:
+    - records/FA-ASSERTION/asrt-positive-001.yaml
+  seeded_record_sha256: 8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817
+failure_state:
+  estate: fs-estate-a01-interrupted (at SIGKILL, 2026-12-09T23:15:46Z)
+  manifest: attempt-01-interrupted/post-kill-estate-sha256-manifest.txt
+  records:
+    - records/FA-ASSERTION/asrt-positive-001.yaml (sha256 unchanged:
+      8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817)
+    - records/FA-LENS/lens-iv-elevate.yaml (descriptor-carried admission,
+      pre-interrupt)
+    - records/FA-PERSPECTIVE/fa-perspective-lrv-ex-s11-live-1.yaml
+      (descriptor-carried admission, pre-interrupt)
+  no_partial_understanding_artefacts: true
+  no_journal: true
+recovery_state:
+  estate: fs-estate-a02-recovered (seeded from known-valid state per
+    ADDENDUM-02 §6 RP-3 — the pre-attempt seeded assertion of record)
+  manifest: attempt-02-recovered/recovery-estate-seed-sha256-manifest.txt
+  seeded_record_sha256: 8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817
+  recovery_basis: >
+    Recovery executed only from the known-valid state (the seeded
+    assertion). The interrupted estate itself was retained untouched as
+    failure evidence per RP-5 (pre-recovery and post-recovery estates
+    preserved as separate evidence objects). Same-estate re-execution was
+    rejected on machine-verified grounds: the ET-1 fail-closed admission
+    discipline (internal/store/admission; IA-01 no silent overwrite)
+    deterministically refuses re-persist of already-present
+    descriptor-carried records (observed in the disclosed scratch
+    round-trip and in the retained attempt-00 contaminated estate).
+post_recovery_state:
+  estate: fs-estate-a02-recovered (after attempt-02 completion,
+    2026-12-09T23:16:08Z)
+  manifest: post-state/estate-a02-final-sha256-manifest.txt
+  records:
+    - records/FA-ASSERTION/asrt-positive-001.yaml (sha256 unchanged:
+      8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817)
+    - records/FA-LENS/lens-iv-elevate.yaml
+    - records/FA-PERSPECTIVE/fa-perspective-lrv-ex-s11-live-1.yaml
+lineage_continuity:
+  estate_comparison: >
+    post-state/estate-a01-final-sha256-manifest.txt and
+    post-state/estate-a02-final-sha256-manifest.txt are byte-identical
+    (diff-verified: ESTATES-BYTE-IDENTICAL) — every record admitted by the
+    interrupted attempt and every record admitted by the recovered attempt
+    carries the same content digest.
+  seeded_record_continuity: >
+    The seeded assertion of record sha256
+    8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817 is
+    identical across pre-state, failure state, recovery seed and
+    post-recovery state.
+  history_rewrite_check: >
+    No record was edited, removed or rewritten in any estate; the
+    interrupted estate is retained verbatim; recovery occurred in a
+    separate estate. OUV5-S1 (lineage destroyed) and OUV5-S2 (history
+    rewritten) NOT TRIGGERED.

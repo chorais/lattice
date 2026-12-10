@@ -1,0 +1,56 @@
+# OUV-6 Run-01 Stage 1 — Persistent State (pre-state capture)
+# CANDIDATE operational evidence; disposition belongs to the Authority.
+stage: OUV-6 stage 1 of the composite operational journey (OUV-6-01 §4)
+scenario-element: Persistent State
+estate-of-record: postgres://127.0.0.1:5432/lrv2_ouv1_estate?sslmode=disable
+estate-lineage: >
+  Long-lived operational estate created by OUV-1 and evolved by OUV-2
+  (ev-1..ev-4 persisted records + governance). Byte-immutability of all
+  pre-existing records re-proven at this stage boundary: every record
+  sha256 in pg-estate-sha256-stage1.txt equals the OUV-2 run-01
+  mutation-audit-table estate-sha256 values (asrt-positive-001
+  8c155f4c…3817, asrt-positive-002 df0d39e4…6d93, asrt-positive-003
+  b9456b34…8264, fb-governance-records-ouv2-001 3d3b96f6…9dcf,
+  fd-reeval-trigger-ouv2-001 c11f64ca…e3bf, ff-evolution-candidate-ouv2-001
+  b82b67c2…c3a5, ff-evolution-evidence-ouv2-001 8928afa4…923b,
+  ff-evolution-state-ouv2-001 bbfdadff…f8ce).
+captures:
+  census: pg-status.txt (register revision 18 (RM-3); families AUTHORITY 3,
+    IDENTITY 1, REG-18-UNSCOPED 3, ROUTING 1; estate total 8 active
+    addressable records)
+  enumerations: pre-pg-enumerate-<CLASS>.txt for 12 classes (FA-ASSERTION 4
+    rows incl. chain disclosure artifact; FF-EVOLUTION-* 2 rows each;
+    FB-GOVERNANCE-RECORDS 2; FD 2; remaining singleton classes 1 each)
+  address-surface: pg-lookup-asrt.txt (001→001; 003→003 disclosed twice —
+    the known OUV-2 EV-5 chain-tip disclosure artifact, unchanged and
+    understood); pg-verify-003.txt (resolve-twice determinism PASS, B-7
+    visibility gate held)
+  unresolved-probe: pg-trace-asrt-004-pre-persist.txt (identity-first
+    trace of asrt-positive-004 before stage 2: UNRESOLVED — no chain —
+    proving the subject of the stage-2 evolution does not yet exist)
+  hash-manifest: pg-estate-sha256-stage1.txt (psql read-only
+    encode(sha256(document),'hex') per record)
+gov-x-checklist-elements:
+  GOV-X1-governance-visibility: >
+    Governance records discoverable pre-execution: FB-GOVERNANCE-RECORDS
+    chain fb-governance-records-ouv2-001 present and addressable (OUV-2
+    determine acceptance; sha 3d3b96f6…). Discoverability re-proven by
+    pre-pg-enumerate-FB-GOVERNANCE-RECORDS.txt.
+  GOV-X5-recovery-integration: >
+    Prior OUV recovery records visible by citation of record: OUV-5 run-01
+    recovery evidence is retained write-once under .../LRV2/OUV-5/run-01/
+    (rec-1..rec-5 per scenario; Recovery Replay Matrix
+    ouv5-rm1-recovery-replay-matrix.yaml; R1 recovery journal sha
+    cc5837f6…d9cd, journal digest a80e6f3c…aa77d; R4 journals
+    5fb59e01…c4156d / 85a22c16…b9eec). The OUV-5 disposition
+    (AUTHORITY-ECOS-F-16-LRV2-OUV-5-DISPOSITION-01) records
+    AC-LRV2-71..80 satisfied. No prior recovery record is contradicted by
+    this pre-state.
+  GOV-X6-exchange-integration: >
+    Prior exchange history visible by citation of record: OUV-4 run-01
+    estates/exchange-points are retained write-once under
+    .../LRV2/OUV-4/run-01/; stage 3 of this run creates new run-scoped
+    exchange surfaces and does not touch them.
+stop-conditions: {}
+  # OUV6-S1..S8: none triggered during stage 1 (read-only capture stage).
+result: PASS

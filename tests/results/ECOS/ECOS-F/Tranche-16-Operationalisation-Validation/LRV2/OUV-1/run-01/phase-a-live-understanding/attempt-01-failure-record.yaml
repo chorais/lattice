@@ -1,0 +1,78 @@
+# OUV-1 Phase A — Attempt 01 Failure Record (FAILURE EVIDENCE — captured,
+# explained, governed, traceable)
+#
+# Classification per ADDENDUM-02 evidence rules: FAILURE EVIDENCE.
+# The endpoint-of-record POST failed after corpus records had persisted.
+attempt: 01
+command: >
+  bin/lrv -provider llm -descriptor tests/descriptors/EX-S11-LIVE-1.yaml
+  -llm-endpoint http://192.168.68.86:11434 -llm-model gemma4:12b
+  -llm-num-ctx 16384 -llm-num-predict 8192 -llm-max-attempts 3
+  -llm-salt lrv2-ouv1-exec-01 -root fs-estate -journal-out journal-exec.yaml
+outcome: FAILED — provider endpoint unreachable
+observed_error: >
+  lrv harness: execute provider: ET-1 lrv-llm-provider (Transport):
+  provider endpoint unreachable: Post "http://192.168.68.86:11434/api/chat":
+  dial tcp 192.168.68.86:11434: connect: no route to host
+explanation: >
+  Two-phase failure anatomy:
+  1. TRANSPORT. The first attempt (launched via `go run`, transient
+     build-cache binary) failed at the provider POST with EHOSTUNREACH.
+     Diagnosis performed outside the estate: a Go dial to
+     127.0.0.1:11434 succeeds while a Go dial to 192.168.68.86:11434
+     fails with "no route to host", while curl reaches the same
+     destination with HTTP 200 and no proxy in the path. Conclusion of
+     record: macOS Local Network privacy gating blocks transient
+     build-cache binaries from LAN destinations; stable built binaries
+     (bin/) are permitted. This is an EXECUTION-VEHICLE fact, not a
+     provider failure; it is disclosed because it explains why attempt 01
+     ran via bin/lrv.
+  2. ESTATE. Attempt 01 (via bin/lrv, after the vehicle change) got past
+     transport resolution and failed at a DIFFERENT point: the corpus
+     record FA-PERSPECTIVE/fa-perspective-lrv-ex-s11-live-1 had already
+     been persisted into fs-estate by the first (endpoint-failed)
+     attempt. The write-once admission path refused the re-run with a
+     typed ET-1 identity collision ("record already exists") — the
+     recorded-evidence protection operating exactly as designed
+     (A1-O2: a re-run writes new paths, never overwrites recorded
+     evidence).
+governance_reading: >
+  The residual fs-estate/ directory of attempt 01 is retained verbatim as
+  FAILURE EVIDENCE (partial corpus: perspectives/lenses persisted, no
+  understanding event, no journal). No file in it is modified. Attempt 02
+  uses a fresh estate root (fs-estate-attempt-02) and a fresh declared
+  salt. The collision refusal itself demonstrates that persistent estate
+  identity survives across processes — an early, unplanned confirmation
+  of the OUV-1 persistence question.
+residual_estate: fs-estate/ (retained; contains
+  FA-PERSPECTIVE/fa-perspective-lrv-ex-s11-live-1 and lens records)
+
+# --- addendum, written after attempt 02 ---
+attempt_02:
+  outcome: FAILED — same transport error via the stable binary
+  observed_error: >
+    lrv harness: execute provider: ET-1 lrv-llm-provider (Transport):
+    provider endpoint unreachable: Post "http://192.168.68.86:11434/api/chat":
+    dial tcp 192.168.68.86:11434: connect: no route to host
+  root_cause_refinement: >
+    The stable bin/ binary ALSO fails, which disproves the
+    transient-binary-only hypothesis. Cross-vehicle probe from the same
+    terminal session: curl HTTP 200 to the endpoint; nc TCP connect
+    SUCCEEDS; python3 socket connect fails with errno 65 (No route to
+    host); every Go dial fails. Pattern = macOS Local Network privacy
+    per-app gating: curl and nc are approved vehicles, python3 and the
+    rebuilt Go binaries are not. The bin/ binaries were rebuilt 2026-12-09
+    13:13; a rebuild changes the binary identity and invalidates the
+    prior Local Network approval that carried the accepted Tranche-15
+    live legs (120/120). Correction to the attempt-01 explanation above:
+    attempt 01 via bin/lrv never dialled — the corpus persist precedes
+    provider execution, so the collision refusal occurred before any
+    transport attempt.
+  residual_estate: fs-estate-attempt-02/ (retained; corpus persisted,
+    no understanding event, no journal)
+  disposition: >
+    Phase A is PAUSED pending either (a) Local Network approval for the
+    rebuilt binaries (Authority-side action) or (b) an authorised
+    transparent localhost relay fallback. Phase B (postgres restart
+    chain) proceeds — it requires no LAN access. No silent model
+    substitution; the endpoint and model of record are unchanged.

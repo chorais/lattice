@@ -1,0 +1,16 @@
+# OUV4-SA2 Assertion Derivation Matrix (ADDENDUM-03 §5)
+# Columns per authority: Assertion | Parent Assertion | Origin Service | Current Steward | Provenance Path
+derivations:
+  - assertion: FA-ASSERTION/asrt-s2-sun-fusion
+    parent-assertion: FA-ASSERTION/asrt-s1-sun-star
+    origin-service: S2 (authored M8)
+    current-steward: imported into S1 estate (M9 XCHG-004); authorship S2
+    provenance-path: A authored S1/Srv1 -> exchanged XCHG-002 (xp-m1-s1-to-s2) -> S2/Srv2 -> B derived from A (Derived From contract field) -> B exchanged XCHG-004 (xp-m9-s2-to-s1) -> S1 estate (origin_steward steward-s2 recorded)
+    source-linkage-at-s1: Derived From asrt-s1-sun-star preserved on persisted receiver document (verified m10)
+  - assertion: FA-ASSERTION/asrt-s2-antibiotics
+    parent-assertion: FA-ASSERTION/asrt-s1-disease-micro
+    origin-service: S2 (authored M8)
+    current-steward: imported into S1 estate (M9 XCHG-003); authorship S2
+    provenance-path: C authored S1/Srv1 -> exchanged XCHG-001 (xp-m1-s1-to-s2) -> S2/Srv2 -> D derived from C -> D exchanged XCHG-003 (xp-m9-s2-to-s1) -> S1 estate
+    source-linkage-at-s1: Derived From asrt-s1-disease-micro preserved
+zero-derived-linkage-losses: true (STA-3 not triggered)

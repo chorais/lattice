@@ -1,0 +1,27 @@
+schema: lrv2.ouv3-d5.failure-analysis/v1
+deliverable: OUV3-D5 Failure Analysis (AUTHORITY-ECOS-F-16-LRV2-OUV-3-01 §11)
+question: How were failures handled?
+status: CANDIDATE — executor evidence; never self-ACCEPTED (G-11)
+
+failure-inventory:
+  - failure: Provider A quote-fidelity gate refusals (attempts 1 and 2)
+    classification: mechanical refusal (TPR-3)
+    trigger: substituted-class quote defects (attempt 1 Fringe=1/Elided=2/Substituted=3; attempt 2 Fringe=1/Elided=3/Substituted=2; shape Focused)
+    handling: quote-fidelity gate -> declared salt -> bounded retry, attempt lineage preserved; no automatic retry, no semantic retry; attempt 3 accepted-WITH-DISCLOSED-DEFECTS (Fringe=1/Elided=1/Substituted=3) — defects disclosed in the journal rather than suppressed
+    evidence: journal-llm-captures/ · journal-llm-captures-a2/ · journal-llm-captures-a3/ (all write-once, retained) + journal Provider Recovery stage
+    traceable: YES — every refusal attributable to its capture set and salt
+  - failure: Provider D unauthorised model (llama3:latest)
+    classification: governed refusal — FAILURE EVIDENCE (TPR-4 class provider-specific failure; PV-4 outcome)
+    trigger: closed authorised set — model override outside {gemma4:26b, gemma4:12b, gpt-oss:latest}
+    handling: typed ET-1 fail-closed refusal before any live transport (exit 1); no understanding generated; matrix continued to completion
+    evidence: refusal-output.txt (raw) + fs-estate residue (two descriptor-declared input records, retained verbatim) + refusal-record.yaml
+    traceable: YES — refusal text names the gate surface (cmd/lrv/provider_llm.go) and the authorised set
+
+failure-handling-posture:
+  - no failure was normalised back to a planned path — refusals recorded as observed reality
+  - no evidence erased or rewritten — all attempts retained write-once
+  - no failure halted the matrix — TPR-4 (provider-specific failure) continued the matrix per ADDENDUM-01 §6
+  - no stop condition was triggered by any failure (SPV-1..SPV-4 checked at each classification)
+  - failures demonstrate AC-LRV2-31 (provider failures governable) — the D refusal is the strongest demonstration: an unauthorised provider cannot enter the estate by self-declaration
+
+unhandled-failures: none

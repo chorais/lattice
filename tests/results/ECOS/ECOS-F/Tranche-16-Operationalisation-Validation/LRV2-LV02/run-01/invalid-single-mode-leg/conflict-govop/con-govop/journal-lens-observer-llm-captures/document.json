@@ -1,0 +1,86 @@
+{
+"evidence": [
+    {
+        "ordinal": 0,
+        "quote": "Contested record: admission of this record requires a declared authority approval, and the record also records restart behaviour after a failure. Governance and operational priorities apply to the same record.",
+        "reference": {"identifier": "asrt-lrv-approval-restart-failure-01", "target_class": "FA-ASSERTION"}
+    },
+    {
+        "ordinal": 1,
+        "quote": "Governance record: stewardship of each record is attributed from authorship through custody; the lineage chain from origin to current steward is preserved and never rewritten.",
+        "reference": {"identifier": "asrt-lrv-stewardship-lineage-01", "target_class": "FA-ASSERTION"}
+    },
+    {
+        "ordinal": 2,
+        "quote": "Operations record: availability of the estate is measured across restart events; observability surfaces expose the operational state without hiding failures.",
+        "reference": {"identifier": "asrt-lrv-availability-observability-01", "target_class": "FA-ASSERTION"}
+    },
+    {
+        "ordinal": 3,
+        "quote": "Contested tie record: the record is subject to a governance review and to an operational recovery procedure; each family declares exactly one vocabulary stem against it.",
+        "reference": {"identifier": "asrt-lrv-review-recovery-01", "target_class": "FA-ASSERTION"}
+    },
+    {
+        "ordinal": 4,
+        "quote": "Reference record: this record declares no special classification; it exists so that the declared posture of every lens toward an unmatched item remains visible rather than silent.",
+        "reference": {"identifier": "asrt-lrv-neutral-con-01", "target_class": "FA-ASSERTION"}
+    }
+],
+"explanation": "The execution interpreted the governance, operational, and preservation posture of the estate by analyzing the interplay between stewardship lineage, failure observability, and authority-based admission. The analysis focused on the integration of governance and operations within single records and the preservation of immutable lineage. No external data or non-admitted references were used.",
+"findings": [
+    {
+        "class": "Structural",
+        "evidence_ordinals": [0, 3],
+        "ordinal": 0,
+        "statement": "Governance and operational procedures are integrated into single records rather than being strictly isolated."
+    },
+    {
+        "class": "Procedural",
+        "evidence_ordinals": [1],
+        "ordinal": 1,
+        "statement": "Preservation is maintained through an immutable lineage chain from authorship to custody."
+    }
+],
+"proposed_assertions": [
+    {
+        "class": "Primary",
+        "evidence_ordinals": [2],
+        "ordinal": 0,
+        "statement": "Operational posture prioritizes transparency by exposing failures through observability surfaces.",
+        "status_recommendation": "Adopt"
+    },
+    {
+        "class": "Primary",
+        "evidence_ordinals": [1],
+        "ordinal": 1,
+        "statement": "The preservation posture requires a permanent, non-rewritable record of stewardship lineage.",
+        "status_recommendation": "Adopt"
+    },
+    {
+        "class": "Supporting",
+        "evidence_ordinals": [4],
+        "ordinal": 2,
+        "statement": "The estate maintains a posture of visibility for unmatched items to prevent silent gaps in the knowledge base.",
+        "status_recommendation": "Hold"
+    }
+],
+"proposed_relationships": [
+    {
+        "object_evidence_ordinal": 0,
+        "ordinal": 0,
+        "statement": "The operational recovery procedure supports the governance review of the record.",
+        "subject_evidence_ordinal": 3,
+        "type": "Supports"
+    }
+],
+"reasoning_trace": [
+    "Identify the core pillars of the estate: Governance, Operations, and Preservation.",
+    "Analyze record 0 and 3 to determine the relationship between governance and operations.",
+    "Analyze record 1 to define the preservation mechanism (lineage).",
+    "Analyze record 2 to define the operational observability posture.",
+    "Analyze record 4 to determine the posture toward unmatched data.",
+    "Synthesize findings into a unified posture of integrated, transparent, and lineage-aware governance."
+],
+"schema_version": "ur-1",
+"summary": "The declared estate establishes a posture where governance and operations are inextricably linked, requiring that every record maintains an immutable lineage of stewardship while ensuring that operational failures are transparently observable. Preservation is achieved through the preservation of authorship-to-custody chains, and the estate prioritizes visibility over silence, ensuring that even unmatched items are accounted for within the governance framework."
+}

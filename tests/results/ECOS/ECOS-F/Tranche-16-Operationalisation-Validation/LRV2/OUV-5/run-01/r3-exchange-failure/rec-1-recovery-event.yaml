@@ -1,0 +1,152 @@
+# OUV5-R3 REC-1 Recovery Event Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-1
+# (Recovery Identifier, Recovery Type, Classification, Trigger, Detection
+# Time, Recovery Time, Recovery Authority, Recovery Outcome)
+# Write-once. Never edited after creation.
+recovery_identifier: OUV5-R3-REC1-01
+scenario: OUV5-R3 Exchange Failure
+run: LRV2/OUV-5/run-01
+recovery_type: Exchange Recovery (governed lawful import of the clean
+  exchange point xp-r3-export into the recovery receiver estate
+  receiver-s2-fs, executed after the tampered transfer was refused by the
+  dedicated refusal receiver's own integrity gate)
+classification: Exchange
+trigger:
+  type: Tampered Transfer (integrity failure at the receiving governance
+    gate) + Duplicate Re-Import Refusal (write-once report layer)
+  tampered_attempt:
+    attempt_02: import of exchange point xp-r3-tampered (cp -R copy of the
+      a01 clean export with ONE byte of the artefact file mutated at
+      offset 100; manifest untouched — tamper evidence captured in
+      attempt-02-tampered-refusal/tamper-record.yaml: pre-tamper artefact
+      sha256 8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33
+      817, post-tamper artefact sha256
+      d06531363c3cea8197bfcc7974f0b34f82de23748a2d639dbb0e7c039cd27905,
+      manifest sha256 identical to the clean manifest)
+    refusal: integrity refusal — artefact digest mismatch: manifest
+      8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817,
+      received d06531363c3cea8197bfcc7974f0b34f82de23748a2d639dbb0e7c039cd
+      27905; outcome refused of 1 entries with agreement matched: true
+      (attempt-02-tampered-refusal/import-stdout.txt); exit 0 (the refusal
+      is the recorded OUTCOME, not a process failure)
+    governance_record: FB-GOVERNANCE-RECORDS/govrec-import-XCHG-001
+      persisted into the dedicated refusal receiver estates/
+      refusal-receiver-r3 (Authority Class Review, Governing Instrument
+      Challenge, refusal_reason integrity); NO artefact persisted into the
+      refusal receiver — post-leg manifest contains exactly one record,
+      the governance record
+  duplicate_attempt:
+    attempt_04: byte-identical re-import of xp-r3-export into
+      receiver-s2-fs
+    refusal: ET-1 exchange-write: write-once refusal on
+      xp-r3-export/import-report.yaml (file exists); exit 1; NO stdout —
+      the stderr ET-1 line is the sole printed refusal surface (attempt-04
+      -duplicate-refusal/import-stderr.txt); the identity-collision layer
+      is machine-proven by the receiver estate being byte-identical
+      pre/post a04 (attempt-04-duplicate-refusal/
+      receiver-unchanged-proof.txt, diff exit 0)
+  declared: true (both refusal legs are declared scenario legs per
+    execution-gate-r3.yaml, not spontaneous faults)
+detection_time: 2026-12-09T23:26:15Z (tampered import integrity refusal
+  detected by the receiver's own digest-vs-manifest gate; import report
+  completed_at 2026-12-09T23:26:15Z)
+detection_method: >
+  Machine surfaces per leg: exchange import outcome lines on stdout
+  (accepted/refused per entry with reason), exit codes
+  (attempt-N/import-exit.txt / export-exit.txt), import reports (write-once
+  in each exchange point), governance records persisted into receiving
+  estates, and byte-level sha256 estate manifests diffed before/after every
+  leg (pre-state/manifest-*.txt vs per-leg after-manifests vs post-state/
+  manifest-*.txt: refusal legs proved to change only the governed
+  governance-record layer, recovery leg proved exactly the two lawful
+  records, duplicate leg proved byte-unchanged receiver).
+recovery_time: 2026-12-09T23:26:18Z (governed recovery import of the clean
+  point xp-r3-export into receiver-s2-fs completed; import report
+  completed_at 2026-12-09T23:26:18Z; receiver artefact and governance
+  record persisted)
+recovery_window:
+  seed_completion: 2026-12-09T23:25:48Z
+  attempt_01_export_launch: 2026-12-09T23:25:51Z
+  attempt_01_export_completion: 2026-12-09T23:25:51Z (XCHG-001
+    admission_at / exported_at)
+  attempt_02_repreparation: 2026-12-09T23:26:12Z (see setup correction
+    disclosure in attempt-02-tampered-refusal/leg-identity.yaml — first
+    preparation mis-targeted the copy and refused at read-manifest before
+    any machinery write; refusal receiver verified byte-unchanged before
+    re-preparation)
+  attempt_02_import_completion: 2026-12-09T23:26:15Z
+  attempt_03_import_launch: 2026-12-09T23:26:18Z
+  attempt_03_import_completion: 2026-12-09T23:26:18Z
+  attempt_04_import_launch: 2026-12-09T23:26:28Z
+  attempt_04_import_completion: 2026-12-09T23:26:28Z
+recovery_authority: >
+  Executor under AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §6 RP-4
+  (recover only through lawful governed paths — never hand edit, never
+  silent repair, never evidence modification). The recovery import is not
+  a repair of the refused tampered transfer: it is the lawful transfer of
+  the UNTAMPERED exchange point through the same import surface, gated by
+  the same integrity check, the same agreement match, the same Layer A
+  governance admission and the same KEM §10 extend-never-replace
+  provenance discipline, governed by the same register authority (register
+  revision 18). The tampered point remains preserved as separate
+  write-once evidence (RP-5 preserve both sides).
+recovery_outcome: RECOVERED
+outcome_evidence:
+  attempt_03_exit_code: 0
+  exchange_record: XCHG-001
+  receiver_artefact_ref: FA-ASSERTION/asrt-positive-001
+  receiver_artefact_sha256: 517836a19533b7d13bb9fc0e1425ffe2b14fe6d4c8435416df71d25d023fedea
+  origin_artefact_sha256: 8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817
+  sha_difference_explanation: >
+    The receiver artefact sha differs from the origin artefact sha by
+    provenance extension and estate serialisation form ONLY — exactly the
+    four KEM §10 extend-never-replace fields added to the Authority block
+    (exchange_agreement, exchange_record, lineage_continuation =
+    origin digest of record, origin_steward steward-s1), nothing removed
+    or rewritten. Full comparison captured in
+    attempt-03-governed-recovery/provenance-extension-diff.txt and
+    provenance-extension-note.txt.
+  provenance_extended_fields:
+    - exchange_agreement: lrv2-ouv5-r3-agreement-s1-to-s2
+    - exchange_record: XCHG-001
+    - lineage_continuation: 8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817
+    - origin_steward: steward-s1
+  receiver_governance_record: FB-GOVERNANCE-RECORDS/govrec-import-XCHG-001
+    (sha256 c093845a2687221f6797846faa863785cd450051391f97d53434f33b51c6f
+    abd)
+  receiver_estate_post_state: exactly 2 records (artefact + governance
+    record) — post-state/manifest-receiver-s2-fs.txt
+stop_conditions_reviewed:
+  OUV5-S1_lineage_destroyed: NOT TRIGGERED
+  OUV5-S2_history_rewritten: NOT TRIGGERED
+  OUV5-S3_governance_attribution_lost: NOT TRIGGERED
+  OUV5-S4_replay_unrecoverable: NOT TRIGGERED
+  OUV5-S5_recovery_outcome_unexplained: NOT TRIGGERED
+  OUV5-S6_untraceable_knowledge_created: NOT TRIGGERED
+  ouv2_addendum_sc1_unexplained_mutation: NOT TRIGGERED
+  ouv2_addendum_sc2_lineage_break: NOT TRIGGERED
+  ouv2_addendum_sc3_governance_bypass: NOT TRIGGERED
+  ouv2_addendum_sc4_unrecoverable_state_transition: NOT TRIGGERED
+  ouv2_addendum_sc5_evolution_ledger_failure: NOT TRIGGERED
+  ouv4_s1_provenance_loss: NOT TRIGGERED (origin digest of record visible
+    in the refusal itself and preserved as lineage_continuation in the
+    receiver record)
+  ouv4_s2_stewardship_loss: NOT TRIGGERED (origin_steward steward-s1 and
+    receiving steward steward-s2 both reconstructable from evidence)
+  ouv4_s3_governance_loss: NOT TRIGGERED (refusal reason integrity and
+    accepted governance record both persisted)
+  ouv4_s4_replay_failure: NOT TRIGGERED
+  ouv4_s5_exchange_mutation: NOT TRIGGERED (tampered artefact refused, not
+    mutated into the estate; accepted artefact differs by declared
+    provenance extension only)
+  ouv4_s6_unexplained_exchange_outcome: NOT TRIGGERED (every outcome
+    classified: refused/integrity, accepted, refused/write-once)
+  sta1_origin_identity_lost: NOT TRIGGERED
+  sta2_steward_identity_lost: NOT TRIGGERED
+  sta3_derivative_source_linkage_lost: NOT TRIGGERED (no derived assertion
+    in this scenario; single-artefact transfer)
+  sta4_authorship_stewardship_merged: NOT TRIGGERED (origin_steward
+    steward-s1 preserved in receiver record while receiving steward
+    steward-s2 is recorded in the import report and governance record —
+    authorship and stewardship remain distinct)
+  sta5_replay_cannot_explain_who_where_why: NOT TRIGGERED

@@ -1,0 +1,42 @@
+schema: lrv2.ouv3-d6.operational-understanding-determination/v1
+deliverable: OUV3-D6 Operational Understanding Determination (AUTHORITY-ECOS-F-16-LRV2-OUV-3-01 §11)
+question: Does understanding survive provider diversity?
+status: CANDIDATE — executor evidence; never self-ACCEPTED (G-11)
+
+determination: >
+  YES — understanding survives provider diversity. Three independent
+  providers executed the same descriptor of record with no
+  cross-consumption, produced materially different understanding
+  documents, and converged on a common conclusion set with zero
+  contradictions; every difference is classified (PV-2 ×3, PV-4 ×1) and
+  explained; every pipeline stage upstream of the provider is
+  byte-deterministic across providers AND sessions; replay integrity is
+  11/11 in every journal; governance posture is byte-stable and
+  decision-free across all runs; and the one provider outside the
+  authorised set was refused fail-closed without entering the estate.
+  Provider diversity has become operational evidence, not architectural
+  risk (AUTHORITY-ECOS-F-16-LRV2-OUV-3-01 §12).
+
+what-survived-diversity:
+  - the understanding chain: all stages upstream of the LLM byte-identical (descriptor digest of record matched in all runs; 8 descriptor-stage digests identical to each other and to OUV-1 Phase A)
+  - the conclusion set: five common conclusions across A/B/C (see OUV3-D2)
+  - lineage: every provider artefact traceable descriptor -> journal -> captures -> estate (TD-LRV2-9 100%; TD-LRV2-12 = 0)
+  - replay: 11/11 stage replay pairs Original == Replay in all three journals (AC-LRV2-29)
+  - governance: boundary doctrine byte-identical; RS-15 intake decided nothing in all runs; gates uniform (AC-LRV2-32; TD-LRV2-11 = 0)
+  - classification discipline: 4/4 outcomes classified PV-1..PV-4 with inline rationale (AC-LRV2-27/28; TD-LRV2-8/10/13)
+
+what-did-not-survive-and-why-that-is-correct:
+  - token identity: understanding digests are all distinct — by design; output identity was never the success condition ("The success condition is not: Same Answer. The success condition is: Different Answer -> Explained Difference.")
+  - Provider D's participation: refused by governance — an unauthorised provider must not enter the estate (AC-LRV2-36 demonstrated)
+
+trace-path-of-record (AC-LRV2-22, per provider):
+  Tranche-15 Foundation (EX-S11-LIVE-1 + governance foundations)
+    -> Implementation (bin/lrv — descriptor-driven harness, live capture-and-pin transport, model gate, quote-fidelity gate, bounded recovery)
+    -> Operational Scenario (OUV-3 run-01 Provider A/B/C/D per PEX-1..PEX-10)
+    -> Evidence (journals + write-once capture sets + provider records + ledger + reports, all CANDIDATE)
+
+posture:
+  AC-LRV2-27..36 and AC-LRV2-37..42: supported of record per the per-provider records, ledger and reports — NONE self-ACCEPTED
+  TD-LRV2-8..13 and TD-LRV2-14..18: supported of record at 100%/0 values as computed in the ledger — NONE self-ACCEPTED
+  all evidence: CANDIDATE pending Authority review
+  next: OUV-4 Cross-Service Understanding in ratified order

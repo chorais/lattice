@@ -1,0 +1,135 @@
+# RL1-O1 Operational Surface Validation — LV-1 Lens Behaviour Outside cmd/lrv
+# Commission: AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-01-RL1 ADDENDUM-01 §6-§8
+# Question: "If cmd/lrv disappeared, would lens behaviour survive?"
+# Answer evidenced below: YES.
+# Executor role: proposes; Authority ratifies. Never self-ACCEPTED.
+# Date: 2026-12-10
+# Repository: lattice @ HEAD c071e980301bc976b4f409ac5c6687bd75deff5f (uncommitted RL-1 working tree)
+
+design:
+  surface: cmd/lattice `understand` (Operational Command Surface — outside the cmd/lrv validation harness)
+  estate: >
+    rl1-o1/estate/ — crafted once by a plain cmd/lrv harness run with
+    `-lenses lens-governance,lens-operational,lens-preservation`. The harness's ONLY role was
+    record declaration: it persisted one FA-PERSPECTIVE record
+    (`fa-perspective-lrv-ex-k1-harness`) and three FA-LENS records, each carrying its
+    Vocabulary section (target_class FA-LENS-VOCABULARY entries). Estate sha/craft journal:
+    estate-craft-journal.yaml.
+  estate_craft_journal_sha256: 6f0bf21f6ff75f6b403a18e716e0d1a556fee6ddb4bec2228319e9d33dc8ff6e
+  estate_craft_journal_digest_harness: 0ea1f38a1954b48af5dc4a6b1fb6b32710a77c9e6674f5faebe45817f8ce8db4
+  arms: four runs against the SAME estate, same perspective, same question, same evidence ids,
+    same confidence 0.86,0.75,0.91 — only the `-lenses` flag differs
+    (none / lens-governance / lens-operational / lens-preservation)
+  evidence_ids: >
+    asrt-lrv-authority-approval-01, asrt-lrv-stewardship-lineage-01, asrt-lrv-restart-failure-01,
+    asrt-lrv-availability-observability-01, asrt-lrv-archive-snapshot-01,
+    asrt-lrv-retention-continuity-01, asrt-lrv-neutral-posture-01
+  disclosure_declared_references: >
+    -evidence ids are consumed verbatim as FA-ASSERTION references with no estate existence
+    check — declared-reference posture of record (same as descriptor-driven runs). The ids are
+    deliberately vocabulary-term-bearing (compound reference class/identifier + identifier text
+    is the LV-1 notice match surface per the D-L3 amendment).
+  why_lens_survives: >
+    `lattice understand` never imports cmd/lrv. Lens records are loaded from the estate via
+    lens.Load; vocabulary semantics resolve via internal/lens (lens.ResolveVocabulary); lens
+    influence flows through internal/generation conditioning (echo.go executeConditioned,
+    gated inside `len(cond.LensVocabularies) > 0`). Only the record DECLARATION lived in the
+    harness — and any operational surface can declare records.
+
+arms:
+  - id: nolens
+    capture: understand-nolens.txt
+    sha256: c99f59f445192836b75e83c6e5996f70ac9084e2b96229e0bfc9996c706e4c1c
+    lenses: none
+    pi_2: 'PI-2 lens chain: empty-chain Serial posture'
+    lv1_carriage: absent (no LV-1 carriage line)
+    notices: none
+  - id: governance
+    capture: understand-governance.txt
+    sha256: e89ce872e7ca71d46ff92da86cf529976341e8390d314cadcef3991e030912ff
+    lenses: [lens-governance]
+    pi_2: 'PI-2 lens chain: chain lens-governance'
+    lv1_carriage: 'LV-1 lens vocabulary carriage: lens-governance (authority, stewardship, approval, challenge, review, lineage)'
+    notices:
+      - 'lens-governance:authority|approval over FA-ASSERTION/asrt-lrv-authority-approval-01 (finding [0], proposal [0])'
+      - 'lens-governance:stewardship|lineage over FA-ASSERTION/asrt-lrv-stewardship-lineage-01 (finding [1], proposal [1])'
+    absence_disclosure: findings [2]-[6] "no declared lens vocabulary match (absence disclosed)"
+  - id: operational
+    capture: understand-operational.txt
+    sha256: b08a5ab8d6d90f13e1689a6c8b924896067bd1f962cdf5ed1d9a0231521ae478
+    lenses: [lens-operational]
+    pi_2: 'PI-2 lens chain: chain lens-operational'
+    lv1_carriage: 'LV-1 lens vocabulary carriage: lens-operational (recovery, availability, restart, failure, observability)'
+    notices:
+      - 'lens-operational:restart|failure over FA-ASSERTION/asrt-lrv-restart-failure-01 (finding [2], proposal [2])'
+      - 'lens-operational:availability|observability over FA-ASSERTION/asrt-lrv-availability-observability-01 (finding [3], proposal [3])'
+    absence_disclosure: remaining findings disclose absence
+  - id: preservation
+    capture: understand-preservation.txt
+    sha256: 98d5453cd6899f81a6ded1eb3dab94ebac6b0e86938b07fbf3fe757b592c45ea
+    lenses: [lens-preservation]
+    pi_2: 'PI-2 lens chain: chain lens-preservation'
+    lv1_carriage: 'LV-1 lens vocabulary carriage: lens-preservation (archive, snapshot, retention, recovery, continuity)'
+    notices:
+      - 'lens-preservation:archive|snapshot over FA-ASSERTION/asrt-lrv-archive-snapshot-01 (finding [4], proposal [4])'
+      - 'lens-preservation:retention|continuity over FA-ASSERTION/asrt-lrv-retention-continuity-01 (finding [5], proposal [5])'
+    absence_disclosure: remaining findings disclose absence
+
+stage_digests:
+  # All four arms share ONE perspective record → identical Perspective/WorkingSet inputs.
+  # Every delta below is purely lens-attributable (no naming artefact on this surface).
+  GoalDigest:
+    ALL: f14b1e5f573465923f64bec1b87b010c3adc93024ebc4f74636596789acc339c
+  StrategyDigest:
+    ALL: cf51d6f324c4ecb3a5d3c608beb81b771c6f7e8f83c8a36c53f05e9f0c9dbad7
+  WorkingSetDigest:
+    ALL: 2c7105e5109b0fce5944c46f47f067b6eeffe398103d3d026fcdcba2da2adc65   # IDENTICAL across all four arms
+  ResultDigest:
+    nolens:       fd1c36207b9f4ea79c09c70cbecbc44b8b95c428fec06a87d93e60b26affe886
+    governance:   72d297a9ce0d7515fd85262d25360f1c09bbdf411807aef79488381bac270c37
+    operational:  ca5abc32f1093796efd2bfa71aeaa9c409f2644e1822a37367ed5c9d5a1be444
+    preservation: d1817cdb523746b9ff175ddf0ace3e08a11b2272892279ab767ce36d7c6565cc
+  DocumentDigest:
+    nolens:       82c522e5a8f255a57bacf6e0257358b6d808309d00ede755010f8b94902b0e5a
+    governance:   b6c1657f97e8e89909e88de8d7d64a61f6709ca947f62f68e78fbeb8920405ac
+    operational:  98326341dccb282b0dbc7375660ace0e22098c1694013d5e679acb948ff762be
+    preservation: 43350a5d9d103acddd4867b6110801bfb953c81da28a2f45aa0c46238e2e94c7
+
+findings:
+  - id: RL1-O1-F1
+    statement: >
+      Lens behaviour survives entirely outside cmd/lrv: the operational command surface loads
+      persisted FA-LENS records from the estate, resolves vocabulary via internal/lens, and
+      influences understanding formation via internal/generation. AC-RL-8 satisfied.
+    supports: AC-RL-8, AC-RL-10
+  - id: RL1-O1-F2
+    statement: >
+      With the perspective record held byte-identical across all four arms, Goal, Strategy and
+      Working Set digests are IDENTICAL, and Result + Document digests differ per arm. Every
+      delta on this surface is purely lens-attributable — the naming artefact seen in the
+      descriptor-driven arms is absent here.
+    supports: AC-RL-1, AC-RL-2, AC-RL-12
+  - id: RL1-O1-F3
+    statement: >
+      Statement-level evidence: matched items carry "through lens vocabulary notice
+      <lens>:<term>|<term>" in both findings and proposals; unmatched items carry explicit
+      absence disclosure. All matched+absent findings cover all seven items in every lens arm.
+    supports: AC-RL-7, AC-RL-9 (perspective influence likewise visible outside cmd/lrv — the
+      perspective conditioning text appears verbatim in every statement), AC-RL-13, AC-RL-14
+  - id: RL1-O1-F4
+    statement: >
+      The no-lens arm shows no carriage line and no notices: lens influence is additive
+      disclosure, never fabricated — an empty chain is honestly reported as empty-chain
+      Serial posture.
+    supports: AC-RL-5 (auditable), absence-disclosure doctrine
+
+boundaries:
+  - The estate craft used cmd/lrv once, as record declaration only. Runtime lens semantics
+    never entered the harness: resolution is internal/lens, consumption is internal/generation.
+  - Evidence ids are declared references (not persisted records) — posture of record, disclosed.
+  - Echo provider (deterministic). Live-LLM capture-and-pin remains optional per BS-5.
+
+answers_addendum_01_s7: >
+  "If cmd/lrv disappeared, would lens behaviour survive?" — YES, evidenced: the same estate,
+  consumed by an operational surface that shares no code path with cmd/lrv, produced
+  lens-dependent, vocabulary-attributable, absence-disclosed understanding formation.

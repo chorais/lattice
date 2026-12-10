@@ -1,0 +1,42 @@
+# OUV-4 run-01 scenario record — OUV4-M3 Governance Refusal
+# CANDIDATE operational evidence; disposition belongs to the Authority.
+matrix: OUV4-M3
+method-disclosure: >-
+  Layer A gate applies at fs persist, so a gated origin estate cannot hold a gate-refusable
+  document (§17 discovery of record). The refusal point exchange-points/xp-m3-gate-refusal/
+  is therefore hand-composed (manifest + XCHG-001.exchange.yaml + artefact with correct
+  sha256) using the canonical vacuous-Authority substitution from the gate test suite:
+  'regime: organisational / authority_ref: ECOS-F' -> 'regime: "" / authority_ref: ""'
+  (asserted applied exactly once). This is disclosed technique of record, exercised
+  operationally here as the commission requires.
+agreement: lrv2-ouv4-agreement-s1-to-s2
+origin-claim: S1/Srv1, steward-s1 (as claimed by the composed manifest)
+receiver-estate: estates/refusal-receiver/ (steward-refusal-receiver)
+composed-artefact-sha256: 507687462b75e309a05c81dcaccfbdc12dfa277171b08204e841b5f87da38e25
+expected: refusal recorded; lineage preserved
+observed: 0 accepted, 1 refused of 1 entries (agreement matched: true)
+entries:
+  - record: XCHG-001
+    artefact: FA-ASSERTION/asrt-s1-sun-star (vacuous authority)
+    outcome: refused
+    refusal-class: gate FF-3/PR-1
+    detail: authority origin unestablishable — Authority Origin (Who asserts this?) is not answerable from the document as received
+    governance: govrec-import-XCHG-001 (refusal-receiver estate, Review/Challenge)
+exc-capture:
+  EXC-1-source-participant: claimed S1/Srv1 (manifest)
+  EXC-2-target-participant: refusal-receiver estate
+  EXC-3-exchange-record: XCHG-001.exchange.yaml (composed point)
+  EXC-4-governance-decision: refused at receiver-side Layer A gate, BEFORE persistence; governed as Review/Challenge
+  EXC-5-lineage-before: composed artefact sha256 50768746...
+  EXC-6-lineage-after: refusal — no continuation; refused artefact never persisted
+  EXC-7-replay-evidence: composed manifest/exchange record/import report/governance record reconstruct the refusal
+  EXC-8-provider-context: n/a (gate refusal precedes all provenance extension)
+evidence-classification: FAILURE EVIDENCE (captured, explained, governed, traceable)
+result: PASS (governance gate refused an unestablishable origin; no exchange bypassed governance)
+
+stop-conditions:
+  OUV4-S1..S6: NOT TRIGGERED
+  STA-1..STA-5: NOT TRIGGERED
+  rationale: >-
+    All outcomes carry recorded reasons and governed admission records; provenance,
+    stewardship, governance and replay remain answerable from evidence alone.

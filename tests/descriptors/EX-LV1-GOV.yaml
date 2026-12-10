@@ -1,0 +1,120 @@
+# EX-LV1-GOV — LV-1 Lens Vocabulary Differential — Governance arm (RL1-D4).
+# ECOS-F:16 LRV2, governed by AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-01-RL1
+# (+ADDENDUM-01). This descriptor is the Governance-vocabulary arm of the
+# four-arm differential of record (RL1 §9): an identical declared corpus, an
+# identical declared perspective and binding, an identical declared question —
+# the only structural delta across the four descriptors of record is the
+# declared lens chain (RL1-D4 Vocabulary Differential Evidence).
+#
+# Differential of record (four descriptors, identical except `lenses`):
+#   EX-LV1-NOLENS — no declared lens chain (baseline)
+#   EX-LV1-GOV    — lens-governance  (authority, stewardship, approval,
+#                   challenge, review, lineage)
+#   EX-LV1-OP     — lens-operational (recovery, availability, restart,
+#                   failure, observability)
+#   EX-LV1-PRES   — lens-preservation (archive, snapshot, retention,
+#                   recovery, continuity)
+#
+# Corpus design of record: every declared record identifier carries the
+# vocabulary terms of exactly one lens family (governance, operational or
+# preservation), and one record (NEUTRAL-POSTURE-01) carries none — so the
+# LV-1 vocabulary notice on each admitted item is a deterministic function of
+# the declared lens vocabulary over the item's declared basis of record
+# (compound reference + declared selection explanation, both disclosed
+# verbatim in the emitted statements). The expected differential: each lens
+# arm notices exactly its own class of records; unmatched items disclose
+# absence (AC-RL-1 / AC-RL-7 posture). Because the perspective, binding,
+# question and corpus are byte-identical across the arms, every divergence is
+# lens-attributable (AC-RL-2 posture — lens influence distinguishable from
+# perspective influence by construction).
+#
+# Schema of record: LRV-H1-A1-D1 schema v1.
+id: EX-LV1-GOV
+schema_version: 1
+title: What Does The Lens Notice? (Governance Vocabulary Arm)
+domain: knowledge
+category: lens-vocabulary
+purpose: >
+  Governance-vocabulary arm of the RL1-D4 lens vocabulary differential: over
+  an identical corpus, perspective, binding and question, the declared
+  lens-governance vocabulary (authority, stewardship, approval, challenge,
+  review, lineage) enters understanding generation as an actual conditioning
+  input, so that the governance-class records become the noticed records and
+  every unmatched record discloses absence — demonstrating that the lens
+  vocabulary materially influences understanding (AC-RL-1) while the
+  perspective of record is held byte-identical across all four arms (AC-RL-2).
+questions:
+  - What does the declared estate establish about the governance, operational and preservation posture of the recorded knowledge?
+perspectives:
+  - lens-observer
+lenses:
+  - lens-governance
+evidence:
+  - id: AUTHORITY-APPROVAL-01
+    source: governance record
+    confidence_family: Professional-Consensus
+    content: >
+      Governance record: the estate admits knowledge through a declared
+      authority; every admission carries an approval decision and the
+      authority that granted it. Approval is attributed to the granting
+      authority and disclosed at intake.
+  - id: STEWARDSHIP-LINEAGE-01
+    source: governance record
+    confidence_family: Professional-Consensus
+    content: >
+      Governance record: stewardship of each record is attributed from
+      authorship through custody; the lineage chain from origin to current
+      steward is preserved and never rewritten.
+  - id: RESTART-FAILURE-01
+    source: operations record
+    confidence_family: Observed
+    content: >
+      Operations record: the runtime restarts from known-valid state after a
+      failure; restart and failure behaviour is observed at the runtime
+      surface and recorded as operational events rather than erased.
+  - id: AVAILABILITY-OBSERVABILITY-01
+    source: operations record
+    confidence_family: Measured
+    content: >
+      Operations record: availability of the estate is measured across
+      restart events; observability surfaces expose the operational state
+      without hiding failures.
+  - id: ARCHIVE-SNAPSHOT-01
+    source: preservation record
+    confidence_family: Modelled
+    content: >
+      Preservation record: the estate is captured as an archive snapshot at
+      declared points; the archive preserves historical state without
+      overwriting it.
+  - id: RETENTION-CONTINUITY-01
+    source: preservation record
+    confidence_family: Modelled
+    content: >
+      Preservation record: retention keeps historical continuity across
+      evolution events; retained records extend history rather than replace
+      it.
+  - id: NEUTRAL-POSTURE-01
+    source: reference record
+    confidence_family: Testimonial
+    content: >
+      Reference record: this record declares no special classification; it
+      exists so that the declared posture of every lens toward an unmatched
+      item remains visible rather than silent.
+expected:
+  contradictions_visible: false
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: knowledge
+secondary_domain: governance
+risk_class: medium
+validation_class: golden
+perspective_bindings:
+  lens-observer:
+    explanation: >
+      The lens-observer perspective holds no truth model of its own: it
+      observes the declared estate exactly as admitted, carries every record
+      in declared order and records what each declared lens causes it to
+      notice. It asserts no identity, no cause and no reconciliation; the
+      divergence between lens executions over this identical corpus is the
+      demonstration of record, not a defect to be resolved.
+    evidence: [AUTHORITY-APPROVAL-01, STEWARDSHIP-LINEAGE-01, RESTART-FAILURE-01, AVAILABILITY-OBSERVABILITY-01, ARCHIVE-SNAPSHOT-01, RETENTION-CONTINUITY-01, NEUTRAL-POSTURE-01]

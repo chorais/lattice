@@ -1,0 +1,9 @@
+providers:
+    - filesystem
+    - postgres
+comparisons:
+    - a: filesystem
+      b: postgres
+      agree: true
+      detail: 'query estate agrees after restart: 3 requests, byte-identical reproduction and unchanged populations'
+pass: true

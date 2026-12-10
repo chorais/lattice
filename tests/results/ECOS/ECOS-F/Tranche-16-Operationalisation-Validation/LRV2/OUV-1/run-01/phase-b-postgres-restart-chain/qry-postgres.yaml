@@ -1,0 +1,23 @@
+provider: postgres
+manifest_storage: pg-estate
+process_restart: persist and verify executed in separate OS processes
+verified_at: "2026-12-09T16:52:16Z"
+requests:
+    - request: q-restart-001
+      outcome_exists: true
+      byte_identical: true
+      populations_unchanged: true
+      pass: true
+    - request: q-restart-002
+      outcome_exists: true
+      byte_identical: true
+      populations_unchanged: true
+      pass: true
+    - request: q-restart-003
+      outcome_exists: true
+      byte_identical: true
+      populations_unchanged: true
+      pass: true
+digest: 9e4f6510da9fef0664f69dfe3ff0ddfe4041fd97cc5c26d7eddf03aff21638dc
+pass: true
+failed: 0

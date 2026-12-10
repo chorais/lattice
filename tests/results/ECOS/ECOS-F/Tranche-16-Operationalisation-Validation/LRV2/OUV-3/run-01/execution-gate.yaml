@@ -1,0 +1,36 @@
+schema: lrv2.ouv3.execution-gate/v1
+scenario: OUV-3 Real Provider Behaviour
+run: run-01
+authority: AUTHORITY-ECOS-F-16-LRV2-OUV-3-01 (+ ADDENDUM-01); evidence discipline ADDENDUM-02
+date: 2026-12-09
+status: ALL GATES RECORDED — evidence CANDIDATE
+
+gate-1-descriptor:
+  present: YES
+  descriptor: EX-S11-LIVE-1 (tests/descriptors/EX-S11-LIVE-1.yaml)
+  digest-of-record: a0a4764005348cd5d1f330914999e46f5dca4215c99a5ff1b6a10eb23777d328
+  match: verified in every provider journal (A/B/C) and at Provider D load
+
+gate-2-scenario-definition:
+  present: YES
+  definition: OUV-3 Real Provider Behaviour (OUV-3-01 §1/§6 + ADDENDUM-01 §2 PEX-1..PEX-10); provider matrix A/B/C authorised, D refusal slot per standing direction; variance classes PV-1..PV-4; ledger OUV3-D1
+
+gate-3-implementation-reference:
+  present: YES
+  implementation: bin/lrv (stable binary, unchanged this run) — descriptor-driven harness, live capture-and-pin transport, model gate, quote-fidelity gate, bounded recovery (cmd/lrv)
+
+gate-4-acceptance-mapping:
+  present: YES
+  mapping: AC-LRV2-27..42 per provider records/ledger/reports; TD-LRV2-8..18 computed in ledger; each artefact names its criteria (AC-LRV2-21/22 attribution inline)
+
+gate-5-evidence-location:
+  present: YES
+  location: this directory tree (write-once): provider-a-gemma4-26b/ · provider-b-gemma4-12b/ · provider-c-gpt-oss/ · provider-d-unauthorised-refusal/ · variance-ledger/ · reports/
+
+evidence-classification:
+  OPERATIONAL EVIDENCE: journals + capture sets + estates of Providers A/B/C (real provider, real transport, real gates); D refusal (real gate, real refusal)
+  FAILURE EVIDENCE: A attempts 1–2 (quote-fidelity refusals, retained); D refusal (ET-1, retained) — captured, explained, governed, traceable
+  DESIGN EVIDENCE: none claimed — all AC/TD support is grounded in operational runs
+
+stop-conditions: none triggered (SPV-1..SPV-4 checked at every classification)
+posture: NO AC-LRV2 or TD-LRV2 criterion is self-ACCEPTED — all CANDIDATE pending Authority review (G-11)

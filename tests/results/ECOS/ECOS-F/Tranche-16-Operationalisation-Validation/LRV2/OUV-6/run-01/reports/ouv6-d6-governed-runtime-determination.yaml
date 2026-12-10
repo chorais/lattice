@@ -1,0 +1,25 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV6-D6 Governed Runtime Determination (AUTHORITY-ECOS-F-16-LRV2-OUV-6-01 §15; ADDENDUM-01 §11)
+question: can understanding remain governed over time? (OUV-6-01 §1/§15)
+determination-candidate: YES
+basis:
+  - governance remained visible across the entire composite journey — 18 governance events ledgered exactly once (GOV-1 x6, GOV-2 x6, GOV-5 x1, GOV-6 x1, GOV-7 x4), each attributable, classified and replayable (OUV6-G1 / OUV6-D2)
+  - 17 runtime transitions across persistence, evolution, exchange, provider variance, recovery and further evolution all carry governance attribution, lineage and stewardship — 0 lineage-free transitions, 0 orphan stewardship transitions, 0 governance bypasses (OUV6-R1 / OUV6-D5)
+  - stewardship stayed unambiguous over time — origin steward (steward-lrv2-estate), receiving steward (steward-ouv6-receiver) and refusal steward (steward-refusal-receiver) each remain reconstructable after evolution, exchange and recovery; authorship and stewardship never merged (OUV6-D3)
+  - replay survived governance, exchange, provider variance and recovery — all three journals 11/11 Reproduced, resolve-twice determinism PASS on every verify surface, the fail-closed failure leg reconstructable from pinned captures, and the GOV-6 recovery decision replays across both legs of its arc (OUV6-D4)
+  - provider variance was classified and never became governance variance — three variant comparisons (PV-2/PV-G2), one failure (PV-4/PV-G4), one substitution (PV-G5); governance boundary text byte-identical across all valid journals; drift verdict none (OUV6-D7 / OUV6-D8)
+  - recovery remained governed and non-destructive — REC-1..REC-5 chain over the declared transport failure; 0 lineage losses, 0 history rewrites, 0 unexplained recovery outcomes (stage-5 records)
+  - the long-lived estate mutated by exactly two governed admissions (asrt-positive-004 stage 2, asrt-positive-005 stage 6) across the whole run; all 15 other records byte-identical across stages 1, 2 and 6 — time, change, exchange, failure and recovery left no ungoverned trace
+scorecard: reports/ouv6-scorecard.yaml (OUV6-SCORECARD per ADDENDUM-02 §13)
+scope-boundary-disclosure:
+  - provider variance was exercised through the four-authorised-provider matrix posture actually available in this run (Providers A and B live, one declared A failure, one B substitution); Provider C / approved-fourth-provider legs were not executed in this run and remain covered by the OUV-3 accepted posture
+  - recovery replay here means evidence-level reconstructability per the Replay Doctrine; long-horizon replay economics were not re-tested in this scenario
+  - pv-a01's acceptance is accepted-with-disclosed-defects (fidelity Elided=2, Substituted=4) — disclosed, never repaired, classified as provider variance, not governance variance
+  - the known EV-5 lookup disclosure artifact (asrt-positive-003 disclosed twice) is of record, disclosed and NOT corrected
+  - stage-4 pv-a02 leg-identity.yaml timestamp was completed via a single documented edit during initial authoring (placeholder -> capture-mtime completion); the final record is write-once thereafter
+  - exchange is governed knowledge transfer (Model-1); live service-to-service interaction remains future work per OUV-4 ADDENDUM-01
+ratification: determination ratifying act reserved to the Authority (expected form — AUTHORITY-ECOS-F-16-LRV2-OUV-6-DISPOSITION-01; this deliverable is CANDIDATE and never self-ACCEPTED)
+rb-1-realisation-boundary: see reports/ouv6-g1-governance-ledger.yaml rb-1 section (carried by reference)
+rb-2-implementation-separation-statement: >
+  No Go implementation was created or modified during the OUV execution
+  sequence (execution-gate.yaml RB-2; re-verified per stage record).

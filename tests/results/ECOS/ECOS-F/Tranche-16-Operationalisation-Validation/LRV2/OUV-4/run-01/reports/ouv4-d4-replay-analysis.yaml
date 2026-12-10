@@ -1,0 +1,10 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV4-D4 Replay Analysis (OUV-4-01 §8; ADDENDUM-01)
+replay-reconstructions:
+  M5 (single leg, XCHG-002): 16/16 executable checks PASS — origin (S1/Srv1) -> transfer (XCHG-002) -> decision (accepted, Acceptance/Visibility) -> receiver (S2/Srv2, steward-s2)
+  M10 (full round trip): 17/17 executable checks PASS — A originated S1 -> transferred S2 -> B derived at S2/Srv2 from A -> B returned to S1 (XCHG-004) with authorship/linkage/context intact
+replay-property:
+  - every chain element answers to an on-disk evidence object (manifest, exchange record, import report, governance record, persisted document)
+  - digests verified against file bytes at check time (not narrative assertions)
+  - refusal decisions equally reconstructable (M2, M3, M9 collisions)
+independent-reviewer: can reconstruct origin/transfer/decision/receiver for every exchange from evidence alone (AC-LRV2-57, AC-LRV2-69)

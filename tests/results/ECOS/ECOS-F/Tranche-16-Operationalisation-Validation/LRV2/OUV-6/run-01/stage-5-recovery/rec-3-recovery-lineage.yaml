@@ -1,0 +1,77 @@
+# OUV-6 Stage 5 REC-3 Recovery Lineage Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-3
+# (Pre-Failure State, Failure State, Recovery State, Post-Recovery State)
+# Write-once. Never edited after creation.
+recovery_lineage_identifier: OUV6-S5-REC3-01
+scenario: OUV-6 Governed Runtime Behaviour — Stage 5 Recovery
+run: LRV2/OUV-6/run-01
+estate_pattern_note: >
+  The stage-4 provider legs each run an isolated scratch fs-estate (clean-room
+  reference runtime posture — descriptor-only inputs, no side knowledge), so
+  provider failure and recovery never touch the long-lived postgres estate or
+  the stage-1..3 evidence. Lineage across the failure->recovery arc is
+  therefore proven at the descriptor/salt/evidence-identity level and by
+  byte-level capture integrity (shas pinned at capture time in each
+  leg-identity.yaml), not by estate-manifest equality.
+pre_failure_state:
+  leg: stage-4-provider-variance/pv-a01..pv-b01 (healthy live legs complete)
+  provider-context: Provider A gemma4:26b and Provider B gemma4:12b both
+    demonstrated live completion under the endpoint of record (pv-a01 exit 0
+    accepted-with-disclosed-defects attempt 3; pv-b01 exit 0 accepted attempt 1)
+  descriptor-state: EX-S11-LIVE-1 (digest
+    a0a4764005348cd5d1f330914999e46f5dca4215c99a5ff1b6a10eb23777d328) pinned
+    in every leg invocation and in every journal J-1/J-2
+failure_state:
+  leg: stage-4-provider-variance/pv-a02
+  provider-context: Provider A gemma4:26b against the declared negative
+    endpoint http://192.168.68.86:1
+  state: >
+    Transport failure closed the leg: exit 1, ET-1 Transport on stderr,
+    transport-error.json (completion_reached false), NO journal, no estate
+    records admitted, attempt-1 request pinned (prompt.txt/request.json).
+    Provider A's identity is preserved on the failure evidence — the leg
+    records exactly what happened to exactly which provider.
+  estate-mutation: none (directory scaffolding only)
+recovery_state:
+  leg: stage-4-provider-variance/pv-b02
+  provider-context: Provider B gemma4:12b against the endpoint of record
+  state: >
+    Recovery leg completed: exit 0, journal written (self-declared digest
+    c3000cda980fdba9a3923154c18d79fa50d90b7e99cfd5e277ca2d9cf8362a81, file
+    sha256 7ed4d81bed0d5c56d306ce05f82f94db54e7ec645f0b50f22edb6d02cb54370e),
+    accepted attempt 1 (Fringe=5, Focused), Valid understanding, 11 replay
+    entries all Reproduced. Provider B's identity is preserved on the
+    recovery evidence with an explicit substitution-linkage section pointing
+    at pv-a02 (pv-b02/leg-identity.yaml).
+  lineage-continuity-across-the-arc:
+    descriptor-identity: identical descriptor identity and digest on both
+      legs (EX-S11-LIVE-1 / a0a4764005348cd5d1f330914999e46f5dca4215c99a5ff1b6a10eb23777d328)
+    salt-family: lrv2-ouv6-pv-a02 -> lrv2-ouv6-pv-b02 (declared salt per leg,
+      pinned in invocation and journal)
+    evidence-root: same run-01/stage-4-provider-variance/ root; failed-leg
+      evidence untouched after capture (shas recorded in pv-a02/leg-identity.yaml
+      at authoring time)
+    provider-attribution: continuous — Provider A's failure and Provider B's
+      completion each carry their true provider identity in their journals
+      (J-9 Provider Version) and leg-identity records; no leg claims another
+      leg's provider
+    no-mutation-of-failure-evidence: true (pv-a02 files retain their captured
+      digests; nothing was re-run, rewritten or "fixed" to hide the failure)
+post_recovery_state:
+  arc: pv-a02 (failure) -> pv-b02 (recovery) complete and evidenced
+  long-lived-estate: byte-identical to the stage-3 post-state throughout
+    (no provider leg ever touches the postgres estate; verified by isolation
+    posture above)
+  classification: the arc is classified PV-G5 Substitution in
+    stage-4-record.yaml and enters OUV6-D7 as a Provider/Recovery row
+lineage_continuity:
+  descriptor_continuity: preserved end-to-end (identical digest)
+  provider_continuity: preserved per-leg with explicit substitution disclosure
+  history_rewrite_check: >
+    No evidence was rewritten to recover: the failure leg stands verbatim,
+    the recovery leg is a distinct run with its own journal. Recovery
+    extends the evidence chain; it does not overwrite it (recovery-doctrine
+    RDV-1..RDV-4 of OUV-5). OUV6-S3 (lineage breaks) NOT TRIGGERED.
+  stage-chain-continuity: >
+    Stage 5 records (this directory) consume stage-4 evidence by reference
+    only; no stage-4 file was edited to admit stage-5 interpretation.

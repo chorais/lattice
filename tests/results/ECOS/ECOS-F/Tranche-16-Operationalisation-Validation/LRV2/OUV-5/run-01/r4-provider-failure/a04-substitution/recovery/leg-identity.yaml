@@ -1,0 +1,44 @@
+# OUV5-R4 leg identity — a04-substitution/recovery (OUV5-R4D recovery provider)
+# Executor record, write-once. Companion to execution-gate-r4.yaml leg plan.
+schema: lrv2.ouv5.r4.leg-identity/v1
+scenario: OUV5-R4 Provider Failure
+leg: a04-recovery
+sub-scenario: OUV5-R4D Provider Substitution — recovery provider execution
+timestamp_utc: 2026-12-09T23:42:19Z
+timestamp-source: journal J-1 Execution Timestamp (self-declared; run start)
+provider-identity:
+  provider: Provider B (gemma4:12b)
+  model: gemma4:12b
+  endpoint: http://192.168.68.86:11434 (endpoint of record)
+salt-attempt-1: lrv2-ouv5-r4-a04-recovery (declared, pins attempt 1; PR-4)
+max-attempts: 3
+invocation: >
+  bin/lrv -root <leg>/fs-estate -journal-out <leg>/journal.yaml
+  -descriptor tests/descriptors/EX-S11-LIVE-1.yaml -provider llm
+  -llm-endpoint http://192.168.68.86:11434 -llm-model gemma4:12b
+  -llm-num-ctx 16384 -llm-num-predict 8192
+  -llm-salt lrv2-ouv5-r4-a04-recovery -llm-max-attempts 3
+exit-code: 0
+outcome-class: Recovery (SUBSTITUTION EVIDENCE)
+attempt-chain-as-observed:
+  - attempt: 1
+    salt: lrv2-ouv5-r4-a04-recovery
+    disposition: accepted
+    trigger: fidelity Fringe=5 — shape Focused (first gate-passing attempt accepted)
+    captures: journal-llm-captures
+observation: >
+  Provider B accepted on the first attempt (no gate-refused attempts
+  induced); the A->B substitution is visible across the run pair via the
+  declared provider identities in this record and ../primary/leg-identity.yaml,
+  the journals' Provider Recovery surfaces, and the PF-4 variance record.
+  Lineage continuity: both legs of the run pair share the descriptor of
+  record (EX-S11-LIVE-1, canonical digest a0a4764005348cd5d1f330914999e46f
+  5dca4215c99a5ff1b6a10eb23777d328). Steward unchanged (executor-side).
+journal-written: true
+journal-self-declared-digest: 85a22c16e68258d1d05dc4ac7cf8638777cdc72e6325d660ca43ae1b0c3b9eec
+journal-file-sha256: 1cb6fdffefe6a8d63b8e75c7bea8c88e9e3a87544aa94eaafc74a5c66fbe0e0a
+captures-per-attempt: [journal-llm-captures]
+recovery-performed: >
+  executor-side governed provider substitution (A->B run pair) after
+  ../primary transport refusal; no in-run substitution occurred (frozen
+  machinery, BR-2) — disclosed posture per execution-gate-r4.yaml

@@ -1,0 +1,176 @@
+Schema: lattice.journal/v1
+J-1 Example Identity:
+    Example Identity: EX-LV02-RW4-HOSP-O-FIN-CLI
+    Corpus Version: lrv-corpus-v1
+    Execution Timestamp: "2026-12-10T13:29:18Z"
+Descriptor Posture: Descriptor-Driven
+Descriptor Provenance:
+    Descriptor Identity: EX-LV02-RW4-HOSP-O-FIN-CLI
+    Schema Version: 1
+    Descriptor Digest: 65e32a9de7d93ee6b7c51f5855115fb3700d736428dd470453e0b508561f843d
+    Title: What Is A Hospital? (Financial → Clinical Arm)
+    Domain: knowledge
+    Category: lens-coverage
+    Purpose: |
+        Real-world ordering arm of the LENS-VALIDATION-02 corpus over the accepted canonical subject corpus of record (a hospital; RL2-P4 live corpus reused byte-identically — same declared records, perspective, binding and question; the RL2-D5 live single-lens journals stand as the parent comparators): Financial → Clinical (LEN-R6 mandated ordering pair, reversed order).
+    Questions:
+        - What does the declared estate establish about a hospital as a subject of understanding?
+    Perspectives:
+        - lens-observer
+    Lenses:
+        - lens-financial
+        - lens-clinical
+    Evidence Records: 5
+    Evidence Posture: declared
+J-4 Input Artefacts:
+    Input Artefacts:
+        - Class: FA-PERSPECTIVE
+          Identifier: fa-perspective-lrv-ex-lv02-rw4-hosp-o-fin-cli
+          Role: Driving Perspective
+        - Class: FA-LENS
+          Identifier: lens-financial
+          Role: Lens Chain Entry
+        - Class: FA-LENS
+          Identifier: lens-clinical
+          Role: Lens Chain Entry
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-hosp-treatment-diagnosis-outcome-01
+          Role: Descriptor-Declared Evidence
+          Confidence Family: Observed
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-hosp-cost-efficiency-budget-01
+          Role: Descriptor-Declared Evidence
+          Confidence Family: Measured
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-hosp-authority-regulation-review-01
+          Role: Descriptor-Declared Evidence
+          Confidence Family: Professional-Consensus
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-hosp-experience-trust-dignity-01
+          Role: Descriptor-Declared Evidence
+          Confidence Family: Testimonial
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-neutral-posture-01
+          Role: Descriptor-Declared Evidence
+          Confidence Family: Testimonial
+        - Class: Strategy Declaration
+          Identifier: lrv-harness-strategy
+          Role: Strategy Declaration
+    Working Set Digest: eba2f8b7ce2618e070d164bb758210874b95889cd257eb4b606e10d1ede70dcd
+J-5 Perspective:
+    Perspective: fa-perspective-lrv-ex-lv02-rw4-hosp-o-fin-cli
+    Perspective Version: v1
+    Perspective Digest: a751e65113f85a5d20dfda47a5118a2834d7fb78b0597fb87a92b4ad933c9e73
+    Working Set Digest: eba2f8b7ce2618e070d164bb758210874b95889cd257eb4b606e10d1ede70dcd
+    Weighted Evaluation Digest: 1582442d383c8406c58a2a5a56ec3b2c3beda95b65d2b452e224da52b726c295
+J-6 Lens Chain:
+    Flow Type: Serial
+    Status: Completed
+    Lens Digest: 6b573af214998c4bf0163568963211be4363ba8c758b5fb93e8a2bfca1568732
+    Interpretive Eligibility Set Digest: 15f4c46f07418739fbc1f0c34559da61877ff5275694361e25a7425412a4311e
+    Interpretive Synthesis Digest: c85d95400b07cf0213c3f9e3834532e0d92b486014fd99f47ea8a12bc491e71b
+    Lens Stages:
+        - Position: 0
+          Lens: lens-financial
+          Lens Version: v1
+          Participation: Production
+        - Position: 1
+          Lens: lens-clinical
+          Lens Version: v1
+          Participation: Production
+J-7 Reasoning Goal:
+    Aim: What does the declared estate establish about a hospital as a subject of understanding?
+    Reasoning Goal Digest: 14a1bf3dd047d4648128ce5c341b1fed0a5fefb2e5e208d65ff0f9d8a0ea37da
+J-8 Strategy:
+    Strategy: lrv-harness-strategy
+    Strategy Version: v1
+    Understanding Strategy Digest: ba6f2c34bdcaec48b3f5d20aaca499917e5e09e0044fcf422f0333b7e7657fbb
+J-9 Understanding Result:
+    Provider: ollama
+    Provider Version: gemma4:12b
+    Provider Posture: Live single-shot capture-and-pin (LRV S5 real-provider leg; AUTHORITY-ECOS-F-15-LRV-ADDENDUM-05 §3 scoped validation authorisation); separate thinking channel disabled — disclosed reasoning carried by the in-document Reasoning Trace
+    Result Digest: faf2b5cb5f3020344149c4933693f4f956c05a14c6a20bd2cf42583b50812378
+    Event Digest: 98a6fa37e653686c0755d6b5a1640aa17bccfd1c33f86a34f8ac04614deff178
+    Validation Outcome: Valid · 1 findings · 5 evidence references · 4 assertion proposals · 2 relationship proposals · confidence recommendations absent
+    Findings: 1
+    Evidence: 5
+    Proposed Assertions: 4
+    Proposed Relationships: 2
+    Confidence Recommendations: 0
+J-10 Proposal Estate:
+    Proposal Digest: 6022bd4a59b9e9cb85cbe5b1eb0ca0b2686deb0fa1e572a09d1d0006bdce128c
+    Proposals: 4
+J-11 Candidate Estate:
+    Candidate Digest: 85169736ce031c968c64a8a82b179e0aac6f34df57252838d1af314520a67f75
+    Candidates: 4
+J-12 Engram Candidate Estate:
+    Engram Digest: 10358b0fb68c17f990c1cad8200390ce448324e6e76dcb374b70c6d644e0b699
+J-13 Governance Intake:
+    Governance Digest: 91ee8e89f868f706450951f7adc8eba6910bc5b9a8bda105c969d3a453b0e9d3
+    Governance Boundary: 'Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing: no approval, no promotion, no adoption, no assertion, no knowledge status, no governance outcome; the runtime may package, and only governance may decide'
+    Governance Intakes: []
+    Recorded Citations: []
+J-14 Replay Transcript:
+    - Stage: Perspective Execution
+      Original Digest: a751e65113f85a5d20dfda47a5118a2834d7fb78b0597fb87a92b4ad933c9e73
+      Replay Digest: a751e65113f85a5d20dfda47a5118a2834d7fb78b0597fb87a92b4ad933c9e73
+      Replay Result: Reproduced
+    - Stage: Working Set
+      Original Digest: eba2f8b7ce2618e070d164bb758210874b95889cd257eb4b606e10d1ede70dcd
+      Replay Digest: eba2f8b7ce2618e070d164bb758210874b95889cd257eb4b606e10d1ede70dcd
+      Replay Result: Reproduced
+    - Stage: Weighted Evaluation
+      Original Digest: 1582442d383c8406c58a2a5a56ec3b2c3beda95b65d2b452e224da52b726c295
+      Replay Digest: 1582442d383c8406c58a2a5a56ec3b2c3beda95b65d2b452e224da52b726c295
+      Replay Result: Reproduced
+    - Stage: Lens Chain Execution
+      Original Digest: 6b573af214998c4bf0163568963211be4363ba8c758b5fb93e8a2bfca1568732
+      Replay Digest: 6b573af214998c4bf0163568963211be4363ba8c758b5fb93e8a2bfca1568732
+      Replay Result: Reproduced
+    - Stage: Reasoning Goal
+      Original Digest: 14a1bf3dd047d4648128ce5c341b1fed0a5fefb2e5e208d65ff0f9d8a0ea37da
+      Replay Digest: 14a1bf3dd047d4648128ce5c341b1fed0a5fefb2e5e208d65ff0f9d8a0ea37da
+      Replay Result: Reproduced
+    - Stage: Understanding Strategy
+      Original Digest: ba6f2c34bdcaec48b3f5d20aaca499917e5e09e0044fcf422f0333b7e7657fbb
+      Replay Digest: ba6f2c34bdcaec48b3f5d20aaca499917e5e09e0044fcf422f0333b7e7657fbb
+      Replay Result: Reproduced
+    - Stage: Understanding Result
+      Original Digest: faf2b5cb5f3020344149c4933693f4f956c05a14c6a20bd2cf42583b50812378
+      Replay Digest: faf2b5cb5f3020344149c4933693f4f956c05a14c6a20bd2cf42583b50812378
+      Replay Result: Reproduced
+    - Stage: Proposal Estate
+      Original Digest: 6022bd4a59b9e9cb85cbe5b1eb0ca0b2686deb0fa1e572a09d1d0006bdce128c
+      Replay Digest: 6022bd4a59b9e9cb85cbe5b1eb0ca0b2686deb0fa1e572a09d1d0006bdce128c
+      Replay Result: Reproduced
+    - Stage: Candidate Estate
+      Original Digest: 85169736ce031c968c64a8a82b179e0aac6f34df57252838d1af314520a67f75
+      Replay Digest: 85169736ce031c968c64a8a82b179e0aac6f34df57252838d1af314520a67f75
+      Replay Result: Reproduced
+    - Stage: Engram Candidate
+      Original Digest: 10358b0fb68c17f990c1cad8200390ce448324e6e76dcb374b70c6d644e0b699
+      Replay Digest: 10358b0fb68c17f990c1cad8200390ce448324e6e76dcb374b70c6d644e0b699
+      Replay Result: Reproduced
+    - Stage: Governance Handoff
+      Original Digest: 91ee8e89f868f706450951f7adc8eba6910bc5b9a8bda105c969d3a453b0e9d3
+      Replay Digest: 91ee8e89f868f706450951f7adc8eba6910bc5b9a8bda105c969d3a453b0e9d3
+      Replay Result: Reproduced
+J-15 Behaviour Outputs:
+    Behaviour Plane Present: false
+    Behaviour Plane Absence Reason: the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only
+    Behaviour Candidates: []
+    Behaviour Candidate Absence Reason: ""
+Disclosed Optional Stages:
+    - Stage: Understanding Confidence
+      Disposition: Absent
+      Reason: the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)
+    - Stage: Understanding Event Persistence
+      Disposition: Absent
+      Reason: the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)
+    - Stage: Question Coverage
+      Disposition: Present
+      Reason: 'question of record: What does the declared estate establish about a hospital as a subject of understanding?; descriptor declares 1 question(s); declared contradiction posture: contradictions_visible=false'
+    - Stage: Provider Recovery
+      Disposition: Present
+      Reason: 'bounded recovery posture: max 3 attempts, first gate-passing attempt accepted, no semantic retry (POSTURE-REVIEW-01 PR-5; AC-PR-8); attempt 1 (salt EXECUTION-SALT-LV02-2026-12-10, captures tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2-LV02/run-01/realworld/hospital/o-fin-cli/journal-lens-observer-llm-captures): accepted — fidelity Fringe=5 — shape Focused'
+Journal Digest: 7abcbc5bf2db2f6d19c41cc40e65db9f1d966a308b27b5215105de084325606d

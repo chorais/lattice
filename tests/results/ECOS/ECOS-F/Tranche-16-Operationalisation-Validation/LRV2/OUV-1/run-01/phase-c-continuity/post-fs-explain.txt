@@ -1,0 +1,12 @@
+EXPLAIN: fa-assertion://asrt-positive-001
+  step 1: address parsed: OBJECT scheme=fa-assertion designation=absent (local-only, AM-4)
+  step 2: authority consultation refused: seam refused fa-assertion://**: knowledge FROM scheme fa-assertion resolves to no register class
+  terminal outcome: UNRESOLVED — seam refused fa-assertion://**: knowledge FROM scheme fa-assertion resolves to no register class
+  LEGEND — resolution outcomes:
+    INVALID-ADDRESS: the address rendering is not a lattice address
+    AUTHORITY-BOUNDARY: authority consultation refused the class (boundary preserved)
+    NO-AUTHORITY: no authority governs the address's class
+    UNRESOLVED: the address is well-formed but locates nothing in this estate
+    ESTATE-INCONSISTENCY: the estate is internally inconsistent; fail closed
+    VISIBILITY-DENIED: the record exists but the visibility gate withholds content (B-7; nothing is synthesised)
+EXPLAIN: DONE (identity-first procedure; authority consulted before lookup, RG-1; addressability never confers authority, AM-7)

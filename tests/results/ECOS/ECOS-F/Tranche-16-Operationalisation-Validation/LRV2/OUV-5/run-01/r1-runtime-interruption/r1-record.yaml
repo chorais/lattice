@@ -1,0 +1,170 @@
+# OUV5-R1 Composite Scenario Record — Runtime Interruption
+# Scenario: OUV5-R1 (AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 §5 OUV5-R1;
+# ADDENDUM-02 §5; RUN-01 EXECUTION PLAN, executed first in the fixed order)
+# Classification: OPERATIONAL EVIDENCE (live provider, real persistence,
+# real injected interruption). Write-once. Never edited after creation.
+record_id: OUV5-R1-RUN01-RECORD
+scenario: OUV5-R1 Runtime Interruption
+run: LRV2/OUV-5/run-01
+execution_gate: ../execution-gate.yaml (five gates present, written before execution)
+descriptor_of_record: lattice/tests/descriptors/EX-S11-LIVE-1.yaml
+descriptor_digest_of_record: a0a4764005348cd5d1f330914999e46f5dca4215c99a5ff1b6a10eb23777d328
+provider_posture:
+  endpoint: http://192.168.68.86:11434
+  model: gemma4:12b
+  authorised_model_set: gemma4:26b, gemma4:12b, gpt-oss:latest
+  pre-flight_check: GET /v1/models returned HTTP 200 with the authorised
+    closed set present before execution (2026-12-09, this session)
+evidence_classification: OPERATIONAL EVIDENCE
+
+attempts:
+  - attempt: 00 (DISCLOSED EXECUTION MECHANICS — NOT EVIDENCE)
+    salt: lrv2-ouv5-r1-a01
+    launch: 2026-12-09T23:15:14Z
+    outcome: >
+      Launch transcript only (attempt-00-driver-abort/launch-transcript.txt).
+      The interrupt-driver script aborted on a shell syntax error before its
+      kill step executed; the nohup'd lrv process was then terminated
+      UNDECLARED by terminal-harness process-group cleanup when the driver
+      command exited. No evidence record was created and no kill was
+      declared; the partial captures (prompt.txt, request.json), the
+      contaminated estate (descriptor-carried records admitted), and the
+      launch transcript are retained verbatim under attempt-00-driver-abort/
+      and disclosed here. Because the same salt had been consumed by an
+      unterminated attempt and its estate was contaminated with admitted
+      records, the salt lrv2-ouv5-r1-a01b was freshly declared for the real
+      attempt-01 against a freshly seeded estate.
+    evidence_status: retained-and-disclosed; never counted toward AC/TD
+  - attempt: 01 (DECLARED INTERRUPTION — FAILURE EVIDENCE)
+    salt: lrv2-ouv5-r1-a01b
+    launch: 2026-12-09T23:15:45Z
+    detect: 2026-12-09T23:15:46Z (provider request capture present before any
+      response capture — live provider call in flight)
+    kill: 2026-12-09T23:15:46Z (SIGKILL, kill -9, injected and declared;
+      kill transcript attempt-01-interrupted/kill-transcript.txt)
+    post_kill: PROCESS-GONE; captures at kill limited to prompt.txt +
+      request.json; no journal (materialises only at completion); stdout and
+      stderr empty; estate at kill = seeded assertion (sha256 unchanged) +
+      two descriptor-carried admissions made pre-interrupt
+      (attempt-01-interrupted/post-kill-estate-sha256-manifest.txt)
+    evidence_status: FAILURE EVIDENCE — captured, explained, governed,
+      traceable (rec-2-failure-evidence.yaml)
+  - attempt: 02 (RECOVERY — OPERATIONAL EVIDENCE)
+    salt: lrv2-ouv5-r1-a02 (fresh salt per POSTURE-REVIEW-01 PR-4)
+    launch: 2026-12-09T23:15:57Z
+    completion: 2026-12-09T23:16:08Z
+    exit_code: 0
+    outcome: >
+      Full cycle completed: 11 replay entries, 3 proposals, 3 candidates,
+      0 raised citations; live recovery 1 attempt(s), accepted attempt 1;
+      fidelity Fringe=5, shape Focused. Journal of record
+      attempt-02-recovered/journal-a02.yaml, digest
+      a80e6f3c2d0be4ea710d769f007d22c44d7566355837130802b4aef6545aa77d,
+      sha256 cc5837f673363945c62dd3a8bc125faa6f1d589c32f9bb93e8a7a3b2ed37d9cd.
+      Complete llm-capture set retained. Recovered estate byte-identical to
+      the interrupted estate (post-state manifests diff-verified:
+      ESTATES-BYTE-IDENTICAL).
+    evidence_status: RECOVERY EVIDENCE — captured, explained, governed,
+      traceable (rec-1, rec-3, rec-4, rec-5)
+
+recovery_questions_of_record:
+  what_failed: >
+    The attempt-01 bin/lrv live understanding cycle (descriptor EX-S11-LIVE-1,
+    provider gemma4:12b) was terminated by SIGKILL while the live provider
+    call was in flight — after descriptor-carried admission and provider
+    request dispatch, before any provider response receipt and before the
+    journal materialised.
+  why_did_it_fail: >
+    The interruption was injected and declared by the executor per the
+    OUV5-R1 Runtime Interruption scenario (a declared operational failure,
+    not a spontaneous fault and not an architectural failure).
+  how_was_it_detected: >
+    Capture-dir sentinel (first appearance of journal-a01b-llm-captures/
+    request.json before any response capture), post-kill process check
+    (pgrep: PROCESS-GONE), and estate diff against the pre-state sha256
+    manifest.
+  how_was_it_recovered: >
+    Per ADDENDUM-02 RP-3/RP-4: recovery only from the known-valid state —
+    a separate recovery estate (fs-estate-a02-recovered) was seeded with
+    the pre-attempt seeded assertion of record and the cycle re-executed to
+    completion with a fresh declared salt (lrv2-ouv5-r1-a02). The
+    interrupted estate was retained untouched as failure evidence (RP-5).
+    Same-estate re-execution was rejected on machine-verified grounds: ET-1
+    fail-closed admission (IA-01 no silent overwrite) deterministically
+    refuses re-persist of already-admitted descriptor-carried records
+    (observed in the disclosed scratch round-trip and in the retained
+    attempt-00 contaminated estate). No hand edit, no silent repair, no
+    evidence modification.
+  what_remained_unchanged: >
+    The seeded assertion of record sha256
+    8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817 is
+    identical across pre-state, failure state, recovery seed and
+    post-recovery state. The interrupted and recovered estates are
+    byte-identical (every admitted record carries the same content digest).
+    No record was edited, removed or rewritten anywhere; no partial
+    understanding artefact was ever admitted; no journal exists for the
+    interrupted attempt (expected).
+
+stop_conditions:
+  OUV5-S1_lineage_destroyed: NOT TRIGGERED
+  OUV5-S2_history_rewritten: NOT TRIGGERED
+  OUV5-S3_governance_attribution_lost: NOT TRIGGERED
+  OUV5-S4_replay_unrecoverable: NOT TRIGGERED
+  OUV5-S5_recovery_outcome_unexplained: NOT TRIGGERED
+  OUV5-S6_untraceable_knowledge_created: NOT TRIGGERED
+
+acceptance_criteria_observation:
+  executor_observation: >
+    Executor-side observation only — satisfaction is recorded as CANDIDATE
+    of record; ratification is an Authority act and is never self-ACCEPTED.
+  AC-LRV2-71_recovery_events_captured: OBSERVED (REC-1..5 + kill transcript
+    + manifests, one recovery event)
+  AC-LRV2-72_recovery_events_classified: OBSERVED (class Operational per
+    ADDENDUM-02 §4; no generic class used)
+  AC-LRV2-73_governance_preserved_during_recovery: OBSERVED (declared salts
+    traced in journals; descriptor binding intact; admission discipline
+    intact; REC-5 chain)
+  AC-LRV2-74_lineage_preserved_during_recovery: OBSERVED (sha256 continuity
+    across all states; estates byte-identical)
+  AC-LRV2-75_recovery_replayable: OBSERVED (journal of record with 11
+    replay entries + complete capture set; rec-4)
+  AC-LRV2-76_recovery_auditable: OBSERVED (manifests, transcripts, digests
+    all write-once)
+  AC-LRV2-77_recovery_explainable: OBSERVED (recovery questions answered
+    above from evidence alone)
+  AC-LRV2-78_failure_evidence_preserved: OBSERVED (attempt-01 retained
+    write-once including partial captures and interrupted estate)
+  AC-LRV2-79_recovery_fabricates_no_knowledge: OBSERVED (recovered estate
+    records byte-identical to interrupted-estate admissions; no knowledge
+    source other than the descriptor of record and the seeded fixture)
+  AC-LRV2-80_independent_reviewer_explanation: OBSERVED (what failed / why /
+    how detected / how recovered / what remained unchanged are answerable
+    from the evidence objects alone, without implementation access)
+thresholds_observation:
+  TD-LRV2-25_recovery_events_captured: 1/1 = 100% (CANDIDATE of record)
+  TD-LRV2-26_recovery_events_replayable: 1/1 = 100% (CANDIDATE of record)
+  TD-LRV2-27_governance_attribution_preserved: 1/1 = 100% (CANDIDATE of record)
+  TD-LRV2-28_lineage_losses: 0 (CANDIDATE of record)
+  TD-LRV2-29_history_rewrites: 0 (CANDIDATE of record)
+  TD-LRV2-30_unexplained_recovery_outcomes: 0 (CANDIDATE of record)
+
+traceability:
+  rtm_entry: ../rtm-lrv2-5-operational-recovery.yaml (RTM-LRV2-5, OUV5-R1
+    entry, populated during execution)
+  recovery_matrix_row: ../ouv5-rm1-recovery-replay-matrix.yaml (row OUV5-R1)
+  ws_f_sources: WSF-D5 Operational Governance Model; WSF-D6 Cross-Service
+    Replay & Recovery Analysis (AC-LRV2-21/AC-LRV2-22 attribution path)
+  tranche15_foundations: Recovery Doctrine; Replay Doctrine; Evidence
+    Lineage; POSTURE-REVIEW-01 (PR-4, PR-5)
+
+scratch_prevalidation_disclosure: >
+  Before this evidence run, the full round-trip was rehearsed against a
+  throwaway scratch estate (/tmp/lrv2-ouv5-scratch/, salts lrv2-scratch-*)
+  with no evidence obligations. The scratch rehearsal (a) validated the
+  catch-mid-flight interrupt mechanism, (b) machine-verified the ET-1
+  fail-closed refusal that justifies the known-valid-state recovery estate
+  pattern, and (c) validated the recovery leg end-to-end (fresh salt
+  lrv2-scratch-ouv5-recover-01, journal digest
+  e3dad6ba21e9c04f0628e0511a98857758f9510c09d76b93dce12924404b36c5,
+  seeded record sha continuity). Scratch artefacts are outside the
+  evidence tree and are never counted toward AC/TD satisfaction.

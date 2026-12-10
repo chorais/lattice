@@ -1,0 +1,59 @@
+LATTICE: propose
+kind: propose
+request:
+  id: propose-ouv6-001
+provenance:
+  discipline: PROPOSAL-EVAL-AT-USE (ECOS-F:7:2 S-3/S-4)
+  authority: Engines Propose, Governance Decides; Assessment Never Grants (ECOS-F:7 charter D-2/D-7; IA-07 §8.3; IA-08 §7.4)
+  trust: TR-EVAL-AT-USE (ADR-0134 D-4)
+  visibility: VIS-EVAL-AT-ACCESS (ADR-0133 D-3)
+  register_revision: 18
+subject:
+  target_class: FA-ASSERTION
+  identifier: asrt-positive-004
+  realised: true
+transition:
+  field: Fact Status
+  from: Evidenced
+  to: Authorised
+  direction: promotion
+evidence:
+  target_class: FF-EVOLUTION-EVIDENCE
+  identifier: ff-evolution-evidence-ouv6-001
+  realised: true
+trust:
+  discipline: TR-EVAL-AT-USE (ADR-0134 D-4)
+  consumed: true
+  matched: 0
+  evaluations: 0
+  resolved: None
+  ambiguous: false
+visibility:
+  discipline: VIS-EVAL-AT-ACCESS (ADR-0133 D-3)
+  gated: true
+  denied: false
+semantic_violations: 0
+semantic_observations: 3
+governance_proposals: 1
+proposals:
+  - type: STATUS-EVOLUTION-PROPOSAL
+    subject: FA-ASSERTION/asrt-positive-004
+    governance: true
+    inputs:
+      - FA-ASSERTION/asrt-positive-004
+      - FF-EVOLUTION-EVIDENCE/ff-evolution-evidence-ouv6-001
+    basis:
+      - ref: FA-ASSERTION/asrt-positive-004
+        fields:
+          Fact Status: Evidenced
+      - ref: FF-EVOLUTION-EVIDENCE/ff-evolution-evidence-ouv6-001
+        fields:
+          Reason: CorroboratingEvidence
+          Summary: >-
+            New declared evidence asrt-positive-004 entered the long-lived estate during stage 2 of the OUV-6 governed-runtime composite journey and corroborates the subject assertion; the observation rollup ff-evolution-state-ouv6-001 records the aggregated posture. This evidence explains the status-evolution candidate proposed over the subject.
+    detail: B-11 status-evolution proposal observed the stored Fact Status surface of the subject and the realised FF-EVOLUTION-EVIDENCE basis (ECOS-F:7 charter IS-3/IS-4; ECOS-F:7:0 D-3/D-4); the proposed transition is promotion from Evidenced to Authorised with trust resolved None at use. Assessment never grants; the runtime proposes, governance decides (ECOS-F:7 charter D-2/D-7).
+proposal_digest: 8a8af902eadecb88726ccd9511d3cbfbaa17193274b524c56ff75f880c566dfa
+record_ref: FF-EVOLUTION-CANDIDATE/ff-evolution-candidate-ouv6-001
+record_sha256: 789154e429bd2a10e110fa4001f8e8ae3a9fc68844afd2998ff69dd67837d22b
+round_trip_verified: true
+

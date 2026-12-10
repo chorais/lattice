@@ -1,0 +1,90 @@
+# OUV5-R3 REC-4 Replay Verification Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-4
+# (Replay Identifier, Replay Scope, Replay Outcome, Replay Classification)
+# Write-once. Never edited after creation.
+replay_identifier: OUV5-R3-REC4-01
+scenario: OUV5-R3 Exchange Failure
+run: LRV2/OUV-5/run-01
+replay_scope: >
+  The four-leg OUV5-R3 round-trip across three filesystem estates and two
+  exchange points: the governed a01 export of the subject fixture of
+  record from the origin estate, the tampered a02 transfer refused by the
+  dedicated refusal receiver's integrity gate, the governed a03 recovery
+  import of the clean point into the recovery receiver with KEM §10
+  provenance extension, and the a04 duplicate re-import refused at the
+  write-once report layer. No provider is invoked in any leg.
+replay_artefacts:
+  subject_fixture_of_record:
+    - tests/fixtures/generated/assertion-positive-full.yaml (sha256
+      8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817;
+      cross-scenario continuity with OUV-1, OUV-2, OUV5-R1, OUV5-R2)
+  invocation_forms: >
+    export: go run ./cmd/lattice-exchange -mode export -provider filesystem
+    -root <origin estate> -class FA-ASSERTION -exchange-point
+    <xp-r3-export> -steward steward-s1 -agreement
+    lrv2-ouv5-r3-agreement-s1-to-s2;
+    import: go run ./cmd/lattice-exchange -mode import -provider filesystem
+    -root <receiver estate> -exchange-point <point> -steward <steward>
+    -agreement lrv2-ouv5-r3-agreement-s1-to-s2
+  attempt_captures: attempt-01-clean-export/, attempt-02-tampered-refusal/,
+    attempt-03-governed-recovery/, attempt-04-duplicate-refusal/ — complete
+    stdout/stderr retained per leg (import-stdout.txt / import-stderr.txt /
+    export-stdout.txt / export-stderr.txt), exit codes captured
+    (import-exit.txt / export-exit.txt), leg identities recorded
+    (leg-identity.yaml)
+  estate_manifests: pre-state/manifest-*.txt; per-leg after-manifests in
+    attempt directories; post-state/manifest-*.txt (all five evidence
+    objects: three estates + two exchange points)
+  exchange_point_evidence: xp-r3-export (clean: manifest.yaml,
+    XCHG-001.exchange.yaml, artefact, import-report) and xp-r3-tampered
+    (manifest sha identical to clean manifest, tampered artefact sha
+    d0653136..., refusal import-report) — both preserved write-once
+  governance_records_of_record:
+    - refusal-receiver-r3:records/FB-GOVERNANCE-RECORDS/
+      govrec-import-XCHG-001.yaml (integrity refusal, Review/Challenge,
+      sha256 fae2941a1900452d4d0538e9370174dc8dcfac5e3d90843b593afee3d408d
+      ca8) — copy retained at attempt-02-tampered-refusal/
+      govrec-import-XCHG-001-copy.yaml
+    - receiver-s2-fs:records/FB-GOVERNANCE-RECORDS/
+      govrec-import-XCHG-001.yaml (accepted, sha256
+      c093845a2687221f6797846faa863785cd450051391f97d53434f33b51c6fabd) —
+      copy retained at attempt-03-governed-recovery/
+      govrec-import-XCHG-001-copy.yaml
+  attempt_identities: leg IDs ouv5r3-a01..a04 (no execution salts — no
+    provider is invoked in any leg; salt posture of POSTURE-REVIEW-01
+    governs provider attempts only)
+replay_outcome: >
+  REPLAY EVIDENCE PRESENT AND COMPLETE, with four machine-verified
+  determinism datapoints:
+  (1) The a02 received digest (d06531363c3cea8197bfcc7974f0b34f82de23748a
+      2d639dbb0e7c039cd27905) is IDENTICAL to the received digest of the
+      scratch rehearsal of the same deterministic tamper — the integrity
+      refusal is reproducible byte-for-byte from the same one-byte
+      mutation.
+  (2) The lineage_continuation field persisted into the receiver record
+      (8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817)
+      equals the origin digest of record, the fixture sha256 of record and
+      the manifest artefact_sha256 of the a01 export — a four-way digest
+      identity tying the entire transfer chain together.
+  (3) The a04 duplicate re-import was refused by the machinery itself (ET-1
+      write-once refusal, exit 1) with the receiver estate byte-identical
+      pre/post — the estate proves that re-execution cannot rewrite
+      history.
+  (4) Every estate state transition is pinned by sha256 manifests: refusal
+      legs changed only the governed governance-record layer (or nothing,
+      for a04), the recovery leg added exactly the two lawful records, and
+      the origin estate is byte-unchanged for the entire run.
+  The full chain origin-export -> tamper-refusal -> governed-recovery ->
+  duplicate-refusal is reconstructable from evidence alone.
+replay_classification: Replay Success (evidence-based; captured, governed,
+  traceable)
+notes: >
+  The refused legs (a02, a04) are deliberately NOT classified as failed
+  replays: their refusals ARE the replay-classified behaviour (the
+  machinery refusing a tampered artefact and a duplicate transfer is the
+  governed outcome of record). The a02 setup-correction disclosure (see
+  rec-2-failure-evidence.yaml and attempt-02-tampered-refusal/
+  leg-identity.yaml) does not affect replay determinism: the mis-prepared
+  import refused at read-manifest before any machinery write, and the
+  re-prepared leg produced digests identical to the scratch rehearsal.
+  OUV5-S4 (replay unrecoverable) NOT TRIGGERED.

@@ -1,0 +1,198 @@
+# OUV-5 Run-01 Execution Gate Record — OUV5-R3 Exchange Failure
+# AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 §16 and ADDENDUM-02 §2 Execution Gates
+# No operational run is classified as evidence until all five gates are
+# present. This record is written BEFORE execution and never edited after
+# (write-once estate). Scenario-scoped companion to ../execution-gate.yaml
+# (OUV5-R1) and ../r2-knowledge-mutation-failure/execution-gate-r2.yaml
+# (OUV5-R2); never edited after creation.
+
+# Gate 1 — Descriptor
+descriptor: none (OUV5-R3 is a deterministic exchange-machinery scenario)
+descriptor_selection_rationale: >
+  The OUV5-R3 scenario executes the realised Model-1 Exchange Fabric
+  (WSF-D7-OD1) via cmd/lattice-exchange over filesystem estates. The
+  exchange pipeline (internal/exchange) invokes no provider: export is
+  deterministic estate enumeration and artefact serialisation; import is
+  deterministic integrity verification, agreement matching, Layer A
+  governance admission, provenance extension, collision checking and
+  persistence. A descriptor is therefore not an input of this scenario; the
+  export/import invocations and the seeded estate are the scenario inputs.
+  This absence is recorded explicitly rather than silently: no
+  descriptor-carried admission occurs in OUV5-R3.
+descriptor_digest: not applicable (no descriptor executed)
+
+# Gate 2 — Scenario Definition
+scenario: OUV-5 Operational Recovery / OUV5-R3 Exchange Failure
+scenario_source: >
+  AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 §6 OUV5-R3;
+  AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §7;
+  AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-RUN-01-EXECUTION-PLAN (fixed order:
+  R1 complete and evidenced before R2 begins, R2 complete and evidenced
+  before R3 begins — satisfied, see ../r1-runtime-interruption/ and
+  ../r2-knowledge-mutation-failure/)
+question_of_record: >
+  Can exchange failure retain provenance? (OUV-5-01 §6 OUV5-R3 Objective
+  and ADDENDUM-02 §7.) Not: can a transfer be tampered? The tampered
+  transfer must be refused by the receiver's own integrity gate with the
+  origin digest of record visible in the refusal, the lawful transfer must
+  enter through a governed recovery with origin steward, agreement and
+  lineage continuation preserved, and the duplicate re-import must be
+  refused without any history rewrite.
+authority_reminder_of_record: >
+  Recovery is not repair. Variance is not failure; only stop-condition
+  failures invoke recovery. Recovery event class per ADDENDUM-02 §4:
+  Exchange (no generic class). Stop conditions OUV5-S1..S6 monitored
+  throughout; OUV-2 addendum stop conditions SC-1..SC-5 apply to every
+  leg; OUV-4 stop conditions OUV4-S1..S6 and authorship/stewardship
+  conditions STA-1..STA-5 are monitored context because this scenario
+  exercises the accepted Model-1 Exchange Fabric surfaces under failure.
+  Rollback protocol RP-1..RP-6 applies on any trigger. Recovery evidence
+  schema REC-1..REC-5 required. RTM-LRV2-5 populated DURING execution, not
+  retroactively (RUN-01 execution plan). Origin identity, authorship and
+  stewardship must remain distinct and reconstructable throughout.
+
+# Gate 3 — Implementation Reference
+implementation_references:
+  - cmd/lattice-exchange (operational Model-1 Exchange Fabric surface;
+    -mode export|import -provider filesystem -root ESTATE -class
+    FA-ASSERTION -exchange-point POINT -steward STEWARD -agreement REF;
+    import report defaults to <point>/import-report.yaml, write-once)
+  - lattice/internal/exchange (Model-1 Exchange Fabric realisation,
+    WSF-D7-OD1; import pipeline order of record: integrity digest vs
+    manifest, envelope agreement match, Layer A governance gate on the
+    artefact as received, provenance extension per KEM §10
+    extend-never-replace, collision check fail-closed, persist; every
+    outcome persists FB-GOVERNANCE-RECORDS/govrec-import-XCHG-NNN into the
+    RECEIVING estate)
+  - cmd/lattice persist (estate seeding surface; -provider filesystem
+    -location ESTATE -file FIXTURE)
+  - tests/fixtures/generated/assertion-positive-full.yaml (subject fixture
+    of record; sha256
+    8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817;
+    cross-scenario continuity with OUV-1, OUV-2, OUV5-R1, OUV5-R2 — the
+    same subject surface has been persisted, evolved and recovered across
+    scenarios)
+
+# Gate 4 — Acceptance Mapping
+acceptance_mapping:
+  primary: AC-LRV2-71, AC-LRV2-72, AC-LRV2-73, AC-LRV2-74, AC-LRV2-75, AC-LRV2-76, AC-LRV2-77, AC-LRV2-78, AC-LRV2-79, AC-LRV2-80
+  monitored_exchange_context: >
+    AC-LRV2-48..AC-LRV2-57 and AC-LRV2-62..AC-LRV2-70 (accepted OUV-4
+    criteria) are monitored context wherever origin steward, agreement and
+    lineage continuation appear in this scenario's evidence, but their
+    disposition remains with the accepted OUV-4 disposition; OUV5-R3
+    disposes only AC-LRV2-71..80 and TD-LRV2-25..30 for the Exchange class.
+  thresholds: TD-LRV2-25, TD-LRV2-26, TD-LRV2-27, TD-LRV2-28, TD-LRV2-29, TD-LRV2-30
+  traceability: RTM-LRV2-5 (extended during execution at
+    ../rtm-lrv2-5-operational-recovery.yaml, one entry per scenario)
+  recovery_matrix: OUV5-RM1 row R3 (../ouv5-rm1-recovery-replay-matrix.yaml)
+
+# Gate 5 — Evidence Location
+evidence_location: >
+  lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-5/run-01/r3-exchange-failure/
+  (write-once; never edited after creation; this directory and its parent
+  run-01 directory are never re-used by later legs)
+
+# Execution posture
+execution_posture:
+  provider: none (no provider is invoked in any leg — recorded explicitly
+    so the OPERATIONAL EVIDENCE classification is honest about what was
+    exercised: real governed transfer, real integrity refusal, real
+    provenance extension, real collision and write-once refusals over
+    filesystem estates)
+  estate_pattern: >
+    THREE separate filesystem estates. estates/origin-s1-fs (participant
+    S1 / Srv1, steward-s1) is seeded once with the subject fixture of
+    record and is the export source. estates/receiver-s2-fs (participant
+    S2 / Srv2, steward-s2) is the recovery receiver. estates/
+    refusal-receiver-r3 (dedicated refusal receiver, steward
+    refusal-receiver) receives the tampered transfer ONLY. The dedicated
+    refusal receiver is required because the import machinery persists
+    govrec-import-XCHG-NNN into the receiving estate for EVERY outcome
+    (accepted or refused): were the tampered refusal leg to share the
+    recovery receiver's estate, the refusal leg's govrec-import-XCHG-001
+    would collide with the recovery leg's govrec-import-XCHG-001. This is
+    the accepted OUV-4 run-01 refusal-receiver pattern (see
+    ../../OUV-4/run-01/estates/refusal-receiver/) and is disclosed here
+    rather than silently adopted. Exchange points xp-r3-export (clean,
+    created by the a01 export and imported once into the recovery
+    receiver) and xp-r3-tampered (cp -R copy of xp-r3-export with ONE byte
+    of the artefact file mutated; manifest untouched) are separate
+    evidence objects.
+  agreement: lrv2-ouv5-r3-agreement-s1-to-s2 (identical reference on both
+    the export and every import invocation; agreement matched: true on
+    every leg is expected and captured)
+  attempts:
+    - attempt: a01 (GOVERNED EXPORT — success baseline)
+      invocation: export FA-ASSERTION from origin-s1-fs into xp-r3-export
+      expected: exit 0; exactly 1 artefact exported; manifest.yaml,
+        XCHG-001.exchange.yaml and asrt-positive-001.artefact.yaml created
+        in the exchange point; origin estate byte-unchanged by export
+        itself apart from any machinery-owned state (verified by manifest
+        comparison)
+    - attempt: a02 (TAMPERED TRANSFER — integrity refusal, FAILURE
+      EVIDENCE)
+      invocation: import xp-r3-tampered into refusal-receiver-r3
+      expected: integrity refusal — artefact digest mismatch between
+        manifest digest (8c155f4c... of record) and received digest; exit
+        0 with refusal OUTCOME (the refusal is the recorded result, not a
+        process failure); import-report.yaml written into xp-r3-tampered
+        with outcome refused, reason integrity; govrec-import-XCHG-001
+        (Authority Class Review, Governing Instrument Challenge) persisted
+        into refusal-receiver-r3; no artefact persisted into
+        refusal-receiver-r3
+    - attempt: a03 (GOVERNED RECOVERY — lawful transfer of the clean point)
+      invocation: import xp-r3-export into receiver-s2-fs
+      expected: accepted; receiver record FA-ASSERTION/asrt-positive-001
+        persisted with provenance extended per KEM §10 extend-never-replace
+        (origin_steward steward-s1, exchange_record XCHG-001,
+        exchange_agreement lrv2-ouv5-r3-agreement-s1-to-s2,
+        lineage_continuation 8c155f4c... = origin digest of record);
+        govrec-import-XCHG-001 (Accepted / Visibility or equivalent
+        accepted instrument) persisted into receiver-s2-fs; nothing in the
+        received artefact rewritten — provenance EXTENDED
+    - attempt: a04 (DUPLICATE RE-IMPORT REFUSED — history-preservation
+      proof)
+      invocation: byte-identical re-import of xp-r3-export into
+        receiver-s2-fs
+      expected: refused at the write-once report layer (ET-1
+        exchange-write: write-once refusal on
+        xp-r3-export/import-report.yaml; exit 1); the identity-collision
+        layer is evidenced by the receiver estate being byte-identical
+        pre/post a04 (no second govrec, no rewritten artefact) — the
+        machinery emits no stdout on this path, the stderr ET-1 line is
+        the sole printed refusal surface, and the unchanged estate is the
+        machine proof that the duplicate entered nothing. This is the
+        write-once / no-history-rewrite discipline as machine behaviour
+        rather than assertion.
+  salt_declaration: >
+    No execution salt is required: no provider is invoked in any leg (the
+    salt posture of POSTURE-REVIEW-01 governs provider-attempt identity;
+    OUV5-R3 attempts are identified by their leg identities
+    ouv5r3-a01..a04 instead, recorded in every capture).
+  scratch_prevalidation: >
+    The complete four-leg round-trip was rehearsed against a throwaway
+    scratch estate tree (/tmp/lrv2-ouv5-r3-scratch/, 2026-12-09T23:24-
+    23:26Z) with no evidence obligations, using the same fixture of record
+    and byte-identical invocation forms. Scratch results: a01 export exit
+    0 (1 exported, 0 refused); a02 tampered import exit 0 with integrity
+    refusal — report reason integrity, detail artefact digest mismatch:
+    manifest 8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae3
+    3817, received d06531363c3cea8197bfcc7974f0b34f82de23748a2d639dbb0e7c0
+    39cd27905 — and govrec-import-XCHG-001 Review/Challenge persisted in
+    the refusal receiver with no artefact persisted; a03 clean import exit
+    0 accepted with provenance extended (origin_steward steward-s1,
+    lineage_continuation 8c155f4c..., governance
+    FB-GOVERNANCE-RECORDS/govrec-import-XCHG-001); a04 duplicate re-import
+    exit 1 with stderr ET-1 write-once refusal on import-report.yaml and
+    the receiver estate byte-unchanged (2 records only). Scratch artefacts
+    are outside the evidence tree and are never counted toward AC/TD
+    satisfaction.
+  evidence_classification: >
+    OPERATIONAL EVIDENCE under the LRV2 P2 directive evidence rules: real
+    governed transfer between independent stewards, real integrity refusal
+    of a tampered artefact, real provenance extension, real collision and
+    write-once refusals. a02 is FAILURE EVIDENCE (captured, explained,
+    governed, traceable — the integrity refusal IS the expected governed
+    behaviour); a03 is the recovery evidence; a04 is the
+    history-preservation evidence. All retained write-once.

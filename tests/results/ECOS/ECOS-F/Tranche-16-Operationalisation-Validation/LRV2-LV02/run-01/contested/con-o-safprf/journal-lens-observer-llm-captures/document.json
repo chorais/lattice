@@ -1,0 +1,135 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Preservation-majority record: the contested priority declares that historic state is retained - the archive snapshot and retention of every version keep continuity; nothing is superseded while the retention decision stands.",
+      "reference": {
+        "identifier": "asrt-lrv-pres-retain-everything-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Evolution-majority record: the competing priority declares that knowledge evolves - revision and supersession move the record forward; each version transition records what changed and why.",
+      "reference": {
+        "identifier": "asrt-lrv-evo-supersede-forward-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Contested record: the retention decision requires the archive to hold every snapshot, while the evolution decision requires revision and supersession to move the record forward - the record carries both competing priorities without reconciling them.",
+      "reference": {
+        "identifier": "asrt-lrv-presvs-evo-contested-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Contested tie record: the record is subject to a continuity review and to an evolution event; each family declares exactly one vocabulary stem against it.",
+      "reference": {
+        "identifier": "asrt-lrv-presvs-evo-tie-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "Safety-majority record: the contested priority declares protection first - the declared hazard is contained by precaution, and the safe margin is never traded away.",
+      "reference": {
+        "identifier": "asrt-lrv-saf-protect-first-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 5,
+      "quote": "Performance-majority record: the competing priority declares that the runtime is optimised - throughput and capacity are maximised, latency is reduced and efficiency governs the operational path.",
+      "reference": {
+        "identifier": "asrt-lrv-perf-optimise-runtime-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 6,
+      "quote": "Contested record: the protection decision requires precaution and containment around the declared hazard, while the optimisation decision requires throughput and efficiency at capacity - the record carries both competing priorities without reconciling them.",
+      "reference": {
+        "identifier": "asrt-lrv-safvs-prf-contested-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 7,
+      "quote": "Contested tie record: the record is subject to a protection margin and to a capacity measure; each family declares exactly one vocabulary stem against it.",
+      "reference": {
+        "identifier": "asrt-lrv-safvs-prf-tie-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 8,
+      "quote": "Reference record: this record declares no special classification; it exists so that the declared posture of every lens toward an unmatched item remains visible rather than silent.",
+      "reference": {
+        "identifier": "asrt-lrv-neutral-con-01",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation was conducted from the lens-observer perspective, which prioritizes the preservation of the record's inherent contradictions over any reconciliation. The estate establishes a dual-priority structure where preservation/evolution and safety/performance are held in simultaneous tension. No reconciliation was performed because the lens-observer perspective treats divergence as the primary data point. The absence of a single 'winning' priority is the intended finding of the estate.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        2,
+        6
+      ],
+      "ordinal": 0,
+      "statement": "The estate contains records that explicitly carry competing priorities without reconciliation."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        2,
+        6
+      ],
+      "ordinal": 0,
+      "statement": "The record maintains a state of unresolved tension between preservation and evolution.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        4,
+        6
+      ],
+      "ordinal": 1,
+      "statement": "The record maintains a state of unresolved tension between safety protection and performance optimization.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 2,
+      "ordinal": 0,
+      "statement": "The preservation priority is held in tension with the evolution priority.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    },
+    {
+      "object_evidence_ordinal": 6,
+      "ordinal": 1,
+      "statement": "The safety priority is held in tension with the performance priority.",
+      "subject_evidence_ordinal": 4,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary tension between preservation and evolution in the first set of records.",
+    "Identify the primary tension between safety and performance in the second set of records.",
+    "Observe that the records explicitly state these priorities are carried without reconciliation.",
+    "Apply the lens-observer perspective to treat these tensions as the primary state of the estate.",
+    "Conclude that the estate establishes a multi-priority framework where no single priority supersedes the others."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The declared estate establishes a framework of unresolved competing priorities. It demonstrates that the record simultaneously upholds preservation-majority and evolution-majority requirements, as well as safety-majority and performance-majority requirements. Rather than resolving these conflicts, the estate preserves the divergence, establishing that the record's state is defined by the coexistence of these opposing lenses."
+}

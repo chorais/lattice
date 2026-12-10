@@ -1,0 +1,15 @@
+importing_steward: refusal-receiver
+exchange_point: tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-5/run-01/r3-exchange-failure/exchange-points/xp-r3-tampered
+origin_steward: steward-s1
+agreement_reference: lrv2-ouv5-r3-agreement-s1-to-s2
+agreement_matched: true
+register_revision: 18
+completed_at: "2026-12-09T23:26:15Z"
+entries:
+    - record: XCHG-001
+      artefact_class: FA-ASSERTION
+      artefact_id: asrt-positive-001
+      outcome: refused
+      reason: integrity
+      detail: 'artefact digest mismatch: manifest 8c155f4c7f592a9e0a3a06608e72ca592fc86059a773d2dec1985b876ae33817, received d06531363c3cea8197bfcc7974f0b34f82de23748a2d639dbb0e7c039cd27905'
+      governance_record: FB-GOVERNANCE-RECORDS/govrec-import-XCHG-001

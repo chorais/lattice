@@ -1,0 +1,39 @@
+revision: 18
+type: FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS
+object:
+  Id: fd-re-evaluation-trigger-det-001
+  Record Class: Trigger Event
+  Trigger Class: Governance Initiation
+  Reassessed Units:
+    - target_class: FA-ASSERTION
+      identifier: asrt-det-001
+  Review Passes Executed: []
+  Outcome Class: Governance Review
+  Produced State: {}
+  Provenance:
+    discipline: RE-EVALUATION-TRIGGER (ECOS-F:7:3 S-4/S-5)
+    authority: Engines Propose, Governance Decides; Assessment Never Grants (ECOS-F:7 charter D-2/D-7; IA-07 §8.3; IA-08 §7.4)
+    trust: TR-EVAL-AT-USE (ADR-0134 D-4)
+    visibility: VIS-EVAL-AT-ACCESS (ADR-0133 D-3)
+    register_revision: 18
+    trigger: Governance Initiation
+    candidate: FF-EVOLUTION-CANDIDATE/ff-evolution-candidate-det-001
+    subject: FA-ASSERTION/asrt-det-001
+    evidence: FF-EVOLUTION-EVIDENCE/ff-evolution-evidence-det-001
+    status_field: Fact Status
+    status_stored: Evidenced
+    status_proposed: Authorised
+    status_direction: promotion
+    determination_refs:
+      - FB-GOVERNANCE-RECORDS/fb-governance-records-det-001
+      - FB-GOVERNANCE-RECORDS/fb-governance-records-det-r001
+    determination_decisions:
+      - accepted
+      - accepted
+    assessment_surface: B-11 evolution assessment (ECOS-F:7:1)
+    assessment_digest: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    assessment_proposals: 0
+    assessment_trust_resolved: None
+    re_evaluation_executed: false
+  Recorded At: "2026-01-03T00:00:00Z"
+  Metadata: {}

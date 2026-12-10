@@ -1,0 +1,102 @@
+# OUV5-R3 REC-5 Governance Recovery Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-5
+# (Governance Event, Recovery Decision, Steward, Authority Reference)
+# Write-once. Never edited after creation.
+governance_recovery_identifier: OUV5-R3-REC5-01
+scenario: OUV5-R3 Exchange Failure
+run: LRV2/OUV-5/run-01
+governance_events:
+  - event: GE-3.1 Tampered-Transfer Governance Refusal
+    location: estates/refusal-receiver-r3/records/FB-GOVERNANCE-RECORDS/
+      govrec-import-XCHG-001.yaml (sha256
+      fae2941a1900452d4d0538e9370174dc8dcfac5e3d90843b593afee3d408dca8)
+    governance_act:
+      artefact: FA-ASSERTION/asrt-positive-001 (as received — tampered,
+        digest d0653136...)
+      decision: refused
+      exchange_record: XCHG-001
+      refusal_reason: integrity
+      note: LRV2 Model-1 exchange admission refused for
+        FA-ASSERTION/asrt-positive-001 via exchange record XCHG-001:
+        reason integrity
+    authority_class: Review
+    governing_instrument: Challenge
+    attribution: participant exchange-import, steward refusal-receiver
+    audit_tier: Basic Audit
+    act_recorded_at: 2026-12-09T23:26:15Z
+    independent_report_surface: xp-r3-tampered/import-report.yaml
+      (write-once; outcome refused, reason integrity, full digest-mismatch
+      detail, agreement matched: true)
+  - event: GE-3.2 Governed-Recovery Admission Acceptance
+    location: estates/receiver-s2-fs/records/FB-GOVERNANCE-RECORDS/
+      govrec-import-XCHG-001.yaml (sha256
+      c093845a2687221f6797846faa863785cd450051391f97d53434f33b51c6fabd)
+    governance_act:
+      artefact: FA-ASSERTION/asrt-positive-001 (as received — clean,
+        lineage continuation 8c155f4c...)
+      decision: accepted
+      exchange_record: XCHG-001
+    authority_class_and_instrument: recorded in the governance record copy
+      retained at attempt-03-governed-recovery/govrec-import-XCHG-001-copy.yaml
+    attribution: participant exchange-import, steward steward-s2
+    act_recorded_at: 2026-12-09T23:26:18Z
+    independent_report_surface: xp-r3-export/import-report.yaml
+      (write-once; outcome accepted, lineage_continuation 8c155f4c...,
+      persisted_ref FA-ASSERTION/asrt-positive-001, governance_record
+      FB-GOVERNANCE-RECORDS/govrec-import-XCHG-001)
+  - event: GE-3.3 Duplicate Re-Import Write-Once Refusal
+    surface: stderr ET-1 exchange-write refusal on
+      xp-r3-export/import-report.yaml (exit 1); no governance record
+      written (the collision layer is machine-proven by the receiver
+      estate being byte-identical pre/post — attempt-04-duplicate-refusal/
+      receiver-unchanged-proof.txt)
+    classification: history-preservation refusal (IA-01 no silent
+      overwrite posture as machine behaviour)
+recovery_decision: >
+  RECOVERED through the lawful governed path only (ADDENDUM-02 §6 RP-4):
+  after the tampered transfer was refused and its refusal governed, the
+  recovery action was the import of the UNTAMPERED exchange point through
+  the same governed import surface — integrity check, agreement match,
+  Layer A governance admission, KEM §10 extend-never-replace provenance
+  extension, fail-closed collision check, persistence. No hand edit, no
+  silent repair, no evidence modification. Both sides preserved (RP-5):
+  the tampered point and the refusal governance record remain write-once
+  evidence alongside the clean point and the acceptance governance record.
+steward:
+  origin_steward: steward-s1 (participant S1 / Srv1 — authorship preserved
+    in the receiver record as origin_steward)
+  receiving_steward_recovery: steward-s2 (participant S2 / Srv2 —
+    stewardship of the accepted artefact)
+  refusal_receiving_steward: refusal-receiver (dedicated refusal receiver
+    estate — stewardship of the refusal governance record only)
+  authorship_stewardship_distinction: >
+    PRESERVED: origin_steward steward-s1 is recorded inside the receiver's
+    accepted artefact (authorship survived transfer without becoming
+    ownership), while steward steward-s2 appears in the import report and
+    governance record as the receiving steward (stewardship survived
+    transfer without becoming authorship). The dedicated refusal receiver
+    holds only its own refusal governance record — no artefact, hence no
+    stewardship transfer occurred on the tampered branch.
+authority_reference: >
+  AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 (§3 Recovery is not repair; §6 OUV5-R3;
+  §9 AC-LRV2-71..80; §10 TD-LRV2-25..30);
+  AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 (§3 REC-5 schema; §4
+  recovery event class Exchange; §7 OUV5-R3 objective; §12 stop conditions;
+  §13 recovery protocol RP-1..RP-6);
+  AUTHORITY-ECOS-F-16-LRV2-OUV-4-01-DISPOSITION-01 (accepted Model-1
+  Exchange Fabric operational posture: governance-gated exchange,
+  provenance preservation, steward attribution);
+  AUTHORITY-ECOS-F-16-LRV2-COMMISSION-01-ADDENDUM-01 (evidence rules:
+  failure evidence acceptable if captured, explained, governed, traceable);
+  WSF-D7-OD1 (Model-1 Exchange Fabric implementation authority);
+  register authority revision 18.
+governance_continuity_determination: >
+  Governance remained visible at every transition of this scenario: the
+  refusal was governed (Review/Challenge persisted into the receiving
+  estate), the recovery admission was governed (accepted instrument
+  persisted into the receiving estate), the duplicate was refused by the
+  write-once discipline with no unrecorded state change, and no exchange
+  outcome lacks a persisted governance surface. OUV5-S3 (governance
+  attribution lost) NOT TRIGGERED. TD-LRV2-27 posture: 3/3 recovery-class
+  events to date (R1 Runtime, R2 Knowledge, R3 Exchange) carry governance
+  attribution.

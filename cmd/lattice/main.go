@@ -68,6 +68,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return persistCommand(args[1:], stdout, stderr)
 	case "provider":
 		return providerCommand(args[1:], stdout, stderr)
+	case "understand":
+		return runUnderstand(args[1:], stdout, stderr)
 	case "assertion", "perspective", "lens", "engram":
 		return lifecycleCommand(args[0], args[1:], stdout, stderr)
 	case "discover":
@@ -354,6 +356,7 @@ usage:
   lattice address    -provider P -location L OPERATION                          (addressing surface, ECOS-F:14:2)
   lattice node       -provider P -location L OPERATION                          (node-test surface, ECOS-F:14:2)
   lattice persist    -provider P -location L [-payload TEXT | -file PATH]
+  lattice understand -location L -perspective ID -question Q -evidence IDS -confidence VALUES [-lenses IDS]   (understanding execution surface, RL1-O1)
   lattice provider   list|use|show|verify [...]                                      (provider configuration estate, ECOS-F:14:3)
   lattice assertion|perspective|lens|engram create|show|query|list|update|retire|verify|export|import [...]   (object lifecycle, ECOS-F:14:3)
   lattice export     <scheme://id> --out PATH                                        (top-level export, ADDENDUM-05)

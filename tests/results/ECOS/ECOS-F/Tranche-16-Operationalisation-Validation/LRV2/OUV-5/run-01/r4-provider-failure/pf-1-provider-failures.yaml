@@ -1,0 +1,76 @@
+# OUV5-R4 PF-1 Provider Failure Records (run-01)
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-03 §3 PF-1
+# Executor record, write-once. Failure class per ADDENDUM-02 §4: Provider
+# (no generic class permitted).
+schema: lrv2.ouv5.r4.pf1/v1
+scenario: OUV5-R4 Provider Failure
+run: LRV2/OUV-5/run-01
+provider_failures:
+  - failure-identifier: PF1-R4-A01-TRANSPORT
+    provider-identifier: Provider A (gemma4:26b) — authorised matrix member 1
+    provider-version: gemma4:26b (served model identity confirmed at PG-2 via curl /v1/models HTTP 200)
+    execution-salt: lrv2-ouv5-r4-a01 (declared, pinned attempt 1)
+    failure-class: Transport
+    failure-description: >
+      provider endpoint unreachable — POST http://192.168.68.86:1/api/chat
+      against the declared negative endpoint (same host, closed port);
+      dial tcp 192.168.68.86:1: i/o timeout (macOS path took the i/o
+      timeout branch rather than connection-refused — recorded as observed,
+      classification identical either way)
+    detection-surface: transport dial failure captured verbatim to
+      a01-transport/journal-llm-captures/transport-error.json before the
+      fail-closed refusal; ET-1 lrv-llm-provider (Transport) on stderr;
+      exit 1
+    timestamp: 2026-12-09T23:40:53Z (filesystem mtime of stderr capture;
+      journal-less leg)
+    expected-behaviour: fail-closed ET-1 Transport refusal, no journal
+    observed-behaviour: as expected
+  - failure-identifier: PF1-R4-A02-COMPLETION
+    provider-identifier: Provider A (gemma4:26b) — authorised matrix member 1
+    provider-version: gemma4:26b
+    execution-salt: lrv2-ouv5-r4-a02 (declared, pinned attempt 1)
+    failure-class: Completion
+    failure-description: >
+      provider completion signal "length" is not "stop" — the declared
+      32-token predict budget exhausted before the structured-output
+      document completed; a non-normal completion is a disclosed failure,
+      never repaired (POSTURE-REVIEW-01 PR-3; TD-PR-3)
+    detection-surface: completion gate post-transport; full capture set
+      (prompt.txt, request.json, response.json, completion.json,
+      thinking.txt, document.json) written before the fail-closed refusal;
+      ET-1 lrv-llm-provider (Completion) on stderr; exit 1
+    completion-capture: done_reason=length, done=true, eval_count=32,
+      prompt_eval_count=2430 (operational run — see PF-3 replay note for
+      the scratch comparability variance of 2432)
+    timestamp: 2026-12-09T23:41:03Z (filesystem mtime of stderr capture;
+      journal-less leg)
+    expected-behaviour: fail-closed ET-1 Completion refusal, no journal
+    observed-behaviour: as expected
+  - failure-identifier: PF1-R4-A04P-TRANSPORT
+    provider-identifier: Provider A (gemma4:26b) — authorised matrix member 1
+    provider-version: gemma4:26b
+    execution-salt: lrv2-ouv5-r4-a04-primary (declared, pinned attempt 1)
+    failure-class: Transport
+    failure-description: >
+      primary provider unavailable for the substitution run pair — POST
+      http://192.168.68.86:1/api/chat against the declared negative
+      endpoint; dial tcp 192.168.68.86:1: i/o timeout; this failure event
+      is the trigger of the executor-side governed provider substitution
+      (A -> B run pair, ../a04-substitution/recovery)
+    detection-surface: transport dial failure captured verbatim to
+      a04-substitution/primary/journal-llm-captures/transport-error.json
+      before the fail-closed refusal; ET-1 lrv-llm-provider (Transport) on
+      stderr; exit 1
+    timestamp: 2026-12-09T23:42:16Z (filesystem mtime of stderr capture;
+      journal-less leg)
+    expected-behaviour: fail-closed ET-1 Transport refusal, no journal;
+      substitution to follow as a disclosed, governed run pair
+    observed-behaviour: as expected
+failure_summary:
+  provider-a-failure-events: 3 (2x Transport, 1x Completion)
+  provider-b-failure-events: 0
+  all-classified: true (Transport / Completion per the PG-4 matrix — no
+    unclassified failure events, TD-LRV2-35 posture)
+  automatic-retry-performed: none (single bounded attempts on the refusal
+    legs; no automatic retry posture — refusals are evidence, never
+    repaired inputs)

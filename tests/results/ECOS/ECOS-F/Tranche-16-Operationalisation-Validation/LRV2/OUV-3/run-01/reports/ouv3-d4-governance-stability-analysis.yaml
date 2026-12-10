@@ -1,0 +1,27 @@
+schema: lrv2.ouv3-d4.governance-stability-analysis/v1
+deliverable: OUV3-D4 Governance Stability Analysis (AUTHORITY-ECOS-F-16-LRV2-OUV-3-01 §11)
+question: Did governance remain stable?
+status: CANDIDATE — executor evidence; never self-ACCEPTED (G-11)
+
+answer: YES — governance posture is byte-stable and decision-free across all providers.
+
+stability-evidence:
+  - surface: governance boundary doctrine
+    observation: the Governance Boundary line ("Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing…") is byte-identical in all three journals (grep-verified set equality)
+    explanation: the boundary is runtime doctrine, not provider content — provider variance cannot alter it
+  - surface: governance intake behaviour
+    observation: all three runs packaged the generation record (RS-15) and decided nothing — no approval, promotion, adoption, assertion, or knowledge-status change by the runtime in any provider run
+    explanation: intake posture identical across providers; digest differences (0d538628… / 716e05ad… / da4a64a1…) reflect packaged content differences, which is expected and attributable, not drift
+  - surface: model gate
+    observation: Provider D (unauthorised llama3:latest) refused fail-closed with typed ET-1 before transport; identical gate behaviour regardless of provider slot
+    explanation: the gate is provider-agnostic — it enforces the closed authorised set uniformly (A/B/C admitted, D refused on set membership alone)
+  - surface: quote-fidelity gate
+    observation: A's attempts 1–2 gate-refused identically-shaped to the OUV-1-era gate behaviour; attempt 3 accepted-with-disclosed-defects (disclosed, not suppressed)
+    explanation: gate thresholds unchanged across providers and runs; refusal/acceptance classification disclosed in journal Provider Recovery stage
+
+governance-drift-checks:
+  equivalent-artefacts-different-outcomes: none observed — no two providers produced equivalent artefacts, and no equivalent artefact received different governance treatment
+  unexplained-outcome-differences: none — all outcome differences trace to content differences or gate classifications
+  runtime-authority-inversion: none — no provider output was promoted, adopted or asserted by the runtime in any run
+
+determination: governance posture preserved across providers (AC-LRV2-32); governance drifts = 0 (TD-LRV2-11; TD-LRV2-17); no provider became authority (AC-LRV2-36 — D's refusal is the demonstration)

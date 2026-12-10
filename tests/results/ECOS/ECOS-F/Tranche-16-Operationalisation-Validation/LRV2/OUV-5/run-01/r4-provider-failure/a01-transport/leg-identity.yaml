@@ -1,0 +1,32 @@
+# OUV5-R4 leg identity — a01-transport (OUV5-R4A Transport Failure)
+# Executor record, write-once. Companion to execution-gate-r4.yaml leg plan.
+schema: lrv2.ouv5.r4.leg-identity/v1
+scenario: OUV5-R4 Provider Failure
+leg: a01-transport
+sub-scenario: OUV5-R4A Transport Failure
+timestamp_utc: 2026-12-09T23:40:53Z
+timestamp-source: >
+  filesystem mtime of the stderr refusal capture; journal-less leg (ET-1
+  refusal on all attempts — fail-closed, no journal written by design)
+provider-identity:
+  provider: Provider A (gemma4:26b)
+  model: gemma4:26b
+  endpoint: http://192.168.68.86:1 (declared negative endpoint of record)
+  endpoint-of-record-reachable-at-gate: http://192.168.68.86:11434 (PG-2)
+salt: lrv2-ouv5-r4-a01 (declared, pinned attempt 1; PR-4)
+max-attempts: 1
+invocation: >
+  bin/lrv -root <leg>/fs-estate -journal-out <leg>/journal.yaml
+  -descriptor tests/descriptors/EX-S11-LIVE-1.yaml -provider llm
+  -llm-endpoint http://192.168.68.86:1 -llm-model gemma4:26b
+  -llm-num-ctx 16384 -llm-num-predict 8192
+  -llm-salt lrv2-ouv5-r4-a01 -llm-max-attempts 1
+exit-code: 1
+outcome-class: Transport (FAILURE EVIDENCE)
+refusal-of-record: >
+  ET-1 lrv-llm-provider (Transport): provider endpoint unreachable: Post
+  "http://192.168.68.86:1/api/chat": dial tcp 192.168.68.86:1: i/o timeout
+journal-written: false (provider refusal on all attempts — fail-closed;
+  stderr is the sole printed refusal surface)
+captures: [prompt.txt, request.json, transport-error.json]
+recovery-performed: none (single bounded attempt; refusal is the evidence)

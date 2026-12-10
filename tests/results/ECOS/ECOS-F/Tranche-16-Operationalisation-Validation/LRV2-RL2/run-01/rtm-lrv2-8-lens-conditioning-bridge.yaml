@@ -1,0 +1,63 @@
+# RTM-LRV2-8 Lens Conditioning Bridge — materialisation ledger (run-01)
+# Commission: AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-02 §7 (Traceability
+# Requirements): "Every conditioning effect shall trace Lens → Conditioning →
+# Understanding → Proposal → Candidate → Governance and be reflected in RTM,
+# CEM, LRV2-D9."
+# Materialisation approach: follows the RTM-LRV2-5/RTM-LRV2-7 precedent
+# (session-log §31/§39) — a NEW append-only write-once file; the
+# authority-accepted master lineage estate
+# lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/
+# LRV2/rtm-lrv2-operational-lineage.yaml and RTM-LRV2-1..7 are NOT touched.
+# A pointer row is added to LRV2-D9 at crosswalk-update time (chorais
+# .fugue/work/tranche-candidates/ECOS-F-16/LRV2/LRV2-D9-operational-realisation-crosswalk.md,
+# Row 6).
+# Written DURING RL-2 execution at the RL2-P5 acceptance-assessment phase
+# (not retroactively). Executor observations are CANDIDATE of record pending
+# Authority ratification; never self-ACCEPTED.
+entries:
+  - id: RTM-LRV2-8
+    scenario: RL-2 Lens Conditioning Bridge (fixed execution order RL2-P1..P5 per ADDENDUM-01 §2 — P1 conditioning boundary review complete; P2 conditioning realisation complete; P3 deterministic differential DV-1..DV-5 complete; P4 live LLM validation LLV-1..LLV-5 complete; P5 acceptance assessment this filing)
+    source: AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-02 (§3 Scope; §5 Design Constraint — lens behaviour not solely inside cmd/lrv; §6 Conditioning Requirements — Vocabulary Influence · Concept Weighting · Reasoning Emphasis · Domain Salience · Explanation Emphasis; §7 Traceability; §11 Architecture Protection); AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-02-ADDENDUM-01 (§2 fixed execution order RL2-P1..P5; §3 checklist RL2-X1..X5; §4 deterministic validation set DV-1..DV-5; §5 live LLM validation programme LLV-1..LLV-5; §7 AC-RL2-1..11; §8 TD-RL2-1..5); AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-01-DISPOSITION-01 (RL-1 COMPLETE · ACCEPTED — RL-2 authorised to proceed)
+    tranche15-foundations: Lens Chain + Interpretive Eligibility Set (RS-5/RS-6, CEM-D1 B4); Perspective Conditioning (PC-02 — lens analogue realised here); Replay Doctrine (all replay entries Original==Replay — 55/55 deterministic + 253/253 live); Governance Doctrine (RS-15 Provider≠Authority boundary of record, 0 intakes, 0 bypasses); Evidence Lineage (write-once journals + capture-and-pin live captures; register revision 18 — no new contract classes; ratified WithLensChain constructor invoked, not extended)
+    implementation:
+      - lattice/internal/lens/conditioning.go (NEW — LensConditioning canonical projection struct; ResolveConditioning — vocabulary-gated, fail-closed; ConditioningDigest — pure deterministic SHA-256; runtime owner of lens conditioning semantics per RL2-D2 D-LC1)
+      - lattice/internal/generation/provider.go (Conditioning.LensConditionings carriage field; ProviderExecution.LensConditioningDigest; ExecuteProvider conditional resolution; providerExecutionDigest conditional lens-conditioning-digest line after result-digest — D-LC2)
+      - lattice/internal/generation/echo.go (LV-2 trace block; per-item conditioning salience notes with absence disclosure; lensConditioningSalience ranked matcher; finding/proposal statement format extension — empty note preserves recorded byte-identity; LV-2 explanation disclosure — D-LC3)
+      - lattice/internal/generation/proposal.go (DerivedAssertionProposal.LensConditioningDigest; literal wiring; proposalDigest conditional line — D-LC3)
+      - lattice/internal/generation/candidate.go (DerivedAssertionCandidate.LensConditioningDigest; wiring; candidateDigest conditional line; Carriage() conditional key — D-LC3)
+      - lattice/cmd/lrv/main.go (loadedLenses hoist + conditioning resolution binding; real-world lens table extension — 17 families; WithLensChain invoked for every declared non-empty chain — LC-5 closure by invocation, D-LC4/D-LC6)
+      - lattice/cmd/lattice/understand.go (operational command surface: conditioning resolution fail-closed; Conditioning literal gains LensConditionings; stdout conditioning-digest disclosure — D-LC4)
+      - lattice/cmd/lrv/provider_llm.go (LV-LLM-1 closed: live prompt renders LV-1 Lens vocabulary carriage + LV-2 Lens conditioning carriage; replacement loop renders runtime-resolved carriages or disclosed absence — D-LC5, per D-L3/P-4 harness precedent with disclosure)
+      - tests: lattice/internal/lens/conditioning_test.go; lattice/internal/generation/lens_conditioning_test.go (vocabulary-only byte-identity; digest divergence; salience ranking; carriage keys; estate carry + replay)
+    operational-scenario: >
+      DV-1..DV-5 deterministic five-arm differential (single operative delta = declared lens chain:
+      No Lens / lens-governance / lens-operational / lens-preservation / lens-discovery over the
+      EX-LV1 corpus — DV-5 via new descriptor EX-RL2-DISC with declared absence-disclosed posture);
+      RL2-O1 operational-surface five-arm run through cmd/lattice understand against a shared estate;
+      LLV-1..LLV-5 live corpus — 23 descriptor-driven multi-perspective arms under gemma4:12b @
+      http://192.168.68.86:11434 with capture-and-pin write-once captures and declared execution salt
+      EXECUTION-SALT-RL2-P4-2026-12-10 (LLV-1 City 4 arms · LLV-2 Forest 5 · LLV-3 River 5 ·
+      LLV-4 Hospital 4 · LLV-5 Climate 5).
+    evidence-pack: >
+      lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2-RL2/run-01/
+      — dv1-differential/ (5 descriptors incl. EX-RL2-DISC, 5 journals + comparative reports, stage
+      digest table in RL2-D4); rl2-o1/ (estate/, estate-craft-journal.yaml, understand-<arm>.txt
+      captures x5); llv/ (llv1-city llv2-forest llv3-river llv4-hospital llv5-climate arm
+      directories; llv-evidence-ledger.json sha256
+      05e35f86e3424183d4201171900fea03074686d84b70772ae6d6eb9e479ffe3d); this file.
+    key-evidence: >
+      RL2-D4 — DV-1 all 13 stage digests byte-identical to the accepted RL-1 NOLENS record
+      (byte-identity law at runtime); DV-2..DV-4 reproduce RL-1 conditioned arms through
+      Understanding Strategy and diverge from Result onward (the realisation itself); all ten
+      post-Lens stages differ across the five arms; 55/55 replay entries Original==Replay;
+      RS-15 boundary in every arm (0 intakes, 0 citations). RL2-D5 — 23/23 live arms attempt-1;
+      LV-1+LV-2 carriage 23/23 in prompt captures; 23 unique Result digests; all 14 stage digests
+      unique across arms within every example; 253/253 replay entries Original==Replay; RS-15
+      boundary 23/23; TD-RL2-5 = 5/5 real-world examples materially different (threshold >= 4/5);
+      disclosed live behaviours: climate/inf empty interpretation (RAT-D-D3, journal Valid), HOSP
+      safety stem overlap, purpose-text artefact, live variability classified PV-G2 Variant,
+      comparative reports Identical per arm, shared lens ids across examples with per-example
+      conditioning digests. RL2-D6 acceptance recommendation of record.
+    acceptance-criteria: AC-RL2-1..AC-RL2-11 (executor observation: all OBSERVED, CANDIDATE of record pending Authority ratification — see RL2-D6; AC-RL2-11 canonical registration proposed, disposition external)
+    thresholds-supported: TD-RL2-1 100% of observed lens effects traceable · TD-RL2-2 0 unexplained conditioning influences · TD-RL2-3 0 governance-bypass influences · TD-RL2-4 0 lineage breaks · TD-RL2-5 5/5 >= 4/5 real-world examples materially different across lenses (executor-observed, CANDIDATE)
+    status: MATERIALISED (run-01 executed 2026-12-10; P1..P4 evidence filed CANDIDATE; P5 acceptance filing this cycle; HEAD c071e980)

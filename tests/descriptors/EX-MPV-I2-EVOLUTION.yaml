@@ -1,0 +1,114 @@
+# EX-MPV-I2-EVOLUTION — MPV-RL-1 Multi-Perspective Conditioning — MPV-I2
+# (Internal Runtime Scenario — Knowledge Evolution). ECOS-F:16 LRV2, governed
+# by AUTHORITY-ECOS-F-16-MPV-RL-1 (§7 Internal Runtime Scenario Corpus).
+#
+# Same-estate posture of record as EX-MPV-R1-DISEASE: fixed Evidence Estate,
+# Question Set and Lens Set (MPV-RL-1 §2); the perspective SET is the arm
+# variable declared at execution. MPV-I2 expectations of record (MPV-RL-1 §7):
+# evolution, preservation and governance perspectives condition ONE formation
+# simultaneously — revision, retention and approval are the standing tensions
+# of the knowledge-change subject and must remain visible (AC-MPV-RL-1..11).
+#
+# Attribution design of record: contested-everywhere corpus (see
+# EX-MPV-R4-HOSPITAL header) — the shared subject stem appears in every
+# record identifier and every member explanation, so every admitted item is
+# contested between all declared members and each conflict strategy resolves
+# the contest in its own disclosed way.
+#
+# Schema of record: LRV-H1-A1-D1 schema v1 with PC-02 optional surfaces.
+id: EX-MPV-I2-EVOLUTION
+schema_version: 1
+title: How Should Knowledge Change? (Multi-Perspective Conditioning Arm, MPV-RL-1)
+domain: knowledge
+category: perspective-conditioning
+purpose: >
+    Multi-perspective conditioning arm of MPV-RL-1 (MPV-I2 internal runtime
+    scenario — knowledge evolution): over the fixed declared estate, declared
+    question and declared lens chain, the declared perspective set
+    {evolution, preservation, governance} simultaneously conditions ONE
+    understanding formation through the realised Perspective Set carriage
+    (MPV-RL-1A/1B), with the revise / retain / approve tension left visible
+    and contested attribution resolved per declared conflict strategy
+    (AC-MPV-RL-1..11).
+questions:
+  - How should knowledge change?
+perspectives:
+  - evolution
+  - preservation
+  - governance
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: KNOWLEDGE-REVISION-SUPERSEDE-01
+    source: evolution record
+    confidence_family: Documentary
+    content: >
+      Evolution record: knowledge improves by revision — corrections,
+      updates and supersession replace what better evidence has outgrown;
+      a knowledge base that cannot revise cannot learn, and version history
+      exists so the change itself is visible.
+  - id: KNOWLEDGE-PRESERVATION-PROVENANCE-01
+    source: preservation record
+    confidence_family: Documentary
+    content: >
+      Preservation record: knowledge change must never sever provenance —
+      the superseded record is retained with its lineage, because the
+      historical chain of what was believed and why is evidence; retention
+      and immutability of the past record are what make revision safe.
+  - id: KNOWLEDGE-GOVERNANCE-INTAKE-01
+    source: governance record
+    confidence_family: Governed
+    content: >
+      Governance record: no knowledge changes status without governance —
+      intake, review, challenge and approval decide what may be adopted,
+      held or discarded; the runtime proposes and governance disposes, and
+      revision without recorded authority is bypass.
+  - id: NEUTRAL-POSTURE-01
+    source: reference record
+    confidence_family: Testimonial
+    content: >
+      Reference record: this record declares no special classification; it
+      exists so that the declared posture of every perspective-set member
+      toward an unmatched item remains visible rather than silent.
+expected:
+  contradictions_visible: true
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: knowledge
+secondary_domain: governance
+risk_class: medium
+validation_class: golden
+perspective_bindings:
+  evolution:
+    explanation: >
+      The evolution perspective reads the estate through improvement: the
+      revision record is its declared basis, and it holds that knowledge
+      which cannot be corrected cannot be trusted — supersession by better
+      evidence is the point of the record. It treats the provenance record
+      as the history revision must carry forward and the intake record as
+      the gate revision must pass without being stifled by it; its truth
+      model is the improving record and its reasoning emphasis is currency,
+      in standing tension with retention and approval.
+    evidence: [KNOWLEDGE-REVISION-SUPERSEDE-01, KNOWLEDGE-PRESERVATION-PROVENANCE-01, KNOWLEDGE-GOVERNANCE-INTAKE-01, NEUTRAL-POSTURE-01]
+  preservation:
+    explanation: >
+      The preservation perspective reads the estate through what must not be
+      lost: the provenance record is its declared basis, and it holds that
+      every superseded belief is part of the evidence — revision that
+      destroys its own history is corruption, not improvement. It treats the
+      revision record as lawful only over an intact lineage and the intake
+      record as the authority that also protects the archive; its truth
+      model is the intact chain and its reasoning emphasis is retention and
+      lineage, contesting change that would sever it.
+    evidence: [KNOWLEDGE-PRESERVATION-PROVENANCE-01, KNOWLEDGE-REVISION-SUPERSEDE-01, KNOWLEDGE-GOVERNANCE-INTAKE-01, NEUTRAL-POSTURE-01]
+  governance:
+    explanation: >
+      The governance perspective reads the estate through decided change:
+      the intake record is its declared basis, and it holds that knowledge
+      status changes only through recorded authority — proposal, review,
+      challenge and approval. It treats the revision record as the motion
+      before it and the provenance record as the evidence file the decision
+      must rest on; its truth model is the governed decision and its
+      reasoning emphasis is authority, and it treats unapproved change as
+      bypass rather than progress.
+    evidence: [KNOWLEDGE-GOVERNANCE-INTAKE-01, KNOWLEDGE-REVISION-SUPERSEDE-01, KNOWLEDGE-PRESERVATION-PROVENANCE-01, NEUTRAL-POSTURE-01]

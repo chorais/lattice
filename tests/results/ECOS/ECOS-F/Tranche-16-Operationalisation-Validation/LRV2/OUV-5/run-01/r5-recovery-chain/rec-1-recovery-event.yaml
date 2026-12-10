@@ -1,0 +1,24 @@
+# OUV5-R5 REC-1 Recovery Event Record — composite chain validation (run-01)
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-1
+# Executor record, write-once. R5 validates the complete recovery chain
+# Failure -> Detection -> Governance -> Recovery -> Replay -> Audit across
+# the four prior run-01 scenarios (ADDENDUM-02 §9).
+schema: lrv2.ouv5.r5.rec1/v1
+scenario: OUV5-R5 Recovery Chain Validation
+run: LRV2/OUV-5/run-01
+recovery-identifier: REC1-R5-COMPOSITE-CHAIN-VALIDATION
+recovery-type: Composite (Full Chain Recovery — validation event over R1..R4 chains)
+classification: Composite (per ADDENDUM-02 §4 — no generic class)
+trigger: >
+  ratified execution sequence — R5 is the mandatory final OUV-5 scenario
+  (RUN-01 execution plan and ADDENDUM-02 §2 fixed order R1..R5)
+detection-time: 2026-12-09 (chain verification executed this session)
+recovery-time: 2026-12-09 (chain links verified and recorded this session)
+recovery-authority: executor (validation only — R5 creates no recovery
+  actions of its own; the four substantive recovery events of R1..R4 are
+  the subjects under validation)
+recovery-outcome: >
+  all four scenario chains verified reconstructable end-to-end — six links
+  each (Failure, Detection, Governance, Recovery, Replay, Audit) answerable
+  from evidence alone; machine digest verification pass executed over the
+  key chain anchors (see rec-4 for the verification table)

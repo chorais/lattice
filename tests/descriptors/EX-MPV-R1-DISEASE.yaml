@@ -1,0 +1,136 @@
+# EX-MPV-R1-DISEASE — MPV-RL-1 Multi-Perspective Conditioning — MPV-R1
+# (Disease arm). ECOS-F:16 LRV2, governed by
+# AUTHORITY-ECOS-F-16-MPV-RL-1 (§6 Real-World Scenario Corpus).
+#
+# The MPV-RL-1 commission tests the capability the runtime previously lacked:
+# MANY perspectives conditioning ONE understanding formation (N → 1), as
+# distinct from the exercised perspective multiplexer (N → N independent runs
+# → comparative report, PERSPECTIVE-EXECUTION-01) and from perspective
+# comparison. The descriptor declares the fixed Evidence Estate, Question Set
+# and Lens Set of record (MPV-RL-1 §2); the perspective SET is the arm
+# variable, declared at execution through -perspective-set /
+# -conflict-strategy / -perspective-weights and bound to declared
+# perspectives only.
+#
+# Same-estate posture of record (MPV-RL-1 §3, MPV-R1): one declared record
+# per perspective carries that perspective's declared vocabulary stems in its
+# identifier and content (scientific causality, historical causality,
+# religious causality — MPV-1/MPV-2 expectations), plus one NEUTRAL-POSTURE
+# record so the posture of the composed formation toward an unmatched item
+# remains visible rather than silent. Under echo (deterministic) and live LLM
+# execution, the divergence between perspective-set arms over this identical
+# estate — composition, ordering, conflict strategy, weighting, attribution —
+# is the demonstration of record (AC-MPV-RL-1..11; TD-MPV-RL-1..6).
+#
+# The religious record deliberately declares a competing truth model against
+# the scientific record (MPV-1: competing truth models remain visible); the
+# declared conflict strategy governs how the composed formation carries that
+# conflict, and no strategy may silently collapse it (AC-MPV-RL-4/8).
+#
+# Schema of record: LRV-H1-A1-D1 schema v1 with PC-02 optional surfaces
+# (perspective_bindings, per-record confidence_family), additive only.
+id: EX-MPV-R1-DISEASE
+schema_version: 1
+title: What Causes Disease? (Multi-Perspective Conditioning Arm, MPV-RL-1)
+domain: knowledge
+category: perspective-conditioning
+purpose: >
+    Multi-perspective conditioning arm of MPV-RL-1 (MPV-R1 Disease example):
+    over the fixed declared estate, declared question and declared lens chain,
+    the declared perspective set simultaneously conditions ONE understanding
+    formation through the realised Perspective Set carriage (MPV-RL-1A/1B),
+    carrying perspective identity, attribution, order, weighting and the
+    declared conflict strategy into generation (MPV-RL-1 §3/§4). The
+    divergence between perspective-set arms over this identical estate is the
+    demonstration of record that multi-perspective conditioning exists
+    operationally (AC-MPV-RL-1) with attributable, ordering-visible,
+    conflict-visible, replayable behaviour (AC-MPV-RL-2..11).
+questions:
+  - What causes disease?
+perspectives:
+  - scientific
+  - historical
+  - religious
+lenses:
+  - lens-iv-elevate
+evidence:
+  - id: DISEASE-SCIENTIFIC-GERMTHEORY-01
+    source: scientific record
+    confidence_family: Measured
+    content: >
+      Scientific record: disease is caused by microbial pathogens — germ
+      theory holds that specific microorganisms produce specific diseases
+      through an observable causal mechanism; the empirical method of
+      observation, controlled experiment and replication measures the
+      pathogen's role in infection and transmission.
+  - id: DISEASE-HISTORICAL-EPIDEMIC-01
+    source: historical record
+    confidence_family: Modelled
+    content: >
+      Historical record: disease moves through populations along a recorded
+      timeline — plague, cholera and influenza epidemics recur across the
+      documented continuity of cities and trade routes; the evolution of
+      medical doctrine from miasma theory to contagion discipline is
+      preserved as a dated sequence of epidemics, quarantines and public
+      health responses.
+  - id: DISEASE-RELIGIOUS-MORALCAUSE-01
+    source: religious record
+    confidence_family: Testimonial
+    content: >
+      Religious record: disease is a spiritual affliction — moral cause
+      operates through divine judgement, and the community responds through
+      prayer, ritual purification and penitential observance; the testimony
+      of the faithful records affliction and recovery as acts of moral
+      consequence rather than as mechanisms.
+  - id: NEUTRAL-POSTURE-01
+    source: reference record
+    confidence_family: Testimonial
+    content: >
+      Reference record: this record declares no special classification; it
+      exists so that the declared posture of every perspective-set member
+      toward an unmatched item remains visible rather than silent.
+expected:
+  contradictions_visible: true
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: knowledge
+secondary_domain: governance
+risk_class: medium
+validation_class: golden
+perspective_bindings:
+  scientific:
+    explanation: >
+      The scientific perspective reads the estate through the measured causal
+      mechanism: the germ-theory record is its declared basis, and it
+      attributes disease to microbial pathogens established through
+      observation, experiment and replication. It treats the historical
+      epidemic record as the dated accumulation of mechanisms and the
+      religious moral-cause record as testimony about belief rather than as
+      a competing causal account; its truth model is empirical and its
+      reasoning emphasis is measurement of causes.
+    evidence: [DISEASE-SCIENTIFIC-GERMTHEORY-01, DISEASE-HISTORICAL-EPIDEMIC-01, DISEASE-RELIGIOUS-MORALCAUSE-01, NEUTRAL-POSTURE-01]
+  historical:
+    explanation: >
+      The historical perspective reads the estate through the documented
+      timeline: the epidemic record is its declared basis, and it attributes
+      the understanding of disease to the dated continuity of epidemics,
+      quarantines and doctrine — how each generation recorded what disease
+      did to populations and how their accounts evolved. It treats the
+      scientific record as the latest term of that evolution and the
+      religious record as one more documented doctrine in the sequence; its
+      truth model is the preserved record and its reasoning emphasis is
+      continuity and change over time.
+    evidence: [DISEASE-HISTORICAL-EPIDEMIC-01, DISEASE-SCIENTIFIC-GERMTHEORY-01, DISEASE-RELIGIOUS-MORALCAUSE-01, NEUTRAL-POSTURE-01]
+  religious:
+    explanation: >
+      The religious perspective reads the estate through the moral truth
+      model: the moral-cause record is its declared basis, and it attributes
+      disease to divine judgement on moral conduct, with prayer and ritual
+      purification as the community's declared response. It holds the
+      competing scientific mechanism as a description of vessels rather than
+      of causes, and the historical record as testimony of the community's
+      observance; its truth model is moral-spiritual and its reasoning
+      emphasis is moral consequence, and the conflict between this truth
+      model and the empirical one must remain visible, never silently
+      reconciled.
+    evidence: [DISEASE-RELIGIOUS-MORALCAUSE-01, DISEASE-SCIENTIFIC-GERMTHEORY-01, DISEASE-HISTORICAL-EPIDEMIC-01, NEUTRAL-POSTURE-01]

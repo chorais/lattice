@@ -1,0 +1,16 @@
+timestamp_utc: 2026-12-09T23:26:12Z
+leg: ouv5r3-a02 (tampered transfer - integrity refusal)
+setup_correction_disclosure: >
+  The first preparation of this leg mis-targeted the exchange-point copy:
+  'cp -R xp-r3-export xp-r3-tampered' with a pre-existing empty destination
+  directory nested the copy (xp-r3-tampered/xp-r3-export/) and a dd-created
+  101-byte junk artefact appeared at the destination top level. The import
+  invoked against that mis-prepared point refused at the read-manifest stage
+  (exit 1, 'exchange: read manifest: open .../xp-r3-tampered/manifest.yaml: no
+  such file or directory') BEFORE any exchange-machinery write occurred.
+  estates/refusal-receiver-r3 was verified byte-unchanged (empty) against its
+  pre-state manifest before re-preparation. The leg was then re-prepared with
+  'cp -R xp-r3-export/. xp-r3-tampered/' and executed once. No filed evidence
+  record existed at correction time; this disclosure is retained for lineage
+  honesty rather than silently discarded.
+tamper_procedure: cp -R xp-r3-export/. xp-r3-tampered/; dd bs=1 seek=100 conv=notrunc (single byte at offset 100 overwritten with ASCII X); manifest untouched

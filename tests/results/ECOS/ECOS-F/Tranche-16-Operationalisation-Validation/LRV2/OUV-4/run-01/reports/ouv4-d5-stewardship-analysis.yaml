@@ -1,0 +1,18 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV4-D5 Stewardship Analysis (OUV-4-01 §8; ADDENDUM-02/03)
+core-answers:
+  can-authorship-survive-exchange-without-becoming-ownership: YES — B at S1 carries origin_steward steward-s2 while held in S1's estate under S1 governance
+  can-stewardship-survive-exchange-without-becoming-authorship: YES — A at S2 carries origin_steward steward-s1 and Srv1 identity; S2's import does not rewrite authorship
+  authorship-and-stewardship-distinct: verified on receiver documents at both S1 and S2 (STA-4 not triggered)
+matrices: matrices/ouv4-sa1-steward-attribution-matrix.yaml ; matrices/ouv4-sa2-assertion-derivation-matrix.yaml
+threshold-arithmetic:
+  TD-LRV2-19 origin identity: 4/4 transferred assertions = 100%
+  TD-LRV2-20 provenance identity: 4/4 = 100%
+  TD-LRV2-21 stewardship transitions replay: 4/4 = 100% (refusals correctly produced no transition)
+  TD-LRV2-22 authorship losses: 0
+  TD-LRV2-23 stewardship losses: 0
+  TD-LRV2-24 unexplained ownership transitions: 0
+not-security-disclosure: >-
+  Per ADDENDUM-02 §11 this is operational provenance, not authentication/identity proof/trust
+  fabric; steward identifiers are declared, not cryptographically attested. Recorded as a
+  known boundary of the Model-1 validation.

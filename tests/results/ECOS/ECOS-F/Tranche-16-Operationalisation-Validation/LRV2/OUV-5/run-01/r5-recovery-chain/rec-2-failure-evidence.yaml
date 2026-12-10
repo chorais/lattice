@@ -1,0 +1,31 @@
+# OUV5-R5 REC-2 Failure Evidence Record — composite chain validation (run-01)
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-2
+# Executor record, write-once. R5 consumes the failure evidence of R1..R4
+# by reference (read-only); nothing in the four evidence packs is modified.
+schema: lrv2.ouv5.r5.rec2/v1
+scenario: OUV5-R5 Recovery Chain Validation
+run: LRV2/OUV-5/run-01
+failure-identifier: REC2-R5-COMPOSITE-FAILURE-ESTATE
+failure-class: Composite (Runtime + Knowledge + Exchange + Provider — one per constituent scenario)
+failure-cause: per constituent scenario (declared SIGKILL; invalid evolution
+  requests; tampered transfer + duplicate import; provider transport /
+  completion / fidelity-gate failures)
+operational-surface: >
+  four evidence packs consumed read-only:
+  ../r1-runtime-interruption/ (Runtime class — kill transcript, partial
+  captures, post-kill estate manifest)
+  ../r2-knowledge-mutation-failure/ (Knowledge class — refused mutation
+  attempts, FD trigger-event record, duplicate re-execution refusal)
+  ../r3-exchange-failure/ (Exchange class — tampered exchange point,
+  refusal governance record, duplicate write-once refusal)
+  ../r4-provider-failure/ (Provider class — transport-error captures,
+  completion captures, gate-refused attempt captures, journals)
+affected-artefacts: >
+  none newly affected — R5 performs no estate mutation, no provider call,
+  no governance write; the composite failure estate is the union of the
+  four retained failure-evidence sets (AC-LRV2-78 posture carried into the
+  composite layer)
+governance-classification: >
+  Composite validation event — governed by this rec set and r5-record.yaml
+  under the same G-11/G-12 write-once, no-self-acceptance discipline as the
+  constituent scenarios

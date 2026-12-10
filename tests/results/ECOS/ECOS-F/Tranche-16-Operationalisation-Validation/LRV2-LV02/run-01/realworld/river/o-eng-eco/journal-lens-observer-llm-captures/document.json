@@ -1,0 +1,109 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Engineering record: the river is water infrastructure; control structures manage the flow, and management maintains the engineered structure.",
+      "reference": {
+        "identifier": "asrt-lrv-river-infrastructure-control-flow-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Ecological record: the river is a living ecosystem; species depend on the riverine environment, and the water sustains its biodiversity.",
+      "reference": {
+        "identifier": "asrt-lrv-river-ecosystem-species-environment-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Economic record: the river is a transport corridor; trade moves on the water, supporting employment, market activity and productivity growth along the corridor.",
+      "reference": {
+        "identifier": "asrt-lrv-river-trade-employment-corridor-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Risk record: the river carries flood hazard; exposure of low-lying land is reduced through mitigation that preserves safety.",
+      "reference": {
+        "identifier": "asrt-lrv-river-hazard-flood-mitigation-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "Cultural record: the river is a place of meaning; community identity, art and language gather around the water.",
+      "reference": {
+        "identifier": "asrt-lrv-river-identity-meaning-community-01",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 5,
+      "quote": "Reference record: this record declares no special classification; it exists so that the declared posture of every lens toward an unmatched item remains visible rather than silent.",
+      "reference": {
+        "identifier": "asrt-lrv-neutral-posture-01",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "The interpretation was conducted through the lens-observer perspective, prioritizing the engineering and ecological lenses as specified in the perspective conditioning. The river is established as a subject of infrastructure management and a living ecosystem. Economic, risk, and cultural records were observed but prioritized lower due to the lens-observer's specific conditioning. No reconciliation between the engineering and ecological records was performed; they are presented as distinct observations of the same estate.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        1
+      ],
+      "ordinal": 0,
+      "statement": "The river is simultaneously defined as engineered water infrastructure and a living ecosystem."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "The river functions as water infrastructure managed through control structures.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        1
+      ],
+      "ordinal": 1,
+      "statement": "The river is a living ecosystem that sustains biodiversity.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The engineering record provides a structural view that differs from the ecological record.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary lenses: lens-engineering and lens-ecological.",
+    "Prioritize evidence based on the declared order: infrastructure first, then ecosystem.",
+    "Extract the engineering definition: river as water infrastructure with flow management.",
+    "Extract the ecological definition: river as a living ecosystem sustaining biodiversity.",
+    "Observe the remaining records (economic, risk, cultural) without reconciling them into a single truth model.",
+    "Synthesize the findings based on the lens-observer's requirement to record what the lenses notice."
+  ],
+  "schema_version": "ur-1",
+  "summary": "Under the lens-observer perspective, the river is established as a dual-natured subject: it is a managed piece of water infrastructure defined by control and flow, and it is a living ecosystem defined by biodiversity and environmental dependency. The engineering lens emphasizes the river's role as a structured asset, while the ecological lens emphasizes its role as a biological host. These two records exist as distinct observations within the estate, with the engineering record holding higher interpretive priority.",
+  "confidence_recommendations": [
+    {
+      "key": "Infrastructure_Observation",
+      "recommendation": "The engineering record is presented as a direct observation of the estate's infrastructure status."
+    }
+  ]
+}

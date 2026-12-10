@@ -1,0 +1,36 @@
+# OUV5-R5 REC-3 Recovery Lineage Record — composite chain validation (run-01)
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-3
+# Executor record, write-once. Per-scenario chain lineage: pre-failure ->
+# failure -> recovery -> post-recovery, with the composite continuity
+# statement across the run.
+schema: lrv2.ouv5.r5.rec3/v1
+scenario: OUV5-R5 Recovery Chain Validation
+run: LRV2/OUV-5/run-01
+chain_lineage:
+  - scenario: OUV5-R1 (Runtime)
+    pre-failure-state: r1-runtime-interruption/pre-state/ (sha256 estate manifest of record)
+    failure-state: attempt-01-interrupted/ (post-kill estate manifest + partial captures + kill transcript)
+    recovery-state: attempt-02-recovered/ (fresh-salt recovery run, journal-a02.yaml)
+    post-recovery-state: post-state/ (sha256 estate manifest — byte-identical continuity of record)
+  - scenario: OUV5-R2 (Knowledge)
+    pre-failure-state: pre-state/ (estate manifest before mutation attempts)
+    failure-state: attempt-01/ + attempt-02/ (two invalid mutation requests refused by the estate's own governance surfaces)
+    recovery-state: attempt-03/ (governed recovery request foundation-ouv5r2-a03 admitted; FD trigger-event record persisted, sha 66d7d0cc03dbd459d921cbcd13c54988d469ebb26398ba3da630b5650eb07e7f)
+    post-recovery-state: post-state/ (attempt-04 byte-identical duplicate refused at persist — history preserved)
+  - scenario: OUV5-R3 (Exchange)
+    pre-failure-state: pre-state/ (three-estate + two-exchange-point manifests)
+    failure-state: attempt-02-tampered-refusal/ (integrity refusal, govrec-import-XCHG-001 persisted in the dedicated refusal receiver, NO artefact admitted; sha fae2941a1900452d4d0538e9370174dc8dcfac5e3d90843b593afee3d408dca8)
+    recovery-state: attempt-03-governed-recovery/ (clean import admitted with acceptance governance record sha c093845a2687221f6797846faa863785cd450051391f97d53434f33b51c6fabd and KEM §10 provenance extension)
+    post-recovery-state: attempt-04-duplicate-refusal/ (write-once refusal, receiver estate machine-proven byte-identical — receiver-unchanged-proof.txt)
+  - scenario: OUV5-R4 (Provider)
+    pre-failure-state: leg-identity declarations + PG-1..PG-4 gate (endpoint and matrix confirmed pre-execution)
+    failure-state: a01-transport/, a02-completion/, a04-substitution/primary/ (typed ET-1 refusals with full captures, no journals) + a03 gate-refused attempts 1-2
+    recovery-state: a03 attempt 3 accepted-with-disclosed-defects (salted bounded recovery) + a04-substitution/recovery/ (Provider B accepted attempt 1 — governed substitution run pair)
+    post-recovery-state: journals digest-pinned (a03 self-declared 5fb59e01c41c5af4fd0e9a5b4d08c4d7069a45f026fb5a556e15bfe9b5c4156d; a04-recovery self-declared 85a22c16e68258d1d05dc4ac7cf8638777cdc72e6325d660ca43ae1b0c3b9eec)
+composite_continuity: >
+  Across the run: the subject fixture digest of record 8c155f4c7f592a9e0a3
+  a06608e72ca592fc86059a773d2dec1985b876ae33817 and the descriptor of
+  record EX-S11-LIVE-1 (canonical digest a0a4764005348cd5d1f330914999e46f5
+  dca4215c99a5ff1b6a10eb23777d328) anchor lineage continuity across the
+  constituent scenarios where each is of record; the run-01 evidence root
+  is never re-used between scenarios (write-once, per-scenario directories)

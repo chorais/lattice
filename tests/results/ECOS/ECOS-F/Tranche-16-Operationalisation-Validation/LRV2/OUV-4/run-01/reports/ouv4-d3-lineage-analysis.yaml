@@ -1,0 +1,15 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV4-D3 Lineage Analysis (OUV-4-01 §8; ADDENDUM-01)
+lineage-model: extend-never-replace (KEM §10)
+verification: M4 line-by-line comparison (both artefacts) + M5/M10 executable reconstruction
+findings:
+  - exactly 4 exchange keys appended at each admission: origin_steward, exchange_record, exchange_agreement, lineage_continuation
+  - pre-existing Authority keys and all other document content preserved byte-wise (all origin lines present at receiver)
+  - lineage_continuation equals the transferred artefact sha256 of record at every accepted leg
+  - zero lineage breaks (TD-LRV2-4/12 exposure: 0)
+lineage-digests:
+  asrt-s1-sun-star: 02e77f527dad40855837f2582d9d33a7e1ea616c07defa2585c53554d508fdea
+  asrt-s1-disease-micro: b070c41c60f8cf717d2b5bab4fe324c3066e6da4fcdde02e94a8ed028589a734
+  asrt-s2-antibiotics: 552645126a4217a17147af56c2f8337156d30593ce4da1b72eb96203c1030e8c
+  asrt-s2-sun-fusion: 941c8ac3e0bf0eb072afca411c22255b9be5c0c3959f33220cfcdc2eaadaabf8
+  refusal-sha256-captured: [e5363d827773c9a4bfac5ab4fa542584fb585503e39ab77b3a245364a681da1e (M2 tampered), 507687462b75e309a05c81dcaccfbdc12dfa277171b08204e841b5f87da38e25 (M3 composed)]

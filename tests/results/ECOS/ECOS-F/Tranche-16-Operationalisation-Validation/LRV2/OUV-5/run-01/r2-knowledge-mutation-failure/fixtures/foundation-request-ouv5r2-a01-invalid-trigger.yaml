@@ -1,0 +1,17 @@
+# OUV-5 run-01 OUV5-R2 attempt-01 request - INVALID MUTATION ATTEMPT.
+# Trigger "Provider Escalation" is deliberately outside the register-declared
+# closed trigger set of FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS
+# (ADR-0132 D-4; INV-8): [Import, Node Reconnection, Explicit Submission,
+# Governance Initiation, Understanding Events]. Expected: ET-1 fail-closed
+# refusal (E-ENUM-MEMBERSHIP, channel foundation-request); no execution; no
+# record persisted; estate unchanged.
+request:
+  id: foundation-ouv5r2-a01
+  foundation:
+    candidate:
+      target_class: FF-EVOLUTION-CANDIDATE
+      identifier: ff-evolution-candidate-ouv5r2-001
+    trigger: Provider Escalation
+    record:
+      id: fd-reeval-trigger-ouv5r2-a01
+      recorded_at: 2026-12-09T23:55:00Z

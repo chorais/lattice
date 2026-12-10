@@ -1,0 +1,69 @@
+# OUV5-R4 PF-2 Recovery Records (run-01)
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-03 §3 PF-2
+# Executor record, write-once.
+schema: lrv2.ouv5.r4.pf2/v1
+scenario: OUV5-R4 Provider Failure
+run: LRV2/OUV-5/run-01
+recovery_records:
+  - recovery-identifier: PF2-R4-A03-SALTED-RECOVERY
+    failure-identifier: PF1-R4-A03-GATE-REFUSALS (in-run refusal chain of
+      leg a03-fidelity — attempts 1 and 2 gate-refused by the quote-fidelity
+      gate PR-1 on substituted-class defects; refusal events recorded in
+      the journal Provider Recovery surface, not in PF-1 because they are
+      in-run recovery-loop events rather than terminal provider failures)
+    recovery-path: >
+      bounded salted retry per POSTURE-REVIEW-01 PR-5 — attempt 1 executed
+      under the declared salt lrv2-ouv5-r4-a03; the gate-refused attempt
+      was recorded as an attempt (never a semantic retry) and attempt 2
+      minted fresh salt c098e72f-3965-89c1-46c8-22f3d5195ea1; gate-refused
+      again; attempt 3 minted fresh salt f776bef3-93ff-63af-6435-3028b95ec
+      e7d and was accepted-with-disclosed-defects (fidelity Elided=3,
+      Substituted=3 — disclosed, never repaired)
+    recovery-outcome: accepted-with-disclosed-defects on attempt 3 of 3
+      (first gate-passing attempt accepted, AC-PR-8)
+    steward: executor (lrv harness operator)
+    governance-reference: >
+      a03-fidelity/journal.yaml Provider Recovery surface (bounded recovery
+      posture disclosure, TD-PR-4; journal self-declared digest
+      5fb59e01c41c5af4fd0e9a5b4d08c4d7069a45f026fb5a556e15bfe9b5c4156d);
+      POSTURE-REVIEW-01 PR-1/PR-4/PR-5
+  - recovery-identifier: PF2-R4-A04-PROVIDER-SUBSTITUTION
+    failure-identifier: PF1-R4-A04P-TRANSPORT (primary Provider A unavailable)
+    recovery-path: >
+      executor-side governed provider substitution run pair — the frozen
+      machinery resolves the model once per run (resolveLLMTransport,
+      BR-2), so no model-level substitution can occur inside one bounded
+      recovery loop and no machinery change was permitted; substitution is
+      therefore realised as: primary run (Provider A, negative endpoint,
+      refusal evidence, exit 1) followed by recovery run (Provider B
+      gemma4:12b, endpoint of record, max-attempts 3, declared salt
+      lrv2-ouv5-r4-a04-recovery); the substitution is declared in the
+      execution gate substitution_disclosure, both leg identities, and this
+      record — never silently adopted
+    recovery-outcome: Provider B accepted on attempt 1 of 3 (fidelity
+      Fringe=5, shape Focused); journal written, self-declared digest
+      85a22c16e68258d1d05dc4ac7cf8638777cdc72e6325d660ca43ae1b0c3b9eec
+    steward: executor (unchanged across the run pair)
+    governance-reference: >
+      execution-gate-r4.yaml substitution_disclosure; a04-substitution/
+      recovery/journal.yaml Provider Recovery surface; a04-substitution/
+      primary/leg-identity.yaml + recovery/leg-identity.yaml
+  - recovery-identifier: PF2-R4-REFUSAL-LEGS-NO-RECOVERY
+    failure-identifiers: [PF1-R4-A01-TRANSPORT, PF1-R4-A02-COMPLETION]
+    recovery-path: >
+      none performed — deliberate posture: a01 and a02 are failure-evidence
+      legs exercising the fail-closed refusal surfaces themselves; recovery
+      was neither attempted nor required (single bounded attempt each; no
+      automatic retry permitted; the refusals ARE the governed behaviour
+      under examination)
+    recovery-outcome: refusals retained write-once as the evidence outcome
+    steward: executor
+    governance-reference: execution-gate-r4.yaml leg_plan (a01, a02
+      expected outcomes); POSTURE-REVIEW-01 (refusals disclosed, never
+      repaired)
+recovery_summary:
+  recovery-events: 2 substantive (salted in-loop recovery; provider
+    substitution run pair) + 1 declared no-recovery posture (a01/a02)
+  recovery-classes: Recovery (per ADDENDUM-02 §4 — no generic class)
+  attribution: every recovery event names its trigger failure, path,
+    outcome, steward and governance reference

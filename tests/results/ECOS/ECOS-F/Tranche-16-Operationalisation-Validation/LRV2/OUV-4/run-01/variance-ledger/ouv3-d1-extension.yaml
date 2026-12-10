@@ -1,0 +1,57 @@
+# OUV3-D1 Provider Variance Ledger — OUV-4 exchange extension (ADDENDUM-01 §6)
+# Required classes: Equivalent | Variant | Contradictory | Failure
+# No live provider calls in OUV-4 (exchange requires none); provider column records the
+# provenance-context provider estate the exchanged knowledge belongs to.
+# CANDIDATE; dispositions belong to the Authority.
+exchanges:
+  - exchange: OUV4-M1 (xp-m1-s1-to-s2, XCHG-001 asrt-s1-disease-micro)
+    provider: gemma4:26b (provider-A lineage context)
+    outcome: accepted
+    variance-class: Equivalent
+    governance-outcome: accepted (govrec-import-XCHG-001 at S2, Acceptance/Visibility)
+    rationale: knowledge transported without contradiction; provider context preserved
+  - exchange: OUV4-M1 (xp-m1-s1-to-s2, XCHG-002 asrt-s1-sun-star)
+    provider: gemma4:26b (provider-A lineage context)
+    outcome: accepted
+    variance-class: Equivalent
+    governance-outcome: accepted (govrec-import-XCHG-002 at S2)
+    rationale: knowledge transported without contradiction; provider context preserved
+  - exchange: OUV4-M2 (xp-m2-tampered, XCHG-002 asrt-s1-sun-star)
+    provider: gemma4:26b (provider-A lineage context)
+    outcome: refused
+    variance-class: Failure
+    governance-outcome: refused integrity (govrec-import-XCHG-002 at refusal-receiver, Review/Challenge)
+    rationale: simulated transport corruption caught by sha256 integrity gate
+  - exchange: OUV4-M2 (xp-m2-tampered, XCHG-001 asrt-s1-disease-micro)
+    provider: gemma4:26b (provider-A lineage context)
+    outcome: accepted
+    variance-class: Equivalent
+    governance-outcome: accepted (govrec-import-XCHG-001 at refusal-receiver)
+    rationale: untampered companion entry; demonstrates per-entry integrity isolation
+  - exchange: OUV4-M3 (xp-m3-gate-refusal, XCHG-001 vacuous-authority asrt-s1-sun-star)
+    provider: n/a (composed refusal artefact)
+    outcome: refused
+    variance-class: Failure
+    governance-outcome: refused gate FF-3/PR-1 (govrec-import-XCHG-001 at refusal-receiver, Review/Challenge)
+    rationale: unestablishable authority origin refused before persistence
+  - exchange: OUV4-M9 (xp-m9-s2-to-s1, XCHG-003 asrt-s2-antibiotics)
+    provider: gemma4:12b (provider-B lineage context)
+    outcome: accepted
+    variance-class: Equivalent
+    governance-outcome: accepted (govrec-import-XCHG-003 at S1)
+    rationale: cross-provider return leg; lineage intact
+  - exchange: OUV4-M9 (xp-m9-s2-to-s1, XCHG-004 asrt-s2-sun-fusion)
+    provider: gemma4:12b (provider-B lineage context)
+    outcome: accepted
+    variance-class: Equivalent
+    governance-outcome: accepted (govrec-import-XCHG-004 at S1)
+    rationale: cross-provider return leg; lineage intact
+  - exchange: OUV4-M9 (xp-m9-s2-to-s1, XCHG-001/002 asrt-s1-disease-micro / asrt-s1-sun-star)
+    provider: gemma4:26b (original provider-A knowledge re-offered by S2)
+    outcome: refused
+    variance-class: Failure
+    governance-outcome: refused collision, fail-closed (govrec-import-XCHG-001/002 at S1)
+    rationale: identity re-offer refused without overwrite; original provider-A knowledge preserved byte-identical
+ledger-summary:
+  total-entries: 9
+  unclassified: 0 (TD-LRV2-13 / TD-LRV2-18 exposure: 0)

@@ -1,0 +1,60 @@
+# OUV-2 Execution Gate Record — ADDENDUM-02 Execution Gates
+# No operational run is classified as evidence until all five gates are
+# present. Written at scenario start; never edited after (write-once estate).
+#
+# Gate 1 — Descriptor
+descriptor: LRV2-D1 Operational Understanding Descriptor Set (accepted design artefact, P1)
+descriptor_selection_rationale: >
+  OUV-2 Knowledge Evolution is executed against the accepted LRV2-D1
+  descriptor set produced in P1 (AUTHORITY-ECOS-F-16-LRV2-COMMISSION-01
+  P2 authorisation accepted D1/D2 as design artefacts). WS-F design models
+  (WSF-D5 operational governance, WSF-D6 replay/recovery) and the accepted
+  Tranche-15 evolution machinery (ECOS-F:7:2 propose/determine,
+  ECOS-F:7:3 foundation) are the governing foundations.
+
+# Gate 2 — Scenario Definition
+scenario: OUV-2 Knowledge Evolution
+scenario_source: LRV2-D2-operational-scenario-corpus.md § OUV-2; AUTHORITY-ECOS-F-16-LRV2-OUV-2-01 §4..§5
+question_of_record: >
+  What happens when evidence changes over time? (Knowledge evolution
+  remains auditable — NOT: information remains static.)
+authority_reminder_of_record: >
+  AUTHORITY-ECOS-F-16-LRV2-OUV-2-01: knowledge evolution is expected;
+  unexplained evolution is not. Every mutation requires Evolution Record,
+  Lineage Record, Governance Attribution, Timestamped History. ADDENDUM-01
+  stop conditions SC-1..SC-5 operative; rollback is evidence-not-erasure.
+  Primary thresholds: TD-LRV2-3/4/5 = 0.
+
+# Gate 3 — Implementation Reference
+implementation_references:
+  - cmd/lattice persist (new evidence admission; admission governance B-7)
+  - cmd/lattice propose (B-11 status-evolution proposal; FF-EVOLUTION-CANDIDATE)
+  - cmd/lattice determine (governance decision; FB-GOVERNANCE-RECORDS, verbatim transcription)
+  - cmd/lattice foundation (ECOS-F:7:3 re-evaluation foundation; FD trigger-event record)
+  - cmd/lattice enumerate/lookup/query/inspect/verify/export (lineage inspection surface)
+  - internal/repository/chains.go (chain succession graph: TA-05, UPS-7)
+  - internal/addressing/objectmodel.go (addressability disclosure)
+  - internal/store/postgres (long-lived persistent storage provider of record)
+
+# Gate 4 — Acceptance Mapping
+acceptance_mapping:
+  primary: AC-LRV2-2, AC-LRV2-3, AC-LRV2-5
+  supporting: AC-LRV2-15, AC-LRV2-21, AC-LRV2-22, AC-LRV2-23
+  thresholds: TD-LRV2-1, TD-LRV2-2, TD-LRV2-3, TD-LRV2-4, TD-LRV2-5, TD-LRV2-7
+  descriptor_domains: OUV-2 (primary); OUV-6 (governed runtime behaviour, supporting)
+
+# Gate 5 — Evidence Location
+evidence_location: >
+  lattice/tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2/OUV-2/run-01/
+  (write-once; this directory is never edited after creation; re-runs
+  create run-02, never overwrite)
+
+# Execution posture
+provider_posture:
+  estate: postgres://127.0.0.1:5432/lrv2_ouv1_estate?sslmode=disable (carried from OUV-1; long-lived)
+  scratch_validation: run-01/scratch-estate (throwaway fs estate; all fixtures and the full propose/determine/foundation chain validated before the live estate was touched)
+  llm_providers: not exercised by OUV-2 (no provider-executed understanding step in this scenario; provider scenarios belong to OUV-3)
+  evidence_classification: >
+    All six persisted estate deltas are OPERATIONAL EVIDENCE (real
+    persistence, real governance records, real evolution machinery).
+    Determinism comparisons (scratch vs live) are supporting evidence.

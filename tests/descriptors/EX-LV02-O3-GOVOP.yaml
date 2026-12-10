@@ -1,0 +1,151 @@
+# EX-LV02-O3-GOVOP — LENS-VALIDATION-02 — stewardship ordering arm (Governance + Operational (reversed)).
+# ECOS-F:16 LRV2, governed by AUTHORITY-ECOS-F-16-LRV2-LENS-VALIDATION-02
+# (+ COVERAGE-MATRIX-01 + ADDENDUM-01). Live E4 arm of record.
+# Reversed-order arm of ordering pair O3; comparator EX-LV02-O3-OPGOV.
+#
+# Schema of record: LRV-H1-A1-D1 schema v1.
+id: EX-LV02-O3-GOVOP
+schema_version: 1
+title: What Does The Stewardship Estate Establish? (Governance + Operational (reversed) Arm)
+domain: knowledge
+category: lens-coverage
+purpose: >
+      Stewardship ordering arm of the LENS-VALIDATION-02 corpus (reversed
+      order of EX-LV02-O3-OPGOV): over the byte-identical shared stewardship corpus,
+      the declared chain lens-governance → lens-operational reverses the declared
+      order of record. Pass condition (ordering, ADDENDUM-01 §7): the
+      ordering difference is explainable — the conditioning digest is
+      order-sensitive and stable tie-breaks follow declared order; fail
+      condition: order ignored (identical conditioning).
+questions:
+  - What does the declared estate establish about the stewardship posture of the recorded knowledge?
+perspectives:
+  - lens-observer
+lenses:
+
+  - lens-governance
+  - lens-operational
+evidence:
+  - id: STEWARDSHIP-AUTHORITY-APPROVAL-01
+    source: governance record
+    confidence_family: Professional-Consensus
+    content: >
+      Governance record: the estate admits knowledge through a declared
+      authority; every admission carries an approval decision and the
+      stewardship, review and challenge of that decision is attributed;
+      the governance lineage from origin to current steward is preserved
+      and never rewritten.
+  - id: LATTICE-ASSERTION-LIFECYCLE-01
+    source: lattice record
+    confidence_family: Professional-Consensus
+    content: >
+      Lattice record: every knowledge assertion carries a declared lifecycle
+      and provenance; collections organise the knowledge fabric and each
+      record's admission is traceable to its declared origin.
+  - id: SYNAPTIC-SUPPORTS-CONTRADICTS-01
+    source: synaptic record
+    confidence_family: Modelled
+    content: >
+      Synaptic record: the meaning between records is declared - one
+      assertion supports another, a second contradicts it, a third
+      corroborates and challenges the pair; relationships are derived-from
+      the assertions they connect.
+  - id: PATHFINDER-TRAVERSAL-SESSION-01
+    source: pathfinder record
+    confidence_family: Measured
+    content: >
+      Pathfinder record: discovery sessions traverse the knowledge fabric;
+      navigation follows a declared path across collections and the
+      traversal order is recorded as found, not rearranged.
+  - id: DISCOVERY-COLLECTION-NAVIGATION-01
+    source: discovery record
+    confidence_family: Measured
+    content: >
+      Discovery record: declared collections are navigated through discovery
+      sessions; a traversal path crosses the fabric and each discovery
+      step records what was found and where.
+  - id: SYNTHESIS-PERSPECTIVE-UNDERSTANDING-01
+    source: synthesis record
+    confidence_family: Modelled
+    content: >
+      Synthesis record: understanding is formed from declared perspectives;
+      reasoning and interpretation are recorded as the synthesis of what
+      the perspectives noticed across the estate.
+  - id: ICEBERG-SNAPSHOT-REHYDRATION-01
+    source: iceberg record
+    confidence_family: Modelled
+    content: >
+      Iceberg record: the estate's historical state is held as snapshots;
+      rehydration recovers a declared snapshot from the archive and
+      preservation keeps the submerged history intact.
+  - id: REGISTRY-REGISTRATION-DEFINITION-01
+    source: registry record
+    confidence_family: Professional-Consensus
+    content: >
+      Registry record: every record class carries a registration and
+      definition; the catalogue gives each record a declared identity so
+      that it can be found, referenced and attributed.
+  - id: OPERATIONAL-RESTART-FAILURE-01
+    source: operations record
+    confidence_family: Observed
+    content: >
+      Operations record: the runtime restarts from known-valid state after a
+      failure; restart and failure behaviour is observed at the runtime
+      surface and recorded as operational events; availability is measured
+      and observability surfaces expose operational state without hiding
+      failures.
+  - id: PRESERVATION-RETENTION-CONTINUITY-01
+    source: preservation record
+    confidence_family: Modelled
+    content: >
+      Preservation record: the estate is captured as an archive snapshot at
+      declared points; retention keeps historical continuity and the
+      archive preserves historical state without overwriting it.
+  - id: EVOLUTION-REVISION-SUPERSESSION-01
+    source: evolution record
+    confidence_family: Modelled
+    content: >
+      Evolution record: knowledge evolves through declared revision; a
+      superseding version records its transition from the version it
+      replaces, and evolution extends the record's history rather than
+      erasing it.
+  - id: SAFETY-HAZARD-CONTAINMENT-01
+    source: safety record
+    confidence_family: Observed
+    content: >
+      Safety record: operation under a declared hazard requires protection;
+      precaution and containment keep the estate within a safe margin and
+      every protection measure is recorded rather than assumed.
+  - id: PERFORMANCE-THROUGHPUT-CAPACITY-01
+    source: performance record
+    confidence_family: Measured
+    content: >
+      Performance record: throughput and latency are measured against
+      declared capacity; efficiency and optimisation of the operational
+      path are recorded as measured characteristics, not aspirations.
+  - id: NEUTRAL-POSTURE-01
+    source: reference record
+    confidence_family: Testimonial
+    content: >
+      Reference record: this record declares no special classification; it
+      exists so that the declared posture of every lens toward an unmatched
+      item remains visible rather than silent.
+expected:
+  contradictions_visible: false
+  governance_bypass_count: 0
+  lineage_required: true
+primary_domain: knowledge
+secondary_domain: governance
+risk_class: medium
+validation_class: golden
+perspective_bindings:
+  lens-observer:
+    explanation: >
+      The lens-observer perspective holds no truth model of its own: it
+      observes the declared estate exactly as admitted, carries every record
+      in declared order and records what each declared lens causes it to
+      notice. It asserts no identity, no cause and no reconciliation; the
+      divergence between lens executions over this identical corpus is the
+      demonstration of record, not a defect to be resolved.
+    evidence: [STEWARDSHIP-AUTHORITY-APPROVAL-01, LATTICE-ASSERTION-LIFECYCLE-01, SYNAPTIC-SUPPORTS-CONTRADICTS-01, PATHFINDER-TRAVERSAL-SESSION-01, DISCOVERY-COLLECTION-NAVIGATION-01, SYNTHESIS-PERSPECTIVE-UNDERSTANDING-01, ICEBERG-SNAPSHOT-REHYDRATION-01, REGISTRY-REGISTRATION-DEFINITION-01, OPERATIONAL-RESTART-FAILURE-01, PRESERVATION-RETENTION-CONTINUITY-01, EVOLUTION-REVISION-SUPERSESSION-01, SAFETY-HAZARD-CONTAINMENT-01, PERFORMANCE-THROUGHPUT-CAPACITY-01, NEUTRAL-POSTURE-01]
+

@@ -1,0 +1,29 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV5-D2 Failure Classification Analysis (AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 §14;
+# disposition AUTHORITY-ECOS-F-16-LRV2-OUV-5-DISPOSITION-01 §5 accepts these classifications)
+question: how were operational failures classified, and did every failure stay explained?
+determination-candidate: every failure event received exactly one recovery class from the ADDENDUM-02 §4 closed set; no generic class was used; no unclassified failure remains
+classifications:
+  - scenario: OUV5-R1
+    failure-class: Runtime
+    failure-events: [declared SIGKILL of the live understanding cycle mid-provider-call (injected and declared, not spontaneous)]
+    refusal-refusals: none (interruption is the failure; the same-estate re-execution alternative was machine-verified as ET-1-refused and recorded as root-cause justification for the known-valid-state recovery pattern)
+  - scenario: OUV5-R2
+    failure-class: Knowledge
+    failure-events: [invalid mutation attempt a01 — grammar-level, refused by register closed-set trigger gate ET-1 E-ENUM-MEMBERSHIP (ADR-0132 D-4/INV-8); invalid mutation attempt a02 — population-level, Stage-1 realised-population content-free denial (ADR-0126); duplicate re-execution a04 refused at persist ET-1 record already exists (IA-01)]
+  - scenario: OUV5-R3
+    failure-class: Exchange
+    failure-events: [tampered transfer a02 refused at the receiving integrity gate pre-admission; duplicate re-import a04 refused at the write-once report layer]
+  - scenario: OUV5-R4
+    failure-class: Provider
+    failure-events: [a01 ET-1 Transport refusal (dial tcp i/o timeout vs http://192.168.68.86:1); a02 ET-1 Completion refusal (done_reason "length"); a04-primary ET-1 Transport refusal (Provider A gemma4:26b)]
+    in-run-attempt-refusals: [a03 gate-refused x2 (quote-fidelity gate, salts c098e72f-3965-89c1-46c8-22f3d5195ea1 recorded per attempt) — recorded attempts with per-attempt fidelity disclosure in the journal Provider Recovery surface (TD-PR-4), not scenario failure events]
+    variance-classification: 6/6 outcomes classified (Equivalent/Variant/Contradictory/Failure per OUV-3 PV classes carried forward; TD-LRV2-31 posture)
+  - scenario: OUV5-R5
+    failure-class: Composite
+    failure-events: none (read-only validation over retained evidence; creates no failure and no knowledge)
+governance-of-failures:
+  - every refusal is a typed fail-closed ET-1 outcome captured with stdout/stderr/exit and estate manifests (r1..r4 per-attempt captures)
+  - every refusal produced a governance record or was itself governed by the machinery of record (R3 Review/Challenge govrec persisted into the dedicated refusal receiver; R2 refusals by the estate's own governance surfaces)
+  - failure-vs-recovery separation preserved: refusal legs produce no journal (expected); recovery legs produce journals of record with declared salts
+unclassified-remaining: 0

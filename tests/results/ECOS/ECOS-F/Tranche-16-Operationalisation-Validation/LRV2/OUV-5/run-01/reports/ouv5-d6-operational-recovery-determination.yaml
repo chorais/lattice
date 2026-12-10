@@ -1,0 +1,24 @@
+# CANDIDATE deliverable. Never self-ACCEPTED. Subject to Authority review and disposition.
+# OUV5-D6 Operational Recovery Determination (AUTHORITY-ECOS-F-16-LRV2-OUV-5-01 §14;
+# disposition AUTHORITY-ECOS-F-16-LRV2-OUV-5-DISPOSITION-01 ratifies the determination below)
+question: can understanding recover without losing itself? (OUV-5-01 §12)
+determination-candidate: YES
+basis:
+  - understanding survived runtime interruption with the recovered estate byte-identical to the interrupted estate and the recovery itself journal-evidenced (OUV5-R1)
+  - knowledge mutation failure was refused by governance, recovered under governance, and history was provably not rewritten (OUV5-R2)
+  - exchange failure preserved origin, steward, governance decision and provenance with the recovery lawful and attributed (OUV5-R3)
+  - provider failure remained classified, attributable and replayable across a declared substitution (OUV5-R4)
+  - the full recovery chain Failure -> Detection -> Governance -> Recovery -> Replay -> Audit reconstructs for every constituent scenario from evidence alone, 6/6 digest anchors verified (OUV5-R5)
+  - failures became evidence: 5/5 recovery events captured, classified (Runtime, Knowledge, Exchange, Provider, Composite), replayable, governed, explained
+  - recovery extended history and never rewrote it (0 rewrites, 0 lineage losses, 0 unexplained outcomes)
+recovery-doctrine-validation:
+  RDV-1_recovery_is_not_repair: VALIDATED (recovery decisions taken under RP-3/RP-4 from known-valid states; no hand edit, no silent repair anywhere in run-01)
+  RDV-2_recovery_extends_history_never_rewrites: VALIDATED (duplicate refusals at persist/report layers are the machinery-enforced proofs)
+  RDV-3_failure_becomes_evidence: VALIDATED (every refusal leg retained write-once with captures, manifests and governance records)
+  RDV-4_recovery_remains_governed: VALIDATED (salts, governance records, substitution disclosures, REC-5 chains)
+scope-boundary-disclosure:
+  - run-01 exercised declared, injected failures under a controlled provider posture (single endpoint of record, one declared substitution); spontaneous multi-fault chaos conditions were not tested
+  - OUV5-R2 is deterministic estate computation with no provider call (recorded explicitly in its execution gate)
+  - the R4 completion-variance (prompt_eval_count 2430 vs 2432) is recorded honestly as an IC-class provider-side observation, not normalised away
+  - recovery replay here means evidence-level reconstructability per the Replay Doctrine; long-horizon replay economics were not re-tested in this scenario
+ratification: determination ratifying act = AUTHORITY-ECOS-F-16-LRV2-OUV-5-DISPOSITION-01 (OUV-5 COMPLETE · ACCEPTED; AC-LRV2-71..80 ALL SATISFIED; TD-LRV2-25..30 satisfied)

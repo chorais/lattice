@@ -1,0 +1,184 @@
+Schema: lattice.journal/v1
+J-1 Example Identity:
+    Example Identity: EX-MPV-R4-HOSPITAL
+    Corpus Version: lrv-corpus-v1
+    Execution Timestamp: "2026-12-10T15:24:02Z"
+Descriptor Posture: Descriptor-Driven
+Descriptor Provenance:
+    Descriptor Identity: EX-MPV-R4-HOSPITAL
+    Schema Version: 1
+    Descriptor Digest: 72db2d36f9c047015034b5a4a3ab0107fcb479897a64887b2ca0b6193cd4c06b
+    Title: What Is A Hospital? (Multi-Perspective Conditioning Arm, MPV-RL-1)
+    Domain: knowledge
+    Category: perspective-conditioning
+    Purpose: |
+        Multi-perspective conditioning arm of MPV-RL-1 (MPV-R4 Hospital example): over the fixed declared estate, declared question and declared lens chain, the declared perspective set {clinical, financial, patient} simultaneously conditions ONE understanding formation through the realised Perspective Set carriage (MPV-RL-1A/1B) with the canonical competing priorities of the hospital subject left visible — contested attribution resolved per declared conflict strategy, never silently collapsed (AC-MPV-RL-1..11; LEN-R4 special pass condition).
+    Questions:
+        - What is a hospital?
+    Perspectives:
+        - clinical
+        - financial
+        - patient
+    Lenses:
+        - lens-iv-elevate
+    Evidence Records: 4
+    Evidence Posture: declared
+J-4 Input Artefacts:
+    Input Artefacts:
+        - Class: FA-PERSPECTIVE
+          Identifier: fa-perspective-lrv-ex-mpv-r4-hospital
+          Role: Driving Perspective
+        - Class: FA-LENS
+          Identifier: lens-iv-elevate
+          Role: Lens Chain Entry
+        - Class: Reasoning Question
+          Identifier: What is a hospital?
+          Role: Perspective Conditioning (PI-3)
+        - Class: Declared Perspective Set Member
+          Identifier: clinical
+          Role: |
+            Multi-Perspective Conditioning (MPV-1, member 1 of 3): The clinical perspective reads the hospital estate through care delivered: the clinical-care record is its declared basis, and it holds that the institution exists to bring diagnosis and treatment to the patient's condition safely. It treats the financial-budget record as the resourcing constraint care must survive and the patient-experience record as the outcome care is judged by; its truth model is professional care standards and its reasoning emphasis is clinical safety, and its priority competes with budget and comfort rather than silently conceding to either.
+        - Class: Declared Perspective Set Member
+          Identifier: financial
+          Role: |
+            Multi-Perspective Conditioning (MPV-1, member 2 of 3): The financial perspective reads the hospital estate through what is funded: the financial-budget record is its declared basis, and it holds that every clinical pathway and every aspect of patient experience is resourced — or not — by measured cost against payment. It treats the clinical-care record as the demand on the budget and the patient-experience record as a quality dimension the tariff must carry; its truth model is the measured budget and its reasoning emphasis is cost and sustainability, in standing tension with both care standards and experience.
+        - Class: Declared Perspective Set Member
+          Identifier: patient
+          Role: |
+            Multi-Perspective Conditioning (MPV-1, member 3 of 3): The patient perspective reads the hospital estate through received care: the patient-experience record is its declared basis, and it holds that the institution is real only as the waiting, consent, dignity and being-heard of the person in the bed. It treats the clinical-care record as the expertise acting on them and the financial-budget record as an accounting that must never override the person; its truth model is lived experience and its reasoning emphasis is dignity and voice, contesting both the clinical and the financial accounts where they conflict.
+        - Class: Conflict Strategy
+          Identifier: visibility
+          Role: 'Multi-Perspective Conditioning (MPV-2): all matches attributed, no winner selected (default-of-record posture, explicitly declared)'
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-hospital-clinical-care-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 1)
+          Confidence Family: Professional-Consensus
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-hospital-financial-budget-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 2)
+          Confidence Family: Measured
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-hospital-patient-experience-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 3)
+          Confidence Family: Testimonial
+        - Class: FA-ASSERTION
+          Identifier: asrt-lrv-neutral-posture-01
+          Role: Descriptor-Declared Evidence (PI-4, priority 4)
+          Confidence Family: Testimonial
+        - Class: Strategy Declaration
+          Identifier: lrv-harness-strategy
+          Role: Strategy Declaration
+    Working Set Digest: ecd26635895e902cdf3b69e552aa07de476e1c5cd6d8e4316d76ef4e3de2da1d
+J-5 Perspective:
+    Perspective: fa-perspective-lrv-ex-mpv-r4-hospital
+    Perspective Version: v1
+    Perspective Digest: cd38f2032cb622c932c032072a5422c51ae547302a21e9e4f813219972d98e72
+    Working Set Digest: ecd26635895e902cdf3b69e552aa07de476e1c5cd6d8e4316d76ef4e3de2da1d
+    Weighted Evaluation Digest: 6cc229fa6648823ad38ac99108e939dddcfff63d689b5479033f65f13f28b584
+J-6 Lens Chain:
+    Flow Type: Serial
+    Status: Completed
+    Lens Digest: 26dd5c235d81c4632216ebdaab90c7e5e97a14892ce1517bfbec4b16f8d4477f
+    Interpretive Eligibility Set Digest: 08d97e183b87f89ed88f1fdc5975bc1d3561eb5d5507eb043753c1f6c7d93d9c
+    Interpretive Synthesis Digest: e40033e4a26e130980aaaade7784a6859eeb428076a6c818457255aa0244fc11
+    Lens Stages:
+        - Position: 0
+          Lens: lens-iv-elevate
+          Lens Version: v1
+          Participation: Production
+J-7 Reasoning Goal:
+    Aim: What is a hospital?
+    Reasoning Goal Digest: df55c9919ba9f9760467d39cf33e7003e8417eb0a254d27ba80de6adc15e1b10
+J-8 Strategy:
+    Strategy: lrv-harness-strategy
+    Strategy Version: v1
+    Understanding Strategy Digest: 0f2130f96d9512f24707aae6bfd2bbac0c40be42f270fb769d7080adac6f9401
+J-9 Understanding Result:
+    Provider: ollama
+    Provider Version: gemma4:12b
+    Provider Posture: Live single-shot capture-and-pin (LRV S5 real-provider leg; AUTHORITY-ECOS-F-15-LRV-ADDENDUM-05 §3 scoped validation authorisation); separate thinking channel disabled — disclosed reasoning carried by the in-document Reasoning Trace
+    Result Digest: 7a10a57b6c6e5cc3fbdf386ea7a55cb36f0c176f3a904b6b869cbb2c155c0255
+    Event Digest: a1114fcbd987d9d71011f28927caf85fbc08d6c48fef29f2d91f206141c98f8f
+    Validation Outcome: Valid · 1 findings · 4 evidence references · 3 assertion proposals · 3 relationship proposals · confidence recommendations absent
+    Findings: 1
+    Evidence: 4
+    Proposed Assertions: 3
+    Proposed Relationships: 3
+    Confidence Recommendations: 0
+J-10 Proposal Estate:
+    Proposal Digest: 3ff6939953c265af74cfdc6278bb9e0a4a13405be27a670e17413317632352db
+    Proposals: 3
+J-11 Candidate Estate:
+    Candidate Digest: e58c4d64f2efafc0820e834c123053920b41af25ca73fe94dee979119fe44927
+    Candidates: 3
+J-12 Engram Candidate Estate:
+    Engram Digest: be4225dc069fdb6ba091f8d432cd1b73c403c2f24319650ea37f7db32d5b1c02
+J-13 Governance Intake:
+    Governance Digest: 51b9c3ab5233966f78a443037b25ff526456246caaf46b7bceeff9484fe6adf7
+    Governance Boundary: 'Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing: no approval, no promotion, no adoption, no assertion, no knowledge status, no governance outcome; the runtime may package, and only governance may decide'
+    Governance Intakes: []
+    Recorded Citations: []
+J-14 Replay Transcript:
+    - Stage: Perspective Execution
+      Original Digest: cd38f2032cb622c932c032072a5422c51ae547302a21e9e4f813219972d98e72
+      Replay Digest: cd38f2032cb622c932c032072a5422c51ae547302a21e9e4f813219972d98e72
+      Replay Result: Reproduced
+    - Stage: Working Set
+      Original Digest: ecd26635895e902cdf3b69e552aa07de476e1c5cd6d8e4316d76ef4e3de2da1d
+      Replay Digest: ecd26635895e902cdf3b69e552aa07de476e1c5cd6d8e4316d76ef4e3de2da1d
+      Replay Result: Reproduced
+    - Stage: Weighted Evaluation
+      Original Digest: 6cc229fa6648823ad38ac99108e939dddcfff63d689b5479033f65f13f28b584
+      Replay Digest: 6cc229fa6648823ad38ac99108e939dddcfff63d689b5479033f65f13f28b584
+      Replay Result: Reproduced
+    - Stage: Lens Chain Execution
+      Original Digest: 26dd5c235d81c4632216ebdaab90c7e5e97a14892ce1517bfbec4b16f8d4477f
+      Replay Digest: 26dd5c235d81c4632216ebdaab90c7e5e97a14892ce1517bfbec4b16f8d4477f
+      Replay Result: Reproduced
+    - Stage: Reasoning Goal
+      Original Digest: df55c9919ba9f9760467d39cf33e7003e8417eb0a254d27ba80de6adc15e1b10
+      Replay Digest: df55c9919ba9f9760467d39cf33e7003e8417eb0a254d27ba80de6adc15e1b10
+      Replay Result: Reproduced
+    - Stage: Understanding Strategy
+      Original Digest: 0f2130f96d9512f24707aae6bfd2bbac0c40be42f270fb769d7080adac6f9401
+      Replay Digest: 0f2130f96d9512f24707aae6bfd2bbac0c40be42f270fb769d7080adac6f9401
+      Replay Result: Reproduced
+    - Stage: Understanding Result
+      Original Digest: 7a10a57b6c6e5cc3fbdf386ea7a55cb36f0c176f3a904b6b869cbb2c155c0255
+      Replay Digest: 7a10a57b6c6e5cc3fbdf386ea7a55cb36f0c176f3a904b6b869cbb2c155c0255
+      Replay Result: Reproduced
+    - Stage: Proposal Estate
+      Original Digest: 3ff6939953c265af74cfdc6278bb9e0a4a13405be27a670e17413317632352db
+      Replay Digest: 3ff6939953c265af74cfdc6278bb9e0a4a13405be27a670e17413317632352db
+      Replay Result: Reproduced
+    - Stage: Candidate Estate
+      Original Digest: e58c4d64f2efafc0820e834c123053920b41af25ca73fe94dee979119fe44927
+      Replay Digest: e58c4d64f2efafc0820e834c123053920b41af25ca73fe94dee979119fe44927
+      Replay Result: Reproduced
+    - Stage: Engram Candidate
+      Original Digest: be4225dc069fdb6ba091f8d432cd1b73c403c2f24319650ea37f7db32d5b1c02
+      Replay Digest: be4225dc069fdb6ba091f8d432cd1b73c403c2f24319650ea37f7db32d5b1c02
+      Replay Result: Reproduced
+    - Stage: Governance Handoff
+      Original Digest: 51b9c3ab5233966f78a443037b25ff526456246caaf46b7bceeff9484fe6adf7
+      Replay Digest: 51b9c3ab5233966f78a443037b25ff526456246caaf46b7bceeff9484fe6adf7
+      Replay Result: Reproduced
+J-15 Behaviour Outputs:
+    Behaviour Plane Present: false
+    Behaviour Plane Absence Reason: the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only
+    Behaviour Candidates: []
+    Behaviour Candidate Absence Reason: ""
+Disclosed Optional Stages:
+    - Stage: Understanding Confidence
+      Disposition: Absent
+      Reason: the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)
+    - Stage: Understanding Event Persistence
+      Disposition: Absent
+      Reason: the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)
+    - Stage: Question Coverage
+      Disposition: Present
+      Reason: 'question of record: What is a hospital?; descriptor declares 1 question(s); declared contradiction posture: contradictions_visible=true'
+    - Stage: Provider Recovery
+      Disposition: Present
+      Reason: 'bounded recovery posture: max 3 attempts, first gate-passing attempt accepted, no semantic retry (POSTURE-REVIEW-01 PR-5; AC-PR-8); attempt 1 (salt EXECUTION-SALT-MPV-RL1-2026-12-10, captures tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/LRV2-MPV-RL1/run-01/live-llm/r4-visibility/journal-mpv-r4-visibility-llm-captures): accepted — fidelity Fringe=4 — shape Focused'
+Journal Digest: 4cf0805196a054a7bca6302b2460a4d83823eeec64fa4acfa4dba23485fab783

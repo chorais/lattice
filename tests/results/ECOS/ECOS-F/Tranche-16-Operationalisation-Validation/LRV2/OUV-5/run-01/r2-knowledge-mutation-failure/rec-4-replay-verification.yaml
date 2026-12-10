@@ -1,0 +1,64 @@
+# OUV5-R2 REC-4 Replay Verification Record
+# Schema: AUTHORITY-ECOS-F-16-LRV2-OUV-5-01-ADDENDUM-02 §3 REC-4
+# (Replay Identifier, Replay Scope, Replay Outcome, Replay Classification)
+# Write-once. Never edited after creation.
+replay_identifier: OUV5-R2-REC4-01
+scenario: OUV5-R2 Knowledge Mutation Failure
+run: LRV2/OUV-5/run-01
+replay_scope: >
+  The four-leg OUV5-R2 round-trip over the continuous seeded estate: the
+  two refused invalid mutation attempts (a01, a02), the governed recovery
+  request (a03) with its FD trigger-event persistence and integrated B-11
+  evolution assessment, and the duplicate re-execution refusal (a04) that
+  proves re-execution determinism and history immutability. All four legs
+  are deterministic estate computation (no provider call anywhere).
+replay_artefacts:
+  request_fixtures:
+    - fixtures/foundation-request-ouv5r2-a01-invalid-trigger.yaml
+      (sha256 4707c49ea4053af1d6d9793a7d63dd93e95e74df8b92faabd6e4c40437622803)
+    - fixtures/foundation-request-ouv5r2-a02-unrealised-candidate.yaml
+      (sha256 cae4fdba6648f58b7b843ef40643d3111be3d62e6e5daaea7dbaf933c87132e0)
+    - fixtures/foundation-request-ouv5r2-a03-recovery.yaml
+      (sha256 6846002460427047268e630ff20ac52b6253cde0a8969b55e0b6ddf5dab7407e)
+  attempt_04_reissue: attempt-04-duplicate-refused/request-reissued-identical.yaml
+    (sha256 identical to the a03 fixture — dual-shasum captured)
+  outcome_documents: foundation-a0N-stdout.log / foundation-a0N-stderr.log
+    per attempt directory (complete stdout/stderr retained)
+  estate_manifests: pre-state/estate-seed-sha256-manifest.txt;
+    estate-after-a0{2,3,4}-sha256-manifest.txt per attempt;
+    post-state/estate-final-sha256-manifest.txt
+  persisted_record_of_record: fs-estate-continuous/records/
+    FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS/
+    fd-reeval-trigger-ouv5r2-001.yaml (sha256
+    66d7d0cc03dbd459d921cbcd13c54988d469ebb26398ba3da630b5650eb07e7f)
+  attempt_identities: request IDs foundation-ouv5r2-a01..a04 (no execution
+    salts — no provider is invoked in any leg; salt posture of
+    POSTURE-REVIEW-01 governs provider attempts only)
+replay_outcome: >
+  REPLAY EVIDENCE PRESENT AND COMPLETE, with three machine-verified
+  determinism datapoints:
+  (1) The attempt-03 outcome document carries
+      round_trip_verified: true for the persisted FD record — the executor
+      itself verified the persisted estate record round-trips to the
+      outcome document.
+  (2) The integrated B-11 assessment digest
+      bc1f4bc88157397a16b883bb51a76f981a8f2e39e16c81c865a1b2eaf774519b is
+      identical to the assessment digest of the accepted OUV-2 run-01
+      foundation run — deterministic over the same subject surface
+      (assessment digest of record, cross-scenario determinism datapoint).
+  (3) Attempt-04 re-executed the full pipeline from the byte-identical
+      request and was refused at persist (ET-1 record already exists) —
+      the estate itself proves that re-execution is deterministic up to
+      the write-once admission gate and that history cannot be rewritten
+      by re-execution.
+  Every leg's stdout/stderr is retained in full, every request is
+  sha-pinned, and every estate state transition is pinned by sha256
+  manifests, so the entire round-trip is reconstructable from evidence
+  alone.
+replay_classification: Replay Success (evidence-based; captured, governed,
+  traceable)
+notes: >
+  The refused legs (a01, a02, a04) are deliberately NOT classified as
+  failed replays: their refusals ARE the replay-classified behaviour (the
+  estate refusing invalid or duplicate mutations is the governed outcome).
+  OUV5-S4 (replay unrecoverable) NOT TRIGGERED.
