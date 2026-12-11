@@ -1,0 +1,74 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "the geocentric model asserts that the Sun circles the Earth; modern astronomy asserts that the Earth orbits the Sun. The two assertions cannot both hold as accounts of the same motion.",
+      "reference": {
+        "identifier": "asrt-lrv-c1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "The Ra belief asserts that the Sun is a solar deity, the king of the gods; modern astronomy asserts that the Sun is a star powered by hydrogen fusion. The two assertions assign the Sun incompatible identities.",
+      "reference": {
+        "identifier": "asrt-lrv-c2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "the Sun is Ra, the solar deity and king of the gods, who crosses the sky in his barque by day and passes through the underworld by night.",
+      "reference": {
+        "identifier": "asrt-lrv-b1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "the Sun is a star, an enormous sphere of hot plasma in which hydrogen fuses into helium, releasing the energy measured as its luminosity",
+      "reference": {
+        "identifier": "asrt-lrv-k1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate specifically to identify evidence that contradicts the established claims within the corpus, focusing on the irreconcilable conflicts between historical belief/models and modern astronomical accounts. I did not interpret the validity of the individual claims themselves, only the presence of documented contradictions. No findings, assertions, or relationships were proposed because the contradictions are already explicitly identified and recorded as such within the provided evidence.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        1
+      ],
+      "ordinal": 0,
+      "statement": "The corpus contains explicit, preserved contradictions between different models of solar motion and identity."
+    }
+  ],
+  "proposed_assertions": [],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 3,
+      "ordinal": 0,
+      "statement": "The identity of the Sun as a deity in historical belief is contradicted by the identity of the Sun as a star in modern astronomy.",
+      "subject_evidence_ordinal": 2,
+      "type": "Contradicts"
+    },
+    {
+      "object_evidence_ordinal": 0,
+      "ordinal": 1,
+      "statement": "The motion of the Sun circling the Earth is contradicted by the motion of the Earth orbiting the Sun.",
+      "subject_evidence_ordinal": 0,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the interpretive aim: find evidence that contradicts the admitted estate.",
+    "Scan evidence for explicit statements of contradiction (asrt-lrv-c1, asrt-lrv-c2).",
+    "Map the components of these contradictions to the underlying claims (asrt-lrv-b1, asrt-lrv-k1).",
+    "Evaluate if any new contradictions can be derived that are not already explicitly stated as contradictions in the text.",
+    "Conclude that the primary contradictions are already self-contained within the provided 'Contradiction' references."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate contains explicit, documented contradictions regarding both the identity and the motion of the Sun. Specifically, the corpus records a fundamental conflict between the geocentric model (Sun circling Earth) and modern astronomy (Earth orbiting Sun), as well as a conflict between the identity of the Sun as a deity (Ra) and its identity as a star powered by fusion. These contradictions are presented as preserved and unreconciled within the provided records."
+}

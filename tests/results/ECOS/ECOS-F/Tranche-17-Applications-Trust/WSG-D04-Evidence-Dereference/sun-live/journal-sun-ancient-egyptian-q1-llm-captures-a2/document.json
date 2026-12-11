@@ -1,0 +1,77 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Ancient Egyptian belief: the Sun is Ra, the solar deity and king of the gods, who crosses the sky in his barque by day and passes through the underworld by night. This was held as belief and acted upon in cult and ritual; it asserts an identity and a cause that the observations do not supply. It is a truth model of its holders, not an observation.",
+      "reference": {
+        "identifier": "asrt-lrv-b1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Direct observation: the Sun rises in the east, arcs across the sky and sets in the west, and day follows night in a regular cycle. These are recorded observations of what happens; they record no cause, no mechanism and no identity.",
+      "reference": {
+        "identifier": "asrt-lrv-o1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "the Ra belief asserts that the Sun is a solar deity, the king of the gods; modern astronomy asserts that the Sun is a star powered by hydrogen fusion. The two assertions assign the Sun incompatible identities. Both are recorded side by side; the conflict remains visible and no reconciliation is not forced by this corpus.",
+      "reference": {
+        "identifier": "asrt-lrv-c2",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the declared ancient-egyptian perspective, prioritizing the identity of the Sun as Ra. I interpreted the observations and modern astronomical claims only as they relate to the tension or support of the primary truth model. I did not interpret the Greek, Ptolemaic, or modern mechanistic accounts as valid identities, but rather as external assertions that conflict with the primary perspective.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        1
+      ],
+      "ordinal": 0,
+      "statement": "The Sun is identified as the deity Ra, who travels in a barque, providing a cause and identity that raw observations of solar cycles do not inherently contain."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 1,
+      "statement": "The identity of the Sun as a solar deity is in direct contradiction with the modern astronomical assertion of the Sun as a star powered by fusion."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "The Sun is Ra, the solar deity and king of the gods, who traverses the sky in a barque.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 2,
+      "ordinal": 0,
+      "statement": "The identity of the Sun as Ra is incompatible with the modern astronomical account.",
+      "subject_evidence_ordinal": 0,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary truth model from the declared perspective (ancient-egyptian).",
+    "Prioritize evidence containing the identity of Ra (asrt-lrv-b1) over purely observational or external data.",
+    "Evaluate the relationship between the primary identity (Ra) and the observed solar cycle (asrt-lrv-o1).",
+    "Identify the conflict between the primary identity and the modern astronomical identity (asrt-lrv-c2).",
+    "Synthesize the findings without reconciling the conflict between the deity model and the stellar model."
+  ],
+  "schema_version": "ur-1",
+  "summary": "From the ancient-egyptian perspective, the Sun is defined by the identity of the deity Ra, who moves across the sky in a divine barque. While physical observations record the regular cycle of rising and setting, these observations do not provide the essential identity or cause that the belief in Ra provides. This identity stands in direct contradiction to modern astronomical models that define the Sun as a star, creating an irreconcilable conflict between the established truth model and modern scientific assertions."
+}

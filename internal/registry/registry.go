@@ -114,6 +114,7 @@ type RegistryView interface {
 	Enumerate(class string) (repository.Listing, error)
 	Search(spec SearchSpec) ([]SearchHit, error)
 	Query(ref store.RecordRef) (QueryResult, error)
+	Resolve(identifier string) (ResolveResult, error)
 	Validate(document []byte) ValidationReport
 	Export(class string) (Export, error)
 	Reconcile() (ReconciliationReport, error)

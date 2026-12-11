@@ -214,6 +214,44 @@ func (l *Layer) CurrentOf(ref store.RecordRef) (store.RecordRef, ChainState, err
 	return tip, ChainActive, nil
 }
 
+// SpineOf discloses the supersession spine of ref: the chain's root-to-tip
+// record sequence, inclusive of ref itself, together with the chain state
+// (UPS-6/UPS-7 lineage disclosure). An absent record is ET-2 degradation,
+// never success-shaped. A tombstone's spine is the tombstone itself,
+// disclosed as ChainRetired. The spine is read-only lineage disclosure: it
+// derives nothing, admits nothing and mutates nothing.
+func (l *Layer) SpineOf(ref store.RecordRef) ([]store.RecordRef, ChainState, error) {
+	g, err := l.graph()
+	if err != nil {
+		return nil, "", err
+	}
+	if _, present := g.docs[ref]; !present {
+		return nil, "", store.ET2(opCurrent, "record is not present: "+ref.String())
+	}
+	if _, isTombstone := g.tombstoneFor[ref]; isTombstone {
+		return []store.RecordRef{ref}, ChainRetired, nil
+	}
+	root, err := g.root(ref)
+	if err != nil {
+		return nil, "", err
+	}
+	spine := make([]store.RecordRef, 0, 4)
+	for current := root; ; {
+		spine = append(spine, current)
+		succs := g.successors[current]
+		if len(succs) == 0 {
+			break
+		}
+		current = succs[0]
+	}
+	if _, retired, err := g.retiredBy(ref); err != nil {
+		return nil, "", err
+	} else if retired {
+		return spine, ChainRetired, nil
+	}
+	return spine, ChainActive, nil
+}
+
 // sortedKeys returns the keys of a RecordRef-keyed map in canonical order.
 func sortedKeys(m map[store.RecordRef]store.RecordRef) []store.RecordRef {
 	keys := make([]store.RecordRef, 0, len(m))

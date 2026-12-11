@@ -1,0 +1,95 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Direct observation: the Sun rises in the east, arcs across the sky and sets in the west, and day follows night in a and regular cycle. These are recorded observations of what happens; they record no cause, no mechanism and no identity.",
+      "reference": {
+        "identifier": "asrt-lrv-o1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Measured observation: the solar spectrum shows dark absorption lines from which the surface composition is measured — hydrogen the most abundant element, helium present; the Sun's mass, size and luminosity are measured quantities. Measurement records what is measured; it is not itself an explanation.",
+      "reference": {
+        "identifier": "asrt-lrv-o2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Modern astronomy: the Sun is a star, an enormous sphere of hot plasma in which hydrogen fuses into helium, releasing the energy measured as its luminosity; the Earth and the other planets orbit the Sun, which is the orbital centre of the solar system. This is a mechanistic account that explains the observations, subsumes the successful predictions and excludes neither the recorded beliefs nor the earlier model as history.",
+      "reference": {
+        "identifier": "asrt-lrv-k1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Observed-versus-inferred layer: the rising and setting of the Sun is observed (and, under the modern account, arises from the Earth's rotation); the spectrum and luminosity are measured; the fusion mechanism is modelled; the conditions of the Sun's core are inferred from the model rather than directly observed. The layer separates observed, measured, modelled and inferred — the four classes are held distinctly and are not collapsed into one.",
+      "reference": {
+        "identifier": "asrt-lrv-i1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the lens of modern astronomy to resolve the composition of the Sun. I interpreted the measured spectral data and the mechanistic model of fusion, but I did not interpret the mythological or geocentric references as valid descriptions of composition, treating them instead as historical identities that are excluded by the modern mechanistic account. I disclosed the absence of direct observation of the core by noting the distinction between measured and inferred layers.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        1,
+        2
+      ],
+      "ordinal": 0,
+      "statement": "The composition of the Sun is determined through the measurement of spectral absorption lines rather than direct visual inspection."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        3
+      ],
+      "ordinal": 1,
+      "statement": "The internal fusion mechanism of the Sun is an inferred component of the model rather than a directly observed phenomenon."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        1,
+        2
+      ],
+      "ordinal": 0,
+      "statement": "The Sun is composed primarily of hydrogen and helium.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 1,
+      "statement": "The Sun is a sphere of hot plasma.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The measurement of the solar spectrum provides the basis for identifying the Sun's elemental composition.",
+      "subject_evidence_ordinal": 1,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the target question: What is the Sun made of?",
+    "Prioritize evidence according to the modern-astronomy perspective, focusing on the mechanistic account in asrt-lrv-k1.",
+    "Extract elemental data from the measured observations in asrt-lrv-o2.",
+    "Distinguish between measured surface composition and the inferred core mechanism using asrt-lrv-i1.",
+    "Synthesize the findings into a coherent description of solar composition based on the provided mechanistic model."
+  ],
+  "schema_version": "ur-1",
+  "summary": "Under the modern astronomy perspective, the Sun is identified as a star composed of hot plasma, primarily consisting of hydrogen and helium. This composition is derived from measured spectral absorption lines and a mechanistic model of nuclear fusion, which distinguishes between the observed surface characteristics and the inferred conditions of the solar core."
+}

@@ -1,0 +1,101 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Direct observation: the Sun rises in the east, arcs across and sets in the west, and day follows night in a regular cycle. These are recorded observations of what happens; they record no cause, no mechanism and no identity.",
+      "reference": {
+        "identifier": "asrt-lrv-o1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Measured observation: the solar spectrum shows dark absorption lines from which the surface composition is measured — hydrogen the most abundant element, helium present; the Sun's mass, size and luminosity are measured quantities. Measurement records what is measured; it is not itself an explanation.",
+      "reference": {
+        "identifier": "asrt-lrv-o2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Ancient Greek belief: the Sun is associated with Apollo, a divine association carried through mythological interpretation — the Sun drawn across the sky in a chariot. This was held as belief and story; it asserts an identity and a cause that the observations do not supply. It is a truth model of its holders, not an observation.",
+      "reference": {
+        "identifier": "asrt-lrv-b2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Ptolemaic and medieval interpretive model: the Sun circles the Earth. Geocentric cosmology placed the Earth at the centre and the Sun among the wandering bodies that circle it; the model predicted positions successfully for its purpose, but prediction worked from a model, not from settled mechanism. It is an interpretation, not an observation and not settled knowledge.",
+      "reference": {
+        "identifier": "asrt-lrv-m1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "the rising and setting of the Sun is observed (and, under the modern account, arises from the Earth's rotation); the spectrum and luminosity are measured; the fusion mechanism is modelled; the conditions of the Sun's core are inferred from the model rather than directly observed. The layer separates observed, measured, modelled and inferred — the four classes are held distinctly and are not collapsed into one.",
+      "reference": {
+        "identifier": "asrt-lrv-i1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the lens of the ancient-greek perspective, focusing on the evidence of observed solar motion and the established mythological identity of the Sun as Apollo. I did not interpret or include the modern astronomical accounts (asrt-lrv-k1) or the Egyptian deity models (asrt-lrv-b1) as primary evidence for the Greek truth model, though they exist in the estate. I disclosed the tension between observed phenomena and the interpretive models provided in the estate.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        1
+      ],
+      "ordinal": 0,
+      "statement": "The evidence consists of regular solar cycles and measurable spectral data that lack inherent identity or cause."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 1,
+      "statement": "The identity of the Sun as Apollo is a matter of belief and myth rather than direct observation."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 0,
+      "statement": "The Sun is associated with Apollo and moves across the sky in a chariot.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 1,
+      "statement": "The Sun's daily path is a visible, recurring event.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 0,
+      "ordinal": 0,
+      "statement": "The mythological identity of Apollo provides a cause for the observed solar motion.",
+      "subject_evidence_ordinal": 2,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary evidence for solar motion from the provided observations.",
+    "Identify the established mythological identity of the Sun within the Greek perspective.",
+    "Evaluate the relationship between the observed solar cycle and the mythological driver (Apollo's chariot).",
+    "Synthesize the evidence to determine what exists regarding the Sun's identity and movement."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The evidence demonstrates a distinction between the observable, regular movement of the Sun across the sky and the mythological framework that assigns it an identity. From the Greek perspective, the solar cycle is a recorded phenomenon, while the association with Apollo provides the narrative cause for this motion."
+}

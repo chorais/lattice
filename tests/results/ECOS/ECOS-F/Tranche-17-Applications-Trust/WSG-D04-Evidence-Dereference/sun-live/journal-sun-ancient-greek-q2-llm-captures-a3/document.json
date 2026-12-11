@@ -1,0 +1,83 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Direct observation: the Sun rises in the east, arcs across the sky and sets in the west, and day follows night in a regular cycle. These are recorded observations of what happens; they record no cause, no mechanism and no identity.\n",
+      "reference": {
+        "identifier": "asrt-lrv-o1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Measured observation: the solar spectrum shows dark absorption lines from which the surface composition is measured — hydrogen the most abundant element, helium present; the Sun's mass, size and luminosity are measured quantities. Measurement records what is measured; it is not itself an explanation.\n",
+      "reference": {
+        "identifier": "asrt-lrv-o2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Ancient Greek belief: the Sun is associated with Apollo, a divine association carried through mythological interpretation — the Sun drawn across the sky in a chariot. This was held as belief and story; it asserts an identity and a cause that the observations do not supply. It is a truth model of its holders, not an observation.\n",
+      "reference": {
+        "identifier": "asrt-lrv-b2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Modern astronomy: the Sun is a star, an enormous sphere of hot plasma in which hydrogen fuses into helium, releasing the energy measured as its luminosity; the Earth and the other planets orbit the Sun, which is the orbital centre of the solar system. This is a mechanistic account that explains the observations, subsumes the successful predictions and excludes neither the recorded beliefs nor the earlier model as history.\n",
+      "reference": {
+        "identifier": "asrt-lrv-k1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the declared ancient-greek perspective, prioritizing the truth model of Apollo and the chariot. I interpreted the movement of the Sun as being caused by this divine association. I did not interpret or adopt the modern mechanistic account of hydrogen fusion or orbital mechanics as a cause, as doing so would violate the requirement to maintain the declared perspective's truth model. I disclosed the tension between the observed cycle and the lack of recorded mechanism in the observations themselves.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        2
+      ],
+      "ordinal": 0,
+      "statement": "The observed regular cycle of the Sun's movement lacks an inherent recorded cause or mechanism within the observations themselves."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 1,
+      "statement": "The movement of the Sun is attributed to a divine association with Apollo and a chariot, providing a cause not found in raw observation."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 0,
+      "statement": "The Sun is moved across the sky by the chariot of Apollo.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 0,
+      "ordinal": 0,
+      "statement": "The divine movement of Apollo's chariot provides the identity and cause for the observed solar cycle.",
+      "subject_evidence_ordinal": 2,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary cause of solar motion within the ancient-greek perspective by locating the divine association with Apollo.",
+    "Evaluate the provided observations to determine if they contain an intrinsic mechanism for motion.",
+    "Synthesize the lack of mechanism in observations with the presence of the mythological cause to form a complete interpretive model."
+  ],
+  "schema_version": "ur-1",
+  "summary": "From the ancient-greek perspective, the movement of the Sun is understood through the divine association with Apollo, whose chariot draws the Sun across the sky. While physical observations record the regular cycle of rising and setting, these observations do not provide a mechanism; instead, the cause is found in the mythological truth model where the Sun is driven by divine agency."
+}

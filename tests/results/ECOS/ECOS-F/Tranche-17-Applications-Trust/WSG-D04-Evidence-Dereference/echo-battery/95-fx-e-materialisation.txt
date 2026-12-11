@@ -1,0 +1,19 @@
+=== fixture-e full-corpus materialisation ===
+--- surface carriage (50-fx-e-full):
+    dereference: 5 assertion blocks, 5 relationship blocks, 2 exclusions (manifest digest 0e4cb10e75c239a2f7ab78bb3a4dbec74f96c01d78d3a20e48160271b40a0fe8)
+    materialised request digest: 07b74de86fd96d7d2f47920979e0829735eb5ed58b8a9c3110ce5d1246575f97
+--- manifest counts (MR-2 verbatim manifest + MR-3 explanations):
+    assertion blocks (manifest):   36
+    relationship blocks (manifest): 7
+    exclusions (manifest):          2
+    DP-1 projections:               5
+    DP-2 projections:               5
+    DP-2 exclusions:                2
+    manifest digest present:        29
+--- exclusion reasons of record:
+        - 'DP-2 dereference-by-effect exclusion: FA-RELATIONSHIP/fa-relationship-105 — participant outside declared corpus (PCG-9 no-widening) (no widening beyond the declared corpus; every exclusion is explainable, never silent)'
+        - 'DP-2 dereference-by-effect exclusion: FA-RELATIONSHIP/fa-relationship-107 — participant outside declared corpus (PCG-9 no-widening) (no widening beyond the declared corpus; every exclusion is explainable, never silent)'
+--- forbidden-class check (FA-COLLECTION / FA-ENGRAM must never dereference):
+    none projected — collections and engrams remain identity-only (DP-3), no widening (AC-D04-I13)
+--- mesh-visibility check (asrt-mesh-001 must appear ONLY as an exclusion, never a projection):
+    not projected — visibility restriction exercised (NG-4 posture at corpus scope)

@@ -1,0 +1,92 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Ancient Egyptian belief: the Sun is Ra, the solar deity and king of or the gods, who crosses the sky in his barque by day and passes through the underworld by night. This was held as belief and acted upon in cult and ritual; it asserts an identity and a cause that the observations do not supply. It is a truth model of its holders, not an observation.",
+      "reference": {
+        "identifier": "asrt-lrv-b1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Direct observation: the Sun rises in the east, arcs across the sky and sets in the west, and day follows night in a regular cycle. These are recorded observations of what happens; they record no cause, mechanism and no identity.",
+      "reference": {
+        "identifier": "asrt-lrv-o1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Measured observation: the solar spectrum shows dark absorption lines from and which the surface composition is measured — hydrogen the most abundant element, helium present; the Sun's mass, size and luminosity are measured quantities. Measurement records what is measured; it is not itself an explanation.",
+      "reference": {
+        "identifier": "asrt-lrv-o2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "the Ra belief asserts that the Sun is a solar deity, the king of the gods; modern astronomy asserts that the Sun is a star powered by hydrogen fusion. The two assertions assign the Sun incompatible identities. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.",
+      "reference": {
+        "identifier": "asrt-lrv-c2",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the declared ancient-egyptian perspective, prioritizing the identity of the Sun as the deity Ra. I interpreted the material composition of the Sun as being defined by its divine identity rather than chemical elements. I did not include the modern astronomical account of hydrogen and helium as a valid composition, as it contradicts the primary truth model of the declared perspective, though I noted the existence of the contradiction as recorded in the evidence.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "The Sun is identified as the solar deity Ra, the king of the gods."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        3
+      ],
+      "ordinal": 1,
+      "statement": "The identity of the Sun as a deity is in direct conflict with modern assertions of a star powered by fusion."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 0,
+      "statement": "The Sun is the deity Ra.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        1
+      ],
+      "ordinal": 1,
+      "statement": "The Sun's movement across the sky is a manifestation of the deity's journey.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 3,
+      "ordinal": 0,
+      "statement": "The identity of the Sun as Ra is incompatible with the modern astronomical account.",
+      "subject_evidence_ordinal": 0,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary truth model from the highest priority evidence (asrt-lrv-b1) which defines the Sun as the deity Ra.",
+    "Evaluate the question 'What is the Sun made of?' through the lens of the deity's identity.",
+    "Assess secondary evidence (asrt-lrv-o1, asrt-lrv-o2) to see if they provide a compatible material composition within the Egyptian perspective.",
+    "Recognize the contradiction between the primary identity and the modern scientific account (asrt-lrv-c2) without attempting reconciliation."
+  ],
+  "schema_version": "ur-1",
+  "summary": "Under the ancient-Egyptian perspective, the Sun is not defined by chemical elements but by its divine identity as the deity Ra, the king of the gods, who traverses the sky in a barque. While measurements exist regarding the solar spectrum and elements like hydrogen and helium, these are secondary to the fundamental truth model that the Sun is a personified, divine entity."
+}

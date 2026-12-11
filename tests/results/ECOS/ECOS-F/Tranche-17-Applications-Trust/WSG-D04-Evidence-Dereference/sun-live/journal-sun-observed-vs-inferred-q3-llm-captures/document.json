@@ -1,0 +1,110 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Direct observation: the Sun rises in the east, arcs across the sky and sets in the west, and day follows night in a regular cycle. These are recorded observations of what happens; they record no cause, no mechanism and no identity.\n",
+      "reference": {
+        "identifier": "asrt-lrv-o1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Measured observation: the solar spectrum shows dark absorption lines from which the surface composition is measured — hydrogen the most abundant element, helium present; the Sun's mass, size and luminosity are measured quantities. Measurement records what is measured; it is not itself an explanation.\n",
+      "reference": {
+        "identifier": "asrt-lrv-o2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Modern astronomy: the Sun is a star, an enormous sphere of hot plasma in which hydrogen fuses into helium, releasing the energy measured as its luminosity; the Earth and the other planets orbit the/ Sun, which is the orbital centre of the solar system. This is a mechanistic account that explains the observations, subsumes the successful predictions and excludes neither the recorded beliefs nor the earlier model as history.\n",
+      "reference": {
+        "identifier": "asrt-lrv-k1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "the Sun is a star, an enormous sphere of hot plasma in which hydrogen fuses into helium, releasing the energy measured as its luminosity; the Earth and the other planets orbit the Sun, which is the orbital centre of the solar system.\n",
+      "reference": {
+        "identifier": "asrt-lrv-k1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "the solar spectrum shows dark absorption lines from which the surface composition is measured — hydrogen the most abundant element, helium present; the Sun's mass, size and luminosity are measured quantities.\n",
+      "reference": {
+        "identifier": "asrt-lrv-o2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 5,
+      "quote": "the fusion mechanism is modelled; the conditions of the Sun's core are inferred from the model rather than directly observed.\n",
+      "reference": {
+        "identifier": "asrt-lrv-i1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the lens of the observed-versus-inferred layer to address the composition of the Sun. I interpreted the measured surface elements and the modeled internal mechanisms while excluding mythological identities (Ra, Apollo) as they represent belief-based identity rather than the required observational or measured data. I did not interpret the geocentric model as a composition account, only as a positional model. No findings or assertions were proposed for the identity of the Sun's core because the evidence explicitly states those conditions are inferred rather than directly observed.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        1,
+        4
+      ],
+      "ordinal": 0,
+      "statement": "The surface composition of the Sun is identified through measured absorption lines."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        5
+      ],
+      "ordinal": 1,
+      "statement": "The internal fusion mechanism and core conditions are inferred from models rather than direct observation."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        4
+      ],
+      "ordinal": 0,
+      "statement": "The Sun's surface contains hydrogen as the most abundant element and includes helium.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        3
+      ],
+      "ordinal": 1,
+      "statement": "The Sun is composed of hot plasma undergoing hydrogen fusion.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 4,
+      "ordinal": 0,
+      "statement": "The measured presence of hydrogen and helium supports the model of the Sun as a star of hot plasma.",
+      "subject_evidence_ordinal": 3,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the target question: What is the Sun made of?",
+    "Filter evidence for material composition (hydrogen, helium, plasma) versus positional or identity-based claims.",
+    "Apply the observed-versus-inferred layer to distinguish between measured surface elements and modeled core mechanisms.",
+    "Synthesize the measured data (hydrogen/helium) and the modeled data (plasma/fusion) into a coherent composition profile.",
+    "Verify that all findings and assertions are anchored to the provided evidence ordinals."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The composition of the Sun is understood through a distinction between measured surface data and modeled internal mechanisms. Measured observations of the solar spectrum confirm the presence of hydrogen and helium, while the broader identity of the Sun as a sphere of hot plasma undergoing fusion is a mechanistic model that explains these measurements. While the surface elements are recorded via absorption lines, the specific conditions of the core remain an inference derived from the model rather than a direct observation."
+}

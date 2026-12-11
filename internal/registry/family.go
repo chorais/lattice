@@ -237,6 +237,18 @@ func (fr *FamilyRegistry) Query(ref store.RecordRef) (QueryResult, error) {
 	return fr.reg.Query(ref)
 }
 
+// Resolve resolves one registry identifier constrained to the family's
+// declared scope (REG-6/REG-7: scope constrains, never empowers). A
+// qualified identifier naming an out-of-scope class is refused typed
+// (F14-1-SCOPE); a bare identifier is classified over the family's declared
+// classes only — records outside the scope contribute nothing to the
+// candidate population, so a bare identifier held only by out-of-scope
+// classes resolves NOT_FOUND. The verdict model, grammar and found posture
+// are identical to the unscoped surface.
+func (fr *FamilyRegistry) Resolve(identifier string) (ResolveResult, error) {
+	return fr.reg.resolve(identifier, fr)
+}
+
 // Validate evaluates one document's conformance conditions, additionally
 // disclosing an out-of-scope class as a condition. Still
 // conditions-never-records: no admission effect.

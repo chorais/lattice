@@ -12,6 +12,7 @@ package main
 //	lattice registry enumerate -provider P -location L -class CLASS
 //	lattice registry search   -provider P -location L [-class CLASS] [-pattern TEXT] [-state STATE]
 //	lattice registry query    -provider P -location L -class CLASS -id ID
+//	lattice registry resolve  -provider P -location L [-family FAMILY] IDENTIFIER
 //	lattice registry validate -provider P -location L [-payload TEXT | -file PATH]
 //	lattice registry reconcile -provider P -location L
 //	lattice registry export   -provider P -location L -class CLASS
@@ -32,7 +33,7 @@ import (
 // registryCommand dispatches the registry subcommand family.
 func registryCommand(args []string, stdout, stderr io.Writer) int {
 	if len(args) == 0 {
-		fmt.Fprintln(stderr, "REGISTRY: FAIL (usage) — registry requires an operation (create|update|remove|enumerate|search|query|validate|reconcile|export|audit|families)")
+		fmt.Fprintln(stderr, "REGISTRY: FAIL (usage) — registry requires an operation (create|update|remove|enumerate|search|query|resolve|validate|reconcile|export|audit|families)")
 		return 2
 	}
 	op, rest := args[0], args[1:]
@@ -85,6 +86,8 @@ func registryCommand(args []string, stdout, stderr io.Writer) int {
 		return registrySearch(scoped, *class, *pattern, *state, stdout, stderr)
 	case "query":
 		return registryQuery(scoped, *class, *id, stdout, stderr)
+	case "resolve":
+		return registryResolve(scoped, fs.Arg(0), stdout, stderr)
 	case "validate":
 		return registryValidate(scoped, *payload, *file, stdout, stderr)
 	case "reconcile":
@@ -223,6 +226,61 @@ func registryQuery(scoped registry.RegistryView, class, id string, stdout, stder
 	}
 	if result.TombstoneFor != (store.RecordRef{}) {
 		fmt.Fprintf(stdout, "  tombstone for: %s\n", result.TombstoneFor.String())
+	}
+	if result.Document != nil {
+		fmt.Fprintf(stdout, "  document: %d bytes\n", len(result.Document))
+	}
+	return 0
+}
+
+// registryResolve executes the scoped resolve operation (RR-9: read plane
+// only, revision-disclosed, fail closed). FOUND exits 0; NOT_FOUND and
+// AMBIGUOUS are definitive verdicts reported with a loud fail banner and
+// exit 1 (no silent fallback); an invalid identifier refuses typed and
+// exits 1. The verdict the operator sees is always the verdict that
+// occurred (RR-4).
+func registryResolve(scoped registry.RegistryView, identifier string, stdout, stderr io.Writer) int {
+	if identifier == "" {
+		fmt.Fprintln(stderr, "REGISTRY: FAIL (usage) — registry resolve requires an identifier argument (CLASS/ID or ID)")
+		return 2
+	}
+	result, err := scoped.Resolve(identifier)
+	if err != nil {
+		fmt.Fprintf(stderr, "REGISTRY: FAIL (resolve %s): %v\n", identifier, err)
+		return 1
+	}
+	fmt.Fprintf(stdout, "REGISTRY: RESOLVE %s — %s (register revision %d)\n", result.Identifier, result.Verdict, result.RegisterRevision)
+	switch result.Verdict {
+	case registry.ResolveAmbiguous:
+		fmt.Fprintf(stderr, "REGISTRY: FAIL (resolve %s) — AMBIGUOUS: %d competing targets, no silent winner selected:\n", identifier, len(result.Candidates))
+		for _, c := range result.Candidates {
+			fmt.Fprintf(stderr, "  candidate: %s\n", c.String())
+		}
+		return 1
+	case registry.ResolveNotFound:
+		fmt.Fprintf(stderr, "REGISTRY: FAIL (resolve %s) — NOT_FOUND: no registry target carries this identifier\n", identifier)
+		return 1
+	}
+	fmt.Fprintf(stdout, "  state: %s\n", result.State)
+	fmt.Fprintf(stdout, "  current: %s\n", result.Current.String())
+	if result.Superseded {
+		fmt.Fprintf(stdout, "  superseded: true (resolved reference is an interior revision)\n")
+	}
+	if result.RetiredBy != (store.RecordRef{}) {
+		fmt.Fprintf(stdout, "  retired by: %s\n", result.RetiredBy.String())
+	}
+	if result.TombstoneFor != (store.RecordRef{}) {
+		fmt.Fprintf(stdout, "  tombstone for: %s\n", result.TombstoneFor.String())
+	}
+	for i, l := range result.Lineage {
+		role := "root"
+		if i == len(result.Lineage)-1 {
+			role = "tip"
+		}
+		fmt.Fprintf(stdout, "  lineage[%d]: %s (%s)\n", i, l.String(), role)
+	}
+	for _, d := range result.DerivedFrom {
+		fmt.Fprintf(stdout, "  derived from: %s\n", d.String())
 	}
 	if result.Document != nil {
 		fmt.Fprintf(stdout, "  document: %d bytes\n", len(result.Document))

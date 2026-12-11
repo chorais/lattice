@@ -1,0 +1,203 @@
+materialised-request: |
+    UNDERSTANDING FORMATION REQUEST (D-4 materialised provider request; AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-04 D4-P1)
+
+    INSTRUCTION ENVELOPE
+    You are executing one Understanding Generation step over an admitted evidence estate. Produce exactly one structured document and nothing else — no preamble, no commentary, no markdown fencing.
+    The document has nine sections, in this order:
+    1. SCHEMA VERSION — the literal value: ur-1
+    2. SUMMARY — one paragraph interpreting the admitted estate against the interpretive aim.
+    3. FINDINGS — zero or more entries: ordinal (0-based, contiguous), class (one of: Anomaly, Procedural, Structural), statement, evidence ordinals anchoring the finding.
+    4. EVIDENCE — zero or more entries: ordinal, reference (exactly one of the admitted references listed below), quote (the verbatim quotation from that reference — quotation only, never paraphrase).
+    5. REASONING TRACE — the ordered steps of your interpretation, in order.
+    6. PROPOSED ASSERTIONS — zero or more entries: ordinal (0-based, contiguous), class (one of: Primary, Supporting), statement, evidence ordinals, status recommendation (one of: Adopt, Discard, Hold). A status recommendation is a recommendation only — never a decision.
+    7. PROPOSED RELATIONSHIPS — zero or more entries: ordinal, type (one of: Contradicts, Supports), subject evidence ordinal, object evidence ordinal, statement.
+    8. CONFIDENCE RECOMMENDATIONS — optional; key and recommendation; never a canonical confidence, fact status, visibility classification, approval state or grant of authority; keys naming those surfaces are invalid.
+    9. EXPLANATION — one paragraph disclosing the posture of this execution.
+    Rules that bind every section: anchor only to the admitted references listed below; quote verbatim from the admitted content; use only the declared vocabulary values; ordinals are 0-based and contiguous; every evidence ordinal indexes this response's own EVIDENCE section; if the admitted estate does not support a finding, assertion or relationship, omit it — an omitted element is a valid disclosure, a fabricated element is not.
+
+    UNDERSTANDING STRATEGY
+    Strategy: lattice-operational-strategy/v1 (schema ur-1; digest bdd099f9c413924b57f49e2a4d0991f07f82e81e7c81d47650bb817bdcf4a1e5)
+
+    REASONING GOAL
+    Aim: What is known about the Sun and heat?
+    Resolution posture: Declared Pin (resolved from the RS-6 synthesis interpretive-aim carriage; DG-06 DP-P8)
+
+    DECLARED CONDITIONING (PC-02 EXECUTION-01 §4 / MPV-RL-1 — generation inputs, never lineage metadata)
+    PI-1 Declared perspective: fa-perspective-001
+    PI-2 Lens chain: empty-chain Serial posture
+    PI-3 Question being resolved: What is known about the Sun and heat?
+    PI-4 Evidence prioritisation: the admitted references are listed in the declared prioritisation order; a reference listed earlier carries greater interpretive priority.
+    PI-5 Perspective explanation: (none declared — disclosed absence, never derived)
+    LV-1 Lens vocabulary carriage: (none declared — disclosed absence, never derived)
+    LV-2 Lens conditioning carriage: (none declared — disclosed absence, never derived)
+    You reason from within the declared perspective: prioritise the evidence and interpretive posture of that perspective, keep its truth model distinct, and never silently reconcile it against another perspective's truth model.
+    No confidence families are declared for this execution: never declare a confidence_family field.
+
+    ADMITTED KNOWLEDGE CONTENT (perspective-conditioned posture (PC-02), declared prioritisation order; 2 items in final order)
+    [0] FA-ASSERTION/asrt-sun-001 (disposition Default)
+        Statement: The Sun emits heat.
+        Fact status: Evidenced
+        Canonical confidence: 0.86
+        Provenance: Declared
+        Visibility: Standard
+        Revision pin: 18
+        Content digest: d15a4bd984bddface8d5553b6fb83ebcfed9c1bf125a6602219d6c1a6d3f3888
+        Lineage (projected as references, never dereferenced — one-hop depth, D04-A2): derived-from [FA-ASSERTION/asrt-evidence-000]; supersedes [none]; contradictions [FA-ASSERTION/asrt-evidence-000]; evidence [FA-ASSERTION/asrt-evidence-000]
+        Selection basis: included by the default selection posture — no Perspective rule decided this item
+    [1] FA-ASSERTION/asrt-heat-001 (disposition Default)
+        Statement: Heat warms planetary surfaces.
+        Fact status: Evidenced
+        Canonical confidence: 0.86
+        Provenance: Declared
+        Visibility: Standard
+        Revision pin: 18
+        Content digest: 2aa3f365338943e2ce3109f868521b6e8a3ae909ae20b4e8dbd1bd730570c310
+        Lineage (projected as references, never dereferenced — one-hop depth, D04-A2): derived-from [FA-ASSERTION/asrt-evidence-000]; supersedes [none]; contradictions [FA-ASSERTION/asrt-evidence-000]; evidence [FA-ASSERTION/asrt-evidence-000]
+        Selection basis: included by the default selection posture — no Perspective rule decided this item
+
+    RELATIONSHIP CONTENT (dereference-by-effect, DP-2; corpus-scoped — no widening beyond the declared corpus, PCG-9)
+    FA-RELATIONSHIP/rel-act-8e23c65901d69f6a
+        Type: Supports
+        Direction: FA-ASSERTION/asrt-sun-001 -> FA-ASSERTION/asrt-heat-001 (derived from the declared participant order — first participant to second; the contract carries no direction field, disclosed per IMPLEMENTATION-04)
+        Participants: FA-ASSERTION/asrt-sun-001, FA-ASSERTION/asrt-heat-001
+        Acceptance state: Accepted
+        Confidence: 0.90
+        Strength: strong
+        Revision pin: 18
+        Content digest: 6f1f8ba473dbaf43e3a3fa14737ddc9ea649747c724aba15ed4839ccc07be762
+    FA-RELATIONSHIP/rel-assert-8e23c65901d69f6a
+        Type: Supports
+        Direction: FA-ASSERTION/asrt-sun-001 -> FA-ASSERTION/asrt-heat-001 (derived from the declared participant order — first participant to second; the contract carries no direction field, disclosed per IMPLEMENTATION-04)
+        Participants: FA-ASSERTION/asrt-sun-001, FA-ASSERTION/asrt-heat-001
+        Acceptance state: Supposed
+        Confidence: 0.90
+        Strength: strong
+        Revision pin: 18
+        Content digest: 6a1f7116d4d3dcd09025dabeab451ab256766df79ee7e0ccfbfcda9f781326f5
+    FA-RELATIONSHIP/rel-cand-8e23c65901d69f6a
+        Type: Supports
+        Direction: FA-ASSERTION/asrt-sun-001 -> FA-ASSERTION/asrt-heat-001 (derived from the declared participant order — first participant to second; the contract carries no direction field, disclosed per IMPLEMENTATION-04)
+        Participants: FA-ASSERTION/asrt-sun-001, FA-ASSERTION/asrt-heat-001
+        Acceptance state: Proposed
+        Confidence: 0.90
+        Strength: strong
+        Revision pin: 18
+        Content digest: 316ab475b3b925aa739527957f5ed86c89902f7d01dbe0f8e2be4b732825083a
+
+    DEREFERENCE EXCLUSIONS (no-widening evidence surface; every exclusion explained, never silent)
+    (none — every corpus-scoped relationship projected)
+
+    DEREFERENCE MANIFEST (D4-I3 — the authoritative record of what content entered formation)
+    Manifest digest: 073922957da75ae963198eb16c25321356ee74bb61435a23935771b042e46598 (2 assertion blocks, 3 relationship blocks, 0 exclusions, over 2 declared corpus references)
+request-identity-digest: 4c922b864c0d8cf9b6847f0aaad347efe6ac964b016000c710896ae76bb26622
+provider:
+    key: generation-echo
+    version: v1
+    posture: Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure)
+goal-digest: 34bb0b484241628fcf3578cd91af8464974b1459a89dcfafeec9568ea1993d50
+strategy-digest: bdd099f9c413924b57f49e2a4d0991f07f82e81e7c81d47650bb817bdcf4a1e5
+working-set-digest: 4ce9146adb7e5a4b942932813bcf14a512fef700040b582d9a155dec7161f495
+result-digest: 0a645d04a3719cb66747c33ffa07e4992ef75fadfcde1db89223fd259f7e7a93
+document-digest: 1ccd4052df6e45de9d1dbeda085d20f52c8cb6420a4a5e5ce6d1be23d424115f
+evidence-digest: 073922957da75ae963198eb16c25321356ee74bb61435a23935771b042e46598
+dereference-manifest:
+    corpus:
+        - target_class: FA-ASSERTION
+          identifier: asrt-sun-001
+        - target_class: FA-ASSERTION
+          identifier: asrt-heat-001
+    assertions:
+        - reference:
+            target_class: FA-ASSERTION
+            identifier: asrt-sun-001
+          statement: The Sun emits heat.
+          factstatus: Evidenced
+          canonicalconfidence: "0.86"
+          provenance: Declared
+          visibilityclassification: Standard
+          revisionpin: 18
+          contentdigest: d15a4bd984bddface8d5553b6fb83ebcfed9c1bf125a6602219d6c1a6d3f3888
+          derivedfrom:
+            - target_class: FA-ASSERTION
+              identifier: asrt-evidence-000
+          supersedes: []
+          contradictions:
+            - target_class: FA-ASSERTION
+              identifier: asrt-evidence-000
+          evidence:
+            - target_class: FA-ASSERTION
+              identifier: asrt-evidence-000
+        - reference:
+            target_class: FA-ASSERTION
+            identifier: asrt-heat-001
+          statement: Heat warms planetary surfaces.
+          factstatus: Evidenced
+          canonicalconfidence: "0.86"
+          provenance: Declared
+          visibilityclassification: Standard
+          revisionpin: 18
+          contentdigest: 2aa3f365338943e2ce3109f868521b6e8a3ae909ae20b4e8dbd1bd730570c310
+          derivedfrom:
+            - target_class: FA-ASSERTION
+              identifier: asrt-evidence-000
+          supersedes: []
+          contradictions:
+            - target_class: FA-ASSERTION
+              identifier: asrt-evidence-000
+          evidence:
+            - target_class: FA-ASSERTION
+              identifier: asrt-evidence-000
+    relationships:
+        - reference:
+            target_class: FA-RELATIONSHIP
+            identifier: rel-act-8e23c65901d69f6a
+          type: Supports
+          direction: FA-ASSERTION/asrt-sun-001 -> FA-ASSERTION/asrt-heat-001
+          participants:
+            - target_class: FA-ASSERTION
+              identifier: asrt-sun-001
+            - target_class: FA-ASSERTION
+              identifier: asrt-heat-001
+          relationshipacceptancestate: Accepted
+          confidence: "0.90"
+          strength: strong
+          revisionpin: 18
+          contentdigest: 6f1f8ba473dbaf43e3a3fa14737ddc9ea649747c724aba15ed4839ccc07be762
+        - reference:
+            target_class: FA-RELATIONSHIP
+            identifier: rel-assert-8e23c65901d69f6a
+          type: Supports
+          direction: FA-ASSERTION/asrt-sun-001 -> FA-ASSERTION/asrt-heat-001
+          participants:
+            - target_class: FA-ASSERTION
+              identifier: asrt-sun-001
+            - target_class: FA-ASSERTION
+              identifier: asrt-heat-001
+          relationshipacceptancestate: Supposed
+          confidence: "0.90"
+          strength: strong
+          revisionpin: 18
+          contentdigest: 6a1f7116d4d3dcd09025dabeab451ab256766df79ee7e0ccfbfcda9f781326f5
+        - reference:
+            target_class: FA-RELATIONSHIP
+            identifier: rel-cand-8e23c65901d69f6a
+          type: Supports
+          direction: FA-ASSERTION/asrt-sun-001 -> FA-ASSERTION/asrt-heat-001
+          participants:
+            - target_class: FA-ASSERTION
+              identifier: asrt-sun-001
+            - target_class: FA-ASSERTION
+              identifier: asrt-heat-001
+          relationshipacceptancestate: Proposed
+          confidence: "0.90"
+          strength: strong
+          revisionpin: 18
+          contentdigest: 316ab475b3b925aa739527957f5ed86c89902f7d01dbe0f8e2be4b732825083a
+    exclusions: []
+    digest: 073922957da75ae963198eb16c25321356ee74bb61435a23935771b042e46598
+projection-explanations:
+    - 'DP-1 dereference-and-project: declared corpus item FA-ASSERTION/asrt-sun-001 projects its dereferenced content — statement, fact status "Evidenced", canonical confidence "0.86", provenance "Declared", visibility "Standard", revision pin 18, content digest d15a4bd984bddface8d5553b6fb83ebcfed9c1bf125a6602219d6c1a6d3f3888 — into formation (Minimum Useful Context, D04-D1 §4)'
+    - 'DP-1 dereference-and-project: declared corpus item FA-ASSERTION/asrt-heat-001 projects its dereferenced content — statement, fact status "Evidenced", canonical confidence "0.86", provenance "Declared", visibility "Standard", revision pin 18, content digest 2aa3f365338943e2ce3109f868521b6e8a3ae909ae20b4e8dbd1bd730570c310 — into formation (Minimum Useful Context, D04-D1 §4)'
+    - 'DP-2 dereference-by-effect: relationship FA-RELATIONSHIP/rel-act-8e23c65901d69f6a projects because both declared participants resolve within the declared corpus — type "Supports", derived direction FA-ASSERTION/asrt-sun-001 -> FA-ASSERTION/asrt-heat-001 (the contract carries no direction field; the derivation is disclosed), acceptance state "Accepted", confidence "0.90", strength "strong"'
+    - 'DP-2 dereference-by-effect: relationship FA-RELATIONSHIP/rel-assert-8e23c65901d69f6a projects because both declared participants resolve within the declared corpus — type "Supports", derived direction FA-ASSERTION/asrt-sun-001 -> FA-ASSERTION/asrt-heat-001 (the contract carries no direction field; the derivation is disclosed), acceptance state "Supposed", confidence "0.90", strength "strong"'
+    - 'DP-2 dereference-by-effect: relationship FA-RELATIONSHIP/rel-cand-8e23c65901d69f6a projects because both declared participants resolve within the declared corpus — type "Supports", derived direction FA-ASSERTION/asrt-sun-001 -> FA-ASSERTION/asrt-heat-001 (the contract carries no direction field; the derivation is disclosed), acceptance state "Proposed", confidence "0.90", strength "strong"'

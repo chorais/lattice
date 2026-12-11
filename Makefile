@@ -15,7 +15,7 @@ GO ?= go
 CMDS := absencecheck behaviourgen certify conformance fidelitycheck \
         lattice lifecycle reeval registergen restartcheck understanding
 
-.PHONY: all build lrv tools test verify clean $(CMDS)
+.PHONY: all build lrv tools test verify evidence-synthesis evidence-dereference evidence-synaptic clean $(CMDS)
 
 all: build
 
@@ -43,6 +43,20 @@ verify: ## vet the module, then execute an echo-provider smoke run of the lrv ha
 	else \
 	  echo "verify: smoke run FAILED"; cat "$$tmp/run.out"; exit 1; \
 	fi
+
+evidence-synthesis: ## build the SYN battery binary and run the Synthesis Service executable-evidence battery (IMPLEMENTATION-03)
+	$(GO) build -o /tmp/syn-lattice ./cmd/lattice
+	sh scripts-syn/build-estate.sh
+	sh scripts-syn/exercise.sh
+
+evidence-dereference: ## build the D04 battery binary and run the Evidence Dereference battery, echo leg (IMPLEMENTATION-04 + ADDENDUM-01/02)
+	$(GO) build -o /tmp/d04-lattice ./cmd/lattice
+	sh scripts-d04/battery.sh
+
+evidence-synaptic: ## build the Synaptic battery binary and run the Relationship Stewardship battery (IMPLEMENTATION-05 + A1)
+	$(GO) build -o /tmp/synaptic-lattice ./cmd/lattice
+	sh scripts-synaptic/build-estate.sh
+	sh scripts-synaptic/exercise.sh
 
 clean: ## remove built binaries and the bin/ directory
 	rm -rf bin

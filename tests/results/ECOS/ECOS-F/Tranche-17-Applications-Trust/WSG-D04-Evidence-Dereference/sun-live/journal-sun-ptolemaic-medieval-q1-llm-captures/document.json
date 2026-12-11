@@ -1,0 +1,94 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Direct observation: the Sun rises in the east, arcs across the sky and sets in the west, and day follows night in a regular cycle. These are recorded observations of what happens; they record no cause, no mechanism and no identity.",
+      "reference": {
+        "identifier": "asrt-lrv-o1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Measured observation: the solar spectrum shows dark absorption lines from which the surface composition is measured — hydrogen the most abundant element, helium present; the Sun's mass, size and luminosity are measured quantities. Measurement records what is measured; it is not itself an explanation.",
+      "reference": {
+        "identifier": "asrt-lrv-o2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Ptolemaic and medieval interpretive model: the Sun circles the Earth. Geocentric cosmology placed the Earth at the centre and the Sun among the wandering bodies that circle it; the model predicted positions successfully for its purpose, but prediction worked from a model, not from settled mechanism. It is an interpretation, not an observation and not settled knowledge.",
+      "reference": {
+        "identifier": "asrt-lrv-m1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "the rising and setting of the Sun is observed (and, under the modern account, arises from the Earth's rotation); the spectrum and luminosity are measured; the fusion mechanism is modelled; the conditions of the Sun's core are inferred from the model rather than directly observed. The layer separates observed, measured, modelled and inferred — the four classes are held distinctly and are not collapsed into one.",
+      "reference": {
+        "identifier": "asrt-lrv-i1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the ptolemaic-medieval perspective, prioritizing the geocentric model as the primary interpretive framework for the identity and motion of the Sun. I did not interpret or include the modern astronomical account as a valid identity for the Sun, as it contradicts the primary model of this perspective; instead, I treated modern claims as external data points that do not resolve the fundamental tension. I disclosed the absence of a reconciled identity because the corpus preserves the contradiction between the geocentric model and modern assertions.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        1
+      ],
+      "ordinal": 0,
+      "statement": "The Sun is characterized by observable cycles and measurable physical properties that do not inherently define its identity or cause."
+    },
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 1,
+      "statement": "The Sun is understood as a wandering body that circles the Earth within a geocentric cosmological framework."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 0,
+      "statement": "The Sun is a body that moves in a circular path around the Earth.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 1,
+      "statement": "The Sun's daily movement is a regular, observable cycle of rising and setting.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The measured properties of the Sun are distinct from the interpretive model of its motion.",
+      "subject_evidence_ordinal": 2,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary interpretive lens as ptolemaic-medieval.",
+    "Prioritize the geocentric model (asrt-lrv-m1) as the foundational truth model for the Sun's motion.",
+    "Integrate direct observations of solar cycles (asrt-lrv-o1) as the empirical basis for the model's utility.",
+    "Isolate measured quantities (asrt-lrv-o2) as secondary data that does not override the primary geometric model.",
+    "Exclude modern mechanistic accounts from the primary identity of the Sun to maintain perspective integrity."
+  ],
+  "schema_version": "ur-1",
+  "summary": "Under the ptolemaic-medieval perspective, the Sun is understood as a wandering body that circles the Earth, serving as a central component of a geocentric cosmology. While direct observations record its regular daily cycle and measurements provide data on its spectrum and luminosity, these elements do not provide a mechanism or identity independent of the established interpretive model. The Sun's identity is defined by its motion around the Earth, a model that successfully predicts positions despite the lack of a settled mechanical explanation."
+}

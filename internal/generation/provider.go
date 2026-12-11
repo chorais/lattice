@@ -38,6 +38,7 @@ import (
 
 	"github.com/chorais/lattice/internal/confidence"
 	gen "github.com/chorais/lattice/internal/contract/gen"
+	dereference "github.com/chorais/lattice/internal/dereference"
 	"github.com/chorais/lattice/internal/lens"
 	"github.com/chorais/lattice/internal/perspective"
 	"github.com/chorais/lattice/internal/store"
@@ -59,6 +60,28 @@ type ProviderRequest struct {
 	// Conditioning is the unconditioned posture: providers derive output
 	// exactly as every recorded run did (byte-identical invariants).
 	Conditioning *Conditioning
+	// Evidence carries the D-4 dereference evidence (AUTHORITY-ECOS-F-17-WS-G-
+	// SERVICE-REALISATION-DESIGN-04-DISPOSITION-01 §4; IMPLEMENTATION-04 D4-I1/
+	// D4-I2/D4-I3): the materialised assertion and relationship blocks that
+	// entered understanding formation, sealed by the dereference manifest. A
+	// nil Evidence is the identity-only formation posture of record (Impl-03;
+	// CF-SYN-1 before-state) — every recorded digest invariant executes there
+	// byte-identically (RL1 §11 additive-nil protection). CF-SYN-1 closure:
+	// the runtime shall answer "what does the understanding actually
+	// understand?" through dereferenced knowledge content rather than only
+	// identifiers.
+	Evidence *dereference.Evidence
+}
+
+// DeterministicProvider is an optional provider capability (DESIGN-04
+// D04-A4; IMPLEMENTATION-04 ADDENDUM-02 §11): a provider that declares
+// deterministic execution participates in Tier R1 replay (re-execution with
+// byte-identity expectation). A provider that does not implement this
+// interface is treated as non-deterministic — the fail-safe default — and
+// participates in Tier R2 witnessed-request replay only. No provider is
+// required to be deterministic to participate in R2.
+type DeterministicProvider interface {
+	Deterministic() bool
 }
 
 // ConfidenceFamilyVocabulary is the bounded confidence-family taxonomy of
@@ -279,6 +302,13 @@ type ProviderExecution struct {
 	// lens-conditioned postures of record stay byte-identical (RL1 §11
 	// protection; no invariant shift).
 	PerspectiveSetDigest string
+	// EvidenceDigest is the D-4 dereference manifest digest (IMPLEMENTATION-04
+	// D4-I3): the canonical digest of the dereference evidence — the exact
+	// content that entered formation. Empty — and carriage-free — for every
+	// execution under the identity-only posture of record, so every recorded
+	// digest invariant stays byte-identical (RL1 §11 additive-nil protection;
+	// no invariant shift).
+	EvidenceDigest string
 	// Result is the validated RS-10 Understanding Result.
 	Result *UnderstandingResult
 	// Digest is the canonical execution digest (deterministic, UR-F3).
@@ -316,6 +346,12 @@ func (x *ProviderExecution) Carriage() map[string]any {
 	// (no invariant shift; RL1 §11 protection carried forward).
 	if x.PerspectiveSetDigest != "" {
 		carriage["Perspective Set Digest"] = x.PerspectiveSetDigest
+	}
+	// D-4 (IMPLEMENTATION-04 D4-I3): the dereference evidence digest is
+	// disclosed only when carried — every identity-only execution of record is
+	// unchanged (no invariant shift; RL1 §11 additive-nil protection).
+	if x.EvidenceDigest != "" {
+		carriage["Evidence Digest"] = x.EvidenceDigest
 	}
 	return carriage
 }
@@ -393,6 +429,16 @@ func ExecuteProvider(p Provider, req ProviderRequest) (*ProviderExecution, error
 	if req.Conditioning != nil && len(req.Conditioning.PerspectiveSet) > 0 {
 		x.PerspectiveSetDigest = PerspectiveSetConditioningDigest(req.Conditioning.PerspectiveSet, req.Conditioning.ConflictStrategy)
 	}
+	// D-4 (IMPLEMENTATION-04 D4-I3): the dereference evidence digest enters the
+	// execution of record only when dereferenced content is carried — an
+	// identity-only execution carries no evidence digest at all, so every
+	// recorded posture of record stays byte-identical (RL1 §11 additive-nil
+	// protection; no invariant shift). TD-D04-I2: every projected artefact is
+	// already stamped with revision pin and content digest inside the evidence
+	// manifest sealed by this digest.
+	if req.Evidence != nil {
+		x.EvidenceDigest = req.Evidence.Digest
+	}
 	x.Digest = providerExecutionDigest(x)
 	return x, nil
 }
@@ -435,6 +481,12 @@ func providerExecutionDigest(x *ProviderExecution) string {
 	// byte-identically (no invariant shift; RL1 §11 protection).
 	if x.PerspectiveSetDigest != "" {
 		writeDigestLine(h, "perspective-set-digest", x.PerspectiveSetDigest)
+	}
+	// D-4 (IMPLEMENTATION-04 D4-I3): the evidence digest enters the execution
+	// digest only when present — the identity-only postures of record digest
+	// byte-identically (no invariant shift; RL1 §11 additive-nil protection).
+	if x.EvidenceDigest != "" {
+		writeDigestLine(h, "evidence-digest", x.EvidenceDigest)
 	}
 	return hex.EncodeToString(h.Sum(nil))
 }

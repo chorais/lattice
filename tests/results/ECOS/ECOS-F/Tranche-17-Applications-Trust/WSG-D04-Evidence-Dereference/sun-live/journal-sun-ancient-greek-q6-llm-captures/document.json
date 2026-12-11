@@ -1,0 +1,109 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Direct observation: the Sun rises in the east, arcs across and sets in the west, and day follows night in a regular cycle. These are recorded observations of what happens; they record no cause, no mechanism and no identity.",
+      "reference": {
+        "identifier": "asrt-lrv-o1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Measured observation: the solar spectrum shows dark absorption lines from which the surface composition is measured — hydrogen the most abundant element, helium present; the Sun's mass, size and luminosity are measured quantities. Measurement records what is measured; it is not itself an explanation.",
+      "reference": {
+        "identifier": "asrt-lrv-o2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Ancient Greek belief: the Sun is associated with Apollo, a divine association carried through mythological interpretation — the Sun drawn across the sky in a chariot. This was held as belief and story; it asserts an identity and a cause that the observations do not supply. It is a truth model of its holders, not an observation.",
+      "reference": {
+        "identifier": "asrt-lrv-b2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Modern astronomy: the Sun is a star, an enormous sphere of hot plasma in which hydrogen fuses into helium, releasing the energy measured as its luminosity; the Earth and the other planets orbit the Sun, which is the orbital centre of the solar system. This is a mechanistic account that explains the observations, subsumes the successful predictions and excludes neither the recorded beliefs nor the earlier model as history.",
+      "reference": {
+        "identifier": "asrt-lrv-k1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "the geocentric model asserts that the Sun circles the Earth; modern astronomy asserts that the Earth orbits the Sun. The two assertions cannot both hold as accounts of the and the Sun among the wandering bodies that circle it; the model predicted positions successfully for its purpose, but prediction worked from a model, not from settled mechanism.",
+      "reference": {
+        "identifier": "asrt-lrv-c1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 5,
+      "quote": "the Ra belief asserts that the Sun is a solar deity, the king of the gods; modern astronomy asserts that the Sun is a star powered by hydrogen fusion. The two assertions assign the Sun incompatible identities.",
+      "reference": {
+        "identifier": "asrt-lrv-c2",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate from the perspective of ancient-greek truth models to identify evidence that contradicts the divine association of the Sun with Apollo and the chariot-driven motion. I interpreted the tension between mythological identity and modern mechanistic accounts. I did not interpret the Egyptian Ra belief as a contradiction to the Greek perspective itself, but rather as a separate, non-contradictory truth model within the scope of the provided evidence, except where it directly clashed with the modern account. I disclose the absence of any lens-specific vocabulary or perspective explanation as per the execution parameters.",
+  "findings": [
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        3
+      ],
+      "ordinal": 0,
+      "statement": "The modern astronomical account of the Sun as a star contradicts the divine identity of the Sun as Apollo."
+    },
+      {
+      "class": "Structural",
+      "evidence_ordinals": [
+        4
+      ],
+      "ordinal": 1,
+      "statement": "The assertion that the Sun circles the Earth is contradicted by the modern assertion that the Earth orbits the Sun."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 0,
+      "statement": "The Sun is associated with Apollo and moves in a chariot.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        3
+      ],
+      "ordinal": 1,
+      "statement": "The Sun is a sphere of hot plasma where hydrogen fuses into helium.",
+      "status_recommendation": "Discard"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 3,
+      "ordinal": 0,
+      "statement": "The modern account of solar fusion contradicts the mythological identity of the Sun.",
+      "subject_evidence_ordinal": 2,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary truth model from the declared perspective (ancient-greek).",
+    "Scan the admitted estate for any claims that negate the identity of the Sun as Apollo or the chariot-based motion.",
+    "Evaluate the modern astronomical claims (asrt-lrv-k1) against the Greek mythological claims (asrt-lrv-b2).",
+    "Evaluate the geocentric model claims (asrt-lrv-c1) against the modern orbital claims (asrt-lrv-k1).",
+    "Determine if these contradictions are explicitly recorded in the evidence provided."
+  ],
+  "schema_version": "ur-1",
+  "summary": "From the ancient-greek perspective, the primary contradictions to the established truth model are found in the modern astronomical assertions. Specifically, the modern mechanistic account of the Sun as a star powered by fusion contradicts the divine identity of the Sun as Apollo, and the assertion of the Earth orbiting the Sun contradicts the established model of the Sun circling the Earth."
+}

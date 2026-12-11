@@ -1,0 +1,136 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Direct observation: the Sun rises in the east, arcs across the sky and sets in the west, and day follows night in a regular cycle. These are recorded observations of what happens; they record no cause, no mechanism and no identity.\n",
+      "reference": {
+        "identifier": "asrt-lrv-o1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Measured observation: the solar spectrum shows dark absorption lines from which the surface composition is measured — hydrogen the most abundant element, helium present; the Sun's mass, size and luminosity are measured quantities. Measurement records what is measured; it is not itself an explanation.\n",
+      "reference": {
+        "identifier": "asrt-lrv-o2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Ancient Egyptian belief: the Sun is Ra, the solar deity and king of the gods, who crosses the sky in his barque by day and passes through the underworld by night. This was held as belief and acted upon in cult and ritual; it asserts an entity and a cause that the observations do not supply. It is a truth model of its holders, not an observation.\n",
+      "reference": {
+        "identifier": "asrt-lrv-b1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Ancient Greek belief: the Sun is associated with Apollo, a divine association carried through mythological interpretation — the Sun drawn across the sky in a chariot. This was held as belief and story; it asserts an identity and a cause that the observations do not supply. It is a truth model of its holders, not an observation.\n",
+      "reference": {
+        "identifier": "asrt-lrv-b2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "Ptolemaic and medieval interpretive model: the Sun circles the Earth. Geocentric cosmology placed the Earth at the centre and the Sun among the wandering bodies that circle it; the model predicted positions successfully for its purpose, but prediction worked from a model, not from settled mechanism. It is an interpretation, not an observation and not settled knowledge. It is an interpretation, not an observation and not settled knowledge.\n",
+      "reference": {
+        "identifier": "asrt-lrv-m1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 5,
+      "quote": "Modern astronomy: the Sun is a star, an enormous sphere of hot plasma in which hydrogen fuses into helium, releasing the energy measured as its luminosity; the Earth and the other planets orbit the Sun, which is the orbital centre of the solar system. This is a mechanistic account that explains the observations, subsumes the successful predictions and excludes neither the recorded beliefs nor the earlier model as history.\n",
+      "reference": {
+        "identifier": "asrt-lrv-k1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 6,
+      "quote": "Observed-versus-inferred layer: the rising and setting of the Sun is observed (and, under the modern account, arises from the Earth's rotation); the spectrum and luminosity are measured; the fusion mechanism is modelled; the conditions of the Sun's core are inferred from the model rather than directly observed. The layer separates observed, measured, modelled and inferred — the four classes are held distinctly and are not collapsed into one.\n",
+      "reference": {
+        "identifier": "asrt-lrv-i1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 7,
+      "quote": "Contradiction, preserved without reconciliation: the geocentric model asserts that the Sun circles the Earth; modern astronomy asserts that the Earth orbits the Sun. The two assertions cannot both hold as accounts of the and the Sun circles the Earth; modern astronomy asserts that the Earth orbits the Sun. The two assertions cannot both hold as accounts of the same motion. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.\n",
+      "reference": {
+        "identifier": "asrt-lrv-c1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 8,
+      "quote": "Contradiction, preserved without reconciliation: the Ra belief asserts that the Sun is a solar deity, the king of the gods; modern astronomy asserts that the Sun is a star powered by hydrogen fusion. The two assertions assign the Sun incompatible identities. Both are recorded side by side; the conflict remains visible and no reconciliation is forced by this corpus.\n",
+      "reference": {
+        "identifier": "asrt-lrv-c2",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the ptolemaic-medieval perspective to identify evidence that contradicts the geocentric model. I interpreted the claims of modern astronomy and ancient mythological identities as direct contradictions to the established geocentric truth model. I did not interpret the validity of the modern mechanistic account, only its role as a source of contradiction to the primary perspective. No findings, assertions, or relationships were omitted as all relevant contradictions were identified.",
+  "findings": [
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        5,
+        7
+      ],
+      "ordinal": 0,
+      "statement": "The modern astronomical assertion of the Earth orbiting the Sun contradicts the geocentric model of the Sun circling the Earth."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        2,
+        5,
+        8
+      ],
+      "ordinal": 1,
+      "statement": "The modern astronomical assertion of the Sun as a star powered by fusion contradicts the identity of the Sun as a solar deity."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        7
+      ],
+      "ordinal": 0,
+      "statement": "Modern astronomy asserts a motion for the Earth and Sun that is incompatible with the geocentric model.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        8
+      ],
+      "ordinal": 1,
+      "statement": "Modern astronomy assigns an identity to the Sun that contradicts the Ra belief.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 5,
+      "ordinal": 0,
+      "statement": "The assertion of the geocentric model is contradicted by the assertion of modern astronomy.",
+      "subject_evidence_ordinal": 4,
+      "type": "Contradicts"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary truth model as the Ptolemaic/medieval geocentric model.",
+    "Scan the admitted estate for any claims that assert a different motion or identity for the Sun or Earth.",
+    "Locate the modern astronomy reference (asrt-lrv-k1) and the specific contradiction references (asrt-lrv-c1, asrt-lrv-c2).",
+    "Evaluate the modern astronomical claims against the geocentric model to confirm they constitute contradictions.",
+    "Verify that the identified contradictions are anchored to the provided evidence ordinals."
+  ],
+  "schema_version": "ur-1",
+  "summary": "Under the ptolemaic-medieval perspective, the admitted estate contains explicit contradictions in the form of modern astronomical assertions. Specifically, the modern claim that the Earth orbits the Sun directly contradicts the geocentric model of the Sun circling the Earth, and the modern identification of the Sun as a star powered by fusion contradicts the mythological identity of the Sun as a deity. These contradictions are preserved within the corpus without reconciliation."
+}

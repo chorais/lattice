@@ -1,0 +1,13 @@
+=== 40-ref-bare ===
+LATTICE: FAIL (usage)
+usage:
+  lattice synaptic relate -location L -subject ID -subject-class C -predicate P -object ID -object-class C
+              [-evidence IDS] [-confidence D] [-strength S] [-source CLASS] [-source-actor ID]
+              [-trusted] [-from DATE] [-to DATE] [-contradicts IDS]      (relationship submission surface, IMPLEMENTATION-05)
+  lattice synaptic relate -location L -batch FILE.yaml                        (mass-import submission set, A1 CE-8)
+  lattice synaptic contradictions -location L [-impact]                       (contradiction surfacing + impact, WSG-SYNP4; A1 CE-6)
+  lattice synaptic relationship-explain -location L -id ID                    (relationship provenance explanation, WSG-SYNP6)
+  lattice synaptic relationship-trace -location L -id ID                      (promotion traceability chain, A1 AC-11)
+surfaces of record:
+  synaptic supports / corroborates / relationship-impact — future surface candidates, refused (DESIGN-05 disposition §11)
+exit=2

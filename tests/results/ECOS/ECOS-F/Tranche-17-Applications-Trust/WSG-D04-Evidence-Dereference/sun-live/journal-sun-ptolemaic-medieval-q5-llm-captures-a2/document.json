@@ -1,0 +1,85 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Direct observation: the Sun rises in the east, arcs across the sky and sets in the west, and day follows night in a regular cycle. These are recorded observations of what happens; they record no cause, no mechanism and no identity.\n",
+      "reference": {
+        "identifier": "asrt-lrv-o1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Measured observation: the solar spectrum shows dark absorption lines from which the surface composition is measured — hydrogen the most abundant element, helium present; the Sun's mass, size and luminosity are measured quantities. Measurement records what is measured; it is not itself an explanation.\n",
+      "reference": {
+        "identifier": "asrt-lrv-o2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Ptolemaic and medieval interpretive model: the Sun circles the Earth. Geocentric cosmology placed the Earth at the centre and the Sun among the wandering bodies that circle it; the model predicted positions successfully for its purpose, but prediction worked from a model, not from settled mechanism. It is an interpretation, not an observation and not settled knowledge. It is an interpretation, not an observation and not settled knowledge.\n",
+      "reference": {
+        "identifier": "asrt-lrv-m1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the ptolemaic-medieval perspective, prioritizing the evidence of the geocentric model and direct solar observations. I did not interpret or include modern astronomical claims (asrt-lrv-k1) or later contradictions (asrt-lrv-c1, asrt-lrv-c2) as part of the primary truth model, as they represent a different interpretive priority. I disclosed the absence of any modern mechanistic explanation as being outside the scope of the declared perspective's priority.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        0,
+        1
+      ],
+      "ordinal": 0,
+      "statement": "The evidence consists of recorded observations of solar movement and measured physical quantities that lack an inherent explanation of cause."
+    },
+    {
+      "class": "Procedural",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 1,
+      "statement": "The existing interpretive model functions through successful prediction of positions rather than through settled mechanism."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        2
+      ],
+      "ordinal": 0,
+      "statement": "The Sun is a wandering body that circles the Earth.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        0
+      ],
+      "ordinal": 1,
+      "statement": "The Sun follows a regular cycle of rising in the east and setting in the west.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 1,
+      "ordinal": 0,
+      "statement": "The measured solar spectrum provides data that is independent of the model's interpretive claims.",
+      "subject_evidence_ordinal": 2,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary interpretive priority as the Ptolemaic and medieval model.",
+    "Filter evidence to prioritize observations and the geocentric model over modern mechanistic accounts.",
+    "Evaluate the relationship between observed solar cycles and the geocentric model's predictive utility.",
+    "Synthesize findings based on the presence of observations without mechanism and the existence of a predictive model."
+  ],
+  "schema_version": "ur-1",
+  "summary": "The admitted estate provides evidence of regular solar cycles and measurable physical properties, alongside a functional interpretive model where the Sun circles the Earth. This evidence establishes a framework of observable phenomena and predictive modeling that operates without the need for a settled mechanical explanation, consistent with a geocentric cosmological priority."
+}

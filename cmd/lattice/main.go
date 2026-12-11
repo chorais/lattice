@@ -74,6 +74,12 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return lifecycleCommand(args[0], args[1:], stdout, stderr)
 	case "discover":
 		return discoverCommand(args[1:], stdout, stderr)
+	case "pathfinder":
+		return runPathfinder(args[1:], stdout, stderr)
+	case "synthesis":
+		return runSynthesis(args[1:], stdout, stderr)
+	case "synaptic":
+		return runSynaptic(args[1:], stdout, stderr)
 	case "lookup":
 		return lookupCommand(args[1:], stdout, stderr)
 	case "trace", "verify", "inspect", "explain":
@@ -362,6 +368,9 @@ usage:
   lattice export     <scheme://id> --out PATH                                        (top-level export, ADDENDUM-05)
 	  lattice import     <scheme> PATH                                                   (top-level import, ADDENDUM-05)
 	  lattice discover   [-class C]... [-collection C]... [-id ID]                       (DM-1 chain operator, BL-X-6)
+	  lattice pathfinder discover|traverse|explore|collections|relationships|explain|differential [...]   (pathfinder discovery-stewardship surface, PF-G-1..G-9)
+	  lattice synthesis run -location L -perspective ID -question Q -evidence IDS -confidence VALUES [-lenses IDS]   (synthesis understanding-stewardship surface, IMPLEMENTATION-03)
+	  lattice synaptic relate|contradictions|relationship-explain|relationship-trace [...]   (synaptic relationship-stewardship surface, IMPLEMENTATION-05)
 	  lattice lookup     [PATTERN] [-class C] [-scheme S]                                (address lookup operator, BL-X-6)
 	  lattice trace      <scheme://id | scheme:id>                                       (resolution trace operator, BL-X-6)
 	  lattice verify     <scheme://id | scheme:id>                                       (address verification operator, BL-X-7)

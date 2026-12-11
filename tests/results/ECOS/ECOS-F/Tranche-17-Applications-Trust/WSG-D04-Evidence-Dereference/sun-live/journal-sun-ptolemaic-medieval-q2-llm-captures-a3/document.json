@@ -1,0 +1,103 @@
+{
+  "evidence": [
+    {
+      "ordinal": 0,
+      "quote": "Direct observation: the Sun rises in the east, arcs across the sky and sets in the west, and day follows night in a regular cycle. These are recorded observations of what happens; they record no cause, no mechanism and no identity.\n",
+      "reference": {
+        "identifier": "asrt-lrv-o1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 1,
+      "quote": "Measured observation: the solar spectrum shows dark absorption lines from which the surface composition is measured — hydrogen the most abundant element, helium present; the Sun's mass, size and luminosity are measured quantities. Measurement records what is measured; it is not itself an explanation.\n",
+      "reference": {
+        "identifier": "asrt-lrv-o2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 2,
+      "quote": "Ancient Egyptian belief: the Sun is Ra, the solar deity and king of the gods, who crosses the and passes through the underworld by night. This was held as belief and acted upon in cult and ritual; it asserts an identity and a cause that the observations do not supply. It is a truth model of its holders, not an observation.\n",
+      "reference": {
+        "identifier": "asrt-lrv-b1",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 3,
+      "quote": "Ancient Greek belief: the Sun is associated with Apollo, a divine association carried through mythological interpretation — the Sun drawn across the sky in a chariot. This was held as belief and story; it asserts an identity and a cause that the observations do not supply. It is a truth model of its holders, not an observation.\n",
+      "reference": {
+        "identifier": "asrt-lrv-b2",
+        "target_class": "FA-ASSERTION"
+      }
+    },
+    {
+      "ordinal": 4,
+      "quote": "Ptolemaic and medieval interpretive model: the Sun circles the Earth. Geocentric cosmology placed the Earth at the centre and the Sun among the wandering bodies that circle it; the model predicted positions successfully for its purpose, but prediction worked from a model, not from settled mechanism. It is an interpretation, not an observation and not settled knowledge. It is an interpretation, not an observation and not settled knowledge.\n",
+      "reference": {
+        "identifier": "asrt-lrv-m1",
+        "target_class": "FA-ASSERTION"
+      }
+    }
+  ],
+  "explanation": "This execution interpreted the admitted estate through the ptolemaic-medieval perspective, prioritizing the geocentric model and associated mythological identities as the primary truth models for causation. I did not interpret or include the modern astronomical account (asrt-lrv-k1) as a cause, as it contradicts the declared perspective's priority. I disclosed the absence of a settled mechanism, as the admitted evidence for the primary model explicitly states it lacks a settled mechanism.",
+  "findings": [
+    {
+      "class": "Structural",
+      "evidence_ordinals": [
+        4
+      ],
+      "ordinal": 0,
+      "statement": "The primary interpretive model for the Sun's motion is geocentric, placing the Earth at the center with the Sun circling it."
+    },
+    {
+      "class": "Anomaly",
+      "evidence_ordinals": [
+        0,
+        1
+      ],
+      "ordinal": 1,
+      "statement": "Direct observations and measurements of the Sun record its behavior and composition but do not provide a cause for its motion."
+    }
+  ],
+  "proposed_assertions": [
+    {
+      "class": "Primary",
+      "evidence_ordinals": [
+        4
+      ],
+      "ordinal": 0,
+      "statement": "The Sun moves in a circle around the Earth.",
+      "status_recommendation": "Adopt"
+    },
+    {
+      "class": "Supporting",
+      "evidence_ordinals": [
+        2,
+        3
+      ],
+      "ordinal": 1,
+      "statement": "The Sun's movement is driven by the actions of deities such as Ra or Apollo.",
+      "status_recommendation": "Adopt"
+    }
+  ],
+  "proposed_relationships": [
+    {
+      "object_evidence_ordinal": 4,
+      "ordinal": 0,
+      "statement": "The observed daily cycle of the Sun is explained by the geocentric model of the Sun circling the Earth.",
+      "subject_evidence_ordinal": 0,
+      "type": "Supports"
+    }
+  ],
+  "reasoning_trace": [
+    "Identify the primary interpretive priority from the ptolemaic-medieval perspective.",
+    "Evaluate the geocentric model (asrt-lrv-m1) as the foundational mechanism for motion.",
+    "Examine earlier mythological references (asrt-lrv-b1, asrt-lrv-b2) for causal identities that complement the geocentric model.",
+    "Assess the role of direct observations (asrt-lrv-o1) as the phenomena requiring explanation by the model.",
+    "Exclude modern astronomical accounts (asrt-lrv-k1) to maintain the integrity of the declared perspective."
+  ],
+  "schema_version": "ur-1",
+  "summary": "Under the ptolemaic-medieval perspective, the movement of the Sun is understood through a geocentric model where the Sun circles the Earth. While direct observations record the Sun's daily path and its physical properties, these observations do not provide a cause; instead, the motion is interpreted through a model of planetary wandering and supported by mythological identities where the Sun is driven by divine entities like Ra or Apollo."
+}

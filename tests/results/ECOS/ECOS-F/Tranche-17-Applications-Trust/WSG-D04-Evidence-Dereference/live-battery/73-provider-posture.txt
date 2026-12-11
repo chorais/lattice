@@ -1,0 +1,44 @@
+=== provider posture + witnessed-carriage record (all live runs) ===
+--- 10-llm-a-live-run-1.txt
+  provider: ollama gemma4:12b (Live Ollama witnessed-request provider (IMPLEMENTATION-04 ADDENDUM-02 dual-provider validation; Tier R2 replay — the request identity is pinned, the response is witnessed, never re-derived); no capture directory — the witnessed request is the materialised render of record)
+  exit=0
+--- 11-llm-a-live-run-2.txt
+  provider: ollama gemma4:12b (Live Ollama witnessed-request provider (IMPLEMENTATION-04 ADDENDUM-02 dual-provider validation; Tier R2 replay — the request identity is pinned, the response is witnessed, never re-derived); no capture directory — the witnessed request is the materialised render of record)
+  exit=0
+--- 12-llm-a-echo.txt
+  provider: generation-echo v1 (Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure))
+  exit=0
+--- 20-llm-b-live-blue.txt
+  provider: ollama gemma4:12b (Live Ollama witnessed-request provider (IMPLEMENTATION-04 ADDENDUM-02 dual-provider validation; Tier R2 replay — the request identity is pinned, the response is witnessed, never re-derived); no capture directory — the witnessed request is the materialised render of record)
+  exit=0
+--- 21-llm-b-live-red.txt
+  provider: ollama gemma4:12b (Live Ollama witnessed-request provider (IMPLEMENTATION-04 ADDENDUM-02 dual-provider validation; Tier R2 replay — the request identity is pinned, the response is witnessed, never re-derived); no capture directory — the witnessed request is the materialised render of record)
+  exit=0
+--- 22-llm-b-echo-blue.txt
+  provider: generation-echo v1 (Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure))
+  exit=0
+--- 23-llm-b-echo-red.txt
+  provider: generation-echo v1 (Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure))
+  exit=0
+--- 30-llm-c-live-contradicts.txt
+  provider: ollama gemma4:12b (Live Ollama witnessed-request provider (IMPLEMENTATION-04 ADDENDUM-02 dual-provider validation; Tier R2 replay — the request identity is pinned, the response is witnessed, never re-derived); no capture directory — the witnessed request is the materialised render of record)
+  exit=0
+--- 31-llm-c-echo-contradicts.txt
+  provider: generation-echo v1 (Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure))
+  exit=0
+--- 40-llm-d-live-conditioned.txt
+  provider: ollama gemma4:12b (Live Ollama witnessed-request provider (IMPLEMENTATION-04 ADDENDUM-02 dual-provider validation; Tier R2 replay — the request identity is pinned, the response is witnessed, never re-derived); no capture directory — the witnessed request is the materialised render of record)
+  exit=0
+--- 41-llm-d-echo-conditioned.txt
+  provider: generation-echo v1 (Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure))
+  exit=0
+--- 50-llm-e-live-full.txt
+  provider: ollama gemma4:12b (Live Ollama witnessed-request provider (IMPLEMENTATION-04 ADDENDUM-02 dual-provider validation; Tier R2 replay — the request identity is pinned, the response is witnessed, never re-derived); no capture directory — the witnessed request is the materialised render of record)
+  exit=0
+--- 51-llm-e-echo-full.txt
+  provider: generation-echo v1 (Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure))
+  exit=0
+  Disclosure: the declared live model is gemma4:12b — a member of the lrv closed model set, executed
+  against the declared host 192.168.68.86:11434. The lattice runtime provider is independent of the
+  lrv closed set; the model is declared per run, never assumed (D04-A4). lrv itself is untouched —
+  it never gains dereference (identity-only posture preserved at that surface).

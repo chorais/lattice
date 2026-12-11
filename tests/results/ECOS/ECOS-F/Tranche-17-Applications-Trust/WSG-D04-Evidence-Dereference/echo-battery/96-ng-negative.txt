@@ -1,0 +1,8 @@
+=== negative validation (typed, fail-closed) ===
+  60-ng-1-phantom: exit=1 — LATTICE: FAIL (understand): dereference: ET-1 dereference (Assertion): declared corpus reference FA-ASSERTION/asrt-phantom-999 does not resolve in the estate — a phantom reference is refused, never silently absorbed (NG-1; GAP1 W3 closure): phantom reference
+  61-ng-4-mesh: exit=1 — LATTICE: FAIL (understand): dereference: ET-1 dereference (Visibility Classification): assertion FA-ASSERTION/asrt-mesh-001 carries visibility classification "Mesh" — only "Standard" is admitted into formation; restricted content never enters understanding and no membership is invented (NG-4; CAND-0118/ADR-0127 deferral): visibility-restricted content
+  62-ng-1-phantom-blue: exit=1 — LATTICE: FAIL (understand): dereference: ET-1 dereference (Assertion): declared corpus reference FA-ASSERTION/asrt-phantom-999 does not resolve in the estate — a phantom reference is refused, never silently absorbed (NG-1; GAP1 W3 closure): phantom reference
+  coverage disclosure: NG-2 (stale revision pin), NG-3 (content-drift) and NG-5 (invalid projection chain)
+  are exercised at the dereference unit-test level and through the replay Verify path — no direct
+  understand-surface trigger exists for them because pinned revision pins in the battery estates
+  are current by construction; the unit coverage is cited in the Negative Validation Report (D04-I5).

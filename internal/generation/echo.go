@@ -54,6 +54,12 @@ func (p *EchoProvider) Posture() string {
 	return "Local Deterministic Echo (WS-D-UR-01 constraint C5 — the Real-LLM hold does not fork the structure)"
 }
 
+// Deterministic declares the echo provider's deterministic execution posture
+// (DESIGN-04 D04-A4; IMPLEMENTATION-04 ADDENDUM-02 §11): the echo participates
+// in Tier R1 replay (re-execution with byte-identity expectation) and its
+// request-identity digest is re-derivable (TD-SYN-7A).
+func (p *EchoProvider) Deterministic() bool { return true }
+
 // Execute produces the echo document over the declared request: the admitted
 // estate echoed verbatim into the nine-section contract.
 //
@@ -104,11 +110,32 @@ func (p *EchoProvider) Execute(req ProviderRequest) (ProviderOutput, error) {
 			"Understanding Result contract; no interpretation beyond the echo is fabricated, no relationship is proposed, and no " +
 			"confidence recommendation is carried — optional means optional, absent remains absent (DP-DA-G/ACM-4 posture).",
 	}
+	// D-4 dereference carriage (IMPLEMENTATION-04 D4-I1): the RD-1 trace line
+	// discloses the dereference carriage exactly when dereferenced content is
+	// carried. With a nil Evidence the trace is unchanged — every recorded
+	// unconditioned posture of record stays byte-identical (RL1 §11 additive-nil
+	// protection; no invariant shift).
+	if req.Evidence != nil {
+		out.ReasoningTrace = append(out.ReasoningTrace, dereferenceCarriageTrace(req.Evidence))
+	}
 
 	for i, item := range items {
 		quote := item.Explanation
 		if !trimNonEmpty(quote) {
 			quote = "Disposition " + item.Disposition
+		}
+		contentStamp := ""
+		if req.Evidence != nil {
+			if block, ok := dereferenceBlockFor(req.Evidence, item.Reference); ok {
+				// D-4 content-aware posture: the evidence quote becomes the
+				// dereferenced statement and the finding carries the content stamp —
+				// the understanding reasons over knowledge content, not identity
+				// (CF-SYN-1 closure). Without a block for this reference the legacy
+				// quote is kept defensively — nothing is fabricated over an absent
+				// dereference.
+				quote = block.Statement
+				contentStamp = contentStampSuffix(block)
+			}
 		}
 		out.Evidence = append(out.Evidence, ProviderEvidence{
 			Ordinal:   i,
@@ -118,8 +145,8 @@ func (p *EchoProvider) Execute(req ProviderRequest) (ProviderOutput, error) {
 		out.Findings = append(out.Findings, ProviderFinding{
 			Ordinal: i,
 			Class:   vocab.FindingClasses[i%len(vocab.FindingClasses)],
-			Statement: fmt.Sprintf("Echo finding over admitted item %s/%s (disposition %s): %s",
-				item.Reference.TargetClass, item.Reference.Identifier, item.Disposition, quote),
+			Statement: fmt.Sprintf("Echo finding over admitted item %s/%s (disposition %s): %s%s",
+				item.Reference.TargetClass, item.Reference.Identifier, item.Disposition, quote, contentStamp),
 			EvidenceOrdinals: []int{i},
 		})
 		recommendation := vocab.StatusRecommendationClasses[i%len(vocab.StatusRecommendationClasses)]
@@ -231,6 +258,13 @@ func (p *EchoProvider) executeConditioned(req ProviderRequest, cond *Conditionin
 		out.ReasoningTrace = append(out.ReasoningTrace,
 			"LV-2 lens conditioning carriage: "+strings.Join(carriage, "; "))
 	}
+	// D-4 dereference carriage (IMPLEMENTATION-04 D4-I1): the RD-1 trace line
+	// discloses the dereference carriage exactly when dereferenced content is
+	// carried; every recorded conditioned run without dereference stays
+	// byte-identical (RL1 §11 additive-nil protection; no invariant shift).
+	if req.Evidence != nil {
+		out.ReasoningTrace = append(out.ReasoningTrace, dereferenceCarriageTrace(req.Evidence))
+	}
 
 	for _, r := range ordered {
 		i, item := r.rank, r.item
@@ -274,16 +308,31 @@ func (p *EchoProvider) executeConditioned(req ProviderRequest, cond *Conditionin
 				condNote = " with no lens conditioning salience match (absence disclosed)"
 			}
 		}
+		// D-4 dereference carriage (IMPLEMENTATION-04 D4-I1): the evidence quote
+		// and the finding content substitute the dereferenced statement exactly
+		// when dereferenced content is carried — the declared basis of record
+		// (above) stays computed from the ORIGINAL selection basis, so the LV-1
+		// and LV-2 notices stay stable with the content carriage. With a nil
+		// Evidence both substitutions are inert: byte-identical to every recorded
+		// conditioned run (RL1 §11 additive-nil protection; no invariant shift).
+		evidenceQuote := quote
+		contentStamp := ""
+		if req.Evidence != nil {
+			if block, ok := dereferenceBlockFor(req.Evidence, item.Reference); ok {
+				evidenceQuote = block.Statement
+				contentStamp = contentStampSuffix(block)
+			}
+		}
 		out.Evidence = append(out.Evidence, ProviderEvidence{
 			Ordinal:   i,
 			Reference: item.Reference,
-			Quote:     quote,
+			Quote:     evidenceQuote,
 		})
 		out.Findings = append(out.Findings, ProviderFinding{
 			Ordinal: i,
 			Class:   vocab.FindingClasses[i%len(vocab.FindingClasses)],
-			Statement: fmt.Sprintf("Conditioned echo finding [priority %d] under perspective %s%s%s over admitted item %s (disposition %s): %s",
-				i, cond.DeclaredPerspective, vocabNote, condNote, key, item.Disposition, quote),
+			Statement: fmt.Sprintf("Conditioned echo finding [priority %d] under perspective %s%s%s over admitted item %s (disposition %s): %s%s",
+				i, cond.DeclaredPerspective, vocabNote, condNote, key, item.Disposition, evidenceQuote, contentStamp),
 			EvidenceOrdinals: []int{i},
 		})
 		recommendation := vocab.StatusRecommendationClasses[i%len(vocab.StatusRecommendationClasses)]
@@ -532,6 +581,15 @@ func (p *EchoProvider) executeMultiPerspective(req ProviderRequest, cond *Condit
 		out.ReasoningTrace = append(out.ReasoningTrace,
 			"LV-2 lens conditioning carriage: "+strings.Join(carriage, "; "))
 	}
+	// D-4 dereference carriage (IMPLEMENTATION-04 D4-I1): the RD-1 trace line
+	// discloses the dereference carriage exactly when dereferenced content is
+	// carried; the conditioned derivation stays reference-based otherwise — the
+	// declared-basis-of-record doctrine pins attribution (disclosed posture;
+	// every recorded conditioned run without dereference stays byte-identical,
+	// RL1 §11 additive-nil protection).
+	if req.Evidence != nil {
+		out.ReasoningTrace = append(out.ReasoningTrace, dereferenceCarriageTrace(req.Evidence))
+	}
 
 	for _, r := range ordered {
 		i, item := r.rank, r.item
@@ -564,6 +622,13 @@ func (p *EchoProvider) executeMultiPerspective(req ProviderRequest, cond *Condit
 				condNote = " with no lens conditioning salience match (absence disclosed)"
 			}
 		}
+		// D-4 dereference carriage (IMPLEMENTATION-04 D4-I1): the MPV derivation
+		// stays reference-based with the RD-1 trace disclosure above — the
+		// declared-basis-of-record doctrine pins attribution; the carriage into
+		// formation is disclosed on the reasoning trace and through the
+		// materialised request render (MR-1), never silently substituted here
+		// (disclosed posture; every recorded MPV run without dereference stays
+		// byte-identical, RL1 §11 additive-nil protection).
 		out.Evidence = append(out.Evidence, ProviderEvidence{
 			Ordinal:   i,
 			Reference: item.Reference,
