@@ -23,9 +23,11 @@ import (
 	"testing"
 
 	gen "github.com/chorais/lattice/internal/contract/gen"
+	"github.com/chorais/lattice/internal/registryseam"
 	"github.com/chorais/lattice/internal/store/fs"
 	"github.com/chorais/lattice/internal/synaptic"
 	"github.com/chorais/lattice/internal/synthesis"
+	understanding "github.com/chorais/lattice/internal/understanding"
 )
 
 const synFixtures = "../../tests/fixtures/generated"
@@ -433,5 +435,193 @@ func TestTIT15AdvisoryContextDisclosure(t *testing.T) {
 	stripped := stdoutTension[:idx] + stdoutTension[estateIdx:]
 	if stripped != stdoutDefault {
 		t.Fatalf("tension disclosure altered the run output beyond the disclosure block (PT-1..PT-6 violation):\n--- default ---\n%s\n--- stripped ---\n%s", stdoutDefault, stripped)
+	}
+}
+
+// --- Understanding Tension disclosure surface (UT-5 / UT-G5;
+// AUTHORITY-ECOS-F-17-WS-G-UNDERSTANDING-TENSION-REALISATION-01) ---
+
+// cliTensionULID mirrors the certified test posture: deterministic canonical
+// ULIDs for test identities (same base and alphabet as the internal suites).
+const cliTensionULIDBase = "01ARZ3NDEKTSV4RRFFQ69G5F"
+
+const cliTensionULIDAlphabet = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
+
+func cliTensionULID(n int) string {
+	return cliTensionULIDBase + string(cliTensionULIDAlphabet[(n/32)%32]) + string(cliTensionULIDAlphabet[n%32])
+}
+
+// cliTensionFixture builds a valid Understanding Artefact candidate
+// (V-1..V-9 once the digest is computed), mirrored from the certified reeval
+// fixture posture used across the internal understanding suites.
+func cliTensionFixture(n int) gen.Understanding {
+	a := gen.Understanding{
+		Id:        cliTensionULID(n),
+		Namespace: understanding.NamespaceUnderstanding,
+		Name:      "test-understanding",
+		Version:   "1.0.0",
+		UnderstandingResults: []map[string]any{
+			{"result": "descriptive observation", "detail": "the demonstration content"},
+		},
+		UnderstandingCandidates: []map[string]any{
+			{"candidate": "descriptive candidate content"},
+		},
+		UnderstandingSignals: []map[string]any{
+			{"signal": "descriptive signal content"},
+		},
+		Authority: "Programme Authority (ECOS charter lineage)",
+		Provenance: map[string]any{
+			"producing-event":   cliTensionULID(n + 100),
+			"domain":            "ECOS",
+			"authority-posture": "direct authority under the Programme Authority charter lineage",
+		},
+		DerivedFrom: []gen.RecordReference{
+			{TargetClass: understanding.ClassUnderstanding, Identifier: cliTensionULID(n + 1)},
+		},
+		SourceKnowledge: []gen.RecordReference{
+			{TargetClass: "FA-ASSERTION", Identifier: cliTensionULID(n + 2)},
+		},
+		ReplayPins: map[string]any{
+			"knowledge-state":  "register-baseline-14",
+			"perspective":      "programme-authority",
+			"lens-chain":       []any{"governance-lens", "certification-lens"},
+			"reasoning-goal":   "the CLI question of record",
+			"strategy":         "specification-consumption",
+			"provider":         "test-provider",
+			"provider-version": "1.0.0",
+			"model-version":    "1.0.0",
+			"context":          "ECOS-F:17 WS-G operator surface",
+		},
+		CanonicalInputDigests: map[string]any{
+			"knowledge-state": "sha256:" + strings.Repeat("aa", 32),
+		},
+	}
+	return a
+}
+
+// cliTensionAdmit computes the canonical production digest and admits the
+// candidate through the certified understanding admission path.
+func cliTensionAdmit(t *testing.T, upath *understanding.Path, a gen.Understanding) gen.Understanding {
+	t.Helper()
+	digest, err := understanding.ComputeDigest(a)
+	if err != nil {
+		t.Fatalf("compute fixture digest: %v", err)
+	}
+	a.CanonicalProductionDigest = digest
+	if _, err := upath.Admit(a); err != nil {
+		t.Fatalf("admit understanding fixture: %v", err)
+	}
+	return a
+}
+
+// cliTensionEstate seeds two understandings over one declared formation scope
+// (identical reasoning-goal pin) whose formed outcomes diverge — the
+// competing-understanding posture — with a recorded conceptual opposition
+// declared by the second against the first.
+func cliTensionEstate(t *testing.T) *fs.Provider {
+	t.Helper()
+	st, err := fs.Open(t.TempDir())
+	if err != nil {
+		t.Fatalf("open filesystem provider: %v", err)
+	}
+	upath, err := understanding.New(st, registryseam.RegisterRevision)
+	if err != nil {
+		t.Fatalf("new understanding path: %v", err)
+	}
+	cliTensionAdmit(t, upath, cliTensionFixture(1))
+	second := cliTensionFixture(2)
+	second.UnderstandingResults = []map[string]any{
+		{"result": "descriptive observation", "detail": "the opposed formed outcome"},
+	}
+	second.Metadata = map[string]any{"conceptual-opposition": cliTensionULID(1)}
+	cliTensionAdmit(t, upath, second)
+	return st
+}
+
+// TestSynthesisTensionDisclosure (UT-5 / UT-G5): `lattice synthesis tension`
+// discloses the derived understanding tension as read-only advisory output —
+// scope, assessment band and score, contributor identity, declared lineage of
+// record per contributor ("declared reference of record; resolution not
+// asserted"), the R1 replay line with variance NONE, the advisory status and
+// the zero-estate-write footer — and writes nothing to the estate. The
+// -witness declaration appends the R2 witnessed disclosure; a second identical
+// invocation is byte-identical (purity at the surface); an empty estate
+// discloses absence rather than fabricating; the missing -location refusal is
+// typed.
+func TestSynthesisTensionDisclosure(t *testing.T) {
+	st := cliTensionEstate(t)
+	loc := st.Root()
+	if loc == "" {
+		t.Fatalf("filesystem provider location unavailable")
+	}
+	args := []string{"synthesis", "tension", "-location", loc}
+	code, out, errOut := runCapture(t, args...)
+	if code != 0 {
+		t.Fatalf("synthesis tension exit %d (stderr: %q)", code, errOut)
+	}
+	for _, want := range []string{
+		"UNDERSTANDING TENSION (advisory disclosure — informational only, never a decision input; ADR-0160 / UT-5 / TDI-PD-5)",
+		"scope: ECOS-UNDERSTANDING-SCOPE:the CLI question of record",
+		"scope: ECOS-UNDERSTANDING:" + cliTensionULID(1) + "->ECOS-UNDERSTANDING:" + cliTensionULID(2),
+		"assessment: HIGH (score 0.6)",
+		"driver: understanding-divergence",
+		"contributor: ECOS-UNDERSTANDING/" + cliTensionULID(1),
+		"contributor: ECOS-UNDERSTANDING/" + cliTensionULID(2),
+		"lineage " + cliTensionULID(1) + ": declared Derived From: ECOS-UNDERSTANDING/" + cliTensionULID(2) + " (declared reference of record; resolution not asserted)",
+		"replay: identity/score/band matched — variance NONE (R1; TIT-3)",
+		"advisory status: informational only",
+		"estate writes: none",
+	} {
+		if !strings.Contains(out, want) {
+			t.Fatalf("tension disclosure missing %q\n--- stdout ---\n%s", want, out)
+		}
+	}
+
+	// -witness appends the R2 witnessed disclosure per assessment (the block
+	// interleaves between assessments, so it extends rather than prefixes).
+	code, outWitness, errOut := runCapture(t, append(append([]string{}, args...), "-witness")...)
+	if code != 0 {
+		t.Fatalf("synthesis tension -witness exit %d (stderr: %q)", code, errOut)
+	}
+	if !strings.Contains(outWitness, "tension-witness revision="+synthesis.UnderstandingDerivationRevision) || len(outWitness) <= len(out) {
+		t.Fatalf("-witness disclosure absent or not an extension of the base disclosure\n--- stdout ---\n%s", outWitness)
+	}
+	for _, line := range strings.Split(strings.TrimRight(out, "\n"), "\n") {
+		if !strings.Contains(outWitness, line) {
+			t.Fatalf("-witness output dropped a base disclosure line: %q", line)
+		}
+	}
+
+	// Purity at the surface: a second identical invocation is byte-identical.
+	code, outAgain, errOut := runCapture(t, args...)
+	if code != 0 {
+		t.Fatalf("synthesis tension (second run) exit %d (stderr: %q)", code, errOut)
+	}
+	if outAgain != out {
+		t.Fatalf("identical invocations produced divergent disclosure:\n--- run A ---\n%s\n--- run B ---\n%s", out, outAgain)
+	}
+
+	// The empty estate discloses absence; nothing is fabricated.
+	empty, err := fs.Open(t.TempDir())
+	if err != nil {
+		t.Fatalf("open empty estate: %v", err)
+	}
+	code, outEmpty, errOut := runCapture(t, "synthesis", "tension", "-location", empty.Root())
+	if code != 0 {
+		t.Fatalf("synthesis tension (empty estate) exit %d (stderr: %q)", code, errOut)
+	}
+	for _, want := range []string{
+		"understanding tension: empty (disclosed absence",
+		"estate writes: none",
+	} {
+		if !strings.Contains(outEmpty, want) {
+			t.Fatalf("empty-estate disclosure missing %q\n--- stdout ---\n%s", want, outEmpty)
+		}
+	}
+
+	// The missing -location refusal is typed and fail-closed.
+	code, _, errOut = runCapture(t, "synthesis", "tension")
+	if code != 1 || !strings.Contains(errOut, "-location is required") {
+		t.Fatalf("missing -location refusal: exit %d stderr %q", code, errOut)
 	}
 }

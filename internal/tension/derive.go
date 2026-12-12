@@ -9,7 +9,10 @@ import (
 // The side namespace of record — closed per derivation revision r1 (TDI-D6
 // derivation matrix enforcement). A side outside the namespace is a typed
 // refusal at assessment time; a derivation surface cannot introduce a side
-// the matrix has not declared.
+// the matrix has not declared. The understanding family completes the r1
+// matrix: TDI-D6 always authorised the understanding axis (Input 6); this
+// namespace makes its side family first-class alongside the relationship
+// families already realised.
 const (
 	// Contradiction entity sides: the left and right claim of a surfaced
 	// contradiction artefact (A1 contradiction model).
@@ -28,6 +31,13 @@ const (
 	// namespace member is "provenance:<actor>", and the actor may never be
 	// empty (no provenance is never a side).
 	SidePrefixProvenance = "provenance:"
+	// Understanding divergence prefix: one side per divergence-of-record
+	// over the same formation scope. The discriminator is the divergence
+	// digest — the namespace member is "understanding:<divergence-digest>".
+	// Every formed outcome that competes within one formation scope carries
+	// its own divergence digest, so each digest is one side and the competing
+	// digests are the opposing sides of the understanding axis.
+	SidePrefixUnderstanding = "understanding:"
 )
 
 // ValidateSide refuses any side outside the declared namespace of record.
@@ -46,6 +56,12 @@ func ValidateSide(side string) error {
 			return nil
 		}
 		return fmt.Errorf("tension: side %q carries an empty provenance actor — no provenance is never a side of record", side)
+	}
+	if strings.HasPrefix(side, SidePrefixUnderstanding) {
+		if digest := strings.TrimPrefix(side, SidePrefixUnderstanding); digest != "" {
+			return nil
+		}
+		return fmt.Errorf("tension: side %q carries an empty understanding divergence digest — no divergence is never a side of record", side)
 	}
 	return fmt.Errorf("tension: side %q is outside the declared side namespace of revision %q (TDI-D6 matrix enforcement)", side, DefaultPolicy().Revision)
 }

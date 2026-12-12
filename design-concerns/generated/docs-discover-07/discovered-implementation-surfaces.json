@@ -11,7 +11,7 @@
   },
   "register": {
     "source_id": "docs/contracts/implementation-register.md",
-    "sha256": "ccd5e534e16977dfee9784e03da242aad8398cb338f73bb2a29f9eb6e2ee558d",
+    "sha256": "ca0de42ae36265b87fd696964aabcadffed9790593a94b1592fbfd4a33b1a92b",
     "revision": "c071e980301bc976b4f409ac5c6687bd75deff5f",
     "status_line": "**Status:** Recorded — dispositioned by the Authority on 2026-12-10. The",
     "disposition_date": "2026-12-10",
@@ -22,8 +22,8 @@
     },
     "totals": {
       "total": 58,
-      "Implemented": 45,
-      "Partial": 6,
+      "Implemented": 44,
+      "Partial": 7,
       "NotStarted": 7,
       "register_line": 130
     }
@@ -407,18 +407,9 @@
       "evidence_text": "`internal/topology`"
     },
     {
-      "concept": "trust",
-      "state": "Implemented",
-      "register_line": 100,
-      "evidence": [
-        "internal/authoritytrust"
-      ],
-      "evidence_text": "`internal/authoritytrust`"
-    },
-    {
       "concept": "understanding",
       "state": "Implemented",
-      "register_line": 101,
+      "register_line": 100,
       "evidence": [
         "internal/understanding",
         "cmd/understanding"
@@ -428,7 +419,7 @@
     {
       "concept": "understanding-artefact",
       "state": "Implemented",
-      "register_line": 102,
+      "register_line": 101,
       "evidence": [
         "internal/understanding"
       ],
@@ -437,7 +428,7 @@
     {
       "concept": "understanding-event",
       "state": "Implemented",
-      "register_line": 103,
+      "register_line": 102,
       "evidence": [
         "internal/understandingevent"
       ],
@@ -446,7 +437,7 @@
     {
       "concept": "understanding-generation",
       "state": "Implemented",
-      "register_line": 104,
+      "register_line": 103,
       "evidence": [
         "internal/generation"
       ],
@@ -455,7 +446,7 @@
     {
       "concept": "visibility",
       "state": "Implemented",
-      "register_line": 105,
+      "register_line": 104,
       "evidence": [
         "internal/determination/determination.go",
         "internal/evolution/foundation.go",
@@ -467,7 +458,7 @@
     {
       "concept": "fact-status",
       "state": "Partial",
-      "register_line": 111,
+      "register_line": 110,
       "evidence": [
         "internal/contract/gen/latticecontracts_gen.go"
       ],
@@ -478,7 +469,7 @@
     {
       "concept": "knowledge",
       "state": "Partial",
-      "register_line": 112,
+      "register_line": 111,
       "evidence": [
         "internal/perspective",
         "internal/lens",
@@ -492,7 +483,7 @@
     {
       "concept": "maturity",
       "state": "Partial",
-      "register_line": 113,
+      "register_line": 112,
       "evidence": [
         "internal/stimulus/behaviour/maturity.go",
         "internal/assessment"
@@ -504,7 +495,7 @@
     {
       "concept": "memory",
       "state": "Partial",
-      "register_line": 114,
+      "register_line": 113,
       "evidence": [
         "internal/stimulus/behaviour",
         "internal/store"
@@ -516,7 +507,7 @@
     {
       "concept": "observation",
       "state": "Partial",
-      "register_line": 115,
+      "register_line": 114,
       "evidence": [
         "internal/understanding/evidence.go"
       ],
@@ -527,7 +518,7 @@
     {
       "concept": "signal",
       "state": "Partial",
-      "register_line": 116,
+      "register_line": 115,
       "evidence": [
         "internal/assessment/outcome.go",
         "internal/stimulus/behaviour",
@@ -536,6 +527,17 @@
       "evidence_text": "`type Signal` in `internal/assessment/outcome.go`; signal-handler candidates across `internal/stimulus/behaviour`; `machineSignalKeys` in `internal/behaviour/machine.go`",
       "present": "`type Signal` in `internal/assessment/outcome.go`; signal-handler candidates across `internal/stimulus/behaviour`; `machineSignalKeys` in `internal/behaviour/machine.go`",
       "missing": "No generic canonical Signal object — recorded boundary notes Understanding Signals are descriptive outputs only"
+    },
+    {
+      "concept": "trust",
+      "state": "Partial",
+      "register_line": 116,
+      "evidence": [
+        "internal/authoritytrust"
+      ],
+      "evidence_text": "Layer-A authority-claim admission gate in `internal/authoritytrust` (+ tests)",
+      "present": "Layer-A authority-claim admission gate in `internal/authoritytrust` (+ tests)",
+      "missing": "Federated trust realisation (WS-S Trust Fabric) not implemented; ISR-1..ISR-5 PRESERVED · ROUTED · NOT REALISED (WS-S, ECOS-F:18). The Layer-A gate is an admission check — it is not federation trust realisation"
     },
     {
       "concept": "belief",
@@ -600,5 +602,13 @@
       "scan_finding": "0 refs",
       "note": "Draft umbrella working position (TEN R2 reopened); children (conflict, dissonance) are implemented — see above"
     }
-  ]
+  ],
+  "reconciled": {
+    "date": "2026-12-12",
+    "authority": "AUTHORITY-ECOS-F-17-WS-G-DOCUMENTATION-PRESERVATION-01-DISPOSITION-01",
+    "directions": [
+      "AD-DP-2 trust Implemented -> Partial",
+      "AD-DP-4 Exchange Plane recorded as capability-realisation amendment (no concept row)"
+    ]
+  }
 }

@@ -103,24 +103,36 @@ func DefaultPolicy() Policy {
 	return Policy{Revision: "tension-derivation-r1"}
 }
 
-// The derivation axis of record. TENSION-IMPLEMENTATION-01 realises the
-// relationship axis only (TI-4); the axis namespace is extensible by future
-// derivation surfaces (Synthesis: understanding; Governance: governance).
-const AxisRelationship = "relationship"
+// The derivation axis namespace of record. TENSION-IMPLEMENTATION-01
+// realised the relationship axis (TI-4); the Understanding Tension
+// commission (AUTHORITY-ECOS-F-17-WS-G-UNDERSTANDING-TENSION-REALISATION-01)
+// completes the axis declared by the TDI-D6 matrix — Input 6 maps to the
+// Understanding axis — under Synthesis's derivation surface. The axis
+// namespace remains closed; Governance: governance remains a future
+// derivation surface.
+const (
+	AxisRelationship  = "relationship"
+	AxisUnderstanding = "understanding"
+)
 
 // The derivation drivers of record — the TDI-D6 accepted set, closed. A
-// contributor outside the set is a typed refusal (matrix enforcement).
+// contributor outside the set is a typed refusal (matrix enforcement). The
+// understanding-divergence driver realises matrix Input 6 (Understanding
+// Divergence, Valid; TR-D6-6 — engram candidates never feed derivation) and
+// is consumed only by the Synthesis understanding-tension derivation surface.
 const (
-	DriverContradiction = "contradiction"
-	DriverBalance       = "support-opposition-balance"
-	DriverReversal      = "confidence-reversal"
-	DriverProvenance    = "provenance-divergence"
+	DriverContradiction           = "contradiction"
+	DriverBalance                 = "support-opposition-balance"
+	DriverReversal                = "confidence-reversal"
+	DriverProvenance              = "provenance-divergence"
+	DriverUnderstandingDivergence = "understanding-divergence"
 )
 
 // driverOfRecord reports whether d is a member of the closed driver set.
 func driverOfRecord(d string) bool {
 	switch d {
-	case DriverContradiction, DriverBalance, DriverReversal, DriverProvenance:
+	case DriverContradiction, DriverBalance, DriverReversal, DriverProvenance,
+		DriverUnderstandingDivergence:
 		return true
 	}
 	return false

@@ -34,10 +34,12 @@ import (
 
 	gen "github.com/chorais/lattice/internal/contract/gen"
 	"github.com/chorais/lattice/internal/generation"
+	"github.com/chorais/lattice/internal/registryseam"
 	"github.com/chorais/lattice/internal/store/fs"
 	"github.com/chorais/lattice/internal/synaptic"
 	"github.com/chorais/lattice/internal/synthesis"
 	"github.com/chorais/lattice/internal/tension"
+	"github.com/chorais/lattice/internal/understanding"
 	"github.com/chorais/lattice/internal/understandingevent"
 )
 
@@ -48,6 +50,8 @@ func runSynthesis(args []string, stdout, stderr io.Writer) int {
 	switch args[0] {
 	case "run":
 		return runSynthesisRun(args[1:], stdout, stderr)
+	case "tension":
+		return runSynthesisTension(args[1:], stdout, stderr)
 	case "compare", "explain", "refresh":
 		fmt.Fprintf(stderr, "LATTICE: FAIL (usage): 'synthesis %s' is a future surface candidate requiring a definition act (WSG-SYN5; no definition act is recorded for it) — the realised Synthesis Service surface is 'lattice synthesis run'\n", args[0])
 		return synthesisUsage(stderr)
@@ -64,6 +68,7 @@ func synthesisUsage(stderr io.Writer) int {
 	fmt.Fprintln(stderr, `LATTICE: FAIL (usage)
 usage:
   lattice synthesis run -location L -perspective ID -question Q -evidence IDS -confidence VALUES [-lenses IDS] [-perspective-set M ...] [-tension]   (synthesis understanding-stewardship surface, IMPLEMENTATION-03)
+  lattice synthesis tension -location L [-witness]   (understanding tension advisory disclosure, UT-5: read-only derivation of the understanding axis over the estate's understanding graph — informational only, never a decision input)
 surfaces of record:
   lattice understand   — the canonical understanding-execution surface (RL1-O1), unchanged
   synthesis synthesise / condition — DO-NOT-CREATE (ratified design determination)
@@ -400,6 +405,114 @@ func runSynthesisRun(args []string, stdout, stderr io.Writer) int {
 		}
 	}
 
+	fmt.Fprintf(stdout, "estate writes: none — the Synthesis Service wrote nothing to the estate (TD-SYN-5; ENG-4/ENG-5: persistence is Lattice's, preservation Iceberg's)\n")
+	return 0
+}
+
+// runSynthesisTension realises the understanding-tension advisory disclosure
+// surface of record (AUTHORITY-ECOS-F-17-WS-G-UNDERSTANDING-TENSION-REALISATION-01,
+// UT-5/UT-G5): a read-only derivation of the understanding axis of the Tension
+// primitive over the estate's understanding graph — one assessment per
+// signalling formation scope or recorded-opposition pair, each disclosed with
+// its band, identity, drivers, contributors and declared lineage, and each
+// replayed (R1 Deterministic Recompute) before it is printed. The surface is
+// presentational and post-derivation: it can alter nothing — no corpus
+// selection, no understanding selection, no governance decision, no
+// conditioning behaviour (UT-3 advisory integrity) — and it writes nothing to
+// the estate. The declared lineage of each contributing understanding is
+// disclosed verbatim from its Derived From references of record and never
+// fabricated: a record declaring no lineage discloses none (UTT-N2).
+func runSynthesisTension(args []string, stdout, stderr io.Writer) int {
+	fsFlags := flag.NewFlagSet("synthesis tension", flag.ContinueOnError)
+	fsFlags.SetOutput(stderr)
+	location := fsFlags.String("location", "", "filesystem storage root of the declared estate")
+	witness := fsFlags.Bool("witness", false, "append the R2 witnessed disclosure of each assessment (tension.Witness)")
+	if err := fsFlags.Parse(args); err != nil {
+		return 2
+	}
+	if *location == "" {
+		fmt.Fprintf(stderr, "LATTICE: FAIL (synthesis tension): -location is required — the declared estate of record is declared, never assumed\n")
+		return 1
+	}
+	provider, err := fs.Open(*location)
+	if err != nil {
+		fmt.Fprintf(stderr, "LATTICE: FAIL (synthesis tension): open estate: %v\n", err)
+		return 1
+	}
+	assessments, err := synthesis.AssessUnderstandingTension(provider)
+	if err != nil {
+		fmt.Fprintf(stderr, "LATTICE: FAIL (synthesis tension): understanding tension derivation: %v\n", err)
+		return 1
+	}
+
+	// The declared lineage disclosure path: contributing understandings are
+	// retrieved read-only so their Derived From references of record can be
+	// disclosed verbatim — explanation only, never a derivation input (UT-6).
+	upath, err := understanding.New(provider, registryseam.RegisterRevision)
+	if err != nil {
+		fmt.Fprintf(stderr, "LATTICE: FAIL (synthesis tension): understanding path construction: %v\n", err)
+		return 1
+	}
+	policy := tension.Policy{Revision: synthesis.UnderstandingDerivationRevision}
+
+	if len(assessments) == 0 {
+		fmt.Fprintf(stdout, "understanding tension: empty (disclosed absence — no understanding tension assessment stands over the estate's understanding graph; nothing is fabricated)\n")
+		fmt.Fprintf(stdout, "estate writes: none — the Synthesis Service wrote nothing to the estate (TD-SYN-5; ENG-4/ENG-5: persistence is Lattice's, preservation Iceberg's)\n")
+		return 0
+	}
+
+	fmt.Fprintf(stdout, "UNDERSTANDING TENSION (advisory disclosure — informational only, never a decision input; ADR-0160 / UT-5 / TDI-PD-5)\n")
+	for _, a := range assessments {
+		fmt.Fprintf(stdout, "scope: %s\n", a.Scope)
+		fmt.Fprintf(stdout, "assessment: %s (score %s)\n", a.Band, strconv.FormatFloat(float64(a.Score), 'f', -1, 64))
+		fmt.Fprintf(stdout, "identity: %s\n", a.Identity)
+		for _, d := range a.Drivers {
+			fmt.Fprintf(stdout, "driver: %s\n", d)
+		}
+		for _, c := range a.Contributors {
+			fmt.Fprintf(stdout, "contributor: %s/%s side=%s digest=%s weight=%s\n",
+				c.RecordType, c.RecordID, c.Side, c.Digest,
+				strconv.FormatFloat(c.Weight, 'f', -1, 64))
+		}
+		// Declared lineage of record, per contributing understanding —
+		// disclosed verbatim, never fabricated (UT-6; UTT-N2).
+		seen := map[string]bool{}
+		for _, c := range a.Contributors {
+			if seen[c.RecordID] {
+				continue
+			}
+			seen[c.RecordID] = true
+			rec, err := upath.Retrieve(c.RecordID)
+			if err != nil {
+				fmt.Fprintf(stdout, "lineage %s: retrieval failed: %v (disclosed, never repaired)\n", c.RecordID, err)
+				continue
+			}
+			if len(rec.DerivedFrom) == 0 {
+				fmt.Fprintf(stdout, "lineage %s: none disclosed\n", c.RecordID)
+				continue
+			}
+			for _, ref := range rec.DerivedFrom {
+				fmt.Fprintf(stdout, "lineage %s: declared Derived From: %s/%s (declared reference of record; resolution not asserted)\n", c.RecordID, ref.TargetClass, ref.Identifier)
+			}
+		}
+		// R1 Deterministic Recompute evidence rides every disclosure — the
+		// assessment is replayed before it is printed, and a divergence is
+		// disclosed, never repaired.
+		report, err := tension.Replay(policy, a)
+		if err != nil {
+			fmt.Fprintf(stdout, "replay: FAILED CLOSED — %v\n", err)
+		} else if report.Match() {
+			fmt.Fprintf(stdout, "replay: identity/score/band matched — variance NONE (R1; TIT-3)\n")
+		} else {
+			for _, div := range report.Divergences {
+				fmt.Fprintf(stdout, "replay: DIVERGENCE — %s\n", div)
+			}
+		}
+		if *witness {
+			fmt.Fprint(stdout, tension.Witness(a))
+		}
+	}
+	fmt.Fprintf(stdout, "advisory status: informational only\n")
 	fmt.Fprintf(stdout, "estate writes: none — the Synthesis Service wrote nothing to the estate (TD-SYN-5; ENG-4/ENG-5: persistence is Lattice's, preservation Iceberg's)\n")
 	return 0
 }

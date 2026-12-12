@@ -370,6 +370,7 @@ usage:
 	  lattice discover   [-class C]... [-collection C]... [-id ID]                       (DM-1 chain operator, BL-X-6)
 	  lattice pathfinder discover|traverse|explore|collections|relationships|explain|differential [...]   (pathfinder discovery-stewardship surface, PF-G-1..G-9)
 	  lattice synthesis run -location L -perspective ID -question Q -evidence IDS -confidence VALUES [-lenses IDS]   (synthesis understanding-stewardship surface, IMPLEMENTATION-03)
+	  lattice synthesis tension -location L [-witness]   (understanding tension advisory disclosure, UT-5)
 	  lattice synaptic relate|contradictions|relationship-explain|relationship-trace [...]   (synaptic relationship-stewardship surface, IMPLEMENTATION-05)
 	  lattice lookup     [PATTERN] [-class C] [-scheme S]                                (address lookup operator, BL-X-6)
 	  lattice trace      <scheme://id | scheme:id>                                       (resolution trace operator, BL-X-6)

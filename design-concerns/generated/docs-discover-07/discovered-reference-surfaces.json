@@ -1447,7 +1447,7 @@
         "audience-engineer",
         "audience-governance"
       ],
-      "summary": "Assurance CLIs: fidelitycheck executes the C-12 fidelity contract (GAP-5/HR-5; flags -store, -report) over internal/fidelity; absencecheck is the structural-absence gate (GAP-1/HR-1) over internal/absence, with ADR-0150 LD-3.1 excluding Federation, Cross-Estate Collaboration and Cross-Boundary Exchange from structural absence. Contract documentation: docs/fidelity/c12-fidelity-contract.md.",
+      "summary": "Assurance CLIs: fidelitycheck executes the C-12 fidelity contract (GAP-5/HR-5; flags -store, -report) over internal/fidelity; absencecheck is the structural-absence gate (GAP-1/HR-1) over internal/absence, with ADR-0150 LD-2.2, LD-2.3, LD-2.5 and MD-1 excluding Federation, Cross-Estate Collaboration, Cross-Boundary Exchange and mesh operation from structural absence, and LD-3.1 obliging that absence be demonstrated with certification-grade evidence. Contract documentation: docs/fidelity/c12-fidelity-contract.md.",
       "commands": [
         "go run ./cmd/fidelitycheck -store <root> -report <report.yaml>",
         "go run ./cmd/absencecheck"

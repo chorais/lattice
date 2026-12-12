@@ -54,7 +54,7 @@ changes shape.
 
 ## Register
 
-### Implemented (45)
+### Implemented (44)
 
 | Concept | Evidence |
 | --- | --- |
@@ -97,14 +97,13 @@ changes shape.
 | stimulus-surface | `internal/stimulus` |
 | structural-absence | `internal/absence`, `cmd/absencecheck` |
 | topology | `internal/topology` |
-| trust | `internal/authoritytrust` |
 | understanding | `internal/understanding`, `cmd/understanding` |
 | understanding-artefact | `internal/understanding` (artefact surfaces; 211 files, 92 test files) |
 | understanding-event | `internal/understandingevent` |
 | understanding-generation | `internal/generation` (perspective → result → proposal → candidate → engram acceptance tests) |
 | visibility | `evaluateVisibility` in `internal/determination/determination.go` and `internal/evolution/foundation.go`; access tests in `internal/behaviour/visibility_test.go`, `internal/addressing` |
 
-### Partial (6)
+### Partial (7)
 
 | Concept | Present | Missing / scoped |
 | --- | --- | --- |
@@ -114,6 +113,7 @@ changes shape.
 | memory | Runtime ledgers: `MemoryCandidateLedger`, `MemoryDecisionLedger`, `MemoryExecutionLedger`, `MemoryReplayLedger` in `internal/stimulus/behaviour/`; persistent storage in `internal/store` (sqlite, postgres) | No unified Memory object spanning the recorded Runtime/Storage distinction |
 | observation | Specific record classes: `DriftObservationRecords`, `AnalyticsObservationRecords`, `AggregateObservationRecords` (contract gen), `FailurePathObservation` (`internal/understanding/evidence.go`) | No general observation pipeline from content (the concept's recorded input path) |
 | signal | `type Signal` in `internal/assessment/outcome.go`; signal-handler candidates across `internal/stimulus/behaviour`; `machineSignalKeys` in `internal/behaviour/machine.go` | No generic canonical Signal object — recorded boundary notes Understanding Signals are descriptive outputs only |
+| trust | Layer-A authority-claim admission gate in `internal/authoritytrust` (+ tests) | Federated trust realisation (WS-S Trust Fabric) not implemented; ISR-1..ISR-5 PRESERVED · ROUTED · NOT REALISED (WS-S, ECOS-F:18). The Layer-A gate is an admission check — it is not federation trust realisation |
 
 ### NotStarted (7)
 
@@ -127,7 +127,7 @@ changes shape.
 | narrative | 3 incidental refs | No canonical definition found in the registry; no code |
 | tension | 0 refs | Draft umbrella working position (TEN R2 reopened); children (conflict, dissonance) are implemented — see above |
 
-**Totals:** 58 concepts — 45 Implemented · 6 Partial · 7 NotStarted.
+**Totals:** 58 concepts — 44 Implemented · 7 Partial · 7 NotStarted.
 
 ---
 
@@ -212,3 +212,51 @@ dimension are independent claims and must not be merged in generation. A
 concept page may show both, labelled: implementation state (from the scan,
 above) and operational validation (from LRV2 evidence, cited to the
 Tranche-16 evidence root and the Authority dispositions).
+
+---
+
+## Amendment 2026-12-12: trust reclassified Implemented → Partial under AD-DP-2
+
+Authority direction AD-DP-2 of
+`AUTHORITY-ECOS-F-17-WS-G-DOCUMENTATION-PRESERVATION-01-DISPOSITION-01`
+determines that the Layer-A admission gate is not federated trust
+realisation: **Layer-A Admission Gate ≠ Federated Trust Realisation**.
+
+The `trust` concept row above is therefore reclassified from `Implemented`
+to `Partial`. What is present is the Layer-A authority-claim admission gate
+(`internal/authoritytrust`, with tests); what is not realised is federated
+trust (the WS-S Trust Fabric). The Iceberg security requirements ISR-1..ISR-5
+remain PRESERVED · ROUTED · NOT REALISED, owned by WS-S (ECOS-F:18).
+
+No code change accompanies this amendment; it corrects the recorded
+classification of existing code, which the mechanical scan confirms remains
+verifiable. No documentation may describe federation trust as realised; the
+WS-S Trust Fabric remains unimplemented.
+
+---
+
+## Amendment 2026-12-12: Exchange Plane realisation recorded under AD-DP-4
+
+Authority direction AD-DP-4 of
+`AUTHORITY-ECOS-F-17-WS-G-DOCUMENTATION-PRESERVATION-01-DISPOSITION-01`
+authorises a narrow register reconciliation recording the accepted
+operational realisation of the governed Exchange Plane.
+
+- **Capability:** governed cross-service exchange (OUV-4, ECOS-F:16 LRV2) —
+  manifest-based, agreement-scoped, governance-evaluated transfer of
+  knowledge with provenance extended, never replaced.
+- **Evidence:** `internal/exchange`, `cmd/lattice-exchange`,
+  `sdk/exchange.go`; Tranche-16 OUV-4 evidence root
+  `tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/`.
+- **Doctrine posture:** Governed Exchange REALISED; Federation NOT IMPLIED;
+  Mesh NOT IMPLIED (AD-DP-3). The Exchange Plane is not an outward service
+  surface: no discovery, no remote calls, no mesh.
+
+Classification note: the keyed register above covers exactly the 58 concepts
+of the generated concept registry, and no exchange concept exists in that
+registry. The Exchange Plane is therefore recorded as a capability-realisation
+amendment to this register rather than as a concept row; adding a row would
+break the register's exact-coverage contract with the concept inventory and
+the generation pipeline's cross-checks. This amendment changes no totals.
+
+Register verification passes (`go run ./cmd/registergen -verify`).

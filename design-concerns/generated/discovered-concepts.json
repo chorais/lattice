@@ -2452,8 +2452,8 @@
       "status": "Recorded",
       "found": "Found",
       "definition_status": "Found",
-      "definition": "Structural absence is an observable property of the determined design (ADR-0150 LD-3.1): Lattice 1.0 excludes Federation, Cross-Estate Collaboration and Cross-Boundary Exchange, and the realised estate must be able to demonstrate that absence with repeatable, machine-checkable, certification-grade evidence.",
-      "boundary": "The absence gate scans the realised estate — register class identifiers, the generated contract layer, all realised Go source (declarations and identifiers, never comments) and the cmd/ surface — for the vocabulary of the excluded planes, and additionally verifies the presence of the doctrine's negative guards. Absence evidence is observational; it establishes no capability beyond the determined exclusions.",
+      "definition": "Structural absence is an observable property of the determined design (ADR-0150): LD-2.2, LD-2.3 and LD-2.5 exclude Federation, Cross-Estate Collaboration and Cross-Boundary Exchange, with MD-1 excluding mesh operation, and LD-3.1 obliges the realised estate to demonstrate that absence with repeatable, machine-checkable, certification-grade evidence. The realised governed Exchange Plane (OUV-4) — manifest-based, agreement-scoped, governance-evaluated transfer — is not federation, autonomous cross-system invocation or mesh and sits within the bounds of these exclusions.",
+      "boundary": "The absence gate scans the realised estate — register class identifiers, the generated contract layer, all realised Go source (declarations and identifiers, never comments) and the cmd/ surface — for the vocabulary of the excluded planes, deliberately not scanning the Exchange* register vocabulary of the governed Exchange Plane, and additionally verifies the presence of the doctrine's negative guards. Absence evidence is observational; it establishes no capability beyond the determined exclusions.",
       "audience": [
         "audience-architect",
         "audience-governance"
@@ -2464,6 +2464,7 @@
       ],
       "sources": [
         "internal/absence/absence.go#L1",
+        "../chorais/docs/adr/ADR-0150-lattice-1.0-definition.md#L155",
         "../chorais/docs/adr/ADR-0150-lattice-1.0-definition.md#L195"
       ],
       "canonical_id": "concept:structural-absence",
