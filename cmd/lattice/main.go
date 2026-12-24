@@ -122,6 +122,11 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return capabilitiesCommand(args[1:], stdout, stderr)
 	case "profile":
 		return profileCommand(args[1:], stdout, stderr)
+	case "service":
+		// F18-3 CLI/CI-2: the protected, credential-bearing service surface.
+		// It requires the explicit --profile selection (CLI-T02) and is
+		// dispatched with the profile name resolved above.
+		return serviceCommand(profileName, args[1:], stdout, stderr)
 	default:
 		fmt.Fprintf(stderr, "LATTICE: FAIL (usage) — unknown command %q\n", args[0])
 		return usage(stderr)
@@ -459,6 +464,7 @@ usage:
   lattice fabric     -provider P -location L [-class CLASS]...            (DOT fabric visualisation, ALPHA-DEMO:2)
   lattice capabilities -provider P -location L
   lattice profile   list|create|show|delete|revoke|rotate [...]             (local profile estate, CLI/CI-1)
+  lattice service   call -endpoint URL [-mode M] [-delegation ID]            (P5-R service surface, F18-3; requires --profile)
   lattice --profile NAME COMMAND                                            (explicit profile selection, CLI/CI-1)`)
 	return 2
 }
