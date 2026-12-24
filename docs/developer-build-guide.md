@@ -86,7 +86,7 @@ exactly. The parameters exist to remove hidden operational dependencies
 
 | Parameter | Flag | Environment | Default of record |
 |---|---|---|---|
-| Endpoint | `-llm-endpoint` | `WS_D_LLM_ENDPOINT` | `http://192.168.68.86:11434` |
+| Endpoint | `-llm-endpoint` | `WS_D_LLM_ENDPOINT` | none — required; undeclared endpoint configuration fails closed (ECOS-F:18 F18-1 R-1 corrective disposition: the historical hard-coded LAN-IP default egress is retired) |
 | Model | `-llm-model` | `WS_D_LLM_MODEL` | `gemma4:26b` |
 | Context window | `-llm-num-ctx` | `LATTICE_TEST_LLM_NUM_CTX` | `8192` |
 | Generation limit | `-llm-num-predict` | `LATTICE_TEST_LLM_NUM_PREDICT` | `2048` |

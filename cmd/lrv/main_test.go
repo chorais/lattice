@@ -757,6 +757,10 @@ func TestLLMCaptureDirWriteOnceRefused(t *testing.T) {
 		journalOut: out, example: "EX-K1-HARNESS", corpusVersion: "lrv-corpus-v1",
 		executedAt: "2026-12-07T00:00:00Z", descriptorPath: writeDescriptor(t, verificationDescriptor),
 		provider: "llm",
+		// The live endpoint is declared explicitly (F18-1 R-1: the endpoint
+		// is required and fails closed when absent) so the test exercises
+		// the A1-O2 write-once capture refusal, not endpoint resolution.
+		llmTransport: llmTransportConfig{endpoint: "http://127.0.0.1:1"},
 	})
 	if err == nil || !strings.Contains(err.Error(), "already exists") {
 		t.Fatalf("pre-existing capture directory not refused (A1-O2): %v", err)

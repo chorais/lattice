@@ -61,8 +61,10 @@ const (
 	envLLMNumPredict = "LATTICE_TEST_LLM_NUM_PREDICT"
 )
 
-// llmEndpointDefault is the declared endpoint default (WS-D lineage).
-const llmEndpointDefault = "http://192.168.68.86:11434"
+// The live LLM endpoint has NO declared default (F18-1 R-1 corrective
+// disposition): an endpoint must be declared explicitly via -llm-endpoint
+// or WS_D_LLM_ENDPOINT. Undeclared configuration fails closed — the
+// transport never silently reaches a hard-coded network address.
 
 // llmModels is the closed set of models authorised for live execution.
 var llmModels = map[string]bool{
@@ -286,8 +288,10 @@ type llmProvider struct {
 // budget and the bounded recovery attempt ceiling, each promotable from a
 // hidden operational dependency to a declared configuration value. Zero-
 // valued fields mean "not declared on the flag surface"; resolution
-// precedence is flag > environment > const default, so a no-flag invocation
-// reproduces the historical posture byte-for-byte (AC-BR-7/AC-BR-8).
+// precedence is flag > environment, with the endpoint required — undeclared
+// endpoint configuration fails closed (F18-1 R-1 corrective disposition;
+// the historical hard-coded endpoint default of AC-BR-7/AC-BR-8 is retired
+// by the ECOS-F:18 CLI-SEC assessment's recorded behavioural change).
 type llmTransportConfig struct {
 	endpoint    string
 	model       string
@@ -297,19 +301,25 @@ type llmTransportConfig struct {
 }
 
 // resolveLLMTransport resolves the live transport configuration of record
-// under flag > env > default precedence. Invalid values are typed refusals
-// from every source — nothing is ever silently defaulted. The closed model
-// set (ADDENDUM-05 authorisation discipline) binds flag-declared models
-// exactly as it binds environment overrides; the recovery attempt ceiling is
-// validated 1..llmMaxAttempts — configuration may tighten the POSTURE-REVIEW-01
-// PR-5 bound but never exceed it.
+// under flag > env precedence with a fail-closed endpoint requirement. The
+// endpoint has no declared default (F18-1 R-1 corrective disposition): when
+// neither the flag nor WS_D_LLM_ENDPOINT declares one, resolution is a
+// typed refusal — the transport never silently targets a hard-coded network
+// address. Invalid values are typed refusals from every source — nothing is
+// ever silently defaulted. The closed model set (ADDENDUM-05 authorisation
+// discipline) binds flag-declared models exactly as it binds environment
+// overrides; the recovery attempt ceiling is validated 1..llmMaxAttempts —
+// configuration may tighten the POSTURE-REVIEW-01 PR-5 bound but never
+// exceed it.
 func resolveLLMTransport(tc llmTransportConfig) (llmTransportConfig, error) {
 	resolved := tc
 	if resolved.endpoint == "" {
 		resolved.endpoint = os.Getenv(envLLMEndpoint)
 	}
 	if resolved.endpoint == "" {
-		resolved.endpoint = llmEndpointDefault
+		return llmTransportConfig{}, store.ET1("lrv-llm-provider", "", "Endpoint",
+			"no live LLM endpoint is declared — set -llm-endpoint or "+envLLMEndpoint+
+				" explicitly; undeclared endpoint configuration fails closed and never targets a default network address (F18-1 R-1 corrective disposition)")
 	}
 	if resolved.model == "" {
 		resolved.model = os.Getenv(envLLMModel)

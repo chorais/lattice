@@ -144,7 +144,7 @@ func TestLLMPhase2Dark(t *testing.T) {
 	}
 	endpoint := os.Getenv("WS_D_LLM_ENDPOINT")
 	if endpoint == "" {
-		endpoint = "http://192.168.68.86:11434"
+		t.Fatal("WS_D_LLM_ENDPOINT must be declared explicitly: the live endpoint has no default (F18-1 R-1 corrective disposition — undeclared endpoint configuration fails closed and never targets a hard-coded network address)")
 	}
 	model, err := resolveLLMModel()
 	if err != nil {
