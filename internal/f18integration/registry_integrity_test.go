@@ -326,20 +326,51 @@ func TestRI507DuplicatePublicationDeterministic(t *testing.T) {
 		t.Fatalf("duplicate synchronisation must effect nothing: %+v / %v", stored, gerr)
 	}
 
-	// CAPTURED OBSERVED BEHAVIOUR (possible material conflict, commission
-	// §19): local republication of the same record identity at the same
-	// revision through the real node boundary is NOT idempotent under the
-	// process clock. store.Publish overwrites PublishedAt with the declared
-	// evaluation instant, so the recomputed digest differs at equal revision
-	// and admitLocked quarantines the publisher's own record as CONFLICTING
-	// (writeConflict). The accepted store-level idiom (REG4-07 "identical
-	// republication is idempotent") only holds under a fixed test clock.
-	// Captured exactly, never worked around; reported for material-conflict
-	// review.
-	_, perr := a.PublishRecord("principal-node-a", secretA, rec, testNow())
-	mustET1(t, perr, "captured observed behaviour: same-revision republication is quarantined as a conflict")
-	if got := a.Registry.Resolve("ri5-07-1", testNow()); got.State != distregistry.ResolutionConflicting {
-		t.Fatalf("captured observed behaviour changed: publisher-local republication resolved %q, expected CONFLICTING quarantine", got.State)
+	// GENUINE ACCEPTANCE ASSERTION — converted from the captured observed
+	// behaviour under AUTHORITY-ECOS-F-18-F18-5-REGISTRY-DUPLICATE-
+	// CORRECTIVE-RELEASE-01 (DUP-COR-01/DUPX-02; risk of record
+	// LATTICE-F18-SEC-013). The captured observation — same-revision
+	// republication through the real node boundary NOT idempotent under the
+	// advancing process clock, the publisher's own live record quarantined
+	// as CONFLICTING — was adjudicated by the Authority as a material
+	// correctness defect, and the bounded Option B correction was authorised
+	// and implemented in store.Publish (semantic-identical equal-revision
+	// duplicate disposition before the PublishedAt re-stamp and digest
+	// recompute). This assertion is the executed acceptance evidence: the
+	// same-revision republication through the real node boundary under the
+	// advancing process clock MUST now be idempotent, return the stored
+	// record unchanged (original PublishedAt, digest and revision), and
+	// leave the publisher's own record in valid active resolution.
+	again, perr := a.PublishRecord("principal-node-a", secretA, rec, testNow())
+	if perr != nil {
+		t.Fatalf("same-revision republication through the node boundary must be idempotent under the advancing process clock (DUP-COR-02, LATTICE-F18-SEC-013): %v", perr)
+	}
+	if again.Digest != first.Digest || again.Revision != first.Revision || !again.PublishedAt.Equal(first.PublishedAt) || again.State != first.State {
+		t.Fatalf("duplicate publication must return the stored record unchanged (DUP-COR-03/04): %+v vs %+v", again, first)
+	}
+	// DUP-COR-05: the publisher's own record must never be quarantined as
+	// CONFLICTING by its own duplicate publication. The recorded fail-closed
+	// observation of the F18-5 STOP return stands unchanged here: this
+	// harness resolves a publisher-local record against the node's local
+	// trust fabric, which yields the fail-closed UNTRUSTED outcome for own
+	// records — adjudicated NOT MATERIAL (no contract requires VALID
+	// locally; fail-closed, never silent). The corrective requirement is
+	// precisely the absence of conflict quarantine.
+	if got := a.Registry.Resolve("ri5-07-1", testNow()); got.State == distregistry.ResolutionConflicting {
+		t.Fatalf("publisher's own record must never be quarantined by its own duplicate publication (DUP-COR-05, LATTICE-F18-SEC-013), resolved %q", got.State)
+	}
+	storedLocal, gerr := a.Registry.Get("ri5-07-1")
+	if gerr != nil || storedLocal.Digest != first.Digest || storedLocal.Revision != first.Revision || !storedLocal.PublishedAt.Equal(first.PublishedAt) {
+		t.Fatalf("duplicate publication must preserve the original stored record (DUP-COR-03/04): %+v / %v", storedLocal, gerr)
+	}
+	// Synchronisation remains idempotent after the duplicate publication
+	// (DUPX-12 through the real boundary): the unchanged record is still the
+	// DUPLICATE outcome on the peer and effects nothing there.
+	out, ref, err = pushRecords(t, b, peerSecret, "", "", again)
+	ri5MustOutcome(t, out, ref, err, string(distregistry.IngestDuplicate), "")
+	storedPeer, gerr := b.Registry.Get("ri5-07-1")
+	if gerr != nil || storedPeer.Digest != first.Digest || storedPeer.Revision != first.Revision || !storedPeer.PublishedAt.Equal(first.PublishedAt) {
+		t.Fatalf("peer record must effect nothing after duplicate publication: %+v / %v", storedPeer, gerr)
 	}
 }
 

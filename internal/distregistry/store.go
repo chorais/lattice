@@ -158,6 +158,25 @@ func (s *Store) Publish(opts PublishOptions) (Record, error) {
 		// republication at the same revision is idempotent; a lower
 		// revision is stale and rejected; a different body at the same
 		// revision is a conflict and quarantined.
+		//
+		// Bounded corrective disposition (Option B,
+		// AUTHORITY-ECOS-F-18-F18-5-REGISTRY-DUPLICATE-CORRECTIVE-RELEASE-01,
+		// LATTICE-F18-SEC-013): semantic identity is evaluated against the
+		// stored record BEFORE the deterministic version rule, excluding only
+		// the server-generated fields whose values change solely because the
+		// publication was repeated — the publication instant (re-stamped
+		// above from the declared evaluation instant) and the derived
+		// digest. A semantic-identical equal-revision republication is
+		// idempotent under any process clock: the stored record is returned
+		// unchanged, with its original PublishedAt, digest and revision, and
+		// no conflict or publication rewrite occurs. Materially different
+		// governed content and terminal states never match and still fall
+		// through to the deterministic rule below (stale rejection, equal
+		// revision conflict quarantine, terminal protections).
+		if existing.Revision == r.Revision && semanticBodyEqual(r, existing) {
+			s.appendAuditLocked(AuditEvent{At: opts.Now.UTC(), Op: op, Outcome: auditOutcomeAdmitted, RecordID: existing.ID, PublisherNode: existing.PublisherNode, Revision: existing.Revision, Detail: "duplicate publication suppressed idempotently: semantic-identical equal-revision republication returns the stored record unchanged"})
+			return existing, nil
+		}
 		return s.admitLocked(r, existing, op, opts.Now)
 	}
 	if err := s.write(r); err != nil {
@@ -165,6 +184,43 @@ func (s *Store) Publish(opts PublishOptions) (Record, error) {
 	}
 	s.appendAuditLocked(AuditEvent{At: opts.Now.UTC(), Op: op, Outcome: auditOutcomeAdmitted, RecordID: r.ID, PublisherNode: r.PublisherNode, Revision: r.Revision, Detail: "record published under governed authority"})
 	return r, nil
+}
+
+// semanticBodyEqual reports whether two records carry the same governed
+// content under the accepted record contract. Only the server-generated
+// fields whose values change solely because a publication was repeated are
+// excluded from the comparison: the publication instant (re-stamped by
+// Publish from the declared evaluation instant) and the digest (derived
+// from the canonical content). Every governed field must match exactly —
+// identity, publishing node, subject, record type, capabilities, expiry,
+// revision, trust provenance and state — so materially different
+// capabilities, subject identities, trust references or states are never
+// treated as identical (DUP-COR-02..07).
+func semanticBodyEqual(a, b Record) bool {
+	return a.ID == b.ID &&
+		a.PublisherNode == b.PublisherNode &&
+		a.SubjectID == b.SubjectID &&
+		a.RecordType == b.RecordType &&
+		capabilitiesEqual(a.Capabilities, b.Capabilities) &&
+		a.ExpiresAt.Equal(b.ExpiresAt) &&
+		a.Revision == b.Revision &&
+		a.TrustRef == b.TrustRef &&
+		a.State == b.State
+}
+
+// capabilitiesEqual compares declared capability metadata. A nil and an
+// empty declaration are the same capability set; order is significant, as
+// the declared sequence is part of the canonical digested content.
+func capabilitiesEqual(a, b []string) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if a[i] != b[i] {
+			return false
+		}
+	}
+	return true
 }
 
 // Get returns a record by identity. The digest is verified on every read; a
