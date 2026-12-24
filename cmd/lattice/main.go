@@ -22,6 +22,7 @@ import (
 	"io"
 	"os"
 	"strings"
+	"time"
 
 	"github.com/chorais/lattice/internal/assessment"
 	"github.com/chorais/lattice/internal/determination"
@@ -29,6 +30,7 @@ import (
 	"github.com/chorais/lattice/internal/evolution"
 	"github.com/chorais/lattice/internal/fabric"
 	"github.com/chorais/lattice/internal/invocation"
+	"github.com/chorais/lattice/internal/profile"
 	"github.com/chorais/lattice/internal/query"
 )
 
@@ -43,6 +45,22 @@ func run(args []string, stdout, stderr io.Writer) int {
 	if len(args) == 0 {
 		return usage(stderr)
 	}
+	// CLI/CI-1.2: the global --profile selection flag is extracted before
+	// dispatch. Without it, every command runs exactly as before (no
+	// implicit default profile); with it, resolution is required and fails
+	// closed before any command executes (CK-19..CK-21, CK-24).
+	rest, profileName, code := extractProfileSelection(args)
+	if code != 0 {
+		fmt.Fprintln(stderr, "LATTICE: FAIL (usage) — --profile requires exactly one value and may appear at most once")
+		return code
+	}
+	if profileName != "" {
+		if err := resolveProfileSelection(profileName); err != nil {
+			fmt.Fprintf(stderr, "LATTICE: FAIL (profile): %v\n", err)
+			return 1
+		}
+	}
+	args = rest
 	switch args[0] {
 	case "discovery", "assess", "propose", "determine", "foundation":
 		return behaviourCommand(args[0], args[1:], stdout, stderr)
@@ -102,6 +120,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return fabricCommand(args[1:], stdout, stderr)
 	case "capabilities":
 		return capabilitiesCommand(args[1:], stdout, stderr)
+	case "profile":
+		return profileCommand(args[1:], stdout, stderr)
 	default:
 		fmt.Fprintf(stderr, "LATTICE: FAIL (usage) — unknown command %q\n", args[0])
 		return usage(stderr)
@@ -347,6 +367,59 @@ func capabilitiesCommand(args []string, stdout, stderr io.Writer) int {
 	return 0
 }
 
+// extractProfileSelection extracts the global --profile selection flag
+// (both -profile and --profile spellings, with a following value or an =
+// value). Only explicit flag tokens are recognised: the bare word
+// "profile" is the management subcommand and is never treated as a
+// selection. The flag may appear at most once and must carry a non-empty
+// value; any violation is a usage-class error (exit 2).
+func extractProfileSelection(args []string) (rest []string, name string, code int) {
+	rest = make([]string, 0, len(args))
+	for i := 0; i < len(args); i++ {
+		arg := args[i]
+		var value string
+		switch {
+		case arg == "--profile" || arg == "-profile":
+			if i+1 >= len(args) {
+				return nil, "", 2
+			}
+			value = args[i+1]
+			i++
+		case strings.HasPrefix(arg, "--profile="):
+			value = strings.TrimPrefix(arg, "--profile=")
+		case strings.HasPrefix(arg, "-profile="):
+			value = strings.TrimPrefix(arg, "-profile=")
+		default:
+			rest = append(rest, arg)
+			continue
+		}
+		if name != "" || strings.TrimSpace(value) == "" {
+			return nil, "", 2
+		}
+		name = value
+	}
+	return rest, name, 0
+}
+
+// resolveProfileSelection resolves the selected profile through the real
+// F18-1 Authenticate path against the profile root resolved from the
+// process working directory. The process clock is the declared instant:
+// there is no clock-override environment variable and no bypass (TM-02,
+// NEG-07). A resolution failure stops the command before any behaviour
+// executes (CK-21, CK-24).
+func resolveProfileSelection(name string) error {
+	cwd, err := os.Getwd()
+	if err != nil {
+		return err
+	}
+	r, err := profile.ResolveRoot(cwd)
+	if err != nil {
+		return err
+	}
+	_, err = r.Resolve(name, time.Now())
+	return err
+}
+
 func usage(stderr io.Writer) int {
 	fmt.Fprintln(stderr, `LATTICE: FAIL (usage)
 usage:
@@ -384,6 +457,8 @@ usage:
 	  lattice explain    <scheme://id | scheme:id>                                       (resolution explanation and legend, BL-X-8)
   lattice query      <scheme://id | scheme:id> [-trace]                              (object query; -file/-payload remains the B-9 executor)
   lattice fabric     -provider P -location L [-class CLASS]...            (DOT fabric visualisation, ALPHA-DEMO:2)
-  lattice capabilities -provider P -location L`)
+  lattice capabilities -provider P -location L
+  lattice profile   list|create|show|delete|revoke|rotate [...]             (local profile estate, CLI/CI-1)
+  lattice --profile NAME COMMAND                                            (explicit profile selection, CLI/CI-1)`)
 	return 2
 }
