@@ -238,9 +238,9 @@ func TestPW02CorrectPasswordVerifies(t *testing.T) {
 	if err != nil {
 		t.Fatalf("hash: %v", err)
 	}
-	ok, err := VerifyPassword("correct horse battery staple", encoded)
-	if err != nil || !ok {
-		t.Fatalf("correct password must verify: %v %v", ok, err)
+	res, err := VerifyPassword("correct horse battery staple", encoded)
+	if err != nil || !res.Verified {
+		t.Fatalf("correct password must verify: %+v %v", res, err)
 	}
 }
 
@@ -251,9 +251,12 @@ func TestPW03IncorrectPasswordFails(t *testing.T) {
 	if err != nil {
 		t.Fatalf("hash: %v", err)
 	}
-	ok, err := VerifyPassword("incorrect horse battery staple", encoded)
-	if err != nil || ok {
-		t.Fatalf("incorrect password must fail: %v %v", ok, err)
+	res, err := VerifyPassword("incorrect horse battery staple", encoded)
+	if err != nil || res.Verified {
+		t.Fatalf("incorrect password must fail: %+v %v", res, err)
+	}
+	if res.NeedsRehash {
+		t.Fatal("a failed verification must not signal rehash")
 	}
 	if _, err := VerifyPassword("", encoded); err == nil || !store.IsET1(err) {
 		t.Fatalf("empty password must refuse fail closed, got %v", err)
@@ -274,19 +277,19 @@ func TestPW04PasswordResetInvalidatesPreviousVerifier(t *testing.T) {
 	if err != nil {
 		t.Fatalf("hash new: %v", err)
 	}
-	if ok, _ := VerifyPassword("the-old-password", fresh); ok {
+	if res, _ := VerifyPassword("the-old-password", fresh); res.Verified {
 		t.Fatal("previous password must not verify after reset")
 	}
-	if ok, _ := VerifyPassword("the-new-password", fresh); !ok {
+	if res, _ := VerifyPassword("the-new-password", fresh); !res.Verified {
 		t.Fatal("reset password must verify")
 	}
 	// Legacy migration: a verifier produced under weaker factors than the
-	// current of record signals needsRehash on successful verification.
-	rehash, err := VerifyPassword("the-old-password", old)
-	if err != nil || !rehash {
-		t.Fatalf("legacy verifier must still verify: %v %v", rehash, err)
+	// current of record still verifies and independently signals needsRehash.
+	res, err := VerifyPassword("the-old-password", old)
+	if err != nil || !res.Verified {
+		t.Fatalf("legacy verifier must still verify: %+v %v", res, err)
 	}
-	if !rehash {
+	if !res.NeedsRehash {
 		t.Fatal("a verifier below the work factors of record must signal needsRehash")
 	}
 }

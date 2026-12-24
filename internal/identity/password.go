@@ -78,32 +78,50 @@ func HashPassword(password string, params PasswordParams) (string, error) {
 		b64.EncodeToString(salt), b64.EncodeToString(key)), nil
 }
 
-// VerifyPassword verifies password against an encoded PHC hash. Outcomes:
+// PasswordVerificationResult is the outcome of a password verification.
+// Verification success and the legacy-rehash signal are separate fields:
+// a correct password must never be reported as incorrect merely because
+// its hash parameters are current, and the rehash requirement is
+// independently reported (F18-1-B legacy migration; separation mandated
+// by AUTHORITY-ECOS-F-18-F18-2-PASSWORD-VERIFICATION-CORRECTIVE-RELEASE-01).
+// The zero value is fail closed: unverified, no rehash.
+type PasswordVerificationResult struct {
+	// Verified reports whether the presented password is correct.
+	Verified bool
+	// NeedsRehash reports, for a verified password, that the stored verifier
+	// was produced under parameters weaker than the current of record and
+	// should be migrated on next successful authentication.
+	NeedsRehash bool
+}
+
+// VerifyPassword verifies password against an encoded PHC hash and reports
+// the outcome as a PasswordVerificationResult. Outcomes:
 //
-//   - structural problems (unsupported algorithm or version, malformed
-//     encoding) are typed ET-1 refusals — fail closed, never a silent
-//     accept;
-//   - a wrong password returns (false, nil): an ordinary verification
-//     failure, not a structural fault;
-//   - a correct password returns (needsRehash, nil), where needsRehash
-//     reports that the stored hash was produced under parameters weaker
-//     than the current of record and should be migrated on next successful
-//     authentication.
+//   - structural problems (empty password, unsupported algorithm or
+//     version, malformed encoding) are typed ET-1 refusals carrying the
+//     zero result — fail closed, never a silent accept;
+//   - a wrong password returns ({Verified: false, NeedsRehash: false}, nil):
+//     an ordinary verification failure, not a structural fault, and never
+//     a rehash signal;
+//   - a correct password returns ({Verified: true, NeedsRehash: <weaker
+//     than current>}, nil), where NeedsRehash reports that the stored hash
+//     was produced under parameters weaker than the current of record and
+//     should be migrated on next successful authentication.
 //
 // Comparison is constant time. The password is never retained or logged.
-func VerifyPassword(password, encoded string) (needsRehash bool, err error) {
+func VerifyPassword(password, encoded string) (PasswordVerificationResult, error) {
 	if password == "" {
-		return false, store.ET1("password-verify", ClassIdentityPrincipal, "Password", "password must be non-empty; empty credentials are refused fail closed")
+		return PasswordVerificationResult{}, store.ET1("password-verify", ClassIdentityPrincipal, "Password", "password must be non-empty; empty credentials are refused fail closed")
 	}
 	params, salt, want, err := parsePHC(encoded)
 	if err != nil {
-		return false, err
+		return PasswordVerificationResult{}, err
 	}
 	got := argon2.IDKey([]byte(password), salt, params.TimeCost, params.MemoryKiB, params.Parallelism, uint32(len(want)))
 	if subtle.ConstantTimeCompare(got, want) != 1 {
-		return false, nil
+		return PasswordVerificationResult{}, nil
 	}
-	return params.weakerThan(DefaultPasswordParams), nil
+	return PasswordVerificationResult{Verified: true, NeedsRehash: params.weakerThan(DefaultPasswordParams)}, nil
 }
 
 // weakerThan reports whether the recorded work factors are weaker than the

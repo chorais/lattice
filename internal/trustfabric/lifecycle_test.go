@@ -22,9 +22,12 @@ func TestSEC201PasswordResetInvalidatesPriorVerifier(t *testing.T) {
 	// authentication (F18-2-E).
 	v1, err := identity.HashPassword("original-passphrase", identity.DefaultPasswordParams)
 	mustAccept(t, err, "hash original password")
-	rehash, verifyErr := identity.VerifyPassword("original-passphrase", v1)
+	res, verifyErr := identity.VerifyPassword("original-passphrase", v1)
 	mustAccept(t, verifyErr, "verify original password against v1")
-	if rehash {
+	if !res.Verified {
+		t.Fatalf("the current password must verify against its own current-params verifier")
+	}
+	if res.NeedsRehash {
 		t.Fatalf("a current-params hash must not signal rehash")
 	}
 
@@ -33,14 +36,17 @@ func TestSEC201PasswordResetInvalidatesPriorVerifier(t *testing.T) {
 	mustAccept(t, err, "hash reset password")
 
 	// The previous credential no longer verifies against the new verifier.
-	ok, verifyErr := identity.VerifyPassword("original-passphrase", v2)
+	res, verifyErr = identity.VerifyPassword("original-passphrase", v2)
 	mustAccept(t, verifyErr, "verify old password against v2")
-	if ok {
+	if res.Verified {
 		t.Fatalf("the pre-reset password must not verify after reset")
 	}
-	ok, verifyErr = identity.VerifyPassword("reset-passphrase", v2)
+	if res.NeedsRehash {
+		t.Fatalf("a failed verification must not signal rehash")
+	}
+	res, verifyErr = identity.VerifyPassword("reset-passphrase", v2)
 	mustAccept(t, verifyErr, "verify new password against v2")
-	if !ok {
+	if !res.Verified {
 		t.Fatalf("the reset password must verify")
 	}
 	if v1 == v2 {
